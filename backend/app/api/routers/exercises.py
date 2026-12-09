@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
@@ -9,8 +10,8 @@ from app.api.schemas.exercise import (
     ExerciseResponse,
     ExerciseSettingsData,
     ExerciseSummaryResponse,
+    map_card_to_response,
     map_data_to_settings,
-    map_exercise_to_response,
     map_exercise_to_summary,
     map_request_to_entity,
 )
@@ -50,16 +51,14 @@ async def create_exercise(
 @router.get("/{exercise_id}", response_model=ExerciseResponse)
 async def get_exercise(
     exercise_id: int,
+    today: date | None = None,
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
 ) -> ExerciseResponse:
-    exercise, settings, history = await container.get_exercise().execute(user.id, exercise_id)
-    return map_exercise_to_response(
-        exercise,
-        settings,
-        history,
-        container.exercise_defaults(),
-        container.exercise_image_base_url(),
+    # The user's calendar date; breaks are counted in whole days.
+    card = await container.get_exercise().execute(user.id, exercise_id, today or date.today())
+    return map_card_to_response(
+        card, container.exercise_defaults(), container.exercise_image_base_url()
     )
 
 

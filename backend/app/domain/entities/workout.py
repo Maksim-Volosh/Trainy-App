@@ -32,6 +32,7 @@ class SetEntity:
     type: SetType
     weight: Decimal
     reps: int
+    reps_in_reserve: int | None
     note: str | None
 
 

@@ -13,6 +13,7 @@ from app.application.use_cases.preview_import import PreviewImport
 from app.application.use_cases.register_user import RegisterUser
 from app.application.use_cases.save_exercise_settings import SaveExerciseSettings
 from app.application.use_cases.search_exercises import SearchExercises
+from app.application.use_cases.suggest_exercise import SuggestExercise
 from app.application.use_cases.update_exercise import UpdateExercise
 from app.application.use_cases.upload_import import UploadImport
 from app.core.config import Settings
@@ -23,6 +24,7 @@ from app.infrastructure.repositories.exercise_settings_repository import (
     ExerciseSettingsRepository,
 )
 from app.infrastructure.repositories.import_repository import ImportRepository
+from app.infrastructure.repositories.suggestion_repository import SuggestionRepository
 from app.infrastructure.repositories.user_repository import UserRepository
 from app.infrastructure.repositories.workout_repository import WorkoutRepository
 
@@ -84,7 +86,15 @@ class RequestContainer:
             self._exercises(),
             ExerciseSettingsRepository(self._session),
             WorkoutRepository(self._session),
+            self.suggest_exercise(),
             self._settings.exercise_history_limit,
+        )
+
+    def suggest_exercise(self) -> SuggestExercise:
+        return SuggestExercise(
+            SuggestionRepository(self._session),
+            UnitOfWork(self._session),
+            self._settings.engine,
         )
 
     def create_exercise(self) -> CreateExercise:

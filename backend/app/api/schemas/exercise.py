@@ -4,6 +4,8 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints
 
+from app.application.use_cases.get_exercise import ExerciseCard
+from app.application.use_cases.suggest_exercise import ExerciseSuggestion
 from app.domain.entities.exercise import (
     Equipment,
     ExerciseEntity,
@@ -13,8 +15,9 @@ from app.domain.entities.exercise import (
     NewExerciseEntity,
     WeightType,
 )
-from app.domain.entities.workout import HistoryEntry, SetType
+from app.domain.entities.workout import SetType
 from app.domain.services.exercise_defaults import ExerciseDefaults
+from app.engine.types import Code, Flag, Rule, Scheme
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
@@ -57,6 +60,30 @@ class HistoryData(BaseModel):
     sets: list[SetData]
 
 
+class LeadInData(BaseModel):
+    weight: float
+    reps: int
+
+
+class ReasonData(BaseModel):
+    rule: Rule
+    code: Code
+    weight: float | None
+    params: dict[str, str]
+
+
+class SuggestionData(BaseModel):
+    weight: float | None  # null when there is no history yet
+    previous_weight: float | None
+    reps_low: int
+    reps_high: int
+    sets: int
+    scheme: Scheme
+    lead_ins: list[LeadInData]
+    reasons: list[ReasonData]
+    flags: list[Flag]
+
+
 class ExerciseResponse(BaseModel):
     id: int
     name: str
@@ -72,6 +99,7 @@ class ExerciseResponse(BaseModel):
     defaults: ExerciseDefaultsData
     settings: ExerciseSettingsData
     history: list[HistoryData]
+    suggestion: SuggestionData
 
 
 class ExerciseRequest(BaseModel):
@@ -102,13 +130,10 @@ def map_exercise_to_summary(
     )
 
 
-def map_exercise_to_response(
-    exercise: ExerciseEntity,
-    settings: ExerciseSettingsEntity | None,
-    history: list[HistoryEntry],
-    defaults: ExerciseDefaults,
-    image_base_url: str,
+def map_card_to_response(
+    card: ExerciseCard, defaults: ExerciseDefaults, image_base_url: str
 ) -> ExerciseResponse:
+    exercise, settings, history = card.exercise, card.settings, card.history
     overrides = settings or ExerciseSettingsEntity(None, None, None, None)
     return ExerciseResponse(
         id=exercise.id,
@@ -143,6 +168,32 @@ def map_exercise_to_response(
             )
             for entry in history
         ],
+        suggestion=_map_suggestion_to_data(card.suggestion),
+    )
+
+
+def _map_suggestion_to_data(suggestion: ExerciseSuggestion) -> SuggestionData:
+    decision = suggestion.decision
+    return SuggestionData(
+        weight=None if decision.weight is None else float(decision.weight),
+        previous_weight=(
+            None if suggestion.previous_weight is None else float(suggestion.previous_weight)
+        ),
+        reps_low=decision.reps_low,
+        reps_high=decision.reps_high,
+        sets=decision.sets,
+        scheme=decision.scheme,
+        lead_ins=[LeadInData(weight=float(s.weight), reps=s.reps) for s in decision.lead_ins],
+        reasons=[
+            ReasonData(
+                rule=r.rule,
+                code=r.code,
+                weight=None if r.weight is None else float(r.weight),
+                params=r.params,
+            )
+            for r in decision.reasons
+        ],
+        flags=list(decision.flags),
     )
 
 

@@ -105,7 +105,9 @@ class WorkoutRepository(IWorkoutRepository):
         )
         return set(await self._session.scalars(statement))
 
-    async def history(self, user_id: int, exercise_id: int, limit: int) -> list[HistoryEntry]:
+    async def history(
+        self, user_id: int, exercise_id: int, limit: int | None
+    ) -> list[HistoryEntry]:
         latest = (
             select(WorkoutModel.id, WorkoutModel.performed_on)
             .join(WorkoutExerciseModel, WorkoutExerciseModel.workout_id == WorkoutModel.id)
@@ -140,6 +142,7 @@ class WorkoutRepository(IWorkoutRepository):
                         type=SetType(model.type),
                         weight=model.weight,
                         reps=model.reps,
+                        reps_in_reserve=model.reps_in_reserve,
                         note=model.note,
                     )
                     for _, _, model in group

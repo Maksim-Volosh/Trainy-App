@@ -19,5 +19,7 @@ class IWorkoutRepository(ABC):
     async def used_exercise_ids(self, user_id: int) -> set[int]: ...
 
     @abstractmethod
-    async def history(self, user_id: int, exercise_id: int, limit: int) -> list[HistoryEntry]:
-        """The latest workouts with the exercise, newest first."""
+    async def history(
+        self, user_id: int, exercise_id: int, limit: int | None
+    ) -> list[HistoryEntry]:
+        """The latest workouts with the exercise, newest first; all of them without a limit."""

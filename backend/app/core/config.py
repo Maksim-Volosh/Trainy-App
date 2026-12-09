@@ -4,6 +4,8 @@ from pydantic import SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from sqlalchemy import URL
 
+from app.engine.config import EngineConfig
+
 _PLACEHOLDERS = {"", "changeme", "change-me", "password", "postgres"}
 
 
@@ -25,6 +27,8 @@ class Settings(BaseSettings):
     search_similarity_threshold: float = 0.4
 
     exercise_history_limit: int = 5
+
+    engine: EngineConfig = EngineConfig()
 
     postgres_host: str = "localhost"
     postgres_port: int = 5432

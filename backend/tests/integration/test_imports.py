@@ -184,3 +184,36 @@ async def test_adductors(client: AsyncClient, me: dict[str, str]) -> None:
     response = await client.get("/api/exercises", params={"muscle": "adductors"}, headers=me)
 
     assert [item["name"] for item in response.json()] == ["Сведение ног в тренажёре"]
+
+
+async def test_card_suggests_the_next_weight_and_keeps_a_journal(
+    client: AsyncClient, me: dict[str, str], database: asyncpg.Connection
+) -> None:
+    await apply(client, me, await upload(client, me, SECOND_DAY.replace(",10,", ",15,")))
+    done = (await client.get("/api/exercises", headers=me)).json()[0]
+    url = f"/api/exercises/{done['id']}?today=2024-11-10"
+
+    for _ in range(2):  # opening the card again does not repeat the journal entry
+        suggestion = (await client.get(url, headers=me)).json()["suggestion"]
+
+    assert (suggestion["weight"], suggestion["previous_weight"]) == (25.0, 22.5)
+    assert [reason["code"] for reason in suggestion["reasons"]] == ["top_reached"]
+    assert await database.fetchval("SELECT count(*) FROM suggestions") == 1
+
+    later = (await client.get(url.replace("2024-11-10", "2024-12-10"), headers=me)).json()
+    assert later["suggestion"]["flags"] == ["after_break"]
+    assert later["suggestion"]["weight"] == 20.0
+
+
+async def test_card_without_history(
+    client: AsyncClient, me: dict[str, str], database: asyncpg.Connection
+) -> None:
+    first = (await client.get("/api/exercises", headers=me)).json()[0]
+
+    suggestion = (await client.get(f"/api/exercises/{first['id']}", headers=me)).json()[
+        "suggestion"
+    ]
+
+    assert suggestion["weight"] is None
+    assert suggestion["flags"] == ["low_data"]
+    assert await database.fetchval("SELECT count(*) FROM suggestions") == 0
