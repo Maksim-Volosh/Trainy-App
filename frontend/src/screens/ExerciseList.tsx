@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { searchExercises, type Equipment, type Muscle } from '../api/client';
+import { searchExercises, type Equipment, type ExerciseSummary, type Muscle } from '../api/client';
 import { LoadError, Skeleton } from '../components';
 import { options, t } from '../i18n';
 import { useLoad } from '../useLoad';
@@ -30,6 +30,15 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
     return searchExercises(query, muscle, equipment);
   }, [query, muscle, equipment, version]);
   const { data, error, reload } = useLoad(load);
+
+  // Without a query the server puts the done exercises first.
+  const hasDone = !query && data?.some((exercise) => exercise.is_done);
+  const sections: { title?: string; items: ExerciseSummary[] }[] = hasDone
+    ? [
+        { title: t('list.done'), items: data!.filter((exercise) => exercise.is_done) },
+        { title: t('list.other'), items: data!.filter((exercise) => !exercise.is_done) },
+      ]
+    : [{ items: data ?? [] }];
 
   return (
     <>
@@ -71,29 +80,34 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
       {error !== undefined && <LoadError onRetry={reload} />}
       {error === undefined && data === undefined && <Skeleton />}
       {data?.length === 0 && <p className="hint">{t('list.empty')}</p>}
-      <ul className="list">
-        {data?.map((exercise) => (
-          <li key={exercise.id}>
-            <button type="button" className="item" onClick={() => onOpen(exercise.id)}>
-              {exercise.image ? (
-                <img src={exercise.image} alt="" loading="lazy" />
-              ) : (
-                <span className="thumb" />
-              )}
-              <span>
-                {exercise.name}
-                <small>
-                  {[
-                    ...exercise.primary_muscles.map((value) => t(`muscle.${value}`)),
-                    t(`equipment.${exercise.equipment}`),
-                    ...(exercise.is_custom ? [t('list.custom')] : []),
-                  ].join(' · ')}
-                </small>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {sections.map(({ title, items }) => (
+        <section key={title ?? 'all'}>
+          {title && items.length > 0 && <h2>{title}</h2>}
+          <ul className="list">
+            {items.map((exercise) => (
+              <li key={exercise.id}>
+                <button type="button" className="item" onClick={() => onOpen(exercise.id)}>
+                  {exercise.image ? (
+                    <img src={exercise.image} alt="" loading="lazy" />
+                  ) : (
+                    <span className="thumb" />
+                  )}
+                  <span>
+                    {exercise.name}
+                    <small>
+                      {[
+                        ...exercise.primary_muscles.map((value) => t(`muscle.${value}`)),
+                        t(`equipment.${exercise.equipment}`),
+                        ...(exercise.is_custom ? [t('list.custom')] : []),
+                      ].join(' · ')}
+                    </small>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <button type="button" className="bottom" onClick={onCreate}>
         {t('list.create')}

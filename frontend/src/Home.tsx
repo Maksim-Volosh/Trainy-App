@@ -5,10 +5,12 @@ import { t } from './i18n';
 import { ExerciseCard } from './screens/ExerciseCard';
 import { ExerciseForm } from './screens/ExerciseForm';
 import { ExerciseList } from './screens/ExerciseList';
+import { ImportScreen } from './screens/ImportScreen';
 
 type Route =
   | { name: 'home' }
   | { name: 'list' }
+  | { name: 'import' }
   | { name: 'card'; id: number }
   | { name: 'form'; exercise?: Exercise };
 
@@ -65,8 +67,13 @@ export function Home({ user }: { user: User }) {
             <button type="button" onClick={() => push({ name: 'list' })}>
               {t('home.exercises')}
             </button>
+            <button type="button" className="secondary" onClick={() => push({ name: 'import' })}>
+              {t('import.open')}
+            </button>
           </>
         );
+      case 'import':
+        return <ImportScreen onImported={() => setVersion((value) => value + 1)} />;
       case 'list':
         return (
           <ExerciseList

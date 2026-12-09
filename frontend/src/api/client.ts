@@ -11,6 +11,10 @@ export type Muscle = Schemas['Muscle'];
 export type Equipment = Schemas['Equipment'];
 export type MovementType = Schemas['MovementType'];
 export type WeightType = Schemas['WeightType'];
+export type History = Schemas['HistoryData'];
+export type ImportPreview = Schemas['ImportPreviewResponse'];
+export type ImportReport = Schemas['ImportReportResponse'];
+export type ImportChoice = Schemas['ChoiceData'];
 
 export class ApiError extends Error {
   readonly status: number;
@@ -58,3 +62,11 @@ export const deleteExercise = (id: number) => request<void>('DELETE', `/exercise
 
 export const saveExerciseSettings = (id: number, data: ExerciseSettings) =>
   request<void>('PUT', `/exercises/${id}/settings`, data);
+
+export const getPendingImport = () => request<ImportPreview | null>('GET', '/imports/pending');
+
+export const uploadImport = (filename: string, content: string) =>
+  request<ImportPreview>('POST', '/imports', { filename, content });
+
+export const applyImport = (id: number, choices: ImportChoice[]) =>
+  request<ImportReport>('POST', `/imports/${id}/apply`, { choices });

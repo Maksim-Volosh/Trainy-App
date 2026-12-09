@@ -10,6 +10,7 @@ const SUMMARY = {
   primary_muscles: ['chest'],
   equipment: 'dumbbell',
   is_custom: false,
+  is_done: false,
   image: null,
 };
 const CARD = {
@@ -22,7 +23,27 @@ const CARD = {
   technique: ['Опускай гантели к верху груди'],
   defaults: { step: 2.5, rest_seconds: 150, weight_type: 'per_dumbbell' },
   settings: { step: null, rest_seconds: null, weight_type: null, note: null },
+  history: [
+    {
+      performed_on: '2024-11-05',
+      sets: [{ type: 'work', weight: 22.5, reps: 10, note: 'previous record' }],
+    },
+  ],
 };
+const PREVIEW = {
+  id: 3,
+  filename: 'export.csv',
+  workouts: 2,
+  sets: 5,
+  skipped_lines: 0,
+  first_day: '2024-11-05',
+  last_day: '2024-11-08',
+  matches: [
+    { name: 'Barbell Curl', sets: 4, exercise_id: 7, confidence: 'exact' },
+    { name: 'Мой тренажёр', sets: 1, exercise_id: null, confidence: 'none' },
+  ],
+};
+const REPORT = { added_workouts: 2, added_sets: 5, duplicate_sets: 0, created_exercises: 1 };
 
 const requests: { method: string; url: string; body: unknown }[] = [];
 let createStatus = 201;
@@ -35,6 +56,10 @@ beforeEach(() => {
     const method = init.method ?? 'GET';
     requests.push({ method, url, body: init.body && JSON.parse(init.body as string) });
     if (method === 'PUT') return Promise.resolve(new Response(null, { status: 204 }));
+    if (url === '/api/imports/pending') {
+      return Promise.resolve(new Response(JSON.stringify(PREVIEW)));
+    }
+    if (url.endsWith('/apply')) return Promise.resolve(new Response(JSON.stringify(REPORT)));
     if (method === 'POST') {
       return Promise.resolve(new Response(JSON.stringify({ id: 7 }), { status: createStatus }));
     }
@@ -91,4 +116,25 @@ test('creates an own exercise and explains a duplicate name', async () => {
   createStatus = 201;
   fireEvent.click(screen.getByText('Сохранить'));
   expect(await screen.findByText('Техника')).toBeTruthy();
+});
+
+test('shows recent workouts on the card', async () => {
+  fireEvent.click(await openList());
+  expect(await screen.findByText('22,5×10')).toBeTruthy();
+  expect(screen.getByText('previous record')).toBeTruthy();
+});
+
+test('imports the pending file with the confirmed choices', async () => {
+  render(<Home user={{ first_name: 'Макс' }} />);
+  fireEvent.click(screen.getByText('Импорт из FitNotes', { selector: 'button' }));
+
+  fireEvent.click(await screen.findByText('Загрузить'));
+
+  expect(await screen.findByText('Добавлено подходов: 5')).toBeTruthy();
+  expect(requests.at(-1)?.body).toEqual({
+    choices: [
+      { name: 'Barbell Curl', exercise_id: 7 },
+      { name: 'Мой тренажёр', exercise_id: null },
+    ],
+  });
 });

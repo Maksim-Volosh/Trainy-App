@@ -1,14 +1,17 @@
 import { useCallback, useState, type FormEvent } from 'react';
 
 import {
+  ApiError,
   deleteExercise,
   getExercise,
   saveExerciseSettings,
   type Exercise,
+  type History,
   type WeightType,
 } from '../api/client';
 import { LoadError, Skeleton } from '../components';
-import { options, t } from '../i18n';
+import { formatDate, formatSet } from '../format';
+import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 
 interface Props {
@@ -108,20 +111,44 @@ function Settings({ exercise }: { exercise: Exercise }) {
   );
 }
 
+function Recent({ history }: { history: History[] }) {
+  return (
+    <>
+      <h2>{t('card.history')}</h2>
+      {history.map((entry) => (
+        <div key={entry.performed_on}>
+          <p>
+            <small>{formatDate(entry.performed_on)}</small>
+          </p>
+          <p>{entry.sets.map(formatSet).join(', ')}</p>
+          {entry.sets.some((set) => set.note) && (
+            <p className="hint">
+              {entry.sets.flatMap((set) => (set.note ? [set.note] : [])).join(' · ')}
+            </p>
+          )}
+        </div>
+      ))}
+    </>
+  );
+}
+
 export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
   const load = useCallback(() => {
     void version;
     return getExercise(id);
   }, [id, version]);
   const { data: exercise, error, reload } = useLoad(load);
-  const [deleteFailed, setDeleteFailed] = useState(false);
+  const [deleteProblem, setDeleteProblem] = useState<TranslationKey>();
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!exercise) return <Skeleton />;
 
   const remove = async () => {
     if (!(await confirmDelete())) return;
-    deleteExercise(exercise.id).then(onDeleted, () => setDeleteFailed(true));
+    deleteExercise(exercise.id).then(onDeleted, (reason: unknown) => {
+      const inUse = reason instanceof ApiError && reason.status === 409;
+      setDeleteProblem(inUse ? 'card.inUse' : 'notSaved');
+    });
   };
   const muscles = (values: Exercise['primary_muscles']) =>
     values.map((value) => t(`muscle.${value}`)).join(', ');
@@ -159,6 +186,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
           </ul>
         </>
       )}
+      {exercise.history.length > 0 && <Recent history={exercise.history} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
       {exercise.is_custom && (
         <>
@@ -170,7 +198,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
               {t('card.delete')}
             </button>
           </div>
-          {deleteFailed && <p className="error">{t('notSaved')}</p>}
+          {deleteProblem && <p className="error">{t(deleteProblem)}</p>}
         </>
       )}
     </>
