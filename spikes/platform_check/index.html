@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Trainy — проверка</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 16px 16px 120px; font: 16px/1.4 system-ui, sans-serif;
+         background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #000); }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 24px 0 8px; color: var(--tg-theme-section-header-text-color, var(--tg-theme-hint-color, #888)); text-transform: uppercase; letter-spacing: .03em; }
+  .hint { color: var(--tg-theme-hint-color, #888); font-size: 14px; }
+  .card { background: var(--tg-theme-secondary-bg-color, #f2f2f2); border-radius: 12px; padding: 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; font-size: 15px;
+           background: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #fff); }
+  button.secondary { background: var(--tg-theme-secondary-bg-color, #eee); color: var(--tg-theme-link-color, #2481cc); }
+  .swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; font-size: 12px; }
+  .sw { display: flex; align-items: center; gap: 6px; }
+  .sw i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #8884; display: inline-block; }
+  #timer { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+           background: var(--tg-theme-secondary-bg-color, #eee); display: none; align-items: center; gap: 12px; }
+  #timer b { font-size: 28px; font-variant-numeric: tabular-nums; flex: 1; }
+  .q { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #8882; }
+  .q span { flex: 1; }
+  .q button { min-height: 36px; padding: 0 10px; }
+  .done { opacity: .45; }
+</style>
+</head>
+<body>
+<h1>Проверка платформы</h1>
+<div class="hint" id="who"></div>
+
+<h2>1. Тема</h2>
+<div class="card">
+  <div id="scheme" class="hint"></div>
+  <div class="swatches" id="swatches"></div>
+</div>
+
+<h2>2. Вибрация</h2>
+<div class="row">
+  <button onclick="hap('impact','light')">Лёгкая</button>
+  <button onclick="hap('impact','heavy')">Сильная</button>
+  <button onclick="hap('notification','success')">Успех</button>
+  <button onclick="hap('notification','error')">Ошибка</button>
+</div>
+
+<h2>3. Экран</h2>
+<div class="row">
+  <button class="secondary" onclick="toggleBack()">Кнопка «Назад»</button>
+  <button class="secondary" onclick="fullscreen()">Во весь экран</button>
+  <button class="secondary" onclick="wakeLock()">Не гасить экран</button>
+</div>
+<div class="hint" id="screen"></div>
+
+<h2>4. Таймер отдыха</h2>
+<div class="hint">Запусти, сверни Telegram или выключи экран и жди. Когда время выйдет, бот пришлёт сообщение. Вернись в приложение — сообщение должно исчезнуть.</div>
+<div class="row" style="margin-top:8px">
+  <button onclick="startTimer(30)">30 секунд</button>
+  <button onclick="startTimer(90)">1:30</button>
+</div>
+
+<h2>5. Отметь, что получилось</h2>
+<div class="card" id="questions"></div>
+
+<div id="timer"><b id="left">0:00</b>
+  <button class="secondary" onclick="addTime(-15)">−15</button>
+  <button class="secondary" onclick="addTime(15)">+15</button>
+  <button class="secondary" onclick="stopTimer()">✕</button>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
+const headers = { 'Content-Type': 'application/json', 'X-Init-Data': tg.initData };
+const post = (url, body) => fetch(url, { method: 'POST', headers, body: JSON.stringify(body || {}) })
+  .then(r => r.json()).catch(e => ({ error: String(e) }));
+const logEvent = (kind, data) => post('/api/event', { kind, data: data || {} });
+
+document.getElementById('who').textContent =
+  `${tg.initDataUnsafe?.user?.first_name || 'без имени'} · ${tg.platform} · Bot API ${tg.version}`;
+
+function renderTheme() {
+  document.getElementById('scheme').textContent = `Тема: ${tg.colorScheme === 'dark' ? 'тёмная' : 'светлая'}`;
+  document.getElementById('swatches').innerHTML = Object.entries(tg.themeParams)
+    .map(([k, v]) => `<div class="sw"><i style="background:${v}"></i>${k}</div>`).join('');
+}
+renderTheme();
+tg.onEvent('themeChanged', () => { renderTheme(); logEvent('theme_changed', { scheme: tg.colorScheme }); });
+
+function hap(type, style) {
+  if (type === 'impact') tg.HapticFeedback.impactOccurred(style);
+  else tg.HapticFeedback.notificationOccurred(style);
+}
+
+let backShown = false;
+function toggleBack() {
+  backShown = !backShown;
+  backShown ? tg.BackButton.show() : tg.BackButton.hide();
+}
+tg.BackButton.onClick(() => { hap('impact', 'light'); logEvent('back_pressed'); toggleBack(); });
+
+const screenInfo = msg => document.getElementById('screen').textContent = msg;
+function fullscreen() {
+  if (tg.isVersionAtLeast('8.0')) { tg.requestFullscreen(); screenInfo('Запрошен полный экран'); }
+  else screenInfo('Полный экран не поддерживается этой версией Telegram');
+}
+if (tg.isVersionAtLeast('7.7')) tg.disableVerticalSwipes();
+async function wakeLock() {
+  try { await navigator.wakeLock.request('screen'); screenInfo('Экран не будет гаснуть (пока приложение открыто)'); logEvent('wakelock', { ok: true }); }
+  catch (e) { screenInfo('Не получилось: ' + e.message); logEvent('wakelock', { ok: false, error: e.message }); }
+}
+
+// Таймер: считаем от времени сервера, а не от тиков.
+let endsAt = 0, offset = 0, tick = null, rung = false;
+async function startTimer(seconds) {
+  const r = await post('/api/timer', { seconds, label: `тест ${seconds} с` });
+  if (r.error || !r.ends_at) { screenInfo('Сервер не ответил: ' + JSON.stringify(r)); return; }
+  offset = r.server_now * 1000 - Date.now();
+  endsAt = r.ends_at * 1000; rung = false;
+  document.getElementById('timer').style.display = 'flex';
+  clearInterval(tick); tick = setInterval(render, 250); render();
+  hap('impact', 'light');
+}
+function render() {
+  const left = Math.max(0, Math.round((endsAt - (Date.now() + offset)) / 1000));
+  document.getElementById('left').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  if (left === 0 && !rung) { rung = true; hap('notification', 'success'); logEvent('timer_end_in_app', { visible: !document.hidden }); }
+}
+function addTime(s) { endsAt += s * 1000; render(); }
+function stopTimer() { clearInterval(tick); document.getElementById('timer').style.display = 'none'; }
+
+// Что происходит при сворачивании и возврате.
+let hiddenAt = null;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); logEvent('hidden'); }
+  else {
+    const away = hiddenAt ? Math.round((Date.now() - hiddenAt) / 1000) : null;
+    logEvent('visible', { away_seconds: away, timer_left: endsAt ? Math.round((endsAt - Date.now() - offset) / 1000) : null });
+    post('/api/back'); render();
+  }
+});
+['activated', 'deactivated'].forEach(ev => tg.onEvent(ev, () => logEvent('tg_' + ev)));
+
+// Ручные ответы владельца — пишутся в лог на сервере.
+const questions = [
+  ['theme', 'Цвета совпадают с темой Telegram'],
+  ['haptic', 'Вибрацию почувствовал'],
+  ['back', 'Кнопка «Назад» появилась и сработала'],
+  ['fullscreen', 'Полный экран сработал'],
+  ['wakelock', 'Экран не гас, пока приложение открыто'],
+  ['bot_msg', 'Сообщение бота пришло, когда Telegram был свёрнут'],
+  ['bot_screen_off', 'Сообщение пришло при выключенном экране'],
+  ['bot_deleted', 'Сообщение исчезло после возврата'],
+  ['timer_ok', 'После возврата таймер показал верное время'],
+];
+document.getElementById('questions').innerHTML = questions.map(([id, text]) =>
+  `<div class="q" id="q_${id}"><span>${text}</span>
+   <button onclick="answer('${id}', true)">Да</button>
+   <button class="secondary" onclick="answer('${id}', false)">Нет</button></div>`).join('');
+function answer(id, ok) {
+  logEvent('answer', { id, ok });
+  document.getElementById('q_' + id).classList.add('done');
+  hap('impact', 'light');
+}
+logEvent('opened', { platform: tg.platform, version: tg.version, scheme: tg.colorScheme, viewport: tg.viewportHeight });
+</script>
+</body>
+</html>
