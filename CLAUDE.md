@@ -4,7 +4,7 @@
 
 ## Состояние
 
-- ТЗ первой версии готово (`docs/mvp.md`). Этап 0 (проверка Telegram на телефоне) пройден. Следующий — этап 1, каркас; ждёт команды владельца «начинай».
+- ТЗ первой версии готово (`docs/mvp.md`). Этап 0 (проверка Telegram на телефоне) пройден. Этап 1 (каркас) сделан, ждёт проверки на телефоне; следующий — этап 2, библиотека.
 - Платформа: Telegram Mini App, бот @app_trainy_bot. Стек: FastAPI, PostgreSQL, React + TypeScript (подробно `docs/mvp.md`, раздел 16).
 - Владелец: Python-бэкенд разработчик; фронтенд на выбор Claude.
 
@@ -22,7 +22,7 @@
 - cloudflared уже установлен (`/usr/local/bin/cloudflared`): бесплатный туннель, чтобы Telegram открыл приложение с этого компьютера.
 - `sudo` требует пароль: системные программы ставит владелец.
 - Секреты в `.env` в корне (не в git): `BOT_TOKEN`, `WEBAPP_URL` (адрес туннеля), `ALLOWED_TELEGRAM_IDS` (белый список, сейчас только владелец). Значения не выводить в чат, логи и коммиты.
-- `.venv/` в корне: окружение Python для прототипа.
+- `.venv/` в корне: окружение Python (бэкенд и прототип).
 
 ## Структура репозитория
 
@@ -30,7 +30,14 @@
 - `docs/` — вся документация, **не в git** (у владельца копия отдельно).
 - `spikes/platform_check/` — одноразовый прототип этапа 0, не основа приложения.
 - `backend/CLAUDE.md` — архитектура и правила кода бэкенда (на английском, в git). Подгружается сам, когда Claude работает с файлами в `backend/`.
-- Будут: код в `backend/`, `frontend/`, `docker-compose.yml` (этап 1).
+- `backend/`, `frontend/`, `docker-compose.yml`, `scripts/` — приложение.
+
+## Команды
+
+- Запустить всё и открыть для Telegram: `scripts/dev_tunnel.sh` (туннель, адрес в `.env`, `docker compose up -d --build`); `scripts/dev_tunnel.sh stop` закрывает туннель.
+- Бэкенд, из `backend/`: `../.venv/bin/ruff check .`, `../.venv/bin/ruff format --check .`, `../.venv/bin/mypy app alembic scripts tests`, `../.venv/bin/pytest` (нужны база из compose и `backend/.env.test`).
+- Фронтенд, из `frontend/`: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`; типы API: `npm run gen:api`.
+- Приложение на `127.0.0.1:8000`, база на `127.0.0.1:5433` (5432 занят другими проектами владельца).
 
 ## Правила
 
