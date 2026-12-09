@@ -4,8 +4,8 @@
 
 ## Состояние
 
-- ТЗ первой версии готово (`docs/mvp.md`), кода нет.
-- Платформа: Telegram Mini App. Стек: FastAPI, PostgreSQL, React + TypeScript.
+- ТЗ первой версии готово (`docs/mvp.md`). Этап 0 (проверка Telegram на телефоне) пройден. Следующий — этап 1, каркас; ждёт команды владельца «начинай».
+- Платформа: Telegram Mini App, бот @app_trainy_bot. Стек: FastAPI, PostgreSQL, React + TypeScript (подробно `docs/mvp.md`, раздел 16).
 - Владелец: Python-бэкенд разработчик; фронтенд на выбор Claude.
 
 ## Принципы продукта
@@ -18,7 +18,18 @@
 
 ## Окружение
 
-Linux, VS Code с расширением Claude Code, Node установлен.
+- Ubuntu 26.04, VS Code с Claude Code. Python 3.14, Node 22, Docker и Docker Compose (работают без sudo).
+- cloudflared уже установлен (`/usr/local/bin/cloudflared`): бесплатный туннель, чтобы Telegram открыл приложение с этого компьютера.
+- `sudo` требует пароль: системные программы ставит владелец.
+- Секреты в `.env` в корне (не в git): `BOT_TOKEN`, `WEBAPP_URL` (адрес туннеля), `ALLOWED_TELEGRAM_IDS` (белый список, сейчас только владелец). Значения не выводить в чат, логи и коммиты.
+- `.venv/` в корне: окружение Python для прототипа.
+
+## Структура репозитория
+
+- `CLAUDE.md`, `.gitignore` — в git.
+- `docs/` — вся документация, **не в git** (у владельца копия отдельно).
+- `spikes/platform_check/` — одноразовый прототип этапа 0, не основа приложения.
+- Будут: `backend/`, `frontend/`, `docker-compose.yml` (этап 1).
 
 ## Правила
 
