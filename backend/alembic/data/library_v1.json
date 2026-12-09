@@ -1,0 +1,3222 @@
+[
+ {
+  "slug": "bench-press",
+  "name_ru": "Жим штанги лёжа",
+  "name_en": "Barbell Bench Press - Medium Grip",
+  "synonyms": [
+   "Flat Barbell Bench Press",
+   "жим лежа",
+   "bench press"
+  ],
+  "name_key": "жим штанги лежа",
+  "search_text": "жим штанги лежа barbell bench press medium grip flat barbell bench press жим лежа bench press",
+  "equipment": "barbell",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "front_delt"
+  ],
+  "images": [
+   "Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+   "Barbell_Bench_Press_-_Medium_Grip/1.jpg"
+  ],
+  "technique": [
+   "Сведи лопатки и прижми их к скамье, стопы упри в пол",
+   "Опускай штангу к низу груди, локти чуть в стороны от корпуса",
+   "Жми вверх, не отрывая таз от скамьи"
+  ]
+ },
+ {
+  "slug": "incline-bench-press",
+  "name_ru": "Жим штанги на наклонной скамье",
+  "name_en": "Barbell Incline Bench Press - Medium Grip",
+  "synonyms": [
+   "Incline Barbell Bench Press",
+   "жим штанги на наклонной",
+   "incline bb press"
+  ],
+  "name_key": "жим штанги на наклонной скамье",
+  "search_text": "жим штанги на наклонной скамье barbell incline bench press medium grip incline barbell bench press жим штанги на наклонной incline bb press",
+  "equipment": "barbell",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "front_delt",
+   "triceps"
+  ],
+  "images": [
+   "Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg",
+   "Barbell_Incline_Bench_Press_-_Medium_Grip/1.jpg"
+  ],
+  "technique": [
+   "Наклон скамьи 30–45 градусов, лопатки сведены",
+   "Опускай штангу к верху груди",
+   "Жми вверх без отрыва таза"
+  ]
+ },
+ {
+  "slug": "decline-bench-press",
+  "name_ru": "Жим штанги на скамье с обратным наклоном",
+  "name_en": "Decline Barbell Bench Press",
+  "synonyms": [
+   "жим вниз головой",
+   "decline bench press"
+  ],
+  "name_key": "жим штанги на скамье с обратным наклоном",
+  "search_text": "жим штанги на скамье с обратным наклоном decline barbell bench press жим вниз головой decline bench press",
+  "equipment": "barbell",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps"
+  ],
+  "images": [
+   "Decline_Barbell_Bench_Press/0.jpg",
+   "Decline_Barbell_Bench_Press/1.jpg"
+  ],
+  "technique": [
+   "Закрепи ноги в упорах",
+   "Опускай штангу к низу груди",
+   "Жми вверх по ровной траектории"
+  ]
+ },
+ {
+  "slug": "close-grip-bench",
+  "name_ru": "Жим штанги узким хватом",
+  "name_en": "Close-Grip Barbell Bench Press",
+  "synonyms": [
+   "close grip bench press",
+   "узкий жим"
+  ],
+  "name_key": "жим штанги узким хватом",
+  "search_text": "жим штанги узким хватом close grip barbell bench press close grip bench press узкий жим",
+  "equipment": "barbell",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "front_delt"
+  ],
+  "images": [
+   "Close-Grip_Barbell_Bench_Press/0.jpg",
+   "Close-Grip_Barbell_Bench_Press/1.jpg"
+  ],
+  "technique": [
+   "Хват чуть уже плеч, не вплотную",
+   "Локти держи ближе к корпусу",
+   "Опускай к низу груди и жми трицепсом"
+  ]
+ },
+ {
+  "slug": "db-bench-press",
+  "name_ru": "Жим гантелей лёжа",
+  "name_en": "Dumbbell Bench Press",
+  "synonyms": [
+   "Flat Dumbbell Bench Press",
+   "db bench press",
+   "dumbbell bench press"
+  ],
+  "name_key": "жим гантелей лежа",
+  "search_text": "жим гантелей лежа dumbbell bench press flat dumbbell bench press db bench press dumbbell bench press",
+  "equipment": "dumbbell",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "front_delt"
+  ],
+  "images": [
+   "Dumbbell_Bench_Press/0.jpg",
+   "Dumbbell_Bench_Press/1.jpg"
+  ],
+  "technique": [
+   "Лопатки сведены, стопы на полу",
+   "Опускай гантели по бокам груди до комфортной глубины",
+   "Жми вверх и чуть внутрь, не стукая гантели"
+  ]
+ },
+ {
+  "slug": "incline-db-press",
+  "name_ru": "Жим гантелей на наклонной скамье",
+  "name_en": "Incline Dumbbell Press",
+  "synonyms": [
+   "жим гантелей на наклонной",
+   "Incline Dumbbell Bench Press",
+   "incline db press",
+   "incline dumbbell press"
+  ],
+  "name_key": "жим гантелей на наклонной скамье",
+  "search_text": "жим гантелей на наклонной скамье incline dumbbell press жим гантелей на наклонной incline dumbbell bench press incline db press incline dumbbell press",
+  "equipment": "dumbbell",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "front_delt",
+   "triceps"
+  ],
+  "images": [
+   "Incline_Dumbbell_Press/0.jpg",
+   "Incline_Dumbbell_Press/1.jpg"
+  ],
+  "technique": [
+   "Наклон скамьи 30–45 градусов",
+   "Опускай гантели к верху груди, предплечья вертикально",
+   "Жми вверх без рывка"
+  ]
+ },
+ {
+  "slug": "decline-db-press",
+  "name_ru": "Жим гантелей с обратным наклоном",
+  "name_en": "Decline Dumbbell Bench Press",
+  "synonyms": [
+   "decline db press"
+  ],
+  "name_key": "жим гантелей с обратным наклоном",
+  "search_text": "жим гантелей с обратным наклоном decline dumbbell bench press decline db press",
+  "equipment": "dumbbell",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps"
+  ],
+  "images": [
+   "Decline_Dumbbell_Bench_Press/0.jpg",
+   "Decline_Dumbbell_Bench_Press/1.jpg"
+  ],
+  "technique": [
+   "Закрепи ноги в упорах",
+   "Опускай гантели к низу груди",
+   "Жми вверх, контролируя гантели"
+  ]
+ },
+ {
+  "slug": "machine-chest-press",
+  "name_ru": "Жим от груди в тренажёре",
+  "name_en": "Machine Bench Press",
+  "synonyms": [
+   "machine chest press",
+   "жим в тренажере сидя"
+  ],
+  "name_key": "жим от груди в тренажере",
+  "search_text": "жим от груди в тренажере machine bench press machine chest press жим в тренажере сидя",
+  "equipment": "machine",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "front_delt"
+  ],
+  "images": [
+   "Machine_Bench_Press/0.jpg",
+   "Machine_Bench_Press/1.jpg"
+  ],
+  "technique": [
+   "Настрой сиденье: рукояти на уровне середины груди",
+   "Лопатки прижаты к спинке",
+   "Выжимай, не выпрямляя локти с щелчком"
+  ]
+ },
+ {
+  "slug": "hammer-incline-press",
+  "name_ru": "Жим вверх в рычажном тренажёре",
+  "name_en": "Leverage Incline Chest Press",
+  "synonyms": [
+   "Incline Hammer Strength Chest Press",
+   "хаммер на верх груди",
+   "incline chest press machine"
+  ],
+  "name_key": "жим вверх в рычажном тренажере",
+  "search_text": "жим вверх в рычажном тренажере leverage incline chest press incline hammer strength chest press хаммер на верх груди incline chest press machine",
+  "equipment": "machine",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "front_delt",
+   "triceps"
+  ],
+  "images": [
+   "Leverage_Incline_Chest_Press/0.jpg",
+   "Leverage_Incline_Chest_Press/1.jpg"
+  ],
+  "technique": [
+   "Настрой сиденье: рукояти у верха груди",
+   "Прижми лопатки к спинке",
+   "Жми вверх и медленно возвращай"
+  ]
+ },
+ {
+  "slug": "hammer-decline-press",
+  "name_ru": "Жим вниз в рычажном тренажёре",
+  "name_en": "Leverage Decline Chest Press",
+  "synonyms": [
+   "Decline Hammer Strength Chest Press",
+   "хаммер на низ груди"
+  ],
+  "name_key": "жим вниз в рычажном тренажере",
+  "search_text": "жим вниз в рычажном тренажере leverage decline chest press decline hammer strength chest press хаммер на низ груди",
+  "equipment": "machine",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps"
+  ],
+  "images": [
+   "Leverage_Decline_Chest_Press/0.jpg",
+   "Leverage_Decline_Chest_Press/1.jpg"
+  ],
+  "technique": [
+   "Настрой сиденье: рукояти у низа груди",
+   "Плечи не поднимай",
+   "Жми вперёд-вниз и медленно возвращай"
+  ]
+ },
+ {
+  "slug": "smith-bench-press",
+  "name_ru": "Жим лёжа в Смите",
+  "name_en": "Smith Machine Bench Press",
+  "synonyms": [
+   "smith bench press"
+  ],
+  "name_key": "жим лежа в смите",
+  "search_text": "жим лежа в смите smith machine bench press smith bench press",
+  "equipment": "smith",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "front_delt"
+  ],
+  "images": [
+   "Smith_Machine_Bench_Press/0.jpg",
+   "Smith_Machine_Bench_Press/1.jpg"
+  ],
+  "technique": [
+   "Поставь скамью так, чтобы гриф шёл к низу груди",
+   "Лопатки сведены",
+   "Сними фиксаторы поворотом кистей и жми"
+  ]
+ },
+ {
+  "slug": "smith-incline-press",
+  "name_ru": "Жим на наклонной в Смите",
+  "name_en": "Smith Machine Incline Bench Press",
+  "synonyms": [
+   "smith incline press"
+  ],
+  "name_key": "жим на наклонной в смите",
+  "search_text": "жим на наклонной в смите smith machine incline bench press smith incline press",
+  "equipment": "smith",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "front_delt",
+   "triceps"
+  ],
+  "images": [
+   "Smith_Machine_Incline_Bench_Press/0.jpg",
+   "Smith_Machine_Incline_Bench_Press/1.jpg"
+  ],
+  "technique": [
+   "Гриф должен идти к верху груди",
+   "Лопатки прижаты",
+   "Опускай медленно, жми без рывка"
+  ]
+ },
+ {
+  "slug": "dips-chest",
+  "name_ru": "Отжимания на брусьях с наклоном (грудь)",
+  "name_en": "Dips - Chest Version",
+  "synonyms": [
+   "chest dips",
+   "брусья на грудь"
+  ],
+  "name_key": "отжимания на брусьях с наклоном грудь",
+  "search_text": "отжимания на брусьях с наклоном грудь dips chest version chest dips брусья на грудь",
+  "equipment": "bodyweight",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "front_delt"
+  ],
+  "images": [
+   "Dips_-_Chest_Version/0.jpg",
+   "Dips_-_Chest_Version/1.jpg"
+  ],
+  "technique": [
+   "Наклони корпус вперёд, локти чуть в стороны",
+   "Опускайся до комфортной глубины",
+   "Выжимай себя вверх без раскачки"
+  ]
+ },
+ {
+  "slug": "push-ups",
+  "name_ru": "Отжимания от пола",
+  "name_en": "Pushups",
+  "synonyms": [
+   "push ups",
+   "pushups"
+  ],
+  "name_key": "отжимания от пола",
+  "search_text": "отжимания от пола pushups push ups pushups",
+  "equipment": "bodyweight",
+  "movement_type": "horizontal_press",
+  "is_compound": true,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "front_delt",
+   "abs"
+  ],
+  "images": [
+   "Pushups/0.jpg",
+   "Pushups/1.jpg"
+  ],
+  "technique": [
+   "Тело прямой линией, живот напряжён",
+   "Опускай грудь почти до пола",
+   "Локти под углом около 45 градусов к корпусу"
+  ]
+ },
+ {
+  "slug": "db-fly",
+  "name_ru": "Разведение гантелей лёжа",
+  "name_en": "Dumbbell Flyes",
+  "synonyms": [
+   "dumbbell flyes",
+   "разводка"
+  ],
+  "name_key": "разведение гантелей лежа",
+  "search_text": "разведение гантелей лежа dumbbell flyes dumbbell flyes разводка",
+  "equipment": "dumbbell",
+  "movement_type": "fly",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "front_delt"
+  ],
+  "images": [
+   "Dumbbell_Flyes/0.jpg",
+   "Dumbbell_Flyes/1.jpg"
+  ],
+  "technique": [
+   "Локти чуть согнуты и не меняют угол",
+   "Разводи до растяжения груди без боли",
+   "Своди гантели по дуге"
+  ]
+ },
+ {
+  "slug": "incline-db-fly",
+  "name_ru": "Разведение гантелей на наклонной",
+  "name_en": "Incline Dumbbell Flyes",
+  "synonyms": [
+   "incline dumbbell flyes"
+  ],
+  "name_key": "разведение гантелей на наклонной",
+  "search_text": "разведение гантелей на наклонной incline dumbbell flyes incline dumbbell flyes",
+  "equipment": "dumbbell",
+  "movement_type": "fly",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "front_delt"
+  ],
+  "images": [
+   "Incline_Dumbbell_Flyes/0.jpg",
+   "Incline_Dumbbell_Flyes/1.jpg"
+  ],
+  "technique": [
+   "Наклон скамьи около 30 градусов",
+   "Локти чуть согнуты",
+   "Своди гантели над верхом груди"
+  ]
+ },
+ {
+  "slug": "pec-deck",
+  "name_ru": "Сведение рук в тренажёре (бабочка)",
+  "name_en": "Butterfly",
+  "synonyms": [
+   "Seated Machine Fly",
+   "бабочка",
+   "pec deck",
+   "machine fly"
+  ],
+  "name_key": "сведение рук в тренажере бабочка",
+  "search_text": "сведение рук в тренажере бабочка butterfly seated machine fly бабочка pec deck machine fly",
+  "equipment": "machine",
+  "movement_type": "fly",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "front_delt"
+  ],
+  "images": [
+   "Butterfly/0.jpg",
+   "Butterfly/1.jpg"
+  ],
+  "technique": [
+   "Настрой сиденье: рукояти на уровне груди",
+   "Лопатки прижаты, локти чуть согнуты",
+   "Своди руки грудью и медленно возвращай"
+  ]
+ },
+ {
+  "slug": "cable-crossover",
+  "name_ru": "Сведение рук в кроссовере",
+  "name_en": "Cable Crossover",
+  "synonyms": [
+   "Cable Crossover",
+   "кроссовер"
+  ],
+  "name_key": "сведение рук в кроссовере",
+  "search_text": "сведение рук в кроссовере cable crossover cable crossover кроссовер",
+  "equipment": "cable",
+  "movement_type": "fly",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "front_delt"
+  ],
+  "images": [
+   "Cable_Crossover/0.jpg",
+   "Cable_Crossover/1.jpg"
+  ],
+  "technique": [
+   "Шаг вперёд, корпус слегка наклонён",
+   "Своди руки по дуге перед собой",
+   "Не разводи дальше комфортного"
+  ]
+ },
+ {
+  "slug": "pull-ups",
+  "name_ru": "Подтягивания",
+  "name_en": "Pullups",
+  "synonyms": [
+   "Pull-ups with weight",
+   "подтягивания с весом",
+   "pull ups",
+   "pullups"
+  ],
+  "name_key": "подтягивания",
+  "search_text": "подтягивания pullups pull ups with weight подтягивания с весом pull ups pullups",
+  "equipment": "bodyweight",
+  "movement_type": "vertical_pull",
+  "is_compound": true,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back"
+  ],
+  "images": [
+   "Pullups/0.jpg",
+   "Pullups/1.jpg"
+  ],
+  "technique": [
+   "Начинай из виса, плечи опусти вниз",
+   "Тяни локти к бокам, грудь к перекладине",
+   "Опускайся подконтрольно"
+  ]
+ },
+ {
+  "slug": "chin-ups",
+  "name_ru": "Подтягивания обратным хватом",
+  "name_en": "Chin-Up",
+  "synonyms": [
+   "chin ups"
+  ],
+  "name_key": "подтягивания обратным хватом",
+  "search_text": "подтягивания обратным хватом chin up chin ups",
+  "equipment": "bodyweight",
+  "movement_type": "vertical_pull",
+  "is_compound": true,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back"
+  ],
+  "images": [
+   "Chin-Up/0.jpg",
+   "Chin-Up/1.jpg"
+  ],
+  "technique": [
+   "Хват ладонями к себе на ширине плеч",
+   "Тяни локти вниз к корпусу",
+   "Не раскачивайся"
+  ]
+ },
+ {
+  "slug": "assisted-pull-ups",
+  "name_ru": "Подтягивания в гравитроне",
+  "name_en": "Assisted Pull-Up",
+  "synonyms": [
+   "assisted pull ups",
+   "гравитрон"
+  ],
+  "name_key": "подтягивания в гравитроне",
+  "search_text": "подтягивания в гравитроне assisted pull up assisted pull ups гравитрон",
+  "equipment": "machine",
+  "movement_type": "vertical_pull",
+  "is_compound": true,
+  "weight_type": "assisted",
+  "step": "5",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back"
+  ],
+  "images": [],
+  "technique": [
+   "Выбери помощь, с которой делаешь чистые повторы",
+   "Тяни локти вниз, грудь вперёд",
+   "Опускайся медленно"
+  ]
+ },
+ {
+  "slug": "lat-pulldown",
+  "name_ru": "Тяга верхнего блока",
+  "name_en": "Wide-Grip Lat Pulldown",
+  "synonyms": [
+   "Lat Pulldown",
+   "вертикальная тяга",
+   "тяга верхнего блока к груди"
+  ],
+  "name_key": "тяга верхнего блока",
+  "search_text": "тяга верхнего блока wide grip lat pulldown lat pulldown вертикальная тяга тяга верхнего блока к груди",
+  "equipment": "cable",
+  "movement_type": "vertical_pull",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back"
+  ],
+  "images": [
+   "Wide-Grip_Lat_Pulldown/0.jpg",
+   "Wide-Grip_Lat_Pulldown/1.jpg"
+  ],
+  "technique": [
+   "Зафиксируй бёдра под валиком",
+   "Тяни гриф к верху груди, локти вниз",
+   "Не отклоняйся сильно назад"
+  ]
+ },
+ {
+  "slug": "close-pulldown",
+  "name_ru": "Тяга верхнего блока узким хватом",
+  "name_en": "V-Bar Pulldown",
+  "synonyms": [
+   "v bar pulldown",
+   "close grip pulldown"
+  ],
+  "name_key": "тяга верхнего блока узким хватом",
+  "search_text": "тяга верхнего блока узким хватом v bar pulldown v bar pulldown close grip pulldown",
+  "equipment": "cable",
+  "movement_type": "vertical_pull",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back"
+  ],
+  "images": [
+   "V-Bar_Pulldown/0.jpg",
+   "V-Bar_Pulldown/1.jpg"
+  ],
+  "technique": [
+   "Грудь чуть вперёд",
+   "Тяни рукоять к верху груди",
+   "Возвращай до полного растяжения"
+  ]
+ },
+ {
+  "slug": "machine-pulldown",
+  "name_ru": "Тяга верхнего блока в тренажёре",
+  "name_en": "Lat Pulldown Machine",
+  "synonyms": [
+   "Late Pulldown Machine",
+   "Lat Pulldown Machine",
+   "вертикальная тяга в тренажере"
+  ],
+  "name_key": "тяга верхнего блока в тренажере",
+  "search_text": "тяга верхнего блока в тренажере lat pulldown machine late pulldown machine lat pulldown machine вертикальная тяга в тренажере",
+  "equipment": "machine",
+  "movement_type": "vertical_pull",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back"
+  ],
+  "images": [
+   "Leverage_High_Row/0.jpg",
+   "Leverage_High_Row/1.jpg"
+  ],
+  "technique": [
+   "Настрой сиденье и упор для бёдер",
+   "Тяни локти вниз к корпусу",
+   "Возвращай рукояти подконтрольно"
+  ]
+ },
+ {
+  "slug": "straight-arm-pulldown",
+  "name_ru": "Тяга прямыми руками на блоке",
+  "name_en": "Straight-Arm Pulldown",
+  "synonyms": [
+   "straight arm pulldown",
+   "пуловер на блоке"
+  ],
+  "name_key": "тяга прямыми руками на блоке",
+  "search_text": "тяга прямыми руками на блоке straight arm pulldown straight arm pulldown пуловер на блоке",
+  "equipment": "cable",
+  "movement_type": "vertical_pull",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "triceps"
+  ],
+  "images": [
+   "Straight-Arm_Pulldown/0.jpg",
+   "Straight-Arm_Pulldown/1.jpg"
+  ],
+  "technique": [
+   "Руки почти прямые, корпус чуть наклонён",
+   "Тяни гриф по дуге к бёдрам",
+   "Плечи не поднимай"
+  ]
+ },
+ {
+  "slug": "db-pullover",
+  "name_ru": "Пуловер с гантелью",
+  "name_en": "Bent-Arm Dumbbell Pullover",
+  "synonyms": [
+   "dumbbell pullover"
+  ],
+  "name_key": "пуловер с гантелью",
+  "search_text": "пуловер с гантелью bent arm dumbbell pullover dumbbell pullover",
+  "equipment": "dumbbell",
+  "movement_type": "vertical_pull",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "chest"
+  ],
+  "images": [
+   "Bent-Arm_Dumbbell_Pullover/0.jpg",
+   "Bent-Arm_Dumbbell_Pullover/1.jpg"
+  ],
+  "technique": [
+   "Держи гантель двумя руками над грудью",
+   "Опускай за голову до комфортного растяжения",
+   "Поясницу не прогибай сильно"
+  ]
+ },
+ {
+  "slug": "barbell-row",
+  "name_ru": "Тяга штанги в наклоне",
+  "name_en": "Bent Over Barbell Row",
+  "synonyms": [
+   "barbell row",
+   "bent over row"
+  ],
+  "name_key": "тяга штанги в наклоне",
+  "search_text": "тяга штанги в наклоне bent over barbell row barbell row bent over row",
+  "equipment": "barbell",
+  "movement_type": "horizontal_pull",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "lats",
+   "biceps",
+   "rear_delt"
+  ],
+  "images": [
+   "Bent_Over_Barbell_Row/0.jpg",
+   "Bent_Over_Barbell_Row/1.jpg"
+  ],
+  "technique": [
+   "Спина прямая, наклон около 45 градусов",
+   "Тяни штангу к низу живота",
+   "Не помогай рывком корпуса"
+  ]
+ },
+ {
+  "slug": "pendlay-row",
+  "name_ru": "Тяга штанги Пендлея",
+  "name_en": "Pendlay Row",
+  "synonyms": [
+   "Pendlay Row",
+   "тяга пендли"
+  ],
+  "name_key": "тяга штанги пендлея",
+  "search_text": "тяга штанги пендлея pendlay row pendlay row тяга пендли",
+  "equipment": "barbell",
+  "movement_type": "horizontal_pull",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "lats",
+   "biceps",
+   "rear_delt"
+  ],
+  "images": [
+   "Bent_Over_Barbell_Row/0.jpg",
+   "Bent_Over_Barbell_Row/1.jpg"
+  ],
+  "technique": [
+   "Корпус почти параллелен полу",
+   "Каждый повтор начинай с пола",
+   "Тяни быстро к груди, опускай подконтрольно"
+  ]
+ },
+ {
+  "slug": "tbar-row",
+  "name_ru": "Тяга Т-грифа",
+  "name_en": "T-Bar Row with Handle",
+  "synonyms": [
+   "t-bar row"
+  ],
+  "name_key": "тяга т грифа",
+  "search_text": "тяга т грифа t bar row with handle t bar row",
+  "equipment": "barbell",
+  "movement_type": "horizontal_pull",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "lats",
+   "biceps"
+  ],
+  "images": [
+   "T-Bar_Row_with_Handle/0.jpg",
+   "T-Bar_Row_with_Handle/1.jpg"
+  ],
+  "technique": [
+   "Спина прямая, колени чуть согнуты",
+   "Тяни рукоять к животу",
+   "Своди лопатки в верхней точке"
+  ]
+ },
+ {
+  "slug": "db-row",
+  "name_ru": "Тяга гантели одной рукой",
+  "name_en": "One-Arm Dumbbell Row",
+  "synonyms": [
+   "Dumbbell Row",
+   "one arm dumbbell row",
+   "тяга гантели в наклоне"
+  ],
+  "name_key": "тяга гантели одной рукой",
+  "search_text": "тяга гантели одной рукой one arm dumbbell row dumbbell row one arm dumbbell row тяга гантели в наклоне",
+  "equipment": "dumbbell",
+  "movement_type": "horizontal_pull",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "upper_back",
+   "biceps",
+   "rear_delt"
+  ],
+  "images": [
+   "One-Arm_Dumbbell_Row/0.jpg",
+   "One-Arm_Dumbbell_Row/1.jpg"
+  ],
+  "technique": [
+   "Обопрись коленом и рукой о скамью",
+   "Тяни локоть назад к бедру",
+   "Корпус не разворачивай"
+  ]
+ },
+ {
+  "slug": "incline-db-row",
+  "name_ru": "Тяга гантелей лёжа на наклонной",
+  "name_en": "Dumbbell Incline Row",
+  "synonyms": [
+   "incline dumbbell row",
+   "chest supported row"
+  ],
+  "name_key": "тяга гантелей лежа на наклонной",
+  "search_text": "тяга гантелей лежа на наклонной dumbbell incline row incline dumbbell row chest supported row",
+  "equipment": "dumbbell",
+  "movement_type": "horizontal_pull",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "lats",
+   "biceps",
+   "rear_delt"
+  ],
+  "images": [
+   "Dumbbell_Incline_Row/0.jpg",
+   "Dumbbell_Incline_Row/1.jpg"
+  ],
+  "technique": [
+   "Грудь прижата к скамье",
+   "Тяни локти назад и своди лопатки",
+   "Опускай гантели до конца"
+  ]
+ },
+ {
+  "slug": "smith-row",
+  "name_ru": "Тяга в наклоне в Смите",
+  "name_en": "Smith Machine Bent Over Row",
+  "synonyms": [
+   "Smith Row",
+   "smith machine row"
+  ],
+  "name_key": "тяга в наклоне в смите",
+  "search_text": "тяга в наклоне в смите smith machine bent over row smith row smith machine row",
+  "equipment": "smith",
+  "movement_type": "horizontal_pull",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "lats",
+   "biceps",
+   "rear_delt"
+  ],
+  "images": [
+   "Smith_Machine_Bent_Over_Row/0.jpg",
+   "Smith_Machine_Bent_Over_Row/1.jpg"
+  ],
+  "technique": [
+   "Наклон с прямой спиной",
+   "Тяни гриф к низу живота",
+   "Не дёргай корпусом"
+  ]
+ },
+ {
+  "slug": "cable-row",
+  "name_ru": "Горизонтальная тяга блока",
+  "name_en": "Seated Cable Rows",
+  "synonyms": [
+   "Seated Cable Row",
+   "тяга нижнего блока сидя"
+  ],
+  "name_key": "горизонтальная тяга блока",
+  "search_text": "горизонтальная тяга блока seated cable rows seated cable row тяга нижнего блока сидя",
+  "equipment": "cable",
+  "movement_type": "horizontal_pull",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "lats",
+   "biceps"
+  ],
+  "images": [
+   "Seated_Cable_Rows/0.jpg",
+   "Seated_Cable_Rows/1.jpg"
+  ],
+  "technique": [
+   "Колени чуть согнуты, спина прямая",
+   "Тяни рукоять к животу, сводя лопатки",
+   "Возвращай без сильного наклона вперёд"
+  ]
+ },
+ {
+  "slug": "hammer-row",
+  "name_ru": "Рычажная тяга в тренажёре",
+  "name_en": "Leverage Iso Row",
+  "synonyms": [
+   "Hammer Strength Row",
+   "хаммер на спину",
+   "тяга в хаммере"
+  ],
+  "name_key": "рычажная тяга в тренажере",
+  "search_text": "рычажная тяга в тренажере leverage iso row hammer strength row хаммер на спину тяга в хаммере",
+  "equipment": "machine",
+  "movement_type": "horizontal_pull",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "lats",
+   "biceps",
+   "rear_delt"
+  ],
+  "images": [
+   "Leverage_Iso_Row/0.jpg",
+   "Leverage_Iso_Row/1.jpg"
+  ],
+  "technique": [
+   "Грудь прижата к упору",
+   "Тяни локти назад вдоль корпуса",
+   "Возвращай до растяжения спины"
+  ]
+ },
+ {
+  "slug": "inverted-row",
+  "name_ru": "Горизонтальные подтягивания",
+  "name_en": "Inverted Row",
+  "synonyms": [
+   "inverted row",
+   "австралийские подтягивания"
+  ],
+  "name_key": "горизонтальные подтягивания",
+  "search_text": "горизонтальные подтягивания inverted row inverted row австралийские подтягивания",
+  "equipment": "bodyweight",
+  "movement_type": "horizontal_pull",
+  "is_compound": true,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "lats",
+   "biceps"
+  ],
+  "images": [
+   "Inverted_Row/0.jpg",
+   "Inverted_Row/1.jpg"
+  ],
+  "technique": [
+   "Тело прямой линией под перекладиной",
+   "Тяни грудь к грифу",
+   "Опускайся до прямых рук"
+  ]
+ },
+ {
+  "slug": "face-pull",
+  "name_ru": "Тяга каната к лицу",
+  "name_en": "Face Pull",
+  "synonyms": [
+   "face pull",
+   "тяга к лицу"
+  ],
+  "name_key": "тяга каната к лицу",
+  "search_text": "тяга каната к лицу face pull face pull тяга к лицу",
+  "equipment": "cable",
+  "movement_type": "horizontal_pull",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "rear_delt"
+  ],
+  "secondary_muscles": [
+   "upper_back"
+  ],
+  "images": [
+   "Face_Pull/0.jpg",
+   "Face_Pull/1.jpg"
+  ],
+  "technique": [
+   "Блок на уровне лица",
+   "Тяни канат к лбу, локти в стороны",
+   "Разворачивай кисти назад в конце"
+  ]
+ },
+ {
+  "slug": "barbell-shrug",
+  "name_ru": "Шраги со штангой",
+  "name_en": "Barbell Shrug",
+  "synonyms": [
+   "barbell shrug",
+   "шраги"
+  ],
+  "name_key": "шраги со штангой",
+  "search_text": "шраги со штангой barbell shrug barbell shrug шраги",
+  "equipment": "barbell",
+  "movement_type": "other",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Barbell_Shrug/0.jpg",
+   "Barbell_Shrug/1.jpg"
+  ],
+  "technique": [
+   "Руки прямые",
+   "Поднимай плечи вертикально вверх",
+   "Не вращай плечами"
+  ]
+ },
+ {
+  "slug": "db-shrug",
+  "name_ru": "Шраги с гантелями",
+  "name_en": "Dumbbell Shrug",
+  "synonyms": [
+   "dumbbell shrug"
+  ],
+  "name_key": "шраги с гантелями",
+  "search_text": "шраги с гантелями dumbbell shrug dumbbell shrug",
+  "equipment": "dumbbell",
+  "movement_type": "other",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Dumbbell_Shrug/0.jpg",
+   "Dumbbell_Shrug/1.jpg"
+  ],
+  "technique": [
+   "Гантели по бокам, руки прямые",
+   "Тяни плечи к ушам",
+   "Опускай до конца"
+  ]
+ },
+ {
+  "slug": "ohp",
+  "name_ru": "Жим штанги стоя",
+  "name_en": "Standing Military Press",
+  "synonyms": [
+   "overhead press",
+   "армейский жим",
+   "military press"
+  ],
+  "name_key": "жим штанги стоя",
+  "search_text": "жим штанги стоя standing military press overhead press армейский жим military press",
+  "equipment": "barbell",
+  "movement_type": "vertical_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "front_delt"
+  ],
+  "secondary_muscles": [
+   "side_delt",
+   "triceps",
+   "abs"
+  ],
+  "images": [
+   "Standing_Military_Press/0.jpg",
+   "Standing_Military_Press/1.jpg"
+  ],
+  "technique": [
+   "Напряги живот и ягодицы",
+   "Жми штангу вверх по прямой, убирая голову",
+   "Не прогибай поясницу"
+  ]
+ },
+ {
+  "slug": "seated-bb-press",
+  "name_ru": "Жим штанги сидя",
+  "name_en": "Seated Barbell Military Press",
+  "synonyms": [
+   "seated barbell press"
+  ],
+  "name_key": "жим штанги сидя",
+  "search_text": "жим штанги сидя seated barbell military press seated barbell press",
+  "equipment": "barbell",
+  "movement_type": "vertical_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "front_delt"
+  ],
+  "secondary_muscles": [
+   "side_delt",
+   "triceps"
+  ],
+  "images": [
+   "Seated_Barbell_Military_Press/0.jpg",
+   "Seated_Barbell_Military_Press/1.jpg"
+  ],
+  "technique": [
+   "Спина прижата к спинке",
+   "Опускай штангу до уровня подбородка",
+   "Жми вверх без прогиба"
+  ]
+ },
+ {
+  "slug": "db-shoulder-press",
+  "name_ru": "Жим гантелей сидя",
+  "name_en": "Seated Dumbbell Press",
+  "synonyms": [
+   "Seated Dumbbell Press",
+   "жим гантелей на плечи",
+   "shoulder press"
+  ],
+  "name_key": "жим гантелей сидя",
+  "search_text": "жим гантелей сидя seated dumbbell press seated dumbbell press жим гантелей на плечи shoulder press",
+  "equipment": "dumbbell",
+  "movement_type": "vertical_press",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "front_delt"
+  ],
+  "secondary_muscles": [
+   "side_delt",
+   "triceps"
+  ],
+  "images": [
+   "Seated_Dumbbell_Press/0.jpg",
+   "Seated_Dumbbell_Press/1.jpg"
+  ],
+  "technique": [
+   "Спина прижата, наклон спинки почти вертикальный",
+   "Опускай гантели до уровня ушей",
+   "Жми вверх, не стукая гантели"
+  ]
+ },
+ {
+  "slug": "arnold-press",
+  "name_ru": "Жим Арнольда",
+  "name_en": "Arnold Dumbbell Press",
+  "synonyms": [
+   "arnold press"
+  ],
+  "name_key": "жим арнольда",
+  "search_text": "жим арнольда arnold dumbbell press arnold press",
+  "equipment": "dumbbell",
+  "movement_type": "vertical_press",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "front_delt"
+  ],
+  "secondary_muscles": [
+   "side_delt",
+   "triceps"
+  ],
+  "images": [
+   "Arnold_Dumbbell_Press/0.jpg",
+   "Arnold_Dumbbell_Press/1.jpg"
+  ],
+  "technique": [
+   "Начинай с ладонями к себе",
+   "Разворачивай кисти во время жима",
+   "Опускай тем же путём"
+  ]
+ },
+ {
+  "slug": "machine-shoulder-press",
+  "name_ru": "Жим на плечи в тренажёре",
+  "name_en": "Machine Shoulder (Military) Press",
+  "synonyms": [
+   "Overhead Press Machine",
+   "machine shoulder press"
+  ],
+  "name_key": "жим на плечи в тренажере",
+  "search_text": "жим на плечи в тренажере machine shoulder military press overhead press machine machine shoulder press",
+  "equipment": "machine",
+  "movement_type": "vertical_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "front_delt"
+  ],
+  "secondary_muscles": [
+   "side_delt",
+   "triceps"
+  ],
+  "images": [
+   "Machine_Shoulder_Military_Press/0.jpg",
+   "Machine_Shoulder_Military_Press/1.jpg"
+  ],
+  "technique": [
+   "Настрой сиденье: рукояти на уровне плеч",
+   "Спина прижата",
+   "Жми вверх без щелчка в локтях"
+  ]
+ },
+ {
+  "slug": "smith-shoulder-press",
+  "name_ru": "Жим сидя в Смите",
+  "name_en": "Smith Machine Overhead Shoulder Press",
+  "synonyms": [
+   "Smith Machine Overhead Press",
+   "жим в смите на плечи"
+  ],
+  "name_key": "жим сидя в смите",
+  "search_text": "жим сидя в смите smith machine overhead shoulder press smith machine overhead press жим в смите на плечи",
+  "equipment": "smith",
+  "movement_type": "vertical_press",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "front_delt"
+  ],
+  "secondary_muscles": [
+   "side_delt",
+   "triceps"
+  ],
+  "images": [
+   "Smith_Machine_Overhead_Shoulder_Press/0.jpg",
+   "Smith_Machine_Overhead_Shoulder_Press/1.jpg"
+  ],
+  "technique": [
+   "Поставь скамью так, чтобы гриф шёл перед лицом",
+   "Опускай до уровня подбородка",
+   "Жми вверх без прогиба"
+  ]
+ },
+ {
+  "slug": "upright-row",
+  "name_ru": "Тяга штанги к подбородку",
+  "name_en": "Upright Barbell Row",
+  "synonyms": [
+   "upright row"
+  ],
+  "name_key": "тяга штанги к подбородку",
+  "search_text": "тяга штанги к подбородку upright barbell row upright row",
+  "equipment": "barbell",
+  "movement_type": "raise",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "side_delt"
+  ],
+  "secondary_muscles": [
+   "upper_back",
+   "biceps"
+  ],
+  "images": [
+   "Upright_Barbell_Row/0.jpg",
+   "Upright_Barbell_Row/1.jpg"
+  ],
+  "technique": [
+   "Хват чуть уже плеч или шире",
+   "Веди локти вверх до уровня плеч, не выше",
+   "При дискомфорте замени упражнение"
+  ]
+ },
+ {
+  "slug": "db-lateral-raise",
+  "name_ru": "Махи гантелями в стороны",
+  "name_en": "Side Lateral Raise",
+  "synonyms": [
+   "Lateral Dumbbell Raise",
+   "lateral raise",
+   "разведение гантелей в стороны"
+  ],
+  "name_key": "махи гантелями в стороны",
+  "search_text": "махи гантелями в стороны side lateral raise lateral dumbbell raise lateral raise разведение гантелей в стороны",
+  "equipment": "dumbbell",
+  "movement_type": "raise",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "side_delt"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Side_Lateral_Raise/0.jpg",
+   "Side_Lateral_Raise/1.jpg"
+  ],
+  "technique": [
+   "Локти чуть согнуты",
+   "Поднимай до уровня плеч, ведя локтем",
+   "Опускай медленно, без раскачки"
+  ]
+ },
+ {
+  "slug": "cable-lateral-raise",
+  "name_ru": "Махи в сторону на блоке",
+  "name_en": "Cable Seated Lateral Raise",
+  "synonyms": [
+   "cable lateral raise"
+  ],
+  "name_key": "махи в сторону на блоке",
+  "search_text": "махи в сторону на блоке cable seated lateral raise cable lateral raise",
+  "equipment": "cable",
+  "movement_type": "raise",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "side_delt"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Cable_Seated_Lateral_Raise/0.jpg",
+   "Cable_Seated_Lateral_Raise/1.jpg"
+  ],
+  "technique": [
+   "Блок внизу, трос перед собой или за спиной",
+   "Поднимай руку до уровня плеча",
+   "Корпус не раскачивай"
+  ]
+ },
+ {
+  "slug": "machine-lateral-raise",
+  "name_ru": "Махи в стороны в тренажёре",
+  "name_en": "Machine Lateral Raise",
+  "synonyms": [
+   "Lateral Machine Raise",
+   "machine lateral raise"
+  ],
+  "name_key": "махи в стороны в тренажере",
+  "search_text": "махи в стороны в тренажере machine lateral raise lateral machine raise machine lateral raise",
+  "equipment": "machine",
+  "movement_type": "raise",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "side_delt"
+  ],
+  "secondary_muscles": [],
+  "images": [],
+  "technique": [
+   "Настрой сиденье: ось тренажёра у плеча",
+   "Поднимай локти до уровня плеч",
+   "Опускай медленно"
+  ]
+ },
+ {
+  "slug": "front-db-raise",
+  "name_ru": "Подъём гантелей перед собой",
+  "name_en": "Front Dumbbell Raise",
+  "synonyms": [
+   "Front Dumbbell Raise",
+   "махи перед собой"
+  ],
+  "name_key": "подъем гантелей перед собой",
+  "search_text": "подъем гантелей перед собой front dumbbell raise front dumbbell raise махи перед собой",
+  "equipment": "dumbbell",
+  "movement_type": "raise",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "front_delt"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Front_Dumbbell_Raise/0.jpg",
+   "Front_Dumbbell_Raise/1.jpg"
+  ],
+  "technique": [
+   "Руки почти прямые",
+   "Поднимай до уровня плеч",
+   "Не отклоняйся назад"
+  ]
+ },
+ {
+  "slug": "rear-db-raise",
+  "name_ru": "Разведение гантелей в наклоне",
+  "name_en": "Seated Bent-Over Rear Delt Raise",
+  "synonyms": [
+   "Rear Delt Dumbbell Raise",
+   "махи в наклоне",
+   "rear delt fly"
+  ],
+  "name_key": "разведение гантелей в наклоне",
+  "search_text": "разведение гантелей в наклоне seated bent over rear delt raise rear delt dumbbell raise махи в наклоне rear delt fly",
+  "equipment": "dumbbell",
+  "movement_type": "raise",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "rear_delt"
+  ],
+  "secondary_muscles": [
+   "upper_back"
+  ],
+  "images": [
+   "Seated_Bent-Over_Rear_Delt_Raise/0.jpg",
+   "Seated_Bent-Over_Rear_Delt_Raise/1.jpg"
+  ],
+  "technique": [
+   "Наклонись вперёд с прямой спиной",
+   "Разводи локти в стороны",
+   "Не поднимай корпус вместе с руками"
+  ]
+ },
+ {
+  "slug": "rear-machine-fly",
+  "name_ru": "Обратная бабочка",
+  "name_en": "Reverse Machine Flyes",
+  "synonyms": [
+   "Rear Delt Machine Fly",
+   "reverse pec deck",
+   "задняя дельта в тренажере"
+  ],
+  "name_key": "обратная бабочка",
+  "search_text": "обратная бабочка reverse machine flyes rear delt machine fly reverse pec deck задняя дельта в тренажере",
+  "equipment": "machine",
+  "movement_type": "raise",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "rear_delt"
+  ],
+  "secondary_muscles": [
+   "upper_back"
+  ],
+  "images": [
+   "Reverse_Machine_Flyes/0.jpg",
+   "Reverse_Machine_Flyes/1.jpg"
+  ],
+  "technique": [
+   "Сядь лицом к спинке",
+   "Разводи руки в стороны на уровне плеч",
+   "Не сводя лопатки слишком сильно, работай задней дельтой"
+  ]
+ },
+ {
+  "slug": "barbell-curl",
+  "name_ru": "Подъём штанги на бицепс",
+  "name_en": "Barbell Curl",
+  "synonyms": [
+   "Barbell Curl",
+   "бицепс со штангой"
+  ],
+  "name_key": "подъем штанги на бицепс",
+  "search_text": "подъем штанги на бицепс barbell curl barbell curl бицепс со штангой",
+  "equipment": "barbell",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Barbell_Curl/0.jpg",
+   "Barbell_Curl/1.jpg"
+  ],
+  "technique": [
+   "Локти прижаты к корпусу",
+   "Поднимай без раскачки",
+   "Опускай до почти прямых рук"
+  ]
+ },
+ {
+  "slug": "ez-curl",
+  "name_ru": "Подъём EZ-грифа на бицепс",
+  "name_en": "EZ-Bar Curl",
+  "synonyms": [
+   "ez bar curl",
+   "кривой гриф"
+  ],
+  "name_key": "подъем ez грифа на бицепс",
+  "search_text": "подъем ez грифа на бицепс ez bar curl ez bar curl кривой гриф",
+  "equipment": "barbell",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "EZ-Bar_Curl/0.jpg",
+   "EZ-Bar_Curl/1.jpg"
+  ],
+  "technique": [
+   "Хват за изогнутые части грифа",
+   "Локти неподвижны",
+   "Опускай медленно"
+  ]
+ },
+ {
+  "slug": "seated-bb-curl",
+  "name_ru": "Подъём штанги на бицепс сидя",
+  "name_en": "Seated Barbell Curl",
+  "synonyms": [
+   "Seated Barbell Curl"
+  ],
+  "name_key": "подъем штанги на бицепс сидя",
+  "search_text": "подъем штанги на бицепс сидя seated barbell curl seated barbell curl",
+  "equipment": "barbell",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [],
+  "technique": [
+   "Сядь прямо, штанга над бёдрами",
+   "Сгибай руки без помощи корпуса",
+   "Опускай до бёдер"
+  ]
+ },
+ {
+  "slug": "db-curl",
+  "name_ru": "Подъём гантелей на бицепс",
+  "name_en": "Dumbbell Bicep Curl",
+  "synonyms": [
+   "Dumbbell Curl",
+   "бицепс с гантелями"
+  ],
+  "name_key": "подъем гантелей на бицепс",
+  "search_text": "подъем гантелей на бицепс dumbbell bicep curl dumbbell curl бицепс с гантелями",
+  "equipment": "dumbbell",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Dumbbell_Bicep_Curl/0.jpg",
+   "Dumbbell_Bicep_Curl/1.jpg"
+  ],
+  "technique": [
+   "Локти у корпуса",
+   "Разворачивай ладонь вверх при подъёме",
+   "Не раскачивайся"
+  ]
+ },
+ {
+  "slug": "incline-db-curl",
+  "name_ru": "Подъём гантелей на наклонной скамье",
+  "name_en": "Incline Dumbbell Curl",
+  "synonyms": [
+   "incline dumbbell curl"
+  ],
+  "name_key": "подъем гантелей на наклонной скамье",
+  "search_text": "подъем гантелей на наклонной скамье incline dumbbell curl incline dumbbell curl",
+  "equipment": "dumbbell",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Incline_Dumbbell_Curl/0.jpg",
+   "Incline_Dumbbell_Curl/1.jpg"
+  ],
+  "technique": [
+   "Откинься на спинку, руки свободно вниз",
+   "Локти не выноси вперёд",
+   "Опускай до полного растяжения"
+  ]
+ },
+ {
+  "slug": "hammer-curl",
+  "name_ru": "Молотки с гантелями",
+  "name_en": "Hammer Curls",
+  "synonyms": [
+   "Dumbbell Hammer Curl",
+   "молоток",
+   "hammer curl"
+  ],
+  "name_key": "молотки с гантелями",
+  "search_text": "молотки с гантелями hammer curls dumbbell hammer curl молоток hammer curl",
+  "equipment": "dumbbell",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Hammer_Curls/0.jpg",
+   "Hammer_Curls/1.jpg"
+  ],
+  "technique": [
+   "Ладони смотрят друг на друга",
+   "Локти прижаты",
+   "Поднимай и опускай без рывков"
+  ]
+ },
+ {
+  "slug": "preacher-curl",
+  "name_ru": "Сгибание на скамье Скотта",
+  "name_en": "Preacher Curl",
+  "synonyms": [
+   "preacher curl",
+   "скамья скотта"
+  ],
+  "name_key": "сгибание на скамье скотта",
+  "search_text": "сгибание на скамье скотта preacher curl preacher curl скамья скотта",
+  "equipment": "barbell",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Preacher_Curl/0.jpg",
+   "Preacher_Curl/1.jpg"
+  ],
+  "technique": [
+   "Плечи лежат на подушке",
+   "Не разгибай локти резко внизу",
+   "Поднимай без отрыва плеч"
+  ]
+ },
+ {
+  "slug": "db-preacher-curl",
+  "name_ru": "Сгибание с гантелью на скамье Скотта",
+  "name_en": "One Arm Dumbbell Preacher Curl",
+  "synonyms": [
+   "Dumbbell Preacher Curl"
+  ],
+  "name_key": "сгибание с гантелью на скамье скотта",
+  "search_text": "сгибание с гантелью на скамье скотта one arm dumbbell preacher curl dumbbell preacher curl",
+  "equipment": "dumbbell",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "One_Arm_Dumbbell_Preacher_Curl/0.jpg",
+   "One_Arm_Dumbbell_Preacher_Curl/1.jpg"
+  ],
+  "technique": [
+   "Плечо лежит на подушке",
+   "Опускай медленно почти до прямой руки",
+   "Не помогай корпусом"
+  ]
+ },
+ {
+  "slug": "concentration-curl",
+  "name_ru": "Концентрированное сгибание",
+  "name_en": "Concentration Curls",
+  "synonyms": [
+   "concentration curl"
+  ],
+  "name_key": "концентрированное сгибание",
+  "search_text": "концентрированное сгибание concentration curls concentration curl",
+  "equipment": "dumbbell",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Concentration_Curls/0.jpg",
+   "Concentration_Curls/1.jpg"
+  ],
+  "technique": [
+   "Локоть уприт во внутреннюю часть бедра",
+   "Поднимай гантель к плечу",
+   "Двигается только предплечье"
+  ]
+ },
+ {
+  "slug": "cable-curl",
+  "name_ru": "Сгибание рук на блоке",
+  "name_en": "Standing Biceps Cable Curl",
+  "synonyms": [
+   "Cable Curl",
+   "бицепс на блоке"
+  ],
+  "name_key": "сгибание рук на блоке",
+  "search_text": "сгибание рук на блоке standing biceps cable curl cable curl бицепс на блоке",
+  "equipment": "cable",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Standing_Biceps_Cable_Curl/0.jpg",
+   "Standing_Biceps_Cable_Curl/1.jpg"
+  ],
+  "technique": [
+   "Блок внизу, локти у корпуса",
+   "Сгибай до конца",
+   "Возвращай медленно, не бросая вес"
+  ]
+ },
+ {
+  "slug": "machine-curl",
+  "name_ru": "Сгибание рук в тренажёре",
+  "name_en": "Machine Bicep Curl",
+  "synonyms": [
+   "machine curl",
+   "бицепс в тренажере"
+  ],
+  "name_key": "сгибание рук в тренажере",
+  "search_text": "сгибание рук в тренажере machine bicep curl machine curl бицепс в тренажере",
+  "equipment": "machine",
+  "movement_type": "elbow_flexion",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Machine_Bicep_Curl/0.jpg",
+   "Machine_Bicep_Curl/1.jpg"
+  ],
+  "technique": [
+   "Настрой сиденье: локти на оси тренажёра",
+   "Плечи не отрывай",
+   "Опускай подконтрольно"
+  ]
+ },
+ {
+  "slug": "rope-pushdown",
+  "name_ru": "Разгибание на блоке с канатом",
+  "name_en": "Triceps Pushdown - Rope Attachment",
+  "synonyms": [
+   "Rope Push Down",
+   "трицепс на блоке",
+   "triceps pushdown rope"
+  ],
+  "name_key": "разгибание на блоке с канатом",
+  "search_text": "разгибание на блоке с канатом triceps pushdown rope attachment rope push down трицепс на блоке triceps pushdown rope",
+  "equipment": "cable",
+  "movement_type": "elbow_extension",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Triceps_Pushdown_-_Rope_Attachment/0.jpg",
+   "Triceps_Pushdown_-_Rope_Attachment/1.jpg"
+  ],
+  "technique": [
+   "Локти прижаты и неподвижны",
+   "Разгибай до конца, разводя концы каната",
+   "Возвращай до угла 90 градусов или чуть выше"
+  ]
+ },
+ {
+  "slug": "bar-pushdown",
+  "name_ru": "Разгибание на блоке с рукоятью",
+  "name_en": "Triceps Pushdown",
+  "synonyms": [
+   "triceps pushdown",
+   "разгибание на блоке"
+  ],
+  "name_key": "разгибание на блоке с рукоятью",
+  "search_text": "разгибание на блоке с рукоятью triceps pushdown triceps pushdown разгибание на блоке",
+  "equipment": "cable",
+  "movement_type": "elbow_extension",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Triceps_Pushdown/0.jpg",
+   "Triceps_Pushdown/1.jpg"
+  ],
+  "technique": [
+   "Локти у корпуса",
+   "Разгибай руки вниз до конца",
+   "Не наваливайся весом тела"
+  ]
+ },
+ {
+  "slug": "overhead-rope-extension",
+  "name_ru": "Разгибание из-за головы на блоке",
+  "name_en": "Cable Rope Overhead Triceps Extension",
+  "synonyms": [
+   "overhead triceps extension",
+   "французский на блоке"
+  ],
+  "name_key": "разгибание из за головы на блоке",
+  "search_text": "разгибание из за головы на блоке cable rope overhead triceps extension overhead triceps extension французский на блоке",
+  "equipment": "cable",
+  "movement_type": "elbow_extension",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Cable_Rope_Overhead_Triceps_Extension/0.jpg",
+   "Cable_Rope_Overhead_Triceps_Extension/1.jpg"
+  ],
+  "technique": [
+   "Стань спиной к блоку",
+   "Локти смотрят вперёд и не расходятся",
+   "Разгибай руки до конца"
+  ]
+ },
+ {
+  "slug": "skull-crusher",
+  "name_ru": "Французский жим лёжа",
+  "name_en": "EZ-Bar Skullcrusher",
+  "synonyms": [
+   "Lying Triceps Extension",
+   "skull crusher",
+   "французский жим"
+  ],
+  "name_key": "французский жим лежа",
+  "search_text": "французский жим лежа ez bar skullcrusher lying triceps extension skull crusher французский жим",
+  "equipment": "barbell",
+  "movement_type": "elbow_extension",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "EZ-Bar_Skullcrusher/0.jpg",
+   "EZ-Bar_Skullcrusher/1.jpg"
+  ],
+  "technique": [
+   "Локти смотрят вверх и не расходятся",
+   "Опускай гриф ко лбу или чуть за голову",
+   "Разгибай только в локтях"
+  ]
+ },
+ {
+  "slug": "db-overhead-extension",
+  "name_ru": "Французский жим с гантелью сидя",
+  "name_en": "Seated Triceps Press",
+  "synonyms": [
+   "dumbbell overhead extension"
+  ],
+  "name_key": "французский жим с гантелью сидя",
+  "search_text": "французский жим с гантелью сидя seated triceps press dumbbell overhead extension",
+  "equipment": "dumbbell",
+  "movement_type": "elbow_extension",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Seated_Triceps_Press/0.jpg",
+   "Seated_Triceps_Press/1.jpg"
+  ],
+  "technique": [
+   "Держи гантель за головой двумя руками",
+   "Локти ближе к голове",
+   "Разгибай без прогиба в пояснице"
+  ]
+ },
+ {
+  "slug": "kickback",
+  "name_ru": "Разгибание руки с гантелью в наклоне",
+  "name_en": "Tricep Dumbbell Kickback",
+  "synonyms": [
+   "triceps kickback",
+   "кикбэк"
+  ],
+  "name_key": "разгибание руки с гантелью в наклоне",
+  "search_text": "разгибание руки с гантелью в наклоне tricep dumbbell kickback triceps kickback кикбэк",
+  "equipment": "dumbbell",
+  "movement_type": "elbow_extension",
+  "is_compound": false,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Tricep_Dumbbell_Kickback/0.jpg",
+   "Tricep_Dumbbell_Kickback/1.jpg"
+  ],
+  "technique": [
+   "Плечо параллельно полу",
+   "Разгибай только локоть",
+   "Задержи в верхней точке"
+  ]
+ },
+ {
+  "slug": "dips-triceps",
+  "name_ru": "Отжимания на брусьях (трицепс)",
+  "name_en": "Dips - Triceps Version",
+  "synonyms": [
+   "Parallel Bar Triceps Dip",
+   "брусья",
+   "dips"
+  ],
+  "name_key": "отжимания на брусьях трицепс",
+  "search_text": "отжимания на брусьях трицепс dips triceps version parallel bar triceps dip брусья dips",
+  "equipment": "bodyweight",
+  "movement_type": "vertical_press",
+  "is_compound": true,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "front_delt"
+  ],
+  "images": [
+   "Dips_-_Triceps_Version/0.jpg",
+   "Dips_-_Triceps_Version/1.jpg"
+  ],
+  "technique": [
+   "Корпус вертикально, локти вдоль тела",
+   "Опускайся до комфортной глубины",
+   "Выжимай до прямых рук без щелчка"
+  ]
+ },
+ {
+  "slug": "assisted-dips",
+  "name_ru": "Брусья в гравитроне",
+  "name_en": "Dip Machine",
+  "synonyms": [
+   "assisted dips"
+  ],
+  "name_key": "брусья в гравитроне",
+  "search_text": "брусья в гравитроне dip machine assisted dips",
+  "equipment": "machine",
+  "movement_type": "vertical_press",
+  "is_compound": true,
+  "weight_type": "assisted",
+  "step": "5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "front_delt"
+  ],
+  "images": [
+   "Dip_Machine/0.jpg",
+   "Dip_Machine/1.jpg"
+  ],
+  "technique": [
+   "Выбери помощь по силам",
+   "Плечи не поднимай к ушам",
+   "Опускайся подконтрольно"
+  ]
+ },
+ {
+  "slug": "bench-dips",
+  "name_ru": "Обратные отжимания от скамьи",
+  "name_en": "Bench Dips",
+  "synonyms": [
+   "bench dips"
+  ],
+  "name_key": "обратные отжимания от скамьи",
+  "search_text": "обратные отжимания от скамьи bench dips bench dips",
+  "equipment": "bodyweight",
+  "movement_type": "elbow_extension",
+  "is_compound": true,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "front_delt"
+  ],
+  "images": [
+   "Bench_Dips/0.jpg",
+   "Bench_Dips/1.jpg"
+  ],
+  "technique": [
+   "Руки на краю скамьи за спиной",
+   "Опускайся без боли в плечах",
+   "Выжимай трицепсом"
+  ]
+ },
+ {
+  "slug": "squat",
+  "name_ru": "Приседания со штангой",
+  "name_en": "Barbell Full Squat",
+  "synonyms": [
+   "Barbell Squat",
+   "присед",
+   "back squat"
+  ],
+  "name_key": "приседания со штангой",
+  "search_text": "приседания со штангой barbell full squat barbell squat присед back squat",
+  "equipment": "barbell",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "images": [
+   "Barbell_Full_Squat/0.jpg",
+   "Barbell_Full_Squat/1.jpg"
+  ],
+  "technique": [
+   "Штанга на верхней части спины, живот напряжён",
+   "Колени идут по направлению носков",
+   "Приседай на комфортную глубину с прямой спиной"
+  ]
+ },
+ {
+  "slug": "front-squat",
+  "name_ru": "Фронтальные приседания",
+  "name_en": "Front Barbell Squat",
+  "synonyms": [
+   "front squat"
+  ],
+  "name_key": "фронтальные приседания",
+  "search_text": "фронтальные приседания front barbell squat front squat",
+  "equipment": "barbell",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "abs"
+  ],
+  "images": [
+   "Front_Barbell_Squat/0.jpg",
+   "Front_Barbell_Squat/1.jpg"
+  ],
+  "technique": [
+   "Штанга на передних дельтах, локти высоко",
+   "Корпус вертикально",
+   "Вставай, толкая пол всей стопой"
+  ]
+ },
+ {
+  "slug": "smith-squat",
+  "name_ru": "Приседания в Смите",
+  "name_en": "Smith Machine Squat",
+  "synonyms": [
+   "smith squat"
+  ],
+  "name_key": "приседания в смите",
+  "search_text": "приседания в смите smith machine squat smith squat",
+  "equipment": "smith",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "images": [
+   "Smith_Machine_Squat/0.jpg",
+   "Smith_Machine_Squat/1.jpg"
+  ],
+  "technique": [
+   "Стопы чуть впереди грифа",
+   "Колени по носкам",
+   "Не отрывай поясницу от нейтрального положения"
+  ]
+ },
+ {
+  "slug": "hack-squat",
+  "name_ru": "Гакк-приседания",
+  "name_en": "Hack Squat",
+  "synonyms": [
+   "hack squat",
+   "гакк"
+  ],
+  "name_key": "гакк приседания",
+  "search_text": "гакк приседания hack squat hack squat гакк",
+  "equipment": "machine",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes"
+  ],
+  "images": [
+   "Hack_Squat/0.jpg",
+   "Hack_Squat/1.jpg"
+  ],
+  "technique": [
+   "Спина и таз прижаты",
+   "Опускайся подконтрольно",
+   "Не блокируй колени резко"
+  ]
+ },
+ {
+  "slug": "leg-press",
+  "name_ru": "Жим ногами",
+  "name_en": "Leg Press",
+  "synonyms": [
+   "Leg Press",
+   "жим платформы"
+  ],
+  "name_key": "жим ногами",
+  "search_text": "жим ногами leg press leg press жим платформы",
+  "equipment": "machine",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "images": [
+   "Leg_Press/0.jpg",
+   "Leg_Press/1.jpg"
+  ],
+  "technique": [
+   "Поясница прижата к спинке",
+   "Колени по носкам",
+   "Не выпрямляй колени до щелчка"
+  ]
+ },
+ {
+  "slug": "leg-press-machine",
+  "name_ru": "Жим ногами в тренажёре сидя",
+  "name_en": "Leg Press Machine",
+  "synonyms": [
+   "Leg Press Machine"
+  ],
+  "name_key": "жим ногами в тренажере сидя",
+  "search_text": "жим ногами в тренажере сидя leg press machine leg press machine",
+  "equipment": "machine",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "images": [
+   "Narrow_Stance_Leg_Press/0.jpg",
+   "Narrow_Stance_Leg_Press/1.jpg"
+  ],
+  "technique": [
+   "Настрой сиденье по длине ног",
+   "Таз не отрывается",
+   "Выжимай всей стопой"
+  ]
+ },
+ {
+  "slug": "goblet-squat",
+  "name_ru": "Приседания с гантелью у груди",
+  "name_en": "Goblet Squat",
+  "synonyms": [
+   "goblet squat",
+   "гоблет"
+  ],
+  "name_key": "приседания с гантелью у груди",
+  "search_text": "приседания с гантелью у груди goblet squat goblet squat гоблет",
+  "equipment": "dumbbell",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "abs"
+  ],
+  "images": [],
+  "technique": [
+   "Держи гантель у груди",
+   "Садись между пятками",
+   "Спина прямая"
+  ]
+ },
+ {
+  "slug": "db-lunge",
+  "name_ru": "Выпады с гантелями",
+  "name_en": "Dumbbell Lunges",
+  "synonyms": [
+   "dumbbell lunges",
+   "выпады"
+  ],
+  "name_key": "выпады с гантелями",
+  "search_text": "выпады с гантелями dumbbell lunges dumbbell lunges выпады",
+  "equipment": "dumbbell",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "images": [
+   "Dumbbell_Lunges/0.jpg",
+   "Dumbbell_Lunges/1.jpg"
+  ],
+  "technique": [
+   "Шагай так, чтобы пятка передней ноги не отрывалась",
+   "Колено по носку",
+   "Отталкивайся передней ногой"
+  ]
+ },
+ {
+  "slug": "bulgarian-split-squat",
+  "name_ru": "Болгарские выпады",
+  "name_en": "Split Squat with Dumbbells",
+  "synonyms": [
+   "split squat",
+   "bulgarian split squat",
+   "болгарские приседания"
+  ],
+  "name_key": "болгарские выпады",
+  "search_text": "болгарские выпады split squat with dumbbells split squat bulgarian split squat болгарские приседания",
+  "equipment": "dumbbell",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "images": [
+   "Split_Squat_with_Dumbbells/0.jpg",
+   "Split_Squat_with_Dumbbells/1.jpg"
+  ],
+  "technique": [
+   "Задняя нога на скамье",
+   "Опускайся вертикально вниз",
+   "Вес держи на передней ноге"
+  ]
+ },
+ {
+  "slug": "step-up",
+  "name_ru": "Зашагивания на тумбу",
+  "name_en": "Dumbbell Step Ups",
+  "synonyms": [
+   "step up"
+  ],
+  "name_key": "зашагивания на тумбу",
+  "search_text": "зашагивания на тумбу dumbbell step ups step up",
+  "equipment": "dumbbell",
+  "movement_type": "squat",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes"
+  ],
+  "images": [
+   "Dumbbell_Step_Ups/0.jpg",
+   "Dumbbell_Step_Ups/1.jpg"
+  ],
+  "technique": [
+   "Ставь всю стопу на опору",
+   "Поднимайся за счёт передней ноги",
+   "Спускайся медленно"
+  ]
+ },
+ {
+  "slug": "leg-extension",
+  "name_ru": "Разгибание ног в тренажёре",
+  "name_en": "Leg Extensions",
+  "synonyms": [
+   "Leg Extension Machine",
+   "leg extension",
+   "разгибания ног"
+  ],
+  "name_key": "разгибание ног в тренажере",
+  "search_text": "разгибание ног в тренажере leg extensions leg extension machine leg extension разгибания ног",
+  "equipment": "machine",
+  "movement_type": "leg_isolation",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Leg_Extensions/0.jpg",
+   "Leg_Extensions/1.jpg"
+  ],
+  "technique": [
+   "Ось тренажёра напротив колена",
+   "Разгибай без рывка",
+   "Опускай медленно"
+  ]
+ },
+ {
+  "slug": "deadlift",
+  "name_ru": "Становая тяга",
+  "name_en": "Barbell Deadlift",
+  "synonyms": [
+   "deadlift",
+   "становая"
+  ],
+  "name_key": "становая тяга",
+  "search_text": "становая тяга barbell deadlift deadlift становая",
+  "equipment": "barbell",
+  "movement_type": "hip_hinge",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "upper_back",
+   "quadriceps"
+  ],
+  "images": [
+   "Barbell_Deadlift/0.jpg",
+   "Barbell_Deadlift/1.jpg"
+  ],
+  "technique": [
+   "Гриф над серединой стопы, спина прямая",
+   "Толкай пол ногами, гриф вдоль тела",
+   "Не округляй поясницу"
+  ]
+ },
+ {
+  "slug": "romanian-deadlift",
+  "name_ru": "Румынская тяга",
+  "name_en": "Romanian Deadlift",
+  "synonyms": [
+   "romanian deadlift",
+   "rdl"
+  ],
+  "name_key": "румынская тяга",
+  "search_text": "румынская тяга romanian deadlift romanian deadlift rdl",
+  "equipment": "barbell",
+  "movement_type": "hip_hinge",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "glutes"
+  ],
+  "images": [
+   "Romanian_Deadlift/0.jpg",
+   "Romanian_Deadlift/1.jpg"
+  ],
+  "technique": [
+   "Колени чуть согнуты",
+   "Отводи таз назад, спина прямая",
+   "Опускай до растяжения задней поверхности бедра"
+  ]
+ },
+ {
+  "slug": "db-romanian-deadlift",
+  "name_ru": "Румынская тяга с гантелями",
+  "name_en": "Stiff-Legged Dumbbell Deadlift",
+  "synonyms": [
+   "dumbbell romanian deadlift"
+  ],
+  "name_key": "румынская тяга с гантелями",
+  "search_text": "румынская тяга с гантелями stiff legged dumbbell deadlift dumbbell romanian deadlift",
+  "equipment": "dumbbell",
+  "movement_type": "hip_hinge",
+  "is_compound": true,
+  "weight_type": "per_dumbbell",
+  "step": "2.5",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "glutes"
+  ],
+  "images": [
+   "Stiff-Legged_Dumbbell_Deadlift/0.jpg",
+   "Stiff-Legged_Dumbbell_Deadlift/1.jpg"
+  ],
+  "technique": [
+   "Гантели вдоль ног",
+   "Таз назад, колени мягкие",
+   "Вставай, подавая таз вперёд"
+  ]
+ },
+ {
+  "slug": "sumo-deadlift",
+  "name_ru": "Становая тяга сумо",
+  "name_en": "Sumo Deadlift",
+  "synonyms": [
+   "sumo deadlift",
+   "сумо"
+  ],
+  "name_key": "становая тяга сумо",
+  "search_text": "становая тяга сумо sumo deadlift sumo deadlift сумо",
+  "equipment": "barbell",
+  "movement_type": "hip_hinge",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "quadriceps",
+   "hamstrings"
+  ],
+  "images": [
+   "Sumo_Deadlift/0.jpg",
+   "Sumo_Deadlift/1.jpg"
+  ],
+  "technique": [
+   "Широкая стойка, носки в стороны",
+   "Колени по носкам",
+   "Тяни с прямой спиной"
+  ]
+ },
+ {
+  "slug": "hip-thrust",
+  "name_ru": "Ягодичный мост со штангой",
+  "name_en": "Barbell Hip Thrust",
+  "synonyms": [
+   "hip thrust",
+   "glute bridge",
+   "хип траст"
+  ],
+  "name_key": "ягодичный мост со штангой",
+  "search_text": "ягодичный мост со штангой barbell hip thrust hip thrust glute bridge хип траст",
+  "equipment": "barbell",
+  "movement_type": "hip_hinge",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings"
+  ],
+  "images": [
+   "Barbell_Hip_Thrust/0.jpg",
+   "Barbell_Hip_Thrust/1.jpg"
+  ],
+  "technique": [
+   "Лопатки на скамье, гриф на сгибе бёдер",
+   "Поднимай таз до прямой линии",
+   "Не прогибай поясницу вверху"
+  ]
+ },
+ {
+  "slug": "good-morning",
+  "name_ru": "Наклоны со штангой",
+  "name_en": "Good Morning",
+  "synonyms": [
+   "good morning",
+   "гуд морнинг"
+  ],
+  "name_key": "наклоны со штангой",
+  "search_text": "наклоны со штангой good morning good morning гуд морнинг",
+  "equipment": "barbell",
+  "movement_type": "hip_hinge",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "2.5",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "glutes"
+  ],
+  "images": [
+   "Good_Morning/0.jpg",
+   "Good_Morning/1.jpg"
+  ],
+  "technique": [
+   "Штанга на спине, колени мягкие",
+   "Отводи таз назад с прямой спиной",
+   "Начинай с малого веса"
+  ]
+ },
+ {
+  "slug": "back-extension",
+  "name_ru": "Гиперэкстензия",
+  "name_en": "Hyperextensions (Back Extensions)",
+  "synonyms": [
+   "hyperextension",
+   "back extension"
+  ],
+  "name_key": "гиперэкстензия",
+  "search_text": "гиперэкстензия hyperextensions back extensions hyperextension back extension",
+  "equipment": "bodyweight",
+  "movement_type": "hip_hinge",
+  "is_compound": false,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "glutes"
+  ],
+  "images": [
+   "Hyperextensions_Back_Extensions/0.jpg",
+   "Hyperextensions_Back_Extensions/1.jpg"
+  ],
+  "technique": [
+   "Валик под тазом",
+   "Опускайся с прямой спиной",
+   "Поднимайся до прямой линии, не выше"
+  ]
+ },
+ {
+  "slug": "cable-pull-through",
+  "name_ru": "Протяжка на нижнем блоке",
+  "name_en": "Pull Through",
+  "synonyms": [
+   "pull through"
+  ],
+  "name_key": "протяжка на нижнем блоке",
+  "search_text": "протяжка на нижнем блоке pull through pull through",
+  "equipment": "cable",
+  "movement_type": "hip_hinge",
+  "is_compound": true,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings"
+  ],
+  "images": [
+   "Pull_Through/0.jpg",
+   "Pull_Through/1.jpg"
+  ],
+  "technique": [
+   "Стань спиной к блоку, канат между ног",
+   "Таз назад, спина прямая",
+   "Подай таз вперёд ягодицами"
+  ]
+ },
+ {
+  "slug": "glute-kickback",
+  "name_ru": "Отведение ноги назад на блоке",
+  "name_en": "One-Legged Cable Kickback",
+  "synonyms": [
+   "cable kickback",
+   "махи ногой назад"
+  ],
+  "name_key": "отведение ноги назад на блоке",
+  "search_text": "отведение ноги назад на блоке one legged cable kickback cable kickback махи ногой назад",
+  "equipment": "cable",
+  "movement_type": "leg_isolation",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "One-Legged_Cable_Kickback/0.jpg",
+   "One-Legged_Cable_Kickback/1.jpg"
+  ],
+  "technique": [
+   "Корпус чуть наклонён, держись за опору",
+   "Отводи ногу назад без прогиба",
+   "Возвращай медленно"
+  ]
+ },
+ {
+  "slug": "lying-leg-curl",
+  "name_ru": "Сгибание ног лёжа",
+  "name_en": "Lying Leg Curls",
+  "synonyms": [
+   "Lying Leg Curl Machine",
+   "leg curl"
+  ],
+  "name_key": "сгибание ног лежа",
+  "search_text": "сгибание ног лежа lying leg curls lying leg curl machine leg curl",
+  "equipment": "machine",
+  "movement_type": "leg_isolation",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Lying_Leg_Curls/0.jpg",
+   "Lying_Leg_Curls/1.jpg"
+  ],
+  "technique": [
+   "Колени напротив оси тренажёра",
+   "Таз прижат к скамье",
+   "Опускай медленно"
+  ]
+ },
+ {
+  "slug": "seated-leg-curl",
+  "name_ru": "Сгибание ног сидя",
+  "name_en": "Seated Leg Curl",
+  "synonyms": [
+   "seated leg curl"
+  ],
+  "name_key": "сгибание ног сидя",
+  "search_text": "сгибание ног сидя seated leg curl seated leg curl",
+  "equipment": "machine",
+  "movement_type": "leg_isolation",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Seated_Leg_Curl/0.jpg",
+   "Seated_Leg_Curl/1.jpg"
+  ],
+  "technique": [
+   "Бёдра зафиксированы",
+   "Сгибай до конца",
+   "Возвращай подконтрольно"
+  ]
+ },
+ {
+  "slug": "hip-abduction",
+  "name_ru": "Разведение ног в тренажёре",
+  "name_en": "Thigh Abductor",
+  "synonyms": [
+   "Abductor External",
+   "abduction",
+   "отведение бедра"
+  ],
+  "name_key": "разведение ног в тренажере",
+  "search_text": "разведение ног в тренажере thigh abductor abductor external abduction отведение бедра",
+  "equipment": "machine",
+  "movement_type": "leg_isolation",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Thigh_Abductor/0.jpg",
+   "Thigh_Abductor/1.jpg"
+  ],
+  "technique": [
+   "Спина прижата",
+   "Разводи ноги без рывка",
+   "Своди медленно, не бросая вес"
+  ]
+ },
+ {
+  "slug": "hip-adduction",
+  "name_ru": "Сведение ног в тренажёре",
+  "name_en": "Thigh Adductor",
+  "synonyms": [
+   "Abductor Internal",
+   "adduction",
+   "приводящие"
+  ],
+  "name_key": "сведение ног в тренажере",
+  "search_text": "сведение ног в тренажере thigh adductor abductor internal adduction приводящие",
+  "equipment": "machine",
+  "movement_type": "leg_isolation",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [],
+  "secondary_muscles": [],
+  "images": [
+   "Thigh_Adductor/0.jpg",
+   "Thigh_Adductor/1.jpg"
+  ],
+  "technique": [
+   "Выбери комфортную начальную ширину",
+   "Своди ноги плавно",
+   "Разводи медленно, без боли в паху"
+  ]
+ },
+ {
+  "slug": "standing-calf-raise",
+  "name_ru": "Подъёмы на носки стоя",
+  "name_en": "Standing Calf Raises",
+  "synonyms": [
+   "standing calf raise",
+   "икры стоя"
+  ],
+  "name_key": "подъемы на носки стоя",
+  "search_text": "подъемы на носки стоя standing calf raises standing calf raise икры стоя",
+  "equipment": "machine",
+  "movement_type": "leg_isolation",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "calves"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Standing_Calf_Raises/0.jpg",
+   "Standing_Calf_Raises/1.jpg"
+  ],
+  "technique": [
+   "Опускай пятки до растяжения",
+   "Поднимайся как можно выше",
+   "Задержись вверху на секунду"
+  ]
+ },
+ {
+  "slug": "seated-calf-raise",
+  "name_ru": "Подъёмы на носки сидя",
+  "name_en": "Seated Calf Raise",
+  "synonyms": [
+   "seated calf raise",
+   "икры сидя"
+  ],
+  "name_key": "подъемы на носки сидя",
+  "search_text": "подъемы на носки сидя seated calf raise seated calf raise икры сидя",
+  "equipment": "machine",
+  "movement_type": "leg_isolation",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "calves"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Seated_Calf_Raise/0.jpg",
+   "Seated_Calf_Raise/1.jpg"
+  ],
+  "technique": [
+   "Подушки на бёдрах у коленей",
+   "Полная амплитуда",
+   "Без пружины внизу"
+  ]
+ },
+ {
+  "slug": "leg-press-calf-raise",
+  "name_ru": "Икры в жиме ногами",
+  "name_en": "Calf Press On The Leg Press Machine",
+  "synonyms": [
+   "calf press",
+   "носки на платформе"
+  ],
+  "name_key": "икры в жиме ногами",
+  "search_text": "икры в жиме ногами calf press on the leg press machine calf press носки на платформе",
+  "equipment": "machine",
+  "movement_type": "leg_isolation",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "calves"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Calf_Press_On_The_Leg_Press_Machine/0.jpg",
+   "Calf_Press_On_The_Leg_Press_Machine/1.jpg"
+  ],
+  "technique": [
+   "Носки на краю платформы",
+   "Двигаются только голеностопы",
+   "Не снимай стопоры, если можешь соскользнуть"
+  ]
+ },
+ {
+  "slug": "crunch",
+  "name_ru": "Скручивания",
+  "name_en": "Crunches",
+  "synonyms": [
+   "crunches",
+   "пресс"
+  ],
+  "name_key": "скручивания",
+  "search_text": "скручивания crunches crunches пресс",
+  "equipment": "bodyweight",
+  "movement_type": "abs",
+  "is_compound": false,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "abs"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Crunches/0.jpg",
+   "Crunches/1.jpg"
+  ],
+  "technique": [
+   "Поясница прижата к полу",
+   "Поднимай лопатки, не тяни шею",
+   "Опускайся медленно"
+  ]
+ },
+ {
+  "slug": "cable-crunch",
+  "name_ru": "Скручивания на блоке",
+  "name_en": "Cable Crunch",
+  "synonyms": [
+   "cable crunch",
+   "молитва"
+  ],
+  "name_key": "скручивания на блоке",
+  "search_text": "скручивания на блоке cable crunch cable crunch молитва",
+  "equipment": "cable",
+  "movement_type": "abs",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "abs"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Cable_Crunch/0.jpg",
+   "Cable_Crunch/1.jpg"
+  ],
+  "technique": [
+   "Стоя на коленях, канат у головы",
+   "Скручивай корпус, таз неподвижен",
+   "Возвращайся подконтрольно"
+  ]
+ },
+ {
+  "slug": "machine-crunch",
+  "name_ru": "Скручивания в тренажёре",
+  "name_en": "Ab Crunch Machine",
+  "synonyms": [
+   "ab crunch machine",
+   "пресс в тренажере"
+  ],
+  "name_key": "скручивания в тренажере",
+  "search_text": "скручивания в тренажере ab crunch machine ab crunch machine пресс в тренажере",
+  "equipment": "machine",
+  "movement_type": "abs",
+  "is_compound": false,
+  "weight_type": "total",
+  "step": "5",
+  "primary_muscles": [
+   "abs"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Ab_Crunch_Machine/0.jpg",
+   "Ab_Crunch_Machine/1.jpg"
+  ],
+  "technique": [
+   "Настрой сиденье и упоры",
+   "Скручивайся прессом, не руками",
+   "Возвращай медленно"
+  ]
+ },
+ {
+  "slug": "hanging-leg-raise",
+  "name_ru": "Подъём ног в висе",
+  "name_en": "Hanging Leg Raise",
+  "synonyms": [
+   "hanging leg raise"
+  ],
+  "name_key": "подъем ног в висе",
+  "search_text": "подъем ног в висе hanging leg raise hanging leg raise",
+  "equipment": "bodyweight",
+  "movement_type": "abs",
+  "is_compound": false,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "abs"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Hanging_Leg_Raise/0.jpg",
+   "Hanging_Leg_Raise/1.jpg"
+  ],
+  "technique": [
+   "Плечи активны, без раскачки",
+   "Подкручивай таз вверх",
+   "Опускай ноги медленно"
+  ]
+ },
+ {
+  "slug": "ab-rollout",
+  "name_ru": "Раскатка с роликом",
+  "name_en": "Ab Roller",
+  "synonyms": [
+   "ab roller",
+   "ab wheel",
+   "ролик для пресса"
+  ],
+  "name_key": "раскатка с роликом",
+  "search_text": "раскатка с роликом ab roller ab roller ab wheel ролик для пресса",
+  "equipment": "other",
+  "movement_type": "abs",
+  "is_compound": true,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "abs"
+  ],
+  "secondary_muscles": [
+   "lats"
+  ],
+  "images": [
+   "Ab_Roller/0.jpg",
+   "Ab_Roller/1.jpg"
+  ],
+  "technique": [
+   "Живот и ягодицы напряжены",
+   "Катись вперёд, пока поясница не прогибается",
+   "Возвращайся прессом"
+  ]
+ },
+ {
+  "slug": "plank",
+  "name_ru": "Планка",
+  "name_en": "Plank",
+  "synonyms": [
+   "plank"
+  ],
+  "name_key": "планка",
+  "search_text": "планка plank plank",
+  "equipment": "bodyweight",
+  "movement_type": "abs",
+  "is_compound": false,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "abs"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Plank/0.jpg",
+   "Plank/1.jpg"
+  ],
+  "technique": [
+   "Тело прямой линией",
+   "Напряги живот и ягодицы",
+   "Дыши ровно, не проваливай поясницу"
+  ]
+ },
+ {
+  "slug": "russian-twist",
+  "name_ru": "Русские скручивания",
+  "name_en": "Russian Twist",
+  "synonyms": [
+   "russian twist"
+  ],
+  "name_key": "русские скручивания",
+  "search_text": "русские скручивания russian twist russian twist",
+  "equipment": "bodyweight",
+  "movement_type": "abs",
+  "is_compound": false,
+  "weight_type": "added",
+  "step": "2.5",
+  "primary_muscles": [
+   "abs"
+  ],
+  "secondary_muscles": [],
+  "images": [
+   "Russian_Twist/0.jpg",
+   "Russian_Twist/1.jpg"
+  ],
+  "technique": [
+   "Корпус чуть отклонён, спина прямая",
+   "Поворачивай плечи, а не только руки",
+   "Двигайся без рывков"
+  ]
+ }
+]

@@ -1,0 +1,145 @@
+from decimal import Decimal
+from typing import Annotated
+
+from pydantic import BaseModel, Field, StringConstraints
+
+from app.domain.entities.exercise import (
+    Equipment,
+    ExerciseEntity,
+    ExerciseSettingsEntity,
+    MovementType,
+    Muscle,
+    NewExerciseEntity,
+    WeightType,
+)
+from app.domain.services.exercise_defaults import ExerciseDefaults
+
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
+
+
+class ExerciseSummaryResponse(BaseModel):
+    id: int
+    name: str
+    primary_muscles: list[Muscle]
+    equipment: Equipment
+    is_custom: bool
+    image: str | None
+
+
+class ExerciseSettingsData(BaseModel):
+    """Overrides of the exercise defaults; null keeps the default."""
+
+    step: Annotated[float, Field(gt=0, le=50)] | None
+    rest_seconds: Annotated[int, Field(ge=0, le=900)] | None
+    weight_type: WeightType | None
+    note: Note | None
+
+
+class ExerciseDefaultsData(BaseModel):
+    step: float
+    rest_seconds: int
+    weight_type: WeightType
+
+
+class ExerciseResponse(BaseModel):
+    id: int
+    name: str
+    name_en: str | None
+    primary_muscles: list[Muscle]
+    secondary_muscles: list[Muscle]
+    equipment: Equipment
+    movement_type: MovementType
+    is_compound: bool
+    is_custom: bool
+    images: list[str]
+    technique: list[str]
+    defaults: ExerciseDefaultsData
+    settings: ExerciseSettingsData
+
+
+class ExerciseRequest(BaseModel):
+    name: Name
+    primary_muscles: Annotated[list[Muscle], Field(min_length=1)]
+    secondary_muscles: list[Muscle]
+    equipment: Equipment
+    movement_type: MovementType
+    is_compound: bool
+    weight_type: WeightType
+
+
+class ExerciseCreatedResponse(BaseModel):
+    id: int
+
+
+def map_exercise_to_summary(
+    exercise: ExerciseEntity, image_base_url: str
+) -> ExerciseSummaryResponse:
+    return ExerciseSummaryResponse(
+        id=exercise.id,
+        name=exercise.name,
+        primary_muscles=list(exercise.primary_muscles),
+        equipment=exercise.equipment,
+        is_custom=exercise.owner_id is not None,
+        image=image_base_url + exercise.images[0] if exercise.images else None,
+    )
+
+
+def map_exercise_to_response(
+    exercise: ExerciseEntity,
+    settings: ExerciseSettingsEntity | None,
+    defaults: ExerciseDefaults,
+    image_base_url: str,
+) -> ExerciseResponse:
+    overrides = settings or ExerciseSettingsEntity(None, None, None, None)
+    return ExerciseResponse(
+        id=exercise.id,
+        name=exercise.name,
+        name_en=exercise.name_en,
+        primary_muscles=list(exercise.primary_muscles),
+        secondary_muscles=list(exercise.secondary_muscles),
+        equipment=exercise.equipment,
+        movement_type=exercise.movement_type,
+        is_compound=exercise.is_compound,
+        is_custom=exercise.owner_id is not None,
+        images=[image_base_url + image for image in exercise.images],
+        technique=list(exercise.technique),
+        defaults=ExerciseDefaultsData(
+            step=float(exercise.step),
+            rest_seconds=defaults.rest_seconds(exercise.is_compound),
+            weight_type=exercise.weight_type,
+        ),
+        settings=ExerciseSettingsData(
+            step=None if overrides.step is None else float(overrides.step),
+            rest_seconds=overrides.rest_seconds,
+            weight_type=overrides.weight_type,
+            note=overrides.note,
+        ),
+    )
+
+
+def map_request_to_entity(
+    request: ExerciseRequest, owner_id: int, defaults: ExerciseDefaults
+) -> NewExerciseEntity:
+    primary = tuple(dict.fromkeys(request.primary_muscles))
+    secondary = tuple(m for m in dict.fromkeys(request.secondary_muscles) if m not in primary)
+    return NewExerciseEntity(
+        owner_id=owner_id,
+        name=request.name,
+        primary_muscles=primary,
+        secondary_muscles=secondary,
+        equipment=request.equipment,
+        movement_type=request.movement_type,
+        is_compound=request.is_compound,
+        weight_type=request.weight_type,
+        step=defaults.step(request.equipment),
+    )
+
+
+def map_data_to_settings(data: ExerciseSettingsData) -> ExerciseSettingsEntity:
+    return ExerciseSettingsEntity(
+        step=None if data.step is None else Decimal(str(data.step)),
+        rest_seconds=data.rest_seconds,
+        weight_type=data.weight_type,
+        note=data.note or None,
+    )

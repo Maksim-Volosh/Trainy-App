@@ -17,6 +17,13 @@ class Settings(BaseSettings):
     allowed_telegram_ids: Annotated[frozenset[int], NoDecode] = frozenset()
     init_data_ttl_seconds: int = 24 * 60 * 60
 
+    exercise_image_base_url: str = (
+        "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
+    )
+    rest_compound_seconds: int = 150
+    rest_isolation_seconds: int = 90
+    search_similarity_threshold: float = 0.4
+
     postgres_host: str = "localhost"
     postgres_port: int = 5432
     postgres_user: str = "trainy"

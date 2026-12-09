@@ -1,0 +1,94 @@
+from dataclasses import dataclass
+from decimal import Decimal
+from enum import StrEnum
+
+
+class Muscle(StrEnum):
+    CHEST = "chest"
+    LATS = "lats"
+    UPPER_BACK = "upper_back"
+    FRONT_DELT = "front_delt"
+    SIDE_DELT = "side_delt"
+    REAR_DELT = "rear_delt"
+    BICEPS = "biceps"
+    TRICEPS = "triceps"
+    QUADRICEPS = "quadriceps"
+    HAMSTRINGS = "hamstrings"
+    GLUTES = "glutes"
+    CALVES = "calves"
+    ABS = "abs"
+
+
+class Equipment(StrEnum):
+    BARBELL = "barbell"
+    DUMBBELL = "dumbbell"
+    MACHINE = "machine"
+    CABLE = "cable"
+    SMITH = "smith"
+    BODYWEIGHT = "bodyweight"
+    OTHER = "other"
+
+
+class MovementType(StrEnum):
+    HORIZONTAL_PRESS = "horizontal_press"
+    VERTICAL_PRESS = "vertical_press"
+    HORIZONTAL_PULL = "horizontal_pull"
+    VERTICAL_PULL = "vertical_pull"
+    SQUAT = "squat"
+    HIP_HINGE = "hip_hinge"
+    ELBOW_FLEXION = "elbow_flexion"
+    ELBOW_EXTENSION = "elbow_extension"
+    RAISE = "raise"
+    FLY = "fly"
+    LEG_ISOLATION = "leg_isolation"
+    ABS = "abs"
+    OTHER = "other"
+
+
+class WeightType(StrEnum):
+    TOTAL = "total"
+    PER_DUMBBELL = "per_dumbbell"
+    ADDED = "added"
+    ASSISTED = "assisted"
+
+
+@dataclass(frozen=True)
+class NewExerciseEntity:
+    """An exercise a user creates; library exercises are seeded by migrations."""
+
+    owner_id: int
+    name: str
+    primary_muscles: tuple[Muscle, ...]
+    secondary_muscles: tuple[Muscle, ...]
+    equipment: Equipment
+    movement_type: MovementType
+    is_compound: bool
+    weight_type: WeightType
+    step: Decimal
+
+
+@dataclass(frozen=True)
+class ExerciseEntity:
+    id: int
+    owner_id: int | None  # None for library exercises
+    name: str
+    name_en: str | None  # only library exercises have it
+    primary_muscles: tuple[Muscle, ...]  # empty when none of the groups fits
+    secondary_muscles: tuple[Muscle, ...]
+    equipment: Equipment
+    movement_type: MovementType
+    is_compound: bool
+    weight_type: WeightType
+    step: Decimal
+    images: tuple[str, ...]
+    technique: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class ExerciseSettingsEntity:
+    """Per-user overrides; None means the exercise default applies."""
+
+    step: Decimal | None
+    rest_seconds: int | None
+    weight_type: WeightType | None
+    note: str | None

@@ -5,8 +5,19 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from app.application.services.init_data import InitDataVerifier
 from app.application.use_cases.authenticate_user import AuthenticateUser
+from app.application.use_cases.create_exercise import CreateExercise
+from app.application.use_cases.delete_exercise import DeleteExercise
+from app.application.use_cases.get_exercise import GetExercise
+from app.application.use_cases.save_exercise_settings import SaveExerciseSettings
+from app.application.use_cases.search_exercises import SearchExercises
+from app.application.use_cases.update_exercise import UpdateExercise
 from app.core.config import Settings
+from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.infrastructure.db import UnitOfWork
+from app.infrastructure.repositories.exercise_repository import ExerciseRepository
+from app.infrastructure.repositories.exercise_settings_repository import (
+    ExerciseSettingsRepository,
+)
 from app.infrastructure.repositories.user_repository import UserRepository
 
 
@@ -27,6 +38,40 @@ class RequestContainer:
             uow=UnitOfWork(self._session),
             allowed_telegram_ids=self._settings.allowed_telegram_ids,
         )
+
+    def exercise_defaults(self) -> ExerciseDefaults:
+        return ExerciseDefaults(
+            rest_compound_seconds=self._settings.rest_compound_seconds,
+            rest_isolation_seconds=self._settings.rest_isolation_seconds,
+        )
+
+    def exercise_image_base_url(self) -> str:
+        return self._settings.exercise_image_base_url
+
+    def search_exercises(self) -> SearchExercises:
+        return SearchExercises(self._exercises())
+
+    def get_exercise(self) -> GetExercise:
+        return GetExercise(self._exercises(), ExerciseSettingsRepository(self._session))
+
+    def create_exercise(self) -> CreateExercise:
+        return CreateExercise(self._exercises(), UnitOfWork(self._session))
+
+    def update_exercise(self) -> UpdateExercise:
+        return UpdateExercise(self._exercises(), UnitOfWork(self._session))
+
+    def delete_exercise(self) -> DeleteExercise:
+        return DeleteExercise(self._exercises(), UnitOfWork(self._session))
+
+    def save_exercise_settings(self) -> SaveExerciseSettings:
+        return SaveExerciseSettings(
+            self._exercises(),
+            ExerciseSettingsRepository(self._session),
+            UnitOfWork(self._session),
+        )
+
+    def _exercises(self) -> ExerciseRepository:
+        return ExerciseRepository(self._session, self._settings.search_similarity_threshold)
 
 
 class Container:

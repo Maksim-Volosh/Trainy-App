@@ -1,0 +1,46 @@
+from dataclasses import asdict
+
+from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.domain.entities.exercise import ExerciseSettingsEntity, WeightType
+from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
+from app.infrastructure.models import ExerciseSettingsModel
+
+
+def map_model_to_entity(model: ExerciseSettingsModel) -> ExerciseSettingsEntity:
+    return ExerciseSettingsEntity(
+        step=model.step,
+        rest_seconds=model.rest_seconds,
+        weight_type=None if model.weight_type is None else WeightType(model.weight_type),
+        note=model.note,
+    )
+
+
+class ExerciseSettingsRepository(IExerciseSettingsRepository):
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def get(self, user_id: int, exercise_id: int) -> ExerciseSettingsEntity | None:
+        statement = select(ExerciseSettingsModel).where(
+            ExerciseSettingsModel.user_id == user_id,
+            ExerciseSettingsModel.exercise_id == exercise_id,
+        )
+        model = await self._session.scalar(statement)
+        return None if model is None else map_model_to_entity(model)
+
+    async def save(self, user_id: int, exercise_id: int, settings: ExerciseSettingsEntity) -> None:
+        values = asdict(settings)
+        statement = (
+            insert(ExerciseSettingsModel)
+            .values(user_id=user_id, exercise_id=exercise_id, **values)
+            .on_conflict_do_update(
+                index_elements=[
+                    ExerciseSettingsModel.user_id,
+                    ExerciseSettingsModel.exercise_id,
+                ],
+                set_=values,
+            )
+        )
+        await self._session.execute(statement)
