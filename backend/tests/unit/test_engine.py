@@ -1,0 +1,257 @@
+"""The examples of the MVP specification, section 8.2, and the edge cases of section 18."""
+
+from datetime import date, timedelta
+from decimal import Decimal
+
+import pytest
+
+from app.engine.config import EngineConfig
+from app.engine.suggest import (
+    Outcome,
+    adjust_during_workout,
+    classify_outcome,
+    default_target,
+    suggest,
+)
+from app.engine.types import (
+    Addons,
+    BreakReason,
+    Code,
+    Facts,
+    Flag,
+    Kind,
+    Scheme,
+    Session,
+    SetFact,
+    Suggestion,
+    Target,
+)
+
+CONFIG = EngineConfig()
+STEP = Decimal("2.5")
+TODAY = date(2025, 3, 31)
+STRAIGHT = Target(Scheme.STRAIGHT, 3, 8, 12)
+ALL_ADDONS = Addons()
+
+
+def work(weight: str, reps: int, reserve: int | None = None, kind: Kind = Kind.WORK) -> SetFact:
+    return SetFact(kind, Decimal(weight), reps, reserve)
+
+
+def session(days_ago: int, *sets: SetFact) -> Session:
+    return Session(TODAY - timedelta(days=days_ago), sets)
+
+
+def run(
+    *sessions: Session,
+    target: Target = STRAIGHT,
+    reason: BreakReason = BreakReason.REST,
+    addons: Addons = ALL_ADDONS,
+    step: Decimal = STEP,
+) -> Suggestion:
+    return suggest(Facts(sessions, target, step, TODAY, reason, addons), CONFIG)
+
+
+def codes(suggestion: Suggestion) -> list[Code]:
+    return [reason.code for reason in suggestion.reasons]
+
+
+def test_first_time() -> None:
+    suggestion = run()
+
+    assert suggestion.weight is None
+    assert codes(suggestion) == [Code.FIRST_TIME]
+    assert suggestion.flags == (Flag.LOW_DATA,)
+
+
+def test_only_warmups_count_as_no_history() -> None:
+    assert run(session(2, work("20", 12, kind=Kind.WARMUP))).weight is None
+
+
+def test_top_reached_adds_a_step() -> None:
+    suggestion = run(session(3, work("20", 12), work("20", 12), work("20", 12)))
+
+    assert suggestion.weight == Decimal("22.5")
+    assert codes(suggestion) == [Code.TOP_REACHED]
+
+
+def test_otherwise_adds_repetitions() -> None:
+    suggestion = run(session(3, work("20", 12), work("20", 11), work("20", 10)))
+
+    assert (suggestion.weight, codes(suggestion)) == (Decimal(20), [Code.ADD_REPS])
+
+
+def test_drop_sets_and_lighter_sets_do_not_count() -> None:
+    suggestion = run(
+        session(3, work("10", 8), work("20", 12), work("20", 12), work("15", 5, kind=Kind.DROP))
+    )
+
+    assert suggestion.weight == Decimal("22.5")
+
+
+def test_at_the_limit_repeats_the_weight() -> None:
+    sets = [work("20", 12, kind=Kind.FAILURE)] * 3
+
+    suggestion = run(session(3, *sets))
+
+    assert suggestion.weight == Decimal(20)
+    assert codes(suggestion) == [Code.TOP_REACHED, Code.LIMIT_REACHED]
+
+
+def test_too_easy_adds_weight_early() -> None:
+    suggestion = run(session(3, *[work("20", 10, reserve=3)] * 3))
+
+    assert suggestion.weight == Decimal("22.5")
+    assert Code.TOO_EASY in codes(suggestion)
+
+
+def test_reserve_is_silent_without_marks_or_when_switched_off() -> None:
+    unmarked = run(session(3, work("20", 10, 3), work("20", 10)))
+    switched_off = run(session(3, *[work("20", 10, 3)] * 3), addons=Addons(reserve=False))
+
+    assert unmarked.weight == switched_off.weight == Decimal(20)
+
+
+def test_first_miss_holds_the_weight() -> None:
+    suggestion = run(
+        session(6, *[work("20", 12)] * 3),
+        session(3, work("22.5", 9), work("22.5", 8), work("22.5", 7)),
+    )
+
+    assert suggestion.weight == Decimal("22.5")
+    assert codes(suggestion)[-1] == Code.MISSED_ONCE
+
+
+def test_second_miss_returns_the_previous_weight() -> None:
+    missed = [work("22.5", 8), work("22.5", 7)]
+
+    suggestion = run(session(9, *[work("20", 12)] * 3), session(6, *missed), session(3, *missed))
+
+    assert suggestion.weight == Decimal(20)
+    assert codes(suggestion)[-1] == Code.MISSED_TWICE
+
+
+def test_pyramid_of_the_owner() -> None:
+    last = session(3, work("40", 12), work("50", 12), work("60", 10), work("65", 7))
+    target = default_target((last,), is_compound=True, config=CONFIG)
+
+    suggestion = run(last, target=target)
+
+    assert target == Target(Scheme.PYRAMID, 3, 6, 10)
+    assert suggestion.weight == Decimal(65)
+    assert [(s.weight, s.reps) for s in suggestion.lead_ins] == [
+        (Decimal("40.0"), 12),
+        (Decimal("52.5"), 10),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("sets", "scheme"),
+    [
+        ([work("20", 12)] * 3, Scheme.STRAIGHT),
+        ([work("20", 12), work("40", 10), work("40", 9), work("40", 8)], Scheme.STRAIGHT),
+        ([work("60", 8), work("50", 10), work("40", 12)], Scheme.STRAIGHT),
+        ([work("40", 12), work("50", 10), work("60", 8), work("40", 15)], Scheme.PYRAMID),
+    ],
+)
+def test_scheme_detection(sets: list[SetFact], scheme: Scheme) -> None:
+    assert default_target((session(1, *sets),), False, CONFIG).scheme == scheme
+
+
+def test_sixteen_days_of_vacation() -> None:
+    suggestion = run(session(16, *[work("60", 10)] * 3))
+
+    assert suggestion.weight == Decimal("57.5")
+    assert codes(suggestion)[-1] == Code.BREAK_REDUCE
+    assert suggestion.reasons[-1].params == {"days": "16", "percent": "5"}
+
+
+@pytest.mark.parametrize(
+    ("days", "reason", "weight"),
+    [
+        (6, BreakReason.INJURY, "102.5"),
+        (7, BreakReason.REST, "100"),
+        (7, BreakReason.SICK, "95"),
+        (7, BreakReason.INJURY, "90"),
+        (14, BreakReason.BUSY, "95"),
+        (21, BreakReason.SICK, "85"),
+        (35, BreakReason.REST, "90"),
+        (36, BreakReason.REST, "80"),
+        (36, BreakReason.INJURY, "70"),
+    ],
+)
+def test_break_table(days: int, reason: BreakReason, weight: str) -> None:
+    suggestion = run(session(days, *[work("100", 12)] * 3), reason=reason)
+
+    assert suggestion.weight == Decimal(weight)
+
+
+def test_injury_always_warns() -> None:
+    suggestion = run(session(10, work("50", 10)), reason=BreakReason.INJURY)
+
+    assert Flag.INJURY in suggestion.flags
+    assert codes(suggestion)[-1] == Code.INJURY_WARNING
+
+
+def test_break_after_a_miss_never_raises_the_weight() -> None:
+    missed = [work("40", 6)]
+
+    suggestion = run(session(30, work("35", 12)), session(24, *missed), session(21, *missed))
+
+    assert suggestion.weight == Decimal(35)
+
+
+def test_assisted_break_means_more_help() -> None:
+    suggestion = run(session(40, *[work("-30", 10)] * 3), step=Decimal(5))
+
+    assert suggestion.weight == Decimal(-35)
+
+
+def test_assisted_progression_means_less_help() -> None:
+    suggestion = run(session(3, *[work("-30", 12)] * 3), step=Decimal(5))
+
+    assert suggestion.weight == Decimal(-25)
+
+
+def test_returning_adds_weight_before_the_top() -> None:
+    before = session(30, *[work("60", 10)] * 3)
+    after = session(3, *[work("55", 9)] * 3)
+
+    suggestion = run(before, after)
+
+    assert suggestion.weight == Decimal("57.5")
+    assert codes(suggestion)[-1] == Code.RETURNING
+
+
+def test_returning_ends_when_the_weight_is_back() -> None:
+    suggestion = run(
+        session(30, work("60", 10)), session(6, work("60", 9)), session(3, work("55", 9))
+    )
+
+    assert suggestion.weight == Decimal(55)
+
+
+def test_breaks_can_be_switched_off() -> None:
+    suggestion = run(session(40, *[work("60", 10)] * 3), addons=Addons(breaks=False))
+
+    assert (suggestion.weight, suggestion.flags) == (Decimal(60), ())
+
+
+def test_adjusting_during_a_workout() -> None:
+    def adjust(fact: SetFact) -> tuple[Code, Decimal | None] | None:
+        reason = adjust_during_workout(fact, STRAIGHT, STEP, CONFIG)
+        return None if reason is None else (reason.code, reason.weight)
+
+    assert adjust(work("22.5", 7)) == (Code.TOO_HEAVY, Decimal(20))
+    assert adjust(work("22.5", 9, kind=Kind.FAILURE)) == (Code.TOO_HEAVY, Decimal(20))
+    assert adjust(work("22.5", 12, reserve=4)) == (Code.OFFER_MORE, Decimal(25))
+    assert adjust(work("22.5", 10)) is None
+
+
+def test_outcome_for_the_journal() -> None:
+    suggestion = run(session(3, *[work("20", 12)] * 3))
+
+    assert classify_outcome(suggestion, (work("22.5", 8),)) == Outcome.ACCEPTED
+    assert classify_outcome(suggestion, (work("25", 8),)) == Outcome.UP
+    assert classify_outcome(suggestion, (work("20", 12),)) == Outcome.DOWN
+    assert classify_outcome(suggestion, ()) == Outcome.SKIPPED

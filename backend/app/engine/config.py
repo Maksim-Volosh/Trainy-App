@@ -1,0 +1,36 @@
+from dataclasses import dataclass
+from decimal import Decimal
+
+ENGINE_VERSION = "1"
+
+
+@dataclass(frozen=True)
+class BreakStep:
+    """Load reduction in percent for a break of at least `days`, by reason."""
+
+    days: int
+    rest: Decimal
+    sick: Decimal
+    injury: Decimal
+
+
+@dataclass(frozen=True)
+class EngineConfig:
+    sets: int = 3
+    compound_reps: tuple[int, int] = (8, 12)
+    isolation_reps: tuple[int, int] = (12, 15)
+    heavy_reps: tuple[int, int] = (6, 10)  # the heavy set of a pyramid
+    # Lead-in sets of a pyramid: share of the heavy weight and repetitions.
+    lead_ins: tuple[tuple[Decimal, int], ...] = ((Decimal("0.6"), 12), (Decimal("0.8"), 10))
+    easy_reps_in_reserve: int = 3  # all sets this easy: add weight early
+    very_easy_reps_in_reserve: int = 4  # during a workout: offer more weight
+    # Below this a break changes nothing; with no listed percent the weight is only held.
+    break_days: int = 7
+    breaks: tuple[BreakStep, ...] = (
+        BreakStep(7, Decimal(0), Decimal(5), Decimal(10)),
+        BreakStep(14, Decimal(5), Decimal(10), Decimal(15)),
+        BreakStep(21, Decimal(10), Decimal(15), Decimal(20)),
+        BreakStep(36, Decimal(20), Decimal(25), Decimal(30)),
+    )
+    # How many workouts after a break may still add weight on the way back.
+    return_workouts: int = 6

@@ -1,0 +1,121 @@
+from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal
+from enum import StrEnum
+
+
+class Kind(StrEnum):
+    WORK = "work"
+    WARMUP = "warmup"
+    DROP = "drop"
+    FAILURE = "failure"
+
+
+class Scheme(StrEnum):
+    STRAIGHT = "straight"
+    PYRAMID = "pyramid"
+
+
+class BreakReason(StrEnum):
+    REST = "rest"
+    BUSY = "busy"
+    SICK = "sick"
+    INJURY = "injury"
+
+
+class Rule(StrEnum):
+    FIRST_TIME = "first_time"
+    DOUBLE_PROGRESSION = "double_progression"
+    RESERVE = "reserve"
+    FAILURE = "failure"
+    BREAK = "break"
+    ADJUST = "adjust"
+
+
+class Code(StrEnum):
+    """Why the weight is what it is; texts are templates in the interface."""
+
+    FIRST_TIME = "first_time"
+    TOP_REACHED = "top_reached"
+    ADD_REPS = "add_reps"
+    LIMIT_REACHED = "limit_reached"
+    TOO_EASY = "too_easy"
+    MISSED_ONCE = "missed_once"
+    MISSED_TWICE = "missed_twice"
+    BREAK_HOLD = "break_hold"
+    BREAK_REDUCE = "break_reduce"
+    RETURNING = "returning"
+    INJURY_WARNING = "injury_warning"
+    TOO_HEAVY = "too_heavy"
+    OFFER_MORE = "offer_more"
+
+
+class Flag(StrEnum):
+    LOW_DATA = "low_data"
+    AFTER_BREAK = "after_break"
+    INJURY = "injury"
+
+
+@dataclass(frozen=True)
+class SetFact:
+    kind: Kind
+    weight: Decimal  # negative for assistance
+    reps: int
+    reps_in_reserve: int | None = None
+
+
+@dataclass(frozen=True)
+class Session:
+    day: date
+    sets: tuple[SetFact, ...]
+
+
+@dataclass(frozen=True)
+class Target:
+    scheme: Scheme
+    sets: int
+    reps_low: int
+    reps_high: int
+
+
+@dataclass(frozen=True)
+class Addons:
+    reserve: bool = True
+    breaks: bool = True
+    adjust: bool = True
+
+
+@dataclass(frozen=True)
+class Facts:
+    history: tuple[Session, ...]  # oldest first
+    target: Target
+    step: Decimal
+    today: date
+    break_reason: BreakReason = BreakReason.REST
+    addons: Addons = field(default_factory=Addons)
+
+
+@dataclass(frozen=True)
+class LeadIn:
+    weight: Decimal
+    reps: int
+
+
+@dataclass(frozen=True)
+class Reason:
+    rule: Rule
+    code: Code
+    weight: Decimal | None  # the suggestion after this rule
+    params: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class Suggestion:
+    weight: Decimal | None
+    reps_low: int
+    reps_high: int
+    sets: int
+    scheme: Scheme
+    lead_ins: tuple[LeadIn, ...]
+    reasons: tuple[Reason, ...]
+    flags: tuple[Flag, ...]
