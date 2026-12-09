@@ -40,3 +40,12 @@ async def test_parallel_first_requests_create_one_user(
 
     assert [response.status_code for response in responses] == [200] * 10
     assert await database.fetchval("SELECT count(*) FROM users") == 1
+
+
+async def test_name_follows_telegram(client: AsyncClient, make_init_data: InitDataFactory) -> None:
+    await client.get("/api/me", headers={"X-Init-Data": make_init_data(ALLOWED_ID, "Макс")})
+
+    headers = {"X-Init-Data": make_init_data(ALLOWED_ID, "Максим")}
+    response = await client.get("/api/me", headers=headers)
+
+    assert response.json() == {"first_name": "Максим"}

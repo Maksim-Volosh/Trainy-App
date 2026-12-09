@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -29,3 +29,7 @@ class UserRepository(IUserRepository):
         )
         model = await self._session.scalar(query)
         return None if model is None else map_model_to_entity(model)
+
+    async def update_first_name(self, user_id: int, first_name: str) -> None:
+        query = update(UserModel).where(UserModel.id == user_id).values(first_name=first_name)
+        await self._session.execute(query)

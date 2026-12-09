@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 from app.application.services.init_data import InitDataVerifier
 from app.domain.entities.user import UserEntity
 from app.domain.exceptions import AccessDeniedError
@@ -25,6 +27,10 @@ class AuthenticateUser:
 
         user = await self._users.get_by_telegram_id(telegram_user.telegram_id)
         if user is not None:
+            if user.first_name != telegram_user.first_name:
+                await self._users.update_first_name(user.id, telegram_user.first_name)
+                await self._uow.commit()
+                user = replace(user, first_name=telegram_user.first_name)
             return user
 
         user = await self._users.create_if_absent(telegram_user)

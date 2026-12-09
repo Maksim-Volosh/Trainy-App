@@ -19,8 +19,9 @@ from app.main import create_app
 
 BACKEND = Path(__file__).resolve().parents[2]
 ALLOWED_ID = 42
+OTHER_ID = 43
 
-InitDataFactory = Callable[[int], str]
+InitDataFactory = Callable[..., str]
 
 
 def _load_test_env() -> None:
@@ -36,7 +37,7 @@ def _load_test_env() -> None:
 @pytest.fixture(scope="session")
 def settings() -> Iterator[Settings]:
     _load_test_env()
-    os.environ["ALLOWED_TELEGRAM_IDS"] = str(ALLOWED_ID)
+    os.environ["ALLOWED_TELEGRAM_IDS"] = f"{ALLOWED_ID},{OTHER_ID}"
     settings = Settings()
     if not settings.postgres_db.endswith("_test_db"):
         pytest.exit("Refusing to run tests against a database not ending in _test_db", 1)
@@ -82,7 +83,8 @@ async def database(
         password=settings.postgres_password.get_secret_value(),
         database=settings.postgres_db,
     )
-    await connection.execute("TRUNCATE users RESTART IDENTITY CASCADE")
+    # Cascades to custom exercises and settings; the seeded library stays.
+    await connection.execute("DELETE FROM users")
     yield connection
     await connection.close()
 
@@ -99,10 +101,10 @@ async def client(settings: Settings, database: asyncpg.Connection) -> AsyncItera
 @pytest.fixture
 def make_init_data(settings: Settings) -> InitDataFactory:
     # The signature algorithm itself is checked against openssl in the unit tests.
-    def make(telegram_id: int) -> str:
+    def make(telegram_id: int, first_name: str = "Макс") -> str:
         fields = {
             "auth_date": str(int(time.time())),
-            "user": json.dumps({"id": telegram_id, "first_name": "Макс"}),
+            "user": json.dumps({"id": telegram_id, "first_name": first_name}),
         }
         token = settings.bot_token.get_secret_value().encode()
         secret = hmac.new(b"WebAppData", token, hashlib.sha256).digest()
