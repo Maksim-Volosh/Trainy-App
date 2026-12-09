@@ -1,0 +1,48 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from app.api.routers import me
+from app.core.config import Settings
+from app.core.container import Container
+from app.domain.exceptions import AccessDeniedError, InvalidInitDataError
+
+_ERROR_STATUSES: dict[type[Exception], int] = {
+    InvalidInitDataError: 401,
+    AccessDeniedError: 403,
+}
+
+
+async def _handle_domain_error(_: Request, error: Exception) -> JSONResponse:
+    return JSONResponse({"detail": str(error)}, status_code=_ERROR_STATUSES[type(error)])
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    app.state.container = Container(Settings())
+    yield
+    await app.state.container.close()
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(
+        title="Trainy API",
+        lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+    )
+    for error_type in _ERROR_STATUSES:
+        app.add_exception_handler(error_type, _handle_domain_error)
+    app.include_router(me.router, prefix="/api")
+
+    @app.get("/api/health", include_in_schema=False)
+    async def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    return app
+
+
+app = create_app()

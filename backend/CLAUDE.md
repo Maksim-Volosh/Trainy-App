@@ -45,7 +45,6 @@ app/
 
 ```python
 class SomeError(Exception):
-
     message = "Something went wrong."
 
     def __init__(self) -> None:

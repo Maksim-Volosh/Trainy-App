@@ -1,0 +1,50 @@
+from typing import Annotated, Literal, Self
+
+from pydantic import SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from sqlalchemy import URL
+
+_PLACEHOLDERS = {"", "changeme", "change-me", "password", "postgres"}
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(extra="ignore")
+
+    environment: Literal["dev", "prod"] = "dev"
+
+    bot_token: SecretStr
+    webapp_url: str = ""
+    allowed_telegram_ids: Annotated[frozenset[int], NoDecode] = frozenset()
+    init_data_ttl_seconds: int = 24 * 60 * 60
+
+    postgres_host: str = "localhost"
+    postgres_port: int = 5432
+    postgres_user: str = "trainy"
+    postgres_password: SecretStr
+    postgres_db: str = "trainy"
+
+    @field_validator("allowed_telegram_ids", mode="before")
+    @classmethod
+    def _split_ids(cls, value: object) -> object:
+        if isinstance(value, str):
+            return [part.strip() for part in value.split(",") if part.strip()]
+        return value
+
+    @model_validator(mode="after")
+    def _reject_placeholders_in_prod(self) -> Self:
+        if self.environment == "prod":
+            for name in ("bot_token", "postgres_password"):
+                if getattr(self, name).get_secret_value().lower() in _PLACEHOLDERS:
+                    raise ValueError(f"{name} is a placeholder")
+        return self
+
+    @property
+    def database_url(self) -> URL:
+        return URL.create(
+            "postgresql+asyncpg",
+            username=self.postgres_user,
+            password=self.postgres_password.get_secret_value(),
+            host=self.postgres_host,
+            port=self.postgres_port,
+            database=self.postgres_db,
+        )
