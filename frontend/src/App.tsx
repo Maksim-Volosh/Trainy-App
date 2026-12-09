@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { ApiError, getMe, type User } from './api/client';
+import { Home } from './Home';
 import { t } from './i18n';
 
 type State =
@@ -41,12 +42,7 @@ export function App() {
         </main>
       );
     case 'ready':
-      return (
-        <main className="screen">
-          <h1>{t('home.greeting', { name: state.user.first_name })}</h1>
-          <p>{t('home.subtitle')}</p>
-        </main>
-      );
+      return <Home user={state.user} />;
     case 'soon':
       return (
         <main className="screen">

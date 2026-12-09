@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { App } from './App';
 
@@ -9,6 +9,10 @@ function respond(status: number, body: object = {}) {
   vi.stubGlobal('fetch', fetch);
   return fetch;
 }
+
+beforeEach(() => {
+  window.scrollTo = vi.fn();
+});
 
 afterEach(() => {
   cleanup();

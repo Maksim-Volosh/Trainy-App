@@ -21,20 +21,194 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/exercises': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Search Exercises */
+    get: operations['search_exercises_api_exercises_get'];
+    put?: never;
+    /** Create Exercise */
+    post: operations['create_exercise_api_exercises_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/exercises/{exercise_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Exercise */
+    get: operations['get_exercise_api_exercises__exercise_id__get'];
+    /** Update Exercise */
+    put: operations['update_exercise_api_exercises__exercise_id__put'];
+    post?: never;
+    /** Delete Exercise */
+    delete: operations['delete_exercise_api_exercises__exercise_id__delete'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/exercises/{exercise_id}/settings': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Save Exercise Settings */
+    put: operations['save_exercise_settings_api_exercises__exercise_id__settings_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /**
+     * Equipment
+     * @enum {string}
+     */
+    Equipment: 'barbell' | 'dumbbell' | 'machine' | 'cable' | 'smith' | 'bodyweight' | 'other';
     /** ErrorResponse */
     ErrorResponse: {
       /** Detail */
       detail: string;
+    };
+    /** ExerciseCreatedResponse */
+    ExerciseCreatedResponse: {
+      /** Id */
+      id: number;
+    };
+    /** ExerciseDefaultsData */
+    ExerciseDefaultsData: {
+      /** Step */
+      step: number;
+      /** Rest Seconds */
+      rest_seconds: number;
+      weight_type: components['schemas']['WeightType'];
+    };
+    /** ExerciseRequest */
+    ExerciseRequest: {
+      /** Name */
+      name: string;
+      /** Primary Muscles */
+      primary_muscles: components['schemas']['Muscle'][];
+      /** Secondary Muscles */
+      secondary_muscles: components['schemas']['Muscle'][];
+      equipment: components['schemas']['Equipment'];
+      movement_type: components['schemas']['MovementType'];
+      /** Is Compound */
+      is_compound: boolean;
+      weight_type: components['schemas']['WeightType'];
+    };
+    /** ExerciseResponse */
+    ExerciseResponse: {
+      /** Id */
+      id: number;
+      /** Name */
+      name: string;
+      /** Name En */
+      name_en: string | null;
+      /** Primary Muscles */
+      primary_muscles: components['schemas']['Muscle'][];
+      /** Secondary Muscles */
+      secondary_muscles: components['schemas']['Muscle'][];
+      equipment: components['schemas']['Equipment'];
+      movement_type: components['schemas']['MovementType'];
+      /** Is Compound */
+      is_compound: boolean;
+      /** Is Custom */
+      is_custom: boolean;
+      /** Images */
+      images: string[];
+      /** Technique */
+      technique: string[];
+      defaults: components['schemas']['ExerciseDefaultsData'];
+      settings: components['schemas']['ExerciseSettingsData'];
+    };
+    /**
+     * ExerciseSettingsData
+     * @description Overrides of the exercise defaults; null keeps the default.
+     */
+    ExerciseSettingsData: {
+      /** Step */
+      step: number | null;
+      /** Rest Seconds */
+      rest_seconds: number | null;
+      weight_type: components['schemas']['WeightType'] | null;
+      /** Note */
+      note: string | null;
+    };
+    /** ExerciseSummaryResponse */
+    ExerciseSummaryResponse: {
+      /** Id */
+      id: number;
+      /** Name */
+      name: string;
+      /** Primary Muscles */
+      primary_muscles: components['schemas']['Muscle'][];
+      equipment: components['schemas']['Equipment'];
+      /** Is Custom */
+      is_custom: boolean;
+      /** Image */
+      image: string | null;
     };
     /** HTTPValidationError */
     HTTPValidationError: {
       /** Detail */
       detail?: components['schemas']['ValidationError'][];
     };
+    /**
+     * MovementType
+     * @enum {string}
+     */
+    MovementType:
+      | 'horizontal_press'
+      | 'vertical_press'
+      | 'horizontal_pull'
+      | 'vertical_pull'
+      | 'squat'
+      | 'hip_hinge'
+      | 'elbow_flexion'
+      | 'elbow_extension'
+      | 'raise'
+      | 'fly'
+      | 'leg_isolation'
+      | 'abs'
+      | 'other';
+    /**
+     * Muscle
+     * @enum {string}
+     */
+    Muscle:
+      | 'chest'
+      | 'lats'
+      | 'upper_back'
+      | 'front_delt'
+      | 'side_delt'
+      | 'rear_delt'
+      | 'biceps'
+      | 'triceps'
+      | 'quadriceps'
+      | 'hamstrings'
+      | 'glutes'
+      | 'calves'
+      | 'abs';
     /** UserResponse */
     UserResponse: {
       /** First Name */
@@ -53,6 +227,11 @@ export interface components {
       /** Context */
       ctx?: Record<string, never>;
     };
+    /**
+     * WeightType
+     * @enum {string}
+     */
+    WeightType: 'total' | 'per_dumbbell' | 'added' | 'assisted';
   };
   responses: never;
   parameters: never;
@@ -99,6 +278,210 @@ export interface operations {
         content: {
           'application/json': components['schemas']['ErrorResponse'];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  search_exercises_api_exercises_get: {
+    parameters: {
+      query?: {
+        q?: string;
+        muscle?: components['schemas']['Muscle'] | null;
+        equipment?: components['schemas']['Equipment'] | null;
+      };
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ExerciseSummaryResponse'][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  create_exercise_api_exercises_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ExerciseRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ExerciseCreatedResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_exercise_api_exercises__exercise_id__get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ExerciseResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  update_exercise_api_exercises__exercise_id__put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ExerciseRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  delete_exercise_api_exercises__exercise_id__delete: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  save_exercise_settings_api_exercises__exercise_id__settings_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ExerciseSettingsData'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {

@@ -1,6 +1,16 @@
 import type { components } from './schema';
 
-export type User = components['schemas']['UserResponse'];
+type Schemas = components['schemas'];
+
+export type User = Schemas['UserResponse'];
+export type ExerciseSummary = Schemas['ExerciseSummaryResponse'];
+export type Exercise = Schemas['ExerciseResponse'];
+export type ExerciseRequest = Schemas['ExerciseRequest'];
+export type ExerciseSettings = Schemas['ExerciseSettingsData'];
+export type Muscle = Schemas['Muscle'];
+export type Equipment = Schemas['Equipment'];
+export type MovementType = Schemas['MovementType'];
+export type WeightType = Schemas['WeightType'];
 
 export class ApiError extends Error {
   readonly status: number;
@@ -11,14 +21,40 @@ export class ApiError extends Error {
   }
 }
 
-async function get<T>(path: string): Promise<T> {
+async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const response = await fetch(`/api${path}`, {
-    headers: { 'X-Init-Data': window.Telegram?.WebApp.initData ?? '' },
+    method,
+    headers: {
+      'X-Init-Data': window.Telegram?.WebApp.initData ?? '',
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!response.ok) {
     throw new ApiError(response.status);
   }
-  return (await response.json()) as T;
+  return (response.status === 204 ? undefined : await response.json()) as T;
 }
 
-export const getMe = () => get<User>('/me');
+export const getMe = () => request<User>('GET', '/me');
+
+export function searchExercises(q: string, muscle: Muscle | '', equipment: Equipment | '') {
+  const params = new URLSearchParams();
+  if (q) params.set('q', q);
+  if (muscle) params.set('muscle', muscle);
+  if (equipment) params.set('equipment', equipment);
+  return request<ExerciseSummary[]>('GET', `/exercises?${params}`);
+}
+
+export const getExercise = (id: number) => request<Exercise>('GET', `/exercises/${id}`);
+
+export const createExercise = (data: ExerciseRequest) =>
+  request<{ id: number }>('POST', '/exercises', data);
+
+export const updateExercise = (id: number, data: ExerciseRequest) =>
+  request<void>('PUT', `/exercises/${id}`, data);
+
+export const deleteExercise = (id: number) => request<void>('DELETE', `/exercises/${id}`);
+
+export const saveExerciseSettings = (id: number, data: ExerciseSettings) =>
+  request<void>('PUT', `/exercises/${id}/settings`, data);
