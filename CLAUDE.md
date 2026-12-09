@@ -29,7 +29,8 @@
 - `CLAUDE.md`, `.gitignore` — в git.
 - `docs/` — вся документация, **не в git** (у владельца копия отдельно).
 - `spikes/platform_check/` — одноразовый прототип этапа 0, не основа приложения.
-- Будут: `backend/`, `frontend/`, `docker-compose.yml` (этап 1).
+- `backend/CLAUDE.md` — архитектура и правила кода бэкенда (на английском, в git). Подгружается сам, когда Claude работает с файлами в `backend/`.
+- Будут: код в `backend/`, `frontend/`, `docker-compose.yml` (этап 1).
 
 ## Правила
 
