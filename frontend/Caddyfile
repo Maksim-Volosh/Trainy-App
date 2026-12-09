@@ -1,0 +1,16 @@
+:80 {
+	encode gzip
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		# index.html must be fresh after a rebuild; hashed assets may be cached.
+		@html not path /assets/*
+		header @html Cache-Control no-store
+		file_server
+	}
+}
