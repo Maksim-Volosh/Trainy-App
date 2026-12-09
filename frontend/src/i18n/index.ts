@@ -6,7 +6,7 @@ export function t(key: TranslationKey, params: Record<string, string> = {}): str
   return ru[key].replace(/\{(\w+)\}/g, (match, name: string) => params[name] ?? match);
 }
 
-type Prefix = 'muscle' | 'equipment' | 'movement' | 'weight';
+type Prefix = 'muscle' | 'equipment' | 'movement' | 'weightType';
 
 /** All values of one enum, in the order they are listed in the dictionary. */
 export function options<T extends string>(prefix: Prefix): T[] {

@@ -72,6 +72,32 @@ export const ru = {
   'import.duplicates': 'Уже были загружены: {count}',
   'import.created': 'Создано своих упражнений: {count}',
 
+  'hint.title': 'В следующий раз',
+  'hint.sets': 'подходов: {count}',
+  'hint.leadIns': 'Подводящие: {sets}',
+  'hint.why': 'Почему?',
+  'hint.last': 'В прошлый раз рабочий вес: {weight}',
+  'hint.pyramid': 'Лесенка: прогрессия идёт по тяжёлому подходу.',
+
+  'reason.first_time':
+    'Выбери вес, с которым сделаешь {low}–{high} с запасом 2–3. Подсказки начнутся со следующего раза.',
+  'reason.top_reached': 'Все рабочие подходы дошли до {top}, поэтому +{step} кг.',
+  'reason.add_reps': 'Тот же вес: добери до {top} во всех подходах.',
+  'reason.limit_reached': 'Верх взят, но на пределе: закрепи этот вес.',
+  'reason.too_easy': 'Слишком легко: можно прибавить {step} кг.',
+  'reason.missed_once': 'Был подход ниже {low}. Бывает, повтори этот вес.',
+  'reason.missed_twice': 'Два раза подряд ниже {low}: вернёмся назад и наберём повторы.',
+  'reason.break_hold': 'Прошло {days} дней без этого упражнения: пока не прибавляем.',
+  'reason.break_reduce':
+    'Прошло {days} дней без этого упражнения: начнём легче на {percent} % и вернём вес за пару тренировок.',
+  'reason.returning': 'Возвращаем вес после перерыва: до него было {before} кг.',
+  'reason.injury_warning': 'Если болит, не делай это упражнение, замени его.',
+  'reason.too_heavy': 'Тяжело пошло: снизим вес, чтобы попасть в {low}–{high}.',
+  'reason.offer_more': 'Легко: можно прибавить {step} кг.',
+
+  'weight.kg': '{weight} кг',
+  'weight.help': 'помощь {weight} кг',
+
   'set.warmup': 'разминка',
   'set.drop': 'дропсет',
   'set.failure': 'отказ',
@@ -117,8 +143,8 @@ export const ru = {
   'movement.abs': 'Пресс',
   'movement.other': 'Другое',
 
-  'weight.total': 'Весь вес',
-  'weight.per_dumbbell': 'Вес одной гантели',
-  'weight.added': 'Только дополнительный вес',
-  'weight.assisted': 'Помощь тренажёра',
+  'weightType.total': 'Весь вес',
+  'weightType.per_dumbbell': 'Вес одной гантели',
+  'weightType.added': 'Только дополнительный вес',
+  'weightType.assisted': 'Помощь тренажёра',
 } as const;

@@ -143,6 +143,25 @@ export interface components {
       exercise_id: number | null;
     };
     /**
+     * Code
+     * @description Why the weight is what it is; texts are templates in the interface.
+     * @enum {string}
+     */
+    Code:
+      | 'first_time'
+      | 'top_reached'
+      | 'add_reps'
+      | 'limit_reached'
+      | 'too_easy'
+      | 'missed_once'
+      | 'missed_twice'
+      | 'break_hold'
+      | 'break_reduce'
+      | 'returning'
+      | 'injury_warning'
+      | 'too_heavy'
+      | 'offer_more';
+    /**
      * Equipment
      * @enum {string}
      */
@@ -215,6 +234,7 @@ export interface components {
       settings: components['schemas']['ExerciseSettingsData'];
       /** History */
       history: components['schemas']['HistoryData'][];
+      suggestion: components['schemas']['SuggestionData'];
     };
     /**
      * ExerciseSettingsData
@@ -245,6 +265,11 @@ export interface components {
       /** Image */
       image: string | null;
     };
+    /**
+     * Flag
+     * @enum {string}
+     */
+    Flag: 'low_data' | 'after_break' | 'injury';
     /** HTTPValidationError */
     HTTPValidationError: {
       /** Detail */
@@ -303,6 +328,13 @@ export interface components {
       /** Content */
       content: string;
     };
+    /** LeadInData */
+    LeadInData: {
+      /** Weight */
+      weight: number;
+      /** Reps */
+      reps: number;
+    };
     /**
      * MatchConfidence
      * @enum {string}
@@ -345,6 +377,27 @@ export interface components {
       | 'adductors'
       | 'calves'
       | 'abs';
+    /** ReasonData */
+    ReasonData: {
+      rule: components['schemas']['Rule'];
+      code: components['schemas']['Code'];
+      /** Weight */
+      weight: number | null;
+      /** Params */
+      params: {
+        [key: string]: string;
+      };
+    };
+    /**
+     * Rule
+     * @enum {string}
+     */
+    Rule: 'first_time' | 'double_progression' | 'reserve' | 'failure' | 'break' | 'adjust';
+    /**
+     * Scheme
+     * @enum {string}
+     */
+    Scheme: 'straight' | 'pyramid';
     /** SetData */
     SetData: {
       type: components['schemas']['SetType'];
@@ -360,6 +413,26 @@ export interface components {
      * @enum {string}
      */
     SetType: 'work' | 'warmup' | 'drop' | 'failure';
+    /** SuggestionData */
+    SuggestionData: {
+      /** Weight */
+      weight: number | null;
+      /** Previous Weight */
+      previous_weight: number | null;
+      /** Reps Low */
+      reps_low: number;
+      /** Reps High */
+      reps_high: number;
+      /** Sets */
+      sets: number;
+      scheme: components['schemas']['Scheme'];
+      /** Lead Ins */
+      lead_ins: components['schemas']['LeadInData'][];
+      /** Reasons */
+      reasons: components['schemas']['ReasonData'][];
+      /** Flags */
+      flags: components['schemas']['Flag'][];
+    };
     /** UserResponse */
     UserResponse: {
       /** First Name */
@@ -513,7 +586,9 @@ export interface operations {
   };
   get_exercise_api_exercises__exercise_id__get: {
     parameters: {
-      query?: never;
+      query?: {
+        today?: string | null;
+      };
       header?: {
         'x-init-data'?: string;
       };

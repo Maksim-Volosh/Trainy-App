@@ -10,9 +10,10 @@ import {
   type WeightType,
 } from '../api/client';
 import { LoadError, Skeleton } from '../components';
-import { formatDate, formatSet } from '../format';
+import { formatDate, formatSet, today } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
+import { SuggestionBlock } from './SuggestionBlock';
 
 interface Props {
   id: number;
@@ -96,9 +97,9 @@ function Settings({ exercise }: { exercise: Exercise }) {
           value={weightType}
           onChange={(event) => setWeightType(event.target.value as WeightType)}
         >
-          {options<WeightType>('weight').map((value) => (
+          {options<WeightType>('weightType').map((value) => (
             <option key={value} value={value}>
-              {t(`weight.${value}`)}
+              {t(`weightType.${value}`)}
             </option>
           ))}
         </select>
@@ -135,7 +136,7 @@ function Recent({ history }: { history: History[] }) {
 export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
   const load = useCallback(() => {
     void version;
-    return getExercise(id);
+    return getExercise(id, today());
   }, [id, version]);
   const { data: exercise, error, reload } = useLoad(load);
   const [deleteProblem, setDeleteProblem] = useState<TranslationKey>();
@@ -186,6 +187,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
           </ul>
         </>
       )}
+      <SuggestionBlock suggestion={exercise.suggestion} />
       {exercise.history.length > 0 && <Recent history={exercise.history} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
       {exercise.is_custom && (

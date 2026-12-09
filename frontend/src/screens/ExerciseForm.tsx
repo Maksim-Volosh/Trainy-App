@@ -140,9 +140,9 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
           value={data.weight_type}
           onChange={(event) => change({ weight_type: event.target.value as WeightType })}
         >
-          {options<WeightType>('weight').map((value) => (
+          {options<WeightType>('weightType').map((value) => (
             <option key={value} value={value}>
-              {t(`weight.${value}`)}
+              {t(`weightType.${value}`)}
             </option>
           ))}
         </select>

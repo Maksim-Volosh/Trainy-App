@@ -134,6 +134,23 @@ legend {
   padding-left: 20px;
 }
 
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.suggestion button.secondary {
+  background: var(--bg);
+}
+
+.suggestion strong {
+  font-size: 24px;
+}
+
 .photo {
   width: 100%;
   border-radius: 12px;

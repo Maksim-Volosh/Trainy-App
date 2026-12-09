@@ -12,6 +12,7 @@ export type Equipment = Schemas['Equipment'];
 export type MovementType = Schemas['MovementType'];
 export type WeightType = Schemas['WeightType'];
 export type History = Schemas['HistoryData'];
+export type Suggestion = Schemas['SuggestionData'];
 export type ImportPreview = Schemas['ImportPreviewResponse'];
 export type ImportReport = Schemas['ImportReportResponse'];
 export type ImportChoice = Schemas['ChoiceData'];
@@ -50,7 +51,8 @@ export function searchExercises(q: string, muscle: Muscle | '', equipment: Equip
   return request<ExerciseSummary[]>('GET', `/exercises?${params}`);
 }
 
-export const getExercise = (id: number) => request<Exercise>('GET', `/exercises/${id}`);
+export const getExercise = (id: number, today: string) =>
+  request<Exercise>('GET', `/exercises/${id}?today=${today}`);
 
 export const createExercise = (data: ExerciseRequest) =>
   request<{ id: number }>('POST', '/exercises', data);

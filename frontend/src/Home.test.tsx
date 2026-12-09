@@ -23,6 +23,24 @@ const CARD = {
   technique: ['Опускай гантели к верху груди'],
   defaults: { step: 2.5, rest_seconds: 150, weight_type: 'per_dumbbell' },
   settings: { step: null, rest_seconds: null, weight_type: null, note: null },
+  suggestion: {
+    weight: 25,
+    previous_weight: 22.5,
+    reps_low: 8,
+    reps_high: 12,
+    sets: 3,
+    scheme: 'straight',
+    lead_ins: [],
+    reasons: [
+      {
+        rule: 'double_progression',
+        code: 'top_reached',
+        weight: 25,
+        params: { top: '12', step: '2.50' },
+      },
+    ],
+    flags: [],
+  },
   history: [
     {
       performed_on: '2024-11-05',
@@ -137,4 +155,16 @@ test('imports the pending file with the confirmed choices', async () => {
       { name: 'Мой тренажёр', exercise_id: null },
     ],
   });
+});
+
+test('explains the suggested weight', async () => {
+  fireEvent.click(await openList());
+  expect(await screen.findByText('25 кг × 8–12')).toBeTruthy();
+
+  fireEvent.click(screen.getByText('Почему?'));
+
+  expect(screen.getByText('В прошлый раз рабочий вес: 22,5 кг')).toBeTruthy();
+  expect(
+    screen.getByText('Все рабочие подходы дошли до 12, поэтому +2,5 кг. → 25 кг'),
+  ).toBeTruthy();
 });
