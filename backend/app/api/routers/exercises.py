@@ -29,9 +29,11 @@ async def search_exercises(
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
 ) -> list[ExerciseSummaryResponse]:
-    exercises = await container.search_exercises().execute(user.id, q, muscle, equipment)
+    exercises, done = await container.search_exercises().execute(user.id, q, muscle, equipment)
     base_url = container.exercise_image_base_url()
-    return [map_exercise_to_summary(exercise, base_url) for exercise in exercises]
+    return [
+        map_exercise_to_summary(exercise, exercise.id in done, base_url) for exercise in exercises
+    ]
 
 
 @router.post("", response_model=ExerciseCreatedResponse, status_code=status.HTTP_201_CREATED)
@@ -51,9 +53,13 @@ async def get_exercise(
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
 ) -> ExerciseResponse:
-    exercise, settings = await container.get_exercise().execute(user.id, exercise_id)
+    exercise, settings, history = await container.get_exercise().execute(user.id, exercise_id)
     return map_exercise_to_response(
-        exercise, settings, container.exercise_defaults(), container.exercise_image_base_url()
+        exercise,
+        settings,
+        history,
+        container.exercise_defaults(),
+        container.exercise_image_base_url(),
     )
 
 

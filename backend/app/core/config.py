@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     rest_isolation_seconds: int = 90
     search_similarity_threshold: float = 0.4
 
+    exercise_history_limit: int = 5
+
     postgres_host: str = "localhost"
     postgres_port: int = 5432
     postgres_user: str = "trainy"

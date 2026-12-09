@@ -1,16 +1,25 @@
-from app.domain.exceptions import ExerciseNotFoundError
+from app.domain.exceptions import ExerciseInUseError, ExerciseNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
+from app.domain.interfaces.workout_repository import IWorkoutRepository
 
 
 class DeleteExercise:
-    def __init__(self, exercises: IExerciseRepository, uow: IUnitOfWork) -> None:
+    def __init__(
+        self,
+        exercises: IExerciseRepository,
+        workouts: IWorkoutRepository,
+        uow: IUnitOfWork,
+    ) -> None:
         self._exercises = exercises
+        self._workouts = workouts
         self._uow = uow
 
     async def execute(self, user_id: int, exercise_id: int) -> None:
         exercise = await self._exercises.get_visible(exercise_id, user_id)
         if exercise is None or exercise.owner_id != user_id:
             raise ExerciseNotFoundError
+        if exercise_id in await self._workouts.used_exercise_ids(user_id):
+            raise ExerciseInUseError
         await self._exercises.delete(exercise_id)
         await self._uow.commit()

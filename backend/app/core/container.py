@@ -4,13 +4,17 @@ from contextlib import asynccontextmanager
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.application.services.init_data import InitDataVerifier
+from app.application.use_cases.apply_import import ApplyImport
 from app.application.use_cases.authenticate_user import AuthenticateUser
 from app.application.use_cases.create_exercise import CreateExercise
 from app.application.use_cases.delete_exercise import DeleteExercise
 from app.application.use_cases.get_exercise import GetExercise
+from app.application.use_cases.preview_import import PreviewImport
+from app.application.use_cases.register_user import RegisterUser
 from app.application.use_cases.save_exercise_settings import SaveExerciseSettings
 from app.application.use_cases.search_exercises import SearchExercises
 from app.application.use_cases.update_exercise import UpdateExercise
+from app.application.use_cases.upload_import import UploadImport
 from app.core.config import Settings
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.infrastructure.db import UnitOfWork
@@ -18,7 +22,9 @@ from app.infrastructure.repositories.exercise_repository import ExerciseReposito
 from app.infrastructure.repositories.exercise_settings_repository import (
     ExerciseSettingsRepository,
 )
+from app.infrastructure.repositories.import_repository import ImportRepository
 from app.infrastructure.repositories.user_repository import UserRepository
+from app.infrastructure.repositories.workout_repository import WorkoutRepository
 
 
 class RequestContainer:
@@ -34,9 +40,31 @@ class RequestContainer:
                 bot_token=self._settings.bot_token.get_secret_value(),
                 ttl_seconds=self._settings.init_data_ttl_seconds,
             ),
+            register_user=self.register_user(),
+        )
+
+    def register_user(self) -> RegisterUser:
+        return RegisterUser(
             users=UserRepository(self._session),
             uow=UnitOfWork(self._session),
             allowed_telegram_ids=self._settings.allowed_telegram_ids,
+        )
+
+    def preview_import(self) -> PreviewImport:
+        return PreviewImport(ImportRepository(self._session), self._exercises())
+
+    def upload_import(self) -> UploadImport:
+        return UploadImport(
+            ImportRepository(self._session), self.preview_import(), UnitOfWork(self._session)
+        )
+
+    def apply_import(self) -> ApplyImport:
+        return ApplyImport(
+            ImportRepository(self._session),
+            self._exercises(),
+            WorkoutRepository(self._session),
+            UnitOfWork(self._session),
+            self.exercise_defaults(),
         )
 
     def exercise_defaults(self) -> ExerciseDefaults:
@@ -49,10 +77,15 @@ class RequestContainer:
         return self._settings.exercise_image_base_url
 
     def search_exercises(self) -> SearchExercises:
-        return SearchExercises(self._exercises())
+        return SearchExercises(self._exercises(), WorkoutRepository(self._session))
 
     def get_exercise(self) -> GetExercise:
-        return GetExercise(self._exercises(), ExerciseSettingsRepository(self._session))
+        return GetExercise(
+            self._exercises(),
+            ExerciseSettingsRepository(self._session),
+            WorkoutRepository(self._session),
+            self._settings.exercise_history_limit,
+        )
 
     def create_exercise(self) -> CreateExercise:
         return CreateExercise(self._exercises(), UnitOfWork(self._session))
@@ -61,7 +94,9 @@ class RequestContainer:
         return UpdateExercise(self._exercises(), UnitOfWork(self._session))
 
     def delete_exercise(self) -> DeleteExercise:
-        return DeleteExercise(self._exercises(), UnitOfWork(self._session))
+        return DeleteExercise(
+            self._exercises(), WorkoutRepository(self._session), UnitOfWork(self._session)
+        )
 
     def save_exercise_settings(self) -> SaveExerciseSettings:
         return SaveExerciseSettings(

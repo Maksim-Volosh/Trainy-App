@@ -19,6 +19,34 @@ class DuplicateExerciseNameError(Exception):
         super().__init__(self.message)
 
 
+class ExerciseInUseError(Exception):
+    message = "The exercise has recorded sets."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)
+
+
+class InvalidImportFileError(Exception):
+    message = "This is not a FitNotes export."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)
+
+
+class ImportNotFoundError(Exception):
+    message = "Import not found."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)
+
+
+class IncompleteMappingError(Exception):
+    message = "Every exercise of the file needs a choice."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)
+
+
 class AccessDeniedError(Exception):
     message = "This Telegram account has no access yet."
 

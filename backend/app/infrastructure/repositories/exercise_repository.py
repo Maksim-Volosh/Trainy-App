@@ -29,6 +29,7 @@ def map_model_to_entity(model: ExerciseModel) -> ExerciseEntity:
         owner_id=model.owner_id,
         name=model.name_ru,
         name_en=model.name_en,
+        synonyms=tuple(model.synonyms),
         primary_muscles=tuple(Muscle(value) for value in model.primary_muscles),
         secondary_muscles=tuple(Muscle(value) for value in model.secondary_muscles),
         equipment=Equipment(model.equipment),

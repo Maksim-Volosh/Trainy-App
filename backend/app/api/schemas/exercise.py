@@ -1,3 +1,4 @@
+from datetime import date
 from decimal import Decimal
 from typing import Annotated
 
@@ -12,6 +13,7 @@ from app.domain.entities.exercise import (
     NewExerciseEntity,
     WeightType,
 )
+from app.domain.entities.workout import HistoryEntry, SetType
 from app.domain.services.exercise_defaults import ExerciseDefaults
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
@@ -24,6 +26,7 @@ class ExerciseSummaryResponse(BaseModel):
     primary_muscles: list[Muscle]
     equipment: Equipment
     is_custom: bool
+    is_done: bool
     image: str | None
 
 
@@ -42,6 +45,18 @@ class ExerciseDefaultsData(BaseModel):
     weight_type: WeightType
 
 
+class SetData(BaseModel):
+    type: SetType
+    weight: float
+    reps: int
+    note: str | None
+
+
+class HistoryData(BaseModel):
+    performed_on: date
+    sets: list[SetData]
+
+
 class ExerciseResponse(BaseModel):
     id: int
     name: str
@@ -56,6 +71,7 @@ class ExerciseResponse(BaseModel):
     technique: list[str]
     defaults: ExerciseDefaultsData
     settings: ExerciseSettingsData
+    history: list[HistoryData]
 
 
 class ExerciseRequest(BaseModel):
@@ -73,7 +89,7 @@ class ExerciseCreatedResponse(BaseModel):
 
 
 def map_exercise_to_summary(
-    exercise: ExerciseEntity, image_base_url: str
+    exercise: ExerciseEntity, is_done: bool, image_base_url: str
 ) -> ExerciseSummaryResponse:
     return ExerciseSummaryResponse(
         id=exercise.id,
@@ -81,6 +97,7 @@ def map_exercise_to_summary(
         primary_muscles=list(exercise.primary_muscles),
         equipment=exercise.equipment,
         is_custom=exercise.owner_id is not None,
+        is_done=is_done,
         image=image_base_url + exercise.images[0] if exercise.images else None,
     )
 
@@ -88,6 +105,7 @@ def map_exercise_to_summary(
 def map_exercise_to_response(
     exercise: ExerciseEntity,
     settings: ExerciseSettingsEntity | None,
+    history: list[HistoryEntry],
     defaults: ExerciseDefaults,
     image_base_url: str,
 ) -> ExerciseResponse:
@@ -115,6 +133,16 @@ def map_exercise_to_response(
             weight_type=overrides.weight_type,
             note=overrides.note,
         ),
+        history=[
+            HistoryData(
+                performed_on=entry.performed_on,
+                sets=[
+                    SetData(type=s.type, weight=float(s.weight), reps=s.reps, note=s.note)
+                    for s in entry.sets
+                ],
+            )
+            for entry in history
+        ],
     )
 
 
