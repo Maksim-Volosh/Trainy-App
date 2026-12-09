@@ -25,7 +25,11 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px 20px;
+  /* In full screen Telegram draws its buttons over the page: keep clear of them. */
+  padding: calc(
+      24px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)
+    )
+    20px calc(24px + var(--tg-safe-area-inset-bottom, 0px));
 }
 
 h1,
@@ -203,5 +207,5 @@ button.item {
 /* The main action stays under the thumb while the list scrolls. */
 button.bottom {
   position: sticky;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: max(12px, env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
 }
