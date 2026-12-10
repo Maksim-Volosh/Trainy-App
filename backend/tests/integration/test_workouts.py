@@ -367,3 +367,22 @@ async def test_a_replaced_exercise_has_no_rows_left_and_can_still_be_deleted(
     )
     old = next(e for e in after.json()["exercises"] if e["id"] == first["id"])
     assert old["planned"] == []
+
+
+async def test_recorded_sets_change_places(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout, sets_url = await start_with_exercise(client, auth)
+    for reps in (12, 10, 8):
+        done = (await client.post(sets_url, json=new_set(40, reps), headers=auth)).json()
+    first, second, third = [s["id"] for s in done["exercises"][0]["sets"]]
+
+    url = f"{sets_url}/order"
+    # An unknown ID is ignored, a missing one stays at the end.
+    moved = await client.put(url, json={"ids": [third, 999_999, first]}, headers=auth)
+
+    assert moved.status_code == 200
+    assert [s["id"] for s in moved.json()["exercises"][0]["sets"]] == [third, first, second]
+    again = (await client.get(f"/api/workouts/{workout['id']}", headers=auth)).json()
+    assert [s["reps"] for s in again["exercises"][0]["sets"]] == [8, 12, 10]

@@ -298,6 +298,17 @@ class WorkoutLogRepository(IWorkoutLogRepository):
     async def delete_set(self, set_id: int) -> None:
         await self._session.execute(delete(SetModel).where(SetModel.id == set_id))
 
+    async def reorder_sets(self, workout_exercise_id: int, set_ids: list[int]) -> None:
+        positions = {item: position for position, item in enumerate(set_ids)}
+        await self._session.execute(
+            update(SetModel)
+            .where(
+                SetModel.workout_exercise_id == workout_exercise_id,
+                SetModel.id.in_(positions),
+            )
+            .values(position=case(positions, value=SetModel.id))
+        )
+
     async def set_rest(self, workout_id: int, rest: RestEntity | None) -> None:
         await self._session.execute(
             update(WorkoutModel)

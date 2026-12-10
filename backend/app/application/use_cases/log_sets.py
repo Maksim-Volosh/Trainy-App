@@ -108,6 +108,19 @@ class LogSets:
         await self._uow.commit()
         return keep
 
+    async def reorder(
+        self, user_id: int, workout_id: int, workout_exercise_id: int, ids: list[int]
+    ) -> None:
+        workout = await self._workout(user_id, workout_id)
+        item = find_item(workout, workout_exercise_id)
+        # IDs of other exercises are ignored; missing ones keep their order at the end.
+        known = [s.id for s in item.sets]
+        ordered = [i for i in dict.fromkeys(ids) if i in known]
+        ordered += [i for i in known if i not in ordered]
+        if ordered:
+            await self._log.reorder_sets(item.id, ordered)
+        await self._uow.commit()
+
     @staticmethod
     def _require_set(workout: WorkoutEntity, set_id: int) -> None:
         if not any(s.id == set_id for item in workout.exercises for s in item.sets):

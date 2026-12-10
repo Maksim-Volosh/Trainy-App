@@ -15,17 +15,15 @@ interface Drag {
   height: number;
 }
 
+export type RowProps = ReturnType<ReturnType<typeof useDragOrder>>;
+
 export function useDragOrder(onMove: (from: number, to: number) => void) {
   const [drag, setDrag] = useState<Drag>();
   const stop = useRef<() => void>(undefined);
   useEffect(() => () => stop.current?.(), []);
 
   const start = (event: PointerEvent<HTMLElement>, from: number) => {
-    const target = event.target as HTMLElement;
-    // The controls of an open row are for pressing, not for holding.
-    if (event.button > 0 || target.closest('input, .stepper, .chips, .log, .type-pick, .link')) {
-      return;
-    }
+    if (event.button > 0) return;
     stop.current?.();
     const row = event.currentTarget;
     const list = [...row.parentElement!.children] as HTMLElement[];

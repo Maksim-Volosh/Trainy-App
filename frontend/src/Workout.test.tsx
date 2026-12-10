@@ -267,21 +267,12 @@ test('a deleted set leaves the screen at once and gives its number back', async 
   expect(screen.queryByText('40 кг × 10')).toBeNull();
 });
 
-const rowTexts = () =>
-  [...document.querySelectorAll('.upcoming > li')].map((row) => row.textContent);
+const rowTexts = () => [...document.querySelectorAll('.left li')].map((row) => row.textContent);
 
-test('lists every set to do and records the one that was opened', async () => {
+test('names the sets that come after the current one', async () => {
   await renderScreen();
-  expect(rowTexts()).toHaveLength(2);
-
-  fireEvent.click(document.querySelector<HTMLElement>('.set-next')!);
-  fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '45' } });
-  fireEvent.click(screen.getByLabelText('Записать подход 2'));
-
-  await vi.waitFor(() => expect(posted()).toHaveLength(1));
-  expect(posted()[0].body).toMatchObject({ weight: 45 });
-  // The set passed over is still to do.
-  await vi.waitFor(() => expect(rowTexts()).toHaveLength(1));
+  expect(screen.getByText('Осталось подходов: 1')).toBeTruthy();
+  expect(rowTexts()).toEqual(['240 кг × 9']);
 });
 
 test('takes the record back and keeps the set with its numbers', async () => {
@@ -296,41 +287,93 @@ test('takes the record back and keeps the set with its numbers', async () => {
     return Promise.resolve(new Response(JSON.stringify(workout)));
   });
 
-  fireEvent.click(screen.getByLabelText('Снять отметку с подхода 1'));
+  fireEvent.click(screen.getByText('37,5 кг × 9'));
+  fireEvent.click(screen.getByText('Снять отметку'));
 
   expect(await screen.findByLabelText('Записать подход 1')).toBeTruthy();
   expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('37,5');
   expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('9');
-  expect(rowTexts()).toHaveLength(2);
+  expect(rowTexts()).toHaveLength(1);
+});
+
+test('folds the set being filled in while a recorded one is corrected', async () => {
+  workout.exercises[0].sets = [
+    { id: 31, type: 'work', weight: 37.5, reps: 9, reps_in_reserve: 2, note: null, record: null },
+  ] as Workout['exercises'][0]['sets'];
+  await renderScreen();
+  fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '45' } });
+
+  fireEvent.click(screen.getByText('37,5 кг × 9'));
+  expect(screen.queryByLabelText(/Записать подход/)).toBeNull();
+
+  fireEvent.click(screen.getByText('Отмена'));
+  // The same set is open again, with what was typed into it.
+  expect(screen.getByLabelText('Записать подход 2')).toBeTruthy();
+  expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('45');
 });
 
 test('adds a set and takes it away again', async () => {
   await renderScreen();
   fireEvent.click(screen.getByText('+ Подход'));
-  expect(rowTexts()).toHaveLength(3);
-  fireEvent.click(screen.getByText('Убрать подход'));
   expect(rowTexts()).toHaveLength(2);
+  fireEvent.click(screen.getByText('Убрать подход'));
+  expect(rowTexts()).toHaveLength(1);
 });
 
-test('moves a set that is held and dragged', async () => {
+test('moves an exercise that is held and dragged in the list', async () => {
+  workout.exercises.push({ ...workout.exercises[0], id: 22, name: 'Тяга' });
   await renderScreen();
-  const rows = () => [...document.querySelectorAll<HTMLElement>('.upcoming > li')];
+  fireEvent.click(screen.getByText(/Упражнение 1 из 2/));
+  const rows = [...document.querySelectorAll<HTMLElement>('.order > li')];
   // jsdom has no layout: every row is 50 pixels high, one under another.
-  rows().forEach((row, index) => {
+  rows.forEach((row, index) => {
     Object.defineProperty(row, 'offsetTop', { value: index * 50 });
     Object.defineProperty(row, 'offsetHeight', { value: 50 });
   });
-  fireEvent.click(rows()[1].querySelector('button')!);
-  fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '20' } });
   vi.useFakeTimers();
-  const second = rows()[1];
 
-  fireEvent.pointerDown(second.querySelector('strong')!, { button: 0, clientX: 0, clientY: 75 });
+  fireEvent.pointerDown(rows[1].querySelector('strong')!, { button: 0, clientX: 0, clientY: 75 });
   act(() => vi.advanceTimersByTime(400));
   fireEvent.pointerMove(window, { clientX: 0, clientY: 10 });
   fireEvent.pointerUp(window);
   act(() => vi.runAllTimers());
   vi.useRealTimers();
 
-  expect(rows()[0].querySelector<HTMLInputElement>('input')?.value).toBe('20');
+  const names = [...document.querySelectorAll('.order strong')].map((name) => name.textContent);
+  expect(names).toEqual(['Тяга', 'Жим штанги лёжа']);
+});
+
+test('moves a recorded set that is held and dragged', async () => {
+  workout.exercises[0].sets = [12, 8].map((reps, index) => ({
+    id: 31 + index,
+    type: 'work',
+    weight: 40,
+    reps,
+    reps_in_reserve: null,
+    note: null,
+    record: null,
+  })) as Workout['exercises'][0]['sets'];
+  await renderScreen();
+  const rows = [...document.querySelectorAll<HTMLElement>('.sets > li')];
+  rows.forEach((row, index) => {
+    Object.defineProperty(row, 'offsetTop', { value: index * 50 });
+    Object.defineProperty(row, 'offsetHeight', { value: 50 });
+  });
+  vi.useFakeTimers();
+
+  fireEvent.pointerDown(rows[1].querySelector('button')!, { button: 0, clientX: 0, clientY: 75 });
+  act(() => vi.advanceTimersByTime(400));
+  fireEvent.pointerMove(window, { clientX: 0, clientY: 10 });
+  fireEvent.pointerUp(window);
+  act(() => vi.runAllTimers());
+  vi.useRealTimers();
+
+  const shown = [...document.querySelectorAll('.sets > li')].map((row) => row.textContent);
+  expect(shown).toEqual(['140 кг × 8', '240 кг × 12']);
+  await vi.waitFor(() =>
+    expect(requests.find((r) => r.method === 'PUT')).toMatchObject({
+      url: '/api/workouts/11/exercises/21/sets/order',
+      body: { ids: [32, 31] },
+    }),
+  );
 });

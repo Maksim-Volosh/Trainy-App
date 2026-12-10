@@ -182,6 +182,21 @@ async def add_set(
     return await _respond(container, user.id, workout_id)
 
 
+@router.put(
+    "/workouts/{workout_id}/exercises/{workout_exercise_id}/sets/order",
+    response_model=WorkoutResponse,
+)
+async def reorder_sets(
+    workout_id: int,
+    workout_exercise_id: int,
+    request: OrderRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> WorkoutResponse:
+    await container.log_sets().reorder(user.id, workout_id, workout_exercise_id, request.ids)
+    return await _respond(container, user.id, workout_id)
+
+
 @router.put("/workouts/{workout_id}/sets/{set_id}", response_model=WorkoutResponse)
 async def update_set(
     workout_id: int,

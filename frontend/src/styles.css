@@ -1300,8 +1300,47 @@ button.icon {
   padding: 0;
 }
 
-/* Sets still to do: one open, the others folded; rows move under a held finger. */
-.upcoming,
+/* What is still to do after the current set: seen at a glance, nothing to press. */
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--accent);
+  border-radius: var(--r2);
+  background: var(--accent-soft);
+}
+
+.left strong {
+  color: var(--accent);
+}
+
+.left ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.left li {
+  display: flex;
+  gap: var(--s2);
+  align-items: baseline;
+  padding: var(--s1) var(--s3);
+  border-radius: var(--r1);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+/* Exercises and recorded sets move under a held finger. */
+.sets li {
+  position: relative;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
 .order {
   display: flex;
   flex-direction: column;
@@ -1309,7 +1348,6 @@ button.icon {
   margin: 0;
 }
 
-.upcoming li,
 .order li {
   position: relative;
   -webkit-touch-callout: none;
@@ -1325,20 +1363,6 @@ button.icon {
   border-radius: var(--r2);
   box-shadow: 0 8px 24px rgb(0 0 0 / 50%);
   opacity: 0.95;
-}
-
-button.set-next {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  width: 100%;
-  min-height: 52px;
-  padding: var(--s1) var(--s3);
-  border: 1px dashed var(--line);
-  background: var(--bg);
-  color: var(--hint);
-  font-weight: 500;
-  text-align: left;
 }
 
 .grip {
@@ -1357,24 +1381,4 @@ button.set-next {
   top: 50%;
   right: var(--s4);
   transform: translateY(-50%);
-}
-
-.sets li.checkable {
-  display: grid;
-  grid-template-columns: 1fr 48px;
-  gap: var(--s2);
-  align-items: center;
-}
-
-.sets li.checkable .form-back {
-  grid-column: 1 / -1;
-}
-
-.sets li.checkable button.set-check {
-  width: 48px;
-  padding: 0;
-  border: 1px solid var(--good);
-  background: transparent;
-  color: var(--good);
-  font-size: 20px;
 }

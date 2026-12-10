@@ -11,6 +11,7 @@ import {
   getWorkout,
   listPrograms,
   removeWorkoutExercise,
+  reorderSets,
   reorderWorkout,
   replaceWorkoutExercise,
   saveProgram,
@@ -178,6 +179,7 @@ export function WorkoutScreen(props: Props) {
     },
     update: (setId, values) => void run(() => updateSet(id, setId, values)),
     remove: (setId) => run(() => deleteSet(id, setId)),
+    reorder: (ids) => void run(() => reorderSets(id, item.id, ids)),
     removeExercise: () => {
       setChosen(null);
       void run(() => removeWorkoutExercise(id, item.id));
