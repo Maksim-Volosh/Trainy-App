@@ -159,6 +159,7 @@ export const ru = {
   'reason.injury_warning': 'Если болит, не делай это упражнение, замени его.',
   'reason.off_range':
     'В прошлый раз {heavy} кг × {reps}: меньше {low} повторений, этот вес пока тяжёлый.',
+  'reason.took_weight': 'Взят вес больше: снова {low}–{high} повторов.',
   'reason.too_heavy': 'Тяжело пошло: снизим вес, чтобы попасть в {low}–{high}.',
   'reason.offer_more': 'Легко: можно прибавить {step} кг.',
   'workout.take': 'Взять {weight}',

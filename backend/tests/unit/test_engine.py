@@ -12,6 +12,7 @@ from app.engine.suggest import (
     classify_outcome,
     default_target,
     suggest,
+    with_taken_weight,
 )
 from app.engine.types import (
     Addons,
@@ -21,6 +22,7 @@ from app.engine.types import (
     Facts,
     Flag,
     Kind,
+    Option,
     Progression,
     Scheme,
     Session,
@@ -481,3 +483,63 @@ def test_no_choice_without_a_far_heavier_working_weight(history: tuple[Session, 
 
     assert Code.OFF_RANGE not in codes(suggestion)
     assert options(suggestion) == []
+
+
+def after_going_lighter(
+    heavy_days: int = 21,
+    muscle_gap: bool = False,
+    unwell: tuple[int, ...] = (),
+    reason: BreakReason = BreakReason.REST,
+) -> Suggestion:
+    """25 kg was done `heavy_days` ago; three days ago 20 kg went to the top of the range."""
+    history = (
+        session(heavy_days, *[work("25", 10)] * 3),
+        session(3, *[work("20", 12)] * 3),
+    )
+    ago = [heavy_days, 3] if muscle_gap else [*range(heavy_days, 3, -7), 3]
+    facts = Facts(
+        history,
+        STRAIGHT,
+        Decimal(5),
+        TODAY,
+        reason,
+        muscle_days=tuple(sorted(TODAY - timedelta(days=d) for d in ago)),
+        unwell_days=tuple(TODAY - timedelta(days=d) for d in unwell),
+    )
+    return suggest(facts, CONFIG)
+
+
+def test_a_weight_lifted_lately_is_no_big_step() -> None:
+    suggestion = after_going_lighter()
+
+    assert (suggestion.weight, suggestion.reps_high) == (Decimal(25), 12)
+    assert Code.MORE_REPS not in codes(suggestion)
+
+
+@pytest.mark.parametrize(
+    "suggestion",
+    [
+        after_going_lighter(heavy_days=49),  # more than six weeks ago
+        after_going_lighter(muscle_gap=True),  # the muscles rested in between
+        after_going_lighter(unwell=(10,)),  # sick or injured since
+        after_going_lighter(reason=BreakReason.SICK),
+    ],
+)
+def test_an_old_weight_is_a_big_step_again(suggestion: Suggestion) -> None:
+    assert (suggestion.weight, suggestion.reps_high) == (Decimal(20), 15)
+    assert suggestion.options == (Option(Choice.WEIGHT, Decimal(25), 12),)
+
+
+def test_illness_before_the_heavy_workout_does_not_count() -> None:
+    assert after_going_lighter(unwell=(21,)).weight == Decimal(25)
+
+
+def test_taking_the_heavier_weight_brings_the_range_back() -> None:
+    suggestion = after_going_lighter(heavy_days=49)
+
+    unchanged = with_taken_weight(suggestion, (work("20", 12),))
+    taken = with_taken_weight(suggestion, (work("25", 8),))
+
+    assert unchanged == suggestion
+    assert (taken.weight, taken.reps_low, taken.reps_high) == (Decimal(25), 8, 12)
+    assert (codes(taken)[-1], taken.options) == (Code.TOOK_WEIGHT, ())

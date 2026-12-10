@@ -23,6 +23,7 @@ from app.domain.services.journal import (
     muscle_days,
     performances,
     progress_of,
+    unwell_days,
 )
 from app.domain.services.muscle_volume import MuscleVolume, weekly_volume
 from app.domain.services.next_day import next_day
@@ -183,6 +184,7 @@ class GetToday:
                     plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression
                 ),
                 break_reason=break_reason or BreakReason.REST,
+                unwell_days=unwell_days(workouts),
                 addons=map_settings_to_addons(settings),
             )
             weight = suggestion.decision.weight

@@ -19,6 +19,7 @@ from app.domain.services.journal import (
     performances,
     progress_of,
     records_by_set,
+    unwell_days,
 )
 from app.engine.config import EngineConfig
 from app.engine.progress import Progress, Status
@@ -77,6 +78,7 @@ class GetExercise:
         step = (settings and settings.step) or exercise.step
         days = await self._workouts.days_loading(user_id, exercise.primary_muscles)
         preferences = await self._preferences.get_settings(user_id)
+        workouts = await self._log.list_all(user_id)
         suggestion = await self._suggest_exercise.execute(
             user_id,
             exercise,
@@ -85,9 +87,9 @@ class GetExercise:
             days,
             today,
             addons=map_settings_to_addons(preferences),
+            unwell_days=unwell_days(workouts),
         )
 
-        workouts = await self._log.list_all(user_id)
         visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         done = performances(workouts, exercise_id)
         loaded = muscle_days(workouts, visible, exercise.primary_muscles)

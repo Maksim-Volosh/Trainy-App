@@ -59,6 +59,7 @@ class Code(StrEnum):
     OFFER_MORE = "offer_more"
     MORE_REPS = "more_reps"
     OFF_RANGE = "off_range"
+    TOOK_WEIGHT = "took_weight"
 
 
 class Flag(StrEnum):
@@ -107,6 +108,8 @@ class Facts:
     addons: Addons = field(default_factory=Addons)
     # Days on which the exercise's muscles were loaded by anything; sorted.
     muscle_days: tuple[date, ...] = ()
+    # Workouts the user came to after sickness or an injury.
+    unwell_days: tuple[date, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -135,6 +138,7 @@ class Option:
 
     choice: Choice
     weight: Decimal
+    reps_high: int | None = None  # where the range changes with the choice
 
 
 @dataclass(frozen=True)

@@ -70,6 +70,7 @@ class SuggestExercise:
                     "break_reason": facts.break_reason,
                     "addons": asdict(facts.addons),
                     "muscle_days": facts.muscle_days[-30:],
+                    "unwell_days": facts.unwell_days[-8:],
                 },
                 default=str,
             )
@@ -99,6 +100,7 @@ class SuggestExercise:
         muscle_days: list[date],
         today: date,
         *,
+        unwell_days: list[date],
         target: Target | None = None,
         break_reason: BreakReason = BreakReason.REST,
         addons: Addons | None = None,
@@ -119,6 +121,7 @@ class SuggestExercise:
             break_reason=break_reason,
             addons=addons or Addons(),
             muscle_days=tuple(muscle_days),
+            unwell_days=tuple(unwell_days),
         )
         made = suggest(facts, self._config)
         if made.weight is None:

@@ -622,7 +622,8 @@ export interface components {
       | 'too_heavy'
       | 'offer_more'
       | 'more_reps'
-      | 'off_range';
+      | 'off_range'
+      | 'took_weight';
     /** DayChoiceData */
     DayChoiceData: {
       /** Id */
@@ -1009,6 +1010,8 @@ export interface components {
       choice: components['schemas']['Choice'];
       /** Weight */
       weight: number;
+      /** Reps High */
+      reps_high: number | null;
     };
     /** OrderRequest */
     OrderRequest: {

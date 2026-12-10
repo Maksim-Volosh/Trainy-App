@@ -158,7 +158,7 @@ test('offers a careful and a bold weight before the first set', async () => {
     lead_ins: [],
     reasons: [{ rule: 'double_progression', code: 'top_reached', weight: 40, params: {} }],
     flags: [],
-    options: [{ choice: 'bold', weight: 45 }],
+    options: [{ choice: 'bold', weight: 45, reps_high: null }],
   };
   await renderScreen();
   const weight = screen.getByLabelText<HTMLInputElement>('Вес, кг');
@@ -167,6 +167,30 @@ test('offers a careful and a bold weight before the first set', async () => {
   expect(weight.value).toBe('45');
   fireEvent.click(screen.getByText('Осторожно: 40 кг'));
   expect(weight.value).toBe('40');
+});
+
+test('brings the usual range back once more weight is taken', async () => {
+  const item = workout.exercises[0];
+  item.suggestion = {
+    weight: 40,
+    previous_weight: 40,
+    reps_low: 8,
+    reps_high: 15,
+    sets: 3,
+    scheme: 'straight',
+    lead_ins: [],
+    reasons: [{ rule: 'double_progression', code: 'more_reps', weight: 40, params: {} }],
+    flags: [],
+    options: [{ choice: 'weight', weight: 45, reps_high: 12 }],
+  };
+  item.planned = item.planned.map((set) => ({ ...set, weight: 40, reps: 12 }));
+  await renderScreen();
+
+  fireEvent.click(screen.getByText('Больше веса: 45 кг'));
+
+  expect(screen.getByText('45 кг × 8–12')).toBeTruthy();
+  expect(screen.getByText('Взят вес больше: снова 8–12 повторов.')).toBeTruthy();
+  expect(screen.getByLabelText<HTMLInputElement>('Повторы').value).toBe('8');
 });
 
 test('offers the usual weight or one counted from a set far heavier than usual', async () => {
@@ -183,7 +207,7 @@ test('offers the usual weight or one counted from a set far heavier than usual',
       { rule: 'failure', code: 'off_range', weight: 120, params: { heavy: '140', reps: '3' } },
     ],
     flags: [],
-    options: [{ choice: 'strength', weight: 115 }],
+    options: [{ choice: 'strength', weight: 115, reps_high: null }],
   };
   item.planned = item.planned.map((set) => ({ ...set, weight: 120 }));
   await renderScreen();

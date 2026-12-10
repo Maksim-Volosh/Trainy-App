@@ -26,12 +26,13 @@ from app.domain.services.journal import (
     muscle_days,
     performances,
     records_by_set,
+    unwell_days,
 )
 from app.engine.config import EngineConfig
 from app.engine.plan import PlannedSet, remaining_sets
 from app.engine.records import Record
 from app.engine.sets import counted
-from app.engine.suggest import adjust_during_workout, overachieved
+from app.engine.suggest import adjust_during_workout, overachieved, with_taken_weight
 from app.engine.types import Addons, BreakReason, Reason, Scheme, Target
 
 
@@ -161,9 +162,11 @@ class WorkoutViewBuilder:
                 target=target,
                 break_reason=workout.break_reason or BreakReason.REST,
                 addons=map_settings_to_addons(settings),
+                unwell_days=unwell_days(before),
             )
-            decision = suggestion.decision
             done = tuple(map_set_to_fact(s) for s in item.sets)
+            decision = with_taken_weight(suggestion.decision, done)
+            suggestion = replace(suggestion, decision=decision)
             done_counted = counted(done)
             if settings.adjust and done_counted:
                 last = done_counted[-1]

@@ -79,6 +79,7 @@ class ReasonData(BaseModel):
 class OptionData(BaseModel):
     choice: Choice
     weight: float
+    reps_high: int | None
 
 
 class SuggestionData(BaseModel):
@@ -260,7 +261,10 @@ def map_suggestion_to_data(suggestion: ExerciseSuggestion) -> SuggestionData:
         lead_ins=[LeadInData(weight=float(s.weight), reps=s.reps) for s in decision.lead_ins],
         reasons=[map_reason_to_data(r) for r in decision.reasons],
         flags=list(decision.flags),
-        options=[OptionData(choice=o.choice, weight=float(o.weight)) for o in decision.options],
+        options=[
+            OptionData(choice=o.choice, weight=float(o.weight), reps_high=o.reps_high)
+            for o in decision.options
+        ],
     )
 
 

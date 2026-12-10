@@ -7,6 +7,7 @@ import {
   type LoggedSet,
   type Replacement,
   type ReplaceReason,
+  type Suggestion,
   type SetValues,
   type WorkoutExercise,
 } from '../api/client';
@@ -329,6 +330,21 @@ function offersFor(item: WorkoutExercise): Offer[] {
   });
 }
 
+/** More weight taken instead of more repetitions: the usual range is back at once. */
+function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggestion {
+  const heavier = suggestion.options.find((o) => o.choice === 'weight' && o.weight === weight);
+  if (!heavier) return suggestion;
+  return {
+    ...suggestion,
+    weight: heavier.weight,
+    reps_high: heavier.reps_high ?? suggestion.reps_high,
+    reasons: [
+      ...suggestion.reasons,
+      { rule: 'double_progression', code: 'took_weight', weight: heavier.weight, params: {} },
+    ],
+  };
+}
+
 export function ExerciseBlock(props: Props) {
   const { workoutId, item, active, actions } = props;
   const [sheet, setSheet] = useState<'replace' | 'step' | null>(null);
@@ -351,6 +367,8 @@ export function ExerciseBlock(props: Props) {
   const planned = active ? item.planned.slice(waiting.length) : [];
   const recorded = done.length + waiting.length;
   const count = active ? planned.length + extra + (planned.length + recorded ? 0 : 1) : 0;
+  const advice = item.suggestion && withTakenWeight(item.suggestion, chosen);
+  const tookWeight = advice !== item.suggestion;
   const rows = Array.from({ length: count }, (_, index) => {
     const base = planned[index] ?? planned.at(-1) ?? fallback;
     // An offered weight replaces the suggested one, not the light sets before it.
@@ -358,7 +376,7 @@ export function ExerciseBlock(props: Props) {
     return {
       type: 'work' as const,
       weight: toFieldText(offered ? chosen : (base.weight ?? fallback.weight)),
-      reps: `${base.reps}`,
+      reps: `${offered && tookWeight ? advice!.reps_low : base.reps}`,
     };
   });
   const number = recorded + 1;
@@ -432,9 +450,7 @@ export function ExerciseBlock(props: Props) {
           })}
         </p>
       )}
-      {active && item.suggestion && (
-        <SuggestionBlock suggestion={item.suggestion} previous={previous} compact />
-      )}
+      {active && advice && <SuggestionBlock suggestion={advice} previous={previous} compact />}
       {active && item.adjustment && (
         <p className="adjust">
           {t(

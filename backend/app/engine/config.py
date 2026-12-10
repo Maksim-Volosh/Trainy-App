@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "6"
+ENGINE_VERSION = "7"
 
 
 @dataclass(frozen=True)
@@ -53,6 +53,9 @@ class EngineConfig:
     # up to this many above the range.
     big_step: Decimal = Decimal("0.10")
     big_step_extra_reps: int = 3
+    # A weight done within the range this lately, with no pause of the muscles or illness
+    # since, is familiar: going back to it is no jump.
+    familiar_days: int = 42
     # Records by estimated maximum (Epley) count only sets up to this many reps.
     estimate_max_reps: int = 12
     # A plateau: this many workouts without a break, no heavier weight and the

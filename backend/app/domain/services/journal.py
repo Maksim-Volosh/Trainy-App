@@ -14,7 +14,7 @@ from app.engine.config import EngineConfig
 from app.engine.progress import Progress, Status, judge_progress
 from app.engine.records import Record, find_records
 from app.engine.rules import rest_of_muscles
-from app.engine.types import Kind, Session, SetFact
+from app.engine.types import BreakReason, Kind, Session, SetFact
 
 
 @dataclass(frozen=True)
@@ -74,6 +74,12 @@ def muscle_days(
             if not wanted or wanted & loaded:
                 days.add(workout.performed_on)
     return sorted(days)
+
+
+def unwell_days(workouts: list[WorkoutEntity]) -> list[date]:
+    """Workouts the user came to after sickness or an injury."""
+    unwell = (BreakReason.SICK, BreakReason.INJURY)
+    return sorted(w.performed_on for w in workouts if w.break_reason in unwell)
 
 
 def records_by_set(

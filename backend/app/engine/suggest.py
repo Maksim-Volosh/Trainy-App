@@ -3,7 +3,7 @@ from decimal import Decimal
 from enum import StrEnum
 
 from app.engine.config import EngineConfig
-from app.engine.rules import CHAIN, Draft, apply_break
+from app.engine.rules import CHAIN, Draft, apply_break, rest_of_muscles
 from app.engine.sets import (
     bold_weight,
     counted_sets,
@@ -14,6 +14,7 @@ from app.engine.sets import (
     working_weight,
 )
 from app.engine.types import (
+    BreakReason,
     Choice,
     Code,
     Facts,
@@ -58,6 +59,39 @@ def _middle(target: Target) -> int:
     return (target.reps_low + target.reps_high) // 2
 
 
+def is_familiar(weight: Decimal, facts: Facts, config: EngineConfig) -> bool:
+    """Whether this weight, or a heavier one, can be taken as one the user still has."""
+    if facts.break_reason in (BreakReason.SICK, BreakReason.INJURY):
+        return False
+    for session in reversed(facts.history):
+        if (facts.today - session.day).days > config.familiar_days:
+            break
+        if any(
+            s.weight >= weight and s.reps >= facts.target.reps_low for s in counted_sets(session)
+        ):
+            rest = rest_of_muscles(facts.muscle_days, session.day, facts.today)
+            unwell = any(session.day < day <= facts.today for day in facts.unwell_days)
+            return rest < config.muscle_break_days and not unwell
+    return False
+
+
+def with_taken_weight(suggestion: Suggestion, done: tuple[SetFact, ...]) -> Suggestion:
+    """The user took the weight instead of more repetitions: the usual range is back."""
+    for option in suggestion.options:
+        if option.choice != Choice.WEIGHT or option.reps_high is None:
+            continue
+        if any(s.weight >= option.weight for s in done if s.kind in (Kind.WORK, Kind.FAILURE)):
+            taken = Reason(Rule.DOUBLE_PROGRESSION, Code.TOOK_WEIGHT, option.weight)
+            return replace(
+                suggestion,
+                weight=option.weight,
+                reps_high=option.reps_high,
+                reasons=(*suggestion.reasons, taken),
+                options=(),
+            )
+    return suggestion
+
+
 def _choose(
     draft: Draft, facts: Facts, config: EngineConfig
 ) -> tuple[Draft, int, tuple[Option, ...]]:
@@ -78,8 +112,9 @@ def _choose(
         target.progression == Progression.REPS
         and is_big_step(facts.step, last_weight, config)
         and not all(s.reps >= top for s in sets)
+        and not is_familiar(draft.weight, facts, config)
     ):
-        heavier = Option(Choice.WEIGHT, draft.weight)
+        heavier = Option(Choice.WEIGHT, draft.weight, target.reps_high)
         draft = draft.explain(
             Rule.DOUBLE_PROGRESSION, Code.MORE_REPS, last_weight, top=top, step=facts.step
         )
@@ -160,15 +195,7 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
             flags=(Flag.LOW_DATA,),
         )
 
-    facts = Facts(
-        history=history,
-        target=target,
-        step=facts.step,
-        today=facts.today,
-        break_reason=facts.break_reason,
-        addons=facts.addons,
-        muscle_days=facts.muscle_days,
-    )
+    facts = replace(facts, history=history)
     off = _find_off_range(facts)
     judged = facts if off is None else _as_last(facts, off.usual)
     draft = Draft(weight=working_weight(judged.history[-1], target.scheme))
