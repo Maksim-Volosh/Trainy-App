@@ -214,8 +214,9 @@ export const ru = {
   'today.noDays': 'В активной программе пока нет дней.',
   'today.createProgram': 'Создать программу',
   'today.continue': 'Продолжить тренировку (начата в {time})',
-  'today.breakAsk': 'Давно не был. Почему?',
-  'today.breakHint': 'Это влияет на вес: после болезни и травмы начнём легче.',
+  'today.breakAsk': 'Тренировок не было {days} дн. Почему?',
+  'today.breakHint':
+    'От ответа зависит вес. После болезни или травмы прибавлять не будем, а после долгого перерыва начнём легче.',
   'today.breakSkip': 'Пропустить',
   'today.target': '{weight} × {reps} × {sets}',
   'today.firstTime': 'Первый раз: вес выберешь сам',

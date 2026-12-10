@@ -86,6 +86,10 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
   };
   const busy = status === 'starting';
   const { active, day } = data;
+  const away = data.last_workout
+    ? Math.round((Date.parse(today()) - Date.parse(data.last_workout)) / 86_400_000)
+    : 0;
+  const breakAsk = t('today.breakAsk', { days: `${away}` });
 
   return (
     <>
@@ -112,10 +116,10 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
               </div>
               {day.ask_break_reason && !skipped && (
                 <div className="card">
-                  <p>{t('today.breakAsk')}</p>
+                  <p>{breakAsk}</p>
                   <p className="hint">{t('today.breakHint')}</p>
                   <Chips
-                    name={t('today.breakAsk')}
+                    name={breakAsk}
                     values={options<BreakReason>('breakReason')}
                     selected={reason}
                     label={(value) => t(`breakReason.${value}`)}

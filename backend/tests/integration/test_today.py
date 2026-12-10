@@ -102,6 +102,32 @@ async def test_a_long_break_asks_for_its_reason(
     assert sick.json()["day"]["exercises"][0]["suggestion"]["weight"] == 35
 
 
+async def test_a_stale_exercise_is_not_taken_for_being_away(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, _ = await make_program(client, auth)
+    await do_workout(client, auth, days[0], TODAY - timedelta(days=30))
+    # Yesterday's workout was about something else.
+    started = await client.post(
+        "/api/workouts",
+        json={"today": (TODAY - timedelta(days=1)).isoformat(), "day_id": None},
+        headers=auth,
+    )
+    other = (await exercise_ids(client, auth, "сгибания на бицепс"))[0]
+    url = f"/api/workouts/{started.json()['id']}"
+    added = await client.post(f"{url}/exercises", json={"exercise_id": other}, headers=auth)
+    item = added.json()["exercises"][0]
+    await client.post(f"{url}/exercises/{item['id']}/sets", json=new_set(10, 10), headers=auth)
+    await client.post(f"{url}/finish", headers=auth)
+
+    body = (
+        await client.get("/api/today", params={"today": TODAY.isoformat()}, headers=auth)
+    ).json()
+
+    assert not body["day"]["ask_break_reason"]
+
+
 async def test_history_and_the_exercise_card(
     client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
 ) -> None:

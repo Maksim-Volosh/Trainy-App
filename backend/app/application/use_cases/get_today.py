@@ -26,7 +26,6 @@ from app.domain.services.muscle_volume import MuscleVolume, weekly_volume
 from app.domain.services.next_day import next_day
 from app.engine.config import EngineConfig
 from app.engine.progress import Status
-from app.engine.rules import rest_of_muscles
 from app.engine.types import BreakReason, Flag, Target
 
 # Time of a set itself, for the length estimate of a day never done yet.
@@ -132,7 +131,9 @@ class GetToday:
         break_reason: BreakReason | None,
     ) -> TodayDay:
         rows = []
-        ask = False
+        # Only about being away: muscles can wait for weeks while the user keeps training.
+        away = (today - workouts[-1].performed_on).days if workouts else 0
+        ask = settings.breaks and away >= self._config.short_break_days
         seconds = 0
         for named in day.exercises:
             plan = named.plan
@@ -170,9 +171,6 @@ class GetToday:
                     plateau=plateau,
                 )
             )
-            if settings.breaks and done:
-                rest = rest_of_muscles(tuple(loaded), done[-1].day, today)
-                ask = ask or rest >= self._config.break_days
             chosen_rest = (own.rest_seconds if own else None) or plan.rest_seconds
             pause = self._rest_rules.working(chosen_rest, exercise.is_compound, settings)
             seconds += plan.sets * (pause + _SET_SECONDS)
