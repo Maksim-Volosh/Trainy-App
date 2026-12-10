@@ -105,6 +105,22 @@ export const ru = {
 
   'scheme.straight': 'Один вес',
   'scheme.pyramid': 'Лесенка',
+  'scheme.straight.hint': 'Все подходы с одним весом.',
+  'scheme.pyramid.hint': 'Два лёгких подводящих (60 % и 80 %), потом тяжёлые.',
+  'progression.reps': 'Когда добрал все повторы',
+  'progression.reps.hint': 'Вес растёт, когда во всех подходах взято верхнее число повторов.',
+  'progression.every': 'Каждую тренировку',
+  'progression.every.hint':
+    'Вес растёт каждый раз, когда все подходы сделаны хотя бы на нижнее число. Подходит новичкам.',
+  'program.edit': 'Изменить',
+  'program.shared': 'Для всех упражнений',
+  'program.sharedSummary': 'Для всех: {target}',
+  'program.progression': 'Когда прибавлять вес',
+  'program.custom': 'Свои настройки',
+  'program.asShared': 'Как у всей программы: {target}',
+  'program.own': 'своё',
+  'program.pyramidShort': 'лесенка {target}',
+  'program.viewHint': 'Нажми на упражнение, чтобы настроить только его.',
 
   'weekday.1': 'Пн',
   'weekday.2': 'Вт',

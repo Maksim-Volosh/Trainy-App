@@ -149,7 +149,7 @@ class WorkoutViewBuilder:
         planned: tuple[PlannedSet, ...] = ()
         if item.plan is not None:
             plan = item.plan
-            target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high)
+            target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
             history = [map_performance_to_history(p) for p in reversed(done_before)]
             suggestion = await self._suggest_exercise.execute(
                 user_id,

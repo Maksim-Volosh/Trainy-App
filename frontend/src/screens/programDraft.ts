@@ -1,15 +1,28 @@
 /** The program being edited: numbers are text so a field can be empty while typing. */
-import type { Program, ProgramRequest, Schedule, Scheme } from '../api/client';
+import type {
+  Program,
+  ProgramDefaults,
+  ProgramRequest,
+  Progression,
+  Schedule,
+  Scheme,
+} from '../api/client';
 
-export interface ItemDraft {
-  key: number;
-  exercise_id: number;
-  name: string;
+export interface TargetDraft {
   scheme: Scheme;
+  progression: Progression;
   sets: string;
   reps_low: string;
   reps_high: string;
+}
+
+export interface ItemDraft extends TargetDraft {
+  key: number;
+  exercise_id: number;
+  name: string;
   rest: string;
+  /** Without own settings the program's are used, and the fields here are ignored. */
+  custom: boolean;
 }
 
 export interface DayDraft {
@@ -25,6 +38,7 @@ export interface Draft {
   is_active: boolean;
   name: string;
   schedule: Schedule;
+  defaults: TargetDraft;
   days: DayDraft[];
 }
 
@@ -32,13 +46,36 @@ let lastKey = 0;
 /** Identifies rows of the editor while they are moved around. */
 export const newKey = () => ++lastKey;
 
-export const emptyDraft: Draft = {
-  id: null,
-  is_active: false,
-  name: '',
-  schedule: 'rotation',
-  days: [],
-};
+export function repsFor(scheme: Scheme, config: ProgramDefaults) {
+  const range = scheme === 'pyramid' ? config.heavy_reps : config.reps;
+  return { reps_low: `${range.low}`, reps_high: `${range.high}` };
+}
+
+export function emptyDraft(config: ProgramDefaults): Draft {
+  return {
+    id: null,
+    is_active: false,
+    name: '',
+    schedule: 'rotation',
+    defaults: {
+      scheme: 'straight',
+      progression: 'reps',
+      sets: `${config.sets}`,
+      ...repsFor('straight', config),
+    },
+    days: [],
+  };
+}
+
+function toTarget(target: Program['defaults']): TargetDraft {
+  return {
+    scheme: target.scheme,
+    progression: target.progression,
+    sets: `${target.sets}`,
+    reps_low: `${target.reps_low}`,
+    reps_high: `${target.reps_high}`,
+  };
+}
 
 export function toDraft(program: Program): Draft {
   return {
@@ -46,22 +83,31 @@ export function toDraft(program: Program): Draft {
     is_active: program.is_active,
     name: program.name,
     schedule: program.schedule,
+    defaults: toTarget(program.defaults),
     days: program.days.map((day) => ({
       key: newKey(),
       id: day.id,
       name: day.name,
       weekdays: day.weekdays,
       items: day.exercises.map((item) => ({
+        ...toTarget(item),
         key: newKey(),
         exercise_id: item.exercise_id,
         name: item.name,
-        scheme: item.scheme,
-        sets: `${item.sets}`,
-        reps_low: `${item.reps_low}`,
-        reps_high: `${item.reps_high}`,
         rest: item.rest_seconds === null ? '' : `${item.rest_seconds}`,
+        custom: item.custom,
       })),
     })),
+  };
+}
+
+function fromTarget(target: TargetDraft) {
+  return {
+    scheme: target.scheme,
+    progression: target.progression,
+    sets: Number(target.sets),
+    reps_low: Number(target.reps_low),
+    reps_high: Number(target.reps_high),
   };
 }
 
@@ -69,17 +115,16 @@ export function toRequest(draft: Draft): ProgramRequest {
   return {
     name: draft.name.trim(),
     schedule: draft.schedule,
+    defaults: fromTarget(draft.defaults),
     days: draft.days.map((day) => ({
       id: day.id,
       name: day.name.trim(),
       weekdays: draft.schedule === 'weekdays' ? day.weekdays : [],
       exercises: day.items.map((item) => ({
+        ...fromTarget(item.custom ? item : draft.defaults),
         exercise_id: item.exercise_id,
-        scheme: item.scheme,
-        sets: Number(item.sets),
-        reps_low: Number(item.reps_low),
-        reps_high: Number(item.reps_high),
         rest_seconds: item.rest.trim() === '' ? null : Number(item.rest),
+        custom: item.custom,
       })),
     })),
   };

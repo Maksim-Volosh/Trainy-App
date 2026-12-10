@@ -858,3 +858,17 @@ button.help {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+button.plan-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+}
+
+button.plan-row small,
+summary small {
+  color: var(--hint);
+  font-weight: 400;
+}

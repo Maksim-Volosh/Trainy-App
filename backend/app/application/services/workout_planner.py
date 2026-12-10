@@ -37,8 +37,22 @@ class WorkoutPlanner:
         stored = await self._programs.find_plan(user_id, exercise.id)
         if stored is not None:
             rest = await self.rest_for(user_id, exercise.id, stored.rest_seconds)
-            return PlanEntity(stored.scheme, stored.sets, stored.reps_low, stored.reps_high, rest)
+            return PlanEntity(
+                stored.scheme,
+                stored.sets,
+                stored.reps_low,
+                stored.reps_high,
+                rest,
+                stored.progression,
+            )
         sessions = tuple(map_performance_to_session(p) for p in performances(workouts, exercise.id))
         target = default_target(sessions, exercise.is_compound, self._config)
         rest = await self.rest_for(user_id, exercise.id, None)
-        return PlanEntity(target.scheme, target.sets, target.reps_low, target.reps_high, rest)
+        return PlanEntity(
+            target.scheme,
+            target.sets,
+            target.reps_low,
+            target.reps_high,
+            rest,
+            target.progression,
+        )

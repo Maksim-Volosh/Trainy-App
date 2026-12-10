@@ -19,6 +19,7 @@ export type ProgramSummary = Schemas['ProgramSummaryResponse'];
 export type ProgramDefaults = Schemas['ProgramDefaultsResponse'];
 export type Schedule = Schemas['Schedule'];
 export type Scheme = Schemas['Scheme'];
+export type Progression = Schemas['Progression'];
 export type ImportPreview = Schemas['ImportPreviewResponse'];
 export type ImportReport = Schemas['ImportReportResponse'];
 export type ImportChoice = Schemas['ChoiceData'];

@@ -109,7 +109,7 @@ class SuggestExercise:
             target = (
                 default_target(sessions, exercise.is_compound, self._config)
                 if plan is None
-                else Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high)
+                else Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
             )
         facts = Facts(
             sessions,

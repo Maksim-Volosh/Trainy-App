@@ -60,7 +60,14 @@ class StartWorkout:
                 exercises.append(
                     NewWorkoutExerciseEntity(
                         plan.exercise_id,
-                        PlanEntity(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, rest),
+                        PlanEntity(
+                            plan.scheme,
+                            plan.sets,
+                            plan.reps_low,
+                            plan.reps_high,
+                            rest,
+                            plan.progression,
+                        ),
                     )
                 )
         workout_id = await self._log.create(

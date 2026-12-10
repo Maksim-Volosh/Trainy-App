@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from enum import StrEnum
 
-from app.engine.types import Scheme
+from app.engine.types import Progression, Scheme, Target
 
 
 class Schedule(StrEnum):
@@ -17,6 +17,8 @@ class DayExerciseEntity:
     reps_low: int
     reps_high: int
     rest_seconds: int | None  # None: the default of the exercise
+    progression: Progression
+    custom: bool  # keeps its own target when the program's defaults change
 
 
 @dataclass(frozen=True)
@@ -39,6 +41,7 @@ class DayDraft:
 class ProgramDraft:
     name: str
     schedule: Schedule
+    defaults: Target  # of every exercise that has no settings of its own
     days: tuple[DayDraft, ...]
 
 
@@ -57,6 +60,7 @@ class ProgramEntity:
     name: str
     schedule: Schedule
     is_active: bool
+    defaults: Target
     days: tuple[DayEntity, ...]
 
 

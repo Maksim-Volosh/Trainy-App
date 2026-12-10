@@ -607,8 +607,6 @@ export interface components {
     };
     /** DayExerciseData */
     DayExerciseData: {
-      /** Exercise Id */
-      exercise_id: number;
       scheme: components['schemas']['Scheme'];
       /** Sets */
       sets: number;
@@ -616,13 +614,20 @@ export interface components {
       reps_low: number;
       /** Reps High */
       reps_high: number;
+      /** @default reps */
+      progression: components['schemas']['Progression'];
+      /** Exercise Id */
+      exercise_id: number;
       /** Rest Seconds */
       rest_seconds: number | null;
+      /**
+       * Custom
+       * @default true
+       */
+      custom: boolean;
     };
     /** DayExerciseResponse */
     DayExerciseResponse: {
-      /** Exercise Id */
-      exercise_id: number;
       scheme: components['schemas']['Scheme'];
       /** Sets */
       sets: number;
@@ -630,8 +635,17 @@ export interface components {
       reps_low: number;
       /** Reps High */
       reps_high: number;
+      /** @default reps */
+      progression: components['schemas']['Progression'];
+      /** Exercise Id */
+      exercise_id: number;
       /** Rest Seconds */
       rest_seconds: number | null;
+      /**
+       * Custom
+       * @default true
+       */
+      custom: boolean;
       /** Name */
       name: string;
     };
@@ -1055,6 +1069,16 @@ export interface components {
       /** Name */
       name: string;
       schedule: components['schemas']['Schedule'];
+      /**
+       * @default {
+       *       "scheme": "straight",
+       *       "sets": 3,
+       *       "reps_low": 8,
+       *       "reps_high": 12,
+       *       "progression": "reps"
+       *     }
+       */
+      defaults: components['schemas']['TargetData'];
       /** Days */
       days: components['schemas']['DayRequest'][];
     };
@@ -1067,6 +1091,7 @@ export interface components {
       schedule: components['schemas']['Schedule'];
       /** Is Active */
       is_active: boolean;
+      defaults: components['schemas']['TargetData'];
       /** Days */
       days: components['schemas']['DayResponse'][];
     };
@@ -1081,6 +1106,11 @@ export interface components {
       /** Days */
       days: number;
     };
+    /**
+     * Progression
+     * @enum {string}
+     */
+    Progression: 'reps' | 'every';
     /** ReasonData */
     ReasonData: {
       rule: components['schemas']['Rule'];
@@ -1301,6 +1331,18 @@ export interface components {
       reasons: components['schemas']['ReasonData'][];
       /** Flags */
       flags: components['schemas']['Flag'][];
+    };
+    /** TargetData */
+    TargetData: {
+      scheme: components['schemas']['Scheme'];
+      /** Sets */
+      sets: number;
+      /** Reps Low */
+      reps_low: number;
+      /** Reps High */
+      reps_high: number;
+      /** @default reps */
+      progression: components['schemas']['Progression'];
     };
     /** TodayDayData */
     TodayDayData: {

@@ -19,7 +19,7 @@ from app.domain.entities.workout import (
     WorkoutSource,
 )
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
-from app.engine.types import BreakReason, Scheme
+from app.engine.types import BreakReason, Progression, Scheme
 from app.infrastructure.models import SetModel, WorkoutExerciseModel, WorkoutModel
 
 
@@ -45,7 +45,12 @@ def map_model_to_workout_exercise(
     if model.scheme is not None:
         assert model.sets and model.reps_low and model.reps_high
         plan = PlanEntity(
-            Scheme(model.scheme), model.sets, model.reps_low, model.reps_high, model.rest_seconds
+            Scheme(model.scheme),
+            model.sets,
+            model.reps_low,
+            model.reps_high,
+            model.rest_seconds,
+            Progression(model.progression or Progression.REPS),
         )
     reason = model.replace_reason
     return WorkoutExerciseEntity(
@@ -90,6 +95,7 @@ def _plan_columns(exercise: NewWorkoutExerciseEntity) -> dict[str, object]:
         "sets": plan.sets,
         "reps_low": plan.reps_low,
         "reps_high": plan.reps_high,
+        "progression": plan.progression,
         "rest_seconds": plan.rest_seconds,
         "replaced_exercise_id": exercise.replaced_exercise_id,
         "replace_reason": exercise.replace_reason,

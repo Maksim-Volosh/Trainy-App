@@ -1,4 +1,5 @@
 import asyncio
+from datetime import date
 from typing import Any
 
 import asyncpg
@@ -123,3 +124,48 @@ async def test_card_follows_the_active_program(client: AsyncClient, me: dict[str
         "reps": {"low": 8, "high": 12},
         "heavy_reps": {"low": 6, "high": 10},
     }
+
+
+async def test_exercises_follow_the_program_unless_set_by_hand(
+    client: AsyncClient, me: dict[str, str]
+) -> None:
+    bench, curl = [
+        await exercise_id(client, me, query) for query in ("жим штанги лёжа", "сгибания на бицепс")
+    ]
+    item = {"scheme": "straight", "sets": 3, "reps_low": 8, "reps_high": 12, "rest_seconds": None}
+    body = {
+        "name": "Фулбади",
+        "schedule": "rotation",
+        "defaults": {
+            "scheme": "straight",
+            "sets": 4,
+            "reps_low": 5,
+            "reps_high": 8,
+            "progression": "every",
+        },
+        "days": [
+            {
+                "id": None,
+                "name": "А",
+                "weekdays": [],
+                "exercises": [
+                    item | {"exercise_id": bench, "custom": False},
+                    item | {"exercise_id": curl, "custom": True},
+                ],
+            }
+        ],
+    }
+
+    saved = (await client.post("/api/programs", json=body, headers=me)).json()
+
+    shared, own = saved["days"][0]["exercises"]
+    assert (shared["sets"], shared["reps_low"], shared["progression"]) == (4, 5, "every")
+    assert (own["sets"], own["reps_low"], own["progression"]) == (3, 8, "reps")
+    assert saved["defaults"] == body["defaults"]
+
+    started = await client.post(
+        "/api/workouts",
+        json={"today": date.today().isoformat(), "day_id": saved["days"][0]["id"]},
+        headers=me,
+    )
+    assert started.json()["exercises"][0]["plan"]["sets"] == 4

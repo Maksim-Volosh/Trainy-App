@@ -1,3 +1,4 @@
+from dataclasses import asdict
 from typing import Annotated, Self
 
 from pydantic import BaseModel, Field, StringConstraints, model_validator
@@ -11,24 +12,32 @@ from app.domain.entities.program import (
     Schedule,
 )
 from app.engine.config import EngineConfig
-from app.engine.types import Scheme
+from app.engine.types import Progression, Scheme, Target
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 
 
-class DayExerciseData(BaseModel):
-    exercise_id: int
+class TargetData(BaseModel):
     scheme: Scheme
     sets: Annotated[int, Field(ge=1, le=10)]
     reps_low: Annotated[int, Field(ge=1, le=50)]
     reps_high: Annotated[int, Field(ge=1, le=50)]
-    rest_seconds: Annotated[int, Field(ge=0, le=900)] | None
+    progression: Progression = Progression.REPS
 
     @model_validator(mode="after")
     def _ordered_range(self) -> Self:
         if self.reps_low > self.reps_high:
             raise ValueError("reps_low is above reps_high")
         return self
+
+
+class DayExerciseData(TargetData):
+    exercise_id: int
+    rest_seconds: Annotated[int, Field(ge=0, le=900)] | None
+    custom: bool = True  # False: take the program's defaults
+
+
+_USUAL = TargetData(scheme=Scheme.STRAIGHT, sets=3, reps_low=8, reps_high=12)
 
 
 class DayRequest(BaseModel):
@@ -41,6 +50,7 @@ class DayRequest(BaseModel):
 class ProgramRequest(BaseModel):
     name: Name
     schedule: Schedule
+    defaults: TargetData = _USUAL
     days: Annotated[list[DayRequest], Field(max_length=14)]
 
 
@@ -60,6 +70,7 @@ class ProgramResponse(BaseModel):
     name: str
     schedule: Schedule
     is_active: bool
+    defaults: TargetData
     days: list[DayResponse]
 
 
@@ -87,6 +98,7 @@ def map_request_to_draft(request: ProgramRequest) -> ProgramDraft:
     return ProgramDraft(
         name=request.name,
         schedule=request.schedule,
+        defaults=Target(**request.defaults.model_dump()),
         days=tuple(
             DayDraft(
                 id=day.id,
@@ -105,6 +117,7 @@ def map_program_to_response(program: ProgramEntity) -> ProgramResponse:
         name=program.name,
         schedule=program.schedule,
         is_active=program.is_active,
+        defaults=TargetData(**asdict(program.defaults)),
         days=[
             DayResponse(
                 id=day.id,
@@ -119,6 +132,8 @@ def map_program_to_response(program: ProgramEntity) -> ProgramResponse:
                         reps_low=item.plan.reps_low,
                         reps_high=item.plan.reps_high,
                         rest_seconds=item.plan.rest_seconds,
+                        progression=item.plan.progression,
+                        custom=item.plan.custom,
                     )
                     for item in day.exercises
                 ],

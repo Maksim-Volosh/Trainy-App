@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, SmallInteger, String, func
+from sqlalchemy import DateTime, ForeignKey, SmallInteger, String, false, func
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -15,6 +15,11 @@ class ProgramModel(Base):
     name: Mapped[str] = mapped_column(String(80))
     schedule: Mapped[str] = mapped_column(String(16))
     is_active: Mapped[bool]
+    scheme: Mapped[str] = mapped_column(String(16), server_default="straight")
+    sets: Mapped[int] = mapped_column(server_default="3")
+    reps_low: Mapped[int] = mapped_column(server_default="8")
+    reps_high: Mapped[int] = mapped_column(server_default="12")
+    progression: Mapped[str] = mapped_column(String(16), server_default="reps")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
@@ -47,3 +52,5 @@ class ProgramExerciseModel(Base):
     reps_low: Mapped[int]
     reps_high: Mapped[int]
     rest_seconds: Mapped[int | None]
+    progression: Mapped[str] = mapped_column(String(16), server_default="reps")
+    custom: Mapped[bool] = mapped_column(server_default=false())

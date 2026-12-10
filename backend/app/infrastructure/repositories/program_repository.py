@@ -1,3 +1,5 @@
+from dataclasses import asdict
+
 from sqlalchemy import delete, exists, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -12,7 +14,7 @@ from app.domain.entities.program import (
     Schedule,
 )
 from app.domain.interfaces.program_repository import IProgramRepository
-from app.engine.types import Scheme
+from app.engine.types import Progression, Scheme, Target
 from app.infrastructure.models import (
     ExerciseModel,
     ProgramDayModel,
@@ -29,6 +31,18 @@ def map_model_to_plan(model: ProgramExerciseModel) -> DayExerciseEntity:
         reps_low=model.reps_low,
         reps_high=model.reps_high,
         rest_seconds=model.rest_seconds,
+        progression=Progression(model.progression),
+        custom=model.custom,
+    )
+
+
+def map_model_to_defaults(model: ProgramModel) -> Target:
+    return Target(
+        scheme=Scheme(model.scheme),
+        sets=model.sets,
+        reps_low=model.reps_low,
+        reps_high=model.reps_high,
+        progression=Progression(model.progression),
     )
 
 
@@ -47,6 +61,8 @@ class ProgramRepository(IProgramRepository):
                 reps_low=item.reps_low,
                 reps_high=item.reps_high,
                 rest_seconds=item.rest_seconds,
+                progression=item.progression,
+                custom=item.custom,
             )
             for position, item in enumerate(day.exercises)
         )
@@ -93,6 +109,7 @@ class ProgramRepository(IProgramRepository):
             name=program.name,
             schedule=Schedule(program.schedule),
             is_active=program.is_active,
+            defaults=map_model_to_defaults(program),
             days=tuple(
                 DayEntity(
                     id=day.id,
@@ -113,7 +130,7 @@ class ProgramRepository(IProgramRepository):
             name=draft.name,
             schedule=draft.schedule,
             is_active=not has_program,
-        )
+        )  # the defaults are written by replace() below
         self._session.add(program)
         await self._session.flush()
         await self.replace(program.id, draft)
@@ -124,7 +141,7 @@ class ProgramRepository(IProgramRepository):
         await self._session.execute(
             update(ProgramModel)
             .where(ProgramModel.id == program_id)
-            .values(name=draft.name, schedule=draft.schedule)
+            .values(name=draft.name, schedule=draft.schedule, **asdict(draft.defaults))
         )
         stored = {
             day.id: day

@@ -18,6 +18,7 @@ import { ImportScreen } from './screens/ImportScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { ProgramEditor } from './screens/ProgramEditor';
 import { ProgramList } from './screens/ProgramList';
+import { ProgramView } from './screens/ProgramView';
 import { SummaryScreen } from './screens/SummaryScreen';
 import { TodayScreen } from './screens/TodayScreen';
 import { WorkoutScreen } from './screens/WorkoutScreen';
@@ -29,6 +30,7 @@ type Route =
   | { name: Tab }
   | { name: 'import' }
   | { name: 'program'; id: number | null }
+  | { name: 'view'; id: number }
   | { name: 'pick'; onPick: (exercise: ExerciseSummary) => void }
   | { name: 'card'; id: number }
   | { name: 'form'; exercise?: Exercise }
@@ -164,7 +166,9 @@ export function Home({ user, newProgram }: Props) {
 
   const deleted = () => {
     unsaved.current = false;
-    pop();
+    // The screen below may be the view of what was just deleted.
+    if (stack.at(-1)?.name === 'program') toRoot('programs');
+    else pop();
   };
 
   const finished = (id: number | null) => {
@@ -209,7 +213,21 @@ export function Home({ user, newProgram }: Props) {
       case 'profile':
         return <ProfileScreen onImport={() => push({ name: 'import' })} />;
       case 'programs':
-        return <ProgramList version={version} onOpen={(id) => push({ name: 'program', id })} />;
+        return (
+          <ProgramList
+            version={version}
+            onOpen={(id) => push(id === null ? { name: 'program', id } : { name: 'view', id })}
+          />
+        );
+      case 'view':
+        return (
+          <ProgramView
+            id={route.id}
+            version={version}
+            onEdit={() => push({ name: 'program', id: route.id })}
+            onChanged={refresh}
+          />
+        );
       case 'program':
         return (
           <ProgramEditor

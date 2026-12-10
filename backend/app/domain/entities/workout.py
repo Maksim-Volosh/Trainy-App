@@ -3,7 +3,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from enum import StrEnum
 
-from app.engine.types import BreakReason, Scheme
+from app.engine.types import BreakReason, Progression, Scheme
 
 
 class WorkoutSource(StrEnum):
@@ -68,6 +68,7 @@ class PlanEntity:
     reps_low: int
     reps_high: int
     rest_seconds: int | None
+    progression: Progression
 
 
 @dataclass(frozen=True)

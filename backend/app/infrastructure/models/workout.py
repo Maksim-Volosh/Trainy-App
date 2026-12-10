@@ -78,6 +78,7 @@ class WorkoutExerciseModel(Base):
     sets: Mapped[int | None]
     reps_low: Mapped[int | None]
     reps_high: Mapped[int | None]
+    progression: Mapped[str | None] = mapped_column(String(16))  # None: by repetitions
     rest_seconds: Mapped[int | None]
     replaced_exercise_id: Mapped[int | None] = mapped_column(
         ForeignKey("exercises.id", deferrable=True, initially="DEFERRED")

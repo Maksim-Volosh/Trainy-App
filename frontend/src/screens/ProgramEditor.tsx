@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react';
 
 import {
-  activateProgram,
   ApiError,
   deleteProgram,
   getProgram,
@@ -10,7 +9,6 @@ import {
   type ExerciseSummary,
   type ProgramDefaults,
   type Schedule,
-  type Scheme,
 } from '../api/client';
 import { LoadError, Skeleton } from '../components';
 import { t, type TranslationKey } from '../i18n';
@@ -25,7 +23,10 @@ import {
   type DayDraft,
   type Draft,
   type ItemDraft,
+  type TargetDraft,
 } from './programDraft';
+import { ExerciseSettings, TargetFields } from './ProgramFields';
+import { formatItem } from './programFormat';
 
 interface Props {
   id: number | null;
@@ -36,17 +37,6 @@ interface Props {
 }
 
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
-const NUMBER_FIELDS = [
-  ['sets', 'program.sets'],
-  ['reps_low', 'program.repsLow'],
-  ['reps_high', 'program.repsHigh'],
-  ['rest', 'program.rest'],
-] as const;
-
-function repsFor(scheme: Scheme, defaults: ProgramDefaults) {
-  const range = scheme === 'pyramid' ? defaults.heavy_reps : defaults.reps;
-  return { reps_low: `${range.low}`, reps_high: `${range.high}` };
-}
 
 function Controls(props: {
   onMove: (shift: number) => void;
@@ -75,43 +65,26 @@ function Controls(props: {
 
 function Item(props: {
   item: ItemDraft;
-  defaults: ProgramDefaults;
+  shared: TargetDraft;
+  config: ProgramDefaults;
   onChange: (changes: Partial<ItemDraft>) => void;
   onMove: (shift: number) => void;
   onRemove: () => void;
 }) {
   const { item } = props;
   return (
-    <div className="suggestion">
-      <p>{item.name}</p>
-      <label>
-        {t('program.scheme')}
-        <select
-          value={item.scheme}
-          onChange={(event) => {
-            const scheme = event.target.value as Scheme;
-            props.onChange({ scheme, ...repsFor(scheme, props.defaults) });
-          }}
-        >
-          <option value="straight">{t('scheme.straight')}</option>
-          <option value="pyramid">{t('scheme.pyramid')}</option>
-        </select>
-      </label>
-      <div className="row">
-        {NUMBER_FIELDS.map(([field, label]) => (
-          <label key={field}>
-            <small>{t(label)}</small>
-            <input
-              inputMode="numeric"
-              value={item[field]}
-              placeholder={field === 'rest' ? t('program.restAuto') : undefined}
-              onChange={(event) => props.onChange({ [field]: event.target.value })}
-            />
-          </label>
-        ))}
-      </div>
+    <details className="card">
+      <summary>
+        {item.name} <small>{formatItem(item, props.shared)}</small>
+      </summary>
+      <ExerciseSettings
+        item={item}
+        shared={props.shared}
+        config={props.config}
+        onChange={props.onChange}
+      />
       <Controls onMove={props.onMove} onRemove={props.onRemove} />
-    </div>
+    </details>
   );
 }
 
@@ -168,12 +141,11 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
           ...day.items,
           {
             key: newKey(),
+            ...draft.defaults,
             exercise_id: exercise.id,
             name: exercise.name,
-            scheme: 'straight',
-            sets: `${defaults.sets}`,
-            ...repsFor('straight', defaults),
             rest: '',
+            custom: false,
           },
         ],
       })),
@@ -197,15 +169,6 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
     );
   };
 
-  const activate = (id: number) =>
-    activateProgram(id).then(
-      () => {
-        setDraft((current) => ({ ...current, is_active: true }));
-        props.onChanged();
-      },
-      () => setProblem('notSaved'),
-    );
-
   const remove = async (id: number) => {
     if (!(await confirm(t('program.deleteConfirm')))) return;
     deleteProgram(id).then(props.onDeleted, () => setProblem('notSaved'));
@@ -222,6 +185,14 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
           onChange={(event) => change((c) => ({ ...c, name: event.target.value }))}
         />
       </label>
+      <section className="card">
+        <h2>{t('program.shared')}</h2>
+        <TargetFields
+          value={draft.defaults}
+          config={defaults}
+          onChange={(changes) => change((c) => ({ ...c, defaults: { ...c.defaults, ...changes } }))}
+        />
+      </section>
       <label>
         {t('program.schedule')}
         <select
@@ -269,7 +240,8 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
             <Item
               key={item.key}
               item={item}
-              defaults={defaults}
+              shared={draft.defaults}
+              config={defaults}
               onChange={(changes) =>
                 changeDay(day.key, (d) => ({
                   ...d,
@@ -303,11 +275,6 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
         {t('program.addDay')}
       </button>
 
-      {draft.id !== null && !draft.is_active && (
-        <button type="button" className="secondary" onClick={() => void activate(draft.id!)}>
-          {t('program.activate')}
-        </button>
-      )}
       {draft.id !== null && (
         <button type="button" className="secondary" onClick={() => void remove(draft.id!)}>
           {t('program.delete')}
@@ -327,7 +294,7 @@ export function ProgramEditor(props: Props) {
   const load = useCallback(
     () =>
       Promise.all([
-        id === null ? Promise.resolve(emptyDraft) : getProgram(id).then(toDraft),
+        id === null ? getProgramDefaults().then(emptyDraft) : getProgram(id).then(toDraft),
         getProgramDefaults(),
       ]),
     [id],

@@ -148,7 +148,9 @@ class GetToday:
                 [map_performance_to_history(p) for p in reversed(done)],
                 loaded,
                 today,
-                target=Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high),
+                target=Target(
+                    plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression
+                ),
                 break_reason=break_reason or BreakReason.REST,
                 addons=map_settings_to_addons(settings),
             )
