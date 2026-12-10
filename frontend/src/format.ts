@@ -16,6 +16,18 @@ export function formatDate(day: string): string {
   return format.format(new Date(year, month - 1, date));
 }
 
+const weekdayFormat = new Intl.DateTimeFormat('ru-RU', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+});
+
+/** A coming date with its weekday: "пт, 11 дек.". */
+export function formatWeekday(day: string): string {
+  const [year, month, date] = day.split('-').map(Number);
+  return weekdayFormat.format(new Date(year, month - 1, date));
+}
+
 /** The phone's calendar date as YYYY-MM-DD. */
 export function today(): string {
   const now = new Date();

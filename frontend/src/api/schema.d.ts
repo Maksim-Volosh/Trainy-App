@@ -628,6 +628,7 @@ export interface components {
       id: number;
       /** Name */
       name: string;
+      planned: components['schemas']['PlannedWorkoutData'] | null;
     };
     /** DayExerciseData */
     DayExerciseData: {
@@ -1440,6 +1441,8 @@ export interface components {
       /** Last Workout */
       last_workout: string | null;
       missed: components['schemas']['PlannedWorkoutData'] | null;
+      /** Rest Day */
+      rest_day: boolean;
       /** Muscles */
       muscles: components['schemas']['MuscleData'][] | null;
     };

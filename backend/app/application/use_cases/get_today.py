@@ -1,7 +1,7 @@
 """The home screen: the next day of the program with a suggestion per exercise."""
 
 from dataclasses import dataclass, replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from statistics import median
 
 from app.application.services.workout_view import RestRules, map_settings_to_addons
@@ -10,7 +10,7 @@ from app.application.use_cases.suggest_exercise import ExerciseSuggestion, Sugge
 from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.plan import PlannedWorkoutEntity
 from app.domain.entities.preferences import UserSettingsEntity
-from app.domain.entities.program import DayEntity, ProgramEntity
+from app.domain.entities.program import DayEntity, ProgramEntity, Schedule
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
@@ -26,7 +26,7 @@ from app.domain.services.journal import (
 )
 from app.domain.services.muscle_volume import MuscleVolume, weekly_volume
 from app.domain.services.next_day import next_day
-from app.domain.services.schedule import missed_workout
+from app.domain.services.schedule import missed_workout, planned_workouts
 from app.engine.config import EngineConfig
 from app.engine.progress import Status
 from app.engine.types import BreakReason, Flag, Target
@@ -63,6 +63,9 @@ class Today:
     exercise_names: dict[int, str]
     settings: UserSettingsEntity
     missed: PlannedWorkoutEntity | None
+    # A program tied to weekdays has nothing planned for today.
+    rest_day: bool
+    upcoming: dict[int, PlannedWorkoutEntity]  # by day ID, the next date of each day
 
 
 class GetToday:
@@ -108,8 +111,18 @@ class GetToday:
                 program = await self._programs.get(summary.id, user_id)
         done = [w for w in workouts if not w.is_active]
         day = missed = None
+        rest_day = False
+        upcoming: dict[int, PlannedWorkoutEntity] = {}
         if program is not None:
             changes = await self._plan.list_all(user_id)
+            planned = planned_workouts(program, changes, today, today + timedelta(days=13))
+            for item in planned:
+                upcoming.setdefault(item.day_id, item)
+            rest_day = (
+                program.schedule == Schedule.WEEKDAYS
+                and bool(planned)
+                and all(item.on != today for item in planned)
+            )
             missed = missed_workout(program, changes, done, today)
             # The reason given when a workout was moved holds on its new date.
             break_reason = break_reason or next(
@@ -133,6 +146,8 @@ class GetToday:
             exercise_names={k: e.name for k, e in exercises.items()},
             settings=settings,
             missed=missed,
+            rest_day=rest_day,
+            upcoming=upcoming,
         )
 
     async def _day(

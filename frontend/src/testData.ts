@@ -7,6 +7,7 @@ export const TODAY: Today = {
   days: [],
   day: null,
   missed: null,
+  rest_day: false,
   last_workout: null,
   muscles: null,
 };

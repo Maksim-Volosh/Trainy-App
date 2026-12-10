@@ -1,8 +1,23 @@
 import { useCallback, useState } from 'react';
 
-import { getToday, startWorkout, type BreakReason, type Today, type TodayDay } from '../api/client';
-import { Chips, LoadError, Skeleton } from '../components';
-import { formatDate, formatNumber, formatTime, formatWeight, today } from '../format';
+import {
+  changePlan,
+  getToday,
+  startWorkout,
+  type BreakReason,
+  type PlannedWorkout,
+  type Today,
+  type TodayDay,
+} from '../api/client';
+import { Chips, LoadError, Sheet, Skeleton } from '../components';
+import {
+  formatDate,
+  formatNumber,
+  formatTime,
+  formatWeekday,
+  formatWeight,
+  today,
+} from '../format';
 import { options, t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { MuscleBars } from './MuscleBars';
@@ -63,6 +78,8 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
   const [skipped, setSkipped] = useState(false);
   const [choosing, setChoosing] = useState(false);
   const [status, setStatus] = useState<'idle' | 'starting' | 'failed'>('idle');
+  // A workout of a coming date is being started today.
+  const [early, setEarly] = useState<PlannedWorkout | null>(null);
 
   const load = useCallback(() => {
     void version;
@@ -92,6 +109,29 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
     ? Math.round((Date.parse(today()) - Date.parse(data.last_workout)) / 86_400_000)
     : 0;
   const breakAsk = t('today.breakAsk', { days: `${away}` });
+  // On a rest day nothing is offered until the user asks for a day.
+  const resting = data.rest_day && dayId === null;
+  const planned = data.days.find((item) => item.id === day?.id)?.planned ?? null;
+  const next = data.days
+    .flatMap((item) => (item.planned ? [item.planned] : []))
+    .sort((a, b) => a.on.localeCompare(b.on))[0];
+
+  const begin = () => {
+    if (planned && planned.on > today()) setEarly(planned);
+    else start(day!.id);
+  };
+  const countFor = (item: PlannedWorkout) => {
+    setStatus('starting');
+    changePlan({
+      day_id: item.day_id,
+      original_date: item.original_date,
+      moved_to: today(),
+      reason: null,
+    }).then(
+      () => start(item.day_id),
+      () => setStatus('failed'),
+    );
+  };
 
   return (
     <>
@@ -102,7 +142,30 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
         </button>
       ) : (
         <>
-          {day ? (
+          {resting && day ? (
+            <>
+              <div>
+                <h1>{t('today.rest')}</h1>
+                {next && (
+                  <p className="hint">
+                    {t('today.restNext', { name: next.day_name, date: formatWeekday(next.on) })}
+                  </p>
+                )}
+              </div>
+              <p>{t('today.restAsk')}</p>
+              {data.days.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="choice"
+                  onClick={() => setDayId(item.id)}
+                >
+                  <strong>{item.name}</strong>
+                  {item.planned && <small>{formatWeekday(item.planned.on)}</small>}
+                </button>
+              ))}
+            </>
+          ) : day ? (
             <>
               <div>
                 <h1>{day.name}</h1>
@@ -170,14 +233,14 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
             </>
           )}
           {status === 'failed' && <p className="error">{t('today.failed')}</p>}
-          {day && (
+          {day && !resting && (
             <>
               <button
                 type="button"
                 data-coach="start"
                 className="bottom"
                 disabled={busy}
-                onClick={() => start(day.id)}
+                onClick={begin}
               >
                 {t('today.start')}
               </button>
@@ -208,6 +271,40 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
           <button type="button" className="secondary" disabled={busy} onClick={() => start(null)}>
             {t('today.empty')}
           </button>
+          {data.rest_day && !resting && (
+            <button type="button" className="link" onClick={() => setDayId(null)}>
+              {t('today.restBack')}
+            </button>
+          )}
+          {early && (
+            <Sheet
+              title={t('today.earlyTitle', { date: formatWeekday(early.on) })}
+              onClose={() => setEarly(null)}
+            >
+              <button
+                type="button"
+                className="choice"
+                onClick={() => {
+                  setEarly(null);
+                  countFor(early);
+                }}
+              >
+                <strong>{t('today.earlyCount')}</strong>
+                <small>{t('today.earlyCountHint', { date: formatWeekday(early.on) })}</small>
+              </button>
+              <button
+                type="button"
+                className="choice"
+                onClick={() => {
+                  setEarly(null);
+                  start(early.day_id);
+                }}
+              >
+                <strong>{t('today.earlyKeep')}</strong>
+                <small>{t('today.earlyKeepHint', { date: formatWeekday(early.on) })}</small>
+              </button>
+            </Sheet>
+          )}
         </>
       )}
       {data.muscles && <MuscleBars muscles={data.muscles} />}

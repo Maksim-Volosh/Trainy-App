@@ -210,3 +210,47 @@ test('shows the chosen day of the calendar and skips a planned workout', async (
   await vi.waitFor(() => expect(screen.queryByText('День А')).toBeNull());
   expect(sent).toEqual([{ day_id: 1, original_date: today(), moved_to: null, reason: null }]);
 });
+
+test('on a rest day offers a day and asks whether it counts for its date', async () => {
+  const later = '2099-01-02';
+  const planned = { on: later, day_id: 5, day_name: 'День 3', original_date: later };
+  const day = {
+    id: 5,
+    name: 'День 3',
+    number: 3,
+    total: 3,
+    minutes: 40,
+    exercises: [],
+    ask_break_reason: false,
+  };
+  const sent: { url: string; body: unknown }[] = [];
+  vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    const respond = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data)));
+    if (init.method !== 'GET') {
+      sent.push({ url, body: init.body ? JSON.parse(init.body as string) : null });
+      return respond({ id: 1 });
+    }
+    if (url.startsWith('/api/today')) {
+      return respond({
+        ...TODAY,
+        program_name: 'Фулбади',
+        days: [{ id: 5, name: 'День 3', planned }],
+        day,
+        rest_day: true,
+      });
+    }
+    return respond(null);
+  });
+  render(<Home user={{ first_name: 'Макс' } as never} />);
+
+  expect(await screen.findByText('Сегодня отдых')).toBeTruthy();
+  expect(screen.queryByText('Начать')).toBeNull();
+
+  fireEvent.click(screen.getByText('День 3'));
+  fireEvent.click(await screen.findByText('Начать'));
+  fireEvent.click(screen.getByText('Засчитать за неё'));
+
+  await vi.waitFor(() => expect(sent.map((r) => r.url)).toContain('/api/workouts'));
+  const change = sent.find((r) => r.url === '/api/plan');
+  expect(change?.body).toMatchObject({ day_id: 5, original_date: later, moved_to: today() });
+});

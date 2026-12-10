@@ -205,3 +205,46 @@ async def test_a_missed_workout_is_asked_about_until_moved(
         "/api/plan", params={"start": TODAY.isoformat(), "end": TODAY.isoformat()}, headers=auth
     )
     assert [p["original_date"] for p in planned.json()] == [yesterday.isoformat()]
+
+
+async def test_a_day_without_a_planned_workout_is_a_rest_day(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    exercise = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    tomorrow = TODAY + timedelta(days=1)
+    await client.post(
+        "/api/programs",
+        json={
+            "name": "По дням",
+            "schedule": "weekdays",
+            "days": [
+                {
+                    "id": None,
+                    "name": "А",
+                    "weekdays": [tomorrow.isoweekday()],
+                    "exercises": [plan(exercise)],
+                }
+            ],
+        },
+        headers=auth,
+    )
+    params = {"today": TODAY.isoformat()}
+
+    body = (await client.get("/api/today", params=params, headers=auth)).json()
+    assert body["rest_day"]
+    planned = body["days"][0]["planned"]
+    assert planned["on"] == tomorrow.isoformat()
+
+    # Counting today's workout for tomorrow makes today the planned day.
+    await client.put(
+        "/api/plan",
+        json={
+            "day_id": planned["day_id"],
+            "original_date": planned["original_date"],
+            "moved_to": TODAY.isoformat(),
+        },
+        headers=auth,
+    )
+    body = (await client.get("/api/today", params=params, headers=auth)).json()
+    assert not body["rest_day"]

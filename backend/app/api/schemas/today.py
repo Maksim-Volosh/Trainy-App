@@ -18,6 +18,7 @@ class ActiveWorkoutData(BaseModel):
 class DayChoiceData(BaseModel):
     id: int
     name: str
+    planned: PlannedWorkoutData | None  # the next date of this day, if it has one
 
 
 class TodayExerciseData(BaseModel):
@@ -57,6 +58,7 @@ class TodayResponse(BaseModel):
     day: TodayDayData | None
     last_workout: date | None
     missed: PlannedWorkoutData | None
+    rest_day: bool
     muscles: list[MuscleData] | None  # null when the counter is switched off
 
 
@@ -114,12 +116,22 @@ def map_today_to_response(today: Today) -> TodayResponse:
         if active is None or active.started_at is None
         else ActiveWorkoutData(id=active.id, started_at=active.started_at),
         program_name=today.program.name if today.program else None,
-        days=[DayChoiceData(id=d.id, name=d.name) for d in today.program.days]
+        days=[
+            DayChoiceData(
+                id=d.id,
+                name=d.name,
+                planned=map_planned_to_data(today.upcoming[d.id])
+                if d.id in today.upcoming
+                else None,
+            )
+            for d in today.program.days
+        ]
         if today.program
         else [],
         day=day,
         last_workout=today.last_workout,
         missed=None if today.missed is None else map_planned_to_data(today.missed),
+        rest_day=today.rest_day,
         muscles=muscles,
     )
 
