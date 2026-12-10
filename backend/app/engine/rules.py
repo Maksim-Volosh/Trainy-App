@@ -148,18 +148,16 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         draft = draft.explain(Rule.BREAK, Code.SHORT_INJURY, weight, days=pause)
         return draft.explain(Rule.BREAK, Code.INJURY_WARNING, weight)
     exercise_days = (facts.today - last.day).days
-    if exercise_days < config.break_days:
-        return _apply_return(draft, facts, config)
-
     last_weight = working_weight(last, facts.target.scheme)
-    days = rest_of_muscles(facts.muscle_days, last.day, facts.today)
-    if days < config.break_days:
+    if pause < (config.break_days if unwell else config.muscle_break_days):
+        if exercise_days < config.exercise_break_days:
+            return _apply_return(draft, facts, config)
         # The exercise was only rotated out: nothing to reduce, but no reason to add.
         if draft.weight <= last_weight:
             return draft
         return draft.explain(Rule.BREAK, Code.ROTATION_HOLD, last_weight, days=exercise_days)
 
-    level = max((b for b in config.breaks if days >= b.days), key=lambda b: b.days, default=None)
+    level = max((b for b in config.breaks if pause >= b.days), key=lambda b: b.days, default=None)
     reason = facts.break_reason
     if level is None:
         percent = Decimal(0)
@@ -175,7 +173,7 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     reduced = round_to_step(last_weight - abs(last_weight) * percent / 100, facts.step)
     weight = min(draft.weight, reduced if percent else last_weight)
     code = Code.BREAK_REDUCE if weight < last_weight else Code.BREAK_HOLD
-    draft = draft.explain(Rule.BREAK, code, weight, days=days, percent=percent)
+    draft = draft.explain(Rule.BREAK, code, weight, days=pause, percent=percent)
     if reason == BreakReason.INJURY:
         draft = replace(draft, flags=(*draft.flags, Flag.INJURY))
         draft = draft.explain(Rule.BREAK, Code.INJURY_WARNING, weight)

@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "4"
+ENGINE_VERSION = "5"
 
 
 @dataclass(frozen=True)
@@ -24,8 +24,13 @@ class EngineConfig:
     lead_ins: tuple[tuple[Decimal, int], ...] = ((Decimal("0.6"), 12), (Decimal("0.8"), 10))
     easy_reps_in_reserve: int = 3  # all sets this easy: add weight early
     very_easy_reps_in_reserve: int = 4  # during a workout: offer more weight
-    # Below this a break changes nothing; with no listed percent the weight is only held.
+    # Below this a pause changes nothing, even after sickness or an injury.
     break_days: int = 7
+    # A pause of the muscles for rest or being busy counts from this long: a workout
+    # moved by a few days is an ordinary week.
+    muscle_break_days: int = 10
+    # An exercise left out this long, while its muscles worked, is not progressed.
+    exercise_break_days: int = 14
     # From this long a pause, sickness or an injury already means not adding weight.
     short_break_days: int = 4
     breaks: tuple[BreakStep, ...] = (

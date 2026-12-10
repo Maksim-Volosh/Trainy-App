@@ -173,7 +173,8 @@ def test_sixteen_days_of_vacation() -> None:
     [
         (3, BreakReason.INJURY, "102.5"),
         (6, BreakReason.INJURY, "100"),  # sickness or injury: no adding from 4 days
-        (7, BreakReason.REST, "100"),
+        (7, BreakReason.REST, "102.5"),
+        (10, BreakReason.REST, "100"),
         (7, BreakReason.SICK, "95"),
         (7, BreakReason.INJURY, "90"),
         (14, BreakReason.BUSY, "95"),
@@ -397,3 +398,37 @@ def test_an_easy_set_during_a_workout_offers_both_jumps() -> None:
     assert reason is not None
     assert reason.weight == Decimal("62.5")
     assert reason.params["bold"] == "65.0"
+
+
+def after_pause(
+    exercise_days: int,
+    chest_days: tuple[int, ...] = (),
+    reason: BreakReason = BreakReason.REST,
+) -> Suggestion:
+    """Every set done `exercise_days` ago; `chest_days` ago other exercises loaded the muscles."""
+    last = session(exercise_days, *[work("60", 12)] * 3)
+    days = sorted(TODAY - timedelta(days=ago) for ago in (exercise_days, *chest_days))
+    return suggest(Facts((last,), STRAIGHT, STEP, TODAY, reason, muscle_days=tuple(days)), CONFIG)
+
+
+@pytest.mark.parametrize(
+    ("exercise_days", "chest_days", "weight"),
+    [
+        (7, (), "62.5"),  # once a week is an ordinary week
+        (9, (), "62.5"),  # a workout moved by a day or two
+        (10, (), "60"),
+        (14, (), "57.5"),
+        (7, (3,), "62.5"),  # chest on Wednesday, bench on Monday only
+        (13, (3, 8), "62.5"),
+        (14, (3, 10), "60"),  # a missed turn of the exercise: no reason to add or reduce
+        (28, (3, 10, 17, 24), "60"),
+    ],
+)
+def test_pauses_of_the_exercise_and_of_the_muscle(
+    exercise_days: int, chest_days: tuple[int, ...], weight: str
+) -> None:
+    assert after_pause(exercise_days, chest_days).weight == Decimal(weight)
+
+
+def test_sickness_still_counts_from_a_week() -> None:
+    assert after_pause(7, reason=BreakReason.SICK).weight == Decimal("57.5")
