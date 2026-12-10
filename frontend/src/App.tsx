@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import { Coach } from './Coach';
 import { ApiError, getMe, getProfile, saveProfile, type Profile, type User } from './api/client';
 import { Home } from './Home';
 import { t } from './i18n';
-import { Tour } from './screens/guide';
 import { Onboarding } from './screens/Onboarding';
 
 type State =
@@ -19,40 +19,54 @@ function toState(error: unknown): State {
   return { kind: 'error' };
 }
 
-/** The first run: the questionnaire, then the tour; neither blocks the app. */
+/** The first run: the questionnaire, then hints along the way; neither blocks the app. */
 function Start({ user }: { user: User }) {
   const [profile, setProfile] = useState<Profile | null>();
   const [newProgram, setNewProgram] = useState(false);
+  // null: no hints, for instance when the profile could not be read.
+  const [seen, setSeen] = useState<string[] | null>(null);
 
   useEffect(() => {
     getProfile().then(
-      (data) => setProfile(data.onboarded === false || data.tour_seen === false ? data : null),
+      (data) => {
+        setSeen(data.hints_seen ?? null);
+        setProfile(data);
+      },
       () => setProfile(null),
     );
   }, []);
 
+  const remember = useCallback((hints: string[], reset = false) => {
+    setSeen((current) => (reset ? hints : [...new Set([...(current ?? []), ...hints])]));
+    // Read again: the answers may have changed a moment ago.
+    getProfile()
+      .then((data) =>
+        saveProfile({
+          ...data,
+          hints_seen: reset ? hints : [...new Set([...(data.hints_seen ?? []), ...hints])],
+        }),
+      )
+      .catch(() => undefined);
+  }, []);
+
   if (profile === undefined) return null;
-  if (profile === null) return <Home user={user} newProgram={newProgram} />;
-  if (profile.onboarded === false) {
+  if (profile?.onboarded === false) {
     return (
       <Onboarding
         profile={profile}
         onDone={(create) => {
           setNewProgram(create);
-          // Nobody new has seen the tour yet.
-          setProfile({ ...profile, onboarded: true, tour_seen: false });
+          setProfile({ ...profile, onboarded: true });
         }}
       />
     );
   }
-  const seen = () => {
-    setProfile(null);
-    // Read again: the questionnaire may have changed the answers a moment ago.
-    getProfile()
-      .then((data) => saveProfile({ ...data, tour_seen: true }))
-      .catch(() => undefined);
-  };
-  return <Tour onDone={seen} />;
+  return (
+    <>
+      <Home user={user} newProgram={newProgram} onReplayHints={() => remember([], true)} />
+      {seen && <Coach seen={seen} onSeen={remember} />}
+    </>
+  );
 }
 
 export function App() {

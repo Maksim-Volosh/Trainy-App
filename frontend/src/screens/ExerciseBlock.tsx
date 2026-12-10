@@ -302,6 +302,7 @@ export function ExerciseBlock({ workoutId, item, active, first, last, actions }:
           <button
             type="button"
             className="icon"
+            data-coach="exercise-menu"
             aria-label={t('workout.menu')}
             aria-expanded={panel === 'menu'}
             onClick={() => setPanel(panel === 'menu' ? null : 'menu')}
@@ -401,6 +402,7 @@ export function ExerciseBlock({ workoutId, item, active, first, last, actions }:
             <button
               type="button"
               className="check-set"
+              data-coach="check"
               aria-label={t('workout.done', { number: `${number}` })}
               disabled={sending !== undefined || !toValues(fields)}
               onClick={() => void log(number, fields)}

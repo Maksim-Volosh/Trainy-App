@@ -87,6 +87,7 @@ function View(props: Props & { initial: Draft; config: ProgramDefaults }) {
               <li key={item.key}>
                 <button
                   type="button"
+                  data-coach="plan-row"
                   className="card plan-row"
                   aria-expanded={open?.key === item.key}
                   onClick={() => setOpen(open?.key === item.key ? undefined : item)}

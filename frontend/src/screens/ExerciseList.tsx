@@ -45,6 +45,7 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
     <>
       <h1>{t(onCreate ? 'list.title' : 'pick.title')}</h1>
       <input
+        data-coach="search"
         type="search"
         value={text}
         onChange={(event) => setText(event.target.value)}

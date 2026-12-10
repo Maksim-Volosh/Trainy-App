@@ -180,6 +180,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
       <label>
         {t('program.name')}
         <input
+          data-coach="program-name"
           value={draft.name}
           maxLength={80}
           onChange={(event) => change((c) => ({ ...c, name: event.target.value }))}
@@ -259,7 +260,12 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
               }
             />
           ))}
-          <button type="button" className="secondary" onClick={() => addExercise(day.key)}>
+          <button
+            data-coach="add-exercise"
+            type="button"
+            className="secondary"
+            onClick={() => addExercise(day.key)}
+          >
             {t('program.addExercise')}
           </button>
           <Controls
@@ -271,7 +277,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
           />
         </section>
       ))}
-      <button type="button" className="secondary" onClick={addDay}>
+      <button data-coach="add-day" type="button" className="secondary" onClick={addDay}>
         {t('program.addDay')}
       </button>
 
@@ -281,7 +287,13 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
         </button>
       )}
       {problem && <p className="error">{t(problem)}</p>}
-      <button type="button" className="bottom" onClick={save} disabled={status === 'saving'}>
+      <button
+        data-coach="save-program"
+        type="button"
+        className="bottom"
+        onClick={save}
+        disabled={status === 'saving'}
+      >
         {status === 'saved' ? t('saved') : t('save')}
       </button>
     </>

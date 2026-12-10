@@ -109,7 +109,7 @@ function SettingsSections({ initial }: { initial: Settings }) {
         ))}
       </section>
 
-      <section className="card">
+      <section className="card" data-coach="addons">
         <h2>{t('profile.addons')}</h2>
         {SWITCHES.map(([key, label, hint]) => (
           <Check

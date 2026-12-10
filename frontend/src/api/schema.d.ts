@@ -1068,11 +1068,8 @@ export interface components {
        * @default false
        */
       onboarded: boolean;
-      /**
-       * Tour Seen
-       * @default false
-       */
-      tour_seen: boolean;
+      /** Hints Seen */
+      hints_seen?: string[];
     };
     /** ProfileResponse */
     ProfileResponse: {
@@ -1094,11 +1091,8 @@ export interface components {
        * @default false
        */
       onboarded: boolean;
-      /**
-       * Tour Seen
-       * @default false
-       */
-      tour_seen: boolean;
+      /** Hints Seen */
+      hints_seen?: string[];
       /** Exercises With History */
       exercises_with_history: number;
     };

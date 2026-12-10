@@ -59,7 +59,11 @@ export function RestBar({ rest, clockOffsetMs, vibration, onChanged }: Props) {
   const change = (action: Promise<void>) => void action.then(onChanged, onChanged);
 
   return (
-    <aside className={left > 0 ? 'restbar' : 'restbar over'} aria-label={t('rest.title')}>
+    <aside
+      data-coach="rest"
+      className={left > 0 ? 'restbar' : 'restbar over'}
+      aria-label={t('rest.title')}
+    >
       {left > 0 ? (
         <>
           <div

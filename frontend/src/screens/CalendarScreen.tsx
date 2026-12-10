@@ -115,7 +115,7 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
           ›
         </button>
       </div>
-      <div className="month">
+      <div className="month" data-coach="month">
         {WEEKDAYS.map((weekday) => (
           <small key={weekday}>{t(`weekday.${weekday}`)}</small>
         ))}

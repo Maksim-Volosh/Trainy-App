@@ -53,4 +53,4 @@ class ProfileEntity:
     height_cm: int | None = None
     body_weight: Decimal | None = None
     onboarded: bool = False
-    tour_seen: bool = False
+    hints_seen: tuple[str, ...] = ()

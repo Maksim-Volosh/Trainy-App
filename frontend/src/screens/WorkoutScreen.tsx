@@ -152,7 +152,7 @@ export function WorkoutScreen(props: Props) {
           </p>
         </div>
         {active && (
-          <button type="button" onClick={() => void finish()}>
+          <button data-coach="finish" type="button" onClick={() => void finish()}>
             {t('workout.finish')}
           </button>
         )}

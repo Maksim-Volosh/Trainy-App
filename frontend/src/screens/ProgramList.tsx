@@ -41,7 +41,7 @@ export function ProgramList({ version, onOpen }: Props) {
           </li>
         ))}
       </ul>
-      <button type="button" onClick={() => onOpen(null)}>
+      <button data-coach="new-program" type="button" onClick={() => onOpen(null)}>
         {t('programs.create')}
       </button>
     </>

@@ -929,3 +929,52 @@ button.date.planned {
 button.date[aria-pressed='true'] {
   border-color: var(--text);
 }
+
+/* Hints with an arrow */
+.coach-ring {
+  position: fixed;
+  z-index: 20;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 55%);
+  pointer-events: none;
+}
+
+.coach {
+  position: fixed;
+  z-index: 21;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.coach p {
+  margin: 0;
+}
+
+.coach-arrow {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  transform: rotate(45deg);
+}
+
+.coach.below .coach-arrow {
+  top: -8px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.coach.above .coach-arrow {
+  bottom: -8px;
+  border-top: 0;
+  border-left: 0;
+}

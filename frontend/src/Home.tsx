@@ -81,10 +81,11 @@ interface Props {
   user: User;
   /** Set after the first run, when the user chose to make a program. */
   newProgram?: boolean;
+  onReplayHints?: () => void;
 }
 
 /** Screens form a stack; lower ones stay mounted, so going back keeps their state. */
-export function Home({ user, newProgram }: Props) {
+export function Home({ user, newProgram, onReplayHints }: Props) {
   const [stack, setStack] = useState<Route[]>(
     newProgram ? [{ name: 'programs' }, { name: 'program', id: null }] : [{ name: 'today' }],
   );
@@ -205,7 +206,18 @@ export function Home({ user, newProgram }: Props) {
           />
         );
       case 'help':
-        return <Guide topic={route.topic} />;
+        return (
+          <Guide
+            topic={route.topic}
+            onReplay={
+              onReplayHints &&
+              (() => {
+                onReplayHints();
+                toRoot('today');
+              })
+            }
+          />
+        );
       case 'summary':
         return <SummaryScreen id={route.id} onClose={() => toRoot('today')} />;
       case 'history':

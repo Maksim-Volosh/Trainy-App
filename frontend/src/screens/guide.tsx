@@ -1,5 +1,5 @@
-/** What every screen, mark and word means: the first run tour and the "?" help. */
-import { useState, type ReactNode } from 'react';
+/** What every screen, mark and word means: the "?" help. */
+import type { ReactNode } from 'react';
 
 import { Cup, TabIcon } from '../components';
 import { t, type TranslationKey } from '../i18n';
@@ -189,7 +189,7 @@ const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> 
 const TOPICS = Object.keys(SECTIONS) as Topic[];
 
 /** All topics folded, the one about the current screen open. */
-export function Guide({ topic }: { topic: Topic }) {
+export function Guide({ topic, onReplay }: { topic: Topic; onReplay?: () => void }) {
   return (
     <>
       <h1>{t('guide.title')}</h1>
@@ -199,40 +199,11 @@ export function Guide({ topic }: { topic: Topic }) {
           {SECTIONS[id].body()}
         </details>
       ))}
+      {onReplay && (
+        <button type="button" className="secondary" onClick={onReplay}>
+          {t('coach.replay')}
+        </button>
+      )}
     </>
-  );
-}
-
-/** The same topics one by one, for the first run. */
-export function Tour({ onDone }: { onDone: () => void }) {
-  const [step, setStep] = useState(0);
-  const section = SECTIONS[TOPICS[step]];
-  const last = step === TOPICS.length - 1;
-  const show = (next: number) => {
-    setStep(next);
-    window.scrollTo(0, 0);
-  };
-
-  return (
-    <main className="screen" key={step}>
-      <p className="hint">
-        {t('guide.step', { number: `${step + 1}`, total: `${TOPICS.length}` })}
-      </p>
-      <h1>{t(section.title)}</h1>
-      {section.body()}
-      <button type="button" className="bottom" onClick={last ? onDone : () => show(step + 1)}>
-        {t(last ? 'guide.finish' : 'guide.next')}
-      </button>
-      {step > 0 && (
-        <button type="button" className="secondary" onClick={() => show(step - 1)}>
-          {t('guide.back')}
-        </button>
-      )}
-      {!last && (
-        <button type="button" className="link" onClick={onDone}>
-          {t('guide.skip')}
-        </button>
-      )}
-    </main>
   );
 }

@@ -78,6 +78,7 @@ export function SetRow({ number, fields, step, minWeight, onChange }: Props) {
     <>
       <button
         type="button"
+        data-coach="set-type"
         className="set-type"
         aria-label={t('workout.type', { number: `${number}`, type: TYPE_NAMES[fields.type] })}
         onClick={() => onChange({ type: next })}

@@ -28,6 +28,7 @@ function DayList({ day, onOpen }: { day: TodayDay; onOpen: (id: number) => void 
           <li key={row.exercise_id}>
             <button
               type="button"
+              data-coach="today-row"
               className="card today-row"
               onClick={() => onOpen(row.exercise_id)}
             >
@@ -163,7 +164,7 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
               <p className="hint">
                 {t(data.program_name === null ? 'today.noProgram' : 'today.noDays')}
               </p>
-              <button type="button" onClick={onPrograms}>
+              <button data-coach="create-program" type="button" onClick={onPrograms}>
                 {t(data.program_name === null ? 'today.createProgram' : 'programs.title')}
               </button>
             </>
@@ -173,6 +174,7 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
             <>
               <button
                 type="button"
+                data-coach="start"
                 className="bottom"
                 disabled={busy}
                 onClick={() => start(day.id)}

@@ -2,7 +2,7 @@ from datetime import date
 from decimal import Decimal
 from typing import Annotated
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 from app.domain.entities.exercise import Muscle
 from app.domain.entities.preferences import (
@@ -46,7 +46,9 @@ class ProfileData(BaseModel):
     height_cm: Annotated[int, Field(ge=100, le=250)] | None = None
     body_weight: Annotated[float, Field(ge=30, le=300)] | None = None
     onboarded: bool = False
-    tour_seen: bool = False
+    hints_seen: list[Annotated[str, StringConstraints(max_length=32)]] = Field(
+        default_factory=list, max_length=50
+    )
 
 
 class ProfileResponse(ProfileData):
@@ -89,7 +91,7 @@ def map_profile_to_response(profile: ProfileEntity, exercises: int) -> ProfileRe
         height_cm=profile.height_cm,
         body_weight=None if profile.body_weight is None else float(profile.body_weight),
         onboarded=profile.onboarded,
-        tour_seen=profile.tour_seen,
+        hints_seen=list(profile.hints_seen),
         exercises_with_history=exercises,
     )
 

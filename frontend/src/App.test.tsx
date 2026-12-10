@@ -67,7 +67,6 @@ test('walks a new user through the questionnaire, any step of which can be skipp
   fireEvent.click(screen.getByText('Пока без программы'));
   fireEvent.click(screen.getByText('Перейти в Trainy'));
 
-  fireEvent.click(await screen.findByText('Пропустить обучение'));
   expect(await screen.findByText('Привет, Макс')).toBeTruthy();
   const saved = fetch.mock.calls.find(([, init]) => init.method === 'PUT')!;
   expect(JSON.parse(saved[1].body as string)).toMatchObject({
@@ -76,33 +75,37 @@ test('walks a new user through the questionnaire, any step of which can be skipp
   });
 });
 
-test('shows the tour once and remembers that it was seen', async () => {
+test('points at one thing at a time and remembers what was seen', async () => {
+  // jsdom has no layout: pretend that everything marked is on screen.
+  Element.prototype.getClientRects = () => [{}] as unknown as DOMRectList;
   const fetch = respond(200, { first_name: 'Макс' });
   fetch.mockImplementation((url: string, init: RequestInit) => {
     if (init.method !== 'GET') return Promise.resolve(new Response(null, { status: 204 }));
     const body =
       url === '/api/profile'
-        ? { onboarded: true, tour_seen: false, exercises_with_history: 0 }
+        ? { onboarded: true, hints_seen: [], exercises_with_history: 0 }
         : url.startsWith('/api/today')
           ? TODAY
           : url === '/api/workouts/current'
             ? null
-            : { first_name: 'Макс' };
+            : url === '/api/programs'
+              ? []
+              : { first_name: 'Макс' };
     return Promise.resolve(new Response(JSON.stringify(body)));
   });
   render(<App />);
 
-  expect(await screen.findByText('1 из 8')).toBeTruthy();
-  fireEvent.click(screen.getByText('Дальше'));
-  expect(screen.getByRole('heading', { name: 'Экран «Сегодня»' })).toBeTruthy();
-  fireEvent.click(screen.getByText('Пропустить обучение'));
+  expect(await screen.findByText(/Начнём с программы/)).toBeTruthy();
+  // Doing what it says counts as seen, and the next screen has its own hint.
+  fireEvent.click(screen.getByText('Создать программу'));
+  expect(await screen.findByText('Нажми и собери свою программу.')).toBeTruthy();
 
-  expect(await screen.findByText('Привет, Макс')).toBeTruthy();
   await vi.waitFor(() => {
     const saved = fetch.mock.calls.find(([, init]) => init.method === 'PUT');
-    expect(JSON.parse(saved![1].body as string)).toMatchObject({ tour_seen: true });
+    expect(JSON.parse(saved![1].body as string)).toMatchObject({
+      hints_seen: ['create-program'],
+    });
   });
-
-  fireEvent.click(screen.getByRole('button', { name: 'Как пользоваться' }));
-  expect(screen.getByRole('heading', { name: 'Как пользоваться' })).toBeTruthy();
+  fireEvent.click(screen.getByText('Выключить подсказки'));
+  await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 });
