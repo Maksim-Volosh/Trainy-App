@@ -44,6 +44,22 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Scrolled content goes under Telegram's buttons in full screen, never between them.
+   Outside full screen both insets are zero and only the soft edge is left. */
+body::before {
+  content: '';
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: calc(
+    var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + var(--s3)
+  );
+  background: linear-gradient(var(--bg) calc(100% - var(--s3)), transparent);
+  pointer-events: none;
+}
+
 button {
   touch-action: manipulation;
   user-select: none;
