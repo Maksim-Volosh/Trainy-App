@@ -65,6 +65,9 @@ export function readableColors(theme: ThemeColors): Record<string, string> {
 }
 
 export function applyTheme(theme: ThemeColors): void {
+  // Native controls (lists, scrollbars) must follow the app, not the phone.
+  const { '--bg': bg } = readableColors(theme);
+  document.documentElement.style.colorScheme = luminance(bg) < 0.2 ? 'dark' : 'light';
   for (const [name, value] of Object.entries(readableColors(theme))) {
     document.documentElement.style.setProperty(name, value);
   }

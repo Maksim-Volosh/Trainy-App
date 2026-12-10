@@ -705,3 +705,65 @@ button.set-done {
   min-height: 100vh;
   justify-content: center;
 }
+
+/* Controls are outlined: a theme may give surfaces that merge with the page. */
+:root {
+  --line: color-mix(in srgb, var(--text) 30%, transparent);
+}
+
+.card,
+input,
+select,
+textarea,
+button.secondary,
+button.chip,
+button.icon,
+button.set-type,
+span.set-type,
+.stepper,
+.mark {
+  border: 1px solid var(--line);
+}
+
+button.chip[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.stepper input {
+  border: 0;
+}
+
+.bar {
+  border: 1px solid var(--line);
+}
+
+input[type='checkbox'] {
+  display: grid;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+  border: 2px solid var(--hint);
+  border-radius: 8px;
+  background: transparent;
+  appearance: none;
+}
+
+input[type='checkbox']:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+input[type='checkbox']:checked::after {
+  content: '✓';
+  color: var(--accent-text);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+label.check input {
+  width: 26px;
+  min-height: 26px;
+}
