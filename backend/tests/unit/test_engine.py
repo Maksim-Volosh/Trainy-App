@@ -255,3 +255,43 @@ def test_outcome_for_the_journal() -> None:
     assert classify_outcome(suggestion, (work("25", 8),)) == Outcome.UP
     assert classify_outcome(suggestion, (work("20", 12),)) == Outcome.DOWN
     assert classify_outcome(suggestion, ()) == Outcome.SKIPPED
+
+
+def test_rotating_an_exercise_out_is_not_a_break() -> None:
+    last = session(21, *[work("60", 12)] * 3)
+    rows_for_the_same_muscles = tuple(TODAY - timedelta(days=d) for d in (17, 12, 8, 4))
+
+    suggestion = suggest(
+        Facts((last,), STRAIGHT, STEP, TODAY, muscle_days=rows_for_the_same_muscles), CONFIG
+    )
+
+    assert (suggestion.weight, suggestion.flags) == (Decimal(60), ())
+    assert codes(suggestion)[-1] == Code.ROTATION_HOLD
+
+
+def test_reduction_follows_the_rest_of_the_muscles() -> None:
+    last = session(40, *[work("100", 10)] * 3)
+    # Trained until 16 days ago, then nothing.
+    muscle_days = tuple(TODAY - timedelta(days=d) for d in (36, 31, 25, 20, 16))
+
+    suggestion = suggest(Facts((last,), STRAIGHT, STEP, TODAY, muscle_days=muscle_days), CONFIG)
+
+    assert suggestion.weight == Decimal(95)
+    assert suggestion.reasons[-1].params == {"days": "16", "percent": "5"}
+
+
+def test_rotation_does_not_start_the_return_after_a_break() -> None:
+    muscle_days = tuple(TODAY - timedelta(days=d) for d in (25, 20, 15, 10, 6))
+
+    suggestion = suggest(
+        Facts(
+            (session(30, work("60", 10)), session(3, work("55", 9))),
+            STRAIGHT,
+            STEP,
+            TODAY,
+            muscle_days=muscle_days,
+        ),
+        CONFIG,
+    )
+
+    assert suggestion.weight == Decimal(55)

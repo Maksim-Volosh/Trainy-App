@@ -42,6 +42,7 @@ class Code(StrEnum):
     TOO_EASY = "too_easy"
     MISSED_ONCE = "missed_once"
     MISSED_TWICE = "missed_twice"
+    ROTATION_HOLD = "rotation_hold"
     BREAK_HOLD = "break_hold"
     BREAK_REDUCE = "break_reduce"
     RETURNING = "returning"
@@ -93,6 +94,8 @@ class Facts:
     today: date
     break_reason: BreakReason = BreakReason.REST
     addons: Addons = field(default_factory=Addons)
+    # Days on which the exercise's muscles were loaded by anything; sorted.
+    muscle_days: tuple[date, ...] = ()
 
 
 @dataclass(frozen=True)

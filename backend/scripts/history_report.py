@@ -23,7 +23,7 @@ from app.domain.services.search_text import normalize_search_text  # noqa: E402
 from app.engine.config import EngineConfig  # noqa: E402
 from app.engine.sets import judged_sets, working_weight  # noqa: E402
 from app.engine.suggest import default_target, suggest  # noqa: E402
-from app.engine.types import Addons, Facts, Flag, Kind, Session, SetFact  # noqa: E402
+from app.engine.types import Facts, Flag, Kind, Session, SetFact  # noqa: E402
 
 LONG_BREAK_DAYS = 14
 
@@ -66,12 +66,27 @@ def training_days(sessions: dict[str, list[Session]]) -> list[date]:
     return sorted({s.day for history in sessions.values() for s in history})
 
 
+def loading_days(
+    sessions: dict[str, list[Session]],
+    library: dict[str, dict[str, object]],
+    exercise: dict[str, object],
+) -> tuple[date, ...]:
+    wanted = set(exercise["primary_muscles"])  # type: ignore[call-overload]
+    days: set[date] = set()
+    for name, history in sessions.items():
+        other = library[normalize_search_text(name)]
+        loaded = {*other["primary_muscles"], *other["secondary_muscles"]}  # type: ignore[misc]
+        if not wanted or wanted & loaded:
+            days.update(s.day for s in history)
+    return tuple(sorted(days))
+
+
 def compare(
     sessions: dict[str, list[Session]],
     config: EngineConfig,
-    breaks_by_training: bool = False,
+    by_muscle: bool = True,
 ) -> list[Comparison]:
-    """`breaks_by_training` counts a break only when the user did not train at all."""
+    """Without `by_muscle` a break is counted per exercise, however the muscles were loaded."""
     library = load_library()
     days = training_days(sessions)
     result = []
@@ -83,8 +98,9 @@ def compare(
             target = default_target(past, bool(exercise["is_compound"]), config)
             between = [d for d in days if past[-1].day <= d <= now.day]
             training_gap = max((b - a).days for a, b in pairwise(between))
-            addons = Addons(breaks=not breaks_by_training or training_gap >= config.break_days)
-            suggestion = suggest(Facts(past, target, step, now.day, addons=addons), config)
+            muscle_days = loading_days(sessions, library, exercise) if by_muscle else ()
+            facts = Facts(past, target, step, now.day, muscle_days=muscle_days)
+            suggestion = suggest(facts, config)
             assert suggestion.weight is not None
             result.append(
                 Comparison(
@@ -149,11 +165,10 @@ def break_lines(rows: list[Comparison]) -> list[str]:
 def break_variants(
     sessions: dict[str, list[Session]], config: EngineConfig
 ) -> dict[str, list[Comparison]]:
-    no_table = replace(config, break_days=10**6)
     return {
-        "по упражнению (как в ТЗ)": compare(sessions, config),
-        "только если не тренировался совсем": compare(sessions, config, breaks_by_training=True),
-        "без правила перерыва": compare(sessions, no_table),
+        "по мышце (принято)": compare(sessions, config),
+        "по упражнению": compare(sessions, config, by_muscle=False),
+        "без правила перерыва": compare(sessions, replace(config, break_days=10**6)),
     }
 
 
@@ -165,8 +180,8 @@ def main() -> None:
     breaks = [(b - a).days for a, b in pairwise(days) if (b - a).days >= LONG_BREAK_DAYS]
 
     variants = {
-        "как в ТЗ (изолирующие 12–15)": config,
-        "изолирующие 8–12": replace(config, isolation_reps=(8, 12)),
+        "принято: 8–12": config,
+        "изолирующие 12–15": replace(config, isolation_reps=(12, 15)),
         "все 6–12": replace(config, isolation_reps=(6, 12), compound_reps=(6, 12)),
     }
     report = [
@@ -178,11 +193,11 @@ def main() -> None:
         "",
         *table("вариант", {name: compare(sessions, c) for name, c in variants.items()}),
         "",
-        "## Когда считать перерывом (изолирующие 8–12)",
+        "## Когда считать перерывом",
         "",
-        *table("вариант", break_variants(sessions, variants["изолирующие 8–12"])),
+        *table("вариант", break_variants(sessions, config)),
         "",
-        "## По схеме (диапазоны из ТЗ)",
+        "## По схеме",
         "",
         *table("схема", group(rows, lambda r: r.scheme)),
         "",
@@ -190,7 +205,7 @@ def main() -> None:
         "",
         *break_lines(rows),
         "",
-        "## По упражнениям (диапазоны из ТЗ)",
+        "## По упражнениям",
         "",
         *table("упражнение", group(rows, lambda r: r.exercise)),
         "",

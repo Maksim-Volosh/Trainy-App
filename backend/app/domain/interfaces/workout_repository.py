@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
+from datetime import date
 
+from app.domain.entities.exercise import Muscle
 from app.domain.entities.workout import HistoryEntry, NewImportedSetEntity
 
 
@@ -23,3 +25,7 @@ class IWorkoutRepository(ABC):
         self, user_id: int, exercise_id: int, limit: int | None
     ) -> list[HistoryEntry]:
         """The latest workouts with the exercise, newest first; all of them without a limit."""
+
+    @abstractmethod
+    async def days_loading(self, user_id: int, muscles: tuple[Muscle, ...]) -> list[date]:
+        """Sorted days with an exercise for any of the muscles; every workout day without them."""

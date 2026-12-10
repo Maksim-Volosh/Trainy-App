@@ -40,5 +40,8 @@ class GetExercise:
         settings = await self._settings.get(user_id, exercise_id)
         history = await self._workouts.history(user_id, exercise_id, limit=None)
         step = (settings and settings.step) or exercise.step
-        suggestion = await self._suggest_exercise.execute(user_id, exercise, step, history, today)
+        muscle_days = await self._workouts.days_loading(user_id, exercise.primary_muscles)
+        suggestion = await self._suggest_exercise.execute(
+            user_id, exercise, step, history, muscle_days, today
+        )
         return ExerciseCard(exercise, settings, history[: self._history_limit], suggestion)

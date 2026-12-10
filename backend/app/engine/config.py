@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "1"
+ENGINE_VERSION = "2"
 
 
 @dataclass(frozen=True)
@@ -18,7 +18,7 @@ class BreakStep:
 class EngineConfig:
     sets: int = 3
     compound_reps: tuple[int, int] = (8, 12)
-    isolation_reps: tuple[int, int] = (12, 15)
+    isolation_reps: tuple[int, int] = (8, 12)
     heavy_reps: tuple[int, int] = (6, 10)  # the heavy set of a pyramid
     # Lead-in sets of a pyramid: share of the heavy weight and repetitions.
     lead_ins: tuple[tuple[Decimal, int], ...] = ((Decimal("0.6"), 12), (Decimal("0.8"), 10))

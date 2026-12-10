@@ -2,7 +2,9 @@
 leaves the draft alone or changes the weight and says why."""
 
 from dataclasses import dataclass, replace
+from datetime import date
 from decimal import Decimal
+from itertools import pairwise
 
 from app.engine.config import EngineConfig
 from app.engine.sets import judged_sets, reserve_of, round_to_step, working_weight
@@ -78,11 +80,21 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     return draft.explain(Rule.FAILURE, Code.MISSED_TWICE, back, low=low)
 
 
+def _rest_of_muscles(facts: Facts, start: date, end: date) -> int:
+    """The longest time the muscles went without load between two days.
+
+    Doing other exercises for the same muscles is not a break from it.
+    """
+    days = [start, *(day for day in facts.muscle_days if start < day < end), end]
+    return max((later - earlier).days for earlier, later in pairwise(days))
+
+
 def _find_break(facts: Facts, config: EngineConfig) -> int | None:
     """Index of the first workout after the latest break."""
     history = facts.history
     for index in range(len(history) - 1, 0, -1):
-        if (history[index].day - history[index - 1].day).days >= config.break_days:
+        rest = _rest_of_muscles(facts, history[index - 1].day, history[index].day)
+        if rest >= config.break_days:
             return index
     return None
 
@@ -108,9 +120,18 @@ def _apply_return(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
 def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.addons.breaks:
         return draft
-    days = (facts.today - facts.history[-1].day).days
-    if days < config.break_days:
+    last = facts.history[-1]
+    exercise_days = (facts.today - last.day).days
+    if exercise_days < config.break_days:
         return _apply_return(draft, facts, config)
+
+    last_weight = working_weight(last, facts.target.scheme)
+    days = _rest_of_muscles(facts, last.day, facts.today)
+    if days < config.break_days:
+        # The exercise was only rotated out: nothing to reduce, but no reason to add.
+        if draft.weight <= last_weight:
+            return draft
+        return draft.explain(Rule.BREAK, Code.ROTATION_HOLD, last_weight, days=exercise_days)
 
     level = max((b for b in config.breaks if days >= b.days), key=lambda b: b.days, default=None)
     reason = facts.break_reason
@@ -124,7 +145,6 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         percent = level.rest
 
     draft = replace(draft, flags=(*draft.flags, Flag.AFTER_BREAK))
-    last_weight = working_weight(facts.history[-1], facts.target.scheme)
     # Subtracting the size of the weight also means more help for assisted exercises.
     reduced = round_to_step(last_weight - abs(last_weight) * percent / 100, facts.step)
     weight = min(draft.weight, reduced if percent else last_weight)

@@ -66,6 +66,7 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
         today=facts.today,
         break_reason=facts.break_reason,
         addons=facts.addons,
+        muscle_days=facts.muscle_days,
     )
     draft = Draft(weight=working_weight(history[-1], target.scheme))
     for rule in CHAIN:

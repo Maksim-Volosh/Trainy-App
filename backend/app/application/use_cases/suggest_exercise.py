@@ -53,6 +53,7 @@ class SuggestExercise:
                     "step": facts.step,
                     "break_reason": facts.break_reason,
                     "addons": asdict(facts.addons),
+                    "muscle_days": facts.muscle_days[-30:],
                 },
                 default=str,
             )
@@ -78,11 +79,12 @@ class SuggestExercise:
         exercise: ExerciseEntity,
         step: Decimal,
         history: list[HistoryEntry],
+        muscle_days: list[date],
         today: date,
     ) -> ExerciseSuggestion:
         sessions = map_history_to_sessions(history)
         target = default_target(sessions, exercise.is_compound, self._config)
-        facts = Facts(sessions, target, step, today)
+        facts = Facts(sessions, target, step, today, muscle_days=tuple(muscle_days))
         made = suggest(facts, self._config)
         if made.weight is None:
             return ExerciseSuggestion(made, None)

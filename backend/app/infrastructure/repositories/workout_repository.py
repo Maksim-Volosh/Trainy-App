@@ -1,8 +1,10 @@
+from datetime import date
 from itertools import groupby
 
-from sqlalchemy import func, insert, select
+from sqlalchemy import func, insert, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.domain.entities.exercise import Muscle
 from app.domain.entities.workout import (
     HistoryEntry,
     NewImportedSetEntity,
@@ -11,7 +13,12 @@ from app.domain.entities.workout import (
     WorkoutSource,
 )
 from app.domain.interfaces.workout_repository import IWorkoutRepository
-from app.infrastructure.models import SetModel, WorkoutExerciseModel, WorkoutModel
+from app.infrastructure.models import (
+    ExerciseModel,
+    SetModel,
+    WorkoutExerciseModel,
+    WorkoutModel,
+)
 
 # First key of the two-key advisory lock, so other kinds of locks cannot collide.
 _WORKOUTS_LOCK = 1
@@ -150,3 +157,23 @@ class WorkoutRepository(IWorkoutRepository):
             )
             for (_, day), group in groupby(rows, key=lambda row: (row[0], row[1]))
         ]
+
+    async def days_loading(self, user_id: int, muscles: tuple[Muscle, ...]) -> list[date]:
+        statement = (
+            select(WorkoutModel.performed_on)
+            .join(WorkoutExerciseModel, WorkoutExerciseModel.workout_id == WorkoutModel.id)
+            .where(WorkoutModel.user_id == user_id)
+            .distinct()
+            .order_by(WorkoutModel.performed_on)
+        )
+        if muscles:
+            wanted = list(muscles)
+            statement = statement.join(
+                ExerciseModel, ExerciseModel.id == WorkoutExerciseModel.exercise_id
+            ).where(
+                or_(
+                    ExerciseModel.primary_muscles.overlap(wanted),
+                    ExerciseModel.secondary_muscles.overlap(wanted),
+                )
+            )
+        return list(await self._session.scalars(statement))
