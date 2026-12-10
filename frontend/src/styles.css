@@ -226,3 +226,19 @@ button.bottom {
   position: sticky;
   bottom: max(12px, env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
 }
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--surface);
+  border-radius: 12px;
+}
+
+.row.compact button {
+  min-height: 40px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 400;
+}

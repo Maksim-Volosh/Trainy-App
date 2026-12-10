@@ -9,3 +9,12 @@ export function setUpTelegram(): void {
     app.requestFullscreen();
   }
 }
+
+/** Telegram's own dialog inside Telegram, the browser one elsewhere. */
+export function confirm(message: string): Promise<boolean> {
+  const app = window.Telegram?.WebApp;
+  if (app?.initData && app.isVersionAtLeast('6.2')) {
+    return new Promise((resolve) => app.showConfirm(message, resolve));
+  }
+  return Promise.resolve(window.confirm(message));
+}

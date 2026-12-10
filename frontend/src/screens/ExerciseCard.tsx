@@ -10,6 +10,7 @@ import {
   type WeightType,
 } from '../api/client';
 import { LoadError, Skeleton } from '../components';
+import { confirm } from '../telegram';
 import { formatDate, formatSet, today } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
@@ -20,14 +21,6 @@ interface Props {
   version: number;
   onEdit: (exercise: Exercise) => void;
   onDeleted: () => void;
-}
-
-function confirmDelete(): Promise<boolean> {
-  const app = window.Telegram?.WebApp;
-  if (app?.initData && app.isVersionAtLeast('6.2')) {
-    return new Promise((resolve) => app.showConfirm(t('card.deleteConfirm'), resolve));
-  }
-  return Promise.resolve(window.confirm(t('card.deleteConfirm')));
 }
 
 function toNumber(value: string): number | null {
@@ -145,7 +138,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
   if (!exercise) return <Skeleton />;
 
   const remove = async () => {
-    if (!(await confirmDelete())) return;
+    if (!(await confirm(t('card.deleteConfirm')))) return;
     deleteExercise(exercise.id).then(onDeleted, (reason: unknown) => {
       const inUse = reason instanceof ApiError && reason.status === 409;
       setDeleteProblem(inUse ? 'card.inUse' : 'notSaved');

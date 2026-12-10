@@ -1,16 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import type { Exercise, User } from './api/client';
+import type { Exercise, ExerciseSummary, User } from './api/client';
 import { t } from './i18n';
 import { ExerciseCard } from './screens/ExerciseCard';
 import { ExerciseForm } from './screens/ExerciseForm';
 import { ExerciseList } from './screens/ExerciseList';
 import { ImportScreen } from './screens/ImportScreen';
+import { ProgramEditor } from './screens/ProgramEditor';
+import { ProgramList } from './screens/ProgramList';
+import { confirm } from './telegram';
 
 type Route =
   | { name: 'home' }
   | { name: 'list' }
   | { name: 'import' }
+  | { name: 'programs' }
+  | { name: 'program'; id: number | null }
+  | { name: 'pick'; onPick: (exercise: ExerciseSummary) => void }
   | { name: 'card'; id: number }
   | { name: 'form'; exercise?: Exercise };
 
@@ -20,12 +26,23 @@ export function Home({ user }: { user: User }) {
   const [version, setVersion] = useState(0);
   const scrolls = useRef<number[]>([]);
   const depth = stack.length;
+  // Set while the top screen has changes that leaving would lose.
+  const unsaved = useRef(false);
 
   const push = (route: Route) => {
     scrolls.current[depth - 1] = window.scrollY;
     setStack([...stack, route]);
   };
-  const back = useCallback(() => setStack((current) => current.slice(0, -1)), []);
+  const pop = useCallback(() => setStack((current) => current.slice(0, -1)), []);
+  const guarded = stack.at(-1)?.name === 'program';
+  const back = useCallback(() => {
+    if (!guarded || !unsaved.current) return pop();
+    void confirm(t('program.leaveConfirm')).then((leave) => {
+      if (!leave) return;
+      unsaved.current = false;
+      pop();
+    });
+  }, [guarded, pop]);
 
   useEffect(() => {
     window.scrollTo(0, scrolls.current[depth - 1] ?? 0);
@@ -53,8 +70,9 @@ export function Home({ user }: { user: User }) {
   };
 
   const deleted = () => {
-    setVersion(version + 1);
-    back();
+    setVersion((value) => value + 1);
+    unsaved.current = false;
+    pop();
   };
 
   const render = (route: Route) => {
@@ -67,10 +85,35 @@ export function Home({ user }: { user: User }) {
             <button type="button" onClick={() => push({ name: 'list' })}>
               {t('home.exercises')}
             </button>
+            <button type="button" onClick={() => push({ name: 'programs' })}>
+              {t('programs.title')}
+            </button>
             <button type="button" className="secondary" onClick={() => push({ name: 'import' })}>
               {t('import.open')}
             </button>
           </>
+        );
+      case 'programs':
+        return <ProgramList version={version} onOpen={(id) => push({ name: 'program', id })} />;
+      case 'program':
+        return (
+          <ProgramEditor
+            id={route.id}
+            onUnsaved={(value) => (unsaved.current = value)}
+            onPick={(onPick) => push({ name: 'pick', onPick })}
+            onChanged={() => setVersion((value) => value + 1)}
+            onDeleted={deleted}
+          />
+        );
+      case 'pick':
+        return (
+          <ExerciseList
+            version={version}
+            onOpen={(exercise) => {
+              route.onPick(exercise);
+              pop();
+            }}
+          />
         );
       case 'import':
         return <ImportScreen onImported={() => setVersion((value) => value + 1)} />;
@@ -78,7 +121,7 @@ export function Home({ user }: { user: User }) {
         return (
           <ExerciseList
             version={version}
-            onOpen={(id) => push({ name: 'card', id })}
+            onOpen={({ id }) => push({ name: 'card', id })}
             onCreate={() => push({ name: 'form' })}
           />
         );

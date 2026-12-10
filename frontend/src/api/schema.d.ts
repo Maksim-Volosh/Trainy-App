@@ -126,6 +126,77 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/programs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Programs */
+    get: operations['list_programs_api_programs_get'];
+    put?: never;
+    /** Create Program */
+    post: operations['create_program_api_programs_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/programs/defaults': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Defaults */
+    get: operations['get_defaults_api_programs_defaults_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/programs/{program_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Program */
+    get: operations['get_program_api_programs__program_id__get'];
+    /** Replace Program */
+    put: operations['replace_program_api_programs__program_id__put'];
+    post?: never;
+    /** Delete Program */
+    delete: operations['delete_program_api_programs__program_id__delete'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/programs/{program_id}/activate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Activate Program */
+    post: operations['activate_program_api_programs__program_id__activate_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -155,12 +226,65 @@ export interface components {
       | 'too_easy'
       | 'missed_once'
       | 'missed_twice'
+      | 'rotation_hold'
       | 'break_hold'
       | 'break_reduce'
       | 'returning'
       | 'injury_warning'
       | 'too_heavy'
       | 'offer_more';
+    /** DayExerciseData */
+    DayExerciseData: {
+      /** Exercise Id */
+      exercise_id: number;
+      scheme: components['schemas']['Scheme'];
+      /** Sets */
+      sets: number;
+      /** Reps Low */
+      reps_low: number;
+      /** Reps High */
+      reps_high: number;
+      /** Rest Seconds */
+      rest_seconds: number | null;
+    };
+    /** DayExerciseResponse */
+    DayExerciseResponse: {
+      /** Exercise Id */
+      exercise_id: number;
+      scheme: components['schemas']['Scheme'];
+      /** Sets */
+      sets: number;
+      /** Reps Low */
+      reps_low: number;
+      /** Reps High */
+      reps_high: number;
+      /** Rest Seconds */
+      rest_seconds: number | null;
+      /** Name */
+      name: string;
+    };
+    /** DayRequest */
+    DayRequest: {
+      /** Id */
+      id: number | null;
+      /** Name */
+      name: string;
+      /** Weekdays */
+      weekdays: number[];
+      /** Exercises */
+      exercises: components['schemas']['DayExerciseData'][];
+    };
+    /** DayResponse */
+    DayResponse: {
+      /** Id */
+      id: number;
+      /** Name */
+      name: string;
+      /** Weekdays */
+      weekdays: number[];
+      /** Exercises */
+      exercises: components['schemas']['DayExerciseResponse'][];
+    };
     /**
      * Equipment
      * @enum {string}
@@ -377,6 +501,47 @@ export interface components {
       | 'adductors'
       | 'calves'
       | 'abs';
+    /**
+     * ProgramDefaultsResponse
+     * @description Targets of an exercise newly added to a day.
+     */
+    ProgramDefaultsResponse: {
+      /** Sets */
+      sets: number;
+      reps: components['schemas']['RepsRange'];
+      heavy_reps: components['schemas']['RepsRange'];
+    };
+    /** ProgramRequest */
+    ProgramRequest: {
+      /** Name */
+      name: string;
+      schedule: components['schemas']['Schedule'];
+      /** Days */
+      days: components['schemas']['DayRequest'][];
+    };
+    /** ProgramResponse */
+    ProgramResponse: {
+      /** Id */
+      id: number;
+      /** Name */
+      name: string;
+      schedule: components['schemas']['Schedule'];
+      /** Is Active */
+      is_active: boolean;
+      /** Days */
+      days: components['schemas']['DayResponse'][];
+    };
+    /** ProgramSummaryResponse */
+    ProgramSummaryResponse: {
+      /** Id */
+      id: number;
+      /** Name */
+      name: string;
+      /** Is Active */
+      is_active: boolean;
+      /** Days */
+      days: number;
+    };
     /** ReasonData */
     ReasonData: {
       rule: components['schemas']['Rule'];
@@ -388,11 +553,23 @@ export interface components {
         [key: string]: string;
       };
     };
+    /** RepsRange */
+    RepsRange: {
+      /** Low */
+      low: number;
+      /** High */
+      high: number;
+    };
     /**
      * Rule
      * @enum {string}
      */
     Rule: 'first_time' | 'double_progression' | 'reserve' | 'failure' | 'break' | 'adjust';
+    /**
+     * Schedule
+     * @enum {string}
+     */
+    Schedule: 'rotation' | 'weekdays';
     /**
      * Scheme
      * @enum {string}
@@ -811,6 +988,235 @@ export interface operations {
         content: {
           'application/json': components['schemas']['ImportReportResponse'];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  list_programs_api_programs_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramSummaryResponse'][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  create_program_api_programs_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProgramRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_defaults_api_programs_defaults_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramDefaultsResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_program_api_programs__program_id__get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        program_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  replace_program_api_programs__program_id__put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        program_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProgramRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  delete_program_api_programs__program_id__delete: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        program_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  activate_program_api_programs__program_id__activate_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        program_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {

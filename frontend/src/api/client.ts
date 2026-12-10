@@ -13,6 +13,12 @@ export type MovementType = Schemas['MovementType'];
 export type WeightType = Schemas['WeightType'];
 export type History = Schemas['HistoryData'];
 export type Suggestion = Schemas['SuggestionData'];
+export type Program = Schemas['ProgramResponse'];
+export type ProgramRequest = Schemas['ProgramRequest'];
+export type ProgramSummary = Schemas['ProgramSummaryResponse'];
+export type ProgramDefaults = Schemas['ProgramDefaultsResponse'];
+export type Schedule = Schemas['Schedule'];
+export type Scheme = Schemas['Scheme'];
 export type ImportPreview = Schemas['ImportPreviewResponse'];
 export type ImportReport = Schemas['ImportReportResponse'];
 export type ImportChoice = Schemas['ChoiceData'];
@@ -72,3 +78,18 @@ export const uploadImport = (filename: string, content: string) =>
 
 export const applyImport = (id: number, choices: ImportChoice[]) =>
   request<ImportReport>('POST', `/imports/${id}/apply`, { choices });
+
+export const listPrograms = () => request<ProgramSummary[]>('GET', '/programs');
+
+export const getProgramDefaults = () => request<ProgramDefaults>('GET', '/programs/defaults');
+
+export const getProgram = (id: number) => request<Program>('GET', `/programs/${id}`);
+
+export const saveProgram = (id: number | null, data: ProgramRequest) =>
+  id === null
+    ? request<Program>('POST', '/programs', data)
+    : request<Program>('PUT', `/programs/${id}`, data);
+
+export const activateProgram = (id: number) => request<void>('POST', `/programs/${id}/activate`);
+
+export const deleteProgram = (id: number) => request<void>('DELETE', `/programs/${id}`);

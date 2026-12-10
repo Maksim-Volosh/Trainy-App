@@ -10,8 +10,9 @@ const SEARCH_DELAY_MS = 250;
 interface Props {
   /** Changes when an exercise is created, edited or deleted. */
   version: number;
-  onOpen: (id: number) => void;
-  onCreate: () => void;
+  onOpen: (exercise: ExerciseSummary) => void;
+  /** Absent when the list is used to pick an exercise. */
+  onCreate?: () => void;
 }
 
 export function ExerciseList({ version, onOpen, onCreate }: Props) {
@@ -42,7 +43,7 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
 
   return (
     <>
-      <h1>{t('list.title')}</h1>
+      <h1>{t(onCreate ? 'list.title' : 'pick.title')}</h1>
       <input
         type="search"
         value={text}
@@ -86,7 +87,7 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
           <ul className="list">
             {items.map((exercise) => (
               <li key={exercise.id}>
-                <button type="button" className="item" onClick={() => onOpen(exercise.id)}>
+                <button type="button" className="item" onClick={() => onOpen(exercise)}>
                   {exercise.image ? (
                     <img src={exercise.image} alt="" loading="lazy" />
                   ) : (
@@ -109,9 +110,11 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
         </section>
       ))}
 
-      <button type="button" className="bottom" onClick={onCreate}>
-        {t('list.create')}
-      </button>
+      {onCreate && (
+        <button type="button" className="bottom" onClick={onCreate}>
+          {t('list.create')}
+        </button>
+      )}
     </>
   );
 }
