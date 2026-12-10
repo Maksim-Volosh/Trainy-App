@@ -432,3 +432,52 @@ def test_pauses_of_the_exercise_and_of_the_muscle(
 
 def test_sickness_still_counts_from_a_week() -> None:
     assert after_pause(7, reason=BreakReason.SICK).weight == Decimal("57.5")
+
+
+def test_a_set_far_heavier_than_usual_offers_two_weights() -> None:
+    # The owner's rows: every weight once, so the heaviest one counted as the working one.
+    suggestion = run(
+        session(3, work("80", 12), work("120", 10), work("140", 3)),
+        step=Decimal(5),
+        target=STRAIGHT,
+    )
+
+    assert suggestion.weight == Decimal(120)
+    assert options(suggestion) == [(Choice.STRENGTH, Decimal(115))]
+    assert codes(suggestion)[-1] == Code.OFF_RANGE
+    assert suggestion.reasons[-1].params == {"heavy": "140", "reps": "3"}
+
+
+def test_the_usual_weight_may_come_from_an_older_workout() -> None:
+    suggestion = run(
+        session(6, *[work("100", 10)] * 3), session(3, work("140", 3)), step=Decimal(5)
+    )
+
+    assert suggestion.weight == Decimal(100)
+    assert options(suggestion) == [(Choice.STRENGTH, Decimal(115))]
+
+
+def test_both_weights_are_reduced_after_a_break() -> None:
+    suggestion = run(session(16, work("120", 10), work("140", 3)), step=Decimal(5))
+
+    # 5 % off both: 120 and 115, to the nearest step.
+    assert suggestion.weight == Decimal(115)
+    assert options(suggestion) == [(Choice.STRENGTH, Decimal(110))]
+
+
+@pytest.mark.parametrize(
+    "history",
+    [
+        # One step up and one repetition short is an ordinary miss.
+        (session(6, *[work("60", 12)] * 3), session(3, *[work("62.5", 7)] * 3)),
+        # One heavy set among normal ones does not make the working weight.
+        (session(3, work("60", 10), work("60", 10), work("100", 3)),),
+        # Nothing was ever done within the range: there is no usual weight.
+        (session(3, work("140", 3)),),
+    ],
+)
+def test_no_choice_without_a_far_heavier_working_weight(history: tuple[Session, ...]) -> None:
+    suggestion = run(*history)
+
+    assert Code.OFF_RANGE not in codes(suggestion)
+    assert options(suggestion) == []

@@ -590,7 +590,7 @@ export interface components {
      * Choice
      * @enum {string}
      */
-    Choice: 'bold' | 'weight';
+    Choice: 'bold' | 'weight' | 'strength';
     /** ChoiceData */
     ChoiceData: {
       /** Name */
@@ -621,7 +621,8 @@ export interface components {
       | 'injury_warning'
       | 'too_heavy'
       | 'offer_more'
-      | 'more_reps';
+      | 'more_reps'
+      | 'off_range';
     /** DayChoiceData */
     DayChoiceData: {
       /** Id */

@@ -58,6 +58,7 @@ class Code(StrEnum):
     TOO_HEAVY = "too_heavy"
     OFFER_MORE = "offer_more"
     MORE_REPS = "more_reps"
+    OFF_RANGE = "off_range"
 
 
 class Flag(StrEnum):
@@ -125,6 +126,7 @@ class Reason:
 class Choice(StrEnum):
     BOLD = "bold"  # a bigger jump than one step
     WEIGHT = "weight"  # add the step now instead of more repetitions
+    STRENGTH = "strength"  # what a set far heavier than usual says the user can do
 
 
 @dataclass(frozen=True)

@@ -169,6 +169,31 @@ test('offers a careful and a bold weight before the first set', async () => {
   expect(weight.value).toBe('40');
 });
 
+test('offers the usual weight or one counted from a set far heavier than usual', async () => {
+  const item = workout.exercises[0];
+  item.suggestion = {
+    weight: 120,
+    previous_weight: 140,
+    reps_low: 8,
+    reps_high: 12,
+    sets: 3,
+    scheme: 'straight',
+    lead_ins: [],
+    reasons: [
+      { rule: 'failure', code: 'off_range', weight: 120, params: { heavy: '140', reps: '3' } },
+    ],
+    flags: [],
+    options: [{ choice: 'strength', weight: 115 }],
+  };
+  item.planned = item.planned.map((set) => ({ ...set, weight: 120 }));
+  await renderScreen();
+
+  expect(screen.getByText(/140 кг × 3: меньше 8 повторений/)).toBeTruthy();
+  fireEvent.click(screen.getByText('По силе: 115 кг'));
+  expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('115');
+  expect(screen.getByText('Привычный: 120 кг')).toBeTruthy();
+});
+
 test('a deleted set leaves the screen at once and gives its number back', async () => {
   await renderScreen();
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {

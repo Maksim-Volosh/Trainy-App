@@ -313,13 +313,15 @@ function offersFor(item: WorkoutExercise): Offer[] {
   if (!suggestion || suggestion.weight === null || item.sets.length) return [];
   return suggestion.options.flatMap((option) => {
     const weight = formatWeight(suggestion.weight!);
-    const [first, second]: [Offer['label'], Offer['label']] =
-      option.choice === 'bold'
-        ? [t('offer.careful', { weight }), t('offer.bold', { weight: formatWeight(option.weight) })]
-        : [
-            t('offer.reps', { reps: `${suggestion.reps_high}` }),
-            t('offer.weight', { weight: formatWeight(option.weight) }),
-          ];
+    const other = formatWeight(option.weight);
+    const [first, second] = {
+      bold: [t('offer.careful', { weight }), t('offer.bold', { weight: other })],
+      weight: [
+        t('offer.reps', { reps: `${suggestion.reps_high}` }),
+        t('offer.weight', { weight: other }),
+      ],
+      strength: [t('offer.usual', { weight }), t('offer.strength', { weight: other })],
+    }[option.choice];
     return [
       { label: first, weight: suggestion.weight! },
       { label: second, weight: option.weight },

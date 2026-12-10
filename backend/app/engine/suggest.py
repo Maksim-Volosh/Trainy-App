@@ -1,8 +1,9 @@
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from enum import StrEnum
 
 from app.engine.config import EngineConfig
-from app.engine.rules import CHAIN, Draft
+from app.engine.rules import CHAIN, Draft, apply_break
 from app.engine.sets import (
     bold_weight,
     counted_sets,
@@ -96,6 +97,54 @@ def _choose(
     return draft, target.reps_high, options
 
 
+@dataclass(frozen=True)
+class _OffRange:
+    heavy: SetFact  # the best of the sets that fell short of the range
+    usual: tuple[SetFact, ...]  # the sets at the latest weight done within the range
+
+
+def _find_off_range(facts: Facts) -> _OffRange | None:
+    """A working weight far above the usual one that never reached the range.
+
+    One step above with a repetition short is an ordinary miss and is not meant.
+    """
+    low = facts.target.reps_low
+    heavy = judged_sets(facts.history[-1], facts.target.scheme)
+    weight = heavy[0].weight
+    if weight <= 0 or any(s.reps >= low for s in heavy):
+        return None
+    # The same weight falling short twice running is for the failure rule.
+    if len(facts.history) > 1:
+        before = judged_sets(facts.history[-2], facts.target.scheme)
+        if before[0].weight == weight and any(s.reps < low for s in before):
+            return None
+    for session in reversed(facts.history):
+        within = [s.weight for s in counted_sets(session) if s.reps >= low and s.weight < weight]
+        if within:
+            usual = max(within)
+            if weight - usual <= facts.step:
+                return None
+            return _OffRange(
+                max(heavy, key=lambda s: s.reps),
+                tuple(s for s in counted_sets(session) if s.weight == usual),
+            )
+    return None
+
+
+def _as_last(facts: Facts, sets: tuple[SetFact, ...]) -> Facts:
+    """The facts as if the latest workout had consisted of these sets."""
+    last = Session(facts.history[-1].day, sets)
+    return replace(facts, history=(*facts.history[:-1], last))
+
+
+def _by_strength(off: _OffRange, facts: Facts, config: EngineConfig) -> Decimal:
+    target = facts.target
+    weight = bold_weight([off.heavy], _middle(target), 0, config.bold_cap, facts.step)
+    held = SetFact(Kind.WORK, weight, target.reps_low)
+    # A break takes the same share off this weight; it never adds to it.
+    return min(weight, apply_break(Draft(weight), _as_last(facts, (held,)), config).weight)
+
+
 def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
     target = facts.target
     history = tuple(s for s in facts.history if counted_sets(s))
@@ -120,10 +169,22 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
         addons=facts.addons,
         muscle_days=facts.muscle_days,
     )
-    draft = Draft(weight=working_weight(history[-1], target.scheme))
+    off = _find_off_range(facts)
+    judged = facts if off is None else _as_last(facts, off.usual)
+    draft = Draft(weight=working_weight(judged.history[-1], target.scheme))
     for rule in CHAIN:
-        draft = rule(draft, facts, config)
-    draft, reps_high, options = _choose(draft, facts, config)
+        draft = rule(draft, judged, config)
+    draft, reps_high, options = _choose(draft, judged, config)
+    if off is not None:
+        draft = draft.explain(
+            Rule.FAILURE,
+            Code.OFF_RANGE,
+            draft.weight,
+            heavy=off.heavy.weight,
+            reps=off.heavy.reps,
+        )
+        strength = _by_strength(off, facts, config)
+        options = (Option(Choice.STRENGTH, strength),) if strength != draft.weight else ()
 
     lead_ins: tuple[LeadIn, ...] = ()
     if target.scheme == Scheme.PYRAMID and draft.weight > 0:

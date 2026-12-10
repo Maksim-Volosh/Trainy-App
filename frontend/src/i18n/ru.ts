@@ -157,6 +157,8 @@ export const ru = {
     'Мышцы отдыхали {days} дней: начнём легче на {percent} % и вернём вес за пару тренировок.',
   'reason.returning': 'Возвращаем вес после перерыва: до него было {before} кг.',
   'reason.injury_warning': 'Если болит, не делай это упражнение, замени его.',
+  'reason.off_range':
+    'В прошлый раз {heavy} кг × {reps}: меньше {low} повторений, этот вес пока тяжёлый.',
   'reason.too_heavy': 'Тяжело пошло: снизим вес, чтобы попасть в {low}–{high}.',
   'reason.offer_more': 'Легко: можно прибавить {step} кг.',
   'workout.take': 'Взять {weight}',
@@ -579,6 +581,8 @@ export const ru = {
   'offer.bold': 'Смело: {weight}',
   'offer.reps': 'Больше повторов: до {reps}',
   'offer.weight': 'Больше веса: {weight}',
+  'offer.usual': 'Привычный: {weight}',
+  'offer.strength': 'По силе: {weight}',
   'workout.set': 'Подход {number}',
   'workout.log': '✓ Записать подход',
   'workout.then': 'Дальше: {sets}',
