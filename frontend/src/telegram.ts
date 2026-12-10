@@ -1,7 +1,12 @@
+import { applyTheme } from './theme';
+
 export function setUpTelegram(): void {
   const app = window.Telegram?.WebApp;
   if (!app) return;
   app.ready();
+  const paint = () => applyTheme(app.themeParams ?? {});
+  paint();
+  app.onEvent?.('themeChanged', paint);
   app.expand();
   // A swipe down while scrolling a workout must not close the app.
   if (app.isVersionAtLeast('7.7')) app.disableVerticalSwipes();
