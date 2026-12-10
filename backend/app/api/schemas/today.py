@@ -1,0 +1,139 @@
+from datetime import date, datetime
+
+from pydantic import BaseModel
+
+from app.api.schemas.exercise import SuggestionData, map_suggestion_to_data
+from app.application.use_cases.get_today import Today
+from app.application.use_cases.list_history import HistoryItem
+from app.domain.entities.exercise import Muscle
+from app.domain.entities.workout import WorkoutSource
+
+
+class ActiveWorkoutData(BaseModel):
+    id: int
+    started_at: datetime
+
+
+class DayChoiceData(BaseModel):
+    id: int
+    name: str
+
+
+class TodayExerciseData(BaseModel):
+    exercise_id: int
+    name: str
+    suggestion: SuggestionData
+    record_close: bool
+    plateau: bool
+
+
+class TodayDayData(BaseModel):
+    id: int
+    name: str
+    number: int
+    total: int
+    minutes: int
+    exercises: list[TodayExerciseData]
+    ask_break_reason: bool
+
+
+class VolumeSourceData(BaseModel):
+    name: str
+    sets: float
+
+
+class MuscleData(BaseModel):
+    muscle: Muscle
+    sets: float
+    target: int | None
+    sources: list[VolumeSourceData]
+
+
+class TodayResponse(BaseModel):
+    active: ActiveWorkoutData | None
+    program_name: str | None
+    days: list[DayChoiceData]
+    day: TodayDayData | None
+    last_workout: date | None
+    muscles: list[MuscleData] | None  # null when the counter is switched off
+
+
+class HistoryItemData(BaseModel):
+    id: int
+    performed_on: date
+    source: WorkoutSource
+    day_name: str | None
+    minutes: int | None
+    exercises: list[str]
+    sets: int
+    gold: int
+    blue: int
+
+
+def map_today_to_response(today: Today) -> TodayResponse:
+    day = None
+    if today.day is not None:
+        found = today.day
+        day = TodayDayData(
+            id=found.day.id,
+            name=found.day.name,
+            number=found.number,
+            total=found.total,
+            minutes=found.minutes,
+            ask_break_reason=found.ask_break_reason,
+            exercises=[
+                TodayExerciseData(
+                    exercise_id=row.exercise.id,
+                    name=row.exercise.name,
+                    suggestion=map_suggestion_to_data(row.suggestion),
+                    record_close=row.record_close,
+                    plateau=row.plateau,
+                )
+                for row in found.exercises
+            ],
+        )
+    active = today.active
+    muscles = None
+    if today.volume is not None:
+        muscles = [
+            MuscleData(
+                muscle=v.muscle,
+                sets=float(v.sets),
+                target=today.settings.muscle_targets.get(v.muscle),
+                sources=[
+                    VolumeSourceData(name=today.exercise_names[k], sets=float(n))
+                    for k, n in sorted(v.exercises.items(), key=lambda pair: -pair[1])
+                ],
+            )
+            for v in today.volume
+        ]
+    return TodayResponse(
+        active=None
+        if active is None or active.started_at is None
+        else ActiveWorkoutData(id=active.id, started_at=active.started_at),
+        program_name=today.program.name if today.program else None,
+        days=[DayChoiceData(id=d.id, name=d.name) for d in today.program.days]
+        if today.program
+        else [],
+        day=day,
+        last_workout=today.last_workout,
+        muscles=muscles,
+    )
+
+
+def map_item_to_history(item: HistoryItem) -> HistoryItemData:
+    workout = item.workout
+    minutes = None
+    if workout.started_at and workout.finished_at:
+        minutes = round((workout.finished_at - workout.started_at).total_seconds() / 60)
+    return HistoryItemData(
+        id=workout.id,
+        performed_on=workout.performed_on,
+        source=workout.source,
+        day_name=workout.day_name,
+        minutes=minutes,
+        exercises=list(item.exercises),
+        sets=item.sets,
+        gold=item.gold,
+        blue=item.blue,
+    )

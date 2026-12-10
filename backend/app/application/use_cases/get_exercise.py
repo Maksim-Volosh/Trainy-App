@@ -1,15 +1,37 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
+from decimal import Decimal
 
 from app.application.services.workout_view import map_settings_to_addons
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
 from app.domain.entities.exercise import ExerciseEntity, ExerciseSettingsEntity
-from app.domain.entities.workout import HistoryEntry
+from app.domain.entities.workout import HistoryEntry, SetType
 from app.domain.exceptions import ExerciseNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
+from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
+from app.domain.services.journal import (
+    map_performance_to_session,
+    map_set_to_fact,
+    muscle_days,
+    performances,
+    progress_of,
+    records_by_set,
+)
+from app.engine.config import EngineConfig
+from app.engine.progress import Progress, Status
+from app.engine.records import Record, estimate_max
+from app.engine.sets import counted_sets, detect_scheme, working_weight
+
+
+@dataclass(frozen=True)
+class Best:
+    weight: Decimal
+    reps: int
+    performed_on: date
+    estimate: Decimal | None
 
 
 @dataclass(frozen=True)
@@ -18,6 +40,11 @@ class ExerciseCard:
     settings: ExerciseSettingsEntity | None
     history: list[HistoryEntry]  # the latest workouts, newest first
     suggestion: ExerciseSuggestion
+    progress: Progress
+    working_weight: Decimal | None
+    best_weight: Best | None
+    best_estimate: Best | None
+    records: list[list[Record | None]]  # for the sets of `history`
 
 
 class GetExercise:
@@ -28,9 +55,13 @@ class GetExercise:
         workouts: IWorkoutRepository,
         suggest_exercise: SuggestExercise,
         preferences: IPreferencesRepository,
+        log: IWorkoutLogRepository,
         history_limit: int,
+        config: EngineConfig,
     ) -> None:
         self._preferences = preferences
+        self._log = log
+        self._config = config
         self._exercises = exercises
         self._settings = settings
         self._workouts = workouts
@@ -44,15 +75,55 @@ class GetExercise:
         settings = await self._settings.get(user_id, exercise_id)
         history = await self._workouts.history(user_id, exercise_id, limit=None)
         step = (settings and settings.step) or exercise.step
-        muscle_days = await self._workouts.days_loading(user_id, exercise.primary_muscles)
+        days = await self._workouts.days_loading(user_id, exercise.primary_muscles)
         preferences = await self._preferences.get_settings(user_id)
         suggestion = await self._suggest_exercise.execute(
             user_id,
             exercise,
             step,
             history,
-            muscle_days,
+            days,
             today,
             addons=map_settings_to_addons(preferences),
         )
-        return ExerciseCard(exercise, settings, history[: self._history_limit], suggestion)
+
+        workouts = await self._log.list_all(user_id)
+        visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
+        done = performances(workouts, exercise_id)
+        loaded = muscle_days(workouts, visible, exercise.primary_muscles)
+        marks = records_by_set(done, loaded, self._config)
+        progress = progress_of(done, loaded, today, self._config)
+        if progress.status == Status.PLATEAU and not preferences.plateau:
+            progress = replace(progress, status=Status.HOLDING)
+
+        lifted = [
+            Best(
+                s.values.weight,
+                s.values.reps,
+                p.day,
+                estimate_max(map_set_to_fact(s), self._config),
+            )
+            for p in done
+            for s in p.sets
+            if s.values.type in (SetType.WORK, SetType.FAILURE)
+        ]
+        last = map_performance_to_session(done[-1]) if done else None
+        return ExerciseCard(
+            exercise,
+            settings,
+            history[: self._history_limit],
+            suggestion,
+            progress=progress,
+            working_weight=(
+                working_weight(last, detect_scheme(last)) if last and counted_sets(last) else None
+            ),
+            best_weight=max(lifted, key=lambda b: (b.weight, b.reps), default=None),
+            best_estimate=max(
+                (b for b in lifted if b.estimate is not None),
+                key=lambda b: b.estimate or 0,
+                default=None,
+            ),
+            records=[
+                [marks.get(s.id) for s in p.sets] for p in reversed(done[-self._history_limit :])
+            ],
+        )

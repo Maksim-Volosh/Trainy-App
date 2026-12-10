@@ -15,6 +15,8 @@ from app.application.use_cases.delete_exercise import DeleteExercise
 from app.application.use_cases.deliver_rest_messages import DeliverRestMessages
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_exercise import GetExercise
+from app.application.use_cases.get_today import GetToday
+from app.application.use_cases.list_history import ListHistory
 from app.application.use_cases.log_sets import LogSets
 from app.application.use_cases.manage_programs import ManagePrograms
 from app.application.use_cases.preview_import import PreviewImport
@@ -105,7 +107,9 @@ class RequestContainer:
             WorkoutRepository(self._session),
             self.suggest_exercise(),
             PreferencesRepository(self._session),
+            WorkoutLogRepository(self._session),
             self._settings.exercise_history_limit,
+            self._settings.engine,
         )
 
     def save_program(self) -> SaveProgram:
@@ -210,6 +214,27 @@ class RequestContainer:
             messenger,
             UnitOfWork(self._session),
             self._settings.rest_message_ttl_seconds,
+        )
+
+    def get_today(self) -> GetToday:
+        return GetToday(
+            WorkoutLogRepository(self._session),
+            ProgramRepository(self._session),
+            self._exercises(),
+            ExerciseSettingsRepository(self._session),
+            PreferencesRepository(self._session),
+            self.suggest_exercise(),
+            self.finish_workout(),
+            self.rest_rules(),
+            self._settings.engine,
+        )
+
+    def list_history(self) -> ListHistory:
+        return ListHistory(
+            WorkoutLogRepository(self._session),
+            self._exercises(),
+            self.finish_workout(),
+            self._settings.engine,
         )
 
     def create_exercise(self) -> CreateExercise:

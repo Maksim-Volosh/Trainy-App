@@ -11,6 +11,7 @@ from app.domain.entities.workout import (
     WorkoutEntity,
 )
 from app.engine.config import EngineConfig
+from app.engine.progress import Progress, Status, judge_progress
 from app.engine.records import Record, find_records
 from app.engine.rules import rest_of_muscles
 from app.engine.types import Kind, Session, SetFact
@@ -92,3 +93,19 @@ def records_by_set(
         for item, mark in zip(performance.sets, per_set, strict=True)
         if mark is not None
     }
+
+
+def progress_of(
+    done: list[Performance], days: list[date], today: date, config: EngineConfig
+) -> Progress:
+    """Judged by the workouts since the latest break; a break starts the count again."""
+    loaded = tuple(days)
+    sessions = tuple(map_performance_to_session(p) for p in done)
+    start = 0
+    for index in range(1, len(sessions)):
+        rest = rest_of_muscles(loaded, sessions[index - 1].day, sessions[index].day)
+        if rest >= config.break_days:
+            start = index
+    if sessions and rest_of_muscles(loaded, sessions[-1].day, today) >= config.break_days:
+        return Progress(Status.LOW_DATA, ())
+    return judge_progress(sessions[start:], config)

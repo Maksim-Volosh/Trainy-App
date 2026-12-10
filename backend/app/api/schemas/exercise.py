@@ -4,7 +4,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints
 
-from app.application.use_cases.get_exercise import ExerciseCard
+from app.application.use_cases.get_exercise import Best, ExerciseCard
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion
 from app.domain.entities.exercise import (
     Equipment,
@@ -15,8 +15,10 @@ from app.domain.entities.exercise import (
     NewExerciseEntity,
     WeightType,
 )
-from app.domain.entities.workout import HistoryEntry, SetType
+from app.domain.entities.workout import HistoryEntry, SetEntity, SetType
 from app.domain.services.exercise_defaults import ExerciseDefaults
+from app.engine.progress import Status
+from app.engine.records import Record, RecordColor
 from app.engine.types import Code, Flag, Reason, Rule, Scheme
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
@@ -54,6 +56,7 @@ class SetData(BaseModel):
     reps: int
     reps_in_reserve: int | None
     note: str | None
+    record: RecordColor | None = None
 
 
 class HistoryData(BaseModel):
@@ -85,6 +88,13 @@ class SuggestionData(BaseModel):
     flags: list[Flag]
 
 
+class BestData(BaseModel):
+    weight: float
+    reps: int
+    performed_on: date
+    estimate: float | None
+
+
 class ExerciseResponse(BaseModel):
     id: int
     name: str
@@ -101,6 +111,11 @@ class ExerciseResponse(BaseModel):
     settings: ExerciseSettingsData
     history: list[HistoryData]
     suggestion: SuggestionData
+    status: Status
+    status_history: list[HistoryData]  # the workouts the status was judged by
+    working_weight: float | None
+    best_weight: BestData | None
+    best_estimate: BestData | None
 
 
 class ExerciseRequest(BaseModel):
@@ -128,6 +143,23 @@ def map_exercise_to_summary(
         is_custom=exercise.owner_id is not None,
         is_done=is_done,
         image=image_base_url + exercise.images[0] if exercise.images else None,
+    )
+
+
+def _with_records(data: HistoryData, marks: list[Record | None]) -> HistoryData:
+    for item, mark in zip(data.sets, marks, strict=True):
+        item.record = mark.color if mark else None
+    return data
+
+
+def _map_best(best: Best | None) -> BestData | None:
+    if best is None:
+        return None
+    return BestData(
+        weight=float(best.weight),
+        reps=best.reps,
+        performed_on=best.performed_on,
+        estimate=None if best.estimate is None else round(float(best.estimate), 1),
     )
 
 
@@ -159,8 +191,27 @@ def map_card_to_response(
             weight_type=overrides.weight_type,
             note=overrides.note,
         ),
-        history=[map_history_to_data(entry) for entry in history],
+        history=[
+            _with_records(map_history_to_data(entry), marks)
+            for entry, marks in zip(history, card.records, strict=True)
+        ],
         suggestion=map_suggestion_to_data(card.suggestion),
+        status=card.progress.status,
+        status_history=[
+            map_history_to_data(
+                HistoryEntry(
+                    s.day,
+                    tuple(
+                        SetEntity(SetType(f.kind), f.weight, f.reps, f.reps_in_reserve, None)
+                        for f in s.sets
+                    ),
+                )
+            )
+            for s in card.progress.sessions
+        ],
+        working_weight=None if card.working_weight is None else float(card.working_weight),
+        best_weight=_map_best(card.best_weight),
+        best_estimate=_map_best(card.best_estimate),
     )
 
 

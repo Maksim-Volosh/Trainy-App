@@ -1,0 +1,129 @@
+from datetime import date, timedelta
+
+import asyncpg
+from httpx import AsyncClient
+
+from tests.integration.conftest import InitDataFactory
+from tests.integration.test_workouts import exercise_ids, headers, new_set
+
+TODAY = date.today()
+
+
+def plan(exercise_id: int) -> dict[str, object]:
+    return {
+        "exercise_id": exercise_id,
+        "scheme": "straight",
+        "sets": 3,
+        "reps_low": 8,
+        "reps_high": 12,
+        "rest_seconds": None,
+    }
+
+
+async def make_program(client: AsyncClient, auth: dict[str, str]) -> tuple[list[int], int]:
+    exercise = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    program = await client.post(
+        "/api/programs",
+        json={
+            "name": "Два дня",
+            "schedule": "rotation",
+            "days": [
+                {"id": None, "name": name, "weekdays": [], "exercises": [plan(exercise)]}
+                for name in ("А", "Б")
+            ],
+        },
+        headers=auth,
+    )
+    return [d["id"] for d in program.json()["days"]], exercise
+
+
+async def do_workout(client: AsyncClient, auth: dict[str, str], day_id: int, day: date) -> None:
+    workout = (
+        await client.post(
+            "/api/workouts", json={"today": day.isoformat(), "day_id": day_id}, headers=auth
+        )
+    ).json()
+    item = workout["exercises"][0]
+    url = f"/api/workouts/{workout['id']}/exercises/{item['id']}/sets"
+    for _ in range(3):
+        await client.post(url, json=new_set(40, 12), headers=auth)
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+
+
+async def test_today_without_a_program(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    found = await client.get(
+        "/api/today", params={"today": TODAY.isoformat()}, headers=headers(make_init_data)
+    )
+    body = found.json()
+    assert body["day"] is None
+    assert body["active"] is None
+    assert len(body["muscles"]) == 14
+
+
+async def test_the_next_day_follows_the_last_one(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, _ = await make_program(client, auth)
+    await do_workout(client, auth, days[0], TODAY - timedelta(days=2))
+
+    body = (
+        await client.get("/api/today", params={"today": TODAY.isoformat()}, headers=auth)
+    ).json()
+    assert body["day"]["id"] == days[1]
+    assert body["day"]["number"] == 2
+    row = body["day"]["exercises"][0]
+    assert row["suggestion"]["weight"] == 42.5
+    assert row["record_close"]
+    assert not body["day"]["ask_break_reason"]
+    chest = next(m for m in body["muscles"] if m["muscle"] == "chest")
+    assert chest["sets"] == 3
+    assert chest["sources"][0]["sets"] == 3
+
+    other = await client.get(
+        "/api/today", params={"today": TODAY.isoformat(), "day_id": days[0]}, headers=auth
+    )
+    assert other.json()["day"]["id"] == days[0]
+
+
+async def test_a_long_break_asks_for_its_reason(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, _ = await make_program(client, auth)
+    await do_workout(client, auth, days[0], TODAY - timedelta(days=16))
+    params = {"today": TODAY.isoformat()}
+    rest = (await client.get("/api/today", params=params, headers=auth)).json()
+    assert rest["day"]["ask_break_reason"]
+    assert rest["day"]["exercises"][0]["suggestion"]["weight"] == 37.5
+    sick = await client.get("/api/today", params={**params, "break_reason": "sick"}, headers=auth)
+    assert sick.json()["day"]["exercises"][0]["suggestion"]["weight"] == 35
+
+
+async def test_history_and_the_exercise_card(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    for ago in (8, 6, 4, 2):
+        await do_workout(client, auth, days[0], TODAY - timedelta(days=ago))
+
+    history = (await client.get("/api/history", headers=auth)).json()
+    assert [w["performed_on"] for w in history] == sorted(
+        (w["performed_on"] for w in history), reverse=True
+    )
+    assert history[0]["sets"] == 3
+    assert history[0]["day_name"] == "А"
+
+    card = (await client.get(f"/api/exercises/{exercise}", headers=auth)).json()
+    assert card["working_weight"] == 40
+    assert card["best_weight"]["weight"] == 40
+    assert card["best_estimate"]["estimate"] == 56
+    assert card["status"] == "holding"
+
+    await do_workout(client, auth, days[0], TODAY)
+    card = (await client.get(f"/api/exercises/{exercise}", headers=auth)).json()
+    assert card["status"] == "plateau"
+    assert len(card["status_history"]) == 5

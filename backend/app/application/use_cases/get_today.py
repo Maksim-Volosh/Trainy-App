@@ -1,0 +1,191 @@
+"""The home screen: the next day of the program with a suggestion per exercise."""
+
+from dataclasses import dataclass
+from datetime import date, datetime
+from statistics import median
+
+from app.application.services.workout_view import RestRules, map_settings_to_addons
+from app.application.use_cases.finish_workout import FinishWorkout
+from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
+from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.preferences import UserSettingsEntity
+from app.domain.entities.program import DayEntity, ProgramEntity
+from app.domain.entities.workout import WorkoutEntity
+from app.domain.interfaces.exercise_repository import IExerciseRepository
+from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
+from app.domain.interfaces.preferences_repository import IPreferencesRepository
+from app.domain.interfaces.program_repository import IProgramRepository
+from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
+from app.domain.services.journal import (
+    map_performance_to_history,
+    muscle_days,
+    performances,
+    progress_of,
+)
+from app.domain.services.muscle_volume import MuscleVolume, weekly_volume
+from app.domain.services.next_day import next_day
+from app.engine.config import EngineConfig
+from app.engine.progress import Status
+from app.engine.rules import rest_of_muscles
+from app.engine.types import BreakReason, Flag, Target
+
+# Time of a set itself, for the length estimate of a day never done yet.
+_SET_SECONDS = 45
+
+
+@dataclass(frozen=True)
+class TodayExercise:
+    exercise: ExerciseEntity
+    suggestion: ExerciseSuggestion
+    record_close: bool  # the suggested weight has never been lifted
+    plateau: bool
+
+
+@dataclass(frozen=True)
+class TodayDay:
+    day: DayEntity
+    number: int
+    total: int
+    minutes: int
+    exercises: tuple[TodayExercise, ...]
+    ask_break_reason: bool
+
+
+@dataclass(frozen=True)
+class Today:
+    active: WorkoutEntity | None
+    program: ProgramEntity | None
+    day: TodayDay | None
+    last_workout: date | None
+    volume: list[MuscleVolume] | None  # None when the counter is switched off
+    exercise_names: dict[int, str]
+    settings: UserSettingsEntity
+
+
+class GetToday:
+    def __init__(
+        self,
+        log: IWorkoutLogRepository,
+        programs: IProgramRepository,
+        exercises: IExerciseRepository,
+        exercise_settings: IExerciseSettingsRepository,
+        preferences: IPreferencesRepository,
+        suggest_exercise: SuggestExercise,
+        finish: FinishWorkout,
+        rest_rules: RestRules,
+        config: EngineConfig,
+    ) -> None:
+        self._log = log
+        self._programs = programs
+        self._exercises = exercises
+        self._exercise_settings = exercise_settings
+        self._preferences = preferences
+        self._suggest_exercise = suggest_exercise
+        self._finish = finish
+        self._rest_rules = rest_rules
+        self._config = config
+
+    async def execute(
+        self,
+        user_id: int,
+        today: date,
+        day_id: int | None,
+        break_reason: BreakReason | None,
+        now: datetime,
+    ) -> Today:
+        await self._finish.close_stale(user_id, now)
+        workouts = await self._log.list_all(user_id)
+        exercises = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
+        settings = await self._preferences.get_settings(user_id)
+        program = None
+        for summary in await self._programs.list_summaries(user_id):
+            if summary.is_active:
+                program = await self._programs.get(summary.id, user_id)
+        done = [w for w in workouts if not w.is_active]
+        day = None
+        if program is not None:
+            chosen = next((d for d in program.days if d.id == day_id), None)
+            chosen = chosen or next_day(program, workouts, today)
+            if chosen is not None:
+                day = await self._day(
+                    user_id, program, chosen, done, exercises, settings, today, break_reason
+                )
+        return Today(
+            active=next((w for w in workouts if w.is_active), None),
+            program=program,
+            day=day,
+            last_workout=done[-1].performed_on if done else None,
+            volume=weekly_volume(workouts, exercises, today) if settings.muscle_counter else None,
+            exercise_names={k: e.name for k, e in exercises.items()},
+            settings=settings,
+        )
+
+    async def _day(
+        self,
+        user_id: int,
+        program: ProgramEntity,
+        day: DayEntity,
+        workouts: list[WorkoutEntity],
+        exercises: dict[int, ExerciseEntity],
+        settings: UserSettingsEntity,
+        today: date,
+        break_reason: BreakReason | None,
+    ) -> TodayDay:
+        rows = []
+        ask = False
+        seconds = 0
+        for named in day.exercises:
+            plan = named.plan
+            exercise = exercises[plan.exercise_id]
+            own = await self._exercise_settings.get(user_id, exercise.id)
+            done = performances(workouts, exercise.id)
+            loaded = muscle_days(workouts, exercises, exercise.primary_muscles)
+            suggestion = await self._suggest_exercise.execute(
+                user_id,
+                exercise,
+                (own and own.step) or exercise.step,
+                [map_performance_to_history(p) for p in reversed(done)],
+                loaded,
+                today,
+                target=Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high),
+                break_reason=break_reason or BreakReason.REST,
+                addons=map_settings_to_addons(settings),
+            )
+            weight = suggestion.decision.weight
+            best = max((s.values.weight for p in done for s in p.sets), default=None)
+            plateau = (
+                settings.plateau
+                and progress_of(done, loaded, today, self._config).status == Status.PLATEAU
+            )
+            rows.append(
+                TodayExercise(
+                    exercise=exercise,
+                    suggestion=suggestion,
+                    record_close=(
+                        weight is not None
+                        and best is not None
+                        and weight > best
+                        and Flag.AFTER_BREAK not in suggestion.decision.flags
+                    ),
+                    plateau=plateau,
+                )
+            )
+            if settings.breaks and done:
+                rest = rest_of_muscles(tuple(loaded), done[-1].day, today)
+                ask = ask or rest >= self._config.break_days
+            chosen_rest = (own.rest_seconds if own else None) or plan.rest_seconds
+            pause = self._rest_rules.working(chosen_rest, exercise.is_compound, settings)
+            seconds += plan.sets * (pause + _SET_SECONDS)
+        durations = [
+            (w.finished_at - w.started_at).total_seconds()
+            for w in workouts
+            if w.program_day_id == day.id and w.started_at and w.finished_at
+        ][-3:]
+        return TodayDay(
+            day=day,
+            number=next(i for i, d in enumerate(program.days, 1) if d.id == day.id),
+            total=len(program.days),
+            minutes=round((median(durations) if durations else seconds) / 60),
+            exercises=tuple(rows),
+            ask_break_reason=ask,
+        )
