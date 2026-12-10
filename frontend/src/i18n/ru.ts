@@ -157,9 +157,11 @@ export const ru = {
   'coach.short_sick': 'Ты недавно болел, поэтому сегодня тот же вес, без прибавки.',
   'coach.short_injury': 'После травмы лучше не спешить: сегодня без прибавки.',
   'coach.took_weight': 'Берём вес побольше: снова {low}–{high} повторений.',
-  'coach.off_range':
-    'В прошлый раз было {heavy} кг × {reps}: это меньше {low}, такой вес пока тяжеловат. Берём привычный.',
-  'coach.off_range_rest': 'Мышцы отдыхали {days} дней, так что начинаем чуть спокойнее.',
+  'coach.off_range': 'В прошлый раз было {heavy} кг × {reps}: меньше {low}, пока тяжеловато.',
+  'coach.off_range_rest':
+    'Берём за основу твои {usual} кг, но мышцы отдыхали {days} дней, поэтому начнём легче: {weight}.',
+  'coach.off_range_usual': 'Берём твои привычные {usual} кг.',
+  'coach.off_range_more': 'Берём за основу твои {usual} кг и прибавляем: {weight}.',
   'coach.held':
     'В прошлый раз всё получилось, и пора бы прибавить, но {why}. Сегодня закрепим {weight}. Пойдёт хорошо, в следующий раз возьмём {due}.',
   'coach.why.break_hold': 'мышцы отдыхали {days} дней',
@@ -168,18 +170,10 @@ export const ru = {
   'coach.why.short_injury': 'после травмы лучше не спешить',
   'coach.why.limit_reached': 'было на пределе',
 
-  'step.double_progression': 'По прошлым подходам',
-  'step.reserve': 'С учётом запаса',
-  'step.failure': 'После недобора',
-  'step.off_range': 'Без тяжёлого подхода',
-  'step.break': 'С учётом перерыва',
-  'step.took_weight': 'Твой выбор',
-
   'hint.title': 'В следующий раз',
   'hint.sets': 'подходов: {count}',
   'hint.leadIns': 'Подводящие: {sets}',
   'hint.why': 'Почему?',
-  'hint.last': 'В прошлый раз рабочий вес: {weight}',
   'hint.pyramid': 'Лесенка: прогрессия идёт по тяжёлому подходу.',
 
   'reason.first_time':
@@ -201,7 +195,7 @@ export const ru = {
   'reason.returning': 'Возвращаем вес после перерыва: до него было {before} кг.',
   'reason.injury_warning': 'Если болит, не делай это упражнение, замени его.',
   'reason.off_range':
-    'В прошлый раз {heavy} кг × {reps}: меньше {low} повторений, этот вес пока тяжёлый.',
+    'В прошлый раз было {heavy} кг × {reps}: меньше {low} повторений, этот вес пока тяжёлый.',
   'reason.took_weight': 'Взят вес больше: снова {low}–{high} повторов.',
   'reason.too_heavy': 'Тяжеловато. Дальше берём {weight}, чтобы уложиться в {low}–{high}.',
   'reason.offer_more': 'Отлично, идёт легко. Можно прибавить {step} кг.',
@@ -625,7 +619,7 @@ export const ru = {
   'offer.bold': 'Смело: {weight}',
   'offer.reps': 'Больше повторов: до {reps}',
   'offer.weight': 'Больше веса: {weight}',
-  'offer.usual': 'Привычный: {weight}',
+  'offer.usual': 'От привычного: {weight}',
   'offer.strength': 'По силе: {weight}',
   'workout.set': 'Подход {number}',
   'workout.log': '✓ Записать подход',

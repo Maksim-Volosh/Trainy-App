@@ -217,7 +217,12 @@ test('offers the usual weight or one counted from a set far heavier than usual',
     scheme: 'straight',
     lead_ins: [],
     reasons: [
-      { rule: 'failure', code: 'off_range', weight: 120, params: { heavy: '140', reps: '3' } },
+      {
+        rule: 'failure',
+        code: 'off_range',
+        weight: 120,
+        params: { heavy: '140', reps: '3', usual: '120' },
+      },
     ],
     flags: [],
     options: [{ choice: 'strength', weight: 115, reps_high: null }],
@@ -225,10 +230,12 @@ test('offers the usual weight or one counted from a set far heavier than usual',
   item.planned = item.planned.map((set) => ({ ...set, weight: 120 }));
   await renderScreen();
 
-  expect(screen.getByText(/140 кг × 3: это меньше 8/)).toBeTruthy();
+  expect(
+    screen.getByText(/было 140 кг × 3: меньше 8, пока тяжеловато. Берём твои привычные 120 кг/),
+  ).toBeTruthy();
   fireEvent.click(screen.getByText('По силе: 115 кг'));
   expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('115');
-  expect(screen.getByText('Привычный: 120 кг')).toBeTruthy();
+  expect(screen.getByText('От привычного: 120 кг')).toBeTruthy();
 });
 
 test('a deleted set leaves the screen at once and gives its number back', async () => {

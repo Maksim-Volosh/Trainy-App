@@ -209,6 +209,7 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
             draft.weight,
             heavy=off.heavy.weight,
             reps=off.heavy.reps,
+            usual=off.usual[0].weight,
         )
         strength = _by_strength(off, facts, config)
         options = (Option(Choice.STRENGTH, strength),) if strength != draft.weight else ()

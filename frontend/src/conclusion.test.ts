@@ -58,9 +58,11 @@ test('keeps the rest in mind when a far heavier set is left out', () => {
     115,
     140,
     reason('break_reduce', 115, { days: '16', percent: '5' }),
-    reason('off_range', 115, { heavy: '140', reps: '3' }),
+    reason('off_range', 115, { heavy: '140', reps: '3', usual: '120' }),
   );
 
-  expect(conclusion(off)).toContain('140 кг × 3');
-  expect(conclusion(off)).toContain('Мышцы отдыхали 16 дней');
+  expect(conclusion(off)).toBe(
+    'В прошлый раз было 140 кг × 3: меньше 8, пока тяжеловато. ' +
+      'Берём за основу твои 120 кг, но мышцы отдыхали 16 дней, поэтому начнём легче: 115 кг.',
+  );
 });

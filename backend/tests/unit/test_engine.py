@@ -454,7 +454,7 @@ def test_a_set_far_heavier_than_usual_offers_two_weights() -> None:
     assert suggestion.weight == Decimal(120)
     assert options(suggestion) == [(Choice.STRENGTH, Decimal(115))]
     assert codes(suggestion)[-1] == Code.OFF_RANGE
-    assert suggestion.reasons[-1].params == {"heavy": "140", "reps": "3"}
+    assert suggestion.reasons[-1].params == {"heavy": "140", "reps": "3", "usual": "120"}
 
 
 def test_the_usual_weight_may_come_from_an_older_workout() -> None:
