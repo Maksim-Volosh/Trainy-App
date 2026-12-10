@@ -168,3 +168,28 @@ test('offers a careful and a bold weight before the first set', async () => {
   fireEvent.click(screen.getByText('Осторожно: 40 кг'));
   expect(weight.value).toBe('40');
 });
+
+test('a deleted set leaves the screen at once and gives its number back', async () => {
+  await renderScreen();
+  vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    const item = workout.exercises[0];
+    if (init.method === 'POST' && url.endsWith('/sets')) {
+      const body = JSON.parse(init.body as string);
+      item.sets = [{ id: 31, note: null, record: null, ...body }];
+      item.planned = WORKOUT.exercises[0].planned.slice(1);
+    }
+    if (init.method === 'DELETE') {
+      item.sets = [];
+      item.planned = WORKOUT.exercises[0].planned;
+    }
+    return Promise.resolve(new Response(JSON.stringify(workout)));
+  });
+
+  fireEvent.click(screen.getByLabelText('Записать подход 1'));
+  expect(await screen.findByLabelText('Записать подход 2')).toBeTruthy();
+  fireEvent.click(screen.getByText('40 кг × 10'));
+  fireEvent.click(screen.getByText('Удалить подход'));
+
+  expect(await screen.findByLabelText('Записать подход 1')).toBeTruthy();
+  expect(screen.queryByText('40 кг × 10')).toBeNull();
+});

@@ -374,9 +374,13 @@ export function ExerciseBlock(props: Props) {
   const send = async (entry: Pending) => {
     setPending((list) => [...list.filter((p) => p.key !== entry.key), { ...entry, failed: false }]);
     const stored = await actions.log(entry.values, false, entry.key);
-    if (!stored) {
-      setPending((list) => list.map((p) => (p.key === entry.key ? { ...p, failed: true } : p)));
-    }
+    // A stored set comes from the server from now on; kept here it would come back
+    // after being deleted.
+    setPending((list) =>
+      stored
+        ? list.filter((p) => p.key !== entry.key)
+        : list.map((p) => (p.key === entry.key ? { ...p, failed: true } : p)),
+    );
   };
 
   const log = (fields: Fields) => {
