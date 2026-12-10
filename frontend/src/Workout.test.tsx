@@ -66,10 +66,10 @@ test('records the filled in set with one tap', async () => {
 test('sends what the user changed, with the type and the reserve', async () => {
   await renderScreen();
   fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '42,5' } });
-  fireEvent.click(screen.getByLabelText('Больше: Повторы'));
+  fireEvent.click(screen.getByLabelText('Больше: Повторения'));
   fireEvent.click(screen.getByText('2'));
   fireEvent.click(screen.getByText('Обычный ▾'));
-  fireEvent.click(screen.getByText('До отказа'));
+  fireEvent.click(screen.getByText('Максимум'));
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
 
   await vi.waitFor(() => expect(posted()).toHaveLength(1));
@@ -190,7 +190,7 @@ test('brings the usual range back once more weight is taken', async () => {
 
   expect(screen.getByText('45 кг × 8–12')).toBeTruthy();
   expect(screen.getByText('Берём вес побольше: снова 8–12 повторений.')).toBeTruthy();
-  expect(screen.getByLabelText<HTMLInputElement>('Повторы').value).toBe('8');
+  expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('8');
 });
 
 test('keeps last reps until another weight is taken, then starts from the bottom', async () => {
@@ -198,7 +198,7 @@ test('keeps last reps until another weight is taken, then starts from the bottom
   item.adjustment = { rule: 'adjust', code: 'offer_more', weight: 42.5, params: {} };
   item.planned = item.planned.map((set) => ({ ...set, weight: 40, reps: 11 }));
   await renderScreen();
-  const reps = screen.getByLabelText<HTMLInputElement>('Повторы');
+  const reps = screen.getByLabelText<HTMLInputElement>('Повторения');
   expect(reps.value).toBe('11');
 
   fireEvent.click(screen.getByText('Взять 42,5 кг'));

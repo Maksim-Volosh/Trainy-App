@@ -97,7 +97,7 @@ const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> 
             [mark('1'), 'guide.types.work'],
             [mark('Р'), 'guide.types.warmup'],
             [mark('Д'), 'guide.types.drop'],
-            [mark('О'), 'guide.types.failure'],
+            [mark('М'), 'guide.types.failure'],
           ]}
         />
         <div className="chips" aria-hidden="true">

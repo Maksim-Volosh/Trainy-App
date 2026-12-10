@@ -12,7 +12,7 @@ export interface Fields {
 }
 
 const TYPES: SetType[] = ['work', 'warmup', 'drop', 'failure'];
-const TYPE_MARKS: Record<SetType, string> = { work: '', warmup: 'Р', drop: 'Д', failure: 'О' };
+const TYPE_MARKS: Record<SetType, string> = { work: '', warmup: 'Р', drop: 'Д', failure: 'М' };
 
 export function typeMark(type: SetType, number: number): string {
   return TYPE_MARKS[type] || `${number}`;
