@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { addSet, type Workout } from './api/client';
@@ -14,6 +14,7 @@ let workout: Workout;
 beforeEach(() => {
   requests.length = 0;
   workout = structuredClone(WORKOUT);
+  localStorage.clear();
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
     const method = init.method ?? 'GET';
     const body = init.body ? JSON.parse(init.body as string) : undefined;
@@ -48,6 +49,9 @@ function renderScreen() {
   return screen.findByText('Жим штанги лёжа');
 }
 
+const inReserve = (label: string) =>
+  within(document.querySelector<HTMLElement>('.reserve')!).getByText(label);
+
 const posted = () => requests.filter((r) => r.method === 'POST');
 
 test('records the filled in set with one tap', async () => {
@@ -67,7 +71,7 @@ test('sends what the user changed, with the type and the reserve', async () => {
   await renderScreen();
   fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '42,5' } });
   fireEvent.click(screen.getByLabelText('Больше: Повторения'));
-  fireEvent.click(screen.getByText('2'));
+  fireEvent.click(inReserve('2'));
   fireEvent.click(screen.getByText('Обычный ▾'));
   fireEvent.click(screen.getByText('Максимум'));
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
@@ -78,7 +82,7 @@ test('sends what the user changed, with the type and the reserve', async () => {
 
 test('keeps the reserve chosen before the set is recorded', async () => {
   await renderScreen();
-  fireEvent.click(screen.getByText('3'));
+  fireEvent.click(inReserve('3'));
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
 
   await vi.waitFor(() => expect(posted()).toHaveLength(1));
@@ -261,4 +265,72 @@ test('a deleted set leaves the screen at once and gives its number back', async 
 
   expect(await screen.findByLabelText('Записать подход 1')).toBeTruthy();
   expect(screen.queryByText('40 кг × 10')).toBeNull();
+});
+
+const rowTexts = () =>
+  [...document.querySelectorAll('.upcoming > li')].map((row) => row.textContent);
+
+test('lists every set to do and records the one that was opened', async () => {
+  await renderScreen();
+  expect(rowTexts()).toHaveLength(2);
+
+  fireEvent.click(document.querySelector<HTMLElement>('.set-next')!);
+  fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '45' } });
+  fireEvent.click(screen.getByLabelText('Записать подход 2'));
+
+  await vi.waitFor(() => expect(posted()).toHaveLength(1));
+  expect(posted()[0].body).toMatchObject({ weight: 45 });
+  // The set passed over is still to do.
+  await vi.waitFor(() => expect(rowTexts()).toHaveLength(1));
+});
+
+test('takes the record back and keeps the set with its numbers', async () => {
+  workout.exercises[0].sets = [
+    { id: 31, type: 'work', weight: 37.5, reps: 9, reps_in_reserve: 2, note: null, record: null },
+  ] as Workout['exercises'][0]['sets'];
+  workout.exercises[0].planned = workout.exercises[0].planned.slice(1);
+  await renderScreen();
+  vi.stubGlobal('fetch', () => {
+    workout.exercises[0].sets = [];
+    workout.exercises[0].planned = WORKOUT.exercises[0].planned;
+    return Promise.resolve(new Response(JSON.stringify(workout)));
+  });
+
+  fireEvent.click(screen.getByLabelText('Снять отметку с подхода 1'));
+
+  expect(await screen.findByLabelText('Записать подход 1')).toBeTruthy();
+  expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('37,5');
+  expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('9');
+  expect(rowTexts()).toHaveLength(2);
+});
+
+test('adds a set and takes it away again', async () => {
+  await renderScreen();
+  fireEvent.click(screen.getByText('+ Подход'));
+  expect(rowTexts()).toHaveLength(3);
+  fireEvent.click(screen.getByText('Убрать подход'));
+  expect(rowTexts()).toHaveLength(2);
+});
+
+test('moves a set that is held and dragged', async () => {
+  await renderScreen();
+  const rows = () => [...document.querySelectorAll<HTMLElement>('.upcoming > li')];
+  // jsdom has no layout: every row is 50 pixels high, one under another.
+  rows().forEach((row, index) => {
+    Object.defineProperty(row, 'offsetTop', { value: index * 50 });
+    Object.defineProperty(row, 'offsetHeight', { value: 50 });
+  });
+  fireEvent.click(rows()[1].querySelector('button')!);
+  fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '20' } });
+  vi.useFakeTimers();
+  const second = rows()[1];
+
+  fireEvent.pointerDown(second.querySelector('strong')!, { button: 0, clientX: 0, clientY: 75 });
+  act(() => vi.advanceTimersByTime(400));
+  fireEvent.pointerMove(window, { clientX: 0, clientY: 10 });
+  fireEvent.pointerUp(window);
+  act(() => vi.runAllTimers());
+  vi.useRealTimers();
+
+  expect(rows()[0].querySelector<HTMLInputElement>('input')?.value).toBe('20');
 });

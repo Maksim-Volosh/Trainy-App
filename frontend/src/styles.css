@@ -1209,13 +1209,7 @@ button.choice[aria-pressed='true'] {
   background: var(--accent-soft);
 }
 
-.order-row {
-  display: grid;
-  grid-template-columns: 1fr 44px 44px;
-  gap: var(--s2);
-}
-
-.order-row button.icon {
+button.icon {
   padding: 0;
 }
 
@@ -1304,4 +1298,83 @@ button.icon {
 .row.compact button.chip {
   min-width: 0;
   padding: 0;
+}
+
+/* Sets still to do: one open, the others folded; rows move under a held finger. */
+.upcoming,
+.order {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+}
+
+.upcoming li,
+.order li {
+  position: relative;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.making-way {
+  transition: transform var(--fast) var(--ease);
+}
+
+.dragged {
+  z-index: 2;
+  border-radius: var(--r2);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 50%);
+  opacity: 0.95;
+}
+
+button.set-next {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s1) var(--s3);
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  color: var(--hint);
+  font-weight: 500;
+  text-align: left;
+}
+
+.grip {
+  margin-left: auto;
+  color: var(--hint);
+  font-size: 20px;
+}
+
+.order button.choice {
+  position: relative;
+  padding-right: 48px;
+}
+
+.order .grip {
+  position: absolute;
+  top: 50%;
+  right: var(--s4);
+  transform: translateY(-50%);
+}
+
+.sets li.checkable {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.sets li.checkable .form-back {
+  grid-column: 1 / -1;
+}
+
+.sets li.checkable button.set-check {
+  width: 48px;
+  padding: 0;
+  border: 1px solid var(--good);
+  background: transparent;
+  color: var(--good);
+  font-size: 20px;
 }

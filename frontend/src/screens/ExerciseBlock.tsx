@@ -17,6 +17,8 @@ import { options, t } from '../i18n';
 import { confirm } from '../telegram';
 import { SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
 import { SuggestionBlock } from './SuggestionBlock';
+import { moved, useDragOrder } from './useDragOrder';
+import { useSetQueue, type Edit } from './useSetQueue';
 
 const RESERVES = [0, 1, 2, 3, 4];
 const STEPS = [0.5, 1, 1.25, 2, 2.5, 5, 10];
@@ -33,7 +35,7 @@ function toValues(fields: Fields): Pick<SetValues, 'type' | 'weight' | 'reps'> |
 export interface ExerciseActions {
   log: (values: SetValues, nextIsDrop: boolean, key: string) => Promise<boolean>;
   update: (setId: number, values: SetValues) => void;
-  remove: (setId: number) => void;
+  remove: (setId: number) => Promise<boolean>;
   removeExercise: () => void;
   replace: (exerciseId: number, reason: ReplaceReason) => void;
   pickReplacement: (reason: ReplaceReason) => void;
@@ -94,6 +96,8 @@ function DoneSet(props: {
   number: number;
   item: WorkoutExercise;
   actions: ExerciseActions;
+  /** Only inside a running workout. */
+  onUncheck?: () => void;
 }) {
   const { set, number, actions } = props;
   const [fields, setFields] = useState<Fields>();
@@ -144,7 +148,11 @@ function DoneSet(props: {
           <button type="button" className="secondary" onClick={() => setFields(undefined)}>
             {t('workout.cancel')}
           </button>
-          <button type="button" className="secondary danger" onClick={() => actions.remove(set.id)}>
+          <button
+            type="button"
+            className="secondary danger"
+            onClick={() => void actions.remove(set.id)}
+          >
             {t('workout.deleteSet')}
           </button>
         </div>
@@ -153,7 +161,7 @@ function DoneSet(props: {
   }
 
   return (
-    <li>
+    <li className={props.onUncheck && 'checkable'}>
       <button
         type="button"
         className="set-done"
@@ -169,6 +177,16 @@ function DoneSet(props: {
         </span>
         {set.record && <Cup color={set.record.color} />}
       </button>
+      {props.onUncheck && (
+        <button
+          type="button"
+          className="set-check"
+          aria-label={t('workout.uncheck', { number: `${number}` })}
+          onClick={props.onUncheck}
+        >
+          ✓
+        </button>
+      )}
       {set.record?.form_returned && <p className="form-back">{t('workout.formBack')}</p>}
     </li>
   );
@@ -348,12 +366,11 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
 export function ExerciseBlock(props: Props) {
   const { workoutId, item, active, actions } = props;
   const [sheet, setSheet] = useState<'replace' | 'step' | null>(null);
-  const [extra, setExtra] = useState(0);
-  // What the user typed, by the number of the set; the rest follows the server.
-  const [edits, setEdits] = useState<Record<number, Partial<Fields>>>({});
+  const sets = useSetQueue(workoutId, item.id, item.exercise_id);
+  // The row being filled in; the first one unless the user opens another.
+  const [opened, setOpened] = useState<string | null>(null);
   // A weight taken from an offer, for the sets still to do.
   const [chosen, setChosen] = useState<number | null>(null);
-  const [reserve, setReserve] = useState<number | null>(null);
   const [pending, setPending] = useState<Pending[]>([]);
 
   const done = item.sets;
@@ -366,7 +383,8 @@ export function ExerciseBlock(props: Props) {
   };
   const planned = active ? item.planned.slice(waiting.length) : [];
   const recorded = done.length + waiting.length;
-  const count = active ? planned.length + extra + (planned.length + recorded ? 0 : 1) : 0;
+  const count = active ? planned.length || (recorded ? 0 : 1) : 0;
+  const ids = sets.queue ?? Array.from({ length: count }, (_, index) => `s${recorded + index + 1}`);
   const advice = item.suggestion && withTakenWeight(item.suggestion, chosen);
   // Until the server has the set, the next ones repeat it here: the gym may be offline.
   const sent = waiting.at(-1)?.values;
@@ -375,27 +393,38 @@ export function ExerciseBlock(props: Props) {
       ? { weight: sent.weight, reps: Math.max(sent.reps, item.plan.reps_low) }
       : null;
   const working = planned.at(-1)?.weight;
-  const rows = Array.from({ length: count }, (_, index) => {
-    const base = repeated ?? planned[index] ?? planned.at(-1) ?? fallback;
+  let fromPlan = 0;
+  const rows = ids.map((id) => {
+    const edit: Edit = sets.edits[id] ?? {};
+    // A row with its own numbers takes nothing from the plan.
+    const own = edit.weight !== undefined && edit.reps !== undefined;
+    const base = repeated ?? planned[own ? fromPlan : fromPlan++] ?? planned.at(-1) ?? fallback;
     // An offered weight replaces the working one, not the light sets before it.
     const offered = chosen !== null && base.weight === (repeated?.weight ?? working ?? base.weight);
     // Reps done with another weight say nothing: a new one starts from the bottom.
     const anew = offered && chosen !== base.weight && item.plan;
     return {
-      type: 'work' as const,
-      weight: toFieldText(offered ? chosen : (base.weight ?? fallback.weight)),
-      reps: `${anew ? item.plan!.reps_low : base.reps}`,
+      id,
+      reserve: edit.reserve ?? null,
+      fields: {
+        type: edit.type ?? ('work' as const),
+        weight: edit.weight ?? toFieldText(offered ? chosen : (base.weight ?? fallback.weight)),
+        reps: edit.reps ?? `${anew ? item.plan!.reps_low : base.reps}`,
+      },
     };
   });
-  const number = recorded + 1;
-  const current: Fields | undefined = rows[0] && { ...rows[0], ...edits[number] };
+  const openAt = Math.max(
+    0,
+    rows.findIndex((row) => row.id === opened),
+  );
+  const current = rows[openAt];
 
   const offers = offersFor(item);
   const take = (weight: number) => {
     setChosen(weight);
-    setEdits({});
+    sets.forgetValues();
   };
-  const taken = (offer: Offer) => current?.weight === toFieldText(offer.weight);
+  const taken = (offer: Offer) => current?.fields.weight === toFieldText(offer.weight);
   // One offer is gone once taken; of two, the chosen one stays marked.
   const shown = offers.length === 1 && taken(offers[0]) ? [] : offers;
 
@@ -411,7 +440,7 @@ export function ExerciseBlock(props: Props) {
     );
   };
 
-  const log = (fields: Fields) => {
+  const log = ({ id, fields, reserve }: (typeof rows)[number]) => {
     const values = toValues(fields);
     if (!values) return;
     // The row is shown as done at once; the same key makes repeating safe.
@@ -424,16 +453,54 @@ export function ExerciseBlock(props: Props) {
       },
       failed: false,
     });
-    setEdits({});
+    // Out of the plan's order, the rows have to be remembered one by one.
+    const left = sets.queue !== null || openAt > 0 ? ids.filter((row) => row !== id) : null;
+    sets.drop(id, left);
+    setOpened(null);
     setChosen(null);
-    setReserve(null);
-    if (planned.length === 0) setExtra((value) => Math.max(0, value - 1));
   };
 
-  const change = (update: Partial<Fields>) => {
+  const change = (id: string, update: Edit) => {
     // A drop set is done without a break.
     if (update.type === 'drop') actions.skipRest();
-    setEdits((all) => ({ ...all, [number]: { ...all[number], ...update } }));
+    sets.edit(id, update);
+  };
+
+  const rowProps = useDragOrder((from, to) => {
+    // Different rows keep their own numbers when they change places.
+    const alike = new Set(rows.map((r) => `${r.fields.weight}×${r.fields.reps}`)).size < 2;
+    if (!alike) rows.forEach((r) => sets.edit(r.id, r.fields));
+    setOpened(current?.id ?? null);
+    sets.arrange(moved(ids, from, to));
+  });
+
+  const addSet = () => {
+    const id = crypto.randomUUID();
+    sets.arrange([...ids, id]);
+  };
+
+  const removeRow = (id: string) => {
+    sets.drop(
+      id,
+      ids.filter((row) => row !== id),
+    );
+    setOpened(null);
+  };
+
+  /** The record is taken back, the set stays in the list with its numbers. */
+  const uncheck = async (set: LoggedSet) => {
+    if (!(await actions.remove(set.id))) return;
+    // The rest that this record started is no longer running.
+    if (set.id === done.at(-1)?.id) actions.skipRest();
+    const id = crypto.randomUUID();
+    sets.edit(id, {
+      type: set.type,
+      weight: toFieldText(set.weight),
+      reps: `${set.reps}`,
+      reserve: set.reps_in_reserve,
+    });
+    sets.arrange([id, ...ids]);
+    setOpened(id);
   };
 
   const removeExercise = async () => {
@@ -477,7 +544,14 @@ export function ExerciseBlock(props: Props) {
 
       <ul className="list sets">
         {done.map((set, position) => (
-          <DoneSet key={set.id} set={set} number={position + 1} item={item} actions={actions} />
+          <DoneSet
+            key={set.id}
+            set={set}
+            number={position + 1}
+            item={item}
+            actions={actions}
+            onUncheck={active ? () => void uncheck(set) : undefined}
+          />
         ))}
         {waiting.map((entry, position) => (
           <li key={entry.key}>
@@ -516,32 +590,60 @@ export function ExerciseBlock(props: Props) {
       )}
 
       {current && (
-        <div className="entry">
-          <SetEntry number={number} fields={current} item={item} onChange={change} />
-          {props.askReserve && current.type === 'work' && (
-            <Reserve value={reserve} onChange={setReserve} />
-          )}
-          <button
-            type="button"
-            className="log"
-            data-coach="check"
-            aria-label={t('workout.done', { number: `${number}` })}
-            disabled={!toValues(current)}
-            onClick={() => log(current)}
-          >
-            {t('workout.log')}
-          </button>
-          {rows.length > 1 && (
-            <small className="caption">
-              {t('workout.then', {
-                sets: rows
-                  .slice(1)
-                  .map((row) => `${row.weight || '?'}×${row.reps}`)
-                  .join(', '),
-              })}
-            </small>
-          )}
-        </div>
+        <ul className="list upcoming">
+          {rows.map((row, index) => {
+            const number = recorded + index + 1;
+            const drag = rowProps(index);
+            const weight = parseNumber(row.fields.weight);
+            return index === openAt ? (
+              <li
+                key={row.id}
+                {...drag}
+                className={['entry', drag.className].filter(Boolean).join(' ')}
+              >
+                <SetEntry
+                  number={number}
+                  fields={row.fields}
+                  item={item}
+                  onChange={(update) => change(row.id, update)}
+                />
+                {props.askReserve && row.fields.type === 'work' && (
+                  <Reserve
+                    value={row.reserve}
+                    onChange={(reserve) => change(row.id, { reserve })}
+                  />
+                )}
+                <button
+                  type="button"
+                  className="log"
+                  data-coach="check"
+                  aria-label={t('workout.done', { number: `${number}` })}
+                  disabled={!toValues(row.fields)}
+                  onClick={() => log(row)}
+                >
+                  {t('workout.log')}
+                </button>
+                {(rows.length > 1 || recorded > 0) && (
+                  <button type="button" className="link" onClick={() => removeRow(row.id)}>
+                    {t('workout.dropRow')}
+                  </button>
+                )}
+              </li>
+            ) : (
+              <li key={row.id} {...drag}>
+                <button type="button" className="set-next" onClick={() => setOpened(row.id)}>
+                  <span className="set-type">{typeMark(row.fields.type, number)}</span>
+                  <span>
+                    {weight === null ? '?' : formatWeight(weight)} × {row.fields.reps}
+                  </span>
+                  <span className="grip" aria-hidden="true">
+                    ≡
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       )}
       {active && !current && (
         <>
@@ -556,7 +658,7 @@ export function ExerciseBlock(props: Props) {
 
       {active && (
         <div className="tools" data-coach="exercise-menu">
-          <button type="button" className="secondary" onClick={() => setExtra(extra + 1)}>
+          <button type="button" className="secondary" onClick={addSet}>
             {t('workout.addSet')}
           </button>
           <button type="button" className="secondary" onClick={() => setSheet('replace')}>

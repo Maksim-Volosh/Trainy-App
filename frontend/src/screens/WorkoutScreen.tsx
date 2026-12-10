@@ -31,6 +31,7 @@ import { ExerciseBlock, type ExerciseActions } from './ExerciseBlock';
 import { toDraft, toRequest } from './programDraft';
 import { clockOffset } from './rest';
 import { RestBar } from './RestBar';
+import { moved, useDragOrder } from './useDragOrder';
 import { useNow } from './useNow';
 
 export const FEELINGS = ['😫', '😕', '😐', '🙂', '😄'];
@@ -109,6 +110,27 @@ export function WorkoutScreen(props: Props) {
     [onDeleted],
   );
 
+  const dragExercise = useDragOrder((from, to) => {
+    const ids = moved(
+      (state?.workout.exercises ?? []).map((item) => item.id),
+      from,
+      to,
+    );
+    reordered.current = true;
+    // Shown in the new order at once; the server's answer confirms it.
+    setState(
+      (now) =>
+        now && {
+          ...now,
+          workout: {
+            ...now.workout,
+            exercises: ids.map((one) => now.workout.exercises.find((item) => item.id === one)!),
+          },
+        },
+    );
+    void run(() => reorderWorkout(id, ids));
+  });
+
   const load = useCallback(() => {
     void run(() => getWorkout(id)).then((loaded) => setLoadFailed(!loaded));
   }, [id, run]);
@@ -139,12 +161,6 @@ export function WorkoutScreen(props: Props) {
     setChosen(item.id);
     window.scrollTo?.(0, 0);
   };
-  const move = (position: number, direction: -1 | 1) => {
-    const ids = exercises.map((item) => item.id);
-    [ids[position], ids[position + direction]] = [ids[position + direction], ids[position]];
-    reordered.current = true;
-    void run(() => reorderWorkout(id, ids));
-  };
   const add = () =>
     props.onPick(
       (exercise) =>
@@ -161,7 +177,7 @@ export function WorkoutScreen(props: Props) {
       return run(() => addSet(id, item.id, { ...values, client_key: key, rest: !nextIsDrop }));
     },
     update: (setId, values) => void run(() => updateSet(id, setId, values)),
-    remove: (setId) => void run(() => deleteSet(id, setId)),
+    remove: (setId) => run(() => deleteSet(id, setId)),
     removeExercise: () => {
       setChosen(null);
       void run(() => removeWorkoutExercise(id, item.id));
@@ -208,7 +224,8 @@ export function WorkoutScreen(props: Props) {
   };
   const swipeEnd = (event: TouchEvent) => {
     const start = touch.current;
-    if (!start) return;
+    // A dragged row ends its gesture here too.
+    if (!start || document.body.dataset.dragging) return;
     const x = event.changedTouches[0].clientX - start.x;
     const y = event.changedTouches[0].clientY - start.y;
     if (Math.abs(x) > SWIPE_PIXELS && Math.abs(x) > Math.abs(y) * 2) show(index + (x < 0 ? 1 : -1));
@@ -361,45 +378,33 @@ export function WorkoutScreen(props: Props) {
 
       {listOpen && (
         <Sheet title={t('workout.list')} onClose={() => setListOpen(false)}>
-          {exercises.map((item, position) => (
-            <div key={item.id} className="order-row">
-              <button
-                type="button"
-                className="choice"
-                aria-pressed={position === index}
-                onClick={() => {
-                  show(position);
-                  setListOpen(false);
-                }}
-              >
-                <strong>{item.name}</strong>
-                <small>
-                  {t('workout.progress', {
-                    done: `${item.sets.length}`,
-                    all: `${item.sets.length + item.planned.length}`,
-                  })}
-                </small>
-              </button>
-              <button
-                type="button"
-                className="icon"
-                aria-label={t('workout.moveUp', { name: item.name })}
-                disabled={position === 0}
-                onClick={() => move(position, -1)}
-              >
-                ↑
-              </button>
-              <button
-                type="button"
-                className="icon"
-                aria-label={t('workout.moveDown', { name: item.name })}
-                disabled={position === exercises.length - 1}
-                onClick={() => move(position, 1)}
-              >
-                ↓
-              </button>
-            </div>
-          ))}
+          <p className="hint">{t('workout.listHint')}</p>
+          <ul className="list order">
+            {exercises.map((item, position) => (
+              <li key={item.id} {...dragExercise(position)}>
+                <button
+                  type="button"
+                  className="choice"
+                  aria-pressed={position === index}
+                  onClick={() => {
+                    show(position);
+                    setListOpen(false);
+                  }}
+                >
+                  <strong>{item.name}</strong>
+                  <small>
+                    {t('workout.progress', {
+                      done: `${item.sets.length}`,
+                      all: `${item.sets.length + item.planned.length}`,
+                    })}
+                  </small>
+                  <span className="grip" aria-hidden="true">
+                    ≡
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
           <button
             type="button"
             className="secondary"
