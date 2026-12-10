@@ -184,7 +184,9 @@ test('explains the suggested weight', async () => {
 
   expect(screen.getByText('В прошлый раз рабочий вес: 22,5 кг')).toBeTruthy();
   expect(
-    screen.getByText('Все рабочие подходы дошли до 12, поэтому +2,5 кг. → 25 кг'),
+    screen.getByText(
+      'В прошлый раз все подходы дошли до 12. Прибавляем 2,5 кг: начни с 8 повторений и набирай.',
+    ),
   ).toBeTruthy();
 });
 

@@ -2,7 +2,8 @@ import { useState } from 'react';
 
 import type { History, Suggestion } from '../api/client';
 import { formatDate, formatNumber, formatSet, formatWeight } from '../format';
-import { t } from '../i18n';
+import { t, type TranslationKey } from '../i18n';
+import { conclusion } from './conclusion';
 
 type Reason = Suggestion['reasons'][number];
 
@@ -17,6 +18,16 @@ export function reasonText(reason: Reason, suggestion: Suggestion): string {
   });
 }
 
+const stepName = (reason: Reason) =>
+  reason.code === 'off_range' || reason.code === 'took_weight' ? reason.code : reason.rule;
+
+/** The rules that moved the weight, in the order they did. */
+function stepsOf(reasons: Reason[]): Reason[] {
+  return reasons
+    .filter((reason) => reason.weight !== null && reason.code !== 'injury_warning')
+    .filter((reason, index, all) => index === 0 || reason.weight !== all[index - 1].weight);
+}
+
 interface Props {
   suggestion: Suggestion;
   /** The sets the suggestion is based on, shown on request. */
@@ -28,15 +39,15 @@ interface Props {
 export function SuggestionBlock({ suggestion, previous: last, compact }: Props) {
   const [open, setOpen] = useState(false);
   const { weight, previous_weight: previous, reasons } = suggestion;
+  const steps = stepsOf(reasons);
   const reps = `${suggestion.reps_low}–${suggestion.reps_high}`;
-  // The warning matters even when "why" is closed; otherwise show the deciding reason.
+  // The warning matters even when "why" is closed.
   const warning = reasons.find((reason) => reason.code === 'injury_warning');
-  const main = reasons.filter((reason) => reason !== warning).at(-1)!;
 
   if (weight === null) {
     return (
       <section className={compact ? 'suggestion compact' : 'suggestion'}>
-        <p>{reasonText(main, suggestion)}</p>
+        <p>{conclusion(suggestion)}</p>
       </section>
     );
   }
@@ -58,7 +69,7 @@ export function SuggestionBlock({ suggestion, previous: last, compact }: Props) 
         </p>
       )}
       {warning && <p className="error">{reasonText(warning, suggestion)}</p>}
-      {!open && <p>{reasonText(main, suggestion)}</p>}
+      <p>{conclusion(suggestion)}</p>
       {open && (
         <>
           {previous !== null && <p>{t('hint.last', { weight: formatWeight(previous) })}</p>}
@@ -68,12 +79,12 @@ export function SuggestionBlock({ suggestion, previous: last, compact }: Props) 
             </p>
           )}
           {suggestion.scheme === 'pyramid' && <p>{t('hint.pyramid')}</p>}
-          {reasons.map((reason) => (
-            <p key={reason.code}>
-              {reasonText(reason, suggestion)}
-              {reason.weight !== null && ` → ${formatWeight(reason.weight)}`}
-            </p>
-          ))}
+          {steps.length > 1 &&
+            steps.map((step) => (
+              <p key={step.code}>
+                {t(`step.${stepName(step)}` as TranslationKey)}: {formatWeight(step.weight!)}
+              </p>
+            ))}
         </>
       )}
       <button

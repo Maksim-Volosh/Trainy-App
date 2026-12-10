@@ -1,0 +1,56 @@
+/** The rules of the engine told as one conclusion, the way a coach would say it. */
+
+import type { Suggestion } from '../api/client';
+import { formatNumber, formatWeight } from '../format';
+import { t, type TranslationKey } from '../i18n';
+
+type Reason = Suggestion['reasons'][number];
+
+// Rules that keep a weight which was already due to go up.
+const HOLDS = [
+  'break_hold',
+  'rotation_hold',
+  'short_sick',
+  'short_injury',
+  'limit_reached',
+] as const;
+
+function params(reason: Reason, suggestion: Suggestion): Record<string, string> {
+  const numbers = Object.fromEntries(
+    Object.entries(reason.params).map(([key, value]) => [key, formatNumber(Number(value))]),
+  );
+  return {
+    low: `${suggestion.reps_low}`,
+    high: `${suggestion.reps_high}`,
+    weight: suggestion.weight === null ? '' : formatWeight(suggestion.weight),
+    ...numbers,
+  };
+}
+
+export function conclusion(suggestion: Suggestion): string {
+  const { weight, previous_weight: previous } = suggestion;
+  // The injury warning is shown apart.
+  const reasons = suggestion.reasons.filter((reason) => reason.code !== 'injury_warning');
+  const last = reasons.at(-1)!;
+  const values = params(last, suggestion);
+
+  if (last.code === 'off_range') {
+    const rest = reasons.find((r) => r.code === 'break_reduce' || r.code === 'break_hold');
+    const said = t('coach.off_range', values);
+    return rest ? `${said} ${t('coach.off_range_rest', params(rest, suggestion))}` : said;
+  }
+
+  const due = Math.max(...reasons.slice(0, -1).map((r) => r.weight ?? -Infinity));
+  const held = HOLDS.find((code) => code === last.code);
+  if (held && weight !== null && due > weight) {
+    return t('coach.held', {
+      ...values,
+      why: t(`coach.why.${held}`, values),
+      due: formatWeight(due),
+    });
+  }
+  if (last.code === 'break_reduce' && previous !== null && previous !== weight) {
+    return t('coach.break_reduce_from', { ...values, previous: formatWeight(previous) });
+  }
+  return t(`coach.${last.code}` as TranslationKey, values);
+}

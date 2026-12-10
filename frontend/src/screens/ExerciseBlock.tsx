@@ -469,11 +469,9 @@ export function ExerciseBlock(props: Props) {
               low: `${item.plan?.reps_low}`,
               high: `${item.plan?.reps_high}`,
               step: formatNumber(item.step),
+              weight: item.adjustment.weight === null ? '' : formatWeight(item.adjustment.weight),
             },
           )}
-          {item.adjustment.code === 'too_heavy' &&
-            item.adjustment.weight !== null &&
-            ` → ${formatWeight(item.adjustment.weight)}`}
         </p>
       )}
 

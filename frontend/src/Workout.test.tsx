@@ -189,7 +189,7 @@ test('brings the usual range back once more weight is taken', async () => {
   fireEvent.click(screen.getByText('Больше веса: 45 кг'));
 
   expect(screen.getByText('45 кг × 8–12')).toBeTruthy();
-  expect(screen.getByText('Взят вес больше: снова 8–12 повторов.')).toBeTruthy();
+  expect(screen.getByText('Берём вес побольше: снова 8–12 повторений.')).toBeTruthy();
   expect(screen.getByLabelText<HTMLInputElement>('Повторы').value).toBe('8');
 });
 
@@ -225,7 +225,7 @@ test('offers the usual weight or one counted from a set far heavier than usual',
   item.planned = item.planned.map((set) => ({ ...set, weight: 120 }));
   await renderScreen();
 
-  expect(screen.getByText(/140 кг × 3: меньше 8 повторений/)).toBeTruthy();
+  expect(screen.getByText(/140 кг × 3: это меньше 8/)).toBeTruthy();
   fireEvent.click(screen.getByText('По силе: 115 кг'));
   expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('115');
   expect(screen.getByText('Привычный: 120 кг')).toBeTruthy();
