@@ -1493,6 +1493,7 @@ export interface components {
       /** Image */
       image: string | null;
       weight_type: components['schemas']['WeightType'];
+      equipment: components['schemas']['Equipment'];
       /** Step */
       step: number;
       /** Rest Seconds */

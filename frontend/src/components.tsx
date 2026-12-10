@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { t } from './i18n';
 
 export function Skeleton() {
@@ -75,5 +77,25 @@ export function TabIcon({ tab }: { tab: keyof typeof TAB_ICONS }) {
     <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d={TAB_ICONS[tab]} />
     </svg>
+  );
+}
+
+/** A panel from the bottom: choices that would otherwise crowd the screen. */
+export function Sheet(props: { title: string; onClose: () => void; children: ReactNode }) {
+  return (
+    <div
+      className="backdrop"
+      onClick={(event) => event.target === event.currentTarget && props.onClose()}
+    >
+      <div className="sheet" role="dialog" aria-label={props.title}>
+        <div className="sheet-head">
+          <h2>{props.title}</h2>
+          <button type="button" className="icon" aria-label={t('close')} onClick={props.onClose}>
+            ✕
+          </button>
+        </div>
+        {props.children}
+      </div>
+    </div>
   );
 }

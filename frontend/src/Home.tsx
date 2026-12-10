@@ -297,6 +297,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
               type="button"
               className={route.name === 'workout' ? 'link' : 'help'}
               aria-label={t('guide.title')}
+              data-coach={route.name === 'today' ? 'today-help' : undefined}
               onClick={() => push({ name: 'help', topic: HELP[route.name]! })}
             >
               {route.name === 'workout' ? t('guide.open') : '?'}

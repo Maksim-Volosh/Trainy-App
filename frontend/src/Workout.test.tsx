@@ -59,23 +59,40 @@ test('records the filled in set with one tap', async () => {
   expect(await screen.findByText('40 кг × 10')).toBeTruthy();
   expect(posted()[0].url).toBe('/api/workouts/11/exercises/21/sets');
   expect(posted()[0].body).toMatchObject({ type: 'work', weight: 40, reps: 10, rest: true });
-  // The reserve can be marked, but does not have to be.
-  expect(screen.getByText('4+')).toBeTruthy();
+  // Not marking the reserve is fine.
+  expect(posted()[0].body).toMatchObject({ reps_in_reserve: null });
 });
 
-test('sends what the user changed and skips the rest before a drop set', async () => {
+test('sends what the user changed, with the type and the reserve', async () => {
   await renderScreen();
-  const [weight] = screen.getAllByLabelText('Вес, кг');
-  fireEvent.change(weight, { target: { value: '42,5' } });
-  fireEvent.click(screen.getAllByLabelText('Больше: Повторы')[0]);
-  const second = screen.getByLabelText('Тип подхода 2: рабочий');
-  fireEvent.click(second);
-  fireEvent.click(screen.getByLabelText('Тип подхода 2: разминка'));
-
+  fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '42,5' } });
+  fireEvent.click(screen.getByLabelText('Больше: Повторы'));
+  fireEvent.click(screen.getByText('2'));
+  fireEvent.click(screen.getByText('Обычный ▾'));
+  fireEvent.click(screen.getByText('До отказа'));
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
 
   await vi.waitFor(() => expect(posted()).toHaveLength(1));
-  expect(posted()[0].body).toMatchObject({ weight: 42.5, reps: 11, rest: false });
+  expect(posted()[0].body).toMatchObject({ type: 'failure', weight: 42.5, reps: 11 });
+});
+
+test('keeps the reserve chosen before the set is recorded', async () => {
+  await renderScreen();
+  fireEvent.click(screen.getByText('3'));
+  fireEvent.click(screen.getByLabelText('Записать подход 1'));
+
+  await vi.waitFor(() => expect(posted()).toHaveLength(1));
+  expect(posted()[0].body).toMatchObject({ reps_in_reserve: 3 });
+});
+
+test('shows a set at once, before the server answers', async () => {
+  await renderScreen();
+  vi.stubGlobal('fetch', () => new Promise(() => undefined));
+  fireEvent.click(screen.getByLabelText('Записать подход 1'));
+
+  expect(screen.getByText('40 кг × 10')).toBeTruthy();
+  // The next set is ready to be recorded without waiting.
+  expect(screen.getByLabelText('Записать подход 2')).toBeTruthy();
 });
 
 test('repeats a failed send with the same key', async () => {

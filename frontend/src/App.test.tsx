@@ -98,7 +98,7 @@ test('points at one thing at a time and remembers what was seen', async () => {
   expect(await screen.findByText(/Начнём с программы/)).toBeTruthy();
   // Doing what it says counts as seen, and the next screen has its own hint.
   fireEvent.click(screen.getByText('Создать программу'));
-  expect(await screen.findByText('Нажми и собери свою программу.')).toBeTruthy();
+  expect(await screen.findByText('Нажми и собери свою: дни, упражнения, подходы.')).toBeTruthy();
 
   await vi.waitFor(() => {
     const saved = fetch.mock.calls.find(([, init]) => init.method === 'PUT');

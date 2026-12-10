@@ -1,15 +1,37 @@
+/* Design tokens: see docs/design.md. One dark look, one accent. */
 :root {
-  color-scheme: light dark;
-  --bg: var(--tg-theme-bg-color, #ffffff);
-  --text: var(--tg-theme-text-color, #111111);
-  --hint: var(--tg-theme-hint-color, #8a8a8a);
-  --surface: var(--tg-theme-secondary-bg-color, #f0f0f0);
-  --accent: var(--tg-theme-button-color, #2481cc);
-  --accent-text: var(--tg-theme-button-text-color, #ffffff);
+  color-scheme: dark;
+  --bg: #0e1014;
+  --surface: #181b22;
+  --raised: #222732;
+  --line: #323847;
+  --text: #f3f5f8;
+  --hint: #9aa4b5;
+  --accent: #ff8a3d;
+  --accent-text: #17110c;
+  --accent-soft: rgb(255 138 61 / 14%);
+  --good: #3ddc84;
+  --danger: #ff6b6b;
+  --info: #5ab0ff;
+  --gold: #f2b73d;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --r1: 10px;
+  --r2: 14px;
+  --r3: 20px;
+  --fast: 140ms;
+  --slow: 260ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -17,19 +39,60 @@ body {
   background: var(--bg);
   color: var(--text);
   font:
-    16px/1.5 system-ui,
+    16px/1.45 system-ui,
     sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  touch-action: manipulation;
+  user-select: none;
+  cursor: pointer;
+  transition:
+    transform var(--fast) var(--ease),
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    opacity var(--fast) var(--ease);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
 }
 
 .screen {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--s3);
+  animation: fade var(--slow) var(--ease);
   /* In full screen Telegram draws its buttons over the page: keep clear of them. */
   padding: calc(
       24px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)
     )
-    20px calc(24px + var(--tg-safe-area-inset-bottom, 0px));
+    var(--s4) calc(24px + var(--tg-safe-area-inset-bottom, 0px));
 }
 
 h1,
@@ -41,7 +104,10 @@ p {
 
 h1 {
   font-size: 28px;
-  line-height: 1.2;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 h2 {
@@ -58,7 +124,7 @@ small {
 }
 
 .error {
-  color: var(--tg-theme-destructive-text-color, #d14b4b);
+  color: var(--danger);
 }
 
 .stack {
@@ -84,7 +150,7 @@ textarea {
   min-height: 44px;
   padding: 8px 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--r1);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -158,8 +224,9 @@ legend {
 
 button {
   min-height: 48px;
+  padding: 0 var(--s4);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--r2);
   background: var(--accent);
   color: var(--accent-text);
   font: inherit;
@@ -179,13 +246,15 @@ button {
 
 button.secondary,
 button.chip {
-  background: var(--surface);
+  background: var(--raised);
   color: var(--text);
 }
 
 button.chip {
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 14px;
+  border-radius: 999px;
   font-weight: 400;
 }
 
@@ -254,7 +323,7 @@ h2 {
   width: 100%;
   padding: 16px;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--r3);
   background: var(--surface);
   color: var(--text);
 }
@@ -292,7 +361,7 @@ button.link {
 }
 
 button.danger {
-  color: var(--tg-theme-destructive-text-color, #d14b4b);
+  color: var(--danger);
 }
 
 .chips {
@@ -338,11 +407,12 @@ label.target input {
   z-index: 2;
   display: flex;
   padding: 4px 4px calc(4px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom)));
-  border-top: 1px solid var(--surface);
-  background: var(--bg);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .tabbar button {
+  padding: 4px 0;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -423,11 +493,11 @@ button.history-row {
   width: 20px;
   height: 20px;
   vertical-align: middle;
-  fill: #e0a100;
+  fill: var(--gold);
 }
 
 .cup-blue {
-  fill: #2d8fe0;
+  fill: var(--info);
 }
 
 .record-line {
@@ -472,181 +542,6 @@ button.bar-row {
   width: 2px;
   height: 16px;
   background: var(--text);
-}
-
-/* Workout */
-.workout-head,
-.exercise header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.workout-head button {
-  flex: none;
-  padding: 0 20px;
-}
-
-.duration {
-  font-variant-numeric: tabular-nums;
-}
-
-.exercise {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 16px;
-  border-top: 1px solid var(--surface);
-}
-
-button.icon {
-  flex: none;
-  width: 44px;
-  min-height: 44px;
-  background: var(--surface);
-  color: var(--text);
-}
-
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.pinned {
-  padding-left: 8px;
-  border-left: 3px solid var(--accent);
-}
-
-.suggestion.compact {
-  gap: 4px;
-  padding: 12px;
-}
-
-.suggestion.compact strong {
-  font-size: 20px;
-}
-
-.suggestion.compact button.secondary {
-  align-self: flex-start;
-  min-height: 36px;
-  padding: 0 12px;
-  font-weight: 400;
-}
-
-.adjust {
-  color: var(--accent);
-}
-
-.sets {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.set-grid {
-  display: grid;
-  grid-template-columns: 36px 1.25fr 1fr 48px;
-  gap: 6px;
-  align-items: center;
-}
-
-.set-edit {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-button.set-type,
-span.set-type {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  min-height: 44px;
-  background: var(--surface);
-  color: var(--text);
-  border-radius: 10px;
-}
-
-.stepper {
-  display: flex;
-  min-width: 0;
-  border-radius: 12px;
-  background: var(--surface);
-}
-
-.stepper button {
-  flex: none;
-  width: 30px;
-  min-height: 44px;
-  padding: 0;
-  background: none;
-  color: var(--text);
-  font-size: 20px;
-}
-
-.stepper input {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-button.check-set {
-  min-height: 44px;
-  font-size: 20px;
-}
-
-button.set-done {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 0;
-  background: none;
-  color: var(--text);
-  font-weight: 400;
-  text-align: left;
-}
-
-.set-done > span:nth-child(2) {
-  flex: 1;
-}
-
-.set-done small {
-  margin-left: 8px;
-  font-size: 14px;
-}
-
-.form-back {
-  color: #2d8fe0;
-  font-weight: 600;
-}
-
-.reserve {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-left: 48px;
-}
-
-.reserve .chips {
-  gap: 4px;
-}
-
-.reserve button.chip {
-  min-width: 40px;
-  min-height: 36px;
-  padding: 0 8px;
 }
 
 .restbar-space {
@@ -706,11 +601,6 @@ button.set-done {
   justify-content: center;
 }
 
-/* Controls are outlined: a theme may give surfaces that merge with the page. */
-:root {
-  --line: color-mix(in srgb, var(--text) 30%, transparent);
-}
-
 .card,
 input,
 select,
@@ -720,7 +610,6 @@ button.chip,
 button.icon,
 button.set-type,
 span.set-type,
-.stepper,
 .mark {
   border: 1px solid var(--line);
 }
@@ -776,9 +665,9 @@ label.check input {
 button.help {
   position: absolute;
   top: calc(24px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
-  right: 20px;
-  width: 34px;
-  min-height: 34px;
+  right: var(--s4);
+  width: 40px;
+  min-height: 40px;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: transparent;
@@ -930,51 +819,414 @@ button.date[aria-pressed='true'] {
   border-color: var(--text);
 }
 
-/* Hints with an arrow */
+/* Workout */
+.workout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.workout-head h1 {
+  font-size: 22px;
+}
+
+.workout-head button {
+  flex: none;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.pager button {
+  padding: 0;
+}
+
+button.pager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.dots {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+}
+
+.dots i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background-color var(--slow) var(--ease);
+}
+
+.dots i.done {
+  background: var(--good);
+}
+
+.dots i.now {
+  background: var(--accent);
+}
+
+.exercise {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  animation: rise var(--slow) var(--ease);
+}
+
+.exercise h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.pinned {
+  padding-left: var(--s2);
+  border-left: 3px solid var(--accent);
+}
+
+.suggestion.compact {
+  gap: var(--s1);
+  padding: var(--s3) var(--s4);
+}
+
+.suggestion.compact strong {
+  font-size: 20px;
+}
+
+.suggestion.compact button.secondary {
+  align-self: flex-start;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.offers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.offers button {
+  flex: 1;
+  min-width: 130px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.offers button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.adjust {
+  color: var(--accent);
+}
+
+.sets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.sets li {
+  animation: rise var(--slow) var(--ease);
+}
+
+button.set-done {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  padding: var(--s1) var(--s3) var(--s1) var(--s1);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.set-done > span:nth-child(2) {
+  flex: 1;
+}
+
+.set-done small {
+  margin-left: var(--s2);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+button.set-done.pending {
+  opacity: 0.6;
+}
+
+button.set-type,
+span.set-type {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: var(--r1);
+  background: var(--raised);
+  color: var(--text);
+}
+
+span.set-type.done {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.set-edit,
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  background: var(--surface);
+}
+
+.entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+button.type-pick {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.steppers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.stepper input {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 64px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: var(--raised);
+  font-size: 34px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stepper input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.stepper button {
+  min-height: 52px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--text);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.caption {
+  display: block;
+  margin-bottom: var(--s1);
+  color: var(--hint);
+  font-size: 13px;
+  text-align: center;
+}
+
+.reserve {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.reserve .chips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+button.log {
+  min-height: 60px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.step-link {
+  align-self: center;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
+.tools button {
+  min-height: 44px;
+  font-weight: 500;
+}
+
+button.link {
+  min-height: 36px;
+}
+
+/* A panel from the bottom of the screen */
+.backdrop {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(0 0 0 / 60%);
+  animation: fade var(--fast) var(--ease);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  width: 100%;
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s4) var(--s4) calc(var(--s5) + var(--tg-safe-area-inset-bottom, 0px));
+  border-radius: var(--r3) var(--r3) 0 0;
+  background: var(--surface);
+  animation: sheet-up var(--slow) var(--ease);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+button.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--text);
+  text-align: left;
+}
+
+button.choice small {
+  font-weight: 400;
+}
+
+button.choice[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.order-row {
+  display: grid;
+  grid-template-columns: 1fr 44px 44px;
+  gap: var(--s2);
+}
+
+.order-row button.icon {
+  padding: 0;
+}
+
+button.icon {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: var(--raised);
+  color: var(--text);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+/* First run hints: the rest of the screen is dimmed around the thing explained */
 .coach-ring {
   position: fixed;
   z-index: 20;
   border: 2px solid var(--accent);
-  border-radius: 14px;
-  box-shadow: 0 0 0 9999px rgb(0 0 0 / 55%);
+  border-radius: var(--r2);
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 70%);
   pointer-events: none;
+  animation: fade var(--slow) var(--ease);
 }
 
 .coach {
   position: fixed;
   z-index: 21;
-  right: 12px;
-  left: 12px;
+  right: var(--s3);
+  left: var(--s3);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px;
+  gap: var(--s2);
+  max-height: 60dvh;
+  overflow-y: auto;
+  padding: var(--s4);
   border: 1px solid var(--accent);
-  border-radius: 14px;
-  background: var(--surface);
+  border-radius: var(--r3);
+  background: var(--raised);
+  animation: rise var(--slow) var(--ease);
 }
 
-.coach p {
-  margin: 0;
+.coach h2 {
+  font-size: 18px;
 }
 
-.coach-arrow {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border: 1px solid var(--accent);
-  background: var(--surface);
-  transform: rotate(45deg);
+.coach .changes {
+  color: var(--accent);
 }
 
-.coach.below .coach-arrow {
-  top: -8px;
-  border-right: 0;
-  border-bottom: 0;
-}
-
-.coach.above .coach-arrow {
-  bottom: -8px;
-  border-top: 0;
-  border-left: 0;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

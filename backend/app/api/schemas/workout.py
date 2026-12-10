@@ -13,7 +13,7 @@ from app.api.schemas.exercise import (
     map_suggestion_to_data,
 )
 from app.application.services.workout_view import ExerciseView, WorkoutView
-from app.domain.entities.exercise import ExerciseEntity, WeightType
+from app.domain.entities.exercise import Equipment, ExerciseEntity, WeightType
 from app.domain.entities.workout import (
     FeltEasier,
     LoggedSetEntity,
@@ -113,6 +113,7 @@ class WorkoutExerciseData(BaseModel):
     name: str
     image: str | None
     weight_type: WeightType
+    equipment: Equipment
     step: float
     rest_seconds: int
     note: str | None
@@ -195,6 +196,7 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         name=exercise.name,
         image=image_base_url + exercise.images[0] if exercise.images else None,
         weight_type=view.weight_type,
+        equipment=exercise.equipment,
         step=float(view.step),
         rest_seconds=view.rest_seconds,
         note=view.note,

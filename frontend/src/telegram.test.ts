@@ -13,6 +13,8 @@ function openOn(platform: string, supported = true) {
       expand: vi.fn(),
       isVersionAtLeast: () => supported,
       requestFullscreen,
+      setHeaderColor: vi.fn(),
+      setBackgroundColor: vi.fn(),
     },
   });
   setUpTelegram();

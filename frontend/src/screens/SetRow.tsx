@@ -1,4 +1,7 @@
-import type { SetType } from '../api/client';
+import { useState } from 'react';
+
+import type { SetType, WorkoutExercise } from '../api/client';
+import { Sheet } from '../components';
 import { formatNumber, parseNumber } from '../format';
 import { t } from '../i18n';
 
@@ -10,12 +13,6 @@ export interface Fields {
 
 const TYPES: SetType[] = ['work', 'warmup', 'drop', 'failure'];
 const TYPE_MARKS: Record<SetType, string> = { work: '', warmup: 'Р', drop: 'Д', failure: 'О' };
-const TYPE_NAMES: Record<SetType, string> = {
-  work: 'рабочий',
-  warmup: 'разминка',
-  drop: 'дропсет',
-  failure: 'отказ',
-};
 
 export function typeMark(type: SetType, number: number): string {
   return TYPE_MARKS[type] || `${number}`;
@@ -23,8 +20,19 @@ export function typeMark(type: SetType, number: number): string {
 
 export const toFieldText = (value: number | null) => (value === null ? '' : formatNumber(value));
 
+/** What the number in the weight field means for this exercise. */
+export function weightCaption(item: WorkoutExercise): string {
+  if (item.weight_type === 'assisted') return t('weightCaption.assisted');
+  if (item.weight_type === 'added') return t('weightCaption.added');
+  if (item.weight_type === 'per_dumbbell') return t('weightCaption.dumbbell');
+  return item.equipment === 'barbell' || item.equipment === 'smith'
+    ? t('weightCaption.barbell')
+    : t('weightCaption.kg');
+}
+
 function Stepper(props: {
   label: string;
+  caption: string;
   value: string;
   step: number;
   min: number;
@@ -36,28 +44,31 @@ function Stepper(props: {
     props.onChange(formatNumber(Math.max(props.min, Math.round(next * 100) / 100)));
   };
   return (
-    <div className="stepper">
-      <button
-        type="button"
-        aria-label={t('workout.less', { what: props.label })}
-        onClick={() => move(-1)}
-      >
-        −
-      </button>
-      <input
-        aria-label={props.label}
-        inputMode={props.mode}
-        value={props.value}
-        onFocus={(event) => event.target.select()}
-        onChange={(event) => props.onChange(event.target.value)}
-      />
-      <button
-        type="button"
-        aria-label={t('workout.more', { what: props.label })}
-        onClick={() => move(1)}
-      >
-        +
-      </button>
+    <div>
+      <small className="caption">{props.caption}</small>
+      <div className="stepper">
+        <input
+          aria-label={props.label}
+          inputMode={props.mode}
+          value={props.value}
+          onFocus={(event) => event.target.select()}
+          onChange={(event) => props.onChange(event.target.value)}
+        />
+        <button
+          type="button"
+          aria-label={t('workout.less', { what: props.label })}
+          onClick={() => move(-1)}
+        >
+          −
+        </button>
+        <button
+          type="button"
+          aria-label={t('workout.more', { what: props.label })}
+          onClick={() => move(1)}
+        >
+          +
+        </button>
+      </div>
     </div>
   );
 }
@@ -65,42 +76,67 @@ function Stepper(props: {
 interface Props {
   number: number;
   fields: Fields;
-  step: number;
-  /** Assisted exercises have a negative weight. */
-  minWeight: number;
+  item: WorkoutExercise;
   onChange: (fields: Partial<Fields>) => void;
 }
 
-/** The type mark and the two steppers; the buttons after them come from the caller. */
-export function SetRow({ number, fields, step, minWeight, onChange }: Props) {
-  const next = TYPES[(TYPES.indexOf(fields.type) + 1) % TYPES.length];
+/** The type of a set and the two big steppers; the button that records comes from the caller. */
+export function SetEntry({ number, fields, item, onChange }: Props) {
+  const [choosing, setChoosing] = useState(false);
   return (
     <>
-      <button
-        type="button"
-        data-coach="set-type"
-        className="set-type"
-        aria-label={t('workout.type', { number: `${number}`, type: TYPE_NAMES[fields.type] })}
-        onClick={() => onChange({ type: next })}
-      >
-        {typeMark(fields.type, number)}
-      </button>
-      <Stepper
-        label={t('workout.weight')}
-        value={fields.weight}
-        step={step}
-        min={minWeight}
-        mode="decimal"
-        onChange={(weight) => onChange({ weight })}
-      />
-      <Stepper
-        label={t('workout.reps')}
-        value={fields.reps}
-        step={1}
-        min={0}
-        mode="numeric"
-        onChange={(reps) => onChange({ reps })}
-      />
+      <div className="entry-head">
+        <strong>{t('workout.set', { number: `${number}` })}</strong>
+        <button
+          type="button"
+          className="type-pick"
+          data-coach="set-type"
+          aria-haspopup="dialog"
+          onClick={() => setChoosing(true)}
+        >
+          {t(`setType.${fields.type}`)} ▾
+        </button>
+      </div>
+      <div className="steppers">
+        <Stepper
+          label={t('workout.weight')}
+          caption={weightCaption(item)}
+          value={fields.weight}
+          step={item.step}
+          // Assisted exercises have a negative weight.
+          min={item.weight_type === 'assisted' ? -1000 : 0}
+          mode="decimal"
+          onChange={(weight) => onChange({ weight })}
+        />
+        <Stepper
+          label={t('workout.reps')}
+          caption={t('workout.reps')}
+          value={fields.reps}
+          step={1}
+          min={0}
+          mode="numeric"
+          onChange={(reps) => onChange({ reps })}
+        />
+      </div>
+      {choosing && (
+        <Sheet title={t('workout.typeTitle')} onClose={() => setChoosing(false)}>
+          {TYPES.map((type) => (
+            <button
+              key={type}
+              type="button"
+              className="choice"
+              aria-pressed={fields.type === type}
+              onClick={() => {
+                onChange({ type });
+                setChoosing(false);
+              }}
+            >
+              <strong>{t(`setType.${type}`)}</strong>
+              <small>{t(`setTypeHint.${type}`)}</small>
+            </button>
+          ))}
+        </Sheet>
+      )}
     </>
   );
 }

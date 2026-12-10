@@ -31,26 +31,6 @@ const tabMark = (
 const mark = (text: string) => <span className="mark">{text}</span>;
 const badge = (key: TranslationKey) => <span className="badges">{<em>{t(key)}</em>}</span>;
 
-/** A picture of the row a set is recorded with. */
-function SampleRow() {
-  return (
-    <div className="set-grid" aria-hidden="true">
-      <span className="set-type">1</span>
-      <span className="stepper sample">
-        <b>−</b>
-        <span>50</span>
-        <b>+</b>
-      </span>
-      <span className="stepper sample">
-        <b>−</b>
-        <span>10</span>
-        <b>+</b>
-      </span>
-      <span className="mark check">✓</span>
-    </div>
-  );
-}
-
 const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> = {
   tabs: {
     title: 'guide.tabs',
@@ -94,10 +74,9 @@ const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> 
     body: () => (
       <>
         <p>{t('guide.sets.sample')}</p>
-        <SampleRow />
         <Legend
           rows={[
-            [mark('1'), 'guide.sets.number'],
+            [mark(t('setType.work')), 'guide.sets.number'],
             [mark('50'), 'guide.sets.weight'],
             [mark('10'), 'guide.sets.reps'],
             [<span className="mark check">✓</span>, 'guide.sets.check'],
