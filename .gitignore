@@ -12,3 +12,6 @@ dist/
 .ruff_cache/
 backups/
 reports/
+
+# third-party skills, installed locally
+.claude/skills/
