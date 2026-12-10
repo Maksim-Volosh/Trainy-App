@@ -58,6 +58,7 @@ async def test_the_questionnaire_is_optional_and_saved(
     assert saved["goal"] == "muscle"
     assert saved["body_weight"] == 78.5
     assert saved["experience"] is None
+    assert not saved["tour_seen"]
 
 
 async def test_export_sends_a_file_with_every_set(

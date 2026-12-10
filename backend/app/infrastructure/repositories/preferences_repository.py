@@ -36,6 +36,7 @@ def map_json_to_profile(data: dict[str, Any] | None) -> ProfileEntity:
         height_cm=data.get("height_cm"),
         body_weight=None if weight is None else Decimal(weight),
         onboarded=data.get("onboarded", False),
+        tour_seen=data.get("tour_seen", False),
     )
 
 

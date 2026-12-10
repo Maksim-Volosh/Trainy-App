@@ -61,3 +61,19 @@ export function Chips<T extends string | number>(props: ChipsProps<T>) {
     </div>
   );
 }
+
+const TAB_ICONS = {
+  today: 'M4 11 12 4l8 7v9h-5v-6H9v6H4Z',
+  programs: 'M5 4h14v16H5Zm3 4h8M8 12h8M8 16h5',
+  history: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4v4l3 2',
+  list: 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10',
+  profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM5 20c1-4 4-5 7-5s6 1 7 5',
+};
+
+export function TabIcon({ tab }: { tab: keyof typeof TAB_ICONS }) {
+  return (
+    <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={TAB_ICONS[tab]} />
+    </svg>
+  );
+}

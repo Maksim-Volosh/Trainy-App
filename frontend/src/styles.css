@@ -767,3 +767,94 @@ label.check input {
   width: 26px;
   min-height: 26px;
 }
+
+/* Help */
+.screen {
+  position: relative;
+}
+
+button.help {
+  position: absolute;
+  top: calc(24px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
+  right: 20px;
+  width: 34px;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.mark.check {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.stepper.sample {
+  align-items: center;
+  justify-content: space-around;
+  min-height: 44px;
+}
+
+.sample-time {
+  align-self: center;
+  font-size: 22px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.legend div {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.legend dt {
+  flex: none;
+  min-width: 40px;
+}
+
+.legend dd {
+  margin: 0;
+}
+
+.legend .badges em {
+  border: 1px solid var(--line);
+}
+
+.tab-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 92px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tab-mark .tab-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

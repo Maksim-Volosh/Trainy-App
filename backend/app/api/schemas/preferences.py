@@ -46,6 +46,7 @@ class ProfileData(BaseModel):
     height_cm: Annotated[int, Field(ge=100, le=250)] | None = None
     body_weight: Annotated[float, Field(ge=30, le=300)] | None = None
     onboarded: bool = False
+    tour_seen: bool = False
 
 
 class ProfileResponse(ProfileData):
@@ -88,6 +89,7 @@ def map_profile_to_response(profile: ProfileEntity, exercises: int) -> ProfileRe
         height_cm=profile.height_cm,
         body_weight=None if profile.body_weight is None else float(profile.body_weight),
         onboarded=profile.onboarded,
+        tour_seen=profile.tour_seen,
         exercises_with_history=exercises,
     )
 

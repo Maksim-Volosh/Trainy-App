@@ -1003,6 +1003,11 @@ export interface components {
        * @default false
        */
       onboarded: boolean;
+      /**
+       * Tour Seen
+       * @default false
+       */
+      tour_seen: boolean;
     };
     /** ProfileResponse */
     ProfileResponse: {
@@ -1024,6 +1029,11 @@ export interface components {
        * @default false
        */
       onboarded: boolean;
+      /**
+       * Tour Seen
+       * @default false
+       */
+      tour_seen: boolean;
       /** Exercises With History */
       exercises_with_history: number;
     };

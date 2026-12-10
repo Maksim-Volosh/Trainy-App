@@ -67,10 +67,42 @@ test('walks a new user through the questionnaire, any step of which can be skipp
   fireEvent.click(screen.getByText('Пока без программы'));
   fireEvent.click(screen.getByText('Перейти в Trainy'));
 
+  fireEvent.click(await screen.findByText('Пропустить обучение'));
   expect(await screen.findByText('Привет, Макс')).toBeTruthy();
   const saved = fetch.mock.calls.find(([, init]) => init.method === 'PUT')!;
   expect(JSON.parse(saved[1].body as string)).toMatchObject({
     experience: 'one_to_three',
     onboarded: true,
   });
+});
+
+test('shows the tour once and remembers that it was seen', async () => {
+  const fetch = respond(200, { first_name: 'Макс' });
+  fetch.mockImplementation((url: string, init: RequestInit) => {
+    if (init.method !== 'GET') return Promise.resolve(new Response(null, { status: 204 }));
+    const body =
+      url === '/api/profile'
+        ? { onboarded: true, tour_seen: false, exercises_with_history: 0 }
+        : url.startsWith('/api/today')
+          ? TODAY
+          : url === '/api/workouts/current'
+            ? null
+            : { first_name: 'Макс' };
+    return Promise.resolve(new Response(JSON.stringify(body)));
+  });
+  render(<App />);
+
+  expect(await screen.findByText('1 из 8')).toBeTruthy();
+  fireEvent.click(screen.getByText('Дальше'));
+  expect(screen.getByRole('heading', { name: 'Экран «Сегодня»' })).toBeTruthy();
+  fireEvent.click(screen.getByText('Пропустить обучение'));
+
+  expect(await screen.findByText('Привет, Макс')).toBeTruthy();
+  await vi.waitFor(() => {
+    const saved = fetch.mock.calls.find(([, init]) => init.method === 'PUT');
+    expect(JSON.parse(saved![1].body as string)).toMatchObject({ tour_seen: true });
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Как пользоваться' }));
+  expect(screen.getByRole('heading', { name: 'Как пользоваться' })).toBeTruthy();
 });

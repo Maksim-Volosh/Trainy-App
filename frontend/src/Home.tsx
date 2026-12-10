@@ -11,6 +11,8 @@ import { t, type TranslationKey } from './i18n';
 import { ExerciseCard } from './screens/ExerciseCard';
 import { ExerciseForm } from './screens/ExerciseForm';
 import { ExerciseList } from './screens/ExerciseList';
+import { TabIcon } from './components';
+import { Guide, type Topic } from './screens/guide';
 import { HistoryScreen } from './screens/HistoryScreen';
 import { ImportScreen } from './screens/ImportScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
@@ -31,33 +33,41 @@ type Route =
   | { name: 'card'; id: number }
   | { name: 'form'; exercise?: Exercise }
   | { name: 'workout'; id: number }
-  | { name: 'summary'; id: number };
+  | { name: 'summary'; id: number }
+  | { name: 'help'; topic: Topic };
 
-const TABS: { tab: Tab; label: TranslationKey; icon: string }[] = [
-  { tab: 'today', label: 'tab.today', icon: 'M4 11 12 4l8 7v9h-5v-6H9v6H4Z' },
-  { tab: 'programs', label: 'tab.programs', icon: 'M5 4h14v16H5Zm3 4h8M8 12h8M8 16h5' },
-  { tab: 'history', label: 'tab.history', icon: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4v4l3 2' },
-  { tab: 'list', label: 'tab.exercises', icon: 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10' },
+const TABS: { tab: Tab; label: TranslationKey }[] = [
+  { tab: 'today', label: 'tab.today' },
+  { tab: 'programs', label: 'tab.programs' },
+  { tab: 'history', label: 'tab.history' },
+  { tab: 'list', label: 'tab.exercises' },
   {
     tab: 'profile',
     label: 'tab.profile',
-    icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM5 20c1-4 4-5 7-5s6 1 7 5',
   },
 ];
+
+/** Which part of the help a screen opens with. */
+const HELP: Partial<Record<Route['name'], Topic>> = {
+  today: 'today',
+  programs: 'more',
+  history: 'records',
+  list: 'records',
+  profile: 'tabs',
+  workout: 'sets',
+};
 
 function TabBar({ current, onSelect }: { current: Tab; onSelect: (tab: Tab) => void }) {
   return (
     <nav className="tabbar">
-      {TABS.map(({ tab, label, icon }) => (
+      {TABS.map(({ tab, label }) => (
         <button
           key={tab}
           type="button"
           aria-current={current === tab ? 'page' : undefined}
           onClick={() => onSelect(tab)}
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={icon} />
-          </svg>
+          <TabIcon tab={tab} />
           {t(label)}
         </button>
       ))}
@@ -190,6 +200,8 @@ export function Home({ user, newProgram }: Props) {
             onDeleted={deleted}
           />
         );
+      case 'help':
+        return <Guide topic={route.topic} />;
       case 'summary':
         return <SummaryScreen id={route.id} onClose={() => toRoot('today')} />;
       case 'history':
@@ -250,6 +262,16 @@ export function Home({ user, newProgram }: Props) {
           className={depth === 1 ? 'screen with-tabs' : 'screen'}
           hidden={index !== depth - 1}
         >
+          {HELP[route.name] && (
+            <button
+              type="button"
+              className={route.name === 'workout' ? 'link' : 'help'}
+              aria-label={t('guide.title')}
+              onClick={() => push({ name: 'help', topic: HELP[route.name]! })}
+            >
+              {route.name === 'workout' ? t('guide.open') : '?'}
+            </button>
+          )}
           {render(route)}
         </main>
       ))}
