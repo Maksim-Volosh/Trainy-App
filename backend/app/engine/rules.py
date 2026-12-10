@@ -80,12 +80,12 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     return draft.explain(Rule.FAILURE, Code.MISSED_TWICE, back, low=low)
 
 
-def _rest_of_muscles(facts: Facts, start: date, end: date) -> int:
+def rest_of_muscles(muscle_days: tuple[date, ...], start: date, end: date) -> int:
     """The longest time the muscles went without load between two days.
 
     Doing other exercises for the same muscles is not a break from it.
     """
-    days = [start, *(day for day in facts.muscle_days if start < day < end), end]
+    days = [start, *(day for day in muscle_days if start < day < end), end]
     return max((later - earlier).days for earlier, later in pairwise(days))
 
 
@@ -93,7 +93,7 @@ def _find_break(facts: Facts, config: EngineConfig) -> int | None:
     """Index of the first workout after the latest break."""
     history = facts.history
     for index in range(len(history) - 1, 0, -1):
-        rest = _rest_of_muscles(facts, history[index - 1].day, history[index].day)
+        rest = rest_of_muscles(facts.muscle_days, history[index - 1].day, history[index].day)
         if rest >= config.break_days:
             return index
     return None
@@ -126,7 +126,7 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         return _apply_return(draft, facts, config)
 
     last_weight = working_weight(last, facts.target.scheme)
-    days = _rest_of_muscles(facts, last.day, facts.today)
+    days = rest_of_muscles(facts.muscle_days, last.day, facts.today)
     if days < config.break_days:
         # The exercise was only rotated out: nothing to reduce, but no reason to add.
         if draft.weight <= last_weight:

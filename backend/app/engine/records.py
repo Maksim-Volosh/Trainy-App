@@ -1,0 +1,119 @@
+"""Records of one exercise, computed from its whole history.
+
+Gold beats everything done before. Blue beats the best since coming back from a break,
+until the all-time best is matched again.
+"""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from decimal import Decimal
+from enum import StrEnum
+
+from app.engine.config import EngineConfig
+from app.engine.sets import counted_sets
+from app.engine.types import Session, SetFact
+
+
+class RecordColor(StrEnum):
+    GOLD = "gold"
+    BLUE = "blue"
+
+
+class RecordKind(StrEnum):
+    WEIGHT = "weight"
+    REPS = "reps"
+    ESTIMATE = "estimate"
+
+
+@dataclass(frozen=True)
+class Record:
+    color: RecordColor
+    kinds: tuple[RecordKind, ...]
+    form_returned: bool = False
+
+
+def estimate_max(fact: SetFact, config: EngineConfig) -> Decimal | None:
+    """Epley: weight x (1 + reps / 30); meaningless without weight or for long sets."""
+    if fact.weight <= 0 or not 0 < fact.reps <= config.estimate_max_reps:
+        return None
+    return fact.weight * (1 + Decimal(fact.reps) / 30)
+
+
+class _Best:
+    def __init__(self, config: EngineConfig) -> None:
+        self._config = config
+        self.weight: Decimal | None = None
+        self.estimate: Decimal | None = None
+        self.reps: dict[Decimal, int] = {}
+
+    def beaten_by(self, fact: SetFact) -> tuple[RecordKind, ...]:
+        kinds = []
+        if self.weight is not None and fact.weight > self.weight:
+            kinds.append(RecordKind.WEIGHT)
+        if fact.weight in self.reps and fact.reps > self.reps[fact.weight]:
+            kinds.append(RecordKind.REPS)
+        estimate = estimate_max(fact, self._config)
+        if estimate is not None and self.estimate is not None and estimate > self.estimate:
+            kinds.append(RecordKind.ESTIMATE)
+        return tuple(kinds)
+
+    def add(self, fact: SetFact) -> None:
+        self.weight = fact.weight if self.weight is None else max(self.weight, fact.weight)
+        self.reps[fact.weight] = max(fact.reps, self.reps.get(fact.weight, 0))
+        estimate = estimate_max(fact, self._config)
+        if estimate is not None:
+            self.estimate = max(estimate, self.estimate or estimate)
+
+    def caught_up(self, other: _Best) -> bool:
+        if other.estimate is not None:
+            return self.estimate is not None and self.estimate >= other.estimate
+        if other.weight is None or self.weight is None:
+            return False
+        return self.weight >= other.weight and self.reps[self.weight] >= other.reps[other.weight]
+
+
+def find_records(
+    history: tuple[Session, ...],
+    after_break: Callable[[int], bool],
+    config: EngineConfig,
+) -> list[list[Record | None]]:
+    """A record or None for every set of every session; history is oldest first.
+
+    after_break(i) says whether session i is the first one after a break.
+    """
+    all_time = _Best(config)
+    since_return: _Best | None = None
+    result: list[list[Record | None]] = []
+    for index, session in enumerate(history):
+        if index and after_break(index):
+            since_return = _Best(config)
+        counted = counted_sets(session)
+        # The first workout ever, or after a break, only sets the starting point.
+        marks: list[Record | None] = []
+        starting_all = all_time.weight is None
+        starting_return = since_return is not None and since_return.weight is None
+        for fact in session.sets:
+            if fact not in counted:
+                marks.append(None)
+                continue
+            record = None
+            if not starting_all:
+                gold = all_time.beaten_by(fact)
+                if gold:
+                    record = Record(RecordColor.GOLD, gold)
+                elif since_return is not None and not starting_return:
+                    blue = since_return.beaten_by(fact)
+                    if blue:
+                        record = Record(RecordColor.BLUE, blue)
+            if since_return is not None:
+                since_return.add(fact)
+                if since_return.caught_up(all_time):
+                    kinds = record.kinds if record else ()
+                    color = record.color if record else RecordColor.GOLD
+                    record = Record(color, kinds, form_returned=True)
+                    since_return = None
+            marks.append(record)
+        for fact in counted:
+            all_time.add(fact)
+        result.append(marks)
+    return result

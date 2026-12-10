@@ -113,12 +113,23 @@ def adjust_during_workout(
     return None
 
 
-def classify_outcome(suggested: Suggestion, done: tuple[SetFact, ...]) -> Outcome:
-    """What the user did with the suggestion, for the journal."""
-    sets = [s for s in done if s.kind in (Kind.WORK, Kind.FAILURE)]
-    if not sets or suggested.weight is None:
+def classify_outcome(suggested: Decimal | None, done: tuple[SetFact, ...]) -> Outcome:
+    """What the user did with the suggested weight, for the journal."""
+    used = [s.weight for s in done if s.kind in (Kind.WORK, Kind.FAILURE)]
+    if not used or suggested is None:
         return Outcome.SKIPPED
-    used = [s.weight for s in sets]
-    if suggested.weight in used and max(used) == suggested.weight:
+    if max(used) == suggested:
         return Outcome.ACCEPTED
-    return Outcome.UP if max(used) > suggested.weight else Outcome.DOWN
+    return Outcome.UP if max(used) > suggested else Outcome.DOWN
+
+
+def overachieved(suggested: Suggestion, done: tuple[SetFact, ...], easy_reserve: int) -> bool:
+    """Clearly more than suggested: a heavier set, or extra reps with some left over."""
+    counted = [s for s in done if s.kind in (Kind.WORK, Kind.FAILURE)]
+    if suggested.weight is None:
+        return False
+    return any(
+        s.weight > suggested.weight
+        or (s.reps > suggested.reps_high and (reserve_of(s) or 0) >= easy_reserve)
+        for s in counted
+    )

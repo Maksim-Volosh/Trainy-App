@@ -10,8 +10,12 @@ def round_to_step(weight: Decimal, step: Decimal) -> Decimal:
     return (weight / step).quantize(Decimal(1), rounding=ROUND_HALF_UP) * step
 
 
+def counted(sets: tuple[SetFact, ...]) -> list[SetFact]:
+    return [s for s in sets if s.kind in (Kind.WORK, Kind.FAILURE)]
+
+
 def counted_sets(session: Session) -> list[SetFact]:
-    return [s for s in session.sets if s.kind in (Kind.WORK, Kind.FAILURE)]
+    return counted(session.sets)
 
 
 def working_weight(session: Session, scheme: Scheme) -> Decimal:

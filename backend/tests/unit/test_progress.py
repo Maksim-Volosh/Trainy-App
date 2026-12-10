@@ -1,0 +1,124 @@
+from datetime import date, timedelta
+from decimal import Decimal
+
+from app.engine.config import EngineConfig
+from app.engine.plan import remaining_sets
+from app.engine.progress import Status, judge_progress
+from app.engine.records import RecordColor, RecordKind, find_records
+from app.engine.suggest import adjust_during_workout, overachieved, suggest
+from app.engine.types import Code, Facts, Kind, Scheme, Session, SetFact, Target
+
+CONFIG = EngineConfig()
+START = date(2026, 1, 1)
+STRAIGHT = Target(Scheme.STRAIGHT, 3, 8, 12)
+
+
+def fact(weight: str, reps: int, kind: Kind = Kind.WORK, reserve: int | None = None) -> SetFact:
+    return SetFact(kind, Decimal(weight), reps, reserve)
+
+
+def session(day: int, *sets: SetFact) -> Session:
+    return Session(START + timedelta(days=day), sets)
+
+
+def never(_: int) -> bool:
+    return False
+
+
+def test_first_workout_sets_no_records_and_warmups_never_do() -> None:
+    history = (
+        session(0, fact("20", 10), fact("20", 11)),
+        session(3, fact("40", 5, Kind.WARMUP), fact("22.5", 10)),
+    )
+    first, second = find_records(history, never, CONFIG)
+    assert first == [None, None]
+    assert second[0] is None
+    assert second[1] is not None
+    assert second[1].color == RecordColor.GOLD
+    assert RecordKind.WEIGHT in second[1].kinds
+
+
+def test_more_reps_at_a_known_weight_is_a_record() -> None:
+    history = (session(0, fact("20", 10)), session(3, fact("20", 12)))
+    record = find_records(history, never, CONFIG)[1][0]
+    assert record is not None
+    assert set(record.kinds) == {RecordKind.REPS, RecordKind.ESTIMATE}
+
+
+def test_blue_records_after_a_break_until_the_form_returns() -> None:
+    history = (
+        session(0, fact("60", 8)),
+        session(30, fact("50", 8)),  # back: the starting point
+        session(33, fact("55", 8)),
+        session(36, fact("60", 8)),
+        session(39, fact("62.5", 8)),
+    )
+    marks = find_records(history, lambda index: index == 1, CONFIG)
+    assert marks[1] == [None]
+    blue = marks[2][0]
+    assert blue is not None
+    assert blue.color == RecordColor.BLUE
+    returned = marks[3][0]
+    assert returned is not None
+    assert returned.form_returned
+    gold = marks[4][0]
+    assert gold is not None
+    assert gold.color == RecordColor.GOLD
+    assert not gold.form_returned
+
+
+def test_assisted_weight_records_less_help() -> None:
+    history = (session(0, fact("-30", 8)), session(3, fact("-25", 8)))
+    record = find_records(history, never, CONFIG)[1][0]
+    assert record is not None
+    assert record.kinds == (RecordKind.WEIGHT,)
+
+
+def test_progress_statuses() -> None:
+    same = tuple(session(i, fact("20", 10)) for i in range(5))
+    assert judge_progress(same, CONFIG).status == Status.PLATEAU
+    assert judge_progress(same[:3], CONFIG).status == Status.HOLDING
+    assert judge_progress(same[:1], CONFIG).status == Status.LOW_DATA
+    heavier = (*same[:4], session(9, fact("22.5", 8)))
+    assert judge_progress(heavier, CONFIG).status == Status.GROWING
+    more_reps = (*same[:4], session(9, fact("20", 11)))
+    assert judge_progress(more_reps, CONFIG).status == Status.GROWING
+
+
+def test_planned_rows_repeat_last_reps_and_follow_the_chosen_weight() -> None:
+    history = (session(0, fact("20", 12), fact("20", 11), fact("20", 10)),)
+    suggestion = suggest(Facts(history, STRAIGHT, Decimal("2.5"), START + timedelta(3)), CONFIG)
+    rows = remaining_sets(suggestion, history[0], (), None)
+    assert [(r.weight, r.reps) for r in rows] == [(Decimal(20), 12), (Decimal(20), 11), (20, 10)]
+    done = (fact("25", 9, Kind.WARMUP), fact("17.5", 12))
+    rows = remaining_sets(suggestion, history[0], done, None)
+    assert [r.weight for r in rows] == [Decimal("17.5"), Decimal("17.5")]
+
+
+def test_a_heavy_set_lowers_the_next_rows() -> None:
+    history = (session(0, fact("20", 12), fact("20", 12), fact("20", 12)),)
+    suggestion = suggest(Facts(history, STRAIGHT, Decimal("2.5"), START + timedelta(3)), CONFIG)
+    done = fact("22.5", 6)
+    adjustment = adjust_during_workout(done, STRAIGHT, Decimal("2.5"), CONFIG)
+    assert adjustment is not None
+    assert adjustment.code == Code.TOO_HEAVY
+    rows = remaining_sets(suggestion, history[0], (done,), adjustment)
+    assert [(r.weight, r.reps) for r in rows] == [(Decimal(20), 8), (Decimal(20), 8)]
+
+
+def test_pyramid_rows_are_lead_ins_and_one_heavy_set() -> None:
+    target = Target(Scheme.PYRAMID, 3, 6, 10)
+    history = (session(0, fact("40", 12), fact("50", 12), fact("60", 8)),)
+    suggestion = suggest(Facts(history, target, Decimal("2.5"), START + timedelta(3)), CONFIG)
+    rows = remaining_sets(suggestion, history[0], (), None)
+    assert [r.weight for r in rows] == [Decimal(35), Decimal("47.5"), Decimal(60)]
+    assert remaining_sets(suggestion, history[0], history[0].sets, None) == ()
+
+
+def test_overachieved_needs_a_heavier_set_or_easy_extra_reps() -> None:
+    history = (session(0, fact("20", 10)),)
+    suggestion = suggest(Facts(history, STRAIGHT, Decimal("2.5"), START + timedelta(3)), CONFIG)
+    assert not overachieved(suggestion, (fact("20", 12),), 2)
+    assert not overachieved(suggestion, (fact("20", 14),), 2)
+    assert overachieved(suggestion, (fact("20", 14, reserve=2),), 2)
+    assert overachieved(suggestion, (fact("22.5", 8),), 2)

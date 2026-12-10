@@ -34,3 +34,11 @@ class EngineConfig:
     )
     # How many workouts after a break may still add weight on the way back.
     return_workouts: int = 6
+    # "Clearly easier than usual": reps above the range with at least this many left.
+    overachieve_reserve: int = 2
+    # Records by estimated maximum (Epley) count only sets up to this many reps.
+    estimate_max_reps: int = 12
+    # A plateau: this many workouts without a break, no heavier weight and the
+    # estimated maximum grown by less than this share.
+    plateau_workouts: int = 5
+    plateau_growth: Decimal = Decimal("0.02")

@@ -251,10 +251,10 @@ def test_adjusting_during_a_workout() -> None:
 def test_outcome_for_the_journal() -> None:
     suggestion = run(session(3, *[work("20", 12)] * 3))
 
-    assert classify_outcome(suggestion, (work("22.5", 8),)) == Outcome.ACCEPTED
-    assert classify_outcome(suggestion, (work("25", 8),)) == Outcome.UP
-    assert classify_outcome(suggestion, (work("20", 12),)) == Outcome.DOWN
-    assert classify_outcome(suggestion, ()) == Outcome.SKIPPED
+    assert classify_outcome(suggestion.weight, (work("22.5", 8),)) == Outcome.ACCEPTED
+    assert classify_outcome(suggestion.weight, (work("25", 8),)) == Outcome.UP
+    assert classify_outcome(suggestion.weight, (work("20", 12),)) == Outcome.DOWN
+    assert classify_outcome(suggestion.weight, ()) == Outcome.SKIPPED
 
 
 def test_rotating_an_exercise_out_is_not_a_break() -> None:
