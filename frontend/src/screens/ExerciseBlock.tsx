@@ -150,11 +150,9 @@ function DoneSet(props: {
         >
           {t('save')}
         </button>
-        <div className="tools">
-          <button type="button" className="secondary" onClick={props.onClose}>
-            {t('workout.cancel')}
-          </button>
-        </div>
+        <button type="button" className="secondary" onClick={props.onClose}>
+          {t('workout.cancel')}
+        </button>
         <button type="button" className="link danger" onClick={props.onDelete}>
           {t('workout.deleteSet')}
         </button>
