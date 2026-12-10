@@ -1,14 +1,14 @@
 from aiogram import Bot, F, Router
 from aiogram.filters import CommandStart
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
+from aiogram.types import Message
 
 from app.core.container import Container
 from app.domain.entities.imports import NewImportEntity
 from app.domain.entities.user import NewUserEntity
 from app.domain.exceptions import InvalidImportFileError
+from app.infrastructure.bot.webapp import WebAppAddress
 
 GREETING = "Trainy записывает тренировки и подсказывает, что делать дальше."
-OPEN_BUTTON = "Открыть Trainy"
 COMING_SOON = "Trainy скоро откроется."
 NOT_CONFIGURED = "Адрес приложения ещё не настроен."
 FILE_RECEIVED = (
@@ -21,19 +21,16 @@ MAX_FILE_BYTES = 5_000_000
 
 
 def build_router(
-    container: Container, allowed_telegram_ids: frozenset[int], webapp_url: str
+    container: Container, allowed_telegram_ids: frozenset[int], address: WebAppAddress
 ) -> Router:
     router = Router()
-    keyboard = None
-    if webapp_url:
-        button = InlineKeyboardButton(text=OPEN_BUTTON, web_app=WebAppInfo(url=webapp_url))
-        keyboard = InlineKeyboardMarkup(inline_keyboard=[[button]])
 
     @router.message(CommandStart())
     async def start(message: Message) -> None:
         if message.from_user is None or message.from_user.id not in allowed_telegram_ids:
             await message.answer(COMING_SOON)
             return
+        keyboard = address.keyboard()
         await message.answer(GREETING if keyboard else NOT_CONFIGURED, reply_markup=keyboard)
 
     @router.message(F.document)
@@ -61,6 +58,6 @@ def build_router(
             await message.answer(BAD_FILE)
             return
         text = FILE_RECEIVED.format(workouts=preview.workouts, sets=preview.sets)
-        await message.answer(text, reply_markup=keyboard)
+        await message.answer(text, reply_markup=address.keyboard())
 
     return router

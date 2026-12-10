@@ -1,17 +1,26 @@
 name: trainy
 
+# Logs stay small: three files of 10 MB for each service.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
 x-backend: &backend
   build: ./backend
   image: trainy-backend
   env_file: .env
-  environment:
+  environment: &backend-environment
     POSTGRES_HOST: db
     POSTGRES_PORT: "5432"
+  logging: *logging
 
 services:
   db:
     image: postgres:16
     restart: unless-stopped
+    logging: *logging
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-trainy}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
@@ -36,6 +45,7 @@ services:
   api:
     <<: *backend
     restart: unless-stopped
+    # Also after a reboot, when the database may come up a moment later.
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -48,6 +58,10 @@ services:
     <<: *backend
     command: ["python", "-m", "app.infrastructure.bot"]
     restart: unless-stopped
+    environment:
+      <<: *backend-environment
+      # The address of the free tunnel changes; the bot reads it and updates its button.
+      TUNNEL_METRICS_URL: http://tunnel:2000/quicktunnel
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -55,11 +69,40 @@ services:
   web:
     build: ./frontend
     restart: unless-stopped
+    logging: *logging
     ports:
       - "127.0.0.1:8000:80"
     depends_on:
       api:
         condition: service_healthy
+
+  # A free public HTTPS address, so that Telegram on the phone can open the app.
+  tunnel:
+    image: cloudflare/cloudflared:2026.10.0
+    restart: unless-stopped
+    logging: *logging
+    command: ["tunnel", "--no-autoupdate", "--metrics", "0.0.0.0:2000", "--url", "http://web:80"]
+    depends_on:
+      - web
+
+  # A dump of the database every day in ./backups; the last 14 are kept.
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-trainy}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      PGDATABASE: ${POSTGRES_DB:-trainy}
+      KEEP: "14"
+    command: ["sh", "/backup.sh"]
+    volumes:
+      - ./scripts/backup.sh:/backup.sh:ro
+      - ./backups:/backups
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   pgdata:

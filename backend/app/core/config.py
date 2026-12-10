@@ -16,6 +16,8 @@ class Settings(BaseSettings):
 
     bot_token: SecretStr
     webapp_url: str = ""
+    # Set when a free tunnel serves the app: its address replaces webapp_url.
+    tunnel_metrics_url: str = ""
     allowed_telegram_ids: Annotated[frozenset[int], NoDecode] = frozenset()
     init_data_ttl_seconds: int = 24 * 60 * 60
 

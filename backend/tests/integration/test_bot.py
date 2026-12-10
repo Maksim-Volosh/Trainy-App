@@ -8,6 +8,7 @@ import pytest
 from app.core.config import Settings
 from app.core.container import Container
 from app.infrastructure.bot.handlers import BAD_FILE, COMING_SOON, build_router
+from app.infrastructure.bot.webapp import WebAppAddress
 from tests.integration.conftest import ALLOWED_ID
 
 FILE = (
@@ -18,7 +19,7 @@ FILE = (
 
 async def send_file(settings: Settings, sender_id: int, content: bytes) -> str:
     container = Container(settings)
-    router = build_router(container, settings.allowed_telegram_ids, webapp_url="")
+    router = build_router(container, settings.allowed_telegram_ids, WebAppAddress())
     receive_file = router.message.handlers[1].callback
     message = SimpleNamespace(
         from_user=SimpleNamespace(id=sender_id, first_name="Макс"),
