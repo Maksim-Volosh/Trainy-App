@@ -47,7 +47,7 @@ async def start_with_exercise(client: AsyncClient, auth: dict[str, str]) -> tupl
 
 class FakeMessenger(IMessenger):
     def __init__(self) -> None:
-        self.sent: list[tuple[int, str, int]] = []
+        self.sent: list[int] = []
         self.deleted: list[int] = []
         self.files: list[tuple[int, str, bytes]] = []
 
@@ -57,8 +57,8 @@ class FakeMessenger(IMessenger):
     async def send_file(self, telegram_id: int, name: str, content: bytes) -> None:
         self.files.append((telegram_id, name, content))
 
-    async def send_rest_over(self, telegram_id: int, exercise_name: str, set_number: int) -> int:
-        self.sent.append((telegram_id, exercise_name, set_number))
+    async def send_rest_over(self, telegram_id: int) -> int:
+        self.sent.append(telegram_id)
         return len(self.sent)
 
     async def delete(self, telegram_id: int, message_id: int) -> None:
@@ -183,7 +183,7 @@ async def test_rest_message_is_sent_moved_and_deleted(
 
     await database.execute("UPDATE rest_messages SET fire_at = now() - interval '1 second'")
     await run_worker(settings, messenger)
-    assert [(user, number) for user, _, number in messenger.sent] == [(ALLOWED_ID, 2)]
+    assert messenger.sent == [ALLOWED_ID]
     await run_worker(settings, messenger)
     assert len(messenger.sent) == 1
     assert messenger.deleted == []

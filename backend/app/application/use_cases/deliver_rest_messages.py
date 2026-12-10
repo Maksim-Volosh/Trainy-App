@@ -26,9 +26,7 @@ class DeliverRestMessages:
     async def execute(self, now: datetime) -> None:
         for message in await self._messages.lock_due_to_send(now):
             try:
-                sent = await self._messenger.send_rest_over(
-                    message.telegram_id, message.exercise_name, message.set_number
-                )
+                sent = await self._messenger.send_rest_over(message.telegram_id)
             except Exception:
                 # A late reminder is useless: drop it rather than retry.
                 _logger.warning("Rest message was not sent", exc_info=True)
