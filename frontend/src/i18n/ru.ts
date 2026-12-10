@@ -261,10 +261,10 @@ export const ru = {
   'workout.replaced': 'Вместо «{name}»',
   'workout.menu': 'Действия с упражнением',
   'workout.replace': 'Заменить',
-  'workout.addSet': 'Добавить подход',
+  'workout.addSet': '+ Подход',
   'workout.removeExercise': 'Убрать упражнение',
   'workout.removeConfirm': 'Убрать упражнение вместе с записанными подходами?',
-  'workout.about': 'Карточка и настройки',
+  'workout.about': 'Об упражнении',
   'workout.moveUp': 'Выше: {name}',
   'workout.moveDown': 'Ниже: {name}',
   'workout.addExercise': 'Добавить упражнение',
@@ -425,7 +425,6 @@ export const ru = {
   'onboarding.finish': 'Перейти в Trainy',
 
   'guide.title': 'Как пользоваться',
-  'guide.open': 'Что здесь что?',
 
   'guide.tabs': 'Пять вкладок внизу',
   'guide.tabs.intro':

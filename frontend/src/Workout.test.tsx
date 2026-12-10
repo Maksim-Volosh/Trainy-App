@@ -145,3 +145,26 @@ test('puts the offered weight into the sets still to do with one tap', async () 
   expect(weights.map((input) => input.value)).toEqual(weights.map(() => '42,5'));
   expect(screen.queryByText('Взять 42,5 кг')).toBeNull();
 });
+
+test('offers a careful and a bold weight before the first set', async () => {
+  const item = workout.exercises[0];
+  item.suggestion = {
+    weight: 40,
+    previous_weight: 37.5,
+    reps_low: 8,
+    reps_high: 12,
+    sets: 3,
+    scheme: 'straight',
+    lead_ins: [],
+    reasons: [{ rule: 'double_progression', code: 'top_reached', weight: 40, params: {} }],
+    flags: [],
+    options: [{ choice: 'bold', weight: 45 }],
+  };
+  await renderScreen();
+  const weight = screen.getByLabelText<HTMLInputElement>('Вес, кг');
+
+  fireEvent.click(screen.getByText('Смело: 45 кг'));
+  expect(weight.value).toBe('45');
+  fireEvent.click(screen.getByText('Осторожно: 40 кг'));
+  expect(weight.value).toBe('40');
+});
