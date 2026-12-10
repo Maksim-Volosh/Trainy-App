@@ -255,6 +255,10 @@ export function ExerciseBlock({ workoutId, item, active, first, last, actions }:
   const edit = (number: number, change: Partial<Fields>) => {
     setEdits((current) => ({ ...current, [number]: { ...current[number], ...change } }));
   };
+  // An easy set offers more weight; one tap puts it into all the rows still to do.
+  const offer = item.adjustment?.code === 'offer_more' ? item.adjustment.weight : null;
+  const takeOffer = (weight: number) =>
+    rows.forEach((row) => edit(row.number, { weight: toFieldText(weight) }));
 
   const log = async (number: number, fields: Fields) => {
     const values = toValues(fields);
@@ -366,6 +370,11 @@ export function ExerciseBlock({ workoutId, item, active, first, last, actions }:
           })}
           {item.adjustment.weight !== null && ` → ${formatWeight(item.adjustment.weight)}`}
         </p>
+      )}
+      {offer !== null && rows.some((row) => row.fields.weight !== toFieldText(offer)) && (
+        <button type="button" onClick={() => takeOffer(offer)}>
+          {t('workout.take', { weight: formatWeight(offer) })}
+        </button>
       )}
 
       <ul className="list sets">

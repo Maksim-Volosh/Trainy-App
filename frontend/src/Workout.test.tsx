@@ -116,3 +116,15 @@ test('counts the rest and the duration', () => {
   expect(formatClock(75)).toBe('1:15');
   expect(formatClock(3665)).toBe('1:01:05');
 });
+
+test('puts the offered weight into the sets still to do with one tap', async () => {
+  const item = workout.exercises[0];
+  item.adjustment = { rule: 'adjust', code: 'offer_more', weight: 42.5, params: {} };
+  await renderScreen();
+
+  fireEvent.click(screen.getByText('Взять 42,5 кг'));
+
+  const weights = screen.getAllByLabelText<HTMLInputElement>('Вес, кг');
+  expect(weights.map((input) => input.value)).toEqual(weights.map(() => '42,5'));
+  expect(screen.queryByText('Взять 42,5 кг')).toBeNull();
+});

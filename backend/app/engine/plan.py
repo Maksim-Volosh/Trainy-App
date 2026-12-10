@@ -23,7 +23,8 @@ def remaining_sets(
     if suggestion.scheme == Scheme.PYRAMID and suggestion.lead_ins:
         assert suggestion.weight is not None
         plan = [PlannedSet(lead.weight, lead.reps) for lead in suggestion.lead_ins]
-        plan.append(PlannedSet(suggestion.weight, suggestion.reps_low))
+        heavy = PlannedSet(suggestion.weight, suggestion.reps_low)
+        plan += [heavy] * max(1, suggestion.sets - len(plan))
     else:
         before = counted_sets(previous) if previous else []
         plan = []

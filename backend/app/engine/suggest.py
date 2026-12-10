@@ -74,9 +74,11 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
 
     lead_ins: tuple[LeadIn, ...] = ()
     if target.scheme == Scheme.PYRAMID and draft.weight > 0:
+        # At least one heavy set; the lead-ins closest to it stay longest.
+        count = max(0, min(len(config.lead_ins), target.sets - 1))
         lead_ins = tuple(
             LeadIn(round_to_step(draft.weight * share, facts.step), reps)
-            for share, reps in config.lead_ins
+            for share, reps in config.lead_ins[len(config.lead_ins) - count :]
         )
     return Suggestion(
         weight=draft.weight,
@@ -108,7 +110,7 @@ def adjust_during_workout(
             {"low": str(target.reps_low), "high": str(target.reps_high)},
         )
     easy = reserve is not None and reserve >= config.very_easy_reps_in_reserve
-    if easy and done.reps >= target.reps_high:
+    if easy or done.reps >= target.reps_high + config.offer_extra_reps:
         return Reason(Rule.ADJUST, Code.OFFER_MORE, done.weight + step, {"step": str(step)})
     return None
 

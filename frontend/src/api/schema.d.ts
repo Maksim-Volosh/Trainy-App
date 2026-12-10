@@ -584,6 +584,7 @@ export interface components {
       | 'first_time'
       | 'top_reached'
       | 'add_reps'
+      | 'all_done'
       | 'limit_reached'
       | 'too_easy'
       | 'missed_once'
@@ -592,6 +593,8 @@ export interface components {
       | 'break_hold'
       | 'break_reduce'
       | 'returning'
+      | 'short_sick'
+      | 'short_injury'
       | 'injury_warning'
       | 'too_heavy'
       | 'offer_more';

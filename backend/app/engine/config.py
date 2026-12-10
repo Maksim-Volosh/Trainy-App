@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "2"
+ENGINE_VERSION = "3"
 
 
 @dataclass(frozen=True)
@@ -26,6 +26,8 @@ class EngineConfig:
     very_easy_reps_in_reserve: int = 4  # during a workout: offer more weight
     # Below this a break changes nothing; with no listed percent the weight is only held.
     break_days: int = 7
+    # From this long a pause, sickness or an injury already means not adding weight.
+    short_break_days: int = 4
     breaks: tuple[BreakStep, ...] = (
         BreakStep(7, Decimal(0), Decimal(5), Decimal(10)),
         BreakStep(14, Decimal(5), Decimal(10), Decimal(15)),
@@ -36,6 +38,8 @@ class EngineConfig:
     return_workouts: int = 6
     # "Clearly easier than usual": reps above the range with at least this many left.
     overachieve_reserve: int = 2
+    # During a workout, this many reps above the range is a reason to offer more weight.
+    offer_extra_reps: int = 2
     # Records by estimated maximum (Epley) count only sets up to this many reps.
     estimate_max_reps: int = 12
     # A plateau: this many workouts without a break, no heavier weight and the

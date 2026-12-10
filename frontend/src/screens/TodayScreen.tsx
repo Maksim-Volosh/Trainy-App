@@ -113,6 +113,7 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
               {day.ask_break_reason && !skipped && (
                 <div className="card">
                   <p>{t('today.breakAsk')}</p>
+                  <p className="hint">{t('today.breakHint')}</p>
                   <Chips
                     name={t('today.breakAsk')}
                     values={options<BreakReason>('breakReason')}

@@ -20,6 +20,7 @@ from app.engine.types import (
     Facts,
     Flag,
     Kind,
+    Progression,
     Scheme,
     Session,
     SetFact,
@@ -169,7 +170,8 @@ def test_sixteen_days_of_vacation() -> None:
 @pytest.mark.parametrize(
     ("days", "reason", "weight"),
     [
-        (6, BreakReason.INJURY, "102.5"),
+        (3, BreakReason.INJURY, "102.5"),
+        (6, BreakReason.INJURY, "100"),  # sickness or injury: no adding from 4 days
         (7, BreakReason.REST, "100"),
         (7, BreakReason.SICK, "95"),
         (7, BreakReason.INJURY, "90"),
@@ -246,6 +248,10 @@ def test_adjusting_during_a_workout() -> None:
     assert adjust(work("22.5", 9, kind=Kind.FAILURE)) == (Code.TOO_HEAVY, Decimal(20))
     assert adjust(work("22.5", 12, reserve=4)) == (Code.OFFER_MORE, Decimal(25))
     assert adjust(work("22.5", 10)) is None
+    # Clearly above the range is enough; so is a lot in reserve anywhere in it.
+    assert adjust(work("22.5", 14)) == (Code.OFFER_MORE, Decimal(25))
+    assert adjust(work("22.5", 13)) is None
+    assert adjust(work("22.5", 10, reserve=4)) == (Code.OFFER_MORE, Decimal(25))
 
 
 def test_outcome_for_the_journal() -> None:
@@ -295,3 +301,42 @@ def test_rotation_does_not_start_the_return_after_a_break() -> None:
     )
 
     assert suggestion.weight == Decimal(55)
+
+
+EVERY = Target(Scheme.STRAIGHT, 3, 8, 12, Progression.EVERY)
+
+
+def test_every_workout_adds_once_all_sets_are_done() -> None:
+    done = run(session(3, *[work("50", 8)] * 3), target=EVERY)
+    missed = run(session(3, work("50", 8), work("50", 8), work("50", 7)), target=EVERY)
+    at_limit = run(session(3, *[work("50", 8, reserve=0)] * 3), target=EVERY)
+
+    assert (done.weight, codes(done)) == (Decimal("52.5"), [Code.ALL_DONE])
+    assert (missed.weight, codes(missed)) == (Decimal(50), [Code.MISSED_ONCE])
+    assert (at_limit.weight, codes(at_limit)[-1]) == (Decimal(50), Code.LIMIT_REACHED)
+
+
+@pytest.mark.parametrize(
+    ("days_ago", "reason", "weight", "code"),
+    [
+        (5, BreakReason.REST, "52.5", Code.TOP_REACHED),
+        (5, BreakReason.BUSY, "52.5", Code.TOP_REACHED),
+        (5, BreakReason.SICK, "50", Code.SHORT_SICK),
+        (5, BreakReason.INJURY, "50", Code.INJURY_WARNING),
+        (3, BreakReason.SICK, "52.5", Code.TOP_REACHED),
+    ],
+)
+def test_a_short_pause_after_sickness_does_not_add_weight(
+    days_ago: int, reason: BreakReason, weight: str, code: Code
+) -> None:
+    suggestion = run(session(days_ago, *[work("50", 12)] * 3), reason=reason)
+
+    assert suggestion.weight == Decimal(weight)
+    assert codes(suggestion)[-1] == code
+
+
+@pytest.mark.parametrize(("sets", "lead_ins"), [(1, 0), (2, 1), (3, 2), (5, 2)])
+def test_a_pyramid_keeps_the_number_of_sets(sets: int, lead_ins: int) -> None:
+    suggestion = run(session(3, work("60", 8)), target=Target(Scheme.PYRAMID, sets, 6, 10))
+
+    assert len(suggestion.lead_ins) == lead_ins

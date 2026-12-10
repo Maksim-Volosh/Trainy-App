@@ -8,7 +8,16 @@ from itertools import pairwise
 
 from app.engine.config import EngineConfig
 from app.engine.sets import judged_sets, reserve_of, round_to_step, working_weight
-from app.engine.types import BreakReason, Code, Facts, Flag, Reason, Rule, Session
+from app.engine.types import (
+    BreakReason,
+    Code,
+    Facts,
+    Flag,
+    Progression,
+    Reason,
+    Rule,
+    Session,
+)
 
 
 @dataclass(frozen=True)
@@ -30,6 +39,12 @@ def _missed(session: Session, facts: Facts) -> bool:
 def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     last = facts.history[-1]
     sets = judged_sets(last, facts.target.scheme)
+    if facts.target.progression == Progression.EVERY:
+        if _missed(last, facts):
+            return draft  # the failure rule explains what happens next
+        return draft.explain(
+            Rule.DOUBLE_PROGRESSION, Code.ALL_DONE, draft.weight + facts.step, step=facts.step
+        )
     high = facts.target.reps_high
     if all(s.reps >= high for s in sets):
         return draft.explain(
@@ -51,7 +66,8 @@ def apply_reserve(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         return draft
     target = facts.target
     last_weight = working_weight(facts.history[-1], target.scheme)
-    if all(s.reps >= target.reps_high for s in sets) and all(v == 0 for v in reserves):
+    enough = target.reps_high if target.progression == Progression.REPS else target.reps_low
+    if all(s.reps >= enough for s in sets) and all(v == 0 for v in reserves):
         return draft.explain(Rule.RESERVE, Code.LIMIT_REACHED, last_weight)
     middle = (target.reps_low + target.reps_high) / 2
     easy = all(v is not None and v >= config.easy_reps_in_reserve for v in reserves)
@@ -121,6 +137,15 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.addons.breaks:
         return draft
     last = facts.history[-1]
+    pause = rest_of_muscles(facts.muscle_days, last.day, facts.today)
+    unwell = facts.break_reason in (BreakReason.SICK, BreakReason.INJURY)
+    if unwell and config.short_break_days <= pause < config.break_days:
+        weight = min(draft.weight, working_weight(last, facts.target.scheme))
+        if facts.break_reason == BreakReason.SICK:
+            return draft.explain(Rule.BREAK, Code.SHORT_SICK, weight, days=pause)
+        draft = replace(draft, flags=(*draft.flags, Flag.INJURY))
+        draft = draft.explain(Rule.BREAK, Code.SHORT_INJURY, weight, days=pause)
+        return draft.explain(Rule.BREAK, Code.INJURY_WARNING, weight)
     exercise_days = (facts.today - last.day).days
     if exercise_days < config.break_days:
         return _apply_return(draft, facts, config)

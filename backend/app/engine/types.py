@@ -16,6 +16,11 @@ class Scheme(StrEnum):
     PYRAMID = "pyramid"
 
 
+class Progression(StrEnum):
+    REPS = "reps"  # add weight once every set reaches the top of the range
+    EVERY = "every"  # add weight whenever every set was done
+
+
 class BreakReason(StrEnum):
     REST = "rest"
     BUSY = "busy"
@@ -38,6 +43,7 @@ class Code(StrEnum):
     FIRST_TIME = "first_time"
     TOP_REACHED = "top_reached"
     ADD_REPS = "add_reps"
+    ALL_DONE = "all_done"
     LIMIT_REACHED = "limit_reached"
     TOO_EASY = "too_easy"
     MISSED_ONCE = "missed_once"
@@ -46,6 +52,8 @@ class Code(StrEnum):
     BREAK_HOLD = "break_hold"
     BREAK_REDUCE = "break_reduce"
     RETURNING = "returning"
+    SHORT_SICK = "short_sick"
+    SHORT_INJURY = "short_injury"
     INJURY_WARNING = "injury_warning"
     TOO_HEAVY = "too_heavy"
     OFFER_MORE = "offer_more"
@@ -77,6 +85,7 @@ class Target:
     sets: int
     reps_low: int
     reps_high: int
+    progression: Progression = Progression.REPS
 
 
 @dataclass(frozen=True)
