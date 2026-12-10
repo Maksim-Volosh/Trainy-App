@@ -118,6 +118,7 @@ class WorkoutRepository(IWorkoutRepository):
         latest = (
             select(WorkoutModel.id, WorkoutModel.performed_on)
             .join(WorkoutExerciseModel, WorkoutExerciseModel.workout_id == WorkoutModel.id)
+            .join(SetModel, SetModel.workout_exercise_id == WorkoutExerciseModel.id)
             .where(
                 WorkoutModel.user_id == user_id,
                 WorkoutExerciseModel.exercise_id == exercise_id,
@@ -162,6 +163,7 @@ class WorkoutRepository(IWorkoutRepository):
         statement = (
             select(WorkoutModel.performed_on)
             .join(WorkoutExerciseModel, WorkoutExerciseModel.workout_id == WorkoutModel.id)
+            .join(SetModel, SetModel.workout_exercise_id == WorkoutExerciseModel.id)
             .where(WorkoutModel.user_id == user_id)
             .distinct()
             .order_by(WorkoutModel.performed_on)

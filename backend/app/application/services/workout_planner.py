@@ -1,0 +1,44 @@
+"""What an exercise added to a workout aims at."""
+
+from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.workout import PlanEntity, WorkoutEntity
+from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
+from app.domain.interfaces.program_repository import IProgramRepository
+from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
+from app.domain.services.journal import map_performance_to_session, performances
+from app.engine.config import EngineConfig
+from app.engine.suggest import default_target
+
+
+class WorkoutPlanner:
+    def __init__(
+        self,
+        log: IWorkoutLogRepository,
+        programs: IProgramRepository,
+        exercise_settings: IExerciseSettingsRepository,
+        config: EngineConfig,
+    ) -> None:
+        self._log = log
+        self._programs = programs
+        self._exercise_settings = exercise_settings
+        self._config = config
+
+    async def rest_for(self, user_id: int, exercise_id: int, planned: int | None) -> int | None:
+        """The rest chosen last for the exercise wins over the program."""
+        own = await self._exercise_settings.get(user_id, exercise_id)
+        if own is not None and own.rest_seconds is not None:
+            return own.rest_seconds
+        return planned
+
+    async def plan(
+        self, user_id: int, exercise: ExerciseEntity, workouts: list[WorkoutEntity]
+    ) -> PlanEntity:
+        """The active program's target, or one read from the history."""
+        stored = await self._programs.find_plan(user_id, exercise.id)
+        if stored is not None:
+            rest = await self.rest_for(user_id, exercise.id, stored.rest_seconds)
+            return PlanEntity(stored.scheme, stored.sets, stored.reps_low, stored.reps_high, rest)
+        sessions = tuple(map_performance_to_session(p) for p in performances(workouts, exercise.id))
+        target = default_target(sessions, exercise.is_compound, self._config)
+        rest = await self.rest_for(user_id, exercise.id, None)
+        return PlanEntity(target.scheme, target.sets, target.reps_low, target.reps_high, rest)

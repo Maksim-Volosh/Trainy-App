@@ -13,7 +13,16 @@ from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.engine.config import ENGINE_VERSION, EngineConfig
 from app.engine.sets import working_weight
 from app.engine.suggest import default_target, suggest
-from app.engine.types import Facts, Kind, Session, SetFact, Suggestion, Target
+from app.engine.types import (
+    Addons,
+    BreakReason,
+    Facts,
+    Kind,
+    Session,
+    SetFact,
+    Suggestion,
+    Target,
+)
 
 # How much history the journal keeps with a suggestion; the rules look no further.
 _JOURNAL_SESSIONS = 8
@@ -23,6 +32,7 @@ _JOURNAL_SESSIONS = 8
 class ExerciseSuggestion:
     decision: Suggestion
     previous_weight: Decimal | None  # the working weight of the last workout
+    journal_id: int | None = None
 
 
 def map_history_to_sessions(history: list[HistoryEntry]) -> tuple[Session, ...]:
@@ -49,7 +59,7 @@ class SuggestExercise:
         self._uow = uow
         self._config = config
 
-    async def _record(self, user_id: int, exercise_id: int, facts: Facts, made: Suggestion) -> None:
+    async def _record(self, user_id: int, exercise_id: int, facts: Facts, made: Suggestion) -> int:
         # Decimals and dates become strings: the journal is read by people and scripts.
         stored_facts = json.loads(
             json.dumps(
@@ -66,7 +76,7 @@ class SuggestExercise:
         )
         decision = json.loads(json.dumps(asdict(made), default=str))
         key_source = json.dumps([ENGINE_VERSION, stored_facts, decision["weight"]], sort_keys=True)
-        added = await self._journal.add_if_new(
+        journal_id, added = await self._journal.add_if_new(
             NewSuggestionEntity(
                 user_id=user_id,
                 exercise_id=exercise_id,
@@ -78,6 +88,7 @@ class SuggestExercise:
         )
         if added:
             await self._uow.commit()
+        return journal_id
 
     async def execute(
         self,
@@ -87,17 +98,30 @@ class SuggestExercise:
         history: list[HistoryEntry],
         muscle_days: list[date],
         today: date,
+        *,
+        target: Target | None = None,
+        break_reason: BreakReason = BreakReason.REST,
+        addons: Addons | None = None,
     ) -> ExerciseSuggestion:
         sessions = map_history_to_sessions(history)
-        plan = await self._programs.find_plan(user_id, exercise.id)
-        target = (
-            default_target(sessions, exercise.is_compound, self._config)
-            if plan is None
-            else Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high)
+        if target is None:
+            plan = await self._programs.find_plan(user_id, exercise.id)
+            target = (
+                default_target(sessions, exercise.is_compound, self._config)
+                if plan is None
+                else Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high)
+            )
+        facts = Facts(
+            sessions,
+            target,
+            step,
+            today,
+            break_reason=break_reason,
+            addons=addons or Addons(),
+            muscle_days=tuple(muscle_days),
         )
-        facts = Facts(sessions, target, step, today, muscle_days=tuple(muscle_days))
         made = suggest(facts, self._config)
         if made.weight is None:
             return ExerciseSuggestion(made, None)
-        await self._record(user_id, exercise.id, facts, made)
-        return ExerciseSuggestion(made, working_weight(sessions[-1], target.scheme))
+        journal_id = await self._record(user_id, exercise.id, facts, made)
+        return ExerciseSuggestion(made, working_weight(sessions[-1], target.scheme), journal_id)

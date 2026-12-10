@@ -1,0 +1,317 @@
+from typing import Any
+from uuid import uuid4
+
+import asyncpg
+from httpx import AsyncClient
+
+from app.core.config import Settings
+from app.core.container import Container
+from app.domain.interfaces.messenger import IMessenger
+from tests.integration.conftest import ALLOWED_ID, OTHER_ID, InitDataFactory
+
+TODAY = "2026-12-10"
+Json = dict[str, Any]
+
+
+def headers(make_init_data: InitDataFactory, user: int = ALLOWED_ID) -> dict[str, str]:
+    return {"X-Init-Data": make_init_data(user)}
+
+
+async def exercise_ids(client: AsyncClient, auth: dict[str, str], query: str) -> list[int]:
+    found = await client.get("/api/exercises", params={"q": query}, headers=auth)
+    return [e["id"] for e in found.json()]
+
+
+def new_set(weight: float = 20, reps: int = 10, **extra: object) -> Json:
+    return {
+        "client_key": uuid4().hex,
+        "type": "work",
+        "weight": weight,
+        "reps": reps,
+        **extra,
+    }
+
+
+async def start_with_exercise(client: AsyncClient, auth: dict[str, str]) -> tuple[Json, str]:
+    """A running empty workout with a bench press; the URL of its sets."""
+    exercise = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    workout = (await client.post("/api/workouts", json={"today": TODAY}, headers=auth)).json()
+    added = await client.post(
+        f"/api/workouts/{workout['id']}/exercises",
+        json={"exercise_id": exercise},
+        headers=auth,
+    )
+    item = added.json()["exercises"][0]
+    return added.json(), f"/api/workouts/{workout['id']}/exercises/{item['id']}/sets"
+
+
+class FakeMessenger(IMessenger):
+    def __init__(self) -> None:
+        self.sent: list[tuple[int, str, int]] = []
+        self.deleted: list[int] = []
+
+    async def send_rest_over(self, telegram_id: int, exercise_name: str, set_number: int) -> int:
+        self.sent.append((telegram_id, exercise_name, set_number))
+        return len(self.sent)
+
+    async def delete(self, telegram_id: int, message_id: int) -> None:
+        self.deleted.append(message_id)
+
+
+async def run_worker(settings: Settings, messenger: FakeMessenger) -> None:
+    from datetime import UTC, datetime
+
+    container = Container(settings)
+    async with container.request_scope() as scope:
+        await scope.deliver_rest_messages(messenger).execute(datetime.now(UTC))
+    await container.close()
+
+
+async def test_a_workout_from_start_to_finish(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    assert (await client.get("/api/workouts/current", headers=auth)).json() is None
+    workout, sets_url = await start_with_exercise(client, auth)
+    item = workout["exercises"][0]
+    assert item["suggestion"]["weight"] is None
+    assert [row["weight"] for row in item["planned"]] == [None, None, None]
+
+    body = new_set(40, 10, type="failure")
+    first = (await client.post(sets_url, json=body, headers=auth)).json()
+    done = first["exercises"][0]["sets"]
+    assert done[0]["reps_in_reserve"] == 0
+    assert first["rest"]["seconds"] == 150
+    assert [row["weight"] for row in first["exercises"][0]["planned"]] == [37.5, 37.5]
+    assert first["exercises"][0]["adjustment"]["code"] == "too_heavy"
+
+    again = (await client.post(sets_url, json=body, headers=auth)).json()
+    assert len(again["exercises"][0]["sets"]) == 1
+
+    restarted = (await client.post("/api/workouts", json={"today": TODAY}, headers=auth)).json()
+    assert restarted["id"] == workout["id"]
+
+    url = f"/api/workouts/{workout['id']}"
+    finished = (await client.post(f"{url}/finish", headers=auth)).json()
+    assert finished["finished_at"] is not None
+    assert finished["rest"] is None
+    assert (await client.get("/api/workouts/current", headers=auth)).json() is None
+    assert await database.fetchval("SELECT count(*) FROM rest_messages") == 0
+
+
+async def test_an_empty_workout_is_dropped_on_finish(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout, _ = await start_with_exercise(client, auth)
+    response = await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+    assert response.json() is None
+    assert await database.fetchval("SELECT count(*) FROM workouts") == 0
+
+
+async def test_the_next_workout_gets_a_suggestion_and_records(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout, sets_url = await start_with_exercise(client, auth)
+    for _ in range(3):
+        await client.post(sets_url, json=new_set(40, 12), headers=auth)
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+
+    workout, sets_url = await start_with_exercise(client, auth)
+    item = workout["exercises"][0]
+    assert item["suggestion"]["weight"] == 42.5
+    assert item["previous"]["sets"][0]["weight"] == 40
+    done = (await client.post(sets_url, json=new_set(42.5, 8), headers=auth)).json()
+    record = done["exercises"][0]["sets"][0]["record"]
+    assert record["color"] == "gold"
+    assert "weight" in record["kinds"]
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+    assert (
+        await database.fetchval(
+            "SELECT outcome FROM suggestions WHERE workout_id = $1", workout["id"]
+        )
+        == "accepted"
+    )
+
+
+async def test_sets_can_be_corrected_and_the_last_one_removes_the_workout(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout, sets_url = await start_with_exercise(client, auth)
+    added = (await client.post(sets_url, json=new_set(), headers=auth)).json()
+    set_id = added["exercises"][0]["sets"][0]["id"]
+    url = f"/api/workouts/{workout['id']}"
+    await client.post(f"{url}/finish", headers=auth)
+
+    changed = await client.put(
+        f"{url}/sets/{set_id}",
+        json={"type": "warmup", "weight": 15, "reps": 8},
+        headers=auth,
+    )
+    assert changed.json()["exercises"][0]["sets"][0]["weight"] == 15
+    removed = await client.delete(f"{url}/sets/{set_id}", headers=auth)
+    assert removed.json() is None
+    assert await database.fetchval("SELECT count(*) FROM workouts") == 0
+
+
+async def test_rest_message_is_sent_moved_and_deleted(
+    client: AsyncClient,
+    database: asyncpg.Connection,
+    make_init_data: InitDataFactory,
+    settings: Settings,
+) -> None:
+    auth = headers(make_init_data)
+    _, sets_url = await start_with_exercise(client, auth)
+    await client.post(sets_url, json=new_set(), headers=auth)
+    messenger = FakeMessenger()
+    await run_worker(settings, messenger)
+    assert messenger.sent == []
+
+    await client.post("/api/rest/adjust", json={"delta": 15}, headers=auth)
+    current = (await client.get("/api/workouts/current", headers=auth)).json()
+    assert current["rest"]["seconds"] == 165
+    assert current["exercises"][0]["rest_seconds"] == 165
+
+    await database.execute("UPDATE rest_messages SET fire_at = now() - interval '1 second'")
+    await run_worker(settings, messenger)
+    assert [(user, number) for user, _, number in messenger.sent] == [(ALLOWED_ID, 2)]
+    await run_worker(settings, messenger)
+    assert len(messenger.sent) == 1
+    assert messenger.deleted == []
+
+    await client.post("/api/rest/seen", headers=auth)
+    await run_worker(settings, messenger)
+    assert messenger.deleted == [1]
+    assert await database.fetchval("SELECT count(*) FROM rest_messages") == 0
+
+
+async def test_skipping_the_rest_cancels_the_message(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    _, sets_url = await start_with_exercise(client, auth)
+    await client.post(sets_url, json=new_set(), headers=auth)
+    assert await database.fetchval("SELECT count(*) FROM rest_messages") == 1
+    await client.post("/api/rest/skip", headers=auth)
+    assert await database.fetchval("SELECT count(*) FROM rest_messages") == 0
+    current = (await client.get("/api/workouts/current", headers=auth)).json()
+    assert current["rest"] is None
+
+
+async def test_a_forgotten_workout_ends_at_its_last_set(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    _, sets_url = await start_with_exercise(client, auth)
+    await client.post(sets_url, json=new_set(), headers=auth)
+    await database.execute("UPDATE sets SET done_at = now() - interval '5 hours'")
+    await database.execute("UPDATE workouts SET started_at = now() - interval '6 hours'")
+
+    assert (await client.get("/api/workouts/current", headers=auth)).json() is None
+    row = await database.fetchrow(
+        "SELECT finished_at = (SELECT max(done_at) FROM sets) AS at_last FROM workouts"
+    )
+    assert row["at_last"]
+
+
+async def test_replacing_keeps_what_was_done(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout, sets_url = await start_with_exercise(client, auth)
+    item = workout["exercises"][0]
+    base = f"/api/workouts/{workout['id']}/exercises/{item['id']}"
+    similar = (await client.get(f"{base}/replacements", headers=auth)).json()
+    assert 0 < len(similar) <= 5
+    await client.post(sets_url, json=new_set(), headers=auth)
+
+    replaced = await client.post(
+        f"{base}/replace",
+        json={"exercise_id": similar[0]["id"], "reason": "busy"},
+        headers=auth,
+    )
+    exercises = replaced.json()["exercises"]
+    assert [e["exercise_id"] for e in exercises] == [item["exercise_id"], similar[0]["id"]]
+    assert exercises[1]["replaced_name"] == item["name"]
+
+    order = [exercises[1]["id"], exercises[0]["id"]]
+    moved = await client.put(
+        f"/api/workouts/{workout['id']}/order", json={"ids": order}, headers=auth
+    )
+    assert [e["id"] for e in moved.json()["exercises"]] == order
+
+
+async def test_a_workout_of_a_program_day_uses_its_targets(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    exercise = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    program = await client.post(
+        "/api/programs",
+        json={
+            "name": "Программа",
+            "schedule": "rotation",
+            "days": [
+                {
+                    "id": None,
+                    "name": "Грудь",
+                    "weekdays": [],
+                    "exercises": [
+                        {
+                            "exercise_id": exercise,
+                            "scheme": "straight",
+                            "sets": 4,
+                            "reps_low": 5,
+                            "reps_high": 8,
+                            "rest_seconds": 200,
+                        }
+                    ],
+                }
+            ],
+        },
+        headers=auth,
+    )
+    day = program.json()["days"][0]["id"]
+    workout = (
+        await client.post("/api/workouts", json={"today": TODAY, "day_id": day}, headers=auth)
+    ).json()
+    assert workout["day_name"] == "Грудь"
+    assert workout["exercises"][0]["plan"]["sets"] == 4
+    assert workout["exercises"][0]["rest_seconds"] == 200
+
+    foreign = await client.post(
+        "/api/workouts",
+        json={"today": TODAY, "day_id": day},
+        headers=headers(make_init_data, OTHER_ID),
+    )
+    assert foreign.status_code == 404
+
+
+async def test_a_workout_of_another_user_is_not_visible(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    workout, sets_url = await start_with_exercise(client, headers(make_init_data))
+    stranger = headers(make_init_data, OTHER_ID)
+    url = f"/api/workouts/{workout['id']}"
+    assert (await client.get(url, headers=stranger)).status_code == 404
+    assert (await client.delete(url, headers=stranger)).status_code == 404
+    assert (await client.post(sets_url, json=new_set(), headers=stranger)).status_code == 404
+
+
+async def test_parallel_starts_and_taps_do_not_duplicate(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    import asyncio
+
+    auth = headers(make_init_data)
+    await client.get("/api/me", headers=auth)
+    await asyncio.gather(
+        *(client.post("/api/workouts", json={"today": TODAY}, headers=auth) for _ in range(5))
+    )
+    assert await database.fetchval("SELECT count(*) FROM workouts") == 1
+    _, sets_url = await start_with_exercise(client, auth)
+    body = new_set()
+    await asyncio.gather(*(client.post(sets_url, json=body, headers=auth) for _ in range(5)))
+    assert await database.fetchval("SELECT count(*) FROM sets") == 1

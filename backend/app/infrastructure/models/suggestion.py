@@ -21,6 +21,7 @@ class SuggestionModel(Base):
     facts: Mapped[dict[str, Any]] = mapped_column(JSONB)
     decision: Mapped[dict[str, Any]] = mapped_column(JSONB)
     key: Mapped[str] = mapped_column(String(64))
+    workout_id: Mapped[int | None] = mapped_column(ForeignKey("workouts.id", ondelete="SET NULL"))
     # accepted / up / down / skipped, filled when the workout is done.
     outcome: Mapped[str | None] = mapped_column(String(16))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

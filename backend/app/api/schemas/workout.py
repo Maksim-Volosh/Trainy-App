@@ -1,0 +1,254 @@
+from datetime import date, datetime
+from decimal import Decimal
+from typing import Annotated
+
+from pydantic import BaseModel, Field, StringConstraints
+
+from app.api.schemas.exercise import (
+    HistoryData,
+    ReasonData,
+    SuggestionData,
+    map_history_to_data,
+    map_reason_to_data,
+    map_suggestion_to_data,
+)
+from app.application.services.workout_view import ExerciseView, WorkoutView
+from app.domain.entities.exercise import ExerciseEntity, WeightType
+from app.domain.entities.workout import (
+    FeltEasier,
+    LoggedSetEntity,
+    ReplaceReason,
+    SetType,
+    SetValues,
+    WorkoutDetails,
+    WorkoutSource,
+)
+from app.engine.records import Record, RecordColor, RecordKind
+from app.engine.types import BreakReason, Scheme
+
+Comment = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
+
+
+class StartWorkoutRequest(BaseModel):
+    day_id: int | None = None  # None starts an empty workout
+    today: date
+    break_reason: BreakReason | None = None
+
+
+class SetValuesData(BaseModel):
+    type: SetType
+    weight: Annotated[float, Field(ge=-1000, le=2000)]
+    reps: Annotated[int, Field(ge=0, le=1000)]
+    reps_in_reserve: Annotated[int, Field(ge=0, le=10)] | None = None
+    note: Comment | None = None
+
+
+class NewSetRequest(SetValuesData):
+    client_key: Annotated[str, StringConstraints(min_length=8, max_length=40)]
+    rest: bool = True  # False when the next set is a drop set
+
+
+class WorkoutDetailsRequest(BaseModel):
+    feeling: Annotated[int, Field(ge=1, le=5)] | None
+    felt_easier: FeltEasier | None
+    note: Comment | None
+    break_reason: BreakReason | None
+
+
+class AddExerciseRequest(BaseModel):
+    exercise_id: int
+
+
+class ReplaceExerciseRequest(BaseModel):
+    exercise_id: int
+    reason: ReplaceReason
+
+
+class OrderRequest(BaseModel):
+    ids: Annotated[list[int], Field(max_length=100)]
+
+
+class RestAdjustRequest(BaseModel):
+    delta: Annotated[int, Field(ge=-300, le=300)]
+
+
+class RecordData(BaseModel):
+    color: RecordColor
+    kinds: list[RecordKind]
+    form_returned: bool
+
+
+class LoggedSetData(BaseModel):
+    id: int
+    client_key: str | None
+    type: SetType
+    weight: float
+    reps: int
+    reps_in_reserve: int | None
+    note: str | None
+    record: RecordData | None
+
+
+class PlanData(BaseModel):
+    scheme: Scheme
+    sets: int
+    reps_low: int
+    reps_high: int
+
+
+class PlannedSetData(BaseModel):
+    weight: float | None
+    reps: int
+
+
+class RestData(BaseModel):
+    ends_at: datetime
+    seconds: int
+    workout_exercise_id: int
+
+
+class WorkoutExerciseData(BaseModel):
+    id: int
+    exercise_id: int
+    name: str
+    image: str | None
+    weight_type: WeightType
+    step: float
+    rest_seconds: int
+    note: str | None
+    replaced_name: str | None
+    replace_reason: ReplaceReason | None
+    plan: PlanData | None
+    suggestion: SuggestionData | None
+    previous: HistoryData | None
+    sets: list[LoggedSetData]
+    planned: list[PlannedSetData]
+    adjustment: ReasonData | None
+
+
+class WorkoutResponse(BaseModel):
+    id: int
+    performed_on: date
+    source: WorkoutSource
+    started_at: datetime | None
+    finished_at: datetime | None
+    day_name: str | None
+    feeling: int | None
+    felt_easier: FeltEasier | None
+    note: str | None
+    break_reason: BreakReason | None
+    server_time: datetime  # the rest timer counts from the server's clock
+    rest: RestData | None
+    easier_than_usual: bool
+    exercises: list[WorkoutExerciseData]
+
+
+class ReplacementData(BaseModel):
+    id: int
+    name: str
+    is_done: bool
+    image: str | None
+
+
+def map_data_to_values(data: SetValuesData) -> SetValues:
+    return SetValues(
+        type=data.type,
+        weight=Decimal(str(data.weight)).quantize(Decimal("0.01")),
+        reps=data.reps,
+        reps_in_reserve=data.reps_in_reserve,
+        note=data.note or None,
+    )
+
+
+def map_data_to_details(data: WorkoutDetailsRequest) -> WorkoutDetails:
+    return WorkoutDetails(data.feeling, data.felt_easier, data.note or None, data.break_reason)
+
+
+def _map_record(record: Record | None) -> RecordData | None:
+    if record is None:
+        return None
+    return RecordData(
+        color=record.color, kinds=list(record.kinds), form_returned=record.form_returned
+    )
+
+
+def _map_set(item: LoggedSetEntity, record: Record | None) -> LoggedSetData:
+    values = item.values
+    return LoggedSetData(
+        id=item.id,
+        client_key=item.client_key,
+        type=values.type,
+        weight=float(values.weight),
+        reps=values.reps,
+        reps_in_reserve=values.reps_in_reserve,
+        note=values.note,
+        record=_map_record(record),
+    )
+
+
+def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseData:
+    item, exercise = view.item, view.exercise
+    plan = item.plan
+    return WorkoutExerciseData(
+        id=item.id,
+        exercise_id=exercise.id,
+        name=exercise.name,
+        image=image_base_url + exercise.images[0] if exercise.images else None,
+        weight_type=view.weight_type,
+        step=float(view.step),
+        rest_seconds=view.rest_seconds,
+        note=view.note,
+        replaced_name=view.replaced_name,
+        replace_reason=item.replace_reason,
+        plan=None
+        if plan is None
+        else PlanData(
+            scheme=plan.scheme, sets=plan.sets, reps_low=plan.reps_low, reps_high=plan.reps_high
+        ),
+        suggestion=None if view.suggestion is None else map_suggestion_to_data(view.suggestion),
+        previous=None if view.previous is None else map_history_to_data(view.previous),
+        sets=[_map_set(s, view.records.get(s.id)) for s in item.sets],
+        planned=[
+            PlannedSetData(weight=None if p.weight is None else float(p.weight), reps=p.reps)
+            for p in view.planned
+        ],
+        adjustment=None if view.adjustment is None else map_reason_to_data(view.adjustment),
+    )
+
+
+def map_view_to_response(view: WorkoutView, image_base_url: str, now: datetime) -> WorkoutResponse:
+    workout = view.workout
+    rest = workout.rest
+    return WorkoutResponse(
+        id=workout.id,
+        performed_on=workout.performed_on,
+        source=workout.source,
+        started_at=workout.started_at,
+        finished_at=workout.finished_at,
+        day_name=workout.day_name,
+        feeling=workout.feeling,
+        felt_easier=workout.felt_easier,
+        note=workout.note,
+        break_reason=workout.break_reason,
+        server_time=now,
+        rest=None
+        if rest is None
+        else RestData(
+            ends_at=rest.ends_at,
+            seconds=rest.seconds,
+            workout_exercise_id=rest.workout_exercise_id,
+        ),
+        easier_than_usual=view.easier_than_usual,
+        exercises=[_map_exercise(e, image_base_url) for e in view.exercises],
+    )
+
+
+def map_to_replacement(
+    exercise: ExerciseEntity, is_done: bool, image_base_url: str
+) -> ReplacementData:
+    return ReplacementData(
+        id=exercise.id,
+        name=exercise.name,
+        is_done=is_done,
+        image=image_base_url + exercise.images[0] if exercise.images else None,
+    )

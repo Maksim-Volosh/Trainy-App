@@ -1,0 +1,145 @@
+from app.application.services.workout_planner import WorkoutPlanner
+from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.workout import (
+    NewWorkoutExerciseEntity,
+    ReplaceReason,
+    WorkoutDetails,
+    WorkoutEntity,
+    WorkoutExerciseEntity,
+)
+from app.domain.exceptions import ExerciseNotFoundError, WorkoutNotFoundError
+from app.domain.interfaces.exercise_repository import IExerciseRepository
+from app.domain.interfaces.rest_message_repository import IRestMessageRepository
+from app.domain.interfaces.unit_of_work import IUnitOfWork
+from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
+from app.domain.interfaces.workout_repository import IWorkoutRepository
+
+_REPLACEMENTS = 5
+
+
+def find_item(workout: WorkoutEntity, workout_exercise_id: int) -> WorkoutExerciseEntity:
+    for item in workout.exercises:
+        if item.id == workout_exercise_id:
+            return item
+    raise WorkoutNotFoundError
+
+
+class ChangeWorkout:
+    """Edits of a workout other than its sets."""
+
+    def __init__(
+        self,
+        log: IWorkoutLogRepository,
+        locks: IWorkoutRepository,
+        exercises: IExerciseRepository,
+        messages: IRestMessageRepository,
+        planner: WorkoutPlanner,
+        uow: IUnitOfWork,
+    ) -> None:
+        self._log = log
+        self._locks = locks
+        self._exercises = exercises
+        self._messages = messages
+        self._planner = planner
+        self._uow = uow
+
+    async def _workout(self, user_id: int, workout_id: int) -> WorkoutEntity:
+        await self._locks.lock_user(user_id)
+        workout = await self._log.get(workout_id, user_id)
+        if workout is None:
+            raise WorkoutNotFoundError
+        return workout
+
+    async def _exercise(self, user_id: int, exercise_id: int) -> ExerciseEntity:
+        exercise = await self._exercises.get_visible(exercise_id, user_id)
+        if exercise is None:
+            raise ExerciseNotFoundError
+        return exercise
+
+    async def add_exercise(self, user_id: int, workout_id: int, exercise_id: int) -> None:
+        workout = await self._workout(user_id, workout_id)
+        exercise = await self._exercise(user_id, exercise_id)
+        # A second tap on the same exercise must not add it twice.
+        if any(item.exercise_id == exercise_id for item in workout.exercises):
+            return
+        plan = await self._planner.plan(user_id, exercise, await self._log.list_all(user_id))
+        await self._log.add_exercise(
+            workout.id, NewWorkoutExerciseEntity(exercise.id, plan), len(workout.exercises)
+        )
+        await self._uow.commit()
+
+    async def replace_exercise(
+        self,
+        user_id: int,
+        workout_id: int,
+        workout_exercise_id: int,
+        exercise_id: int,
+        reason: ReplaceReason,
+    ) -> None:
+        workout = await self._workout(user_id, workout_id)
+        item = find_item(workout, workout_exercise_id)
+        exercise = await self._exercise(user_id, exercise_id)
+        if any(other.exercise_id == exercise_id for other in workout.exercises):
+            return
+        plan = await self._planner.plan(user_id, exercise, await self._log.list_all(user_id))
+        new = NewWorkoutExerciseEntity(exercise.id, plan, item.exercise_id, reason)
+        if item.sets:
+            # What was done stays; the replacement goes right after it.
+            position = workout.exercises.index(item) + 1
+            await self._log.add_exercise(workout.id, new, position)
+        else:
+            await self._log.replace_exercise(item.id, new)
+        await self._uow.commit()
+
+    async def remove_exercise(
+        self, user_id: int, workout_id: int, workout_exercise_id: int
+    ) -> None:
+        workout = await self._workout(user_id, workout_id)
+        item = find_item(workout, workout_exercise_id)
+        await self._log.remove_exercise(item.id)
+        if workout.rest and workout.rest.workout_exercise_id == item.id:
+            await self._log.set_rest(workout.id, None)
+            await self._messages.clear(user_id)
+        await self._uow.commit()
+
+    async def reorder(self, user_id: int, workout_id: int, ids: list[int]) -> None:
+        workout = await self._workout(user_id, workout_id)
+        # IDs of other workouts are ignored; missing ones keep their order at the end.
+        known = [item.id for item in workout.exercises]
+        ordered = [i for i in dict.fromkeys(ids) if i in known]
+        ordered += [i for i in known if i not in ordered]
+        await self._log.reorder(workout.id, ordered)
+        await self._uow.commit()
+
+    async def save_details(self, user_id: int, workout_id: int, details: WorkoutDetails) -> None:
+        workout = await self._workout(user_id, workout_id)
+        await self._log.save_details(workout.id, details)
+        await self._uow.commit()
+
+    async def delete(self, user_id: int, workout_id: int) -> None:
+        workout = await self._workout(user_id, workout_id)
+        await self._log.delete(workout.id)
+        if workout.is_active:
+            await self._messages.clear(user_id)
+        await self._uow.commit()
+
+    async def replacements(
+        self, user_id: int, workout_id: int, workout_exercise_id: int
+    ) -> list[tuple[ExerciseEntity, bool]]:
+        """Up to five alike exercises: done before first, then the same equipment."""
+        workout = await self._log.get(workout_id, user_id)
+        if workout is None:
+            raise WorkoutNotFoundError
+        item = find_item(workout, workout_exercise_id)
+        current = await self._exercise(user_id, item.exercise_id)
+        taken = {other.exercise_id for other in workout.exercises}
+        done = await self._locks.used_exercise_ids(user_id)
+        alike = [
+            e
+            for e in await self._exercises.search(user_id, "", None, None)
+            if e.id not in taken
+            and e.movement_type == current.movement_type
+            and set(e.primary_muscles) & set(current.primary_muscles)
+        ]
+        alike.sort(key=lambda e: (e.id not in done, e.equipment != current.equipment, e.name))
+        return [(e, e.id in done) for e in alike[:_REPLACEMENTS]]

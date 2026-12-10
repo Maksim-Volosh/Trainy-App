@@ -1,7 +1,20 @@
 from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import Date, DateTime, ForeignKey, Index, Numeric, String, Text, func, text
+from sqlalchemy import (
+    BigInteger,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Numeric,
+    SmallInteger,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.infrastructure.db import Base
@@ -19,6 +32,13 @@ class WorkoutModel(Base):
             postgresql_where=text("source = 'import'"),
         ),
         Index("ix_workouts_user_day", "user_id", "performed_on"),
+        # At most one workout in progress.
+        Index(
+            "uq_workouts_active",
+            "user_id",
+            unique=True,
+            postgresql_where=text("finished_at IS NULL AND source <> 'import'"),
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -28,6 +48,17 @@ class WorkoutModel(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     source: Mapped[str] = mapped_column(String(16))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    program_day_id: Mapped[int | None] = mapped_column(
+        ForeignKey("program_days.id", ondelete="SET NULL")
+    )
+    day_name: Mapped[str | None] = mapped_column(String(80))
+    feeling: Mapped[int | None] = mapped_column(SmallInteger)
+    felt_easier: Mapped[str | None] = mapped_column(String(16))
+    note: Mapped[str | None] = mapped_column(Text)
+    break_reason: Mapped[str | None] = mapped_column(String(16))
+    rest_ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    rest_seconds: Mapped[int | None]
+    rest_workout_exercise_id: Mapped[int | None]
 
 
 class WorkoutExerciseModel(Base):
@@ -43,10 +74,20 @@ class WorkoutExerciseModel(Base):
         ForeignKey("exercises.id", deferrable=True, initially="DEFERRED"), index=True
     )
     position: Mapped[int]
+    scheme: Mapped[str | None] = mapped_column(String(16))
+    sets: Mapped[int | None]
+    reps_low: Mapped[int | None]
+    reps_high: Mapped[int | None]
+    rest_seconds: Mapped[int | None]
+    replaced_exercise_id: Mapped[int | None] = mapped_column(
+        ForeignKey("exercises.id", deferrable=True, initially="DEFERRED")
+    )
+    replace_reason: Mapped[str | None] = mapped_column(String(16))
 
 
 class SetModel(Base):
     __tablename__ = "sets"
+    __table_args__ = (UniqueConstraint("workout_exercise_id", "client_key"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     workout_exercise_id: Mapped[int] = mapped_column(
@@ -60,3 +101,20 @@ class SetModel(Base):
     note: Mapped[str | None] = mapped_column(Text)
     done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     import_key: Mapped[str | None] = mapped_column(Text, unique=True)
+    # Chosen by the app, so a repeated request does not add the set twice.
+    client_key: Mapped[str | None] = mapped_column(String(40))
+
+
+class RestMessageModel(Base):
+    """A "rest is over" message of the bot: waiting to be sent or to be deleted."""
+
+    __tablename__ = "rest_messages"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    exercise_name: Mapped[str] = mapped_column(String(120))
+    set_number: Mapped[int]
+    fire_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    message_id: Mapped[int | None] = mapped_column(BigInteger)
+    delete_requested: Mapped[bool]

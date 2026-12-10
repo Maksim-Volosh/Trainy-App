@@ -1,0 +1,19 @@
+from abc import ABC, abstractmethod
+
+from app.domain.entities.preferences import ProfileEntity, UserSettingsEntity
+
+
+class IPreferencesRepository(ABC):
+    """Settings and questionnaire of a user; defaults until something is saved."""
+
+    @abstractmethod
+    async def get_settings(self, user_id: int) -> UserSettingsEntity: ...
+
+    @abstractmethod
+    async def save_settings(self, user_id: int, settings: UserSettingsEntity) -> None: ...
+
+    @abstractmethod
+    async def get_profile(self, user_id: int) -> ProfileEntity: ...
+
+    @abstractmethod
+    async def save_profile(self, user_id: int, profile: ProfileEntity) -> None: ...

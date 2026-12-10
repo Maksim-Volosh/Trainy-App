@@ -7,7 +7,12 @@ from app.infrastructure.models.program import (
 )
 from app.infrastructure.models.suggestion import SuggestionModel
 from app.infrastructure.models.user import UserModel
-from app.infrastructure.models.workout import SetModel, WorkoutExerciseModel, WorkoutModel
+from app.infrastructure.models.workout import (
+    RestMessageModel,
+    SetModel,
+    WorkoutExerciseModel,
+    WorkoutModel,
+)
 
 __all__ = [
     "ExerciseModel",
@@ -16,6 +21,7 @@ __all__ = [
     "ProgramDayModel",
     "ProgramExerciseModel",
     "ProgramModel",
+    "RestMessageModel",
     "SetModel",
     "SuggestionModel",
     "UserModel",

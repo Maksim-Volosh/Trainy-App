@@ -180,6 +180,19 @@ class ProgramRepository(IProgramRepository):
         model = await self._session.scalar(statement)
         return None if model is None else map_model_to_plan(model)
 
+    async def get_day(self, day_id: int, user_id: int) -> DayEntity | None:
+        statement = (
+            select(ProgramModel.id)
+            .join(ProgramDayModel, ProgramDayModel.program_id == ProgramModel.id)
+            .where(ProgramDayModel.id == day_id, ProgramModel.user_id == user_id)
+        )
+        program_id = await self._session.scalar(statement)
+        if program_id is None:
+            return None
+        program = await self.get(program_id, user_id)
+        assert program is not None
+        return next(day for day in program.days if day.id == day_id)
+
     async def uses_exercise(self, user_id: int, exercise_id: int) -> bool:
         statement = select(
             exists()

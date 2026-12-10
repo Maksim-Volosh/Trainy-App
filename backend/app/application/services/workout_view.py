@@ -1,0 +1,192 @@
+"""A workout with everything the screen shows: suggestions, rows to do, records."""
+
+from dataclasses import dataclass
+from decimal import Decimal
+
+from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
+from app.domain.entities.exercise import (
+    ExerciseEntity,
+    ExerciseSettingsEntity,
+    WeightType,
+)
+from app.domain.entities.preferences import UserSettingsEntity
+from app.domain.entities.workout import (
+    HistoryEntry,
+    WorkoutEntity,
+    WorkoutExerciseEntity,
+)
+from app.domain.interfaces.exercise_repository import IExerciseRepository
+from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
+from app.domain.interfaces.preferences_repository import IPreferencesRepository
+from app.domain.services.exercise_defaults import ExerciseDefaults
+from app.domain.services.journal import (
+    map_performance_to_history,
+    map_performance_to_session,
+    map_set_to_fact,
+    muscle_days,
+    performances,
+    records_by_set,
+)
+from app.engine.config import EngineConfig
+from app.engine.plan import PlannedSet, remaining_sets
+from app.engine.records import Record
+from app.engine.sets import counted
+from app.engine.suggest import adjust_during_workout, overachieved
+from app.engine.types import Addons, BreakReason, Reason, Scheme, Target
+
+
+@dataclass(frozen=True)
+class ExerciseView:
+    item: WorkoutExerciseEntity
+    exercise: ExerciseEntity
+    note: str | None  # the pinned note of the user
+    step: Decimal
+    rest_seconds: int
+    suggestion: ExerciseSuggestion | None  # None for imported workouts
+    previous: HistoryEntry | None
+    planned: tuple[PlannedSet, ...]
+    adjustment: Reason | None
+    records: dict[int, Record]  # by set ID
+    replaced_name: str | None
+    weight_type: WeightType
+
+
+@dataclass(frozen=True)
+class WorkoutView:
+    workout: WorkoutEntity
+    exercises: tuple[ExerciseView, ...]
+    easier_than_usual: bool  # worth asking the user about
+
+
+def map_settings_to_addons(settings: UserSettingsEntity) -> Addons:
+    return Addons(reserve=settings.reserve, breaks=settings.breaks, adjust=settings.adjust)
+
+
+class RestRules:
+    """How long to rest: the exercise's own choice, then the user's, then the app's."""
+
+    def __init__(self, defaults: ExerciseDefaults, warmup_seconds: int) -> None:
+        self._defaults = defaults
+        self._warmup = warmup_seconds
+
+    def working(self, chosen: int | None, is_compound: bool, settings: UserSettingsEntity) -> int:
+        if chosen is not None:
+            return chosen
+        own = settings.rest_compound_seconds if is_compound else settings.rest_isolation_seconds
+        return self._defaults.rest_seconds(is_compound) if own is None else own
+
+    def warmup(self, settings: UserSettingsEntity) -> int:
+        own = settings.rest_warmup_seconds
+        return self._warmup if own is None else own
+
+
+class WorkoutViewBuilder:
+    def __init__(
+        self,
+        exercises: IExerciseRepository,
+        exercise_settings: IExerciseSettingsRepository,
+        preferences: IPreferencesRepository,
+        suggest_exercise: SuggestExercise,
+        rest_rules: RestRules,
+        config: EngineConfig,
+    ) -> None:
+        self._exercises = exercises
+        self._exercise_settings = exercise_settings
+        self._preferences = preferences
+        self._suggest_exercise = suggest_exercise
+        self._rest_rules = rest_rules
+        self._config = config
+
+    async def build(
+        self, user_id: int, workout: WorkoutEntity, all_workouts: list[WorkoutEntity]
+    ) -> WorkoutView:
+        """all_workouts is oldest first and includes the workout itself."""
+        exercises = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
+        settings = await self._preferences.get_settings(user_id)
+        index = next(i for i, w in enumerate(all_workouts) if w.id == workout.id)
+        before = all_workouts[:index]
+        views = []
+        easier = False
+        for item in workout.exercises:
+            exercise = exercises[item.exercise_id]
+            own = await self._exercise_settings.get(user_id, exercise.id)
+            view = await self._view(
+                user_id, workout, item, exercise, own, settings, before, exercises
+            )
+            views.append(view)
+            if view.suggestion is not None:
+                done = tuple(map_set_to_fact(s) for s in item.sets)
+                easier = easier or overachieved(
+                    view.suggestion.decision, done, self._config.overachieve_reserve
+                )
+        return WorkoutView(workout, tuple(views), easier)
+
+    async def _view(
+        self,
+        user_id: int,
+        workout: WorkoutEntity,
+        item: WorkoutExerciseEntity,
+        exercise: ExerciseEntity,
+        own: ExerciseSettingsEntity | None,
+        settings: UserSettingsEntity,
+        before: list[WorkoutEntity],
+        exercises: dict[int, ExerciseEntity],
+    ) -> ExerciseView:
+        step = (own and own.step) or exercise.step
+        done_before = performances(before, exercise.id)
+        loaded = muscle_days(before, exercises, exercise.primary_muscles)
+        previous = done_before[-1] if done_before else None
+        records = records_by_set(
+            performances([*before, workout], exercise.id),
+            muscle_days([*before, workout], exercises, exercise.primary_muscles),
+            self._config,
+        )
+        ids = {s.id for s in item.sets}
+        suggestion, adjustment = None, None
+        planned: tuple[PlannedSet, ...] = ()
+        if item.plan is not None:
+            plan = item.plan
+            target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high)
+            history = [map_performance_to_history(p) for p in reversed(done_before)]
+            suggestion = await self._suggest_exercise.execute(
+                user_id,
+                exercise,
+                step,
+                history,
+                loaded,
+                workout.performed_on,
+                target=target,
+                break_reason=workout.break_reason or BreakReason.REST,
+                addons=map_settings_to_addons(settings),
+            )
+            decision = suggestion.decision
+            done = tuple(map_set_to_fact(s) for s in item.sets)
+            done_counted = counted(done)
+            if settings.adjust and done_counted:
+                last = done_counted[-1]
+                # The light sets of a pyramid say nothing about the heavy one.
+                heavy = decision.weight is None or last.weight >= decision.weight
+                if plan.scheme == Scheme.STRAIGHT or heavy:
+                    adjustment = adjust_during_workout(last, target, step, self._config)
+            session = map_performance_to_session(previous) if previous else None
+            planned = remaining_sets(decision, session, done, adjustment)
+        return ExerciseView(
+            item=item,
+            exercise=exercise,
+            note=own.note if own else None,
+            step=step,
+            rest_seconds=self._rest_rules.working(
+                item.plan.rest_seconds if item.plan else None, exercise.is_compound, settings
+            ),
+            suggestion=suggestion,
+            previous=map_performance_to_history(previous) if previous else None,
+            planned=planned,
+            adjustment=adjustment,
+            records={k: v for k, v in records.items() if k in ids},
+            replaced_name=(
+                exercises[item.replaced_exercise_id].name
+                if item.replaced_exercise_id in exercises
+                else None
+            ),
+            weight_type=(own and own.weight_type) or exercise.weight_type,
+        )

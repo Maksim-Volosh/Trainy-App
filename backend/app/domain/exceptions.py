@@ -54,6 +54,13 @@ class ProgramNotFoundError(Exception):
         super().__init__(self.message)
 
 
+class WorkoutNotFoundError(Exception):
+    message = "Workout not found."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)
+
+
 class AccessDeniedError(Exception):
     message = "This Telegram account has no access yet."
 

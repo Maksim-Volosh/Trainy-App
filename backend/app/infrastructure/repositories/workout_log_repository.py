@@ -1,0 +1,304 @@
+from datetime import datetime
+
+from sqlalchemy import case, delete, func, select, update
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.domain.entities.workout import (
+    FeltEasier,
+    LoggedSetEntity,
+    NewWorkoutEntity,
+    NewWorkoutExerciseEntity,
+    PlanEntity,
+    ReplaceReason,
+    RestEntity,
+    SetType,
+    SetValues,
+    WorkoutDetails,
+    WorkoutEntity,
+    WorkoutExerciseEntity,
+    WorkoutSource,
+)
+from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
+from app.engine.types import BreakReason, Scheme
+from app.infrastructure.models import SetModel, WorkoutExerciseModel, WorkoutModel
+
+
+def map_model_to_set(model: SetModel) -> LoggedSetEntity:
+    return LoggedSetEntity(
+        id=model.id,
+        values=SetValues(
+            type=SetType(model.type),
+            weight=model.weight,
+            reps=model.reps,
+            reps_in_reserve=model.reps_in_reserve,
+            note=model.note,
+        ),
+        done_at=model.done_at,
+        client_key=model.client_key,
+    )
+
+
+def map_model_to_workout_exercise(
+    model: WorkoutExerciseModel, sets: list[LoggedSetEntity]
+) -> WorkoutExerciseEntity:
+    plan = None
+    if model.scheme is not None:
+        assert model.sets and model.reps_low and model.reps_high
+        plan = PlanEntity(
+            Scheme(model.scheme), model.sets, model.reps_low, model.reps_high, model.rest_seconds
+        )
+    reason = model.replace_reason
+    return WorkoutExerciseEntity(
+        id=model.id,
+        exercise_id=model.exercise_id,
+        plan=plan,
+        replaced_exercise_id=model.replaced_exercise_id,
+        replace_reason=None if reason is None else ReplaceReason(reason),
+        sets=tuple(sets),
+    )
+
+
+def map_model_to_workout(
+    model: WorkoutModel, exercises: list[WorkoutExerciseEntity]
+) -> WorkoutEntity:
+    rest = None
+    if model.rest_ends_at and model.rest_seconds and model.rest_workout_exercise_id:
+        rest = RestEntity(model.rest_ends_at, model.rest_seconds, model.rest_workout_exercise_id)
+    return WorkoutEntity(
+        id=model.id,
+        user_id=model.user_id,
+        performed_on=model.performed_on,
+        source=WorkoutSource(model.source),
+        started_at=model.started_at,
+        finished_at=model.finished_at,
+        program_day_id=model.program_day_id,
+        day_name=model.day_name,
+        feeling=model.feeling,
+        felt_easier=None if model.felt_easier is None else FeltEasier(model.felt_easier),
+        note=model.note,
+        break_reason=None if model.break_reason is None else BreakReason(model.break_reason),
+        rest=rest,
+        exercises=tuple(exercises),
+    )
+
+
+def _plan_columns(exercise: NewWorkoutExerciseEntity) -> dict[str, object]:
+    plan = exercise.plan
+    return {
+        "exercise_id": exercise.exercise_id,
+        "scheme": plan.scheme,
+        "sets": plan.sets,
+        "reps_low": plan.reps_low,
+        "reps_high": plan.reps_high,
+        "rest_seconds": plan.rest_seconds,
+        "replaced_exercise_id": exercise.replaced_exercise_id,
+        "replace_reason": exercise.replace_reason,
+    }
+
+
+class WorkoutLogRepository(IWorkoutLogRepository):
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def _load(self, *conditions: object) -> list[WorkoutEntity]:
+        # populate_existing: the same request reads a workout again after changing it.
+        fresh = {"populate_existing": True}
+        workouts = list(
+            await self._session.scalars(
+                select(WorkoutModel)
+                .where(*conditions)  # type: ignore[arg-type]
+                .order_by(
+                    WorkoutModel.performed_on,
+                    WorkoutModel.started_at.asc().nulls_first(),
+                    WorkoutModel.id,
+                )
+                .execution_options(**fresh)
+            )
+        )
+        if not workouts:
+            return []
+        ids = [w.id for w in workouts]
+        exercises = list(
+            await self._session.scalars(
+                select(WorkoutExerciseModel)
+                .where(WorkoutExerciseModel.workout_id.in_(ids))
+                .order_by(WorkoutExerciseModel.position, WorkoutExerciseModel.id)
+                .execution_options(**fresh)
+            )
+        )
+        sets: dict[int, list[LoggedSetEntity]] = {}
+        statement = (
+            select(SetModel)
+            .join(WorkoutExerciseModel, WorkoutExerciseModel.id == SetModel.workout_exercise_id)
+            .where(WorkoutExerciseModel.workout_id.in_(ids))
+            .order_by(SetModel.position, SetModel.id)
+            .execution_options(**fresh)
+        )
+        for model in await self._session.scalars(statement):
+            sets.setdefault(model.workout_exercise_id, []).append(map_model_to_set(model))
+        by_workout: dict[int, list[WorkoutExerciseEntity]] = {}
+        for item in exercises:
+            mapped = map_model_to_workout_exercise(item, sets.get(item.id, []))
+            by_workout.setdefault(item.workout_id, []).append(mapped)
+        return [map_model_to_workout(w, by_workout.get(w.id, [])) for w in workouts]
+
+    async def list_all(self, user_id: int) -> list[WorkoutEntity]:
+        return await self._load(WorkoutModel.user_id == user_id)
+
+    async def get(self, workout_id: int, user_id: int) -> WorkoutEntity | None:
+        found = await self._load(WorkoutModel.id == workout_id, WorkoutModel.user_id == user_id)
+        return found[0] if found else None
+
+    async def active(self, user_id: int) -> WorkoutEntity | None:
+        found = await self._load(
+            WorkoutModel.user_id == user_id,
+            WorkoutModel.finished_at.is_(None),
+            WorkoutModel.source != WorkoutSource.IMPORT,
+        )
+        return found[0] if found else None
+
+    async def create(self, workout: NewWorkoutEntity) -> int:
+        model = WorkoutModel(
+            user_id=workout.user_id,
+            performed_on=workout.performed_on,
+            source=workout.source,
+            started_at=workout.started_at,
+            program_day_id=workout.program_day_id,
+            day_name=workout.day_name,
+            break_reason=workout.break_reason,
+        )
+        self._session.add(model)
+        await self._session.flush()
+        self._session.add_all(
+            WorkoutExerciseModel(workout_id=model.id, position=position, **_plan_columns(item))
+            for position, item in enumerate(workout.exercises)
+        )
+        await self._session.flush()
+        return model.id
+
+    async def save_details(self, workout_id: int, details: WorkoutDetails) -> None:
+        await self._session.execute(
+            update(WorkoutModel)
+            .where(WorkoutModel.id == workout_id)
+            .values(
+                feeling=details.feeling,
+                felt_easier=details.felt_easier,
+                note=details.note,
+                break_reason=details.break_reason,
+            )
+        )
+
+    async def finish(self, workout_id: int, finished_at: datetime) -> None:
+        await self._session.execute(
+            update(WorkoutModel)
+            .where(WorkoutModel.id == workout_id)
+            .values(
+                finished_at=finished_at,
+                rest_ends_at=None,
+                rest_seconds=None,
+                rest_workout_exercise_id=None,
+            )
+        )
+
+    async def delete(self, workout_id: int) -> None:
+        await self._session.execute(delete(WorkoutModel).where(WorkoutModel.id == workout_id))
+
+    async def add_exercise(
+        self, workout_id: int, exercise: NewWorkoutExerciseEntity, position: int
+    ) -> None:
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(
+                WorkoutExerciseModel.workout_id == workout_id,
+                WorkoutExerciseModel.position >= position,
+            )
+            .values(position=WorkoutExerciseModel.position + 1)
+        )
+        self._session.add(
+            WorkoutExerciseModel(
+                workout_id=workout_id, position=position, **_plan_columns(exercise)
+            )
+        )
+        await self._session.flush()
+
+    async def replace_exercise(
+        self, workout_exercise_id: int, exercise: NewWorkoutExerciseEntity
+    ) -> None:
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(WorkoutExerciseModel.id == workout_exercise_id)
+            .values(**_plan_columns(exercise))
+        )
+
+    async def remove_exercise(self, workout_exercise_id: int) -> None:
+        await self._session.execute(
+            delete(WorkoutExerciseModel).where(WorkoutExerciseModel.id == workout_exercise_id)
+        )
+
+    async def reorder(self, workout_id: int, workout_exercise_ids: list[int]) -> None:
+        positions = {item: position for position, item in enumerate(workout_exercise_ids)}
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(
+                WorkoutExerciseModel.workout_id == workout_id,
+                WorkoutExerciseModel.id.in_(positions),
+            )
+            .values(position=case(positions, value=WorkoutExerciseModel.id))
+        )
+
+    async def set_exercise_rest(self, workout_exercise_id: int, seconds: int) -> None:
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(WorkoutExerciseModel.id == workout_exercise_id)
+            .values(rest_seconds=seconds)
+        )
+
+    async def add_set(
+        self, workout_exercise_id: int, values: SetValues, client_key: str, done_at: datetime
+    ) -> None:
+        last = await self._session.scalar(
+            select(func.max(SetModel.position)).where(
+                SetModel.workout_exercise_id == workout_exercise_id
+            )
+        )
+        self._session.add(
+            SetModel(
+                workout_exercise_id=workout_exercise_id,
+                position=0 if last is None else last + 1,
+                type=values.type,
+                weight=values.weight,
+                reps=values.reps,
+                reps_in_reserve=values.reps_in_reserve,
+                note=values.note,
+                client_key=client_key,
+                done_at=done_at,
+            )
+        )
+        await self._session.flush()
+
+    async def update_set(self, set_id: int, values: SetValues) -> None:
+        await self._session.execute(
+            update(SetModel)
+            .where(SetModel.id == set_id)
+            .values(
+                type=values.type,
+                weight=values.weight,
+                reps=values.reps,
+                reps_in_reserve=values.reps_in_reserve,
+                note=values.note,
+            )
+        )
+
+    async def delete_set(self, set_id: int) -> None:
+        await self._session.execute(delete(SetModel).where(SetModel.id == set_id))
+
+    async def set_rest(self, workout_id: int, rest: RestEntity | None) -> None:
+        await self._session.execute(
+            update(WorkoutModel)
+            .where(WorkoutModel.id == workout_id)
+            .values(
+                rest_ends_at=rest and rest.ends_at,
+                rest_seconds=rest and rest.seconds,
+                rest_workout_exercise_id=rest and rest.workout_exercise_id,
+            )
+        )

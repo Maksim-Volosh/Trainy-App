@@ -1,0 +1,114 @@
+from dataclasses import replace
+from datetime import datetime, timedelta
+
+from app.application.services.workout_view import RestRules
+from app.application.use_cases.change_workout import find_item
+from app.domain.entities.workout import (
+    RestEntity,
+    SetType,
+    SetValues,
+    WorkoutEntity,
+)
+from app.domain.exceptions import ExerciseNotFoundError, WorkoutNotFoundError
+from app.domain.interfaces.exercise_repository import IExerciseRepository
+from app.domain.interfaces.preferences_repository import IPreferencesRepository
+from app.domain.interfaces.rest_message_repository import IRestMessageRepository
+from app.domain.interfaces.unit_of_work import IUnitOfWork
+from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
+from app.domain.interfaces.workout_repository import IWorkoutRepository
+
+
+def _normalized(values: SetValues) -> SetValues:
+    # A set to failure has nothing left by definition.
+    if values.type == SetType.FAILURE:
+        return replace(values, reps_in_reserve=0)
+    return values
+
+
+class LogSets:
+    def __init__(
+        self,
+        log: IWorkoutLogRepository,
+        locks: IWorkoutRepository,
+        exercises: IExerciseRepository,
+        preferences: IPreferencesRepository,
+        messages: IRestMessageRepository,
+        rest_rules: RestRules,
+        uow: IUnitOfWork,
+    ) -> None:
+        self._log = log
+        self._locks = locks
+        self._exercises = exercises
+        self._preferences = preferences
+        self._messages = messages
+        self._rest_rules = rest_rules
+        self._uow = uow
+
+    async def _workout(self, user_id: int, workout_id: int) -> WorkoutEntity:
+        await self._locks.lock_user(user_id)
+        workout = await self._log.get(workout_id, user_id)
+        if workout is None:
+            raise WorkoutNotFoundError
+        return workout
+
+    async def add(
+        self,
+        user_id: int,
+        workout_id: int,
+        workout_exercise_id: int,
+        values: SetValues,
+        client_key: str,
+        start_rest: bool,
+        now: datetime,
+    ) -> None:
+        workout = await self._workout(user_id, workout_id)
+        item = find_item(workout, workout_exercise_id)
+        if any(s.client_key == client_key for s in item.sets):
+            return  # a repeated request
+        await self._log.add_set(item.id, _normalized(values), client_key, now)
+        if workout.is_active:
+            await self._messages.clear(user_id)
+            rest = None
+            if start_rest:
+                settings = await self._preferences.get_settings(user_id)
+                exercise = await self._exercises.get_visible(item.exercise_id, user_id)
+                if exercise is None:
+                    raise ExerciseNotFoundError
+                if values.type == SetType.WARMUP:
+                    seconds = self._rest_rules.warmup(settings)
+                else:
+                    chosen = item.plan.rest_seconds if item.plan else None
+                    seconds = self._rest_rules.working(chosen, exercise.is_compound, settings)
+                if seconds > 0:
+                    rest = RestEntity(now + timedelta(seconds=seconds), seconds, item.id)
+                    if settings.bot_messages:
+                        await self._messages.schedule(
+                            user_id, exercise.name, len(item.sets) + 2, rest.ends_at
+                        )
+            await self._log.set_rest(workout.id, rest)
+        await self._uow.commit()
+
+    async def update(self, user_id: int, workout_id: int, set_id: int, values: SetValues) -> None:
+        workout = await self._workout(user_id, workout_id)
+        self._require_set(workout, set_id)
+        await self._log.update_set(set_id, _normalized(values))
+        await self._messages.request_deletion(user_id)
+        await self._uow.commit()
+
+    async def delete(self, user_id: int, workout_id: int, set_id: int) -> bool:
+        """Return False when the finished workout had nothing else and was dropped."""
+        workout = await self._workout(user_id, workout_id)
+        self._require_set(workout, set_id)
+        await self._log.delete_set(set_id)
+        total = sum(len(item.sets) for item in workout.exercises)
+        keep = workout.is_active or total > 1
+        if not keep:
+            await self._log.delete(workout.id)
+        await self._messages.request_deletion(user_id)
+        await self._uow.commit()
+        return keep
+
+    @staticmethod
+    def _require_set(workout: WorkoutEntity, set_id: int) -> None:
+        if not any(s.id == set_id for item in workout.exercises for s in item.sets):
+            raise WorkoutNotFoundError

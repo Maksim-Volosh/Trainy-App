@@ -4,21 +4,31 @@ from contextlib import asynccontextmanager
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.application.services.init_data import InitDataVerifier
+from app.application.services.workout_planner import WorkoutPlanner
+from app.application.services.workout_view import RestRules, WorkoutViewBuilder
 from app.application.use_cases.apply_import import ApplyImport
 from app.application.use_cases.authenticate_user import AuthenticateUser
+from app.application.use_cases.change_workout import ChangeWorkout
+from app.application.use_cases.control_rest import ControlRest
 from app.application.use_cases.create_exercise import CreateExercise
 from app.application.use_cases.delete_exercise import DeleteExercise
+from app.application.use_cases.deliver_rest_messages import DeliverRestMessages
+from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_exercise import GetExercise
+from app.application.use_cases.log_sets import LogSets
 from app.application.use_cases.manage_programs import ManagePrograms
 from app.application.use_cases.preview_import import PreviewImport
+from app.application.use_cases.read_workout import ReadWorkout
 from app.application.use_cases.register_user import RegisterUser
 from app.application.use_cases.save_exercise_settings import SaveExerciseSettings
 from app.application.use_cases.save_program import SaveProgram
 from app.application.use_cases.search_exercises import SearchExercises
+from app.application.use_cases.start_workout import StartWorkout
 from app.application.use_cases.suggest_exercise import SuggestExercise
 from app.application.use_cases.update_exercise import UpdateExercise
 from app.application.use_cases.upload_import import UploadImport
 from app.core.config import Settings
+from app.domain.interfaces.messenger import IMessenger
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.engine.config import EngineConfig
 from app.infrastructure.db import UnitOfWork
@@ -27,9 +37,12 @@ from app.infrastructure.repositories.exercise_settings_repository import (
     ExerciseSettingsRepository,
 )
 from app.infrastructure.repositories.import_repository import ImportRepository
+from app.infrastructure.repositories.preferences_repository import PreferencesRepository
 from app.infrastructure.repositories.program_repository import ProgramRepository
+from app.infrastructure.repositories.rest_message_repository import RestMessageRepository
 from app.infrastructure.repositories.suggestion_repository import SuggestionRepository
 from app.infrastructure.repositories.user_repository import UserRepository
+from app.infrastructure.repositories.workout_log_repository import WorkoutLogRepository
 from app.infrastructure.repositories.workout_repository import WorkoutRepository
 
 
@@ -91,6 +104,7 @@ class RequestContainer:
             ExerciseSettingsRepository(self._session),
             WorkoutRepository(self._session),
             self.suggest_exercise(),
+            PreferencesRepository(self._session),
             self._settings.exercise_history_limit,
         )
 
@@ -111,6 +125,91 @@ class RequestContainer:
             ProgramRepository(self._session),
             UnitOfWork(self._session),
             self._settings.engine,
+        )
+
+    def rest_rules(self) -> RestRules:
+        return RestRules(self.exercise_defaults(), self._settings.rest_warmup_seconds)
+
+    def workout_views(self) -> WorkoutViewBuilder:
+        return WorkoutViewBuilder(
+            self._exercises(),
+            ExerciseSettingsRepository(self._session),
+            PreferencesRepository(self._session),
+            self.suggest_exercise(),
+            self.rest_rules(),
+            self._settings.engine,
+        )
+
+    def workout_planner(self) -> WorkoutPlanner:
+        return WorkoutPlanner(
+            WorkoutLogRepository(self._session),
+            ProgramRepository(self._session),
+            ExerciseSettingsRepository(self._session),
+            self._settings.engine,
+        )
+
+    def finish_workout(self) -> FinishWorkout:
+        return FinishWorkout(
+            WorkoutLogRepository(self._session),
+            WorkoutRepository(self._session),
+            RestMessageRepository(self._session),
+            SuggestionRepository(self._session),
+            self.workout_views(),
+            UnitOfWork(self._session),
+            self._settings.auto_finish_hours,
+        )
+
+    def read_workout(self) -> ReadWorkout:
+        return ReadWorkout(
+            WorkoutLogRepository(self._session), self.workout_views(), self.finish_workout()
+        )
+
+    def start_workout(self) -> StartWorkout:
+        return StartWorkout(
+            WorkoutLogRepository(self._session),
+            WorkoutRepository(self._session),
+            ProgramRepository(self._session),
+            self.workout_planner(),
+            self.finish_workout(),
+            UnitOfWork(self._session),
+        )
+
+    def change_workout(self) -> ChangeWorkout:
+        return ChangeWorkout(
+            WorkoutLogRepository(self._session),
+            WorkoutRepository(self._session),
+            self._exercises(),
+            RestMessageRepository(self._session),
+            self.workout_planner(),
+            UnitOfWork(self._session),
+        )
+
+    def log_sets(self) -> LogSets:
+        return LogSets(
+            WorkoutLogRepository(self._session),
+            WorkoutRepository(self._session),
+            self._exercises(),
+            PreferencesRepository(self._session),
+            RestMessageRepository(self._session),
+            self.rest_rules(),
+            UnitOfWork(self._session),
+        )
+
+    def control_rest(self) -> ControlRest:
+        return ControlRest(
+            WorkoutLogRepository(self._session),
+            WorkoutRepository(self._session),
+            ExerciseSettingsRepository(self._session),
+            RestMessageRepository(self._session),
+            UnitOfWork(self._session),
+        )
+
+    def deliver_rest_messages(self, messenger: IMessenger) -> DeliverRestMessages:
+        return DeliverRestMessages(
+            RestMessageRepository(self._session),
+            messenger,
+            UnitOfWork(self._session),
+            self._settings.rest_message_ttl_seconds,
         )
 
     def create_exercise(self) -> CreateExercise:

@@ -15,9 +15,9 @@ from app.domain.entities.exercise import (
     NewExerciseEntity,
     WeightType,
 )
-from app.domain.entities.workout import SetType
+from app.domain.entities.workout import HistoryEntry, SetType
 from app.domain.services.exercise_defaults import ExerciseDefaults
-from app.engine.types import Code, Flag, Rule, Scheme
+from app.engine.types import Code, Flag, Reason, Rule, Scheme
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
@@ -52,6 +52,7 @@ class SetData(BaseModel):
     type: SetType
     weight: float
     reps: int
+    reps_in_reserve: int | None
     note: str | None
 
 
@@ -158,21 +159,37 @@ def map_card_to_response(
             weight_type=overrides.weight_type,
             note=overrides.note,
         ),
-        history=[
-            HistoryData(
-                performed_on=entry.performed_on,
-                sets=[
-                    SetData(type=s.type, weight=float(s.weight), reps=s.reps, note=s.note)
-                    for s in entry.sets
-                ],
-            )
-            for entry in history
-        ],
-        suggestion=_map_suggestion_to_data(card.suggestion),
+        history=[map_history_to_data(entry) for entry in history],
+        suggestion=map_suggestion_to_data(card.suggestion),
     )
 
 
-def _map_suggestion_to_data(suggestion: ExerciseSuggestion) -> SuggestionData:
+def map_history_to_data(entry: HistoryEntry) -> HistoryData:
+    return HistoryData(
+        performed_on=entry.performed_on,
+        sets=[
+            SetData(
+                type=s.type,
+                weight=float(s.weight),
+                reps=s.reps,
+                reps_in_reserve=s.reps_in_reserve,
+                note=s.note,
+            )
+            for s in entry.sets
+        ],
+    )
+
+
+def map_reason_to_data(reason: Reason) -> ReasonData:
+    return ReasonData(
+        rule=reason.rule,
+        code=reason.code,
+        weight=None if reason.weight is None else float(reason.weight),
+        params=reason.params,
+    )
+
+
+def map_suggestion_to_data(suggestion: ExerciseSuggestion) -> SuggestionData:
     decision = suggestion.decision
     return SuggestionData(
         weight=None if decision.weight is None else float(decision.weight),
@@ -184,15 +201,7 @@ def _map_suggestion_to_data(suggestion: ExerciseSuggestion) -> SuggestionData:
         sets=decision.sets,
         scheme=decision.scheme,
         lead_ins=[LeadInData(weight=float(s.weight), reps=s.reps) for s in decision.lead_ins],
-        reasons=[
-            ReasonData(
-                rule=r.rule,
-                code=r.code,
-                weight=None if r.weight is None else float(r.weight),
-                params=r.params,
-            )
-            for r in decision.reasons
-        ],
+        reasons=[map_reason_to_data(r) for r in decision.reasons],
         flags=list(decision.flags),
     )
 

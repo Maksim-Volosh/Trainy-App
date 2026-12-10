@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 
 from app.domain.entities.program import (
+    DayEntity,
     DayExerciseEntity,
     ProgramDraft,
     ProgramEntity,
@@ -32,6 +33,9 @@ class IProgramRepository(ABC):
     @abstractmethod
     async def find_plan(self, user_id: int, exercise_id: int) -> DayExerciseEntity | None:
         """How the active program wants the exercise done, if it has it."""
+
+    @abstractmethod
+    async def get_day(self, day_id: int, user_id: int) -> DayEntity | None: ...
 
     @abstractmethod
     async def uses_exercise(self, user_id: int, exercise_id: int) -> bool: ...

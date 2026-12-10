@@ -1,7 +1,9 @@
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from enum import StrEnum
+
+from app.engine.types import BreakReason, Scheme
 
 
 class WorkoutSource(StrEnum):
@@ -42,3 +44,115 @@ class HistoryEntry:
 
     performed_on: date
     sets: tuple[SetEntity, ...]
+
+
+class ReplaceReason(StrEnum):
+    BUSY = "busy"
+    MISSING = "missing"
+    DISCOMFORT = "discomfort"
+    PREFERENCE = "preference"
+
+
+class FeltEasier(StrEnum):
+    YES = "yes"
+    NO = "no"
+    AS_USUAL = "as_usual"
+
+
+@dataclass(frozen=True)
+class PlanEntity:
+    """What a workout aims at for one exercise; None in rest means the default."""
+
+    scheme: Scheme
+    sets: int
+    reps_low: int
+    reps_high: int
+    rest_seconds: int | None
+
+
+@dataclass(frozen=True)
+class SetValues:
+    type: SetType
+    weight: Decimal
+    reps: int
+    reps_in_reserve: int | None
+    note: str | None
+
+
+@dataclass(frozen=True)
+class LoggedSetEntity:
+    id: int
+    values: SetValues
+    done_at: datetime | None  # None for imported sets
+    client_key: str | None
+
+
+@dataclass(frozen=True)
+class WorkoutExerciseEntity:
+    id: int
+    exercise_id: int
+    plan: PlanEntity | None  # None for imported workouts
+    replaced_exercise_id: int | None
+    replace_reason: ReplaceReason | None
+    sets: tuple[LoggedSetEntity, ...]
+
+
+@dataclass(frozen=True)
+class RestEntity:
+    """The rest running after the last set."""
+
+    ends_at: datetime
+    seconds: int
+    workout_exercise_id: int
+
+
+@dataclass(frozen=True)
+class WorkoutEntity:
+    id: int
+    user_id: int
+    performed_on: date
+    source: WorkoutSource
+    started_at: datetime | None
+    finished_at: datetime | None
+    program_day_id: int | None
+    day_name: str | None
+    feeling: int | None
+    felt_easier: FeltEasier | None
+    note: str | None
+    break_reason: BreakReason | None
+    rest: RestEntity | None
+    exercises: tuple[WorkoutExerciseEntity, ...]
+
+    @property
+    def is_active(self) -> bool:
+        return self.finished_at is None and self.source != WorkoutSource.IMPORT
+
+
+@dataclass(frozen=True)
+class NewWorkoutExerciseEntity:
+    exercise_id: int
+    plan: PlanEntity
+    replaced_exercise_id: int | None = None
+    replace_reason: ReplaceReason | None = None
+
+
+@dataclass(frozen=True)
+class NewWorkoutEntity:
+    user_id: int
+    performed_on: date
+    source: WorkoutSource
+    started_at: datetime
+    program_day_id: int | None
+    day_name: str | None
+    break_reason: BreakReason | None
+    exercises: tuple[NewWorkoutExerciseEntity, ...]
+
+
+@dataclass(frozen=True)
+class WorkoutDetails:
+    """What the user can change about a workout itself."""
+
+    feeling: int | None
+    felt_easier: FeltEasier | None
+    note: str | None
+    break_reason: BreakReason | None
