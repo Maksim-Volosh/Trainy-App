@@ -1306,13 +1306,9 @@ button.icon {
   flex-direction: column;
   gap: var(--s2);
   padding: var(--s3) var(--s4);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--line);
   border-radius: var(--r2);
-  background: var(--accent-soft);
-}
-
-.left strong {
-  color: var(--accent);
+  background: var(--surface);
 }
 
 .left ul {
@@ -1325,12 +1321,9 @@ button.icon {
 }
 
 .left li {
-  display: flex;
-  gap: var(--s2);
-  align-items: baseline;
   padding: var(--s1) var(--s3);
   border-radius: var(--r1);
-  background: var(--surface);
+  background: var(--raised);
   font-weight: 600;
 }
 

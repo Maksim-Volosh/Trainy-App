@@ -624,7 +624,6 @@ export const ru = {
   'workout.allDone': 'Все подходы сделаны.',
   'workout.next': 'Следующее упражнение ›',
   'workout.retry': 'Повторить',
-  'workout.uncheck': 'Снять отметку',
   'workout.left': 'Осталось подходов: {count}',
   'workout.dropRow': 'Убрать подход',
   'workout.listHint': 'Зажми упражнение и перетащи, чтобы поменять порядок.',

@@ -272,28 +272,26 @@ const rowTexts = () => [...document.querySelectorAll('.left li')].map((row) => r
 test('names the sets that come after the current one', async () => {
   await renderScreen();
   expect(screen.getByText('Осталось подходов: 1')).toBeTruthy();
-  expect(rowTexts()).toEqual(['240 кг × 9']);
+  expect(rowTexts()).toEqual(['40 кг × 9']);
 });
 
-test('takes the record back and keeps the set with its numbers', async () => {
-  workout.exercises[0].sets = [
-    { id: 31, type: 'work', weight: 37.5, reps: 9, reps_in_reserve: 2, note: null, record: null },
-  ] as Workout['exercises'][0]['sets'];
-  workout.exercises[0].planned = workout.exercises[0].planned.slice(1);
+test('brings a deleted set back among those to do', async () => {
   await renderScreen();
+  fireEvent.click(screen.getByText('+ Подход'));
+  workout.exercises[0].sets = [];
+  fireEvent.click(screen.getByLabelText('Записать подход 1'));
+  expect(await screen.findByText('Осталось подходов: 1')).toBeTruthy();
   vi.stubGlobal('fetch', () => {
     workout.exercises[0].sets = [];
     workout.exercises[0].planned = WORKOUT.exercises[0].planned;
     return Promise.resolve(new Response(JSON.stringify(workout)));
   });
 
-  fireEvent.click(screen.getByText('37,5 кг × 9'));
-  fireEvent.click(screen.getByText('Снять отметку'));
+  fireEvent.click(screen.getByText('40 кг × 10', { selector: '.sets *' }));
+  fireEvent.click(screen.getByText('Удалить подход'));
 
-  expect(await screen.findByLabelText('Записать подход 1')).toBeTruthy();
-  expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('37,5');
-  expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('9');
-  expect(rowTexts()).toHaveLength(1);
+  expect(await screen.findByText('Осталось подходов: 2')).toBeTruthy();
+  expect(screen.getByLabelText('Записать подход 1')).toBeTruthy();
 });
 
 test('folds the set being filled in while a recorded one is corrected', async () => {

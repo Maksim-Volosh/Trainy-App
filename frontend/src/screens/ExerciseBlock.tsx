@@ -103,8 +103,7 @@ function DoneSet(props: {
   open: boolean;
   onOpen: () => void;
   onClose: () => void;
-  /** Only inside a running workout; gets the numbers as the form has them. */
-  onUncheck?: (values: SetValues) => void;
+  onDelete: () => void;
 }) {
   const { set, number, actions } = props;
   const [fields, setFields] = useState<Fields>();
@@ -155,18 +154,8 @@ function DoneSet(props: {
           <button type="button" className="secondary" onClick={props.onClose}>
             {t('workout.cancel')}
           </button>
-          {props.onUncheck && (
-            <button
-              type="button"
-              className="secondary"
-              disabled={!edited}
-              onClick={() => props.onUncheck!({ ...values, ...edited, reps_in_reserve: reserve })}
-            >
-              {t('workout.uncheck')}
-            </button>
-          )}
         </div>
-        <button type="button" className="link danger" onClick={() => void actions.remove(set.id)}>
+        <button type="button" className="link danger" onClick={props.onDelete}>
           {t('workout.deleteSet')}
         </button>
       </li>
@@ -496,20 +485,14 @@ export function ExerciseBlock(props: Props) {
     );
   };
 
-  /** The record is taken back, the set stays in the list with its numbers. */
-  const uncheck = async (set: LoggedSet, values: SetValues) => {
+  /** A deleted set is to do again, with what the advice says for it. */
+  const deleteDone = async (set: LoggedSet) => {
     if (!(await actions.remove(set.id))) return;
     // The rest that this record started is no longer running.
     if (set.id === sorted.at(-1)?.id) actions.skipRest();
-    const id = crypto.randomUUID();
-    sets.edit(id, {
-      type: values.type,
-      weight: toFieldText(values.weight),
-      reps: `${values.reps}`,
-      reserve: values.reps_in_reserve,
-    });
-    sets.arrange([id, ...ids]);
-    setEditing(null);
+    // While the plan's order stands, the server brings the row back by itself.
+    const counted = set.type === 'work' || set.type === 'failure';
+    if (active && counted && sets.queue !== null) sets.arrange([...ids, crypto.randomUUID()]);
   };
 
   const removeExercise = async () => {
@@ -563,7 +546,7 @@ export function ExerciseBlock(props: Props) {
             open={editing === set.id}
             onOpen={() => setEditing(set.id)}
             onClose={() => setEditing(null)}
-            onUncheck={active ? (values) => void uncheck(set, values) : undefined}
+            onDelete={() => void deleteDone(set)}
           />
         ))}
         {waiting.map((entry, position) => (
@@ -637,12 +620,10 @@ export function ExerciseBlock(props: Props) {
         <section className="left">
           <strong>{t('workout.left', { count: `${left.length}` })}</strong>
           <ul>
-            {left.map((row, index) => {
-              const number = recorded + rows.length - left.length + index + 1;
+            {left.map((row) => {
               const weight = parseNumber(row.fields.weight);
               return (
                 <li key={row.id}>
-                  <small>{typeMark(row.fields.type, number)}</small>
                   {weight === null ? '?' : formatWeight(weight)} × {row.fields.reps}
                 </li>
               );
