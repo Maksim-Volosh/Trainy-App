@@ -1,0 +1,222 @@
+import { useCallback, useState } from 'react';
+
+import {
+  exportData,
+  getProfile,
+  getSettings,
+  saveProfile,
+  saveSettings,
+  type Muscle,
+  type Profile,
+  type Settings,
+  type SettingsData,
+} from '../api/client';
+import { LoadError, Skeleton } from '../components';
+import { parseNumber } from '../format';
+import { options, t, type TranslationKey } from '../i18n';
+import { useLoad } from '../useLoad';
+import { ProfileForm, type ProfileField } from './ProfileForm';
+
+export const APP_VERSION = '1.0';
+
+const FIELDS: ProfileField[] = [
+  'experience',
+  'goal',
+  'days_per_week',
+  'minutes',
+  'sex',
+  'birth_year',
+  'height_cm',
+  'body_weight',
+];
+const SWITCHES = [
+  ['reserve', 'profile.reserve', 'profile.reserveHint'],
+  ['breaks', 'profile.breaks', 'profile.breaksHint'],
+  ['adjust', 'profile.adjust', 'profile.adjustHint'],
+  ['plateau', 'profile.plateau', 'profile.plateauHint'],
+  ['muscle_counter', 'profile.counter', 'profile.counterHint'],
+] as const;
+const RESTS = [
+  ['rest_compound_seconds', 'default_rest_compound', 'profile.restCompound'],
+  ['rest_isolation_seconds', 'default_rest_isolation', 'profile.restIsolation'],
+  ['rest_warmup_seconds', 'default_rest_warmup', 'profile.restWarmup'],
+] as const;
+
+function Check(props: {
+  label: TranslationKey;
+  hint?: TranslationKey;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label className="check">
+      <input
+        type="checkbox"
+        checked={props.checked}
+        onChange={(event) => props.onChange(event.target.checked)}
+      />
+      <span>
+        {t(props.label)}
+        {props.hint && <small>{t(props.hint)}</small>}
+      </span>
+    </label>
+  );
+}
+
+function SettingsSections({ initial }: { initial: Settings }) {
+  const [settings, setSettings] = useState(initial);
+  const [failed, setFailed] = useState(false);
+
+  // Every change is saved at once; the server gets the whole object.
+  const change = (part: Partial<SettingsData>) => {
+    const next = { ...settings, ...part };
+    setSettings(next);
+    saveSettings(next).then(
+      () => setFailed(false),
+      () => setFailed(true),
+    );
+  };
+  const number = (value: string, limit: number) => {
+    const parsed = parseNumber(value);
+    return parsed === null ? null : Math.min(limit, Math.max(0, Math.round(parsed)));
+  };
+
+  return (
+    <>
+      {failed && <p className="error">{t('notSaved')}</p>}
+      <section className="card">
+        <h2>{t('profile.timer')}</h2>
+        <Check
+          label="profile.vibration"
+          checked={settings.vibration}
+          onChange={(vibration) => change({ vibration })}
+        />
+        <Check
+          label="profile.botMessages"
+          checked={settings.bot_messages}
+          onChange={(bot_messages) => change({ bot_messages })}
+        />
+        {RESTS.map(([key, fallback, label]) => (
+          <label key={key}>
+            {t(label)}
+            <input
+              inputMode="numeric"
+              defaultValue={settings[key] ?? ''}
+              placeholder={`${settings[fallback]}`}
+              onBlur={(event) => change({ [key]: number(event.target.value, 900) })}
+            />
+          </label>
+        ))}
+      </section>
+
+      <section className="card">
+        <h2>{t('profile.addons')}</h2>
+        {SWITCHES.map(([key, label, hint]) => (
+          <Check
+            key={key}
+            label={label}
+            hint={hint}
+            checked={settings[key]}
+            onChange={(value) => change({ [key]: value })}
+          />
+        ))}
+      </section>
+
+      <details className="card">
+        <summary>{t('profile.targets')}</summary>
+        <p className="hint">{t('profile.targetsHint')}</p>
+        {options<Muscle>('muscle').map((muscle) => (
+          <label key={muscle} className="target">
+            {t(`muscle.${muscle}`)}
+            <input
+              inputMode="numeric"
+              defaultValue={settings.muscle_targets[muscle] ?? ''}
+              onBlur={(event) => {
+                const value = number(event.target.value, 60);
+                const targets = { ...settings.muscle_targets };
+                if (value) targets[muscle] = value;
+                else delete targets[muscle];
+                change({ muscle_targets: targets });
+              }}
+            />
+          </label>
+        ))}
+      </details>
+    </>
+  );
+}
+
+function Questionnaire({ initial }: { initial: Profile }) {
+  const [profile, setProfile] = useState(initial);
+  const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle');
+
+  const save = () =>
+    saveProfile({ ...profile, onboarded: true }).then(
+      () => setStatus('saved'),
+      () => setStatus('failed'),
+    );
+
+  return (
+    <details className="card">
+      <summary>{t('profile.form')}</summary>
+      <ProfileForm
+        profile={profile}
+        fields={FIELDS}
+        onChange={(change) => {
+          setStatus('idle');
+          setProfile((current) => ({ ...current, ...change }));
+        }}
+      />
+      {status === 'failed' && <p className="error">{t('notSaved')}</p>}
+      <button type="button" onClick={() => void save()}>
+        {t(status === 'saved' ? 'saved' : 'save')}
+      </button>
+    </details>
+  );
+}
+
+export function ProfileScreen({ onImport }: { onImport: () => void }) {
+  const settings = useLoad(useCallback(() => getSettings(), []));
+  const profile = useLoad(useCallback(() => getProfile(), []));
+  const [exported, setExported] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+
+  if (settings.error !== undefined) return <LoadError onRetry={settings.reload} />;
+  if (profile.error !== undefined) return <LoadError onRetry={profile.reload} />;
+  if (!settings.data || !profile.data) return <Skeleton />;
+
+  const send = () => {
+    setExported('sending');
+    exportData().then(
+      () => setExported('sent'),
+      () => setExported('failed'),
+    );
+  };
+
+  return (
+    <>
+      <h1>{t('profile.title')}</h1>
+      <Questionnaire initial={profile.data} />
+      <SettingsSections initial={settings.data} />
+      <section className="card">
+        <h2>{t('profile.data')}</h2>
+        <button type="button" className="secondary" onClick={onImport}>
+          {t('import.open')}
+        </button>
+        <button
+          type="button"
+          className="secondary"
+          disabled={exported === 'sending'}
+          onClick={send}
+        >
+          {t('profile.export')}
+        </button>
+        {exported === 'sent' && <p>{t('profile.exported')}</p>}
+        {exported === 'failed' && <p className="error">{t('workout.failed')}</p>}
+      </section>
+      <section className="card">
+        <h2>{t('profile.about')}</h2>
+        <p className="hint">{t('profile.aboutText', { version: APP_VERSION })}</p>
+      </section>
+    </>
+  );
+}

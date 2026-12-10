@@ -1,0 +1,90 @@
+import { useEffect, useRef, useState } from 'react';
+
+import { adjustRest, restSeen, skipRest, type Workout } from '../api/client';
+import { formatClock } from '../format';
+import { t } from '../i18n';
+import { haptic } from '../telegram';
+import { restLeft } from './rest';
+import { useNow } from './useNow';
+
+/** After this long the bot has removed its message and the bar is not news. */
+const OVER_SHOWN_SECONDS = 600;
+/** The bot needs a moment to send the message before it can be removed. */
+const SEND_DELAY_SECONDS = 2;
+
+interface Props {
+  rest: NonNullable<Workout['rest']>;
+  clockOffsetMs: number;
+  vibration: boolean;
+  onChanged: () => void;
+}
+
+export function RestBar({ rest, clockOffsetMs, vibration, onChanged }: Props) {
+  const now = useNow(250);
+  const left = restLeft(rest.ends_at, clockOffsetMs, now);
+  const [closed, setClosed] = useState<string>();
+  const buzzed = useRef<string>(undefined);
+  const wasRunning = useRef(false);
+
+  useEffect(() => {
+    if (left > 0) {
+      wasRunning.current = true;
+      return;
+    }
+    // Vibrate once, and only for a countdown that ended on this screen.
+    if (wasRunning.current && buzzed.current !== rest.ends_at && vibration) haptic('success');
+    buzzed.current = rest.ends_at;
+    wasRunning.current = false;
+  }, [left, rest.ends_at, vibration]);
+
+  // Any touch or scroll after the end means the message of the bot was noticed.
+  const over = left <= -SEND_DELAY_SECONDS;
+  useEffect(() => {
+    if (!over) return;
+    const seen = () => {
+      stop();
+      restSeen().catch(() => undefined);
+    };
+    const stop = () => {
+      window.removeEventListener('pointerdown', seen);
+      window.removeEventListener('scroll', seen);
+    };
+    window.addEventListener('pointerdown', seen);
+    window.addEventListener('scroll', seen);
+    return stop;
+  }, [over, rest.ends_at]);
+
+  if (left <= -OVER_SHOWN_SECONDS || closed === rest.ends_at) return null;
+
+  const change = (action: Promise<void>) => void action.then(onChanged, onChanged);
+
+  return (
+    <aside className={left > 0 ? 'restbar' : 'restbar over'} aria-label={t('rest.title')}>
+      {left > 0 ? (
+        <>
+          <div
+            className="restbar-fill"
+            style={{ width: `${Math.min(100, (left / rest.seconds) * 100)}%` }}
+          />
+          <button type="button" onClick={() => change(adjustRest(-15))}>
+            {t('rest.minus')}
+          </button>
+          <strong role="timer">{formatClock(left)}</strong>
+          <button type="button" onClick={() => change(adjustRest(15))}>
+            {t('rest.plus')}
+          </button>
+          <button type="button" onClick={() => change(skipRest())}>
+            {t('rest.skip')}
+          </button>
+        </>
+      ) : (
+        <>
+          <strong>{t('rest.over')}</strong>
+          <button type="button" onClick={() => setClosed(rest.ends_at)}>
+            {t('rest.close')}
+          </button>
+        </>
+      )}
+    </aside>
+  );
+}

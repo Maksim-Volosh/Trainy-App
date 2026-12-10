@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { ApiError, getMe, type User } from './api/client';
+import { ApiError, getMe, getProfile, type Profile, type User } from './api/client';
 import { Home } from './Home';
 import { t } from './i18n';
+import { Onboarding } from './screens/Onboarding';
 
 type State =
   | { kind: 'loading' }
@@ -15,6 +16,31 @@ function toState(error: unknown): State {
   if (error instanceof ApiError && error.status === 403) return { kind: 'soon' };
   if (error instanceof ApiError && error.status === 401) return { kind: 'outside' };
   return { kind: 'error' };
+}
+
+/** The first run goes through the questionnaire; it never blocks the app. */
+function Start({ user }: { user: User }) {
+  const [profile, setProfile] = useState<Profile | null>();
+  const [newProgram, setNewProgram] = useState(false);
+
+  useEffect(() => {
+    getProfile().then(
+      (data) => setProfile(data.onboarded === false ? data : null),
+      () => setProfile(null),
+    );
+  }, []);
+
+  if (profile === undefined) return null;
+  if (profile === null) return <Home user={user} newProgram={newProgram} />;
+  return (
+    <Onboarding
+      profile={profile}
+      onDone={(create) => {
+        setNewProgram(create);
+        setProfile(null);
+      }}
+    />
+  );
 }
 
 export function App() {
@@ -42,7 +68,7 @@ export function App() {
         </main>
       );
     case 'ready':
-      return <Home user={state.user} />;
+      return <Start user={state.user} />;
     case 'soon':
       return (
         <main className="screen">

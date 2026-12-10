@@ -3,9 +3,19 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { App } from './App';
+import { TODAY } from './testData';
 
-function respond(status: number, body: object = {}) {
-  const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status }));
+function respond(status: number, body: object = {}, onboarded = true) {
+  const answer = (url: string) => {
+    if (status === 200 && url === '/api/profile') return { onboarded, exercises_with_history: 0 };
+    if (url.startsWith('/api/today')) return TODAY;
+    if (url === '/api/workouts/current') return null;
+    return body;
+  };
+  const fetch = vi.fn((url: string, init: RequestInit) => {
+    if (init.method !== 'GET') return Promise.resolve(new Response(null, { status: 204 }));
+    return Promise.resolve(new Response(JSON.stringify(answer(url)), { status }));
+  });
   vi.stubGlobal('fetch', fetch);
   return fetch;
 }
@@ -44,4 +54,23 @@ test('lets the user retry after a server error', async () => {
   respond(200, { first_name: 'Макс' });
   fireEvent.click(retry);
   expect(await screen.findByText('Привет, Макс')).toBeTruthy();
+});
+
+test('walks a new user through the questionnaire, any step of which can be skipped', async () => {
+  const fetch = respond(200, { first_name: 'Макс' }, false);
+  render(<App />);
+  fireEvent.click(await screen.findByText('Начать'));
+  fireEvent.change(screen.getByLabelText('Опыт'), { target: { value: 'one_to_three' } });
+  fireEvent.click(screen.getByText('Дальше'));
+  for (let step = 0; step < 3; step += 1) fireEvent.click(screen.getByText('Пропустить'));
+  fireEvent.click(screen.getByText('Нет, начну с нуля'));
+  fireEvent.click(screen.getByText('Пока без программы'));
+  fireEvent.click(screen.getByText('Перейти в Trainy'));
+
+  expect(await screen.findByText('Привет, Макс')).toBeTruthy();
+  const saved = fetch.mock.calls.find(([, init]) => init.method === 'PUT')!;
+  expect(JSON.parse(saved[1].body as string)).toMatchObject({
+    experience: 'one_to_three',
+    onboarded: true,
+  });
 });

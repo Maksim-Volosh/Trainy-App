@@ -22,6 +22,24 @@ export type Scheme = Schemas['Scheme'];
 export type ImportPreview = Schemas['ImportPreviewResponse'];
 export type ImportReport = Schemas['ImportReportResponse'];
 export type ImportChoice = Schemas['ChoiceData'];
+export type Today = Schemas['TodayResponse'];
+export type TodayDay = Schemas['TodayDayData'];
+export type MuscleVolume = Schemas['MuscleData'];
+export type Workout = Schemas['WorkoutResponse'];
+export type WorkoutExercise = Schemas['WorkoutExerciseData'];
+export type LoggedSet = Schemas['LoggedSetData'];
+export type SetValues = Schemas['SetValuesData'];
+export type NewSet = Schemas['NewSetRequest'];
+export type SetType = Schemas['SetType'];
+export type WorkoutDetails = Schemas['WorkoutDetailsRequest'];
+export type BreakReason = Schemas['BreakReason'];
+export type ReplaceReason = Schemas['ReplaceReason'];
+export type Replacement = Schemas['ReplacementData'];
+export type HistoryItem = Schemas['HistoryItemData'];
+export type Settings = Schemas['SettingsResponse'];
+export type SettingsData = Schemas['SettingsData'];
+export type Profile = Schemas['ProfileResponse'];
+export type ProfileData = Schemas['ProfileData'];
 
 export class ApiError extends Error {
   readonly status: number;
@@ -93,3 +111,85 @@ export const saveProgram = (id: number | null, data: ProgramRequest) =>
 export const activateProgram = (id: number) => request<void>('POST', `/programs/${id}/activate`);
 
 export const deleteProgram = (id: number) => request<void>('DELETE', `/programs/${id}`);
+
+export function getToday(today: string, dayId: number | null, reason: BreakReason | null) {
+  const params = new URLSearchParams({ today });
+  if (dayId !== null) params.set('day_id', `${dayId}`);
+  if (reason !== null) params.set('break_reason', reason);
+  return request<Today>('GET', `/today?${params}`);
+}
+
+export const getHistory = () => request<HistoryItem[]>('GET', '/history');
+
+export const getCurrentWorkout = () => request<Workout | null>('GET', '/workouts/current');
+
+export const startWorkout = (today: string, dayId: number | null, reason: BreakReason | null) =>
+  request<Workout>('POST', '/workouts', { today, day_id: dayId, break_reason: reason });
+
+export const getWorkout = (id: number) => request<Workout>('GET', `/workouts/${id}`);
+
+export const saveWorkoutDetails = (id: number, data: WorkoutDetails) =>
+  request<Workout>('PUT', `/workouts/${id}`, data);
+
+export const finishWorkout = (id: number) =>
+  request<Workout | null>('POST', `/workouts/${id}/finish`);
+
+export const deleteWorkout = (id: number) => request<void>('DELETE', `/workouts/${id}`);
+
+export const addWorkoutExercise = (id: number, exerciseId: number) =>
+  request<Workout>('POST', `/workouts/${id}/exercises`, { exercise_id: exerciseId });
+
+export const reorderWorkout = (id: number, ids: number[]) =>
+  request<Workout>('PUT', `/workouts/${id}/order`, { ids });
+
+export const removeWorkoutExercise = (id: number, itemId: number) =>
+  request<Workout>('DELETE', `/workouts/${id}/exercises/${itemId}`);
+
+export const getReplacements = (id: number, itemId: number) =>
+  request<Replacement[]>('GET', `/workouts/${id}/exercises/${itemId}/replacements`);
+
+export const replaceWorkoutExercise = (
+  id: number,
+  itemId: number,
+  exerciseId: number,
+  reason: ReplaceReason,
+) =>
+  request<Workout>('POST', `/workouts/${id}/exercises/${itemId}/replace`, {
+    exercise_id: exerciseId,
+    reason,
+  });
+
+/** A bad connection must not lose a set: the same key makes repeating safe. */
+export async function addSet(id: number, itemId: number, data: NewSet, pauseMs = 1000) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await request<Workout>('POST', `/workouts/${id}/exercises/${itemId}/sets`, data);
+    } catch (error) {
+      const refused = error instanceof ApiError && error.status < 500;
+      if (refused || attempt === 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, attempt * pauseMs));
+    }
+  }
+}
+
+export const updateSet = (id: number, setId: number, data: SetValues) =>
+  request<Workout>('PUT', `/workouts/${id}/sets/${setId}`, data);
+
+export const deleteSet = (id: number, setId: number) =>
+  request<Workout | null>('DELETE', `/workouts/${id}/sets/${setId}`);
+
+export const adjustRest = (delta: number) => request<void>('POST', '/rest/adjust', { delta });
+
+export const skipRest = () => request<void>('POST', '/rest/skip');
+
+export const restSeen = () => request<void>('POST', '/rest/seen');
+
+export const getSettings = () => request<Settings>('GET', '/settings');
+
+export const saveSettings = (data: SettingsData) => request<void>('PUT', '/settings', data);
+
+export const getProfile = () => request<Profile>('GET', '/profile');
+
+export const saveProfile = (data: ProfileData) => request<void>('PUT', '/profile', data);
+
+export const exportData = () => request<void>('POST', '/export');

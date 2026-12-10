@@ -1,16 +1,19 @@
 import type { History } from './api/client';
 import { t } from './i18n';
 
+const dayFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
 const dateFormat = new Intl.DateTimeFormat('ru-RU', {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
 });
 
-/** `day` is a calendar date like 2024-11-05, independent of the time zone. */
+/** `day` is a calendar date like 2024-11-05, independent of the time zone.
+ * The current year is left out. */
 export function formatDate(day: string): string {
   const [year, month, date] = day.split('-').map(Number);
-  return dateFormat.format(new Date(year, month - 1, date));
+  const format = year === new Date().getFullYear() ? dayFormat : dateFormat;
+  return format.format(new Date(year, month - 1, date));
 }
 
 /** The phone's calendar date as YYYY-MM-DD. */
@@ -31,7 +34,29 @@ export function formatWeight(weight: number): string {
     : t('weight.kg', { weight: formatNumber(weight) });
 }
 
-export function formatSet(set: History['sets'][number]): string {
+export function formatSet(set: Pick<History['sets'][number], 'type' | 'weight' | 'reps'>): string {
   const text = `${set.weight.toLocaleString('ru-RU')}×${set.reps}`;
   return set.type === 'work' ? text : `${text} (${t(`set.${set.type}`)})`;
+}
+
+const timeFormat = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+/** The phone's time of a server timestamp. */
+export function formatTime(moment: string): string {
+  return timeFormat.format(new Date(moment));
+}
+
+/** 75 → "1:15"; hours appear only when needed. */
+export function formatClock(seconds: number): string {
+  const total = Math.max(0, Math.floor(seconds));
+  const two = (value: number) => `${value}`.padStart(2, '0');
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor(total / 60) % 60;
+  return hours ? `${hours}:${two(minutes)}:${two(total % 60)}` : `${minutes}:${two(total % 60)}`;
+}
+
+/** A typed number with a comma or a dot; null when it is not one. */
+export function parseNumber(value: string): number | null {
+  const number = Number(value.trim().replace(',', '.'));
+  return value.trim() === '' || !Number.isFinite(number) ? null : number;
 }

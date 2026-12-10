@@ -9,6 +9,7 @@ function openOn(platform: string, supported = true) {
     WebApp: {
       platform,
       ready: vi.fn(),
+      disableVerticalSwipes: vi.fn(),
       expand: vi.fn(),
       isVersionAtLeast: () => supported,
       requestFullscreen,

@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { Home } from './Home';
+import { TODAY } from './testData';
 
 const CURL = {
   id: 7,
@@ -25,6 +26,9 @@ beforeEach(() => {
     requests.push({ method, url, body });
     const respond = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data)));
     if (url === '/api/programs/defaults') return respond(DEFAULTS);
+    if (url.startsWith('/api/today')) return respond(TODAY);
+    if (url === '/api/workouts/current') return respond(null);
+    if (url === '/api/rest/seen') return Promise.resolve(new Response(null, { status: 204 }));
     if (url.startsWith('/api/exercises?')) return respond([CURL]);
     if (method === 'GET') return respond([]);
     const days = body.days.map((day: { exercises: object[] }, index: number) => ({
@@ -44,7 +48,7 @@ afterEach(() => {
 
 async function openNewProgram() {
   render(<Home user={{ first_name: 'Макс' }} />);
-  fireEvent.click(screen.getByText('Программы', { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Программы' }));
   fireEvent.click(await screen.findByText('Новая программа', { selector: 'button' }));
   fireEvent.change(await screen.findByLabelText('Название'), { target: { value: 'Фулбади' } });
 }

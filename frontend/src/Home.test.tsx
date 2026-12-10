@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { Home } from './Home';
+import { SETTINGS, TODAY } from './testData';
 
 const SUMMARY = {
   id: 7,
@@ -23,6 +24,11 @@ const CARD = {
   technique: ['Опускай гантели к верху груди'],
   defaults: { step: 2.5, rest_seconds: 150, weight_type: 'per_dumbbell' },
   settings: { step: null, rest_seconds: null, weight_type: null, note: null },
+  status: 'holding',
+  status_history: [],
+  working_weight: 22.5,
+  best_weight: null,
+  best_estimate: null,
   suggestion: {
     weight: 25,
     previous_weight: 22.5,
@@ -73,6 +79,11 @@ beforeEach(() => {
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
     const method = init.method ?? 'GET';
     requests.push({ method, url, body: init.body && JSON.parse(init.body as string) });
+    if (url === '/api/rest/seen') return Promise.resolve(new Response(null, { status: 204 }));
+    if (url === '/api/settings') return Promise.resolve(new Response(JSON.stringify(SETTINGS)));
+    if (url === '/api/profile') {
+      return Promise.resolve(new Response(JSON.stringify({ exercises_with_history: 0 })));
+    }
     if (method === 'PUT') return Promise.resolve(new Response(null, { status: 204 }));
     if (url === '/api/imports/pending') {
       return Promise.resolve(new Response(JSON.stringify(PREVIEW)));
@@ -81,7 +92,13 @@ beforeEach(() => {
     if (method === 'POST') {
       return Promise.resolve(new Response(JSON.stringify({ id: 7 }), { status: createStatus }));
     }
-    const body = url.startsWith('/api/exercises?') ? [SUMMARY] : CARD;
+    const body = url.startsWith('/api/today')
+      ? TODAY
+      : url === '/api/workouts/current'
+        ? null
+        : url.startsWith('/api/exercises?')
+          ? [SUMMARY]
+          : CARD;
     return Promise.resolve(new Response(JSON.stringify(body)));
   });
 });
@@ -93,7 +110,7 @@ afterEach(() => {
 
 async function openList() {
   render(<Home user={{ first_name: 'Макс' }} />);
-  fireEvent.click(screen.getByText('Упражнения', { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Упражнения' }));
   return screen.findByText(SUMMARY.name);
 }
 
@@ -144,7 +161,8 @@ test('shows recent workouts on the card', async () => {
 
 test('imports the pending file with the confirmed choices', async () => {
   render(<Home user={{ first_name: 'Макс' }} />);
-  fireEvent.click(screen.getByText('Импорт из FitNotes', { selector: 'button' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Профиль' }));
+  fireEvent.click(await screen.findByText('Импорт из FitNotes', { selector: 'button' }));
 
   fireEvent.click(await screen.findByText('Загрузить'));
 

@@ -9,9 +9,9 @@ import {
   type History,
   type WeightType,
 } from '../api/client';
-import { LoadError, Skeleton } from '../components';
+import { Cup, LoadError, Skeleton } from '../components';
 import { confirm } from '../telegram';
-import { formatDate, formatSet, today } from '../format';
+import { formatDate, formatSet, formatWeight, today } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SuggestionBlock } from './SuggestionBlock';
@@ -105,6 +105,60 @@ function Settings({ exercise }: { exercise: Exercise }) {
   );
 }
 
+function Progress({ exercise }: { exercise: Exercise }) {
+  const [open, setOpen] = useState(false);
+  const { working_weight: working, best_weight: best, best_estimate: estimate } = exercise;
+  return (
+    <section className="card">
+      {working !== null && (
+        <p>
+          {t('card.working')}: <strong>{formatWeight(working)}</strong>
+        </p>
+      )}
+      {best && (
+        <p className="record-line">
+          <Cup color="gold" />
+          <span>
+            {t('card.best')}: {formatWeight(best.weight)} × {best.reps}
+            <small> · {formatDate(best.performed_on)}</small>
+          </span>
+        </p>
+      )}
+      {estimate?.estimate != null && (
+        <p className="record-line">
+          <Cup color="gold" />
+          <span>
+            {t('card.estimate')}: {formatWeight(estimate.estimate)}
+            <small>
+              {' '}
+              · {formatWeight(estimate.weight)} × {estimate.reps}
+            </small>
+          </span>
+        </p>
+      )}
+      <p>
+        {t('card.status')}: {t(`status.${exercise.status}`)}
+      </p>
+      {exercise.status_history.length > 1 && (
+        <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {t('hint.why')}
+        </button>
+      )}
+      {open && (
+        <>
+          <p className="hint">{t('status.judged')}</p>
+          {exercise.status_history.map((entry) => (
+            <p key={entry.performed_on} className="hint">
+              {formatDate(entry.performed_on)}: {entry.sets.map(formatSet).join(', ')}
+            </p>
+          ))}
+        </>
+      )}
+      {exercise.status === 'plateau' && <p>{t('status.advice')}</p>}
+    </section>
+  );
+}
+
 function Recent({ history }: { history: History[] }) {
   return (
     <>
@@ -114,7 +168,11 @@ function Recent({ history }: { history: History[] }) {
           <p>
             <small>{formatDate(entry.performed_on)}</small>
           </p>
-          <p>{entry.sets.map(formatSet).join(', ')}</p>
+          <p>
+            {entry.sets.map(formatSet).join(', ')}
+            {entry.sets.some((set) => set.record === 'gold') && <Cup color="gold" />}
+            {entry.sets.some((set) => set.record === 'blue') && <Cup color="blue" />}
+          </p>
           {entry.sets.some((set) => set.note) && (
             <p className="hint">
               {entry.sets.flatMap((set) => (set.note ? [set.note] : [])).join(' · ')}
@@ -180,7 +238,8 @@ export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
           </ul>
         </>
       )}
-      <SuggestionBlock suggestion={exercise.suggestion} />
+      <SuggestionBlock suggestion={exercise.suggestion} previous={exercise.history[0]} />
+      {exercise.history.length > 0 && <Progress exercise={exercise} />}
       {exercise.history.length > 0 && <Recent history={exercise.history} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
       {exercise.is_custom && (

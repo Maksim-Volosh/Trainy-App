@@ -1,0 +1,103 @@
+import { useCallback, useState } from 'react';
+
+import { getWorkout, saveWorkoutDetails, type Workout } from '../api/client';
+import { Chips, Cup, LoadError, Skeleton } from '../components';
+import { formatSet, formatWeight } from '../format';
+import { t } from '../i18n';
+import { useLoad } from '../useLoad';
+import { detailsOf } from './WorkoutScreen';
+
+type Easier = NonNullable<Workout['felt_easier']>;
+const ANSWERS: Easier[] = ['yes', 'no', 'as_usual'];
+const ANSWER_KEYS = { yes: 'summary.yes', no: 'summary.no', as_usual: 'summary.asUsual' } as const;
+
+export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void }) {
+  const load = useCallback(() => getWorkout(id), [id]);
+  const { data: workout, error, reload } = useLoad(load);
+  const [answer, setAnswer] = useState<Easier | null>(null);
+  const [note, setNote] = useState<string>();
+  const [failed, setFailed] = useState(false);
+
+  if (error !== undefined) return <LoadError onRetry={reload} />;
+  if (!workout) return <Skeleton />;
+
+  const exercises = workout.exercises.filter((item) => item.sets.length > 0);
+  const sets = exercises.reduce((total, item) => total + item.sets.length, 0);
+  const records = exercises.flatMap((item) =>
+    item.sets.flatMap((set) => (set.record ? [{ item, set, record: set.record }] : [])),
+  );
+  const minutes =
+    workout.started_at && workout.finished_at
+      ? Math.round((Date.parse(workout.finished_at) - Date.parse(workout.started_at)) / 60000)
+      : null;
+
+  const save = (change: { felt_easier?: Easier; note?: string | null }) =>
+    saveWorkoutDetails(id, {
+      ...detailsOf(workout),
+      felt_easier: change.felt_easier ?? answer ?? workout.felt_easier,
+      note: change.note !== undefined ? change.note : (note?.trim() ?? workout.note) || null,
+    }).then(
+      () => setFailed(false),
+      () => setFailed(true),
+    );
+
+  return (
+    <>
+      <h1>{t('summary.title')}</h1>
+      <div className="card">
+        {minutes !== null && <p>{t('summary.duration', { count: `${minutes}` })}</p>}
+        <p>{t('summary.totals', { exercises: `${exercises.length}`, sets: `${sets}` })}</p>
+      </div>
+
+      <h2>{t('summary.records')}</h2>
+      {records.length === 0 && <p className="hint">{t('summary.noRecords')}</p>}
+      {records.map(({ item, set, record }) => (
+        <p key={set.id} className="record-line">
+          <Cup color={record.color} />
+          <span>
+            {item.name}: {formatWeight(set.weight)} × {set.reps}
+            {record.form_returned && <small> · {t('workout.formBack')}</small>}
+          </span>
+        </p>
+      ))}
+
+      {exercises.map((item) => (
+        <div key={item.id}>
+          <p>{item.name}</p>
+          <p className="hint">{item.sets.map(formatSet).join(', ')}</p>
+        </div>
+      ))}
+
+      {workout.easier_than_usual && workout.felt_easier === null && (
+        <div className="card">
+          <p>{t('summary.easier')}</p>
+          <Chips
+            name={t('summary.easier')}
+            values={ANSWERS}
+            selected={answer}
+            label={(value) => t(ANSWER_KEYS[value])}
+            onSelect={(value) => {
+              setAnswer(value);
+              void save({ felt_easier: value });
+            }}
+          />
+        </div>
+      )}
+
+      <label>
+        {t('workout.note')}
+        <textarea
+          value={note ?? workout.note ?? ''}
+          rows={2}
+          maxLength={500}
+          onChange={(event) => setNote(event.target.value)}
+          onBlur={() => note !== undefined && void save({ note: note.trim() || null })}
+        />
+      </label>
+      {failed && <p className="error">{t('notSaved')}</p>}
+      <button type="button" className="bottom" onClick={onClose}>
+        {t('summary.close')}
+      </button>
+    </>
+  );
+}

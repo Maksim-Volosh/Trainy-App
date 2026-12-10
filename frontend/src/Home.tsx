@@ -1,39 +1,108 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import type { Exercise, ExerciseSummary, User } from './api/client';
-import { t } from './i18n';
+import {
+  getCurrentWorkout,
+  restSeen,
+  type Exercise,
+  type ExerciseSummary,
+  type User,
+} from './api/client';
+import { t, type TranslationKey } from './i18n';
 import { ExerciseCard } from './screens/ExerciseCard';
 import { ExerciseForm } from './screens/ExerciseForm';
 import { ExerciseList } from './screens/ExerciseList';
+import { HistoryScreen } from './screens/HistoryScreen';
 import { ImportScreen } from './screens/ImportScreen';
+import { ProfileScreen } from './screens/ProfileScreen';
 import { ProgramEditor } from './screens/ProgramEditor';
 import { ProgramList } from './screens/ProgramList';
+import { SummaryScreen } from './screens/SummaryScreen';
+import { TodayScreen } from './screens/TodayScreen';
+import { WorkoutScreen } from './screens/WorkoutScreen';
 import { confirm } from './telegram';
 
+type Tab = 'today' | 'programs' | 'history' | 'list' | 'profile';
+
 type Route =
-  | { name: 'home' }
-  | { name: 'list' }
+  | { name: Tab }
   | { name: 'import' }
-  | { name: 'programs' }
   | { name: 'program'; id: number | null }
   | { name: 'pick'; onPick: (exercise: ExerciseSummary) => void }
   | { name: 'card'; id: number }
-  | { name: 'form'; exercise?: Exercise };
+  | { name: 'form'; exercise?: Exercise }
+  | { name: 'workout'; id: number }
+  | { name: 'summary'; id: number };
+
+const TABS: { tab: Tab; label: TranslationKey; icon: string }[] = [
+  { tab: 'today', label: 'tab.today', icon: 'M4 11 12 4l8 7v9h-5v-6H9v6H4Z' },
+  { tab: 'programs', label: 'tab.programs', icon: 'M5 4h14v16H5Zm3 4h8M8 12h8M8 16h5' },
+  { tab: 'history', label: 'tab.history', icon: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4v4l3 2' },
+  { tab: 'list', label: 'tab.exercises', icon: 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10' },
+  {
+    tab: 'profile',
+    label: 'tab.profile',
+    icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM5 20c1-4 4-5 7-5s6 1 7 5',
+  },
+];
+
+function TabBar({ current, onSelect }: { current: Tab; onSelect: (tab: Tab) => void }) {
+  return (
+    <nav className="tabbar">
+      {TABS.map(({ tab, label, icon }) => (
+        <button
+          key={tab}
+          type="button"
+          aria-current={current === tab ? 'page' : undefined}
+          onClick={() => onSelect(tab)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={icon} />
+          </svg>
+          {t(label)}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+interface Props {
+  user: User;
+  /** Set after the first run, when the user chose to make a program. */
+  newProgram?: boolean;
+}
 
 /** Screens form a stack; lower ones stay mounted, so going back keeps their state. */
-export function Home({ user }: { user: User }) {
-  const [stack, setStack] = useState<Route[]>([{ name: 'home' }]);
+export function Home({ user, newProgram }: Props) {
+  const [stack, setStack] = useState<Route[]>(
+    newProgram ? [{ name: 'programs' }, { name: 'program', id: null }] : [{ name: 'today' }],
+  );
+  // Grows whenever the user moves back or between tabs: screens then load fresh data.
   const [version, setVersion] = useState(0);
   const scrolls = useRef<number[]>([]);
   const depth = stack.length;
   // Set while the top screen has changes that leaving would lose.
   const unsaved = useRef(false);
 
-  const push = (route: Route) => {
-    scrolls.current[depth - 1] = window.scrollY;
-    setStack([...stack, route]);
-  };
-  const pop = useCallback(() => setStack((current) => current.slice(0, -1)), []);
+  const refresh = useCallback(() => setVersion((value) => value + 1), []);
+  const push = useCallback((route: Route) => {
+    setStack((current) => {
+      scrolls.current[current.length - 1] = window.scrollY;
+      return [...current, route];
+    });
+  }, []);
+  const pop = useCallback(() => {
+    refresh();
+    setStack((current) => current.slice(0, -1));
+  }, [refresh]);
+  const toRoot = useCallback(
+    (tab: Tab) => {
+      refresh();
+      scrolls.current = [];
+      setStack([{ name: tab }]);
+    },
+    [refresh],
+  );
+
   const guarded = stack.at(-1)?.name === 'program';
   const back = useCallback(() => {
     if (!guarded || !unsaved.current) return pop();
@@ -43,6 +112,20 @@ export function Home({ user }: { user: User }) {
       pop();
     });
   }, [guarded, pop]);
+
+  // A workout in progress is opened at once; a sent rest message is no longer needed.
+  useEffect(() => {
+    restSeen().catch(() => undefined);
+    getCurrentWorkout().then(
+      (workout) => {
+        if (!workout) return;
+        setStack((current) =>
+          current.length === 1 ? [...current, { name: 'workout', id: workout.id }] : current,
+        );
+      },
+      () => undefined,
+    );
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, scrolls.current[depth - 1] ?? 0);
@@ -61,7 +144,7 @@ export function Home({ user }: { user: User }) {
   }, [depth, back]);
 
   const saved = (id: number) => {
-    setVersion(version + 1);
+    refresh();
     // A new card replaces the form; after editing, the card is already below it.
     setStack((current) => {
       const below = current.slice(0, -1);
@@ -70,29 +153,49 @@ export function Home({ user }: { user: User }) {
   };
 
   const deleted = () => {
-    setVersion((value) => value + 1);
     unsaved.current = false;
     pop();
   };
 
+  const finished = (id: number | null) => {
+    if (id === null) return pop();
+    refresh();
+    setStack((current) => [...current.slice(0, -1), { name: 'summary', id }]);
+  };
+
+  const openExercise = (id: number) => push({ name: 'card', id });
+  const openWorkout = (id: number) => push({ name: 'workout', id });
+  const pick = (onPick: (exercise: ExerciseSummary) => void) => push({ name: 'pick', onPick });
+
   const render = (route: Route) => {
     switch (route.name) {
-      case 'home':
+      case 'today':
         return (
-          <>
-            <h1>{t('home.greeting', { name: user.first_name })}</h1>
-            <p className="hint">{t('home.subtitle')}</p>
-            <button type="button" onClick={() => push({ name: 'list' })}>
-              {t('home.exercises')}
-            </button>
-            <button type="button" onClick={() => push({ name: 'programs' })}>
-              {t('programs.title')}
-            </button>
-            <button type="button" className="secondary" onClick={() => push({ name: 'import' })}>
-              {t('import.open')}
-            </button>
-          </>
+          <TodayScreen
+            name={user.first_name}
+            version={version}
+            onWorkout={openWorkout}
+            onOpenExercise={openExercise}
+            onPrograms={() => toRoot('programs')}
+          />
         );
+      case 'workout':
+        return (
+          <WorkoutScreen
+            id={route.id}
+            version={version}
+            onPick={pick}
+            onOpenExercise={openExercise}
+            onFinished={finished}
+            onDeleted={deleted}
+          />
+        );
+      case 'summary':
+        return <SummaryScreen id={route.id} onClose={() => toRoot('today')} />;
+      case 'history':
+        return <HistoryScreen version={version} onOpen={openWorkout} />;
+      case 'profile':
+        return <ProfileScreen onImport={() => push({ name: 'import' })} />;
       case 'programs':
         return <ProgramList version={version} onOpen={(id) => push({ name: 'program', id })} />;
       case 'program':
@@ -100,8 +203,8 @@ export function Home({ user }: { user: User }) {
           <ProgramEditor
             id={route.id}
             onUnsaved={(value) => (unsaved.current = value)}
-            onPick={(onPick) => push({ name: 'pick', onPick })}
-            onChanged={() => setVersion((value) => value + 1)}
+            onPick={pick}
+            onChanged={refresh}
             onDeleted={deleted}
           />
         );
@@ -116,12 +219,12 @@ export function Home({ user }: { user: User }) {
           />
         );
       case 'import':
-        return <ImportScreen onImported={() => setVersion((value) => value + 1)} />;
+        return <ImportScreen onImported={refresh} />;
       case 'list':
         return (
           <ExerciseList
             version={version}
-            onOpen={({ id }) => push({ name: 'card', id })}
+            onOpen={({ id }) => openExercise(id)}
             onCreate={() => push({ name: 'form' })}
           />
         );
@@ -139,9 +242,18 @@ export function Home({ user }: { user: User }) {
     }
   };
 
-  return stack.map((route, index) => (
-    <main key={`${index}-${route.name}`} className="screen" hidden={index !== depth - 1}>
-      {render(route)}
-    </main>
-  ));
+  return (
+    <>
+      {stack.map((route, index) => (
+        <main
+          key={`${index}-${route.name}`}
+          className={depth === 1 ? 'screen with-tabs' : 'screen'}
+          hidden={index !== depth - 1}
+        >
+          {render(route)}
+        </main>
+      ))}
+      {depth === 1 && <TabBar current={stack[0].name as Tab} onSelect={toRoot} />}
+    </>
+  );
 }
