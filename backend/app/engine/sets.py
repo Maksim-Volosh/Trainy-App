@@ -1,13 +1,25 @@
 """How a logged session is read: which sets count and which weight they were done at."""
 
 from collections import Counter
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal
 
 from app.engine.types import Kind, Scheme, Session, SetFact
 
 
 def round_to_step(weight: Decimal, step: Decimal) -> Decimal:
     return (weight / step).quantize(Decimal(1), rounding=ROUND_HALF_UP) * step
+
+
+def bold_weight(sets: list[SetFact], reps: int, left: int, cap: Decimal, step: Decimal) -> Decimal:
+    """The weight the weakest of these sets says is good for `reps` with `left` in reserve.
+
+    Epley's estimate counts the repetitions left as done; the jump is capped.
+    """
+    estimate = min(s.weight * (1 + Decimal(s.reps + (reserve_of(s) or 0)) / 30) for s in sets)
+    target = estimate / (1 + Decimal(reps + left) / 30)
+    heaviest = max(s.weight for s in sets)
+    limited = min(target, heaviest * (1 + cap))
+    return (limited / step).quantize(Decimal(1), rounding=ROUND_FLOOR) * step
 
 
 def counted(sets: tuple[SetFact, ...]) -> list[SetFact]:

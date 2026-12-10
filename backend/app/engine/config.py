@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "3"
+ENGINE_VERSION = "4"
 
 
 @dataclass(frozen=True)
@@ -40,9 +40,19 @@ class EngineConfig:
     overachieve_reserve: int = 2
     # During a workout, this many reps above the range is a reason to offer more weight.
     offer_extra_reps: int = 2
+    # The bold offer after an easy workout: aim the middle of the range with this many
+    # repetitions left, and never add more than this share at once.
+    bold_reserve: int = 2
+    bold_cap: Decimal = Decimal("0.10")
+    # A step heavier than this share of the weight is a jump: repetitions grow first,
+    # up to this many above the range.
+    big_step: Decimal = Decimal("0.10")
+    big_step_extra_reps: int = 3
     # Records by estimated maximum (Epley) count only sets up to this many reps.
     estimate_max_reps: int = 12
     # A plateau: this many workouts without a break, no heavier weight and the
     # estimated maximum grown by less than this share.
     plateau_workouts: int = 5
     plateau_growth: Decimal = Decimal("0.02")
+    # The progress status starts again only after a break this long.
+    status_break_days: int = 21

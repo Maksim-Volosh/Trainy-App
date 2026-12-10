@@ -19,7 +19,7 @@ from app.domain.entities.workout import HistoryEntry, SetEntity, SetType
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.engine.progress import Status
 from app.engine.records import Record, RecordColor
-from app.engine.types import Code, Flag, Reason, Rule, Scheme
+from app.engine.types import Choice, Code, Flag, Reason, Rule, Scheme
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
@@ -38,7 +38,7 @@ class ExerciseSummaryResponse(BaseModel):
 class ExerciseSettingsData(BaseModel):
     """Overrides of the exercise defaults; null keeps the default."""
 
-    step: Annotated[float, Field(gt=0, le=50)] | None
+    step: Annotated[float, Field(gt=0, le=50, multiple_of=0.25)] | None
     rest_seconds: Annotated[int, Field(ge=0, le=900)] | None
     weight_type: WeightType | None
     note: Note | None
@@ -76,6 +76,11 @@ class ReasonData(BaseModel):
     params: dict[str, str]
 
 
+class OptionData(BaseModel):
+    choice: Choice
+    weight: float
+
+
 class SuggestionData(BaseModel):
     weight: float | None  # null when there is no history yet
     previous_weight: float | None
@@ -86,6 +91,7 @@ class SuggestionData(BaseModel):
     lead_ins: list[LeadInData]
     reasons: list[ReasonData]
     flags: list[Flag]
+    options: list[OptionData]
 
 
 class BestData(BaseModel):
@@ -254,6 +260,7 @@ def map_suggestion_to_data(suggestion: ExerciseSuggestion) -> SuggestionData:
         lead_ins=[LeadInData(weight=float(s.weight), reps=s.reps) for s in decision.lead_ins],
         reasons=[map_reason_to_data(r) for r in decision.reasons],
         flags=list(decision.flags),
+        options=[OptionData(choice=o.choice, weight=float(o.weight)) for o in decision.options],
     )
 
 

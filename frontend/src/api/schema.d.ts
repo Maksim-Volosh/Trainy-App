@@ -586,6 +586,11 @@ export interface components {
      * @enum {string}
      */
     BreakReason: 'rest' | 'busy' | 'sick' | 'injury';
+    /**
+     * Choice
+     * @enum {string}
+     */
+    Choice: 'bold' | 'weight';
     /** ChoiceData */
     ChoiceData: {
       /** Name */
@@ -615,7 +620,8 @@ export interface components {
       | 'short_injury'
       | 'injury_warning'
       | 'too_heavy'
-      | 'offer_more';
+      | 'offer_more'
+      | 'more_reps';
     /** DayChoiceData */
     DayChoiceData: {
       /** Id */
@@ -996,6 +1002,12 @@ export interface components {
        */
       rest: boolean;
     };
+    /** OptionData */
+    OptionData: {
+      choice: components['schemas']['Choice'];
+      /** Weight */
+      weight: number;
+    };
     /** OrderRequest */
     OrderRequest: {
       /** Ids */
@@ -1373,6 +1385,8 @@ export interface components {
       reasons: components['schemas']['ReasonData'][];
       /** Flags */
       flags: components['schemas']['Flag'][];
+      /** Options */
+      options: components['schemas']['OptionData'][];
     };
     /** TargetData */
     TargetData: {

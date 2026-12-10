@@ -16,6 +16,7 @@ from app.engine.suggest import (
 from app.engine.types import (
     Addons,
     BreakReason,
+    Choice,
     Code,
     Facts,
     Flag,
@@ -70,9 +71,9 @@ def test_only_warmups_count_as_no_history() -> None:
 
 
 def test_top_reached_adds_a_step() -> None:
-    suggestion = run(session(3, work("20", 12), work("20", 12), work("20", 12)))
+    suggestion = run(session(3, work("40", 12), work("40", 12), work("40", 12)))
 
-    assert suggestion.weight == Decimal("22.5")
+    assert suggestion.weight == Decimal("42.5")
     assert codes(suggestion) == [Code.TOP_REACHED]
 
 
@@ -84,10 +85,10 @@ def test_otherwise_adds_repetitions() -> None:
 
 def test_drop_sets_and_lighter_sets_do_not_count() -> None:
     suggestion = run(
-        session(3, work("10", 8), work("20", 12), work("20", 12), work("15", 5, kind=Kind.DROP))
+        session(3, work("20", 8), work("40", 12), work("40", 12), work("30", 5, kind=Kind.DROP))
     )
 
-    assert suggestion.weight == Decimal("22.5")
+    assert suggestion.weight == Decimal("42.5")
 
 
 def test_at_the_limit_repeats_the_weight() -> None:
@@ -100,9 +101,9 @@ def test_at_the_limit_repeats_the_weight() -> None:
 
 
 def test_too_easy_adds_weight_early() -> None:
-    suggestion = run(session(3, *[work("20", 10, reserve=3)] * 3))
+    suggestion = run(session(3, *[work("40", 10, reserve=3)] * 3))
 
-    assert suggestion.weight == Decimal("22.5")
+    assert suggestion.weight == Decimal("42.5")
     assert Code.TOO_EASY in codes(suggestion)
 
 
@@ -210,9 +211,9 @@ def test_assisted_break_means_more_help() -> None:
 
 
 def test_assisted_progression_means_less_help() -> None:
-    suggestion = run(session(3, *[work("-30", 12)] * 3), step=Decimal(5))
+    suggestion = run(session(3, *[work("-60", 12)] * 3), step=Decimal(5))
 
-    assert suggestion.weight == Decimal(-25)
+    assert suggestion.weight == Decimal(-55)
 
 
 def test_returning_adds_weight_before_the_top() -> None:
@@ -255,11 +256,11 @@ def test_adjusting_during_a_workout() -> None:
 
 
 def test_outcome_for_the_journal() -> None:
-    suggestion = run(session(3, *[work("20", 12)] * 3))
+    suggestion = run(session(3, *[work("40", 12)] * 3))
 
-    assert classify_outcome(suggestion.weight, (work("22.5", 8),)) == Outcome.ACCEPTED
-    assert classify_outcome(suggestion.weight, (work("25", 8),)) == Outcome.UP
-    assert classify_outcome(suggestion.weight, (work("20", 12),)) == Outcome.DOWN
+    assert classify_outcome(suggestion.weight, (work("42.5", 8),)) == Outcome.ACCEPTED
+    assert classify_outcome(suggestion.weight, (work("45", 8),)) == Outcome.UP
+    assert classify_outcome(suggestion.weight, (work("40", 12),)) == Outcome.DOWN
     assert classify_outcome(suggestion.weight, ()) == Outcome.SKIPPED
 
 
@@ -340,3 +341,59 @@ def test_a_pyramid_keeps_the_number_of_sets(sets: int, lead_ins: int) -> None:
     suggestion = run(session(3, work("60", 8)), target=Target(Scheme.PYRAMID, sets, 6, 10))
 
     assert len(suggestion.lead_ins) == lead_ins
+
+
+def options(suggestion: Suggestion) -> list[tuple[Choice, Decimal]]:
+    return [(o.choice, o.weight) for o in suggestion.options]
+
+
+def test_an_easy_workout_also_offers_a_bold_jump() -> None:
+    suggestion = run(session(3, *[work("60", 12, reserve=4)] * 3))
+
+    assert suggestion.weight == Decimal("62.5")
+    # 60 x (12 + 4) estimates 92; 10 repetitions with 2 left is 65.7, the cap is 66.
+    assert options(suggestion) == [(Choice.BOLD, Decimal(65))]
+
+
+def test_the_bold_jump_is_capped() -> None:
+    suggestion = run(session(3, *[work("100", 20, reserve=4)] * 3))
+
+    assert options(suggestion) == [(Choice.BOLD, Decimal(110))]
+
+
+def test_an_ordinary_top_has_one_choice() -> None:
+    assert options(run(session(3, *[work("60", 12, reserve=1)] * 3))) == []
+
+
+def test_a_big_step_grows_repetitions_first() -> None:
+    suggestion = run(session(3, *[work("7.5", 12)] * 3))
+
+    assert (suggestion.weight, suggestion.reps_high) == (Decimal("7.5"), 15)
+    assert codes(suggestion)[-1] == Code.MORE_REPS
+    assert options(suggestion) == [(Choice.WEIGHT, Decimal(10))]
+
+
+def test_a_big_step_adds_weight_once_the_extra_repetitions_are_done() -> None:
+    suggestion = run(session(3, *[work("7.5", 15)] * 3))
+
+    assert (suggestion.weight, suggestion.reps_high) == (Decimal(10), 12)
+
+
+def test_a_smaller_plate_makes_the_step_ordinary() -> None:
+    suggestion = run(session(3, *[work("15", 12)] * 3), step=Decimal("1.25"))
+
+    assert suggestion.weight == Decimal("16.25")
+
+
+def test_reserve_counts_when_only_the_last_set_is_marked() -> None:
+    sets = (work("40", 10), work("40", 10), work("40", 10, reserve=3))
+
+    assert run(session(3, *sets)).weight == Decimal("42.5")
+
+
+def test_an_easy_set_during_a_workout_offers_both_jumps() -> None:
+    reason = adjust_during_workout(work("60", 12, reserve=4), STRAIGHT, STEP, CONFIG)
+
+    assert reason is not None
+    assert reason.weight == Decimal("62.5")
+    assert reason.params["bold"] == "65.0"

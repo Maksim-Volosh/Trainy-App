@@ -98,14 +98,17 @@ def records_by_set(
 def progress_of(
     done: list[Performance], days: list[date], today: date, config: EngineConfig
 ) -> Progress:
-    """Judged by the workouts since the latest break; a break starts the count again."""
+    """Judged by the workouts since the latest long break.
+
+    A week or two off is ordinary life: the status stays.
+    """
     loaded = tuple(days)
     sessions = tuple(map_performance_to_session(p) for p in done)
     start = 0
     for index in range(1, len(sessions)):
         rest = rest_of_muscles(loaded, sessions[index - 1].day, sessions[index].day)
-        if rest >= config.break_days:
+        if rest >= config.status_break_days:
             start = index
-    if sessions and rest_of_muscles(loaded, sessions[-1].day, today) >= config.break_days:
+    if sessions and rest_of_muscles(loaded, sessions[-1].day, today) >= config.status_break_days:
         return Progress(Status.LOW_DATA, ())
     return judge_progress(sessions[start:], config)

@@ -1,6 +1,8 @@
 from datetime import date, timedelta
 from decimal import Decimal
 
+from app.domain.entities.workout import LoggedSetEntity, SetType, SetValues
+from app.domain.services.journal import Performance, progress_of
 from app.engine.config import EngineConfig
 from app.engine.plan import remaining_sets
 from app.engine.progress import Status, judge_progress
@@ -74,6 +76,19 @@ def test_assisted_weight_records_less_help() -> None:
     assert record.kinds == (RecordKind.WEIGHT,)
 
 
+def performance(day: int, *facts: SetFact) -> Performance:
+    sets = tuple(
+        LoggedSetEntity(
+            id=day * 10 + i,
+            values=SetValues(SetType(f.kind), f.weight, f.reps, None, None),
+            done_at=None,
+            client_key=None,
+        )
+        for i, f in enumerate(facts)
+    )
+    return Performance(day, START + timedelta(day), sets)
+
+
 def test_progress_statuses() -> None:
     same = tuple(session(i, fact("20", 10)) for i in range(5))
     assert judge_progress(same, CONFIG).status == Status.PLATEAU
@@ -96,14 +111,14 @@ def test_planned_rows_repeat_last_reps_and_follow_the_chosen_weight() -> None:
 
 
 def test_a_heavy_set_lowers_the_next_rows() -> None:
-    history = (session(0, fact("20", 12), fact("20", 12), fact("20", 12)),)
+    history = (session(0, fact("40", 12), fact("40", 12), fact("40", 12)),)
     suggestion = suggest(Facts(history, STRAIGHT, Decimal("2.5"), START + timedelta(3)), CONFIG)
-    done = fact("22.5", 6)
+    done = fact("42.5", 6)
     adjustment = adjust_during_workout(done, STRAIGHT, Decimal("2.5"), CONFIG)
     assert adjustment is not None
     assert adjustment.code == Code.TOO_HEAVY
     rows = remaining_sets(suggestion, history[0], (done,), adjustment)
-    assert [(r.weight, r.reps) for r in rows] == [(Decimal(20), 8), (Decimal(20), 8)]
+    assert [(r.weight, r.reps) for r in rows] == [(Decimal(40), 8), (Decimal(40), 8)]
 
 
 def test_pyramid_rows_are_lead_ins_and_one_heavy_set() -> None:
@@ -122,3 +137,15 @@ def test_overachieved_needs_a_heavier_set_or_easy_extra_reps() -> None:
     assert not overachieved(suggestion, (fact("20", 14),), 2)
     assert overachieved(suggestion, (fact("20", 14, reserve=2),), 2)
     assert overachieved(suggestion, (fact("22.5", 8),), 2)
+
+
+def test_the_status_survives_a_short_break_but_not_a_long_one() -> None:
+    short = [performance(day, fact("40", 10)) for day in (0, 3, 14)]
+    status = progress_of(
+        short, [START + timedelta(d) for d in (0, 3, 14)], START + timedelta(24), CONFIG
+    )
+    assert status.status == Status.HOLDING
+
+    days = [START + timedelta(d) for d in (0, 3, 40)]
+    long = [performance(day, fact("40", 10)) for day in (0, 3, 40)]
+    assert progress_of(long, days, START + timedelta(41), CONFIG).status == Status.LOW_DATA

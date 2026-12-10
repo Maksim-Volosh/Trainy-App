@@ -61,16 +61,17 @@ def apply_reserve(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.addons.reserve:
         return draft
     sets = judged_sets(facts.history[-1], facts.target.scheme)
-    reserves = [reserve_of(s) for s in sets]
-    if any(value is None for value in reserves):
+    # Not every set has to be marked, but the last one has to be.
+    if reserve_of(sets[-1]) is None:
         return draft
+    reserves = [value for s in sets if (value := reserve_of(s)) is not None]
     target = facts.target
     last_weight = working_weight(facts.history[-1], target.scheme)
     enough = target.reps_high if target.progression == Progression.REPS else target.reps_low
     if all(s.reps >= enough for s in sets) and all(v == 0 for v in reserves):
         return draft.explain(Rule.RESERVE, Code.LIMIT_REACHED, last_weight)
     middle = (target.reps_low + target.reps_high) / 2
-    easy = all(v is not None and v >= config.easy_reps_in_reserve for v in reserves)
+    easy = all(v >= config.easy_reps_in_reserve for v in reserves)
     if easy and all(s.reps >= middle for s in sets) and draft.weight == last_weight:
         return draft.explain(Rule.RESERVE, Code.TOO_EASY, last_weight + facts.step, step=facts.step)
     return draft

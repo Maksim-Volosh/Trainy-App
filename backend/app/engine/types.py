@@ -57,6 +57,7 @@ class Code(StrEnum):
     INJURY_WARNING = "injury_warning"
     TOO_HEAVY = "too_heavy"
     OFFER_MORE = "offer_more"
+    MORE_REPS = "more_reps"
 
 
 class Flag(StrEnum):
@@ -121,6 +122,19 @@ class Reason:
     params: dict[str, str] = field(default_factory=dict)
 
 
+class Choice(StrEnum):
+    BOLD = "bold"  # a bigger jump than one step
+    WEIGHT = "weight"  # add the step now instead of more repetitions
+
+
+@dataclass(frozen=True)
+class Option:
+    """Another weight the user may take instead of the suggested one."""
+
+    choice: Choice
+    weight: Decimal
+
+
 @dataclass(frozen=True)
 class Suggestion:
     weight: Decimal | None
@@ -131,3 +145,4 @@ class Suggestion:
     lead_ins: tuple[LeadIn, ...]
     reasons: tuple[Reason, ...]
     flags: tuple[Flag, ...]
+    options: tuple[Option, ...] = ()
