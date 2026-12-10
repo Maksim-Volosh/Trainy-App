@@ -251,7 +251,11 @@ def adjust_during_workout(
             done.weight - step,
             {"low": str(target.reps_low), "high": str(target.reps_high)},
         )
-    easy = reserve is not None and reserve >= config.very_easy_reps_in_reserve
+    # The nearer to the bottom of the range, the more has to be left in reserve.
+    easy = reserve is not None and (
+        (done.reps >= target.reps_high and reserve >= config.easy_reps_in_reserve)
+        or (done.reps >= _middle(target) and reserve >= config.very_easy_reps_in_reserve)
+    )
     if easy or done.reps >= target.reps_high + config.offer_extra_reps:
         params = {"step": str(step)}
         if is_big_step(step, done.weight, config):

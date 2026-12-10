@@ -22,8 +22,9 @@ class EngineConfig:
     heavy_reps: tuple[int, int] = (6, 10)  # the heavy set of a pyramid
     # Lead-in sets of a pyramid: share of the heavy weight and repetitions.
     lead_ins: tuple[tuple[Decimal, int], ...] = ((Decimal("0.6"), 12), (Decimal("0.8"), 10))
-    easy_reps_in_reserve: int = 3  # all sets this easy: add weight early
-    very_easy_reps_in_reserve: int = 4  # during a workout: offer more weight
+    # All sets this easy: add weight early. During a workout: enough at the top of the range.
+    easy_reps_in_reserve: int = 3
+    very_easy_reps_in_reserve: int = 4  # during a workout: enough from the middle of it
     # Below this a pause changes nothing, even after sickness or an injury.
     break_days: int = 7
     # A pause of the muscles for rest or being busy counts from this long: a workout

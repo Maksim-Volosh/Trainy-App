@@ -252,10 +252,17 @@ def test_adjusting_during_a_workout() -> None:
     assert adjust(work("22.5", 9, kind=Kind.FAILURE)) == (Code.TOO_HEAVY, Decimal(20))
     assert adjust(work("22.5", 12, reserve=4)) == (Code.OFFER_MORE, Decimal(25))
     assert adjust(work("22.5", 10)) is None
-    # Clearly above the range is enough; so is a lot in reserve anywhere in it.
+    # Two repetitions above the range are enough, whatever was left.
     assert adjust(work("22.5", 14)) == (Code.OFFER_MORE, Decimal(25))
+    assert adjust(work("22.5", 14, reserve=0)) == (Code.OFFER_MORE, Decimal(25))
     assert adjust(work("22.5", 13)) is None
+    # At the top of the range three in reserve are enough, from its middle four.
+    assert adjust(work("22.5", 12, reserve=2)) is None
+    assert adjust(work("22.5", 12, reserve=3)) == (Code.OFFER_MORE, Decimal(25))
+    assert adjust(work("22.5", 13, reserve=3)) == (Code.OFFER_MORE, Decimal(25))
+    assert adjust(work("22.5", 11, reserve=3)) is None
     assert adjust(work("22.5", 10, reserve=4)) == (Code.OFFER_MORE, Decimal(25))
+    assert adjust(work("22.5", 9, reserve=4)) is None
 
 
 def test_outcome_for_the_journal() -> None:
