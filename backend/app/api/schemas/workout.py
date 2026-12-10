@@ -121,7 +121,7 @@ class WorkoutExerciseData(BaseModel):
     replace_reason: ReplaceReason | None
     plan: PlanData | None
     suggestion: SuggestionData | None
-    previous: HistoryData | None
+    recent: list[HistoryData]
     sets: list[LoggedSetData]
     planned: list[PlannedSetData]
     adjustment: ReasonData | None
@@ -208,7 +208,7 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
             scheme=plan.scheme, sets=plan.sets, reps_low=plan.reps_low, reps_high=plan.reps_high
         ),
         suggestion=None if view.suggestion is None else map_suggestion_to_data(view.suggestion),
-        previous=None if view.previous is None else map_history_to_data(view.previous),
+        recent=[map_history_to_data(entry) for entry in view.recent],
         sets=[_map_set(s, view.records.get(s.id)) for s in item.sets],
         planned=[
             PlannedSetData(weight=None if p.weight is None else float(p.weight), reps=p.reps)

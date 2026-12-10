@@ -44,7 +44,7 @@ class ExerciseView:
     step: Decimal
     rest_seconds: int
     suggestion: ExerciseSuggestion | None  # None for imported workouts
-    previous: HistoryEntry | None
+    recent: tuple[HistoryEntry, ...]  # the latest workouts with the exercise, newest first
     planned: tuple[PlannedSet, ...]
     adjustment: Reason | None
     records: dict[int, Record]  # by set ID
@@ -185,7 +185,7 @@ class WorkoutViewBuilder:
                 item.plan.rest_seconds if item.plan else None, exercise.is_compound, settings
             ),
             suggestion=suggestion,
-            previous=map_performance_to_history(previous) if previous else None,
+            recent=tuple(map_performance_to_history(p) for p in reversed(done_before[-3:])),
             planned=planned,
             adjustment=adjustment,
             records={k: v for k, v in records.items() if k in ids},

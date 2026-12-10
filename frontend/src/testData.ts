@@ -58,7 +58,7 @@ export const WORKOUT: Workout = {
       replace_reason: null,
       plan: { scheme: 'straight', sets: 3, reps_low: 8, reps_high: 12 },
       suggestion: null,
-      previous: null,
+      recent: [],
       sets: [],
       planned: [
         { weight: 40, reps: 10 },

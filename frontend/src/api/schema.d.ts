@@ -1512,7 +1512,8 @@ export interface components {
       replace_reason: components['schemas']['ReplaceReason'] | null;
       plan: components['schemas']['PlanData'] | null;
       suggestion: components['schemas']['SuggestionData'] | null;
-      previous: components['schemas']['HistoryData'] | null;
+      /** Recent */
+      recent: components['schemas']['HistoryData'][];
       /** Sets */
       sets: components['schemas']['LoggedSetData'][];
       /** Planned */

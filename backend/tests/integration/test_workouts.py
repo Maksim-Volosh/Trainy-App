@@ -128,7 +128,7 @@ async def test_the_next_workout_gets_a_suggestion_and_records(
     workout, sets_url = await start_with_exercise(client, auth)
     item = workout["exercises"][0]
     assert item["suggestion"]["weight"] == 42.5
-    assert item["previous"]["sets"][0]["weight"] == 40
+    assert item["recent"][0]["sets"][0]["weight"] == 40
     done = (await client.post(sets_url, json=new_set(42.5, 8), headers=auth)).json()
     record = done["exercises"][0]["sets"][0]["record"]
     assert record["color"] == "gold"

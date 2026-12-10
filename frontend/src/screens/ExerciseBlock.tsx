@@ -441,7 +441,7 @@ export function ExerciseBlock(props: Props) {
     actions.removeExercise();
   };
 
-  const previous = item.previous;
+  const previous = item.recent[0];
   return (
     <section className="exercise" aria-label={item.name}>
       <header>
@@ -458,7 +458,7 @@ export function ExerciseBlock(props: Props) {
           })}
         </p>
       )}
-      {active && advice && <SuggestionBlock suggestion={advice} previous={previous} compact />}
+      {active && advice && <SuggestionBlock suggestion={advice} history={item.recent} compact />}
       {active && item.adjustment && (
         <p className="adjust">
           {t(

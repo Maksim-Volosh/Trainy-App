@@ -183,6 +183,8 @@ test('explains the suggested weight', async () => {
   fireEvent.click(screen.getByText('Почему?'));
 
   expect(screen.getByText('В прошлый раз рабочий вес: 22,5 кг')).toBeTruthy();
+  // Every set of the past workout has a line of its own.
+  expect(document.querySelector('.past li')?.textContent).toBe('122,5 кг × 10');
   expect(
     screen.getByText(
       'В прошлый раз все подходы дошли до 12. Прибавляем 2,5 кг: начни с 8 повторений и набирай.',

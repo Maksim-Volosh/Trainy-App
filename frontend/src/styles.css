@@ -914,6 +914,41 @@ button.pager-list {
   border-left: 3px solid var(--accent);
 }
 
+/* Past workouts under "why": one set a line, weights in a column. */
+.past h3 {
+  margin: var(--s2) 0 var(--s1);
+  color: var(--hint);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.past ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past li {
+  display: grid;
+  grid-template-columns: 20px auto 1fr;
+  gap: var(--s3);
+  align-items: baseline;
+  padding: var(--s1) 0;
+}
+
+.past li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* Only a number here, not the button it is among the sets being done. */
+.past li span.set-type {
+  width: auto;
+  min-height: 0;
+  border: 0;
+  background: none;
+  color: var(--hint);
+}
+
 .suggestion.compact {
   gap: var(--s1);
   padding: var(--s3) var(--s4);

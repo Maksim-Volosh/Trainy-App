@@ -238,7 +238,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
           </ul>
         </>
       )}
-      <SuggestionBlock suggestion={exercise.suggestion} previous={exercise.history[0]} />
+      <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
       {exercise.history.length > 0 && <Progress exercise={exercise} />}
       {exercise.history.length > 0 && <Recent history={exercise.history} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
