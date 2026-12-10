@@ -65,6 +65,11 @@ class FinishWorkout:
                 outcome = classify_outcome(suggestion.decision.weight, done)
                 outcomes.append((suggestion.journal_id, outcome))
         await self._locks.lock_user(user_id)
+        if not has_sets:
+            # A set may have arrived while this request was getting here.
+            current = await self._log.get(workout.id, user_id)
+            if current is None or any(item.sets for item in current.exercises):
+                return True
         for journal_id, outcome in outcomes:
             await self._journal.set_outcome(journal_id, workout.id, outcome)
         if has_sets:

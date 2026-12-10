@@ -322,3 +322,48 @@ async def test_parallel_starts_and_taps_do_not_duplicate(
     body = new_set()
     await asyncio.gather(*(client.post(sets_url, json=body, headers=auth) for _ in range(5)))
     assert await database.fetchval("SELECT count(*) FROM sets") == 1
+
+
+async def test_a_replaced_exercise_has_no_rows_left_and_can_still_be_deleted(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    own = await client.post(
+        "/api/exercises",
+        json={
+            "name": "Мой жим",
+            "primary_muscles": ["chest"],
+            "secondary_muscles": [],
+            "equipment": "machine",
+            "movement_type": "horizontal_press",
+            "is_compound": True,
+            "weight_type": "total",
+        },
+        headers=auth,
+    )
+    mine = own.json()["id"]
+    other = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    workout = (await client.post("/api/workouts", json={"today": TODAY}, headers=auth)).json()
+    url = f"/api/workouts/{workout['id']}"
+    added = await client.post(f"{url}/exercises", json={"exercise_id": mine}, headers=auth)
+    item = added.json()["exercises"][0]["id"]
+    replaced = await client.post(
+        f"{url}/exercises/{item}/replace",
+        json={"exercise_id": other, "reason": "missing"},
+        headers=auth,
+    )
+    assert replaced.json()["exercises"][0]["replaced_name"] == "Мой жим"
+    assert (await client.delete(f"/api/exercises/{mine}", headers=auth)).status_code == 204
+
+    _, sets_url = await start_with_exercise(client, auth)
+    await client.post(sets_url, json=new_set(), headers=auth)
+    first = (await client.get(url, headers=auth)).json()["exercises"][-1]
+    base = f"{url}/exercises/{first['id']}"
+    similar = (await client.get(f"{base}/replacements", headers=auth)).json()
+    after = await client.post(
+        f"{base}/replace",
+        json={"exercise_id": similar[0]["id"], "reason": "busy"},
+        headers=auth,
+    )
+    old = next(e for e in after.json()["exercises"] if e["id"] == first["id"])
+    assert old["planned"] == []

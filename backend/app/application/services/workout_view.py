@@ -1,6 +1,6 @@
 """A workout with everything the screen shows: suggestions, rows to do, records."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
@@ -113,6 +113,9 @@ class WorkoutViewBuilder:
             view = await self._view(
                 user_id, workout, item, exercise, own, settings, before, exercises
             )
+            # What was left of a replaced exercise is done by its replacement now.
+            if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
+                view = replace(view, planned=(), adjustment=None)
             views.append(view)
             if view.suggestion is not None:
                 done = tuple(map_set_to_fact(s) for s in item.sets)

@@ -17,7 +17,7 @@ from app.domain.services.search_text import (
     normalize_search_text,
     split_query,
 )
-from app.infrastructure.models import ExerciseModel
+from app.infrastructure.models import ExerciseModel, WorkoutExerciseModel
 
 # Shorter words have too few trigrams to be matched with typos.
 _MIN_FUZZY_LENGTH = 4
@@ -136,4 +136,10 @@ class ExerciseRepository(IExerciseRepository):
         return True
 
     async def delete(self, exercise_id: int) -> None:
+        # "Done instead of" is only a remark: it must not keep the exercise alive.
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(WorkoutExerciseModel.replaced_exercise_id == exercise_id)
+            .values(replaced_exercise_id=None, replace_reason=None)
+        )
         await self._session.execute(delete(ExerciseModel).where(ExerciseModel.id == exercise_id))

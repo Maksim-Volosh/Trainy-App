@@ -263,7 +263,6 @@ export const ru = {
   'workout.formBack': 'Форма вернулась',
   'workout.delete': 'Удалить тренировку',
   'workout.deleteConfirm': 'Удалить эту тренировку насовсем?',
-  'workout.emptyDropped': 'В тренировке не было подходов, она не сохранена.',
 
   'replace.title': 'Почему меняем?',
   'replace.library': 'Найти в библиотеке',
