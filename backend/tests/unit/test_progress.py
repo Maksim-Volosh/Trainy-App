@@ -1,6 +1,8 @@
 from datetime import date, timedelta
 from decimal import Decimal
 
+import pytest
+
 from app.domain.entities.workout import LoggedSetEntity, SetType, SetValues
 from app.domain.services.journal import Performance, progress_of
 from app.engine.config import EngineConfig
@@ -107,7 +109,32 @@ def test_planned_rows_repeat_last_reps_and_follow_the_chosen_weight() -> None:
     assert [(r.weight, r.reps) for r in rows] == [(Decimal(20), 12), (Decimal(20), 11), (20, 10)]
     done = (fact("25", 9, Kind.WARMUP), fact("17.5", 12))
     rows = remaining_sets(suggestion, history[0], done, None)
-    assert [r.weight for r in rows] == [Decimal("17.5"), Decimal("17.5")]
+    # The next sets repeat what was just done, not what was done last time.
+    assert [(r.weight, r.reps) for r in rows] == [(Decimal("17.5"), 12)] * 2
+    rows = remaining_sets(suggestion, history[0], (fact("20", 12), fact("20", 9)), None)
+    assert [(r.weight, r.reps) for r in rows] == [(Decimal(20), 9)]
+    rows = remaining_sets(suggestion, history[0], (fact("20", 6),), None)
+    assert [r.reps for r in rows] == [8, 8]  # never below the range
+
+
+@pytest.mark.parametrize(
+    ("sets", "reps"),
+    [
+        # Reps above the range stay when the weight does.
+        ((fact("20", 14), fact("20", 10), fact("20", 9)), [14, 10, 9]),
+        # Lighter sets before the working ones do not shift the rows.
+        ((fact("10", 15), fact("20", 11), fact("20", 10)), [11, 10, 10]),
+        ((fact("20", 12), fact("20", 7), fact("20", 6)), [12, 8, 8]),
+    ],
+)
+def test_rows_start_from_the_sets_done_with_this_weight(
+    sets: tuple[SetFact, ...], reps: list[int]
+) -> None:
+    history = (session(0, *sets),)
+    suggestion = suggest(Facts(history, STRAIGHT, Decimal("2.5"), START + timedelta(3)), CONFIG)
+    rows = remaining_sets(suggestion, history[0], (), None)
+    assert suggestion.weight == Decimal(20)
+    assert [r.reps for r in rows] == reps
 
 
 def test_a_heavy_set_lowers_the_next_rows() -> None:

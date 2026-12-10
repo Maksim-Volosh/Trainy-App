@@ -193,6 +193,19 @@ test('brings the usual range back once more weight is taken', async () => {
   expect(screen.getByLabelText<HTMLInputElement>('Повторы').value).toBe('8');
 });
 
+test('keeps last reps until another weight is taken, then starts from the bottom', async () => {
+  const item = workout.exercises[0];
+  item.adjustment = { rule: 'adjust', code: 'offer_more', weight: 42.5, params: {} };
+  item.planned = item.planned.map((set) => ({ ...set, weight: 40, reps: 11 }));
+  await renderScreen();
+  const reps = screen.getByLabelText<HTMLInputElement>('Повторы');
+  expect(reps.value).toBe('11');
+
+  fireEvent.click(screen.getByText('Взять 42,5 кг'));
+
+  expect(reps.value).toBe(`${item.plan!.reps_low}`);
+});
+
 test('offers the usual weight or one counted from a set far heavier than usual', async () => {
   const item = workout.exercises[0];
   item.suggestion = {

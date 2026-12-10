@@ -368,15 +368,23 @@ export function ExerciseBlock(props: Props) {
   const recorded = done.length + waiting.length;
   const count = active ? planned.length + extra + (planned.length + recorded ? 0 : 1) : 0;
   const advice = item.suggestion && withTakenWeight(item.suggestion, chosen);
-  const tookWeight = advice !== item.suggestion;
+  // Until the server has the set, the next ones repeat it here: the gym may be offline.
+  const sent = waiting.at(-1)?.values;
+  const repeated =
+    sent && item.plan?.scheme === 'straight' && (sent.type === 'work' || sent.type === 'failure')
+      ? { weight: sent.weight, reps: Math.max(sent.reps, item.plan.reps_low) }
+      : null;
+  const working = planned.at(-1)?.weight;
   const rows = Array.from({ length: count }, (_, index) => {
-    const base = planned[index] ?? planned.at(-1) ?? fallback;
-    // An offered weight replaces the suggested one, not the light sets before it.
-    const offered = chosen !== null && base.weight === (item.suggestion?.weight ?? base.weight);
+    const base = repeated ?? planned[index] ?? planned.at(-1) ?? fallback;
+    // An offered weight replaces the working one, not the light sets before it.
+    const offered = chosen !== null && base.weight === (repeated?.weight ?? working ?? base.weight);
+    // Reps done with another weight say nothing: a new one starts from the bottom.
+    const anew = offered && chosen !== base.weight && item.plan;
     return {
       type: 'work' as const,
       weight: toFieldText(offered ? chosen : (base.weight ?? fallback.weight)),
-      reps: `${offered && tookWeight ? advice!.reps_low : base.reps}`,
+      reps: `${anew ? item.plan!.reps_low : base.reps}`,
     };
   });
   const number = recorded + 1;
