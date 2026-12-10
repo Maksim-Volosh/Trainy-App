@@ -13,11 +13,13 @@ from app.application.use_cases.control_rest import ControlRest
 from app.application.use_cases.create_exercise import CreateExercise
 from app.application.use_cases.delete_exercise import DeleteExercise
 from app.application.use_cases.deliver_rest_messages import DeliverRestMessages
+from app.application.use_cases.export_data import ExportData
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_exercise import GetExercise
 from app.application.use_cases.get_today import GetToday
 from app.application.use_cases.list_history import ListHistory
 from app.application.use_cases.log_sets import LogSets
+from app.application.use_cases.manage_preferences import ManagePreferences
 from app.application.use_cases.manage_programs import ManagePrograms
 from app.application.use_cases.preview_import import PreviewImport
 from app.application.use_cases.read_workout import ReadWorkout
@@ -33,6 +35,7 @@ from app.core.config import Settings
 from app.domain.interfaces.messenger import IMessenger
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.engine.config import EngineConfig
+from app.infrastructure.bot.messenger import TelegramMessenger
 from app.infrastructure.db import UnitOfWork
 from app.infrastructure.repositories.exercise_repository import ExerciseRepository
 from app.infrastructure.repositories.exercise_settings_repository import (
@@ -51,9 +54,10 @@ from app.infrastructure.repositories.workout_repository import WorkoutRepository
 class RequestContainer:
     """Builds the objects of one request on top of its database session."""
 
-    def __init__(self, settings: Settings, session: AsyncSession) -> None:
+    def __init__(self, settings: Settings, session: AsyncSession, messenger: IMessenger) -> None:
         self._settings = settings
         self._session = session
+        self._messenger = messenger
 
     def authenticate_user(self) -> AuthenticateUser:
         return AuthenticateUser(
@@ -208,10 +212,10 @@ class RequestContainer:
             UnitOfWork(self._session),
         )
 
-    def deliver_rest_messages(self, messenger: IMessenger) -> DeliverRestMessages:
+    def deliver_rest_messages(self) -> DeliverRestMessages:
         return DeliverRestMessages(
             RestMessageRepository(self._session),
-            messenger,
+            self._messenger,
             UnitOfWork(self._session),
             self._settings.rest_message_ttl_seconds,
         )
@@ -235,6 +239,24 @@ class RequestContainer:
             self._exercises(),
             self.finish_workout(),
             self._settings.engine,
+        )
+
+    def manage_preferences(self) -> ManagePreferences:
+        return ManagePreferences(
+            PreferencesRepository(self._session),
+            WorkoutRepository(self._session),
+            UnitOfWork(self._session),
+        )
+
+    def rest_warmup_default(self) -> int:
+        return self._settings.rest_warmup_seconds
+
+    def export_data(self) -> ExportData:
+        return ExportData(
+            WorkoutLogRepository(self._session),
+            self._exercises(),
+            ExerciseSettingsRepository(self._session),
+            self._messenger,
         )
 
     def create_exercise(self) -> CreateExercise:
@@ -263,7 +285,9 @@ class RequestContainer:
 
 
 class Container:
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, messenger: IMessenger | None = None) -> None:
+        # The API only sends files; the bot passes the client it polls with.
+        self.messenger = messenger or TelegramMessenger(settings.bot_token.get_secret_value())
         self._engine = create_async_engine(settings.database_url, pool_pre_ping=True)
         self._sessions = async_sessionmaker(self._engine, expire_on_commit=False)
         self._settings = settings
@@ -271,7 +295,8 @@ class Container:
     @asynccontextmanager
     async def request_scope(self) -> AsyncIterator[RequestContainer]:
         async with self._sessions() as session:
-            yield RequestContainer(self._settings, session)
+            yield RequestContainer(self._settings, session, self.messenger)
 
     async def close(self) -> None:
+        await self.messenger.close()
         await self._engine.dispose()

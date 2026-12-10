@@ -1,0 +1,98 @@
+from datetime import date
+from decimal import Decimal
+from typing import Annotated
+
+from pydantic import BaseModel, Field
+
+from app.domain.entities.exercise import Muscle
+from app.domain.entities.preferences import (
+    Experience,
+    Goal,
+    ProfileEntity,
+    Sex,
+    UserSettingsEntity,
+)
+
+Rest = Annotated[int, Field(ge=0, le=900)] | None
+
+
+class SettingsData(BaseModel):
+    vibration: bool
+    bot_messages: bool
+    rest_compound_seconds: Rest  # null keeps the app default
+    rest_isolation_seconds: Rest
+    rest_warmup_seconds: Rest
+    reserve: bool
+    breaks: bool
+    adjust: bool
+    plateau: bool
+    muscle_counter: bool
+    muscle_targets: dict[Muscle, Annotated[int, Field(ge=1, le=60)]]
+
+
+class SettingsResponse(SettingsData):
+    default_rest_compound: int
+    default_rest_isolation: int
+    default_rest_warmup: int
+
+
+class ProfileData(BaseModel):
+    experience: Experience | None = None
+    goal: Goal | None = None
+    days_per_week: Annotated[int, Field(ge=1, le=7)] | None = None
+    minutes: Annotated[int, Field(ge=10, le=300)] | None = None
+    sex: Sex | None = None
+    birth_year: Annotated[int, Field(ge=1920, le=date.today().year)] | None = None
+    height_cm: Annotated[int, Field(ge=100, le=250)] | None = None
+    body_weight: Annotated[float, Field(ge=30, le=300)] | None = None
+    onboarded: bool = False
+
+
+class ProfileResponse(ProfileData):
+    exercises_with_history: int
+
+
+def map_settings_to_response(
+    settings: UserSettingsEntity, compound: int, isolation: int, warmup: int
+) -> SettingsResponse:
+    return SettingsResponse(
+        vibration=settings.vibration,
+        bot_messages=settings.bot_messages,
+        rest_compound_seconds=settings.rest_compound_seconds,
+        rest_isolation_seconds=settings.rest_isolation_seconds,
+        rest_warmup_seconds=settings.rest_warmup_seconds,
+        reserve=settings.reserve,
+        breaks=settings.breaks,
+        adjust=settings.adjust,
+        plateau=settings.plateau,
+        muscle_counter=settings.muscle_counter,
+        muscle_targets=settings.muscle_targets,
+        default_rest_compound=compound,
+        default_rest_isolation=isolation,
+        default_rest_warmup=warmup,
+    )
+
+
+def map_data_to_user_settings(data: SettingsData) -> UserSettingsEntity:
+    return UserSettingsEntity(**data.model_dump())
+
+
+def map_profile_to_response(profile: ProfileEntity, exercises: int) -> ProfileResponse:
+    return ProfileResponse(
+        experience=profile.experience,
+        goal=profile.goal,
+        days_per_week=profile.days_per_week,
+        minutes=profile.minutes,
+        sex=profile.sex,
+        birth_year=profile.birth_year,
+        height_cm=profile.height_cm,
+        body_weight=None if profile.body_weight is None else float(profile.body_weight),
+        onboarded=profile.onboarded,
+        exercises_with_history=exercises,
+    )
+
+
+def map_data_to_profile(data: ProfileData) -> ProfileEntity:
+    values = data.model_dump()
+    weight = values.pop("body_weight")
+    return ProfileEntity(**values, body_weight=None if weight is None else Decimal(str(weight)))

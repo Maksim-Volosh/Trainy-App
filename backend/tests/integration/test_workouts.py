@@ -49,6 +49,13 @@ class FakeMessenger(IMessenger):
     def __init__(self) -> None:
         self.sent: list[tuple[int, str, int]] = []
         self.deleted: list[int] = []
+        self.files: list[tuple[int, str, bytes]] = []
+
+    async def close(self) -> None:
+        pass
+
+    async def send_file(self, telegram_id: int, name: str, content: bytes) -> None:
+        self.files.append((telegram_id, name, content))
 
     async def send_rest_over(self, telegram_id: int, exercise_name: str, set_number: int) -> int:
         self.sent.append((telegram_id, exercise_name, set_number))
@@ -61,9 +68,9 @@ class FakeMessenger(IMessenger):
 async def run_worker(settings: Settings, messenger: FakeMessenger) -> None:
     from datetime import UTC, datetime
 
-    container = Container(settings)
+    container = Container(settings, messenger)
     async with container.request_scope() as scope:
-        await scope.deliver_rest_messages(messenger).execute(datetime.now(UTC))
+        await scope.deliver_rest_messages().execute(datetime.now(UTC))
     await container.close()
 
 

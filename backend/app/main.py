@@ -4,7 +4,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.api.routers import exercises, imports, me, programs, today, workouts
+from app.api.routers import (
+    exercises,
+    imports,
+    me,
+    preferences,
+    programs,
+    today,
+    workouts,
+)
 from app.core.config import Settings
 from app.core.container import Container
 from app.domain.exceptions import (
@@ -61,6 +69,7 @@ def create_app() -> FastAPI:
     app.include_router(programs.router, prefix="/api")
     app.include_router(workouts.router, prefix="/api")
     app.include_router(today.router, prefix="/api")
+    app.include_router(preferences.router, prefix="/api")
 
     @app.get("/api/health", include_in_schema=False)
     async def health() -> dict[str, str]:
