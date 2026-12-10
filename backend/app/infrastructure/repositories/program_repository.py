@@ -1,0 +1,191 @@
+from sqlalchemy import delete, exists, func, select, update
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.domain.entities.program import (
+    DayDraft,
+    DayEntity,
+    DayExerciseEntity,
+    NamedDayExerciseEntity,
+    ProgramDraft,
+    ProgramEntity,
+    ProgramSummaryEntity,
+    Schedule,
+)
+from app.domain.interfaces.program_repository import IProgramRepository
+from app.engine.types import Scheme
+from app.infrastructure.models import (
+    ExerciseModel,
+    ProgramDayModel,
+    ProgramExerciseModel,
+    ProgramModel,
+)
+
+
+def map_model_to_plan(model: ProgramExerciseModel) -> DayExerciseEntity:
+    return DayExerciseEntity(
+        exercise_id=model.exercise_id,
+        scheme=Scheme(model.scheme),
+        sets=model.sets,
+        reps_low=model.reps_low,
+        reps_high=model.reps_high,
+        rest_seconds=model.rest_seconds,
+    )
+
+
+class ProgramRepository(IProgramRepository):
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def _fill_day(self, day_id: int, day: DayDraft) -> None:
+        self._session.add_all(
+            ProgramExerciseModel(
+                day_id=day_id,
+                exercise_id=item.exercise_id,
+                position=position,
+                scheme=item.scheme,
+                sets=item.sets,
+                reps_low=item.reps_low,
+                reps_high=item.reps_high,
+                rest_seconds=item.rest_seconds,
+            )
+            for position, item in enumerate(day.exercises)
+        )
+
+    async def list_summaries(self, user_id: int) -> list[ProgramSummaryEntity]:
+        statement = (
+            select(ProgramModel, func.count(ProgramDayModel.id))
+            .outerjoin(ProgramDayModel, ProgramDayModel.program_id == ProgramModel.id)
+            .where(ProgramModel.user_id == user_id)
+            .group_by(ProgramModel.id)
+            .order_by(ProgramModel.id)
+        )
+        return [
+            ProgramSummaryEntity(model.id, model.name, model.is_active, days)
+            for model, days in await self._session.execute(statement)
+        ]
+
+    async def get(self, program_id: int, user_id: int) -> ProgramEntity | None:
+        statement = select(ProgramModel).where(
+            ProgramModel.id == program_id, ProgramModel.user_id == user_id
+        )
+        program = await self._session.scalar(statement)
+        if program is None:
+            return None
+        days = await self._session.scalars(
+            select(ProgramDayModel)
+            .where(ProgramDayModel.program_id == program_id)
+            .order_by(ProgramDayModel.position, ProgramDayModel.id)
+        )
+        items = await self._session.execute(
+            select(ProgramExerciseModel, ExerciseModel.name_ru)
+            .join(ExerciseModel, ExerciseModel.id == ProgramExerciseModel.exercise_id)
+            .join(ProgramDayModel, ProgramDayModel.id == ProgramExerciseModel.day_id)
+            .where(ProgramDayModel.program_id == program_id)
+            .order_by(ProgramExerciseModel.position, ProgramExerciseModel.id)
+        )
+        by_day: dict[int, list[NamedDayExerciseEntity]] = {}
+        for model, name in items:
+            named = NamedDayExerciseEntity(name, map_model_to_plan(model))
+            by_day.setdefault(model.day_id, []).append(named)
+        return ProgramEntity(
+            id=program.id,
+            user_id=program.user_id,
+            name=program.name,
+            schedule=Schedule(program.schedule),
+            is_active=program.is_active,
+            days=tuple(
+                DayEntity(
+                    id=day.id,
+                    name=day.name,
+                    weekdays=tuple(day.weekdays),
+                    exercises=tuple(by_day.get(day.id, [])),
+                )
+                for day in days
+            ),
+        )
+
+    async def create(self, user_id: int, draft: ProgramDraft) -> int:
+        has_program = await self._session.scalar(
+            select(exists().where(ProgramModel.user_id == user_id))
+        )
+        program = ProgramModel(
+            user_id=user_id,
+            name=draft.name,
+            schedule=draft.schedule,
+            is_active=not has_program,
+        )
+        self._session.add(program)
+        await self._session.flush()
+        await self.replace(program.id, draft)
+        return program.id
+
+    async def replace(self, program_id: int, draft: ProgramDraft) -> None:
+        # The row lock makes parallel saves of one program wait for each other.
+        await self._session.execute(
+            update(ProgramModel)
+            .where(ProgramModel.id == program_id)
+            .values(name=draft.name, schedule=draft.schedule)
+        )
+        stored = {
+            day.id: day
+            for day in await self._session.scalars(
+                select(ProgramDayModel).where(ProgramDayModel.program_id == program_id)
+            )
+        }
+        kept: set[int] = set()
+        for position, day in enumerate(draft.days):
+            model = stored.get(day.id) if day.id is not None and day.id not in kept else None
+            if model is None:
+                model = ProgramDayModel(program_id=program_id)
+                self._session.add(model)
+            model.position = position
+            model.name = day.name
+            model.weekdays = list(day.weekdays)
+            await self._session.flush()
+            kept.add(model.id)
+            await self._session.execute(
+                delete(ProgramExerciseModel).where(ProgramExerciseModel.day_id == model.id)
+            )
+            await self._fill_day(model.id, day)
+        await self._session.execute(
+            delete(ProgramDayModel).where(
+                ProgramDayModel.program_id == program_id, ProgramDayModel.id.not_in(kept)
+            )
+        )
+
+    async def activate(self, program_id: int, user_id: int) -> None:
+        # One statement, so parallel calls cannot leave two programs active.
+        await self._session.execute(
+            update(ProgramModel)
+            .where(ProgramModel.user_id == user_id)
+            .values(is_active=ProgramModel.id == program_id)
+        )
+
+    async def delete(self, program_id: int) -> None:
+        await self._session.execute(delete(ProgramModel).where(ProgramModel.id == program_id))
+
+    async def find_plan(self, user_id: int, exercise_id: int) -> DayExerciseEntity | None:
+        statement = (
+            select(ProgramExerciseModel)
+            .join(ProgramDayModel, ProgramDayModel.id == ProgramExerciseModel.day_id)
+            .join(ProgramModel, ProgramModel.id == ProgramDayModel.program_id)
+            .where(
+                ProgramModel.user_id == user_id,
+                ProgramModel.is_active,
+                ProgramExerciseModel.exercise_id == exercise_id,
+            )
+            .order_by(ProgramDayModel.position, ProgramExerciseModel.position)
+            .limit(1)
+        )
+        model = await self._session.scalar(statement)
+        return None if model is None else map_model_to_plan(model)
+
+    async def uses_exercise(self, user_id: int, exercise_id: int) -> bool:
+        statement = select(
+            exists()
+            .where(ProgramExerciseModel.exercise_id == exercise_id)
+            .where(ProgramExerciseModel.day_id == ProgramDayModel.id)
+            .where(ProgramDayModel.program_id == ProgramModel.id)
+            .where(ProgramModel.user_id == user_id)
+        )
+        return bool(await self._session.scalar(statement))

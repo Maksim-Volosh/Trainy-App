@@ -1,0 +1,49 @@
+from datetime import datetime
+
+from sqlalchemy import DateTime, ForeignKey, SmallInteger, String, func
+from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.infrastructure.db import Base
+
+
+class ProgramModel(Base):
+    __tablename__ = "programs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(80))
+    schedule: Mapped[str] = mapped_column(String(16))
+    is_active: Mapped[bool]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ProgramDayModel(Base):
+    __tablename__ = "program_days"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    program_id: Mapped[int] = mapped_column(
+        ForeignKey("programs.id", ondelete="CASCADE"), index=True
+    )
+    position: Mapped[int]
+    name: Mapped[str] = mapped_column(String(80))
+    weekdays: Mapped[list[int]] = mapped_column(ARRAY(SmallInteger))
+
+
+class ProgramExerciseModel(Base):
+    __tablename__ = "program_exercises"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    day_id: Mapped[int] = mapped_column(
+        ForeignKey("program_days.id", ondelete="CASCADE"), index=True
+    )
+    # Deferred for the same reason as in workouts: deleting a user removes both sides.
+    exercise_id: Mapped[int] = mapped_column(
+        ForeignKey("exercises.id", deferrable=True, initially="DEFERRED"), index=True
+    )
+    position: Mapped[int]
+    scheme: Mapped[str] = mapped_column(String(16))
+    sets: Mapped[int]
+    reps_low: Mapped[int]
+    reps_high: Mapped[int]
+    rest_seconds: Mapped[int | None]

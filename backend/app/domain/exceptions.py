@@ -20,7 +20,7 @@ class DuplicateExerciseNameError(Exception):
 
 
 class ExerciseInUseError(Exception):
-    message = "The exercise has recorded sets."
+    message = "The exercise is used in your history or programs."
 
     def __init__(self) -> None:
         super().__init__(self.message)
@@ -42,6 +42,13 @@ class ImportNotFoundError(Exception):
 
 class IncompleteMappingError(Exception):
     message = "Every exercise of the file needs a choice."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)
+
+
+class ProgramNotFoundError(Exception):
+    message = "Program not found."
 
     def __init__(self) -> None:
         super().__init__(self.message)

@@ -1,0 +1,37 @@
+from abc import ABC, abstractmethod
+
+from app.domain.entities.program import (
+    DayExerciseEntity,
+    ProgramDraft,
+    ProgramEntity,
+    ProgramSummaryEntity,
+)
+
+
+class IProgramRepository(ABC):
+    @abstractmethod
+    async def list_summaries(self, user_id: int) -> list[ProgramSummaryEntity]: ...
+
+    @abstractmethod
+    async def get(self, program_id: int, user_id: int) -> ProgramEntity | None: ...
+
+    @abstractmethod
+    async def create(self, user_id: int, draft: ProgramDraft) -> int:
+        """The first program of a user becomes active."""
+
+    @abstractmethod
+    async def replace(self, program_id: int, draft: ProgramDraft) -> None:
+        """Keep the days that have an ID of this program, add the rest, drop the missing."""
+
+    @abstractmethod
+    async def activate(self, program_id: int, user_id: int) -> None: ...
+
+    @abstractmethod
+    async def delete(self, program_id: int) -> None: ...
+
+    @abstractmethod
+    async def find_plan(self, user_id: int, exercise_id: int) -> DayExerciseEntity | None:
+        """How the active program wants the exercise done, if it has it."""
+
+    @abstractmethod
+    async def uses_exercise(self, user_id: int, exercise_id: int) -> bool: ...

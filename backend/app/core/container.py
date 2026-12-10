@@ -9,21 +9,25 @@ from app.application.use_cases.authenticate_user import AuthenticateUser
 from app.application.use_cases.create_exercise import CreateExercise
 from app.application.use_cases.delete_exercise import DeleteExercise
 from app.application.use_cases.get_exercise import GetExercise
+from app.application.use_cases.manage_programs import ManagePrograms
 from app.application.use_cases.preview_import import PreviewImport
 from app.application.use_cases.register_user import RegisterUser
 from app.application.use_cases.save_exercise_settings import SaveExerciseSettings
+from app.application.use_cases.save_program import SaveProgram
 from app.application.use_cases.search_exercises import SearchExercises
 from app.application.use_cases.suggest_exercise import SuggestExercise
 from app.application.use_cases.update_exercise import UpdateExercise
 from app.application.use_cases.upload_import import UploadImport
 from app.core.config import Settings
 from app.domain.services.exercise_defaults import ExerciseDefaults
+from app.engine.config import EngineConfig
 from app.infrastructure.db import UnitOfWork
 from app.infrastructure.repositories.exercise_repository import ExerciseRepository
 from app.infrastructure.repositories.exercise_settings_repository import (
     ExerciseSettingsRepository,
 )
 from app.infrastructure.repositories.import_repository import ImportRepository
+from app.infrastructure.repositories.program_repository import ProgramRepository
 from app.infrastructure.repositories.suggestion_repository import SuggestionRepository
 from app.infrastructure.repositories.user_repository import UserRepository
 from app.infrastructure.repositories.workout_repository import WorkoutRepository
@@ -90,9 +94,21 @@ class RequestContainer:
             self._settings.exercise_history_limit,
         )
 
+    def save_program(self) -> SaveProgram:
+        return SaveProgram(
+            ProgramRepository(self._session), self._exercises(), UnitOfWork(self._session)
+        )
+
+    def manage_programs(self) -> ManagePrograms:
+        return ManagePrograms(ProgramRepository(self._session), UnitOfWork(self._session))
+
+    def engine_config(self) -> EngineConfig:
+        return self._settings.engine
+
     def suggest_exercise(self) -> SuggestExercise:
         return SuggestExercise(
             SuggestionRepository(self._session),
+            ProgramRepository(self._session),
             UnitOfWork(self._session),
             self._settings.engine,
         )
@@ -105,7 +121,10 @@ class RequestContainer:
 
     def delete_exercise(self) -> DeleteExercise:
         return DeleteExercise(
-            self._exercises(), WorkoutRepository(self._session), UnitOfWork(self._session)
+            self._exercises(),
+            WorkoutRepository(self._session),
+            ProgramRepository(self._session),
+            UnitOfWork(self._session),
         )
 
     def save_exercise_settings(self) -> SaveExerciseSettings:

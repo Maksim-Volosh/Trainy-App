@@ -7,12 +7,13 @@ from decimal import Decimal
 from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.suggestion import NewSuggestionEntity
 from app.domain.entities.workout import HistoryEntry
+from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.suggestion_repository import ISuggestionRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.engine.config import ENGINE_VERSION, EngineConfig
 from app.engine.sets import working_weight
 from app.engine.suggest import default_target, suggest
-from app.engine.types import Facts, Kind, Session, SetFact, Suggestion
+from app.engine.types import Facts, Kind, Session, SetFact, Suggestion, Target
 
 # How much history the journal keeps with a suggestion; the rules look no further.
 _JOURNAL_SESSIONS = 8
@@ -37,9 +38,14 @@ def map_history_to_sessions(history: list[HistoryEntry]) -> tuple[Session, ...]:
 
 class SuggestExercise:
     def __init__(
-        self, journal: ISuggestionRepository, uow: IUnitOfWork, config: EngineConfig
+        self,
+        journal: ISuggestionRepository,
+        programs: IProgramRepository,
+        uow: IUnitOfWork,
+        config: EngineConfig,
     ) -> None:
         self._journal = journal
+        self._programs = programs
         self._uow = uow
         self._config = config
 
@@ -83,7 +89,12 @@ class SuggestExercise:
         today: date,
     ) -> ExerciseSuggestion:
         sessions = map_history_to_sessions(history)
-        target = default_target(sessions, exercise.is_compound, self._config)
+        plan = await self._programs.find_plan(user_id, exercise.id)
+        target = (
+            default_target(sessions, exercise.is_compound, self._config)
+            if plan is None
+            else Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high)
+        )
         facts = Facts(sessions, target, step, today, muscle_days=tuple(muscle_days))
         made = suggest(facts, self._config)
         if made.weight is None:

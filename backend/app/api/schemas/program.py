@@ -1,0 +1,145 @@
+from typing import Annotated, Self
+
+from pydantic import BaseModel, Field, StringConstraints, model_validator
+
+from app.domain.entities.program import (
+    DayDraft,
+    DayExerciseEntity,
+    ProgramDraft,
+    ProgramEntity,
+    ProgramSummaryEntity,
+    Schedule,
+)
+from app.engine.config import EngineConfig
+from app.engine.types import Scheme
+
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+
+
+class DayExerciseData(BaseModel):
+    exercise_id: int
+    scheme: Scheme
+    sets: Annotated[int, Field(ge=1, le=10)]
+    reps_low: Annotated[int, Field(ge=1, le=50)]
+    reps_high: Annotated[int, Field(ge=1, le=50)]
+    rest_seconds: Annotated[int, Field(ge=0, le=900)] | None
+
+    @model_validator(mode="after")
+    def _ordered_range(self) -> Self:
+        if self.reps_low > self.reps_high:
+            raise ValueError("reps_low is above reps_high")
+        return self
+
+
+class DayRequest(BaseModel):
+    id: int | None
+    name: Name
+    weekdays: list[Annotated[int, Field(ge=1, le=7)]]
+    exercises: Annotated[list[DayExerciseData], Field(max_length=30)]
+
+
+class ProgramRequest(BaseModel):
+    name: Name
+    schedule: Schedule
+    days: Annotated[list[DayRequest], Field(max_length=14)]
+
+
+class DayExerciseResponse(DayExerciseData):
+    name: str
+
+
+class DayResponse(BaseModel):
+    id: int
+    name: str
+    weekdays: list[int]
+    exercises: list[DayExerciseResponse]
+
+
+class ProgramResponse(BaseModel):
+    id: int
+    name: str
+    schedule: Schedule
+    is_active: bool
+    days: list[DayResponse]
+
+
+class ProgramSummaryResponse(BaseModel):
+    id: int
+    name: str
+    is_active: bool
+    days: int
+
+
+class RepsRange(BaseModel):
+    low: int
+    high: int
+
+
+class ProgramDefaultsResponse(BaseModel):
+    """Targets of an exercise newly added to a day."""
+
+    sets: int
+    reps: RepsRange
+    heavy_reps: RepsRange  # of the heavy set of a pyramid
+
+
+def map_request_to_draft(request: ProgramRequest) -> ProgramDraft:
+    return ProgramDraft(
+        name=request.name,
+        schedule=request.schedule,
+        days=tuple(
+            DayDraft(
+                id=day.id,
+                name=day.name,
+                weekdays=tuple(sorted(set(day.weekdays))),
+                exercises=tuple(DayExerciseEntity(**item.model_dump()) for item in day.exercises),
+            )
+            for day in request.days
+        ),
+    )
+
+
+def map_program_to_response(program: ProgramEntity) -> ProgramResponse:
+    return ProgramResponse(
+        id=program.id,
+        name=program.name,
+        schedule=program.schedule,
+        is_active=program.is_active,
+        days=[
+            DayResponse(
+                id=day.id,
+                name=day.name,
+                weekdays=list(day.weekdays),
+                exercises=[
+                    DayExerciseResponse(
+                        name=item.name,
+                        exercise_id=item.plan.exercise_id,
+                        scheme=item.plan.scheme,
+                        sets=item.plan.sets,
+                        reps_low=item.plan.reps_low,
+                        reps_high=item.plan.reps_high,
+                        rest_seconds=item.plan.rest_seconds,
+                    )
+                    for item in day.exercises
+                ],
+            )
+            for day in program.days
+        ],
+    )
+
+
+def map_summary_to_response(summary: ProgramSummaryEntity) -> ProgramSummaryResponse:
+    return ProgramSummaryResponse(
+        id=summary.id, name=summary.name, is_active=summary.is_active, days=summary.days
+    )
+
+
+def map_config_to_defaults(config: EngineConfig) -> ProgramDefaultsResponse:
+    # Compound and isolation exercises currently share one range.
+    low, high = config.compound_reps
+    heavy_low, heavy_high = config.heavy_reps
+    return ProgramDefaultsResponse(
+        sets=config.sets,
+        reps=RepsRange(low=low, high=high),
+        heavy_reps=RepsRange(low=heavy_low, high=heavy_high),
+    )

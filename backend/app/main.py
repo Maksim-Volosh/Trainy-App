@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.api.routers import exercises, imports, me
+from app.api.routers import exercises, imports, me, programs
 from app.core.config import Settings
 from app.core.container import Container
 from app.domain.exceptions import (
@@ -16,6 +16,7 @@ from app.domain.exceptions import (
     IncompleteMappingError,
     InvalidImportFileError,
     InvalidInitDataError,
+    ProgramNotFoundError,
 )
 
 _ERROR_STATUSES: dict[type[Exception], int] = {
@@ -25,6 +26,7 @@ _ERROR_STATUSES: dict[type[Exception], int] = {
     DuplicateExerciseNameError: 409,
     ExerciseInUseError: 409,
     ImportNotFoundError: 404,
+    ProgramNotFoundError: 404,
     IncompleteMappingError: 422,
     InvalidImportFileError: 422,
 }
@@ -54,6 +56,7 @@ def create_app() -> FastAPI:
     app.include_router(me.router, prefix="/api")
     app.include_router(exercises.router, prefix="/api")
     app.include_router(imports.router, prefix="/api")
+    app.include_router(programs.router, prefix="/api")
 
     @app.get("/api/health", include_in_schema=False)
     async def health() -> dict[str, str]:
