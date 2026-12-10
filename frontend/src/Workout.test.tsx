@@ -229,16 +229,16 @@ test('offers the usual weight or one counted from a set far heavier than usual',
       },
     ],
     flags: [],
-    options: [{ choice: 'strength', weight: 115, reps_high: null }],
+    options: [{ choice: 'strength', weight: 130, reps_high: null }],
   };
   item.planned = item.planned.map((set) => ({ ...set, weight: 120 }));
   await renderScreen();
 
   expect(
-    screen.getByText(/было 140 кг × 3: меньше 8, пока тяжеловато. Берём твои привычные 120 кг/),
+    screen.getByText(/рабочий вес был 120 кг, возьмём его за основу: 140 кг × 3/),
   ).toBeTruthy();
-  fireEvent.click(screen.getByText('По силе: 115 кг'));
-  expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('115');
+  fireEvent.click(screen.getByText('По силе: 130 кг'));
+  expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('130');
   expect(screen.getByText('От привычного: 120 кг')).toBeTruthy();
 });
 

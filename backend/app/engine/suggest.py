@@ -212,7 +212,7 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
             usual=off.usual[0].weight,
         )
         strength = _by_strength(off, facts, config)
-        options = (Option(Choice.STRENGTH, strength),) if strength != draft.weight else ()
+        options = (Option(Choice.STRENGTH, strength),) if strength > draft.weight else ()
 
     lead_ins: tuple[LeadIn, ...] = ()
     if target.scheme == Scheme.PYRAMID and draft.weight > 0:

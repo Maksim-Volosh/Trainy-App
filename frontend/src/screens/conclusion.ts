@@ -38,14 +38,13 @@ export function conclusion(suggestion: Suggestion): string {
     // What the usual weight became: less after a long rest, more if it was due to go up.
     const usual = Number(last.params.usual);
     const rest = reasons.find((r) => r.code === 'break_reduce');
-    const basis =
-      weight !== null && weight < usual && rest
-        ? t('coach.off_range_rest', { ...params(rest, suggestion), usual: values.usual })
-        : t(
-            weight !== null && weight > usual ? 'coach.off_range_more' : 'coach.off_range_usual',
-            values,
-          );
-    return `${t('coach.off_range', values)} ${basis}`;
+    const said = t('coach.off_range', values);
+    if (weight !== null && weight < usual && rest) {
+      return `${said} ${t('coach.off_range_rest', params(rest, suggestion))}`;
+    }
+    return weight !== null && weight > usual
+      ? `${said} ${t('coach.off_range_more', values)}`
+      : said;
   }
 
   const due = Math.max(...reasons.slice(0, -1).map((r) => r.weight ?? -Infinity));

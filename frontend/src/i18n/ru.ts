@@ -157,11 +157,10 @@ export const ru = {
   'coach.short_sick': 'Ты недавно болел, поэтому сегодня тот же вес, без прибавки.',
   'coach.short_injury': 'После травмы лучше не спешить: сегодня без прибавки.',
   'coach.took_weight': 'Берём вес побольше: снова {low}–{high} повторений.',
-  'coach.off_range': 'В прошлый раз было {heavy} кг × {reps}: меньше {low}, пока тяжеловато.',
-  'coach.off_range_rest':
-    'Берём за основу твои {usual} кг, но мышцы отдыхали {days} дней, поэтому начнём легче: {weight}.',
-  'coach.off_range_usual': 'Берём твои привычные {usual} кг.',
-  'coach.off_range_more': 'Берём за основу твои {usual} кг и прибавляем: {weight}.',
+  'coach.off_range':
+    'В прошлый раз твой рабочий вес был {usual} кг, возьмём его за основу: {heavy}\u00a0кг\u00a0×\u00a0{reps} пока тяжеловато.',
+  'coach.off_range_rest': 'Но мышцы отдыхали {days} дней, поэтому начнём легче: {weight}.',
+  'coach.off_range_more': 'И уже пора прибавить: {weight}.',
   'coach.held':
     'В прошлый раз всё получилось, и пора бы прибавить, но {why}. Сегодня закрепим {weight}. Пойдёт хорошо, в следующий раз возьмём {due}.',
   'coach.why.break_hold': 'мышцы отдыхали {days} дней',
@@ -297,7 +296,6 @@ export const ru = {
   'workout.finish': 'Завершить',
   'workout.finishConfirm': 'Завершить тренировку?',
   'workout.feeling': 'Как себя чувствуешь?',
-  'workout.previous': 'В прошлый раз: {sets} · {date}',
   'workout.replaced': 'Вместо «{name}»',
   'workout.menu': 'Действия с упражнением',
   'workout.replace': 'Заменить',

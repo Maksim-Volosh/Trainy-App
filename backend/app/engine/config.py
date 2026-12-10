@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "8"
+ENGINE_VERSION = "9"
 
 
 @dataclass(frozen=True)

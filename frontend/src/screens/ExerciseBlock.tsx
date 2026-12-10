@@ -12,7 +12,7 @@ import {
   type WorkoutExercise,
 } from '../api/client';
 import { Chips, Cup, Sheet } from '../components';
-import { formatDate, formatNumber, formatSet, formatWeight, parseNumber, today } from '../format';
+import { formatNumber, formatWeight, parseNumber, today } from '../format';
 import { options, t } from '../i18n';
 import { confirm } from '../telegram';
 import { SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
@@ -498,7 +498,6 @@ export function ExerciseBlock(props: Props) {
     actions.removeExercise();
   };
 
-  const previous = item.recent[0];
   return (
     <section className="exercise" aria-label={item.name}>
       <header>
@@ -507,14 +506,6 @@ export function ExerciseBlock(props: Props) {
       </header>
 
       {item.note && <p className="pinned">{item.note}</p>}
-      {active && previous && (
-        <p className="hint">
-          {t('workout.previous', {
-            sets: previous.sets.map(formatSet).join(', '),
-            date: formatDate(previous.performed_on),
-          })}
-        </p>
-      )}
       {active && advice && <SuggestionBlock suggestion={advice} history={item.recent} compact />}
       {active && item.adjustment && (
         <p className="adjust">
