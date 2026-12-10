@@ -4,7 +4,7 @@
 
 ## Состояние
 
-- ТЗ первой версии готово (`docs/mvp.md`). Этап 0 (проверка Telegram на телефоне) пройден. Этапы 1–4 пройдены, этап 5 (программы) сделан и ждёт проверки владельцем; следующий — этап 6, тренировка.
+- ТЗ первой версии готово (`docs/mvp.md`). Этапы 0–4 пройдены; этапы 5–9 сделаны 2026-12-10 и ждут проверки владельцем. VPS и домен не нужны: всё работает локально на этом компьютере.
 - Платформа: Telegram Mini App, бот @app_trainy_bot. Стек: FastAPI, PostgreSQL, React + TypeScript (подробно `docs/mvp.md`, раздел 16).
 - Владелец: Python-бэкенд разработчик; фронтенд на выбор Claude.
 
@@ -19,7 +19,7 @@
 ## Окружение
 
 - Ubuntu 26.04, VS Code с Claude Code. Python 3.14, Node 22, Docker и Docker Compose (работают без sudo).
-- cloudflared уже установлен (`/usr/local/bin/cloudflared`): бесплатный туннель, чтобы Telegram открыл приложение с этого компьютера.
+- Бесплатный туннель (чтобы Telegram открыл приложение с этого компьютера) работает контейнером `tunnel`; адрес меняется при перезапуске, бот сам обновляет кнопку меню.
 - `sudo` требует пароль: системные программы ставит владелец.
 - Секреты в `.env` в корне (не в git): `BOT_TOKEN`, `WEBAPP_URL` (адрес туннеля), `ALLOWED_TELEGRAM_IDS` (белый список, сейчас только владелец). Значения не выводить в чат, логи и коммиты.
 - `.venv/` в корне: окружение Python (бэкенд и прототип).
@@ -34,7 +34,9 @@
 
 ## Команды
 
-- Запустить всё и открыть для Telegram: `scripts/dev_tunnel.sh` (туннель, адрес в `.env`, `docker compose up -d --build`); `scripts/dev_tunnel.sh stop` закрывает туннель.
+- Запустить или обновить всё: `docker compose up -d --build` (после перезагрузки компьютера поднимается само). Остановить: `docker compose down` (данные остаются в томе `pgdata`).
+- Копии базы: каждый день в `backups/auto-*.dump` (14 штук); восстановить: `scripts/restore.sh <файл>` (спрашивает подтверждение).
+- Перед обновлением контейнеров с миграцией сделать дамп живой базы в `backups/`.
 - Бэкенд, из `backend/`: `../.venv/bin/ruff check .`, `../.venv/bin/ruff format --check .`, `../.venv/bin/mypy app alembic scripts tests`, `../.venv/bin/pytest` (нужны база из compose и `backend/.env.test`).
 - Фронтенд, из `frontend/`: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`; типы API: `npm run gen:api`.
 - Библиотека упражнений засеяна миграцией из `backend/alembic/data/library_v1.json`; файл не менять, правки — новой ревизией.
