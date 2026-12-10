@@ -37,6 +37,7 @@ export type BreakReason = Schemas['BreakReason'];
 export type ReplaceReason = Schemas['ReplaceReason'];
 export type Replacement = Schemas['ReplacementData'];
 export type HistoryItem = Schemas['HistoryItemData'];
+export type PlannedWorkout = Schemas['PlannedWorkoutData'];
 export type Settings = Schemas['SettingsResponse'];
 export type SettingsData = Schemas['SettingsData'];
 export type Profile = Schemas['ProfileResponse'];
@@ -119,6 +120,11 @@ export function getToday(today: string, dayId: number | null, reason: BreakReaso
   if (reason !== null) params.set('break_reason', reason);
   return request<Today>('GET', `/today?${params}`);
 }
+
+export const getPlan = (start: string, end: string) =>
+  request<PlannedWorkout[]>('GET', `/plan?start=${start}&end=${end}`);
+export const changePlan = (change: Schemas['PlanChangeRequest']) =>
+  request<void>('PUT', '/plan', change);
 
 export const getHistory = () => request<HistoryItem[]>('GET', '/history');
 

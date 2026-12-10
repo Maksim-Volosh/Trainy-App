@@ -153,3 +153,55 @@ async def test_history_and_the_exercise_card(
     card = (await client.get(f"/api/exercises/{exercise}", headers=auth)).json()
     assert card["status"] == "plateau"
     assert len(card["status_history"]) == 5
+
+
+async def test_a_missed_workout_is_asked_about_until_moved(
+    client: AsyncClient, make_init_data: InitDataFactory, database: asyncpg.Connection
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    program_id = (await client.get("/api/programs", headers=auth)).json()[0]["id"]
+    yesterday = TODAY - timedelta(days=1)
+    await client.put(
+        f"/api/programs/{program_id}",
+        json={
+            "name": "Два дня",
+            "schedule": "weekdays",
+            "days": [
+                {
+                    "id": days[0],
+                    "name": "А",
+                    "weekdays": [yesterday.isoweekday()],
+                    "exercises": [plan(exercise)],
+                }
+            ],
+        },
+        headers=auth,
+    )
+    # Programs made today have no past to miss.
+    await database.execute("UPDATE programs SET created_at = now() - interval '30 days'")
+    asked = {"today": TODAY.isoformat()}
+
+    body = (await client.get("/api/today", params=asked, headers=auth)).json()
+    assert body["missed"] == {
+        "on": yesterday.isoformat(),
+        "day_id": days[0],
+        "day_name": "А",
+        "original_date": yesterday.isoformat(),
+    }
+
+    change = {
+        "day_id": days[0],
+        "original_date": yesterday.isoformat(),
+        "moved_to": TODAY.isoformat(),
+        "reason": "sick",
+    }
+    assert (await client.put("/api/plan", json=change, headers=auth)).status_code == 204
+
+    body = (await client.get("/api/today", params=asked, headers=auth)).json()
+    assert body["missed"] is None
+    assert body["day"]["id"] == days[0]
+    planned = await client.get(
+        "/api/plan", params={"start": TODAY.isoformat(), "end": TODAY.isoformat()}, headers=auth
+    )
+    assert [p["original_date"] for p in planned.json()] == [yesterday.isoformat()]

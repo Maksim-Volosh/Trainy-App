@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import date
 from enum import StrEnum
 
 from app.engine.types import Progression, Scheme, Target
@@ -60,6 +61,7 @@ class ProgramEntity:
     name: str
     schedule: Schedule
     is_active: bool
+    created_on: date
     defaults: Target
     days: tuple[DayEntity, ...]
 

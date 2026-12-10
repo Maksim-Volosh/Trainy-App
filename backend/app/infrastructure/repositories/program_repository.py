@@ -109,6 +109,7 @@ class ProgramRepository(IProgramRepository):
             name=program.name,
             schedule=Schedule(program.schedule),
             is_active=program.is_active,
+            created_on=program.created_at.date(),
             defaults=map_model_to_defaults(program),
             days=tuple(
                 DayEntity(

@@ -8,6 +8,7 @@ from app.api.routers import (
     exercises,
     imports,
     me,
+    plan,
     preferences,
     programs,
     today,
@@ -66,6 +67,7 @@ def create_app() -> FastAPI:
     app.include_router(me.router, prefix="/api")
     app.include_router(exercises.router, prefix="/api")
     app.include_router(imports.router, prefix="/api")
+    app.include_router(plan.router, prefix="/api")
     app.include_router(programs.router, prefix="/api")
     app.include_router(workouts.router, prefix="/api")
     app.include_router(today.router, prefix="/api")

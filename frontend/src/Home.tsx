@@ -13,7 +13,7 @@ import { ExerciseForm } from './screens/ExerciseForm';
 import { ExerciseList } from './screens/ExerciseList';
 import { TabIcon } from './components';
 import { Guide, type Topic } from './screens/guide';
-import { HistoryScreen } from './screens/HistoryScreen';
+import { CalendarScreen } from './screens/CalendarScreen';
 import { ImportScreen } from './screens/ImportScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { ProgramEditor } from './screens/ProgramEditor';
@@ -209,7 +209,7 @@ export function Home({ user, newProgram }: Props) {
       case 'summary':
         return <SummaryScreen id={route.id} onClose={() => toRoot('today')} />;
       case 'history':
-        return <HistoryScreen version={version} onOpen={openWorkout} />;
+        return <CalendarScreen version={version} onOpen={openWorkout} />;
       case 'profile':
         return <ProfileScreen onImport={() => push({ name: 'import' })} />;
       case 'programs':

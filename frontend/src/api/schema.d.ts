@@ -126,6 +126,24 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/plan': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Plan */
+    get: operations['get_plan_api_plan_get'];
+    /** Change Plan */
+    put: operations['change_plan_api_plan_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/programs': {
     parameters: {
       query?: never;
@@ -983,6 +1001,19 @@ export interface components {
       /** Ids */
       ids: number[];
     };
+    /** PlanChangeRequest */
+    PlanChangeRequest: {
+      /** Day Id */
+      day_id: number;
+      /**
+       * Original Date
+       * Format: date
+       */
+      original_date: string;
+      /** Moved To */
+      moved_to: string | null;
+      reason?: components['schemas']['BreakReason'] | null;
+    };
     /** PlanData */
     PlanData: {
       scheme: components['schemas']['Scheme'];
@@ -999,6 +1030,23 @@ export interface components {
       weight: number | null;
       /** Reps */
       reps: number;
+    };
+    /** PlannedWorkoutData */
+    PlannedWorkoutData: {
+      /**
+       * On
+       * Format: date
+       */
+      on: string;
+      /** Day Id */
+      day_id: number;
+      /** Day Name */
+      day_name: string;
+      /**
+       * Original Date
+       * Format: date
+       */
+      original_date: string;
     };
     /** ProfileData */
     ProfileData: {
@@ -1383,6 +1431,7 @@ export interface components {
       day: components['schemas']['TodayDayData'] | null;
       /** Last Workout */
       last_workout: string | null;
+      missed: components['schemas']['PlannedWorkoutData'] | null;
       /** Muscles */
       muscles: components['schemas']['MuscleData'][] | null;
     };
@@ -1847,6 +1896,73 @@ export interface operations {
         content: {
           'application/json': components['schemas']['ImportReportResponse'];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_plan_api_plan_get: {
+    parameters: {
+      query: {
+        start: string;
+        end: string;
+      };
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PlannedWorkoutData'][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  change_plan_api_plan_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PlanChangeRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {

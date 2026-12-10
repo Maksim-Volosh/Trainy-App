@@ -3,6 +3,7 @@ from datetime import date, datetime
 from pydantic import BaseModel
 
 from app.api.schemas.exercise import SuggestionData, map_suggestion_to_data
+from app.api.schemas.plan import PlannedWorkoutData, map_planned_to_data
 from app.application.use_cases.get_today import Today
 from app.application.use_cases.list_history import HistoryItem
 from app.domain.entities.exercise import Muscle
@@ -55,6 +56,7 @@ class TodayResponse(BaseModel):
     days: list[DayChoiceData]
     day: TodayDayData | None
     last_workout: date | None
+    missed: PlannedWorkoutData | None
     muscles: list[MuscleData] | None  # null when the counter is switched off
 
 
@@ -117,6 +119,7 @@ def map_today_to_response(today: Today) -> TodayResponse:
         else [],
         day=day,
         last_workout=today.last_workout,
+        missed=None if today.missed is None else map_planned_to_data(today.missed),
         muscles=muscles,
     )
 

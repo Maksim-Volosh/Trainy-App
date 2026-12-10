@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
+import { today } from './format';
 import { Home } from './Home';
 import { SETTINGS, TODAY } from './testData';
 
@@ -185,4 +186,27 @@ test('explains the suggested weight', async () => {
   expect(
     screen.getByText('Все рабочие подходы дошли до 12, поэтому +2,5 кг. → 25 кг'),
   ).toBeTruthy();
+});
+
+test('shows the chosen day of the calendar and skips a planned workout', async () => {
+  const sent: unknown[] = [];
+  const planned = { on: today(), day_id: 1, day_name: 'День А', original_date: today() };
+  vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    const respond = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data)));
+    if (url === '/api/plan' && init.method === 'PUT') {
+      sent.push(JSON.parse(init.body as string));
+      return Promise.resolve(new Response(null, { status: 204 }));
+    }
+    if (url.startsWith('/api/plan')) return respond(sent.length ? [] : [planned]);
+    if (url === '/api/history') return respond([]);
+    if (url.startsWith('/api/today')) return respond(TODAY);
+    return respond(null);
+  });
+  render(<Home user={{ first_name: 'Макс' }} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Календарь' }));
+
+  fireEvent.click(await screen.findByText('Пропустить'));
+
+  await vi.waitFor(() => expect(screen.queryByText('День А')).toBeNull());
+  expect(sent).toEqual([{ day_id: 1, original_date: today(), moved_to: null, reason: null }]);
 });

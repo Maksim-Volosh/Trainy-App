@@ -1,6 +1,6 @@
 """The home screen: the next day of the program with a suggestion per exercise."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from statistics import median
 
@@ -8,11 +8,13 @@ from app.application.services.workout_view import RestRules, map_settings_to_add
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
 from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.plan import PlannedWorkoutEntity
 from app.domain.entities.preferences import UserSettingsEntity
 from app.domain.entities.program import DayEntity, ProgramEntity
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
+from app.domain.interfaces.plan_repository import IPlanRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
@@ -24,6 +26,7 @@ from app.domain.services.journal import (
 )
 from app.domain.services.muscle_volume import MuscleVolume, weekly_volume
 from app.domain.services.next_day import next_day
+from app.domain.services.schedule import missed_workout
 from app.engine.config import EngineConfig
 from app.engine.progress import Status
 from app.engine.types import BreakReason, Flag, Target
@@ -59,6 +62,7 @@ class Today:
     volume: list[MuscleVolume] | None  # None when the counter is switched off
     exercise_names: dict[int, str]
     settings: UserSettingsEntity
+    missed: PlannedWorkoutEntity | None
 
 
 class GetToday:
@@ -72,6 +76,7 @@ class GetToday:
         suggest_exercise: SuggestExercise,
         finish: FinishWorkout,
         rest_rules: RestRules,
+        plan: IPlanRepository,
         config: EngineConfig,
     ) -> None:
         self._log = log
@@ -82,6 +87,7 @@ class GetToday:
         self._suggest_exercise = suggest_exercise
         self._finish = finish
         self._rest_rules = rest_rules
+        self._plan = plan
         self._config = config
 
     async def execute(
@@ -101,14 +107,23 @@ class GetToday:
             if summary.is_active:
                 program = await self._programs.get(summary.id, user_id)
         done = [w for w in workouts if not w.is_active]
-        day = None
+        day = missed = None
         if program is not None:
+            changes = await self._plan.list_all(user_id)
+            missed = missed_workout(program, changes, done, today)
+            # The reason given when a workout was moved holds on its new date.
+            break_reason = break_reason or next(
+                (c.reason for c in changes if c.moved_to == today), None
+            )
             chosen = next((d for d in program.days if d.id == day_id), None)
-            chosen = chosen or next_day(program, workouts, today)
+            chosen = chosen or next_day(program, workouts, today, changes)
             if chosen is not None:
                 day = await self._day(
                     user_id, program, chosen, done, exercises, settings, today, break_reason
                 )
+                if missed:
+                    # The missed workout has its own question.
+                    day = replace(day, ask_break_reason=False)
         return Today(
             active=next((w for w in workouts if w.is_active), None),
             program=program,
@@ -117,6 +132,7 @@ class GetToday:
             volume=weekly_volume(workouts, exercises, today) if settings.muscle_counter else None,
             exercise_names={k: e.name for k, e in exercises.items()},
             settings=settings,
+            missed=missed,
         )
 
     async def _day(

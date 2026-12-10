@@ -872,3 +872,60 @@ summary small {
   color: var(--hint);
   font-weight: 400;
 }
+
+.month-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.month-head strong {
+  display: block;
+}
+
+.month-head strong::first-letter {
+  text-transform: uppercase;
+}
+
+.month-head button {
+  width: 44px;
+}
+
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.month small {
+  color: var(--hint);
+}
+
+button.date {
+  min-height: 40px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 400;
+}
+
+button.date.now {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+button.date.done {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+button.date.planned {
+  border-color: var(--accent);
+}
+
+button.date[aria-pressed='true'] {
+  border-color: var(--text);
+}

@@ -1,0 +1,55 @@
+"""Dates of planned workouts, for programs tied to days of the week."""
+
+from datetime import date, timedelta
+
+from app.domain.entities.plan import PlanChangeEntity, PlannedWorkoutEntity
+from app.domain.entities.program import ProgramEntity, Schedule
+from app.domain.entities.workout import WorkoutEntity
+
+# A miss older than this is not asked about any more.
+_MISSED_DAYS = 14
+
+
+def planned_workouts(
+    program: ProgramEntity, changes: list[PlanChangeEntity], start: date, end: date
+) -> list[PlannedWorkoutEntity]:
+    """Planned workouts from start to end, both included, by date."""
+    names = {day.id: day.name for day in program.days}
+    changed = {(c.day_id, c.original_date) for c in changes}
+    result = [
+        PlannedWorkoutEntity(c.moved_to, c.day_id, names[c.day_id], c.original_date)
+        for c in changes
+        if c.day_id in names and c.moved_to is not None and start <= c.moved_to <= end
+    ]
+    if program.schedule == Schedule.WEEKDAYS:
+        for offset in range((end - start).days + 1):
+            day_date = start + timedelta(days=offset)
+            result += [
+                PlannedWorkoutEntity(day_date, day.id, day.name, day_date)
+                for day in program.days
+                if day_date.isoweekday() in day.weekdays and (day.id, day_date) not in changed
+            ]
+    return sorted(result, key=lambda p: (p.on, p.day_id))
+
+
+def missed_workout(
+    program: ProgramEntity,
+    changes: list[PlanChangeEntity],
+    workouts: list[WorkoutEntity],
+    today: date,
+) -> PlannedWorkoutEntity | None:
+    """The latest planned workout that passed without being done, moved or skipped."""
+    start = max(program.created_on, today - timedelta(days=_MISSED_DAYS))
+    passed = planned_workouts(program, changes, start, today - timedelta(days=1))
+    if not passed:
+        return None
+    latest = passed[-1]
+    # Once a later one was moved or skipped, older misses are history.
+    if any(c.original_date > latest.original_date for c in changes):
+        return None
+    done = any(
+        w.performed_on == latest.on
+        or (w.program_day_id == latest.day_id and w.performed_on > latest.on)
+        for w in workouts
+    )
+    return None if done else latest

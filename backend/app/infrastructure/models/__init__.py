@@ -1,5 +1,6 @@
 from app.infrastructure.models.exercise import ExerciseModel, ExerciseSettingsModel
 from app.infrastructure.models.imports import ImportModel
+from app.infrastructure.models.plan import PlanChangeModel
 from app.infrastructure.models.program import (
     ProgramDayModel,
     ProgramExerciseModel,
@@ -18,6 +19,7 @@ __all__ = [
     "ExerciseModel",
     "ExerciseSettingsModel",
     "ImportModel",
+    "PlanChangeModel",
     "ProgramDayModel",
     "ProgramExerciseModel",
     "ProgramModel",

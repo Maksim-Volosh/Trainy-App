@@ -19,6 +19,7 @@ from app.application.use_cases.get_exercise import GetExercise
 from app.application.use_cases.get_today import GetToday
 from app.application.use_cases.list_history import ListHistory
 from app.application.use_cases.log_sets import LogSets
+from app.application.use_cases.manage_plan import ManagePlan
 from app.application.use_cases.manage_preferences import ManagePreferences
 from app.application.use_cases.manage_programs import ManagePrograms
 from app.application.use_cases.preview_import import PreviewImport
@@ -42,6 +43,7 @@ from app.infrastructure.repositories.exercise_settings_repository import (
     ExerciseSettingsRepository,
 )
 from app.infrastructure.repositories.import_repository import ImportRepository
+from app.infrastructure.repositories.plan_repository import PlanRepository
 from app.infrastructure.repositories.preferences_repository import PreferencesRepository
 from app.infrastructure.repositories.program_repository import ProgramRepository
 from app.infrastructure.repositories.rest_message_repository import RestMessageRepository
@@ -230,7 +232,15 @@ class RequestContainer:
             self.suggest_exercise(),
             self.finish_workout(),
             self.rest_rules(),
+            PlanRepository(self._session),
             self._settings.engine,
+        )
+
+    def manage_plan(self) -> ManagePlan:
+        return ManagePlan(
+            ProgramRepository(self._session),
+            PlanRepository(self._session),
+            UnitOfWork(self._session),
         )
 
     def list_history(self) -> ListHistory:

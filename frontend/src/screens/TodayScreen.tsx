@@ -6,6 +6,7 @@ import { formatDate, formatNumber, formatTime, formatWeight, today } from '../fo
 import { options, t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { MuscleBars } from './MuscleBars';
+import { PlanActions } from './PlanActions';
 import { reasonText } from './SuggestionBlock';
 
 interface Props {
@@ -114,6 +115,30 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
                   ].join(' · ')}
                 </p>
               </div>
+              {data.missed && (
+                <div className="card">
+                  <p>
+                    {t('today.missed', {
+                      name: data.missed.day_name,
+                      date: formatDate(data.missed.on),
+                    })}
+                  </p>
+                  <p className="hint">{t('today.missedHint')}</p>
+                  <Chips
+                    name={t('today.missedHint')}
+                    values={options<BreakReason>('breakReason')}
+                    selected={reason}
+                    label={(value) => t(`breakReason.${value}`)}
+                    onSelect={setReason}
+                  />
+                  <PlanActions
+                    planned={data.missed}
+                    reason={reason}
+                    offerToday
+                    onChanged={reload}
+                  />
+                </div>
+              )}
               {day.ask_break_reason && !skipped && (
                 <div className="card">
                   <p>{breakAsk}</p>
