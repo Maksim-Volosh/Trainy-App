@@ -1912,3 +1912,16 @@ button.chip.time {
   min-height: 60px;
   font-size: 20px;
 }
+
+/* The chosen accent, said next to its row. */
+.dot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.dot i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}

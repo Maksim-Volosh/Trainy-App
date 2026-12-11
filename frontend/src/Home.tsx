@@ -15,7 +15,7 @@ import { ExerciseList } from './screens/ExerciseList';
 import { TabIcon } from './components';
 import { Guide, type Topic } from './screens/guide';
 import { ImportScreen } from './screens/ImportScreen';
-import { ProfileScreen } from './screens/ProfileScreen';
+import { ProfileScreen, SettingsScreen, type SettingsSection } from './screens/ProfileScreen';
 import { ProgramEditor } from './screens/ProgramEditor';
 import { ProgramList } from './screens/ProgramList';
 import { ProgramView } from './screens/ProgramView';
@@ -32,6 +32,7 @@ type Route =
   | { name: 'progress'; section?: ProgressSection }
   | { name: 'list' }
   | { name: 'import' }
+  | { name: 'settings'; section: SettingsSection }
   | { name: 'program'; id: number | null }
   | { name: 'view'; id: number }
   | { name: 'pick'; onPick: (exercise: ExerciseSummary) => void }
@@ -108,6 +109,8 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
 
   const guarded = stack.at(-1)?.name === 'program';
   const back = useCallback(() => {
+    // Telegram's button leaves the field focused: leaving it is what saves it.
+    (document.activeElement as HTMLElement | null)?.blur?.();
     if (!guarded || !unsaved.current) return pop();
     void confirm(t('program.leaveConfirm')).then((leave) => {
       if (!leave) return;
@@ -225,11 +228,14 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onOpenExercise={openExercise}
             onOpenWorkout={openWorkout}
             onLibrary={() => push({ name: 'list' })}
+            onTargets={() => push({ name: 'settings', section: 'targets' })}
           />
         );
       case 'profile':
         return (
           <ProfileScreen
+            version={version}
+            onSection={(section) => push({ name: 'settings', section })}
             onImport={() => push({ name: 'import' })}
             onReplayHints={
               onReplayHints &&
@@ -240,6 +246,8 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             }
           />
         );
+      case 'settings':
+        return <SettingsScreen section={route.section} />;
       case 'programs':
         return (
           <ProgramList

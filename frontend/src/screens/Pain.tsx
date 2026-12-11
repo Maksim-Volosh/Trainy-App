@@ -85,6 +85,7 @@ export function PainSheet(props: {
           )}
         </>
       )}
+      <p className="hint">{t('pain.profileHint')}</p>
     </Sheet>
   );
 }

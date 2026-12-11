@@ -2,7 +2,7 @@
 import { useCallback, useState } from 'react';
 
 import { getProgress, getToday, type ProgressOverview, type Today } from '../api/client';
-import { LoadError, Skeleton } from '../components';
+import { Cell, LoadError, Skeleton } from '../components';
 import { formatDate, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
@@ -17,7 +17,7 @@ const SECTIONS = [
 ] as const;
 export type ProgressSection = (typeof SECTIONS)[number][0];
 
-function Week({ version }: { version: number }) {
+function Week({ version, onTargets }: { version: number; onTargets: () => void }) {
   const load = useCallback(() => {
     void version;
     return Promise.all([getToday(today(), null, null, null), getProgress(today())]);
@@ -34,6 +34,13 @@ function Week({ version }: { version: number }) {
         <MuscleBars muscles={muscles} />
       ) : (
         <p className="hint">{t('progress.noCounter')}</p>
+      )}
+      {muscles && (
+        <ul className="group">
+          <li>
+            <Cell title={t('progress.targets')} onClick={onTargets} />
+          </li>
+        </ul>
       )}
       <section className="card">
         <h2>{t('progress.weeks')}</h2>
@@ -60,6 +67,7 @@ interface Props {
   onOpenExercise: (id: number) => void;
   onOpenWorkout: (id: number) => void;
   onLibrary: () => void;
+  onTargets: () => void;
 }
 
 export function ProgressTab(props: Props) {
@@ -91,7 +99,7 @@ export function ProgressTab(props: Props) {
             onLibrary={props.onLibrary}
           />
         )}
-        {section === 'week' && <Week version={version} />}
+        {section === 'week' && <Week version={version} onTargets={props.onTargets} />}
         {section === 'calendar' && (
           <CalendarScreen version={version} onOpen={props.onOpenWorkout} />
         )}

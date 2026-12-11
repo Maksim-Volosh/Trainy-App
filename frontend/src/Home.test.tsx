@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { today } from './format';
 import { Home } from './Home';
-import { SETTINGS, TODAY } from './testData';
+import { COACH, SETTINGS, TODAY } from './testData';
 
 const SUMMARY = {
   id: 7,
@@ -173,12 +173,12 @@ test('shows recent workouts on the card', async () => {
 test('imports the pending file with the confirmed choices', async () => {
   render(<Home user={{ first_name: 'Макс' }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Профиль' }));
-  fireEvent.click(await screen.findByText('Импорт из FitNotes', { selector: 'button' }));
+  fireEvent.click(await screen.findByText('Импорт из FitNotes'));
 
   fireEvent.click(await screen.findByText('Загрузить'));
 
   expect(await screen.findByText('Добавлено подходов: 5')).toBeTruthy();
-  expect(requests.at(-1)?.body).toEqual({
+  expect(requests.find((r) => r.url.endsWith('/apply'))?.body).toEqual({
     choices: [
       { name: 'Barbell Curl', exercise_id: 7 },
       { name: 'Мой тренажёр', exercise_id: null },
@@ -371,4 +371,48 @@ test('keeps the other ways to train in one panel', async () => {
 
   expect(screen.queryByRole('dialog')).toBeNull();
   await vi.waitFor(() => expect(urls.at(-1)).toContain('day_id=6'));
+});
+
+test('opens a section of the profile and saves a field left by the back button', async () => {
+  const sent: unknown[] = [];
+  let back = () => {};
+  vi.stubGlobal('Telegram', undefined);
+  window.Telegram = {
+    WebApp: {
+      BackButton: {
+        onClick: (handler: () => void) => (back = handler),
+        offClick: () => {},
+        show: () => {},
+        hide: () => {},
+      },
+    },
+  } as never;
+  vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    if (init.method === 'PUT') sent.push([url, JSON.parse(init.body as string)]);
+    const data =
+      url === '/api/settings'
+        ? SETTINGS
+        : url === '/api/coach-settings'
+          ? COACH
+          : url === '/api/profile'
+            ? { goal: 'muscle', days_per_week: 3 }
+            : url.startsWith('/api/today')
+              ? TODAY
+              : null;
+    return Promise.resolve(new Response(JSON.stringify(data)));
+  });
+  render(<Home user={{ first_name: 'Макс' }} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Профиль' }));
+  expect(await screen.findByText('набрать мышцы, 3/нед')).toBeTruthy();
+  expect(screen.getByText('150 / 90 / 60 с')).toBeTruthy();
+
+  fireEvent.click(screen.getByText('Зал'));
+  const bar = await screen.findByLabelText<HTMLInputElement>('Гриф, кг');
+  bar.focus();
+  fireEvent.change(bar, { target: { value: '15' } });
+  act(() => back());
+
+  expect(sent).toEqual([['/api/coach-settings', { ...COACH, bar_weight: 15 }]]);
+  expect(await screen.findByText('Что беречь')).toBeTruthy();
+  delete (window as { Telegram?: unknown }).Telegram;
 });

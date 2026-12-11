@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+/** A short list of sections; each row opens its own screen. */
+import { useCallback, useState, type ReactNode } from 'react';
 
 import {
   exportData,
@@ -8,6 +9,7 @@ import {
   saveCoachSettings,
   saveProfile,
   saveSettings,
+  type Area,
   type CoachSettings,
   type Muscle,
   type Profile,
@@ -16,12 +18,12 @@ import {
   type SettingsData,
 } from '../api/client';
 import { ACCENTS, applyAccent } from '../accent';
-import { LoadError, Skeleton } from '../components';
+import { Cell, LoadError, Skeleton } from '../components';
 import { formatNumber, parseNumber } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { ProfileForm, type ProfileField } from './ProfileForm';
-import { CautionChips } from './Pain';
+import { areaName, CautionChips } from './Pain';
 
 export const APP_VERSION = '1.0';
 
@@ -69,15 +71,16 @@ const RESERVE_MODES = [
   ['never', 'profile.reserveNever'],
 ] as const;
 
-function Training(props: {
+type SaveCoach = (part: Partial<CoachSettings>) => void;
+
+/** Every change is saved at once; the server gets the whole object. */
+function CoachCard(props: {
   initial: CoachSettings;
-  reserve: boolean;
-  experience: Profile['experience'];
-  onReserve: (on: boolean) => void;
+  children: (coach: CoachSettings, change: SaveCoach) => ReactNode;
 }) {
   const [coach, setCoach] = useState(props.initial);
   const [failed, setFailed] = useState(false);
-  const change = (part: Partial<CoachSettings>) => {
+  const change: SaveCoach = (part) => {
     const next = { ...coach, ...part };
     setCoach(next);
     saveCoachSettings(next).then(
@@ -85,111 +88,61 @@ function Training(props: {
       () => setFailed(true),
     );
   };
-  // The older switch, known to the previous version too: off means the mode "never".
-  const mode = coach.reserve_mode === 'auto' && !props.reserve ? 'never' : coach.reserve_mode;
 
   return (
+    <section className="card">
+      {failed && <p className="error">{t('notSaved')}</p>}
+      {props.children(coach, change)}
+    </section>
+  );
+}
+
+/** The older switch, known to the previous version too: off means the mode "never". */
+const reserveMode = (coach: CoachSettings, reserve: boolean): ReserveMode =>
+  coach.reserve_mode === 'auto' && !reserve ? 'never' : coach.reserve_mode;
+
+function Gym({ coach, change }: { coach: CoachSettings; change: SaveCoach }) {
+  return (
     <>
-      <section className="card">
-        <h2>{t('profile.training')}</h2>
-        {failed && <p className="error">{t('notSaved')}</p>}
-        <label>
-          {t('profile.reserve')}
-          <select
-            value={mode}
-            onChange={(event) => {
-              const next = event.target.value as ReserveMode;
-              change({ reserve_mode: next });
-              props.onReserve(next !== 'never');
-            }}
-          >
-            {RESERVE_MODES.map(([value, label]) => (
-              <option key={value} value={value}>
-                {t(label)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <p className="hint">{t('profile.reserveHint')}</p>
-        <label>
-          {t('profile.bar')}
-          <input
-            inputMode="decimal"
-            defaultValue={formatNumber(coach.bar_weight)}
-            onBlur={(event) => {
-              const bar = parseNumber(event.target.value);
-              if (bar !== null && bar >= 0 && bar <= 50) change({ bar_weight: bar });
-            }}
-          />
-        </label>
-        <label>
-          {t('profile.smallestPlate')}
-          <select
-            value={coach.smallest_plate}
-            onChange={(event) => change({ smallest_plate: Number(event.target.value) })}
-          >
-            {PLATE_SIZES.map((size) => (
-              <option key={size} value={size}>
-                {formatNumber(size)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <p>{t('cautions.title')}</p>
-        <CautionChips selected={coach.cautions} onChange={(cautions) => change({ cautions })} />
-        <p className="hint">{t('cautions.hint')}</p>
-        <Check
-          label="profile.firstWeight"
-          hint="profile.firstWeightHint"
-          checked={
-            coach.first_weight_help ??
-            (props.experience === 'beginner' || props.experience === 'up_to_year')
-          }
-          onChange={(first_weight_help) => change({ first_weight_help })}
+      <label>
+        {t('profile.bar')}
+        <input
+          inputMode="decimal"
+          defaultValue={formatNumber(coach.bar_weight)}
+          onBlur={(event) => {
+            const bar = parseNumber(event.target.value);
+            if (bar !== null && bar >= 0 && bar <= 50) change({ bar_weight: bar });
+          }}
         />
-        <Check
-          label="profile.keepAwake"
-          checked={coach.keep_awake}
-          onChange={(keep_awake) => change({ keep_awake })}
-        />
-        <Check
-          label="profile.readiness"
-          checked={coach.readiness}
-          onChange={(readiness) => change({ readiness })}
-        />
-      </section>
-      <section className="card">
-        <h2>{t('profile.accent')}</h2>
-        <div className="accents">
-          {(Object.keys(ACCENTS) as (keyof typeof ACCENTS)[]).map((accent) => (
-            <button
-              key={accent}
-              type="button"
-              className="secondary"
-              aria-pressed={(coach.accent ?? 'orange') === accent}
-              onClick={() => {
-                applyAccent(accent);
-                change({ accent });
-              }}
-            >
-              <i style={{ background: ACCENTS[accent] }} />
-              {t(`accent.${accent}`)}
-            </button>
+      </label>
+      <label>
+        {t('profile.smallestPlate')}
+        <select
+          value={coach.smallest_plate}
+          onChange={(event) => change({ smallest_plate: Number(event.target.value) })}
+        >
+          {PLATE_SIZES.map((size) => (
+            <option key={size} value={size}>
+              {formatNumber(size)}
+            </option>
           ))}
-        </div>
-      </section>
+        </select>
+      </label>
     </>
   );
 }
 
-function SettingsSections(props: { initial: Settings; experience: Profile['experience'] }) {
-  const { initial } = props;
-  const coach = useLoad(useCallback(() => getCoachSettings(), [])).data;
-  const [settings, setSettings] = useState(initial);
-  const [failed, setFailed] = useState(false);
+type SaveSettings = (part: Partial<SettingsData>) => void;
 
-  // Every change is saved at once; the server gets the whole object.
-  const change = (part: Partial<SettingsData>) => {
+/** The settings of the app, saved at once like those of the coach. */
+function SettingsCard(props: {
+  initial: Settings;
+  coachMark?: string;
+  children: (settings: Settings, change: SaveSettings) => ReactNode;
+}) {
+  const [settings, setSettings] = useState(props.initial);
+  const [failed, setFailed] = useState(false);
+  const change: SaveSettings = (part) => {
     const next = { ...settings, ...part };
     setSettings(next);
     saveSettings(next).then(
@@ -197,92 +150,154 @@ function SettingsSections(props: { initial: Settings; experience: Profile['exper
       () => setFailed(true),
     );
   };
-  const number = (value: string, limit: number) => {
-    const parsed = parseNumber(value);
-    return parsed === null ? null : Math.min(limit, Math.max(0, Math.round(parsed)));
-  };
+
+  return (
+    <section className="card" data-coach={props.coachMark}>
+      {failed && <p className="error">{t('notSaved')}</p>}
+      {props.children(settings, change)}
+    </section>
+  );
+}
+
+const number = (value: string, limit: number) => {
+  const parsed = parseNumber(value);
+  return parsed === null ? null : Math.min(limit, Math.max(0, Math.round(parsed)));
+};
+
+function Workout(props: {
+  coach: CoachSettings;
+  change: SaveCoach;
+  settings: Settings;
+  experience: Profile['experience'];
+}) {
+  const { coach, change, settings } = props;
+  const [reserve, setReserve] = useState(settings.reserve);
+  const [failed, setFailed] = useState(false);
 
   return (
     <>
       {failed && <p className="error">{t('notSaved')}</p>}
-      {coach?.reserve_mode && (
-        <Training
-          initial={coach}
-          reserve={settings.reserve}
-          experience={props.experience}
-          onReserve={(reserve) => change({ reserve })}
-        />
-      )}
+      <label>
+        {t('profile.reserve')}
+        <select
+          value={reserveMode(coach, reserve)}
+          onChange={(event) => {
+            const next = event.target.value as ReserveMode;
+            change({ reserve_mode: next });
+            setReserve(next !== 'never');
+            saveSettings({ ...settings, reserve: next !== 'never' }).then(
+              () => setFailed(false),
+              () => setFailed(true),
+            );
+          }}
+        >
+          {RESERVE_MODES.map(([value, label]) => (
+            <option key={value} value={value}>
+              {t(label)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="hint">{t('profile.reserveHint')}</p>
+      <Check
+        label="profile.firstWeight"
+        hint="profile.firstWeightHint"
+        checked={
+          coach.first_weight_help ??
+          (props.experience === 'beginner' || props.experience === 'up_to_year')
+        }
+        onChange={(first_weight_help) => change({ first_weight_help })}
+      />
+      <Check
+        label="profile.keepAwake"
+        checked={coach.keep_awake}
+        onChange={(keep_awake) => change({ keep_awake })}
+      />
+      <Check
+        label="profile.readiness"
+        checked={coach.readiness}
+        onChange={(readiness) => change({ readiness })}
+      />
+    </>
+  );
+}
 
-      <section className="card">
-        <h2>{t('profile.timer')}</h2>
-        <Check
-          label="profile.vibration"
-          checked={settings.vibration}
-          onChange={(vibration) => change({ vibration })}
-        />
-        <Check
-          label="profile.botMessages"
-          checked={settings.bot_messages}
-          onChange={(bot_messages) => change({ bot_messages })}
-        />
-        {RESTS.map(([key, fallback, label]) => (
-          <label key={key}>
-            {t(label)}
-            <input
-              inputMode="numeric"
-              defaultValue={settings[key] ?? ''}
-              placeholder={`${settings[fallback]}`}
-              onBlur={(event) => change({ [key]: number(event.target.value, 900) })}
-            />
-          </label>
-        ))}
-      </section>
+function Rest({ settings, change }: { settings: Settings; change: SaveSettings }) {
+  return (
+    <>
+      <Check
+        label="profile.vibration"
+        checked={settings.vibration}
+        onChange={(vibration) => change({ vibration })}
+      />
+      <Check
+        label="profile.botMessages"
+        checked={settings.bot_messages}
+        onChange={(bot_messages) => change({ bot_messages })}
+      />
+      {RESTS.map(([key, fallback, label]) => (
+        <label key={key}>
+          {t(label)}
+          <input
+            inputMode="numeric"
+            defaultValue={settings[key] ?? ''}
+            placeholder={`${settings[fallback]}`}
+            onBlur={(event) => change({ [key]: number(event.target.value, 900) })}
+          />
+        </label>
+      ))}
+      <p className="hint">{t('profile.restHint')}</p>
+    </>
+  );
+}
 
-      <section className="card" data-coach="addons">
-        <h2>{t('profile.addons')}</h2>
-        {SWITCHES.map(([key, label, hint, more]) => (
-          <div key={key} className="addon">
-            <Check
-              label={label}
-              hint={hint}
-              checked={settings[key]}
-              onChange={(value) => change({ [key]: value })}
-            />
-            <details className="more">
-              <summary aria-label={t('profile.moreAbout', { name: t(label) })}>
-                {t('profile.more')}
-              </summary>
-              {t(more)
-                .split('\n')
-                .map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-            </details>
-          </div>
-        ))}
-      </section>
+function Switches({ settings, change }: { settings: Settings; change: SaveSettings }) {
+  return (
+    <>
+      {SWITCHES.map(([key, label, hint, more]) => (
+        <div key={key} className="addon">
+          <Check
+            label={label}
+            hint={hint}
+            checked={settings[key]}
+            onChange={(value) => change({ [key]: value })}
+          />
+          <details className="more">
+            <summary aria-label={t('profile.moreAbout', { name: t(label) })}>
+              {t('profile.more')}
+            </summary>
+            {t(more)
+              .split('\n')
+              .map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+          </details>
+        </div>
+      ))}
+    </>
+  );
+}
 
-      <details className="card">
-        <summary>{t('profile.targets')}</summary>
-        <p className="hint">{t('profile.targetsHint')}</p>
-        {options<Muscle>('muscle').map((muscle) => (
-          <label key={muscle} className="target">
-            {t(`muscle.${muscle}`)}
-            <input
-              inputMode="numeric"
-              defaultValue={settings.muscle_targets[muscle] ?? ''}
-              onBlur={(event) => {
-                const value = number(event.target.value, 60);
-                const targets = { ...settings.muscle_targets };
-                if (value) targets[muscle] = value;
-                else delete targets[muscle];
-                change({ muscle_targets: targets });
-              }}
-            />
-          </label>
-        ))}
-      </details>
+function Targets({ settings, change }: { settings: Settings; change: SaveSettings }) {
+  return (
+    <>
+      <p className="hint">{t('profile.targetsHint')}</p>
+      {options<Muscle>('muscle').map((muscle) => (
+        <label key={muscle} className="target">
+          {t(`muscle.${muscle}`)}
+          <input
+            inputMode="numeric"
+            defaultValue={settings.muscle_targets[muscle] ?? ''}
+            onBlur={(event) => {
+              const value = number(event.target.value, 60);
+              const targets = { ...settings.muscle_targets };
+              if (value) targets[muscle] = value;
+              else delete targets[muscle];
+              change({ muscle_targets: targets });
+            }}
+          />
+        </label>
+      ))}
     </>
   );
 }
@@ -290,6 +305,10 @@ function SettingsSections(props: { initial: Settings; experience: Profile['exper
 function Questionnaire({ initial }: { initial: Profile }) {
   const [profile, setProfile] = useState(initial);
   const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle');
+  const update = (change: Partial<Profile>) => {
+    setStatus('idle');
+    setProfile((current) => ({ ...current, ...change }));
+  };
 
   const save = () =>
     saveProfile({ ...profile, onboarded: true }).then(
@@ -298,45 +317,155 @@ function Questionnaire({ initial }: { initial: Profile }) {
     );
 
   return (
-    <details className="card">
-      <summary>{t('profile.form')}</summary>
+    <section className="card">
       <p className="hint">{t('profile.formHint')}</p>
-      <ProfileForm
-        profile={profile}
-        fields={FIELDS}
-        onChange={(change) => {
-          setStatus('idle');
-          setProfile((current) => ({ ...current, ...change }));
-        }}
-      />
+      <ProfileForm profile={profile} fields={FIELDS} onChange={update} />
       <details>
         <summary>{t('profile.me')}</summary>
-        <ProfileForm
-          profile={profile}
-          fields={ABOUT_ME}
-          onChange={(change) => {
-            setStatus('idle');
-            setProfile((current) => ({ ...current, ...change }));
-          }}
-        />
+        <ProfileForm profile={profile} fields={ABOUT_ME} onChange={update} />
       </details>
       {status === 'failed' && <p className="error">{t('notSaved')}</p>}
       <button type="button" onClick={() => void save()}>
         {t(status === 'saved' ? 'saved' : 'save')}
       </button>
-    </details>
+    </section>
+  );
+}
+
+const TITLES = {
+  about: 'profile.sectionAbout',
+  gym: 'profile.sectionGym',
+  care: 'profile.sectionCare',
+  workout: 'profile.sectionWorkout',
+  rest: 'profile.sectionRest',
+  coach: 'profile.addons',
+  accent: 'profile.accent',
+  targets: 'profile.targets',
+} as const;
+export type SettingsSection = keyof typeof TITLES;
+
+function useData(version: number) {
+  const settings = useLoad(
+    useCallback(() => {
+      void version;
+      return getSettings();
+    }, [version]),
+  );
+  const profile = useLoad(
+    useCallback(() => {
+      void version;
+      return getProfile();
+    }, [version]),
+  );
+  const coach = useLoad(
+    useCallback(() => {
+      void version;
+      return getCoachSettings();
+    }, [version]),
+  );
+  return { settings, profile, coach };
+}
+
+/** One section of the profile, on its own screen. */
+export function SettingsScreen({ section }: { section: SettingsSection }) {
+  // Loaded once: what is being typed is never replaced.
+  const { settings, profile, coach } = useData(0);
+  const needsCoach = ['gym', 'care', 'workout', 'accent'].includes(section);
+  const failed = [settings, profile, ...(needsCoach ? [coach] : [])].find(
+    (load) => load.error !== undefined,
+  );
+  if (failed) return <LoadError onRetry={failed.reload} />;
+  if (!settings.data || !profile.data || (needsCoach && !coach.data)) return <Skeleton />;
+
+  const app = settings.data;
+  const experience = profile.data.experience;
+  const body = () => {
+    switch (section) {
+      case 'about':
+        return <Questionnaire initial={profile.data!} />;
+      case 'rest':
+        return (
+          <SettingsCard initial={app}>
+            {(value, change) => <Rest settings={value} change={change} />}
+          </SettingsCard>
+        );
+      case 'coach':
+        return (
+          <SettingsCard initial={app}>
+            {(value, change) => <Switches settings={value} change={change} />}
+          </SettingsCard>
+        );
+      case 'targets':
+        return (
+          <SettingsCard initial={app}>
+            {(value, change) => <Targets settings={value} change={change} />}
+          </SettingsCard>
+        );
+      default:
+        return (
+          <CoachCard initial={coach.data!}>
+            {(value, change) => {
+              if (section === 'gym') return <Gym coach={value} change={change} />;
+              if (section === 'workout') {
+                return (
+                  <Workout coach={value} change={change} settings={app} experience={experience} />
+                );
+              }
+              if (section === 'care') {
+                return (
+                  <>
+                    <p>{t('cautions.title')}</p>
+                    <CautionChips
+                      selected={value.cautions}
+                      onChange={(cautions) => change({ cautions })}
+                    />
+                    <p className="hint">{t('cautions.hint')}</p>
+                  </>
+                );
+              }
+              return (
+                <div className="accents">
+                  {(Object.keys(ACCENTS) as (keyof typeof ACCENTS)[]).map((accent) => (
+                    <button
+                      key={accent}
+                      type="button"
+                      className="secondary"
+                      aria-pressed={(value.accent ?? 'orange') === accent}
+                      onClick={() => {
+                        applyAccent(accent);
+                        change({ accent });
+                      }}
+                    >
+                      <i style={{ background: ACCENTS[accent] }} />
+                      {t(`accent.${accent}`)}
+                    </button>
+                  ))}
+                </div>
+              );
+            }}
+          </CoachCard>
+        );
+    }
+  };
+
+  return (
+    <>
+      <h1>{t(TITLES[section])}</h1>
+      {body()}
+    </>
   );
 }
 
 interface Props {
+  version: number;
+  onSection: (section: SettingsSection) => void;
   onImport: () => void;
   /** Shows the first-run hints again, from the start. */
   onReplayHints?: () => void;
 }
 
-export function ProfileScreen({ onImport, onReplayHints }: Props) {
-  const settings = useLoad(useCallback(() => getSettings(), []));
-  const profile = useLoad(useCallback(() => getProfile(), []));
+export function ProfileScreen({ version, onSection, onImport, onReplayHints }: Props) {
+  const { settings, profile, coach } = useData(version);
   const [exported, setExported] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 
   if (settings.error !== undefined) return <LoadError onRetry={settings.reload} />;
@@ -351,40 +480,103 @@ export function ProfileScreen({ onImport, onReplayHints }: Props) {
     );
   };
 
+  const app = settings.data;
+  const { goal, days_per_week: days } = profile.data;
+  // The values are a glance; a section opens even while one is unknown.
+  const own = coach.data?.reserve_mode ? coach.data : undefined;
+  const cautions: Area[] = own?.cautions ?? [];
+  const mode = own && RESERVE_MODES.find(([value]) => value === reserveMode(own, app.reserve))?.[1];
+  const rows: [SettingsSection, string | undefined | false][] = [
+    [
+      'about',
+      [goal && t(`goal.${goal}`).toLowerCase(), days && t('profile.perWeek', { count: `${days}` })]
+        .filter(Boolean)
+        .join(', '),
+    ],
+    [
+      'gym',
+      own &&
+        t('profile.gymValue', {
+          bar: formatNumber(own.bar_weight),
+          plate: formatNumber(own.smallest_plate),
+        }),
+    ],
+    [
+      'care',
+      own &&
+        (cautions.map((area) => areaName(area).toLowerCase()).join(', ') ||
+          t('news.nothing').toLowerCase()),
+    ],
+    ['workout', mode && t('profile.workoutValue', { mode: t(mode).toLowerCase() })],
+    [
+      'rest',
+      t('profile.restValue', {
+        times: RESTS.map(([key, fallback]) => app[key] ?? app[fallback]).join(' / '),
+      }),
+    ],
+    [
+      'coach',
+      t('profile.onValue', {
+        count: `${SWITCHES.filter(([key]) => app[key]).length}`,
+        total: `${SWITCHES.length}`,
+      }),
+    ],
+  ];
+
   return (
     <>
       <h1>{t('profile.title')}</h1>
-      <Questionnaire initial={profile.data} />
-      <SettingsSections initial={settings.data} experience={profile.data.experience} />
-      <section className="card">
-        <h2>{t('profile.data')}</h2>
-        <button type="button" className="secondary" onClick={onImport}>
-          {t('import.open')}
-        </button>
-        <button
-          type="button"
-          className="secondary"
-          disabled={exported === 'sending'}
-          onClick={send}
-        >
-          {t('profile.export')}
-        </button>
-        {exported === 'sent' && <p>{t('profile.exported')}</p>}
-        {exported === 'failed' && <p className="error">{t('workout.failed')}</p>}
-      </section>
-      {onReplayHints && (
-        <section className="card">
-          <h2>{t('profile.hints')}</h2>
-          <p className="hint">{t('profile.hintsText')}</p>
-          <button type="button" className="secondary" onClick={onReplayHints}>
-            {t('profile.replay')}
-          </button>
-        </section>
-      )}
-      <section className="card">
-        <h2>{t('profile.about')}</h2>
-        <p className="hint">{t('profile.aboutText', { version: APP_VERSION })}</p>
-      </section>
+      <ul className="group">
+        {rows.map(([section, value]) => (
+          <li key={section}>
+            <Cell
+              coach={section === 'coach' ? 'addons' : undefined}
+              title={t(TITLES[section])}
+              value={value}
+              onClick={() => onSection(section)}
+            />
+          </li>
+        ))}
+        <li>
+          <Cell
+            title={t('profile.accent')}
+            value={
+              own && (
+                <span className="dot">
+                  <i style={{ background: ACCENTS[own.accent ?? 'orange'] }} />
+                  {t(`accent.${own.accent ?? 'orange'}`).toLowerCase()}
+                </span>
+              )
+            }
+            onClick={() => onSection('accent')}
+          />
+        </li>
+      </ul>
+      <ul className="group">
+        <li>
+          <Cell title={t('import.open')} onClick={onImport} />
+        </li>
+        <li>
+          <Cell
+            title={t('profile.export')}
+            sub={
+              exported === 'sent' ? (
+                t('profile.exported')
+              ) : exported === 'failed' ? (
+                <span className="error">{t('workout.failed')}</span>
+              ) : undefined
+            }
+            disabled={exported === 'sending'}
+            onClick={send}
+          />
+        </li>
+        {onReplayHints && (
+          <li>
+            <Cell title={t('profile.replay')} onClick={onReplayHints} />
+          </li>
+        )}
+      </ul>
+      <p className="hint">{t('profile.aboutText', { version: APP_VERSION })}</p>
     </>
   );
 }
