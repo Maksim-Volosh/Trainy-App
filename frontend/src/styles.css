@@ -1286,9 +1286,10 @@ button.icon {
   gap: var(--s2);
 }
 
-/* First run hints: the rest of the screen is dimmed around the thing explained */
+/* First run hints: the rest of the screen is dimmed around the thing explained.
+   The ring and the card sit on the page, so they scroll with it. */
 .coach-ring {
-  position: fixed;
+  position: absolute;
   z-index: 20;
   border: 2px solid var(--accent);
   border-radius: var(--r2);
@@ -1298,7 +1299,7 @@ button.icon {
 }
 
 .coach {
-  position: fixed;
+  position: absolute;
   z-index: 21;
   right: var(--s3);
   left: var(--s3);
@@ -1319,7 +1320,9 @@ button.icon {
 }
 
 .coach .changes {
-  color: var(--accent);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {

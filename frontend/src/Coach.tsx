@@ -13,7 +13,6 @@ export const HINTS = [
   'save-program',
   'today-row',
   'start',
-  'today-help',
   'rest',
   'offers',
   'pager',
@@ -26,13 +25,18 @@ export const HINTS = [
   'month',
   'search',
   'addons',
+  // Last: the help is not a step of the way, and jumping to the corner breaks the story.
+  'today-help',
 ] as const;
 export type Hint = (typeof HINTS)[number];
 
 /** How often the screen is looked at; a hint appears once its target stands still. */
 const LOOK_MS = 120;
 const GAP = 14;
+/** Space kept free at the edges of the screen when the hint is scrolled into view. */
+const EDGE = 16;
 
+/** A box in page coordinates: it moves with the page, so scrolling needs no redraw. */
 interface Box {
   top: number;
   left: number;
@@ -56,7 +60,11 @@ function find(seen: readonly string[]): Found | null {
       // Screens lower in the stack stay mounted but hidden: they have no boxes.
       if (element.getClientRects().length) {
         const { top, left, width, height } = element.getBoundingClientRect();
-        return { hint, element, box: { top, left, width, height } };
+        return {
+          hint,
+          element,
+          box: { top: top + window.scrollY, left: left + window.scrollX, width, height },
+        };
       }
     }
   }
@@ -65,6 +73,79 @@ function find(seen: readonly string[]): Found | null {
 
 const same = (a: Found | null, b: Found | null) =>
   a?.element === b?.element && a?.box.top === b?.box.top && a?.box.height === b?.box.height;
+
+/** Telegram's own buttons cover the top of the page in full screen. */
+function topInset(): number {
+  const style = getComputedStyle(document.documentElement);
+  const value = (name: string) => parseFloat(style.getPropertyValue(name)) || 0;
+  return value('--tg-safe-area-inset-top') + value('--tg-content-safe-area-inset-top');
+}
+
+/** Where the card goes (page coordinates) and where the page should scroll to show both. */
+function place(box: Box, card: number): { top: number; scroll: number } {
+  const screen = window.innerHeight;
+  const room = screen - topInset() - 2 * EDGE;
+  const below = box.top + box.height + GAP;
+  const above = box.top - GAP - card;
+  let top: number;
+  let from: number;
+  let to: number;
+  if (box.height + GAP + card <= room) {
+    // Under the target if the screen allows, otherwise over it.
+    const under = below + card <= window.scrollY + screen - EDGE || above < window.scrollY;
+    top = under ? below : above;
+    from = Math.min(box.top, top);
+    to = Math.max(box.top + box.height, top + card);
+  } else {
+    // A tall target: its top at the top of the screen, the card over its bottom.
+    from = box.top;
+    to = box.top + room;
+    top = to - card;
+  }
+  const visible = window.scrollY + topInset() + EDGE;
+  const fits = from >= visible && to <= window.scrollY + screen - EDGE;
+  const centred = from - topInset() - EDGE - Math.max(0, (room - (to - from)) / 2);
+  const most = document.documentElement.scrollHeight - screen;
+  return { top, scroll: fits ? window.scrollY : Math.min(Math.max(0, centred), most) };
+}
+
+/** While a hint is open the page stands still: no scrolling and no swiping. Only the
+ * card and the thing it explains can be pressed, since some hints say "press here". */
+function useStill(target: Element | null) {
+  useEffect(() => {
+    if (!target) return;
+    // The card itself may be long enough to scroll.
+    const stop = (event: Event) => {
+      if (!(event.target as Element | null)?.closest?.('.coach')) event.preventDefault();
+    };
+    const allowed = (event: Event) => {
+      const node = event.target as Node | null;
+      return !!node && (target.contains(node) || !!(node as Element).closest?.('.coach'));
+    };
+    const block = (event: Event) => {
+      if (allowed(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    const pressEvents = ['touchstart', 'pointerdown', 'mousedown', 'click'];
+    for (const name of pressEvents)
+      document.addEventListener(name, block, { capture: true, passive: false });
+    const keys = (event: KeyboardEvent) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+        if (!(event.target as Element | null)?.closest('.coach')) event.preventDefault();
+      }
+    };
+    document.addEventListener('wheel', stop, { passive: false });
+    document.addEventListener('touchmove', stop, { passive: false });
+    document.addEventListener('keydown', keys);
+    return () => {
+      for (const name of pressEvents) document.removeEventListener(name, block, { capture: true });
+      document.removeEventListener('wheel', stop);
+      document.removeEventListener('touchmove', stop);
+      document.removeEventListener('keydown', keys);
+    };
+  }, [target]);
+}
 
 export function Coach({ seen, onSeen }: { seen: string[]; onSeen: (hints: string[]) => void }) {
   const [found, setFound] = useState<Found | null>(null);
@@ -88,15 +169,14 @@ export function Coach({ seen, onSeen }: { seen: string[]; onSeen: (hints: string
     return () => clearInterval(timer);
   }, [seen]);
 
-  const element = found?.element;
+  const open = found !== null && !seen.includes(found.hint);
+  const element = open ? found.element : null;
   const hint = found?.hint;
+  useStill(element);
+
+  // Doing what the hint says is as good as reading it.
   useEffect(() => {
     if (!element || !hint) return;
-    const { top: above, bottom } = element.getBoundingClientRect();
-    if (above < 0 || bottom > window.innerHeight) {
-      element.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
-    }
-    // Doing what the hint says is as good as reading it.
     const used = (event: Event) => {
       if (element.contains(event.target as Node)) onSeen([hint]);
     };
@@ -104,18 +184,15 @@ export function Coach({ seen, onSeen }: { seen: string[]; onSeen: (hints: string
     return () => document.removeEventListener('click', used, true);
   }, [element, hint, onSeen]);
 
-  // The card goes under its target, above it, or over the bottom of a tall one.
+  // The card goes under its target or over it; the page scrolls once, smoothly, to show both.
   useLayoutEffect(() => {
     if (!found) return;
-    const height = card.current?.offsetHeight ?? 0;
-    const { box } = found;
-    const below = box.top + box.height + GAP;
-    const above = box.top - GAP - height;
-    const fits = below + height <= window.innerHeight;
-    setTop(fits ? below : above >= 0 ? above : Math.max(0, window.innerHeight - height - GAP));
+    const { top: cardTop, scroll } = place(found.box, card.current?.offsetHeight ?? 0);
+    setTop(cardTop);
+    if (Math.abs(scroll - window.scrollY) > 1) window.scrollTo({ top: scroll, behavior: 'smooth' });
   }, [found]);
 
-  if (!found || seen.includes(found.hint)) return null;
+  if (!found || !open) return null;
 
   const { box } = found;
   return (
@@ -135,8 +212,9 @@ export function Coach({ seen, onSeen }: { seen: string[]; onSeen: (hints: string
         ref={card}
         className="coach"
         role="dialog"
+        aria-modal="true"
         aria-label={t('coach.title')}
-        style={{ top }}
+        style={{ top, visibility: top === undefined ? 'hidden' : undefined }}
       >
         <h2>{t(`coachTitle.${found.hint}`)}</h2>
         <p>{t(`coach.${found.hint}`)}</p>
