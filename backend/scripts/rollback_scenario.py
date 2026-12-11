@@ -36,7 +36,7 @@ def experimental(client: httpx.Client) -> Json:
         call(client, "POST", f"/workouts/{running['id']}/finish")
 
     coach = call(client, "GET", "/coach-settings")
-    coach.update(cautions=["shoulder"], seen_whats_new=True)
+    coach.update(cautions=["shoulder"], seen_whats_new=True, accent="violet")
     call(client, "PUT", "/coach-settings", json=coach)
 
     day_id = None

@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.entities.exercise import Muscle
 from app.domain.entities.preferences import (
+    Accent,
     Area,
     CoachSettingsEntity,
     Experience,
@@ -49,6 +50,7 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
     default = CoachSettingsEntity()
     areas = {area.value: area for area in Area}
     modes = {mode.value: mode for mode in ReserveMode}
+    accents = {accent.value: accent for accent in Accent}
     return CoachSettingsEntity(
         cautions=tuple(areas[a] for a in data.get("cautions", ()) if a in areas),
         reserve_mode=modes.get(data.get("reserve_mode", ""), default.reserve_mode),
@@ -59,6 +61,7 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
         pair_rest_seconds=data.get("pair_rest_seconds", default.pair_rest_seconds),
         bar_weight=Decimal(data.get("bar_weight", default.bar_weight)),
         smallest_plate=Decimal(data.get("smallest_plate", default.smallest_plate)),
+        accent=accents.get(data.get("accent", ""), default.accent),
     )
 
 

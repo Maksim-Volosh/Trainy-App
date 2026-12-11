@@ -40,6 +40,15 @@ class ReserveMode(StrEnum):
     NEVER = "never"
 
 
+class Accent(StrEnum):
+    """The colour of the main actions; the app draws each one itself."""
+
+    ORANGE = "orange"
+    BLUE = "blue"
+    VIOLET = "violet"
+    PINK = "pink"
+
+
 @dataclass(frozen=True)
 class CoachSettingsEntity:
     """Settings the first version of the app does not know, stored apart from its own.
@@ -56,6 +65,7 @@ class CoachSettingsEntity:
     pair_rest_seconds: int = 120  # after both exercises of a superset
     bar_weight: Decimal = Decimal("20")
     smallest_plate: Decimal = Decimal("1.25")
+    accent: Accent = Accent.ORANGE
 
 
 class Experience(StrEnum):

@@ -60,6 +60,7 @@ COACH = {
     "pair_rest_seconds": 120,
     "bar_weight": 15.0,
     "smallest_plate": 2.5,
+    "accent": "violet",
 }
 
 
