@@ -57,6 +57,7 @@ class Code(StrEnum):
     TOP_REACHED = "top_reached"
     TOP_STEADY = "top_steady"
     ADD_REPS = "add_reps"
+    SETS_SHORT = "sets_short"  # the sets done reached the top, but not all planned ones
     ALL_DONE = "all_done"
     LIMIT_REACHED = "limit_reached"
     TOO_EASY = "too_easy"

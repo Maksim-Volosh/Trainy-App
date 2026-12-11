@@ -637,3 +637,9 @@ def test_while_repetitions_grow_the_plan_shows_the_top_of_the_range() -> None:
     assert [p.reps for p in remaining_sets(suggestion, last, (), None)] == [12, 12, 12]
     done = (SetFact(Kind.WORK, Decimal(60), 9),)
     assert [p.reps for p in remaining_sets(suggestion, last, done, None)] == [12, 12]
+
+
+def test_two_sets_at_the_top_out_of_three_ask_for_the_third() -> None:
+    suggestion = run(session(3, work("60", 14), work("60", 14)))
+
+    assert (suggestion.main, suggestion.weight) == (Code.SETS_SHORT, Decimal(60))

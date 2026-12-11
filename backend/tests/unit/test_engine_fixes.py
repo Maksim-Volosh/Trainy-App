@@ -405,7 +405,7 @@ def test_r4_two_light_workouts_are_a_real_step_down() -> None:
 def test_one_top_set_is_not_enough_to_add_weight() -> None:
     suggestion = run(weekly(sets("60", 12)))
 
-    assert (suggestion.weight, suggestion.main) == (Decimal(60), Code.ADD_REPS)
+    assert (suggestion.weight, suggestion.main) == (Decimal(60), Code.SETS_SHORT)
 
 
 def test_the_one_heavy_set_of_a_pyramid_at_the_top_still_adds_weight() -> None:

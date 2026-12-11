@@ -89,6 +89,15 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
             top=high,
             step=facts.step,
         )
+    if all(s.reps >= high for s in sets):
+        return draft.explain(
+            Rule.DOUBLE_PROGRESSION,
+            Code.SETS_SHORT,
+            draft.weight,
+            top=high,
+            done=len(sets),
+            sets=facts.target.sets,
+        )
     return draft.explain(Rule.DOUBLE_PROGRESSION, Code.ADD_REPS, draft.weight, top=high)
 
 

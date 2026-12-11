@@ -843,6 +843,7 @@ export interface components {
       | 'top_reached'
       | 'top_steady'
       | 'add_reps'
+      | 'sets_short'
       | 'all_done'
       | 'limit_reached'
       | 'too_easy'

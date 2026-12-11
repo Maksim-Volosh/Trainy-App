@@ -32,6 +32,7 @@ function textKey(reason: Reason): TranslationKey {
 /** In a ladder only its heavy set has to reach the top, and the words say so. */
 const LADDER: Partial<Record<Reason['code'], TranslationKey>> = {
   add_reps: 'coach.ladder_add_reps',
+  sets_short: 'coach.ladder_add_reps',
   top_reached: 'coach.ladder_top',
   top_steady: 'coach.ladder_top',
 };
