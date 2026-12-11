@@ -16,6 +16,7 @@ from app.application.use_cases.deliver_rest_messages import DeliverRestMessages
 from app.application.use_cases.export_data import ExportData
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_exercise import GetExercise
+from app.application.use_cases.get_progress import GetProgress
 from app.application.use_cases.get_today import GetToday
 from app.application.use_cases.list_history import ListHistory
 from app.application.use_cases.log_sets import LogSets
@@ -273,6 +274,14 @@ class RequestContainer:
             ProgramRepository(self._session),
             PlanRepository(self._session),
             UnitOfWork(self._session),
+        )
+
+    def get_progress(self) -> GetProgress:
+        return GetProgress(
+            self._exercises(),
+            WorkoutLogRepository(self._session),
+            PreferencesRepository(self._session),
+            self._settings.engine,
         )
 
     def list_history(self) -> ListHistory:

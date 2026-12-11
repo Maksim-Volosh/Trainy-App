@@ -12,6 +12,7 @@ from app.api.routers import (
     plan,
     preferences,
     programs,
+    progress,
     today,
     workouts,
 )
@@ -77,6 +78,7 @@ def create_app() -> FastAPI:
     app.include_router(today.router, prefix="/api")
     app.include_router(preferences.router, prefix="/api")
     app.include_router(limits.router, prefix="/api")
+    app.include_router(progress.router, prefix="/api")
 
     @app.get("/api/health", include_in_schema=False)
     async def health() -> dict[str, str]:
