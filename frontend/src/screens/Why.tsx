@@ -1,13 +1,14 @@
 /** Why an exercise is growing, stuck or going down. */
 import { useCallback } from 'react';
 
-import { getWhy, type Why } from '../api/client';
+import { getExercise, getWhy, type Why } from '../api/client';
 import { LoadError, Sheet, Skeleton } from '../components';
-import { formatDate, formatNumber, formatStatus, formatWeight, today } from '../format';
+import { formatDate, formatNumber, formatStatus, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { PlateauOptions } from './Plateau';
 import { priorText, Reasons } from './Stage';
+import { SuggestionBlock } from './SuggestionBlock';
 import { TrendChart } from './Trend';
 
 function verdict(why: Why): string {
@@ -26,35 +27,23 @@ function verdict(why: Why): string {
   return t(`why.${status}`, values);
 }
 
-function Next({ why }: { why: Why }) {
-  const { goals, needed, now, status } = why;
-  if (needed === null || !now) return null;
+/** The one advice: the same weight and repetitions as in the workout, and what to change. */
+function Todo(props: Props & { change: Why['change'] }) {
+  const { exerciseId, change } = props;
+  const load = useCallback(() => getExercise(exerciseId, today()), [exerciseId]);
+  const { data } = useLoad(load);
+  if (!data?.suggestion) return null;
   return (
     <>
-      <h3 className="label">{t('why.next')}</h3>
-      {goals.map((goal) => (
-        <p key={`${goal.weight}-${goal.reps}`}>
-          <strong>
-            {formatWeight(goal.weight)} × {goal.reps}
-          </strong>{' '}
-          {t(goal.workouts === 1 ? 'why.once' : 'why.twice', {
-            status: t(`status.${goal.becomes}`),
-          })}
-        </p>
-      ))}
-      {goals.length === 0 && (
-        <p>
-          {t(status === 'decline' ? 'why.farDown' : 'why.far', {
-            needed: formatWeight(needed),
-            now: formatWeight(now.level),
-          })}
-        </p>
-      )}
+      <h3 className="label">{t('why.todo')}</h3>
+      <SuggestionBlock suggestion={data.suggestion} history={data.history.slice(0, 3)} />
+      {change && <p>{t(`change.${change}`)}</p>}
+      {change && change !== 'regular' && <PlateauOptions {...props} change={change} />}
     </>
   );
 }
 
-function Explanation({ why }: { why: Why }) {
+function Explanation({ why, ...props }: Props & { why: Why }) {
   const { status, stage_start, stage_paused_on } = why;
   return (
     <>
@@ -77,7 +66,7 @@ function Explanation({ why }: { why: Why }) {
         </p>
       )}
       <Reasons reasons={why.reasons} />
-      <Next why={why} />
+      <Todo {...props} change={why.change} />
       {why.trend && (
         <details className="card">
           <summary>{t('why.how')}</summary>
@@ -109,8 +98,7 @@ export function WhySheet(props: Props) {
         <Skeleton />
       ) : (
         <>
-          <Explanation why={data} />
-          {data.actions && <PlateauOptions {...props} />}
+          <Explanation {...props} why={data} />
         </>
       )}
     </Sheet>

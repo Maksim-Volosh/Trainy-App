@@ -86,6 +86,8 @@ class OptionData(BaseModel):
 class SuggestionData(BaseModel):
     weight: float | None  # null when there is no history yet
     previous_weight: float | None
+    next_weight: float | None
+    next_best: bool
     reps_low: int
     reps_high: int
     sets: int
@@ -263,6 +265,8 @@ def map_suggestion_to_data(suggestion: ExerciseSuggestion) -> SuggestionData:
         previous_weight=(
             None if suggestion.previous_weight is None else float(suggestion.previous_weight)
         ),
+        next_weight=None if suggestion.next_weight is None else float(suggestion.next_weight),
+        next_best=suggestion.next_best,
         reps_low=decision.reps_low,
         reps_high=decision.reps_high,
         sets=decision.sets,

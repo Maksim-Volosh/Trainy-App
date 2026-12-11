@@ -8,10 +8,8 @@ import pytest
 from app.engine.config import EngineConfig
 from app.engine.progress import LowData, Progress, Status, judge_progress
 from app.engine.types import Kind, Session, SetFact
-from app.engine.why import SetRole, explain
 
 CONFIG = EngineConfig()
-STEP = Decimal("2.5")
 START = date(2026, 1, 5)
 
 
@@ -167,47 +165,3 @@ def test_warmups_are_left_out_and_the_body_is_added() -> None:
     assert progress.now is not None
     assert (progress.status, round(progress.now.level, 2)) == (Status.PLATEAU, Decimal(76))
     assert judge(history).status == Status.LOW_DATA
-
-
-@pytest.mark.parametrize(
-    "history",
-    [
-        weekly(*[sets(("60", 10))] * 16),
-        weekly(*(sets(("60" if i < 20 else "62.5", 10)) for i in range(30))),
-        weekly(*[sets(("-20", 10))] * 16),
-    ],
-)
-def test_a_promised_goal_really_changes_the_status(history: tuple[Session, ...]) -> None:
-    today = history[-1].day + timedelta(3)
-    body = Decimal(70) if history[0].sets[0].weight < 0 else Decimal(0)
-    explanation = explain(history, STEP, today, CONFIG, body)
-
-    assert explanation.goals
-    for goal in explanation.goals:
-        done = (SetFact(Kind.WORK, goal.weight, goal.reps),)
-        extra = tuple(Session(today + timedelta(weeks=i), done) for i in range(goal.workouts))
-        after = judge_progress((*history, *extra), extra[-1].day, CONFIG, body)
-        assert after.status == goal.becomes != explanation.progress.status
-
-
-def test_no_goal_is_promised_out_of_a_deep_decline() -> None:
-    history = weekly(*[sets(("100", 10))] * 6, *[sets(("60", 10))] * 12)
-    explanation = explain(history, STEP, history[-1].day, CONFIG)
-
-    assert explanation.progress.status == Status.DECLINE
-    assert explanation.goals == ()
-    assert explanation.progress.needed is not None
-
-
-def test_the_explanation_shows_the_workouts_then_and_now() -> None:
-    explanation = explain(BENCH, STEP, date(2026, 12, 11), CONFIG)
-
-    assert [w.day.month for w in explanation.compared] == [2, 3, 4, 4, 10, 11, 11, 11]
-    assert [w.latest for w in explanation.compared] == [False] * 4 + [True] * 4
-    assert [s.role for s in explanation.compared[-1].sets] == [SetRole.BEST, SetRole.OTHER]
-
-
-def test_nothing_done_promises_nothing() -> None:
-    explanation = explain((), STEP, START, CONFIG)
-
-    assert explanation.goals == () and explanation.compared == ()

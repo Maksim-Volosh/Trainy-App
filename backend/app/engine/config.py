@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "19"
+ENGINE_VERSION = "20"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -122,6 +122,10 @@ class EngineConfig:
     stage_slow_share: Decimal = Decimal("0.02")
     stage_decline_days: int = 42
     stage_plateau_days: int = 42
+    # Standing still this long with regular training asks for one more set, and this long
+    # for a similar exercise instead.
+    change_sets_days: int = 28
+    change_replace_days: int = 84
     # The likely reasons of standing still, counted from the log.
     reason_limit: int = 3
     reason_workouts_per_week: Decimal = Decimal(2)
@@ -132,10 +136,6 @@ class EngineConfig:
     reason_weight_turns: int = 2
     reason_planned_percent: int = 80
     reason_planned_workouts: int = 3
-    # The goal of "why": from these repetitions, at most this far above the latest workouts.
-    goal_min_reps: int = 5
-    goal_reach: Decimal = Decimal("1.1")
-    goal_lookback: int = 6
     # Assumed where the exercise is done with the body weight and the user never told it.
     unknown_body_weight: Decimal = Decimal(70)
     # The line of the level in the exercise card needs this many workouts.

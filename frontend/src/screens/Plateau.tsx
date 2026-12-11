@@ -26,10 +26,17 @@ interface Props {
   onChanged?: () => void;
   /** Replacing for one workout only; absent where there is no workout to start. */
   onToday?: () => void;
+  change: 'add_set' | 'replace';
 }
 
-/** What to try when an exercise has not moved; changes go into the active program. */
-export function PlateauOptions({ exerciseId, onClose, onChanged, onToday }: Props) {
+/** The one change advised for an exercise that has not moved; it goes into the active program. */
+export function PlateauOptions({
+  exerciseId,
+  onClose,
+  onChanged,
+  onToday,
+  change: advised,
+}: Props) {
   const [view, setView] = useState<'options' | 'where' | 'similar'>('options');
   const [similar, setSimilar] = useState<ExerciseSummary[]>();
   const [failed, setFailed] = useState(false);
@@ -77,65 +84,45 @@ export function PlateauOptions({ exerciseId, onClose, onChanged, onToday }: Prop
     );
   };
 
-  const usual = exercise.is_compound ? [6, 10] : [12, 15];
-  const [low, high] =
-    planned?.reps_low === usual[0] && planned.reps_high === usual[1] ? [8, 12] : usual;
-
   return (
     <>
-      <h3 className="label">{t('plateau.try')}</h3>
       {failed && <p className="error">{t('notSaved')}</p>}
-      {view === 'options' && (
+      {view === 'options' && advised === 'add_set' && (
         <>
-          {planned ? (
-            <>
+          {!planned ? (
+            <p className="hint">{t('plateau.noProgram')}</p>
+          ) : (
+            planned.sets < MOST_SETS && (
               <button
                 type="button"
                 className="choice"
                 onClick={() =>
-                  void change(() => ({ reps_low: low, reps_high: high, custom: true }))
+                  void change((item) => ({
+                    sets: Math.min(item.sets + 1, MOST_SETS),
+                    custom: true,
+                  }))
                 }
               >
-                <strong>{t('plateau.range', { range: `${low}–${high}` })}</strong>
-                <small>{t('plateau.rangeHint')}</small>
+                <strong>
+                  {t('plateau.sets', { from: `${planned.sets}`, to: `${planned.sets + 1}` })}
+                </strong>
+                <small>{t('plateau.setsHint')}</small>
               </button>
-              {planned.sets < MOST_SETS && (
-                <button
-                  type="button"
-                  className="choice"
-                  onClick={() =>
-                    void change((item) => ({
-                      sets: Math.min(item.sets + 1, MOST_SETS),
-                      custom: true,
-                    }))
-                  }
-                >
-                  <strong>
-                    {t('plateau.sets', { from: `${planned.sets}`, to: `${planned.sets + 1}` })}
-                  </strong>
-                  <small>{t('plateau.setsHint')}</small>
-                </button>
-              )}
-            </>
-          ) : (
-            <p className="hint">{t('plateau.noProgram')}</p>
+            )
           )}
-          {(planned || onToday) && (
-            <button
-              type="button"
-              className="choice"
-              onClick={() =>
-                planned && onToday ? setView('where') : planned ? findSimilar() : onToday?.()
-              }
-            >
-              <strong>{t('plateau.replace')}</strong>
-              <small>{t('plateau.replaceHint')}</small>
-            </button>
-          )}
-          <button type="button" className="choice" onClick={onClose}>
-            <strong>{t('plateau.keep')}</strong>
-          </button>
         </>
+      )}
+      {view === 'options' && advised === 'replace' && (planned || onToday) && (
+        <button
+          type="button"
+          className="choice"
+          onClick={() =>
+            planned && onToday ? setView('where') : planned ? findSimilar() : onToday?.()
+          }
+        >
+          <strong>{t('plateau.replace')}</strong>
+          <small>{t('plateau.replaceHint')}</small>
+        </button>
       )}
       {view === 'where' && (
         <>

@@ -57,6 +57,8 @@ class Code(StrEnum):
     TOP_REACHED = "top_reached"
     TOP_STEADY = "top_steady"
     ADD_REPS = "add_reps"
+    TOP_BEST = "top_best"  # a ladder: its best set reached the top
+    ADD_REPS_BEST = "add_reps_best"
     ALL_DONE = "all_done"
     LIMIT_REACHED = "limit_reached"
     TOO_EASY = "too_easy"

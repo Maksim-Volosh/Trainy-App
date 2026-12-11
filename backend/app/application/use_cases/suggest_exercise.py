@@ -8,14 +8,16 @@ from app.domain.entities.exercise import Equipment, ExerciseEntity
 from app.domain.entities.suggestion import NewSuggestionEntity
 from app.domain.entities.workout import HistoryEntry
 from app.engine.config import ENGINE_VERSION, EngineConfig
-from app.engine.sets import counted_sets, observed_step, working_weight
+from app.engine.sets import counted_sets, is_ladder, observed_step, working_weight
 from app.engine.suggest import suggest
 from app.engine.types import (
     Addons,
     BreakReason,
+    Code,
     Facts,
     Kind,
     PersonalBreak,
+    Scheme,
     Session,
     SetFact,
     Suggestion,
@@ -27,12 +29,23 @@ from app.engine.types import (
 _JOURNAL_SESSIONS = 8
 # Stacks differ from gym to gym; plates and dumbbells go by the library step.
 _STACKS = (Equipment.MACHINE, Equipment.CABLE)
+# The ordinary course of progression, where saying what comes next makes sense.
+_LEADS_ON = (
+    Code.ADD_REPS,
+    Code.ADD_REPS_BEST,
+    Code.TOP_REACHED,
+    Code.TOP_STEADY,
+    Code.TOP_BEST,
+    Code.OFF_RANGE,
+)
 
 
 @dataclass(frozen=True)
 class ExerciseSuggestion:
     decision: Suggestion
     previous_weight: Decimal | None  # the working weight of the last workout
+    next_weight: Decimal | None = None  # what comes after the top of the range is reached
+    next_best: bool = False  # one best set is enough for it: the sets are a ladder
     # For the journal; the use case that starts or finishes a workout stores it.
     entry: NewSuggestionEntity | None = None
 
@@ -151,8 +164,12 @@ class SuggestExercise:
         done = [s for s in sessions if counted_sets(s)]
         if made.weight is None or not done:
             return ExerciseSuggestion(made, None)
+        step = self.step_for(exercise, own_step, weight_type, history)
         return ExerciseSuggestion(
             made,
             working_weight(done[-1], target.scheme, target.reps_low),
-            self._entry(user_id, exercise.id, facts, made, own_step is not None),
+            next_weight=made.weight + step if made.main in _LEADS_ON else None,
+            next_best=target.scheme == Scheme.STRAIGHT
+            and is_ladder(done[-1], target.scheme, target.reps_low, target.sets),
+            entry=self._entry(user_id, exercise.id, facts, made, own_step is not None),
         )

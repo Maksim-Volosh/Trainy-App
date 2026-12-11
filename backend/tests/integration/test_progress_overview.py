@@ -117,23 +117,15 @@ async def test_the_verdict_explains_itself(
     params = {"today": TODAY.isoformat()}
 
     found = (await client.get(url, params=params, headers=auth)).json()
-    assert (found["status"], found["workouts"], found["actions"]) == ("plateau", 14, True)
+    assert (found["status"], found["workouts"], found["change"]) == ("plateau", 14, "replace")
     assert found["then"]["day"] == (TODAY - timedelta(weeks=13, days=1)).isoformat()
-    assert (found["then"]["level"], found["now"]["level"], found["needed"]) == (76, 76, 79.8)
-    assert [w["latest"] for w in found["compared"]] == [False, True, True, True, True]
-    assert found["compared"][-1]["sets"] == [
-        {"type": "work", "weight": 60, "reps": 8, "role": "best"}
-    ]
-    assert [(g["weight"], g["reps"], g["workouts"], g["becomes"]) for g in found["goals"]] == [
-        (60, 10, 2, "growing"),
-        (62.5, 9, 2, "growing"),
-    ]
+    assert (found["then"]["level"], found["now"]["level"]) == (76, 76)
 
-    # A long pause: nothing is claimed, and nothing is promised.
+    # A long pause: nothing is claimed, and nothing is advised.
     later = {"today": (TODAY + timedelta(days=60)).isoformat()}
     away = (await client.get(url, params=later, headers=auth)).json()
     assert (away["status"], away["low_data"]) == ("low_data", "away")
-    assert away["goals"] == [] and not away["actions"]
+    assert away["change"] is None
 
     other = await client.get(url, params=params, headers=headers(make_init_data, OTHER_ID))
-    assert other.status_code == 200 and other.json()["compared"] == []
+    assert other.status_code == 200 and other.json()["workouts"] == 0

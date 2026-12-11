@@ -54,24 +54,9 @@ function server() {
   return saved;
 }
 
-test('another range changes the exercise in the program and marks it as its own', async () => {
-  const saved = server();
-  const onClose = vi.fn();
-  render(<PlateauOptions exerciseId={3} onClose={onClose} />);
-
-  fireEvent.click(await screen.findByText('Другой диапазон: 6–10'));
-  await waitFor(() => expect(onClose).toHaveBeenCalled());
-  expect(saved.mock.calls[0][0].days[0].exercises[0]).toMatchObject({
-    reps_low: 6,
-    reps_high: 10,
-    sets: 3,
-    custom: true,
-  });
-});
-
 test('one more set', async () => {
   const saved = server();
-  render(<PlateauOptions exerciseId={3} onClose={vi.fn()} />);
+  render(<PlateauOptions exerciseId={3} onClose={vi.fn()} change="add_set" />);
 
   fireEvent.click(await screen.findByText('Добавить подход: 3 → 4'));
   await waitFor(() => expect(saved).toHaveBeenCalled());

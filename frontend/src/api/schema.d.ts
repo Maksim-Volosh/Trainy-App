@@ -789,6 +789,11 @@ export interface components {
      */
     BreakReason: 'rest' | 'busy' | 'sick' | 'injury';
     /**
+     * Change
+     * @enum {string}
+     */
+    Change: 'regular' | 'add_set' | 'replace';
+    /**
      * Choice
      * @enum {string}
      */
@@ -838,6 +843,8 @@ export interface components {
       | 'top_reached'
       | 'top_steady'
       | 'add_reps'
+      | 'top_best'
+      | 'add_reps_best'
       | 'all_done'
       | 'limit_reached'
       | 'too_easy'
@@ -863,27 +870,6 @@ export interface components {
       | 'no_help'
       | 'rest_more'
       | 'enough_for_today';
-    /** ComparedData */
-    ComparedData: {
-      /**
-       * Date
-       * Format: date
-       */
-      date: string;
-      /** Latest */
-      latest: boolean;
-      /** Sets */
-      sets: components['schemas']['ComparedSetData'][];
-    };
-    /** ComparedSetData */
-    ComparedSetData: {
-      type: components['schemas']['SetType'];
-      /** Weight */
-      weight: number;
-      /** Reps */
-      reps: number;
-      role: components['schemas']['SetRole'];
-    };
     /** CutChangeData */
     CutChangeData: {
       /**
@@ -1143,16 +1129,6 @@ export interface components {
      * @enum {string}
      */
     Goal: 'muscle' | 'strength' | 'fitness';
-    /** GoalData */
-    GoalData: {
-      /** Weight */
-      weight: number;
-      /** Reps */
-      reps: number;
-      /** Workouts */
-      workouts: number;
-      becomes: components['schemas']['Status'];
-    };
     /** HTTPValidationError */
     HTTPValidationError: {
       /** Detail */
@@ -1763,11 +1739,6 @@ export interface components {
       record?: components['schemas']['RecordColor'] | null;
     };
     /**
-     * SetRole
-     * @enum {string}
-     */
-    SetRole: 'best' | 'other' | 'warmup' | 'short';
-    /**
      * SetType
      * @enum {string}
      */
@@ -1873,6 +1844,10 @@ export interface components {
       weight: number | null;
       /** Previous Weight */
       previous_weight: number | null;
+      /** Next Weight */
+      next_weight: number | null;
+      /** Next Best */
+      next_best: boolean;
       /** Reps Low */
       reps_low: number;
       /** Reps High */
@@ -2086,23 +2061,15 @@ export interface components {
       last_date: string | null;
       then: components['schemas']['LevelData'] | null;
       now: components['schemas']['LevelData'] | null;
-      /** Needed */
-      needed: number | null;
-      /** Compared */
-      compared: components['schemas']['ComparedData'][];
-      /** Goals */
-      goals: components['schemas']['GoalData'][];
-      /** Actions */
-      actions: boolean;
       /** Stage Start */
       stage_start: string | null;
       prior: components['schemas']['PriorBestResponse'] | null;
       /** Reasons */
       reasons: components['schemas']['ReasonResponse'][];
-      peak: components['schemas']['LevelData'] | null;
       trend: components['schemas']['TrendData'] | null;
       /** Stage Paused On */
       stage_paused_on: string | null;
+      change: components['schemas']['Change'] | null;
     };
     /** WorkoutDetailsRequest */
     WorkoutDetailsRequest: {

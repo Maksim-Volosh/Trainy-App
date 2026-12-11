@@ -34,6 +34,8 @@ const CARD = {
   suggestion: {
     weight: 25,
     previous_weight: 22.5,
+    next_weight: null,
+    next_best: false,
     reps_low: 8,
     reps_high: 12,
     sets: 3,

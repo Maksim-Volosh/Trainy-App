@@ -6,6 +6,7 @@ from decimal import Decimal
 import pytest
 
 from app.engine.config import EngineConfig
+from app.engine.sets import is_ladder
 from app.engine.suggest import (
     Outcome,
     adjust_during_workout,
@@ -609,3 +610,19 @@ def test_taking_the_heavier_weight_brings_the_range_back() -> None:
     assert unchanged == suggestion
     assert (taken.weight, taken.reps_low, taken.reps_high) == (Decimal(25), 8, 12)
     assert (codes(taken)[-1], taken.options) == (Code.TOOK_WEIGHT, ())
+
+
+@pytest.mark.parametrize(
+    ("best", "code", "weight"), [(12, "top_best", 62.5), (9, "add_reps_best", 60)]
+)
+def test_in_a_ladder_the_best_set_decides(best: int, code: str, weight: float) -> None:
+    sets = tuple(
+        SetFact(Kind.WORK, Decimal(w), reps) for w, reps in ((40, 12), (50, 12), (60, best))
+    )
+    last = Session(date(2026, 11, 30), sets)
+    assert is_ladder(last, Scheme.STRAIGHT, 8, 3)
+    made = suggest(
+        Facts((last,), Target(Scheme.STRAIGHT, 3, 8, 12), Decimal("2.5"), date(2026, 12, 2)),
+        EngineConfig(),
+    )
+    assert (made.main, float(made.weight or 0)) == (code, weight)

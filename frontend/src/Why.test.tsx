@@ -10,14 +10,6 @@ afterEach(() => {
 });
 
 const point = { day: '2020-04-18', level: 91, set_date: '2020-04-06', weight: 70, reps: 9 };
-const workout = {
-  date: '2020-11-02',
-  latest: true,
-  sets: [
-    { type: 'warmup', weight: 20, reps: 10, role: 'warmup' },
-    { type: 'work', weight: 60, reps: 8, role: 'best' },
-  ],
-};
 const why = {
   status: 'decline',
   since: '2020-04-18',
@@ -26,15 +18,11 @@ const why = {
   last_date: '2020-11-02',
   then: point,
   now: { ...point, day: '2020-11-02', level: 82 },
-  needed: 86.4,
-  compared: [workout],
-  goals: [{ weight: 70, reps: 8, workouts: 2, becomes: 'plateau' }],
-  actions: false,
   stage_start: null,
   prior: null,
   reasons: [],
-  peak: null,
   stage_paused_on: null,
+  change: null,
   trend: {
     points: ['2020-04-18', '2020-11-02'].map((date, i) => ({
       date,
@@ -59,13 +47,46 @@ test('a decline says since when, both levels and what ends it', async () => {
   expect(await screen.findByText(/на 10\s% ниже\./)).toBeTruthy();
   expect(screen.getByText('спад с 18 апреля 2020')).toBeTruthy();
   expect(screen.getByText(/2 ноября 2020: уровень 82 кг/)).toBeTruthy();
-  expect(screen.getByText(/на двух следующих тренировках: станет «стоит на месте»/)).toBeTruthy();
 });
 
-test('without a reachable goal it promises none', async () => {
-  show({ ...why, goals: [] });
+test('says why nothing is to be changed while training is uneven', async () => {
+  vi.stubGlobal('fetch', (url: string) =>
+    Promise.resolve(
+      new Response(
+        JSON.stringify(
+          url.includes('/why')
+            ? { ...why, change: 'regular' }
+            : {
+                history: [],
+                suggestion: {
+                  weight: 60,
+                  reps_low: 8,
+                  reps_high: 12,
+                  sets: 3,
+                  scheme: 'straight',
+                  lead_ins: [],
+                  reasons: [
+                    { rule: 'double_progression', code: 'add_reps', weight: 60, params: {} },
+                  ],
+                  flags: [],
+                  options: [],
+                  main: 'add_reps',
+                  would_be: null,
+                  limit: null,
+                  previous_weight: 60,
+                  next_weight: 62.5,
+                  next_best: false,
+                },
+              },
+        ),
+      ),
+    ),
+  );
+  render(<WhySheet exerciseId={3} onClose={vi.fn()} />);
 
-  expect(await screen.findByText(/это не изменить.*выше 86,4 кг, сейчас 82 кг/)).toBeTruthy();
+  expect(await screen.findByText('Что делать')).toBeTruthy();
+  expect(screen.getByText('Все подходы (3) по 12 — следующий вес 62,5 кг.')).toBeTruthy();
+  expect(screen.getByText(/прибавке мешают пропуски/)).toBeTruthy();
 });
 
 test('after a pause it says why there is no verdict', async () => {
@@ -75,9 +96,6 @@ test('after a pause it says why there is no verdict', async () => {
     since: null,
     low_data: 'returning',
     then: null,
-    needed: null,
-    compared: [],
-    goals: [],
   });
 
   expect(await screen.findByText(/вернулся после паузы/)).toBeTruthy();

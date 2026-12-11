@@ -11,11 +11,11 @@ from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.journal import body_of, map_performance_to_session, performances
 from app.domain.services.stage import Stage, active_program
+from app.engine.change import Change, advise_change
 from app.engine.config import EngineConfig
-from app.engine.progress import Point, Progress, Status
+from app.engine.progress import Point, Progress, Status, judge_progress
 from app.engine.reasons import Reason
 from app.engine.stage import PriorBest, prior_best
-from app.engine.why import Explanation, explain
 
 
 @dataclass(frozen=True)
@@ -27,13 +27,12 @@ class Trend:
 
 @dataclass(frozen=True)
 class ProgressExplanation:
-    explanation: Explanation
+    progress: Progress
     last_day: date | None
-    actions: bool  # offer what to try: stuck or going down, and the user wants the marks
+    change: Change | None  # what to do differently, if the user wants the marks
     stage_start: date | None
     prior: PriorBest | None  # the best set before the stage
     reasons: tuple[Reason, ...]  # only where it is not growing
-    peak: Point | None  # the best level ever, over the whole history
     trend: Trend | None
     stage_paused_on: date | None
 
@@ -81,7 +80,6 @@ class ExplainProgress:
         workouts = await self._log.list_all(user_id)
         done = performances(workouts, exercise_id)
         history = tuple(map_performance_to_session(p) for p in done)
-        step = (settings and settings.step) or exercise.step
         weight_type = (settings and settings.weight_type) or exercise.weight_type
         body_weight = (await self._preferences.get_profile(user_id)).body_weight
         body = body_of(weight_type, body_weight, self._config)
@@ -89,22 +87,20 @@ class ExplainProgress:
         program = await active_program(self._programs, user_id)
         stage = Stage(workouts, visible, program, today, self._config)
         since = stage.start if scope == "stage" else None
-        explanation = explain(history, step, today, self._config, body, since)
-        progress = explanation.progress
-        peak = None
-        if scope == "all" and progress.then is not None:
-            peak = max(progress.points, key=lambda point: point.level)
-        stuck = explanation.progress.status in (Status.DECLINE, Status.PLATEAU)
+        progress = judge_progress(history, today, self._config, body, since)
+        change = None
+        if (await self._preferences.get_settings(user_id)).plateau:
+            days = [session.day for session in history]
+            change = advise_change(progress.status, progress.since, days, today, self._config)
         return ProgressExplanation(
-            explanation,
+            progress,
             history[-1].day if history else None,
-            actions=stuck and (await self._preferences.get_settings(user_id)).plateau,
+            change=change,
             stage_start=stage.start,
             prior=prior_best(history, stage.start, body, self._config),
             reasons=()
             if progress.status == Status.GROWING or not done
             else stage.reasons(exercise, done, body),
-            peak=peak,
             trend=_trend(progress, self._config),
             stage_paused_on=stage.paused_on,
         )

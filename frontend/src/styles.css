@@ -1789,6 +1789,12 @@ button.choice.primary {
   font-weight: 400;
 }
 
+/* What comes after the goal of the suggestion. */
+.suggestion .next {
+  font-size: 14px;
+  color: var(--hint);
+}
+
 /* Where the exercise and its history open, right under its name. */
 .exercise-links {
   display: grid;

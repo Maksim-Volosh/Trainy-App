@@ -16,6 +16,8 @@ const CODES: Record<Reason['code'], true> = {
   top_reached: true,
   top_steady: true,
   add_reps: true,
+  top_best: true,
+  add_reps_best: true,
   all_done: true,
   limit_reached: true,
   too_easy: true,
@@ -57,6 +59,8 @@ const suggestion = (
 ): Suggestion => ({
   weight,
   previous_weight: weight,
+  next_weight: null,
+  next_best: false,
   reps_low: 8,
   reps_high: 12,
   sets: 3,
