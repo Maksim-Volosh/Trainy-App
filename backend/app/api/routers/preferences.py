@@ -4,10 +4,13 @@ from fastapi import APIRouter, Depends, status
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.preferences import (
+    CoachSettingsData,
     ProfileData,
     ProfileResponse,
     SettingsData,
     SettingsResponse,
+    map_coach_to_response,
+    map_data_to_coach,
     map_data_to_profile,
     map_data_to_user_settings,
     map_profile_to_response,
@@ -41,6 +44,23 @@ async def save_settings(
     container: RequestContainer = Depends(get_container),
 ) -> None:
     await container.manage_preferences().save_settings(user.id, map_data_to_user_settings(data))
+
+
+@router.get("/coach-settings", response_model=CoachSettingsData)
+async def get_coach_settings(
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> CoachSettingsData:
+    return map_coach_to_response(await container.manage_preferences().coach(user.id))
+
+
+@router.put("/coach-settings", status_code=status.HTTP_204_NO_CONTENT)
+async def save_coach_settings(
+    data: CoachSettingsData,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> None:
+    await container.manage_preferences().save_coach(user.id, map_data_to_coach(data))
 
 
 @router.get("/profile", response_model=ProfileResponse)

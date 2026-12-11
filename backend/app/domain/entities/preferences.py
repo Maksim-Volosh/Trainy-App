@@ -22,6 +22,41 @@ class UserSettingsEntity:
     muscle_targets: dict[Muscle, int] = field(default_factory=dict)  # sets a week
 
 
+class Area(StrEnum):
+    """A part of the body the user wants to take care of."""
+
+    SHOULDER = "shoulder"
+    ELBOW = "elbow"
+    KNEE = "knee"
+    BACK = "back"
+    OTHER = "other"
+
+
+class ReserveMode(StrEnum):
+    """When a set asks how many more reps were left."""
+
+    AUTO = "auto"
+    ALWAYS = "always"
+    NEVER = "never"
+
+
+@dataclass(frozen=True)
+class CoachSettingsEntity:
+    """Settings the first version of the app does not know, stored apart from its own.
+
+    Every field has a default: a user who has saved nothing yet gets them.
+    """
+
+    cautions: tuple[Area, ...] = ()
+    reserve_mode: ReserveMode = ReserveMode.AUTO
+    keep_awake: bool = True
+    first_weight_help: bool | None = None  # None decides by experience
+    readiness: bool = True
+    seen_whats_new: bool = False
+    bar_weight: Decimal = Decimal("20")
+    smallest_plate: Decimal = Decimal("1.25")
+
+
 class Experience(StrEnum):
     BEGINNER = "beginner"
     UP_TO_YEAR = "up_to_year"

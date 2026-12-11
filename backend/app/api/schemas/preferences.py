@@ -6,9 +6,12 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from app.domain.entities.exercise import Muscle
 from app.domain.entities.preferences import (
+    Area,
+    CoachSettingsEntity,
     Experience,
     Goal,
     ProfileEntity,
+    ReserveMode,
     Sex,
     UserSettingsEntity,
 )
@@ -34,6 +37,17 @@ class SettingsResponse(SettingsData):
     default_rest_compound: int
     default_rest_isolation: int
     default_rest_warmup: int
+
+
+class CoachSettingsData(BaseModel):
+    cautions: Annotated[list[Area], Field(max_length=len(Area))]
+    reserve_mode: ReserveMode
+    keep_awake: bool
+    first_weight_help: bool | None  # null decides by experience
+    readiness: bool
+    seen_whats_new: bool
+    bar_weight: Annotated[float, Field(ge=0, le=50)]
+    smallest_plate: Annotated[float, Field(gt=0, le=25)]
 
 
 class ProfileData(BaseModel):
@@ -100,3 +114,26 @@ def map_data_to_profile(data: ProfileData) -> ProfileEntity:
     values = data.model_dump()
     weight = values.pop("body_weight")
     return ProfileEntity(**values, body_weight=None if weight is None else Decimal(str(weight)))
+
+
+def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
+    return CoachSettingsData(
+        cautions=list(coach.cautions),
+        reserve_mode=coach.reserve_mode,
+        keep_awake=coach.keep_awake,
+        first_weight_help=coach.first_weight_help,
+        readiness=coach.readiness,
+        seen_whats_new=coach.seen_whats_new,
+        bar_weight=float(coach.bar_weight),
+        smallest_plate=float(coach.smallest_plate),
+    )
+
+
+def map_data_to_coach(data: CoachSettingsData) -> CoachSettingsEntity:
+    values = data.model_dump()
+    return CoachSettingsEntity(
+        cautions=tuple(dict.fromkeys(values.pop("cautions"))),
+        bar_weight=Decimal(str(values.pop("bar_weight"))),
+        smallest_plate=Decimal(str(values.pop("smallest_plate"))),
+        **values,
+    )

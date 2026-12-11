@@ -1,4 +1,8 @@
-from app.domain.entities.preferences import ProfileEntity, UserSettingsEntity
+from app.domain.entities.preferences import (
+    CoachSettingsEntity,
+    ProfileEntity,
+    UserSettingsEntity,
+)
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.domain.interfaces.workout_repository import IWorkoutRepository
@@ -22,6 +26,13 @@ class ManagePreferences:
 
     async def save_settings(self, user_id: int, settings: UserSettingsEntity) -> None:
         await self._preferences.save_settings(user_id, settings)
+        await self._uow.commit()
+
+    async def coach(self, user_id: int) -> CoachSettingsEntity:
+        return await self._preferences.get_coach(user_id)
+
+    async def save_coach(self, user_id: int, coach: CoachSettingsEntity) -> None:
+        await self._preferences.save_coach(user_id, coach)
         await self._uow.commit()
 
     async def profile(self, user_id: int) -> tuple[ProfileEntity, int]:

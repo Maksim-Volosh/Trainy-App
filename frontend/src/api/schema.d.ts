@@ -525,6 +525,24 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/coach-settings': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Coach Settings */
+    get: operations['get_coach_settings_api_coach_settings_get'];
+    /** Save Coach Settings */
+    put: operations['save_coach_settings_api_coach_settings_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/profile': {
     parameters: {
       query?: never;
@@ -584,6 +602,12 @@ export interface components {
       /** Choices */
       choices: components['schemas']['ChoiceData'][];
     };
+    /**
+     * Area
+     * @description A part of the body the user wants to take care of.
+     * @enum {string}
+     */
+    Area: 'shoulder' | 'elbow' | 'knee' | 'back' | 'other';
     /** BestData */
     BestData: {
       /** Weight */
@@ -614,6 +638,24 @@ export interface components {
       name: string;
       /** Exercise Id */
       exercise_id: number | null;
+    };
+    /** CoachSettingsData */
+    CoachSettingsData: {
+      /** Cautions */
+      cautions: components['schemas']['Area'][];
+      reserve_mode: components['schemas']['ReserveMode'];
+      /** Keep Awake */
+      keep_awake: boolean;
+      /** First Weight Help */
+      first_weight_help: boolean | null;
+      /** Readiness */
+      readiness: boolean;
+      /** Seen Whats New */
+      seen_whats_new: boolean;
+      /** Bar Weight */
+      bar_weight: number;
+      /** Smallest Plate */
+      smallest_plate: number;
     };
     /**
      * Code
@@ -1251,6 +1293,12 @@ export interface components {
       /** High */
       high: number;
     };
+    /**
+     * ReserveMode
+     * @description When a set asks how many more reps were left.
+     * @enum {string}
+     */
+    ReserveMode: 'auto' | 'always' | 'never';
     /** RestAdjustRequest */
     RestAdjustRequest: {
       /** Delta */
@@ -2972,6 +3020,70 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['SettingsData'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_coach_settings_api_coach_settings_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CoachSettingsData'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  save_coach_settings_api_coach_settings_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CoachSettingsData'];
       };
     };
     responses: {
