@@ -262,3 +262,29 @@ def test_light_sets_of_an_imported_history_are_not_growth() -> None:
     )
 
     assert judge_progress(history, CONFIG).status != Status.GROWING
+
+
+def test_r6_an_exercise_left_for_six_weeks_has_too_little_data() -> None:
+    done = [performance(day, fact("40", 10)) for day in (0, 7, 14)]
+    # The muscles worked all along: only the exercise itself was left out.
+    muscles = [START + timedelta(d) for d in range(0, 80, 7)]
+
+    assert progress_of(done, muscles, START + timedelta(55), CONFIG).status == Status.HOLDING
+    assert progress_of(done, muscles, START + timedelta(56), CONFIG).status == Status.LOW_DATA
+
+    back = [*done, performance(63, fact("40", 10))]
+    assert progress_of(back, muscles, START + timedelta(64), CONFIG).status == Status.LOW_DATA
+
+
+def test_r5_the_change_shows_the_sets_the_status_was_judged_by() -> None:
+    history = (
+        session(0, fact("25", 10), fact("22.5", 10)),
+        session(7, fact("22.5", 10)),
+        session(14, fact("22.5", 11)),
+    )
+    progress = judge_progress(history, CONFIG)
+
+    assert progress.status == Status.GROWING
+    assert progress.before is not None and progress.after is not None
+    assert (progress.before.weight, progress.before.reps) == (Decimal("22.5"), (10,))
+    assert (progress.after.weight, progress.after.reps) == (Decimal("22.5"), (11,))

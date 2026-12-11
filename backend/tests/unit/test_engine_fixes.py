@@ -130,13 +130,13 @@ def test_a3_a_weekly_rhythm_is_not_a_return_from_a_break() -> None:
 
 
 def test_a4_a_weight_missed_twice_is_not_familiar() -> None:
-    missed = sets("13", 8, 7, 6)
-    top = sets("10.5", 12, 12, 12)
+    missed = sets("12.5", 8, 7, 6)
+    top = sets("10", 12, 12, 12)
     suggestion = run(weekly(top, missed, missed, top, last=3, every=4))
 
-    assert (suggestion.weight, suggestion.main) == (Decimal("10.5"), Code.MORE_REPS)
+    assert (suggestion.weight, suggestion.main) == (Decimal("10"), Code.MORE_REPS)
     assert suggestion.reps_high == 15
-    assert [(o.choice, o.weight) for o in suggestion.options] == [(Choice.WEIGHT, Decimal(13))]
+    assert [(o.choice, o.weight) for o in suggestion.options] == [(Choice.WEIGHT, Decimal("12.5"))]
 
 
 # A5, A15
@@ -389,3 +389,94 @@ def test_a_sharp_drop_of_reps(second: int, rest: int, expected: str | None) -> N
     )
 
     assert (advice and advice.code) == expected
+
+
+# R1-R6 of the second analysis of the advice (2026-12-11)
+
+
+def pairs(*done: tuple[str, int]) -> tuple[SetFact, ...]:
+    return tuple(work(weight, reps) for weight, reps in done)
+
+
+def test_r1_growth_on_the_rope_is_seen_across_mixed_weights() -> None:
+    history = weekly(
+        pairs(("17.5", 14), ("20", 10)),
+        pairs(("20", 14), ("25", 10), ("25", 8)),
+        pairs(("20", 10), ("22.5", 10), ("20", 8)),
+        pairs(("20", 10), ("22.5", 12), ("25", 8)),
+        pairs(("20", 10), ("22.5", 10), ("22.5", 11)),
+    )
+
+    assert judge_progress(history, CONFIG).status == Status.GROWING
+
+
+def test_r1_a_back_off_set_short_of_the_range_is_no_growth() -> None:
+    plain, extra = sets("120", 10), pairs(("120", 10), ("120", 6))
+
+    assert (
+        judge_progress(weekly(plain, plain, plain, extra, plain), CONFIG).status == Status.PLATEAU
+    )
+
+
+def test_r2_the_working_weight_is_the_heaviest_one_within_the_range() -> None:
+    suggestion = run(weekly(pairs(("10", 10), ("10", 12), ("15", 10))))
+
+    assert suggestion.weight == Decimal(15)
+
+
+def test_r2_the_bottom_of_the_range_is_the_one_of_the_target() -> None:
+    target = Target(Scheme.STRAIGHT, 3, 5, 8)
+    suggestion = run(weekly(pairs(("100", 6), ("100", 6), ("60", 8))), target)
+
+    assert suggestion.weight == Decimal(100)
+
+
+def test_r3_the_step_follows_the_plates_really_used() -> None:
+    history = weekly(sets("60", 12, 12, 12), sets("62.5", 13, 12))
+
+    assert run(history, step="5").weight == Decimal(65)
+
+
+def test_r3_a_step_of_the_user_is_kept() -> None:
+    history = weekly(sets("62.5", 13, 12))
+
+    assert run(history, step="5", step_is_own=True).weight == Decimal("67.5")
+
+
+def test_r4_a_light_day_does_not_move_the_weight() -> None:
+    history = weekly(sets("60", 10, 10, 10), sets("60", 11, 11, 11), sets("42.5", 12, 12, 12))
+    suggestion = run(history)
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(60), Code.ADD_REPS)
+
+
+@pytest.mark.parametrize("extra", [{"pain": True}, {"reason": BreakReason.SICK}])
+def test_r4_a_light_day_for_pain_or_illness_stays(extra: dict[str, Any]) -> None:
+    history = weekly(sets("60", 10, 10, 10), sets("42.5", 10, 10, 10))
+
+    weight = run(history, **extra).weight
+
+    assert weight is not None and weight <= Decimal("42.5")
+
+
+def test_r4_two_light_workouts_are_a_real_step_down() -> None:
+    light = sets("42.5", 10, 10, 10)
+
+    assert run(weekly(sets("60", 11, 11, 11), light, light)).weight == Decimal("42.5")
+
+
+def test_one_top_set_is_not_enough_to_add_weight() -> None:
+    suggestion = run(weekly(sets("60", 12)))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(60), Code.ADD_REPS)
+
+
+def test_the_one_heavy_set_of_a_pyramid_at_the_top_still_adds_weight() -> None:
+    target = Target(Scheme.PYRAMID, 3, 6, 10)
+    suggestion = run(weekly(pairs(("40", 12), ("50", 10), ("60", 10))), target)
+
+    assert suggestion.weight == Decimal("62.5")
+
+
+def test_one_set_short_of_the_target_at_the_top_adds_weight() -> None:
+    assert run(weekly(sets("60", 12, 12))).weight == Decimal(65)

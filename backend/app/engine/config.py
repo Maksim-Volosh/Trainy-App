@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "15"
+ENGINE_VERSION = "16"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -102,6 +102,13 @@ class EngineConfig:
     record_break_days: int = 14
     # The progress status starts again only after a break this long.
     status_break_days: int = 21
+    # And when the exercise itself was left this long, whatever its muscles did.
+    status_gap_days: int = 42
+    # Progress counts the sets at least this strong against the best one of the workout
+    # (Epley); growth in repetitions needs a set this close to the earlier best.
+    hard_share: Decimal = Decimal("0.9")
+    # A single workout at no more than this share of the weight before it was a light day.
+    light_day_share: Decimal = Decimal("0.85")
     # During a workout: a set at the first working weight with this share of its reps or
     # less asks for a longer rest, if the rest was shorter than the limit; with the lower
     # share after a long rest, the exercise is enough for today.

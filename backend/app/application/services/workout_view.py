@@ -274,6 +274,7 @@ class WorkoutViewBuilder:
                 history,
                 loaded,
                 workout.performed_on,
+                step_is_own=bool(own and own.step),
                 target=target,
                 break_reason=break_reason_for(
                     workout.break_reason or BreakReason.REST, limits, exercise

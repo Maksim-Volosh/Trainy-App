@@ -477,9 +477,9 @@ def test_sickness_still_counts_from_a_week() -> None:
 
 
 def test_a_set_far_heavier_than_usual_is_left_out() -> None:
-    # The owner's rows: every weight once, so the heaviest one counted as the working one.
     suggestion = run(
-        session(3, work("80", 12), work("120", 10), work("140", 3)),
+        session(6, *[work("120", 10)] * 3),
+        session(3, work("140", 3)),
         step=Decimal(5),
         target=STRAIGHT,
     )
@@ -489,6 +489,14 @@ def test_a_set_far_heavier_than_usual_is_left_out() -> None:
     assert options(suggestion) == []
     assert codes(suggestion)[-1] == Code.OFF_RANGE
     assert suggestion.reasons[-1].params == {"heavy": "140", "reps": "3", "usual": "120"}
+
+
+def test_a_set_short_of_the_range_among_normal_ones_is_not_the_working_weight() -> None:
+    # The owner's rows: every weight once.
+    suggestion = run(session(3, work("80", 12), work("120", 10), work("140", 3)), step=Decimal(5))
+
+    assert suggestion.weight == Decimal(120)
+    assert Code.OFF_RANGE not in codes(suggestion)
 
 
 def test_the_usual_weight_may_come_from_an_older_workout() -> None:
@@ -501,14 +509,18 @@ def test_the_usual_weight_may_come_from_an_older_workout() -> None:
 
 
 def test_more_by_strength_than_the_usual_weight_is_a_choice() -> None:
-    suggestion = run(session(3, work("100", 10), work("140", 6)), step=Decimal(5))
+    suggestion = run(
+        session(6, *[work("100", 10)] * 3), session(3, work("140", 6)), step=Decimal(5)
+    )
 
     assert suggestion.weight == Decimal(100)
     assert options(suggestion) == [(Choice.STRENGTH, Decimal(125))]
 
 
 def test_both_weights_are_reduced_after_a_break() -> None:
-    suggestion = run(session(25, work("100", 10), work("140", 3)), step=Decimal(5))
+    suggestion = run(
+        session(28, *[work("100", 10)] * 3), session(25, work("140", 3)), step=Decimal(5)
+    )
 
     # 5 % off both, 100 and 115, rounded up to the step.
     assert suggestion.weight == Decimal(95)

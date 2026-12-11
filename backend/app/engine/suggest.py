@@ -3,12 +3,13 @@ from decimal import Decimal
 from enum import StrEnum
 
 from app.engine.config import EngineConfig
-from app.engine.rules import BASE, LIMITS, Draft, apply_break, rest_of_muscles
+from app.engine.rules import BASE, LIMITS, Draft, apply_break, missed, rest_of_muscles
 from app.engine.sets import (
     bold_weight,
     counted_sets,
     detect_scheme,
     judged_sets,
+    observed_step,
     reserve_of,
     round_to_step,
     working_weight,
@@ -33,6 +34,7 @@ from app.engine.types import (
     WeightType,
 )
 
+_UNWELL = (BreakReason.SICK, BreakReason.INJURY)
 # Said even when the weight would not have changed: the user must know to be careful.
 _CAUTIONS = (Code.SHORT_SICK, Code.SHORT_INJURY, Code.PAIN_HOLD)
 # So is a pause from which the user usually comes back without losses.
@@ -69,7 +71,7 @@ def _middle(target: Target) -> int:
 
 def is_familiar(weight: Decimal, facts: Facts, config: EngineConfig) -> bool:
     """Whether this weight, or a heavier one, can be taken as one the user still has."""
-    if facts.break_reason in (BreakReason.SICK, BreakReason.INJURY):
+    if facts.break_reason in _UNWELL:
         return False
     for session in reversed(facts.history):
         if (facts.today - session.day).days > config.familiar_days:
@@ -111,10 +113,10 @@ def _choose(
     """
     target = facts.target
     last = facts.history[-1]
-    last_weight = working_weight(last, target.scheme)
+    last_weight = working_weight(last, target.scheme, target.reps_low)
     if draft.weight <= last_weight:
         return draft, target.reps_high, ()
-    sets = judged_sets(last, target.scheme)
+    sets = judged_sets(last, target.scheme, target.reps_low)
 
     top = target.reps_high
     if target.progression == Progression.REPS:
@@ -161,13 +163,13 @@ def _find_off_range(facts: Facts) -> _OffRange | None:
     One step above with a repetition short is an ordinary miss and is not meant.
     """
     low = facts.target.reps_low
-    heavy = judged_sets(facts.history[-1], facts.target.scheme)
+    heavy = judged_sets(facts.history[-1], facts.target.scheme, low)
     weight = heavy[0].weight
     if weight <= 0 or any(s.reps >= low for s in heavy):
         return None
     # The same weight falling short twice running is for the failure rule.
     if len(facts.history) > 1:
-        before = judged_sets(facts.history[-2], facts.target.scheme)
+        before = judged_sets(facts.history[-2], facts.target.scheme, low)
         if before[0].weight == weight and any(s.reps < low for s in before):
             return None
     for session in reversed(facts.history):
@@ -197,6 +199,30 @@ def _by_strength(off: _OffRange, facts: Facts, config: EngineConfig) -> Decimal:
     return min(weight, apply_break(Draft(weight), _as_last(facts, (held,)), config).weight)
 
 
+def _skip_light_day(facts: Facts, config: EngineConfig) -> Facts:
+    """One workout far lighter than the normal one before it does not move the weight.
+
+    The sets of the normal workout take its place, under its date. Not when the user was
+    careful for a reason: pain, sickness or an injury.
+    """
+    if len(facts.history) < 2 or facts.pain or facts.break_reason in _UNWELL:
+        return facts
+    before, last = facts.history[-2:]
+    scheme, low = facts.target.scheme, facts.target.reps_low
+    weight = working_weight(last, scheme, low)
+    if (
+        weight <= 0
+        or weight > working_weight(before, scheme, low) * config.light_day_share
+        or missed(before, facts)
+        or any(before.day < day <= facts.today for day in facts.unwell_days)
+        or (last.day - before.day).days > config.familiar_days
+        or rest_of_muscles(facts.muscle_days, before.day, facts.today) >= config.breaks[0].days
+    ):
+        return facts
+    normal = Session(last.day, before.sets, before.imported)
+    return replace(facts, history=(*facts.history[:-2], normal))
+
+
 def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
     target = facts.target
     history = tuple(s for s in facts.history if counted_sets(s))
@@ -215,10 +241,11 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
             main=code,
         )
 
-    facts = replace(facts, history=history)
+    step = facts.step if facts.step_is_own else observed_step(history, facts.step)
+    facts = _skip_light_day(replace(facts, history=history, step=step), config)
     off = _find_off_range(facts)
     judged = facts if off is None else _as_last(facts, off.usual)
-    draft = Draft(weight=working_weight(judged.history[-1], target.scheme))
+    draft = Draft(weight=working_weight(judged.history[-1], target.scheme, target.reps_low))
     for rule in BASE:
         draft = rule(draft, judged, config)
     draft, reps_high, options = _choose(draft, judged, config)

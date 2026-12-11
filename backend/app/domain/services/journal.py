@@ -165,15 +165,20 @@ def progress_of(
 ) -> Progress:
     """Judged by the workouts since the latest long break.
 
-    A week or two off is ordinary life: the status stays.
+    A week or two off is ordinary life: the status stays. A long pause of the muscles, or
+    a longer one of the exercise itself, starts it again.
     """
     loaded = tuple(days)
     sessions = tuple(map_performance_to_session(p) for p in done)
     start = 0
     for index in range(1, len(sessions)):
         rest = rest_of_muscles(loaded, sessions[index - 1].day, sessions[index].day)
-        if rest >= config.status_break_days:
+        gap = (sessions[index].day - sessions[index - 1].day).days
+        if rest >= config.status_break_days or gap >= config.status_gap_days:
             start = index
-    if sessions and rest_of_muscles(loaded, sessions[-1].day, today) >= config.status_break_days:
+    if sessions and (
+        rest_of_muscles(loaded, sessions[-1].day, today) >= config.status_break_days
+        or (today - sessions[-1].day).days >= config.status_gap_days
+    ):
         return Progress(Status.LOW_DATA, ())
     return judge_progress(sessions[start:], config)

@@ -159,6 +159,8 @@ class Facts:
     personal_break: PersonalBreak | None = None
     # Where to start with an exercise never done; None leaves the choice to the user.
     light_start: Decimal | None = None
+    # The user set the weight step themselves: it is not guessed from the history.
+    step_is_own: bool = False
 
 
 @dataclass(frozen=True)

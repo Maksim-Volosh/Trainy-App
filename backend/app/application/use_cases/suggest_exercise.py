@@ -63,6 +63,7 @@ class SuggestExercise:
                     "history": [asdict(s) for s in facts.history[-_JOURNAL_SESSIONS:]],
                     "target": asdict(facts.target),
                     "step": facts.step,
+                    "step_is_own": facts.step_is_own,
                     "break_reason": facts.break_reason,
                     "addons": asdict(facts.addons),
                     "muscle_days": facts.muscle_days[-30:],
@@ -97,6 +98,7 @@ class SuggestExercise:
         muscle_days: list[date],
         today: date,
         *,
+        step_is_own: bool,
         unwell_days: list[date],
         target: Target,
         weight_type: WeightType,
@@ -124,6 +126,7 @@ class SuggestExercise:
             readiness_low=readiness_low,
             pain=pain,
             light_start=light_start,
+            step_is_own=step_is_own,
         )
         made = suggest(facts, self._config)
         done = [s for s in sessions if counted_sets(s)]
@@ -131,6 +134,6 @@ class SuggestExercise:
             return ExerciseSuggestion(made, None)
         return ExerciseSuggestion(
             made,
-            working_weight(done[-1], target.scheme),
+            working_weight(done[-1], target.scheme, target.reps_low),
             self._entry(user_id, exercise.id, facts, made),
         )

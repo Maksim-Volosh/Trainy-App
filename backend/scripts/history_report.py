@@ -12,6 +12,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, fields, replace
 from datetime import date
 from decimal import Decimal
+from inspect import signature
 from itertools import pairwise
 from pathlib import Path
 from statistics import median
@@ -184,21 +185,25 @@ def compare(
                 extra["personal_break"] = known[now.day]
             facts = Facts(past, target, step, now.day, **extra)  # type: ignore[arg-type]
             suggestion = suggest(facts, config)
+            # The code of main picks the working weight without the range.
+            low = (target.reps_low,) if "reps_low" in signature(working_weight).parameters else ()
             assert suggestion.weight is not None
             result.append(
                 Comparison(
                     exercise=str(exercise["name_ru"]),
                     days_off=(now.day - past[-1].day).days,
                     suggested=suggestion.weight,
-                    done=working_weight(now, target.scheme),
+                    done=working_weight(now, target.scheme, *low),
                     step=step,
-                    first_reps=judged_sets(now, target.scheme)[0].reps,
+                    first_reps=judged_sets(now, target.scheme, *low)[0].reps,
                     reps_low=target.reps_low,
                     scheme=target.scheme,
                     after_break=Flag.AFTER_BREAK in suggestion.flags,
                     training_gap=training_gap,
                     false_limit=any(r.code == "limit_reached" for r in suggestion.reasons)
-                    and any(s.reps_in_reserve != 0 for s in judged_sets(past[-1], target.scheme)),
+                    and any(
+                        s.reps_in_reserve != 0 for s in judged_sets(past[-1], target.scheme, *low)
+                    ),
                     negative_added=exercise["weight_type"] == "added" and suggestion.weight < 0,
                     day=now.day,
                 )

@@ -289,6 +289,7 @@ class GetToday:
                 [map_performance_to_history(p) for p in reversed(done)],
                 loaded,
                 today,
+                step_is_own=bool(own and own.step),
                 target=Target(
                     plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression
                 ),

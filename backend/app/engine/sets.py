@@ -6,6 +6,10 @@ from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal
 from app.engine.config import IMPORT_WARMUP_SHARE
 from app.engine.types import Kind, Scheme, Session, SetFact
 
+# Plates and stacks finer than the library step, and how far back the weights are looked at.
+_FINER_STEPS = (Decimal("2.5"), Decimal("1.25"), Decimal(1), Decimal("0.5"))
+_STEP_WORKOUTS = 10
+
 
 def round_to_step(weight: Decimal, step: Decimal) -> Decimal:
     return (weight / step).quantize(Decimal(1), rounding=ROUND_HALF_UP) * step
@@ -42,21 +46,33 @@ def counted_sets(session: Session) -> list[SetFact]:
     return [s for s in sets if s.weight >= heaviest * IMPORT_WARMUP_SHARE]
 
 
-def working_weight(session: Session, scheme: Scheme) -> Decimal:
-    """The heaviest weight of a pyramid; otherwise the most used one.
+def working_weight(session: Session, scheme: Scheme, reps_low: int) -> Decimal:
+    """The heaviest weight of a pyramid; otherwise the heaviest one a set reached the range with.
 
-    Imported histories have warm-ups marked as work, so lighter sets must not count.
+    When no set did, the most used one.
     """
     weights = [s.weight for s in counted_sets(session)]
     if scheme == Scheme.PYRAMID:
         return max(weights)
+    in_range = [s.weight for s in counted_sets(session) if s.reps >= reps_low]
+    if in_range:
+        return max(in_range)
     counts = Counter(weights)
     return max(counts, key=lambda weight: (counts[weight], weight))
 
 
-def judged_sets(session: Session, scheme: Scheme) -> list[SetFact]:
+def observed_step(history: tuple[Session, ...], step: Decimal) -> Decimal:
+    """The coarsest step, no coarser than `step`, that gives every weight lately used."""
+    weights = {f.weight for s in history[-_STEP_WORKOUTS:] for f in counted_sets(s)}
+    for finer in (step, *_FINER_STEPS):
+        if finer <= step and all(weight % finer == 0 for weight in weights):
+            return finer
+    return step
+
+
+def judged_sets(session: Session, scheme: Scheme, reps_low: int) -> list[SetFact]:
     """The sets the progression rules look at."""
-    weight = working_weight(session, scheme)
+    weight = working_weight(session, scheme, reps_low)
     return [s for s in counted_sets(session) if s.weight == weight]
 
 

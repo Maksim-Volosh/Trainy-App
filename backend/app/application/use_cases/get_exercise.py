@@ -106,6 +106,7 @@ class GetExercise:
             history,
             days,
             today,
+            step_is_own=bool(settings and settings.step),
             target=Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression),
             addons=map_settings_to_addons(preferences),
             personal_break=personal_break(finished, visible, self._config),
@@ -146,7 +147,9 @@ class GetExercise:
                 tuple(map_performance_to_session(p) for p in done), today, self._config
             ),
             working_weight=(
-                working_weight(last, detect_scheme(last)) if last and counted_sets(last) else None
+                working_weight(last, detect_scheme(last), plan.reps_low)
+                if last and counted_sets(last)
+                else None
             ),
             best_weight=max(lifted, key=lambda b: (b.weight, b.reps), default=None),
             best_estimate=max(
