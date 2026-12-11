@@ -26,6 +26,7 @@ import { MuscleBars } from './MuscleBars';
 import { PlanActions } from './PlanActions';
 import { mainReason } from './conclusion';
 import { LimitCard, PainSheet, WhatsNew } from './Pain';
+import { PlateauSheet } from './Plateau';
 import { askToReplace } from './replaceRequest';
 import { ShortTimeSheet, usualBudget } from './ShortTime';
 import { reasonText } from './SuggestionBlock';
@@ -60,10 +61,12 @@ function DayList({
   day,
   onOpen,
   onReplace,
+  onPlateau,
 }: {
   day: TodayDay;
   onOpen: (id: number) => void;
   onReplace: (id: number) => void;
+  onPlateau: (id: number) => void;
 }) {
   return (
     <ul className="list stack">
@@ -101,6 +104,11 @@ function DayList({
                 {row.plateau && <em>{t('badge.plateau')}</em>}
               </span>
             </button>
+            {row.plateau && (
+              <button type="button" className="link" onClick={() => onPlateau(row.exercise_id)}>
+                {t('plateau.try')}
+              </button>
+            )}
             {row.pain && (
               <button type="button" className="link" onClick={() => onReplace(row.exercise_id)}>
                 {t('today.replaceToday')}
@@ -120,6 +128,7 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
   const [reporting, setReporting] = useState(false);
   const [choosing, setChoosing] = useState(false);
   const [hurting, setHurting] = useState(false);
+  const [stuck, setStuck] = useState<number | null>(null);
   const [status, setStatus] = useState<'idle' | 'starting' | 'failed'>('idle');
   // The time there is; null is as long as it takes.
   const [budget, setBudget] = useState<number | null>(null);
@@ -316,7 +325,20 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
                   askToReplace(id);
                   begin();
                 }}
+                onPlateau={setStuck}
               />
+              {stuck !== null && (
+                <PlateauSheet
+                  exerciseId={stuck}
+                  onClose={() => setStuck(null)}
+                  onChanged={reload}
+                  onToday={() => {
+                    setStuck(null);
+                    askToReplace(stuck);
+                    begin();
+                  }}
+                />
+              )}
               {removed.length > 0 && (
                 <p className="hint">{t('today.removed', { names: removed.join(', ') })}</p>
               )}

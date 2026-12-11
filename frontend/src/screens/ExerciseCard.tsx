@@ -14,7 +14,9 @@ import { confirm } from '../telegram';
 import { formatDate, formatSet, formatWeight, today } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
+import { PlateauSheet } from './Plateau';
 import { SuggestionBlock } from './SuggestionBlock';
+import { TrendChart } from './Trend';
 
 interface Props {
   id: number;
@@ -106,8 +108,9 @@ function Settings({ exercise }: { exercise: Exercise }) {
   );
 }
 
-function Progress({ exercise }: { exercise: Exercise }) {
+function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () => void }) {
   const [open, setOpen] = useState(false);
+  const [stuck, setStuck] = useState(false);
   const { working_weight: working, best_weight: best, best_estimate: estimate } = exercise;
   return (
     <section className="card">
@@ -155,7 +158,19 @@ function Progress({ exercise }: { exercise: Exercise }) {
           ))}
         </>
       )}
-      {exercise.status === 'plateau' && <p>{t('status.advice')}</p>}
+      {exercise.trend && <TrendChart trend={exercise.trend} />}
+      {exercise.status === 'plateau' && (
+        <button type="button" className="secondary" onClick={() => setStuck(true)}>
+          {t('plateau.try')}
+        </button>
+      )}
+      {stuck && (
+        <PlateauSheet
+          exerciseId={exercise.id}
+          onClose={() => setStuck(false)}
+          onChanged={onChanged}
+        />
+      )}
     </section>
   );
 }
@@ -255,7 +270,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory }: Prop
         </>
       )}
       <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
-      {exercise.history.length > 0 && <Progress exercise={exercise} />}
+      {exercise.history.length > 0 && <Progress exercise={exercise} onChanged={reload} />}
       {exercise.history.length > 0 && <Recent history={exercise.history} onAll={onHistory} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
       {exercise.is_custom && (

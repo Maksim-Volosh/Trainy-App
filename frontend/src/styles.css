@@ -1575,3 +1575,17 @@ button.icon {
 button.choice.primary {
   border: 1px solid var(--accent);
 }
+
+.trend {
+  display: block;
+  width: 100%;
+  margin-top: var(--s2);
+  fill: var(--accent);
+}
+
+.trend polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
