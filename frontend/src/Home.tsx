@@ -49,16 +49,6 @@ const TABS: { tab: Tab; label: TranslationKey }[] = [
   },
 ];
 
-/** Which part of the help a screen opens with. */
-const HELP: Partial<Record<Route['name'], Topic>> = {
-  today: 'today',
-  programs: 'more',
-  history: 'records',
-  list: 'records',
-  profile: 'tabs',
-  workout: 'sets',
-};
-
 function TabBar({ current, onSelect }: { current: Tab; onSelect: (tab: Tab) => void }) {
   return (
     <nav className="tabbar">
@@ -223,7 +213,18 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
       case 'history':
         return <CalendarScreen version={version} onOpen={openWorkout} />;
       case 'profile':
-        return <ProfileScreen onImport={() => push({ name: 'import' })} />;
+        return (
+          <ProfileScreen
+            onImport={() => push({ name: 'import' })}
+            onReplayHints={
+              onReplayHints &&
+              (() => {
+                onReplayHints();
+                toRoot('today');
+              })
+            }
+          />
+        );
       case 'programs':
         return (
           <ProgramList
@@ -292,13 +293,14 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
           className={depth === 1 ? 'screen with-tabs' : 'screen'}
           hidden={index !== depth - 1}
         >
-          {HELP[route.name] && (
+          {/* The help lives on Today only: one place to look for it. */}
+          {route.name === 'today' && (
             <button
               type="button"
               className="help"
               aria-label={t('guide.title')}
-              data-coach={route.name === 'today' ? 'today-help' : undefined}
-              onClick={() => push({ name: 'help', topic: HELP[route.name]! })}
+              data-coach="today-help"
+              onClick={() => push({ name: 'help', topic: 'today' })}
             >
               ?
             </button>

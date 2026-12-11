@@ -175,7 +175,13 @@ function Questionnaire({ initial }: { initial: Profile }) {
   );
 }
 
-export function ProfileScreen({ onImport }: { onImport: () => void }) {
+interface Props {
+  onImport: () => void;
+  /** Shows the first-run hints again, from the start. */
+  onReplayHints?: () => void;
+}
+
+export function ProfileScreen({ onImport, onReplayHints }: Props) {
   const settings = useLoad(useCallback(() => getSettings(), []));
   const profile = useLoad(useCallback(() => getProfile(), []));
   const [exported, setExported] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
@@ -213,6 +219,15 @@ export function ProfileScreen({ onImport }: { onImport: () => void }) {
         {exported === 'sent' && <p>{t('profile.exported')}</p>}
         {exported === 'failed' && <p className="error">{t('workout.failed')}</p>}
       </section>
+      {onReplayHints && (
+        <section className="card">
+          <h2>{t('profile.hints')}</h2>
+          <p className="hint">{t('profile.hintsText')}</p>
+          <button type="button" className="secondary" onClick={onReplayHints}>
+            {t('profile.replay')}
+          </button>
+        </section>
+      )}
       <section className="card">
         <h2>{t('profile.about')}</h2>
         <p className="hint">{t('profile.aboutText', { version: APP_VERSION })}</p>
