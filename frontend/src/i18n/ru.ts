@@ -337,7 +337,7 @@ export const ru = {
   'workout.pain': 'Болит',
   'pain.title': 'Что беспокоит?',
   'pain.warning':
-    'Не терпи боль. Если боль резкая, ночью или в покое, рука слабеет или немеет, или не проходит 2–3 недели — покажись врачу',
+    'Не терпи боль. Если боль резкая, ночью или в покое, рука слабеет или немеет, или не проходит 2–3 недели — покажись врачу.',
   'pain.whatNow': 'Что сделаем сейчас?',
   'pain.replace': 'Заменить',
   'pain.replaceHint': 'Сверху упражнения, которые меньше нагружают это место',
@@ -658,7 +658,7 @@ export const ru = {
   'profile.gymValue': 'гриф {bar}, блин {plate}',
   'profile.workoutValue': '«Ещё мог»: {mode}',
   'profile.restValue': '{times} с',
-  'profile.onValue': '{count} из {total} вкл.',
+  'profile.onValue': 'включено {count} из {total}',
   'profile.restHint': 'Свой отдых упражнения и отдых из программы важнее этих чисел.',
   'progress.targets': 'Изменить цели',
   'pain.profileHint': 'Беречь всегда: «Профиль» → «Что беречь».',
@@ -666,7 +666,7 @@ export const ru = {
   'profile.moreAbout': 'Подробнее: {name}',
   'profile.reserve': 'Отмечать „Ещё мог“',
   'profile.reserveHint':
-    'Авто: прячем, если ты только начинаешь. Новички обычно сильно ошибаются в оценке, и подсказки от этого хуже',
+    'Авто: прячем, если ты только начинаешь. Новички обычно сильно ошибаются в оценке, и подсказки от этого хуже.',
   'profile.breaks': 'Перерыв',
   'profile.breaksHint': 'Снижать вес, если мышцы долго не работали.',
   'profile.breaksMore':
@@ -914,7 +914,7 @@ export const ru = {
   'workout.left': 'Осталось подходов: {count}',
   'workout.dropRow': 'Убрать подход',
   'workout.listHint': 'Зажми упражнение и перетащи, чтобы поменять порядок.',
-  'workout.reserveAsk': 'Сколько повторений ещё мог бы сделать. Можно не отмечать',
+  'workout.reserveAsk': 'Сколько повторений ещё мог бы сделать. Можно не отмечать.',
   'workout.step': 'Шаг: {step} кг',
   'workout.position': 'Упражнение {number} из {count}',
   'workout.previousExercise': 'Предыдущее упражнение',

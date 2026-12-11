@@ -110,7 +110,7 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
         >
           ‹
         </button>
-        <strong>{monthFormat.format(first)}</strong>
+        <strong>{monthFormat.format(first).replace(/\sг\.$/, '')}</strong>
         <button
           type="button"
           className="secondary"

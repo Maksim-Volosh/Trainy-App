@@ -78,7 +78,9 @@ function Item(props: {
       }}
     >
       <summary>
-        {item.name} <small>{formatItem(item, props.shared)}</small>
+        <span>
+          {item.name} <small>{formatItem(item, props.shared)}</small>
+        </span>
         <span className="grip" aria-hidden="true">
           ≡
         </span>

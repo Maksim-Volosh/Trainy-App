@@ -127,8 +127,8 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
         <p className="record-line">
           <Cup color="gold" />
           <span>
-            {t('card.best')}: {formatWeight(best.weight)} × {best.reps}
-            <small> · {formatDate(best.performed_on)}</small>
+            {t('card.best')}: {formatWeight(best.weight)} × {best.reps}{' '}
+            <small className="meta">· {formatDate(best.performed_on)}</small>
           </span>
         </p>
       )}
@@ -136,9 +136,8 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
         <p className="record-line">
           <Cup color="gold" />
           <span>
-            {t('card.estimate')}: {formatWeight(estimate.estimate)}
-            <small>
-              {' '}
+            {t('card.estimate')}: {formatWeight(estimate.estimate)}{' '}
+            <small className="meta">
               · {formatWeight(estimate.weight)} × {estimate.reps}
             </small>
           </span>

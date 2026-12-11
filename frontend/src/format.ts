@@ -13,7 +13,12 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', {
 export function formatDate(day: string): string {
   const [year, month, date] = day.split('-').map(Number);
   const format = year === new Date().getFullYear() ? dayFormat : dateFormat;
-  return format.format(new Date(year, month - 1, date));
+  return plain(format.format(new Date(year, month - 1, date)));
+}
+
+/** Without the dots of the short forms: "9 дек", not "9 дек." before a full stop or a dot. */
+function plain(date: string): string {
+  return date.replace(/\./g, '').replace(/\sг$/, '');
 }
 
 const weekdayFormat = new Intl.DateTimeFormat('ru-RU', {
@@ -22,10 +27,10 @@ const weekdayFormat = new Intl.DateTimeFormat('ru-RU', {
   month: 'short',
 });
 
-/** A coming date with its weekday: "пт, 11 дек.". */
+/** A coming date with its weekday: "пт, 11 дек". */
 export function formatWeekday(day: string): string {
   const [year, month, date] = day.split('-').map(Number);
-  return weekdayFormat.format(new Date(year, month - 1, date));
+  return plain(weekdayFormat.format(new Date(year, month - 1, date)));
 }
 
 /** The phone's calendar date as YYYY-MM-DD. */

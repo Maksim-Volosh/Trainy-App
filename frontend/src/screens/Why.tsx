@@ -36,10 +36,9 @@ function level(point: Level): string {
 function Side({ title, point }: { title: string; point: Level }) {
   return (
     <p>
-      {title} · {formatDate(point.day)}: <strong>{level(point)}</strong>
-      <small>
-        {' '}
-        · {formatSet({ type: 'work', ...point })}, {formatDate(point.set_date)}
+      {title} · {formatDate(point.day)}: <strong>{level(point)}</strong>{' '}
+      <small className="meta line">
+        {formatSet({ type: 'work', ...point })}, {formatDate(point.set_date)}
       </small>
     </p>
   );
@@ -83,8 +82,7 @@ function Explanation({ why, scope }: { why: Why; scope: Scope }) {
       <p>{verdict(why, scope)}</p>
       {why.prior && (
         <p>
-          {priorText(why.prior)}
-          <small> · {formatDate(why.prior.day)}</small>
+          {priorText(why.prior)} <small className="meta line">{formatDate(why.prior.day)}</small>
         </p>
       )}
       {then && now && (
