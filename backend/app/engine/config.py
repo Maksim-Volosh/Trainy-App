@@ -89,5 +89,18 @@ class EngineConfig:
     severe_drop_share: Decimal = Decimal("0.6")
     drop_rest_seconds: int = 150
     rest_more_seconds: int = 60
-    # The time of a set itself, taken off the time between two records to get the rest.
+    # The time of a set itself, taken off the time between two records to get the rest;
+    # also what a set adds to the length of a day.
     set_seconds: int = 45
+    # The estimate of a day: going to the next exercise, a warm-up with its rest, and the
+    # whole workout. Product values, made honest for a user by their own factor.
+    transition_seconds: int = 90
+    warmup_set_seconds: int = 60
+    overhead_seconds: int = 180
+    # The factor is the median of real to estimated length, from this many workouts on.
+    factor_min_workouts: int = 3
+    factor_limits: tuple[float, float] = (0.8, 1.5)
+    # When time is short: the rest of compound and isolation exercises, and the sets.
+    short_rest_compound: int = 120
+    short_rest_isolation: int = 75
+    short_sets: int = 2
