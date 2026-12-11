@@ -2,12 +2,16 @@ import { useCallback, useState } from 'react';
 
 import {
   exportData,
+  getCoachSettings,
   getProfile,
   getSettings,
+  saveCoachSettings,
   saveProfile,
   saveSettings,
+  type CoachSettings,
   type Muscle,
   type Profile,
+  type ReserveMode,
   type Settings,
   type SettingsData,
 } from '../api/client';
@@ -30,7 +34,6 @@ const FIELDS: ProfileField[] = [
   'body_weight',
 ];
 const SWITCHES = [
-  ['reserve', 'profile.reserve', 'profile.reserveHint', 'profile.reserveMore'],
   ['breaks', 'profile.breaks', 'profile.breaksHint', 'profile.breaksMore'],
   ['adjust', 'profile.adjust', 'profile.adjustHint', 'profile.adjustMore'],
   ['plateau', 'profile.plateau', 'profile.plateauHint', 'profile.plateauMore'],
@@ -63,7 +66,68 @@ function Check(props: {
   );
 }
 
+const RESERVE_MODES = [
+  ['auto', 'profile.reserveAuto'],
+  ['always', 'profile.reserveAlways'],
+  ['never', 'profile.reserveNever'],
+] as const;
+
+function Training(props: {
+  initial: CoachSettings;
+  reserve: boolean;
+  onReserve: (on: boolean) => void;
+}) {
+  const [coach, setCoach] = useState(props.initial);
+  const [failed, setFailed] = useState(false);
+  const change = (part: Partial<CoachSettings>) => {
+    const next = { ...coach, ...part };
+    setCoach(next);
+    saveCoachSettings(next).then(
+      () => setFailed(false),
+      () => setFailed(true),
+    );
+  };
+  // The older switch, known to the previous version too: off means the mode "never".
+  const mode = coach.reserve_mode === 'auto' && !props.reserve ? 'never' : coach.reserve_mode;
+
+  return (
+    <section className="card">
+      <h2>{t('profile.training')}</h2>
+      {failed && <p className="error">{t('notSaved')}</p>}
+      <label>
+        {t('profile.reserve')}
+        <select
+          value={mode}
+          onChange={(event) => {
+            const next = event.target.value as ReserveMode;
+            change({ reserve_mode: next });
+            props.onReserve(next !== 'never');
+          }}
+        >
+          {RESERVE_MODES.map(([value, label]) => (
+            <option key={value} value={value}>
+              {t(label)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="hint">{t('profile.reserveHint')}</p>
+      <Check
+        label="profile.keepAwake"
+        checked={coach.keep_awake}
+        onChange={(keep_awake) => change({ keep_awake })}
+      />
+      <Check
+        label="profile.readiness"
+        checked={coach.readiness}
+        onChange={(readiness) => change({ readiness })}
+      />
+    </section>
+  );
+}
+
 function SettingsSections({ initial }: { initial: Settings }) {
+  const coach = useLoad(useCallback(() => getCoachSettings(), [])).data;
   const [settings, setSettings] = useState(initial);
   const [failed, setFailed] = useState(false);
 
@@ -84,6 +148,14 @@ function SettingsSections({ initial }: { initial: Settings }) {
   return (
     <>
       {failed && <p className="error">{t('notSaved')}</p>}
+      {coach?.reserve_mode && (
+        <Training
+          initial={coach}
+          reserve={settings.reserve}
+          onReserve={(reserve) => change({ reserve })}
+        />
+      )}
+
       <section className="card">
         <h2>{t('profile.timer')}</h2>
         <Check

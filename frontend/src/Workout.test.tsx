@@ -6,21 +6,27 @@ import { addSet, type Workout } from './api/client';
 import { formatClock } from './format';
 import { clockOffset, restLeft } from './screens/rest';
 import { WorkoutScreen } from './screens/WorkoutScreen';
-import { SETTINGS, WORKOUT } from './testData';
+import { COACH, SETTINGS, WORKOUT } from './testData';
 
 const requests: { method: string; url: string; body: Record<string, unknown> }[] = [];
 let workout: Workout;
+let coach: object;
+let experience: string | null;
 
 beforeEach(() => {
   requests.length = 0;
   workout = structuredClone(WORKOUT);
   localStorage.clear();
+  coach = COACH;
+  experience = null;
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
     const method = init.method ?? 'GET';
     const body = init.body ? JSON.parse(init.body as string) : undefined;
     requests.push({ method, url, body });
     const respond = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data)));
     if (url === '/api/settings') return respond(SETTINGS);
+    if (url === '/api/coach-settings') return respond(coach);
+    if (url === '/api/profile') return respond({ experience });
     if (method === 'POST' && url.endsWith('/sets')) {
       const item = workout.exercises[0];
       item.sets.push({ id: 31, note: null, record: null, reps_in_reserve: null, ...body });
@@ -453,4 +459,35 @@ test('a short workout with a set or two asks whether to keep it', async () => {
   await vi.waitFor(() =>
     expect(requests.some((r) => r.method === 'DELETE' && r.url === '/api/workouts/11')).toBe(true),
   );
+});
+
+test('hides the question about the reserve from a beginner', async () => {
+  experience = 'beginner';
+  await renderScreen();
+  await vi.waitFor(() => expect(requests.some((r) => r.url === '/api/profile')).toBe(true));
+  await act(() => Promise.resolve());
+
+  expect(document.querySelector('.reserve')).toBeNull();
+});
+
+test('asks a beginner who wants to mark it', async () => {
+  experience = 'beginner';
+  coach = { ...COACH, reserve_mode: 'always' };
+  await renderScreen();
+
+  expect(await screen.findByText('Ещё мог:')).toBeTruthy();
+});
+
+test('keeps the screen awake and asks again after coming back', async () => {
+  const release = vi.fn(() => Promise.resolve());
+  const request = vi.fn(() => Promise.resolve({ release }));
+  Object.defineProperty(navigator, 'wakeLock', { value: { request }, configurable: true });
+  await renderScreen();
+
+  await vi.waitFor(() => expect(request).toHaveBeenCalledWith('screen'));
+  fireEvent(document, new Event('visibilitychange'));
+  expect(request).toHaveBeenCalledTimes(2);
+  cleanup();
+  await vi.waitFor(() => expect(release).toHaveBeenCalled());
+  Reflect.deleteProperty(navigator, 'wakeLock');
 });

@@ -41,6 +41,8 @@ export type PlannedWorkout = Schemas['PlannedWorkoutData'];
 export type Settings = Schemas['SettingsResponse'];
 export type SettingsData = Schemas['SettingsData'];
 export type Profile = Schemas['ProfileResponse'];
+export type CoachSettings = Schemas['CoachSettingsData'];
+export type ReserveMode = Schemas['ReserveMode'];
 export type ProfileData = Schemas['ProfileData'];
 
 export class ApiError extends Error {
@@ -200,6 +202,11 @@ export const restSeen = () => request<void>('POST', '/rest/seen');
 export const getSettings = () => request<Settings>('GET', '/settings');
 
 export const saveSettings = (data: SettingsData) => request<void>('PUT', '/settings', data);
+
+export const getCoachSettings = () => request<CoachSettings>('GET', '/coach-settings');
+
+export const saveCoachSettings = (data: CoachSettings) =>
+  request<void>('PUT', '/coach-settings', data);
 
 export const getProfile = () => request<Profile>('GET', '/profile');
 

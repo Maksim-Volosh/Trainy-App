@@ -6,6 +6,8 @@ import {
   deleteSet,
   deleteWorkout,
   finishWorkout,
+  getCoachSettings,
+  getProfile,
   getProgram,
   getSettings,
   getWorkout,
@@ -35,9 +37,23 @@ import { clockOffset } from './rest';
 import { RestBar } from './RestBar';
 import { moved, useDragOrder } from './useDragOrder';
 import { useNow } from './useNow';
+import { useWakeLock } from './useWakeLock';
 
 export const FEELINGS = ['😫', '😕', '😐', '🙂', '😄'];
 const FEELING_VALUES = [1, 2, 3, 4, 5];
+/** The workouts the explanation under "could still do" was shown in. */
+const HINTED_KEY = 'trainy.reserveHint';
+const HINTED_WORKOUTS = 3;
+
+/** The explanation is read in the first few workouts, then it only takes room. */
+function reserveHintFor(id: number): boolean {
+  const seen = JSON.parse(localStorage.getItem(HINTED_KEY) ?? '[]') as number[];
+  if (seen.includes(id)) return true;
+  if (seen.length >= HINTED_WORKOUTS) return false;
+  localStorage.setItem(HINTED_KEY, JSON.stringify([...seen, id]));
+  return true;
+}
+
 /** A shorter or steeper movement of a finger is scrolling, not turning the page. */
 const SWIPE_PIXELS = 70;
 
@@ -94,6 +110,10 @@ export function WorkoutScreen(props: Props) {
   const touch = useRef<{ x: number; y: number }>(undefined);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const settings = useLoad(useCallback(() => getSettings(), []));
+  const coach = useLoad(useCallback(() => getCoachSettings(), [])).data;
+  const profile = useLoad(useCallback(() => getProfile(), [])).data;
+  const running = state !== undefined && state.workout.finished_at === null;
+  useWakeLock(running && coach?.keep_awake === true);
 
   /** Requests go one after another, so an older answer never replaces a newer one. */
   const run = useCallback(
@@ -253,6 +273,15 @@ export function WorkoutScreen(props: Props) {
     if (Math.abs(x) > SWIPE_PIXELS && Math.abs(x) > Math.abs(y) * 2) show(index + (x < 0 ? 1 : -1));
   };
 
+  // A beginner's guess is far off, so by default it is not asked for.
+  const askReserve =
+    coach !== undefined &&
+    profile !== undefined &&
+    (coach.reserve_mode === 'always' ||
+      (coach.reserve_mode !== 'never' &&
+        (settings.data?.reserve ?? true) &&
+        profile.experience !== 'beginner'));
+
   const block = (item: WorkoutExercise, position: number) => (
     <ExerciseBlock
       // A replaced exercise is a new block: what was typed does not carry over.
@@ -260,7 +289,8 @@ export function WorkoutScreen(props: Props) {
       workoutId={id}
       item={item}
       active={active}
-      askReserve={settings.data?.reserve ?? true}
+      askReserve={askReserve}
+      reserveHint={askReserve && reserveHintFor(id)}
       actions={actionsFor(item)}
       onNext={position < exercises.length - 1 ? () => show(position + 1) : undefined}
     />
@@ -297,7 +327,7 @@ export function WorkoutScreen(props: Props) {
           details({ feeling: value });
         }}
       />
-      <small>{t('stored.only')}</small>
+      <small>{t(coach?.readiness === false ? 'stored.only' : 'workout.feelingHint')}</small>
     </>
   );
   const feeling = feelingOpen ? (
@@ -329,6 +359,9 @@ export function WorkoutScreen(props: Props) {
       </header>
 
       {failed && <p className="error">{t('workout.failed')}</p>}
+      {active && coach?.readiness && workout.feeling !== null && workout.feeling <= 2 && (
+        <p className="hint">{t('workout.heldToday')}</p>
+      )}
       {active && feelingFirst && <section className="card">{question}</section>}
       {active && exercises.length === 0 && (
         <>

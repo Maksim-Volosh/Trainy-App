@@ -648,7 +648,7 @@ export interface components {
      * Choice
      * @enum {string}
      */
-    Choice: 'bold' | 'weight' | 'strength';
+    Choice: 'bold' | 'weight' | 'strength' | 'careful';
     /** ChoiceData */
     ChoiceData: {
       /** Name */
@@ -704,6 +704,7 @@ export interface components {
       | 'took_weight'
       | 'pain_hold'
       | 'readiness_hold'
+      | 'bold_by_answer'
       | 'at_floor'
       | 'no_help'
       | 'rest_more'

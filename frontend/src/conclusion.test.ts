@@ -16,6 +16,7 @@ const CODES: Record<Reason['code'], true> = {
   all_done: true,
   limit_reached: true,
   too_easy: true,
+  bold_by_answer: true,
   missed_once: true,
   missed_twice: true,
   rotation_hold: true,

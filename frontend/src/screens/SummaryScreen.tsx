@@ -81,7 +81,7 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
               void save({ felt_easier: value });
             }}
           />
-          <small>{t('stored.only')}</small>
+          <small>{t('summary.easierHint')}</small>
         </div>
       )}
 

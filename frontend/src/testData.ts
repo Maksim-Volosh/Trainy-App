@@ -29,6 +29,17 @@ export const SETTINGS = {
   default_rest_warmup: 60,
 };
 
+export const COACH = {
+  cautions: [],
+  reserve_mode: 'auto',
+  keep_awake: true,
+  first_weight_help: null,
+  readiness: true,
+  seen_whats_new: false,
+  bar_weight: 20,
+  smallest_plate: 1.25,
+};
+
 export const WORKOUT: Workout = {
   id: 11,
   performed_on: '2026-12-10',

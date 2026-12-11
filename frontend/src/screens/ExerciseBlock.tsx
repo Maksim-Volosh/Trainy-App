@@ -54,6 +54,8 @@ interface Props {
   active: boolean;
   /** Ask how many repetitions were left; the user may switch this off. */
   askReserve: boolean;
+  /** Explain the question about the reserve. */
+  reserveHint?: boolean;
   actions: ExerciseActions;
   /** Set when there is somewhere to go after the last set. */
   onNext?: () => void;
@@ -66,10 +68,14 @@ interface Pending {
   failed: boolean;
 }
 
-function Reserve(props: { value: number | null; onChange: (value: number | null) => void }) {
+function Reserve(props: {
+  value: number | null;
+  hint?: boolean;
+  onChange: (value: number | null) => void;
+}) {
   return (
     <div className="reserve" data-coach="reserve">
-      <small>{t('workout.reserveAsk')}</small>
+      <small>{t('workout.couldStill')}</small>
       <Chips
         name={t('workout.reserve')}
         values={RESERVES}
@@ -77,6 +83,7 @@ function Reserve(props: { value: number | null; onChange: (value: number | null)
         label={reserveLabel}
         onSelect={(value) => props.onChange(value === props.value ? null : value)}
       />
+      {props.hint && <small>{t('workout.reserveAsk')}</small>}
     </div>
   );
 }
@@ -337,6 +344,7 @@ function offersFor(item: WorkoutExercise): Offer[] {
         t('offer.reps', { reps: `${suggestion.reps_high}` }),
         t('offer.weight', { weight: other }),
       ],
+      careful: [t('offer.bold', { weight }), t('offer.careful', { weight: other })],
       strength: [t('offer.usual', { weight }), t('offer.strength', { weight: other })],
     }[option.choice];
     return [
@@ -609,6 +617,7 @@ export function ExerciseBlock(props: Props) {
           {props.askReserve && current.fields.type === 'work' && (
             <Reserve
               value={current.reserve}
+              hint={props.reserveHint}
               onChange={(reserve) => change(current.id, { reserve })}
             />
           )}
