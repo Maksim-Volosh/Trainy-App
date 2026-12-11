@@ -61,8 +61,8 @@ export const WORKOUT: Workout = {
       recent: [],
       sets: [],
       planned: [
-        { weight: 40, reps: 10 },
-        { weight: 40, reps: 9 },
+        { weight: 40, reps: 10, type: 'work' },
+        { weight: 40, reps: 9, type: 'work' },
       ],
       adjustment: null,
     },

@@ -398,7 +398,8 @@ export function ExerciseBlock(props: Props) {
       id,
       reserve: edit.reserve ?? null,
       fields: {
-        type: edit.type ?? ('work' as const),
+        // Warm-up sets come planned as such; anything else starts as a working set.
+        type: edit.type ?? ('type' in base ? base.type : ('work' as const)),
         weight: edit.weight ?? toFieldText(offered ? chosen : (base.weight ?? fallback.weight)),
         reps: edit.reps ?? `${anew ? item.plan!.reps_low : base.reps}`,
       },
@@ -613,6 +614,7 @@ export function ExerciseBlock(props: Props) {
               const weight = parseNumber(row.fields.weight);
               return (
                 <li key={row.id}>
+                  {row.fields.type === 'warmup' && <small>{t('setType.warmup')} </small>}
                   {weight === null ? '?' : formatWeight(weight)} × {row.fields.reps}
                 </li>
               );

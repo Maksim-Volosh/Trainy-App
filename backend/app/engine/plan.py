@@ -3,14 +3,34 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-from app.engine.sets import counted, counted_sets
-from app.engine.types import Code, Reason, Scheme, Session, SetFact, Suggestion
+from app.engine.config import EngineConfig
+from app.engine.sets import counted, counted_sets, round_to_step
+from app.engine.types import Code, Kind, Reason, Scheme, Session, SetFact, Suggestion
 
 
 @dataclass(frozen=True)
 class PlannedSet:
     weight: Decimal | None  # None until the user picks the first weight
     reps: int
+    kind: Kind = Kind.WORK
+
+
+def warmup_sets(
+    weight: Decimal | None, step: Decimal, done: tuple[SetFact, ...], config: EngineConfig
+) -> tuple[PlannedSet, ...]:
+    """Light sets before the first working one, as shares of the working weight.
+
+    Only worth it with a real weight; the caller decides whether the muscles are warm.
+    """
+    if weight is None or weight < config.warmup_min_weight or counted(done):
+        return ()
+    plan: list[PlannedSet] = []
+    for share, reps in config.warmups:
+        light = round_to_step(weight * share, step)
+        if 0 < light < weight and all(p.weight != light for p in plan):
+            plan.append(PlannedSet(light, reps, Kind.WARMUP))
+    warmed = sum(1 for s in done if s.kind == Kind.WARMUP)
+    return tuple(plan[warmed:])
 
 
 def remaining_sets(

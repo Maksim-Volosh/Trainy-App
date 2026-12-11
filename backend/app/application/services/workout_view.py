@@ -29,7 +29,7 @@ from app.domain.services.journal import (
     unwell_days,
 )
 from app.engine.config import EngineConfig
-from app.engine.plan import PlannedSet, remaining_sets
+from app.engine.plan import PlannedSet, remaining_sets, warmup_sets
 from app.engine.records import Record
 from app.engine.sets import counted
 from app.engine.suggest import adjust_during_workout, overachieved, with_taken_weight
@@ -108,11 +108,17 @@ class WorkoutViewBuilder:
         before = all_workouts[:index]
         views = []
         easier = False
-        for item in workout.exercises:
+        for position, item in enumerate(workout.exercises):
             exercise = exercises[item.exercise_id]
             own = await self._exercise_settings.get(user_id, exercise.id)
+            # The first exercise on a muscle warms it up; later ones find it warm.
+            earlier = workout.exercises[:position]
+            warm = any(
+                set(exercises[o.exercise_id].primary_muscles) & set(exercise.primary_muscles)
+                for o in earlier
+            )
             view = await self._view(
-                user_id, workout, item, exercise, own, settings, before, exercises
+                user_id, workout, item, exercise, own, settings, before, exercises, warm
             )
             # What was left of a replaced exercise is done by its replacement now.
             if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
@@ -135,6 +141,7 @@ class WorkoutViewBuilder:
         settings: UserSettingsEntity,
         before: list[WorkoutEntity],
         exercises: dict[int, ExerciseEntity],
+        warm: bool,
     ) -> ExerciseView:
         step = (own and own.step) or exercise.step
         done_before = performances(before, exercise.id)
@@ -176,6 +183,8 @@ class WorkoutViewBuilder:
                     adjustment = adjust_during_workout(last, target, step, self._config)
             session = map_performance_to_session(previous) if previous else None
             planned = remaining_sets(decision, session, done, adjustment)
+            if not warm and planned:
+                planned = (*warmup_sets(decision.weight, step, done, self._config), *planned)
         return ExerciseView(
             item=item,
             exercise=exercise,

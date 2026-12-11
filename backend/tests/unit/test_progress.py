@@ -6,7 +6,7 @@ import pytest
 from app.domain.entities.workout import LoggedSetEntity, SetType, SetValues
 from app.domain.services.journal import Performance, progress_of
 from app.engine.config import EngineConfig
-from app.engine.plan import remaining_sets
+from app.engine.plan import remaining_sets, warmup_sets
 from app.engine.progress import Status, judge_progress
 from app.engine.records import RecordColor, RecordKind, find_records
 from app.engine.suggest import adjust_during_workout, overachieved, suggest
@@ -190,3 +190,19 @@ def test_the_status_survives_a_short_break_but_not_a_long_one() -> None:
     days = [START + timedelta(d) for d in (0, 3, 40)]
     long = [performance(day, fact("40", 10)) for day in (0, 3, 40)]
     assert progress_of(long, days, START + timedelta(41), CONFIG).status == Status.LOW_DATA
+
+
+def test_warmups_lead_up_to_the_working_weight_until_the_first_working_set() -> None:
+    plan = warmup_sets(Decimal(60), Decimal("2.5"), (), CONFIG)
+    assert [(p.weight, p.reps, p.kind) for p in plan] == [
+        (Decimal(30), 8, Kind.WARMUP),
+        (Decimal("45"), 4, Kind.WARMUP),
+    ]
+    one_done = warmup_sets(Decimal(60), Decimal("2.5"), (fact("30", 8, Kind.WARMUP),), CONFIG)
+    assert [p.weight for p in one_done] == [Decimal(45)]
+    assert warmup_sets(Decimal(60), Decimal("2.5"), (fact("60", 10),), CONFIG) == ()
+
+
+def test_no_warmups_for_light_weights() -> None:
+    assert warmup_sets(Decimal("17.5"), Decimal("2.5"), (), CONFIG) == ()
+    assert warmup_sets(None, Decimal("2.5"), (), CONFIG) == ()

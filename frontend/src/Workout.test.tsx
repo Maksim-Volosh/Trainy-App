@@ -67,6 +67,19 @@ test('records the filled in set with one tap', async () => {
   expect(posted()[0].body).toMatchObject({ reps_in_reserve: null });
 });
 
+test('a planned warm-up set is recorded as a warm-up', async () => {
+  workout.exercises[0].planned = [
+    { weight: 20, reps: 8, type: 'warmup' },
+    { weight: 40, reps: 10, type: 'work' },
+  ];
+  await renderScreen();
+  expect(screen.getByText('Разминка ▾')).toBeTruthy();
+  fireEvent.click(screen.getByLabelText('Записать подход 1'));
+
+  await vi.waitFor(() => expect(posted()).toHaveLength(1));
+  expect(posted()[0].body).toMatchObject({ type: 'warmup', weight: 20, reps: 8 });
+});
+
 test('sends what the user changed, with the type and the reserve', async () => {
   await renderScreen();
   fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '42,5' } });

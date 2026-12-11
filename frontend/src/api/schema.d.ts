@@ -1065,6 +1065,7 @@ export interface components {
       weight: number | null;
       /** Reps */
       reps: number;
+      type: components['schemas']['SetType'];
     };
     /** PlannedWorkoutData */
     PlannedWorkoutData: {

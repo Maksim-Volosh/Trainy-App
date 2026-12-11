@@ -99,6 +99,7 @@ class PlanData(BaseModel):
 class PlannedSetData(BaseModel):
     weight: float | None
     reps: int
+    type: SetType
 
 
 class RestData(BaseModel):
@@ -211,7 +212,11 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         recent=[map_history_to_data(entry) for entry in view.recent],
         sets=[_map_set(s, view.records.get(s.id)) for s in item.sets],
         planned=[
-            PlannedSetData(weight=None if p.weight is None else float(p.weight), reps=p.reps)
+            PlannedSetData(
+                weight=None if p.weight is None else float(p.weight),
+                reps=p.reps,
+                type=SetType(p.kind),
+            )
             for p in view.planned
         ],
         adjustment=None if view.adjustment is None else map_reason_to_data(view.adjustment),

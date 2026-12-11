@@ -25,6 +25,10 @@ class EngineConfig:
     # All sets this easy: add weight early. During a workout: enough at the top of the range.
     easy_reps_in_reserve: int = 3
     very_easy_reps_in_reserve: int = 4  # during a workout: enough from the middle of it
+    # Warm-up sets before the first exercise on a muscle: share of the working weight and
+    # repetitions; none below this working weight.
+    warmups: tuple[tuple[Decimal, int], ...] = ((Decimal("0.5"), 8), (Decimal("0.75"), 4))
+    warmup_min_weight: Decimal = Decimal(20)
     # Below this a pause changes nothing, even after sickness or an injury.
     break_days: int = 7
     # A pause of the muscles for rest or being busy counts from this long: a workout

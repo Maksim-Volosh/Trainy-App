@@ -142,6 +142,36 @@ async def test_the_next_workout_gets_a_suggestion_and_records(
     )
 
 
+async def test_only_the_first_exercise_on_a_muscle_warms_it_up(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    dumbbells = (await exercise_ids(client, auth, "жим гантелей лёжа"))[0]
+
+    async def add_dumbbells(workout_id: int) -> Json:
+        added = await client.post(
+            f"/api/workouts/{workout_id}/exercises", json={"exercise_id": dumbbells}, headers=auth
+        )
+        body: Json = added.json()
+        return body
+
+    workout, sets_url = await start_with_exercise(client, auth)
+    second = (await add_dumbbells(workout["id"]))["exercises"][1]
+    second_url = f"/api/workouts/{workout['id']}/exercises/{second['id']}/sets"
+    for _ in range(3):
+        await client.post(sets_url, json=new_set(40, 10), headers=auth)
+        await client.post(second_url, json=new_set(30, 10), headers=auth)
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+
+    workout, _ = await start_with_exercise(client, auth)
+    first, after = (await add_dumbbells(workout["id"]))["exercises"]
+    rows = [(row["type"], row["weight"], row["reps"]) for row in first["planned"]]
+    assert rows[:2] == [("warmup", 20, 8), ("warmup", 30, 4)]
+    # The chest is warm by the second exercise on it.
+    assert after["suggestion"]["weight"] == 30
+    assert {row["type"] for row in after["planned"]} == {"work"}
+
+
 async def test_sets_can_be_corrected_and_the_last_one_removes_the_workout(
     client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
 ) -> None:
