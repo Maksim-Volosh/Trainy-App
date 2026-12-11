@@ -2,13 +2,17 @@
 changes the weight and says why. The base ones say what progression gives; the limits come
 after them and say what keeps the weight from it."""
 
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
 from itertools import pairwise
+from statistics import median
 
 from app.engine.config import EngineConfig
+from app.engine.records import estimate_max
 from app.engine.sets import (
+    counted_sets,
     judged_sets,
     reserve_of,
     round_up_to_step,
@@ -19,6 +23,8 @@ from app.engine.types import (
     Code,
     Facts,
     Flag,
+    PastExercise,
+    PersonalBreak,
     Progression,
     Reason,
     Rule,
@@ -153,6 +159,37 @@ def rest_of_muscles(muscle_days: tuple[date, ...], start: date, end: date) -> in
     return max((later - earlier).days for earlier, later in pairwise(days))
 
 
+def _best_estimate(session: Session, config: EngineConfig) -> Decimal | None:
+    estimates = (estimate_max(fact, config) for fact in counted_sets(session))
+    return max((e for e in estimates if e is not None), default=None)
+
+
+def personal_break_share(
+    past: Iterable[PastExercise], unwell_days: tuple[date, ...], config: EngineConfig
+) -> PersonalBreak | None:
+    """The median loss over every return to an exercise after a pause for rest.
+
+    Compares the best estimated maximum of the workout after the pause with the one of the
+    workout before it: the user may have taken another weight for other repetitions.
+    """
+    ratios = []
+    for exercise in past:
+        for before, after in pairwise(exercise.sessions):
+            rest = rest_of_muscles(exercise.muscle_days, before.day, after.day)
+            if rest < config.breaks[0].days:
+                continue
+            # A pause the user explained by sickness or an injury says nothing about rest.
+            if any(before.day < day <= after.day for day in unwell_days):
+                continue
+            old, new = _best_estimate(before, config), _best_estimate(after, config)
+            if old is not None and new is not None:
+                ratios.append(new / old)
+    if len(ratios) < config.personal_returns:
+        return None
+    loss = max(Decimal(0), 1 - median(ratios)).quantize(Decimal("0.001"))
+    return PersonalBreak(loss, len(ratios))
+
+
 def _find_break(facts: Facts, config: EngineConfig) -> int | None:
     """Index of the first workout after the latest break."""
     history = facts.history
@@ -206,6 +243,11 @@ def _hold_unwell(draft: Draft, facts: Facts, pause: int) -> Draft:
     return _warn_injury(draft.explain(Rule.BREAK, Code.SHORT_INJURY, weight, days=pause))
 
 
+def _reduced(weight: Decimal, percent: Decimal, step: Decimal) -> Decimal:
+    # Subtracting the size of the weight also means more help for assisted exercises.
+    return min(weight, round_up_to_step(weight - abs(weight) * percent / 100, step))
+
+
 def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.addons.breaks:
         return draft
@@ -231,11 +273,23 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     percent = {BreakReason.SICK: level.sick, BreakReason.INJURY: level.injury}.get(
         reason, level.rest
     )
-    # Subtracting the size of the weight also means more help for assisted exercises.
-    reduced = min(
-        last_weight,
-        round_up_to_step(last_weight - abs(last_weight) * percent / 100, facts.step),
-    )
+    reduced = _reduced(last_weight, percent, facts.step)
+    personal = facts.personal_break
+    # The user's own pauses may only make the reduction smaller, and only after rest.
+    if personal is not None and reason in (BreakReason.REST, BreakReason.BUSY):
+        own = _reduced(last_weight, min(percent, personal.loss * 100), facts.step)
+        if own != reduced:
+            if draft.weight < own:
+                return draft  # another rule already goes lower
+            if own < last_weight:
+                draft = replace(draft, flags=(*draft.flags, Flag.AFTER_BREAK))
+            return draft.explain(
+                Rule.BREAK,
+                Code.BREAK_REDUCE_PERSONAL,
+                min(draft.weight, own),
+                days=pause,
+                times=personal.returns,
+            )
     if reduced == last_weight:
         # The step is too coarse for the reduction.
         if reason in (BreakReason.SICK, BreakReason.INJURY):

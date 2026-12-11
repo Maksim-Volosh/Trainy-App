@@ -37,6 +37,7 @@ class TodayDayData(BaseModel):
     minutes: int
     exercises: list[TodayExerciseData]
     ask_break_reason: bool
+    can_report: bool
 
 
 class VolumeSourceData(BaseModel):
@@ -86,6 +87,7 @@ def map_today_to_response(today: Today) -> TodayResponse:
             total=found.total,
             minutes=found.minutes,
             ask_break_reason=found.ask_break_reason,
+            can_report=found.can_report,
             exercises=[
                 TodayExerciseData(
                     exercise_id=row.exercise.id,

@@ -692,6 +692,7 @@ export interface components {
       | 'rotation_hold'
       | 'break_hold'
       | 'break_reduce'
+      | 'break_reduce_personal'
       | 'returning'
       | 'short_sick'
       | 'short_injury'
@@ -1528,6 +1529,8 @@ export interface components {
       exercises: components['schemas']['TodayExerciseData'][];
       /** Ask Break Reason */
       ask_break_reason: boolean;
+      /** Can Report */
+      can_report: boolean;
     };
     /** TodayExerciseData */
     TodayExerciseData: {

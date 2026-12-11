@@ -62,6 +62,7 @@ class Code(StrEnum):
     ROTATION_HOLD = "rotation_hold"
     BREAK_HOLD = "break_hold"
     BREAK_REDUCE = "break_reduce"
+    BREAK_REDUCE_PERSONAL = "break_reduce_personal"
     RETURNING = "returning"
     SHORT_SICK = "short_sick"
     SHORT_INJURY = "short_injury"
@@ -117,6 +118,22 @@ class Addons:
 
 
 @dataclass(frozen=True)
+class PastExercise:
+    """One exercise as it was done, with the days its muscles were loaded."""
+
+    sessions: tuple[Session, ...]  # oldest first
+    muscle_days: tuple[date, ...]  # sorted
+
+
+@dataclass(frozen=True)
+class PersonalBreak:
+    """What the user lost over their own past pauses."""
+
+    loss: Decimal  # share of the estimated maximum, never below 0
+    returns: int
+
+
+@dataclass(frozen=True)
 class Facts:
     history: tuple[Session, ...]  # oldest first
     target: Target
@@ -133,6 +150,7 @@ class Facts:
     pain: bool = False
     # The user said they do not feel up to much today.
     readiness_low: bool = False
+    personal_break: PersonalBreak | None = None
 
 
 @dataclass(frozen=True)

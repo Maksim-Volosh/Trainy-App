@@ -21,6 +21,7 @@ const CODES: Record<Reason['code'], true> = {
   rotation_hold: true,
   break_hold: true,
   break_reduce: true,
+  break_reduce_personal: true,
   returning: true,
   short_sick: true,
   short_injury: true,

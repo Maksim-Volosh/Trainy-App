@@ -15,6 +15,7 @@ from app.engine.types import (
     BreakReason,
     Facts,
     Kind,
+    PersonalBreak,
     Session,
     SetFact,
     Suggestion,
@@ -67,6 +68,9 @@ class SuggestExercise:
                     "muscle_days": facts.muscle_days[-30:],
                     "unwell_days": facts.unwell_days[-8:],
                     "weight_type": facts.weight_type,
+                    "personal_break": (
+                        None if facts.personal_break is None else asdict(facts.personal_break)
+                    ),
                 },
                 default=str,
             )
@@ -96,6 +100,7 @@ class SuggestExercise:
         weight_type: WeightType,
         break_reason: BreakReason = BreakReason.REST,
         addons: Addons | None = None,
+        personal_break: PersonalBreak | None = None,
     ) -> ExerciseSuggestion:
         sessions = map_history_to_sessions(history)
         facts = Facts(
@@ -108,6 +113,7 @@ class SuggestExercise:
             muscle_days=tuple(muscle_days),
             unwell_days=tuple(unwell_days),
             weight_type=WeightType(weight_type),
+            personal_break=personal_break,
         )
         made = suggest(facts, self._config)
         if made.weight is None:

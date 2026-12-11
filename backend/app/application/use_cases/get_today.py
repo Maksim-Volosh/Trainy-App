@@ -23,12 +23,13 @@ from app.domain.services.journal import (
     map_performance_to_history,
     muscle_days,
     performances,
+    personal_break,
     progress_of,
     unwell_days,
 )
 from app.domain.services.muscle_volume import MuscleVolume, planned_volume, weekly_volume
 from app.domain.services.next_day import next_day
-from app.domain.services.schedule import missed_workout, planned_workouts
+from app.domain.services.schedule import long_pause, missed_workout, planned_workouts
 from app.engine.config import EngineConfig
 from app.engine.progress import Status
 from app.engine.types import BreakReason, Flag, Target
@@ -54,6 +55,7 @@ class TodayDay:
     minutes: int
     exercises: tuple[TodayExercise, ...]
     ask_break_reason: bool
+    can_report: bool  # the break add-on is on
 
 
 @dataclass(frozen=True)
@@ -171,8 +173,13 @@ class GetToday:
     ) -> TodayDay:
         rows = []
         # Only about being away: muscles can wait for weeks while the user keeps training.
-        away = (today - workouts[-1].performed_on).days if workouts else 0
-        ask = settings.breaks and away >= self._config.short_break_days
+        # A program tied to weekdays asks about the missed workout instead.
+        ask = (
+            settings.breaks
+            and program.schedule != Schedule.WEEKDAYS
+            and long_pause(sorted({w.performed_on for w in workouts}), today, self._config)
+        )
+        past = personal_break(workouts, exercises, self._config)
         seconds = 0
         for named in day.exercises:
             plan = named.plan
@@ -194,6 +201,7 @@ class GetToday:
                 unwell_days=unwell_days(workouts),
                 weight_type=EngineWeightType((own and own.weight_type) or exercise.weight_type),
                 addons=map_settings_to_addons(settings),
+                personal_break=past,
             )
             weight = suggestion.decision.weight
             best = max((s.values.weight for p in done for s in p.sets), default=None)
@@ -229,4 +237,5 @@ class GetToday:
             minutes=round((median(durations) if durations else seconds) / 60),
             exercises=tuple(rows),
             ask_break_reason=ask,
+            can_report=settings.breaks,
         )

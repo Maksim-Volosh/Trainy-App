@@ -1,10 +1,13 @@
 """Dates of planned workouts, for programs tied to days of the week."""
 
 from datetime import date, timedelta
+from itertools import pairwise
+from statistics import median
 
 from app.domain.entities.plan import PlanChangeEntity, PlannedWorkoutEntity
 from app.domain.entities.program import ProgramEntity, Schedule
 from app.domain.entities.workout import WorkoutEntity
+from app.engine.config import EngineConfig
 
 # A miss older than this is not asked about any more.
 _MISSED_DAYS = 14
@@ -53,3 +56,17 @@ def missed_workout(
         for w in workouts
     )
     return None if done else latest
+
+
+def long_pause(days: list[date], today: date, config: EngineConfig) -> bool:
+    """Whether the user has been away clearly longer than is usual for them.
+
+    days are the days they trained on, oldest first.
+    """
+    if not days:
+        return False
+    away = (today - days[-1]).days
+    if away < config.pause_days:
+        return False
+    gaps = [(later - earlier).days for earlier, later in pairwise(days)][-config.pause_gaps :]
+    return len(gaps) < config.pause_min_gaps or away >= median(gaps) * float(config.pause_ratio)

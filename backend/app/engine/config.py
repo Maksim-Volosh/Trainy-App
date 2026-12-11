@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "11"
+ENGINE_VERSION = "12"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -36,8 +36,14 @@ class EngineConfig:
     break_days: int = 7
     # An exercise left out this long, while its muscles worked, is not progressed.
     exercise_break_days: int = 14
-    # From this long away the user is asked why.
-    short_break_days: int = 4
+    # The user is asked why they were away from this many days on, and only when that is
+    # clearly longer than the median of their latest gaps between workouts.
+    pause_days: int = 7
+    pause_ratio: Decimal = Decimal("1.5")
+    pause_gaps: int = 8
+    pause_min_gaps: int = 4  # with fewer, pause_days alone decides
+    # This many returns after a pause of the muscles tell how the user comes back.
+    personal_returns: int = 3
     # The first step is also what counts as a break of the muscles.
     breaks: tuple[BreakStep, ...] = (
         BreakStep(21, Decimal(5), Decimal(10), Decimal(10)),

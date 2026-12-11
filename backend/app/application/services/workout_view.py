@@ -26,6 +26,7 @@ from app.domain.services.journal import (
     map_set_to_fact,
     muscle_days,
     performances,
+    personal_break,
     records_by_set,
     unwell_days,
 )
@@ -34,7 +35,7 @@ from app.engine.plan import PlannedSet, remaining_sets, warmup_sets
 from app.engine.records import Record
 from app.engine.sets import counted
 from app.engine.suggest import adjust_during_workout, overachieved, with_taken_weight
-from app.engine.types import Addons, BreakReason, Reason, Scheme, SetFact, Target
+from app.engine.types import Addons, BreakReason, PersonalBreak, Reason, Scheme, SetFact, Target
 from app.engine.types import WeightType as EngineWeightType
 
 
@@ -120,6 +121,7 @@ class WorkoutViewBuilder:
         settings = await self._preferences.get_settings(user_id)
         index = next(i for i, w in enumerate(all_workouts) if w.id == workout.id)
         before = all_workouts[:index]
+        past = personal_break(before, exercises, self._config)
         views = []
         easier = False
         for position, item in enumerate(workout.exercises):
@@ -132,7 +134,7 @@ class WorkoutViewBuilder:
                 for o in earlier
             )
             view = await self._view(
-                user_id, workout, item, exercise, own, settings, before, exercises, warm
+                user_id, workout, item, exercise, own, settings, before, exercises, warm, past
             )
             # What was left of a replaced exercise is done by its replacement now.
             if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
@@ -156,6 +158,7 @@ class WorkoutViewBuilder:
         before: list[WorkoutEntity],
         exercises: dict[int, ExerciseEntity],
         warm: bool,
+        past: PersonalBreak | None,
     ) -> ExerciseView:
         step = (own and own.step) or exercise.step
         done_before = performances(before, exercise.id)
@@ -184,6 +187,7 @@ class WorkoutViewBuilder:
                 target=target,
                 break_reason=workout.break_reason or BreakReason.REST,
                 addons=map_settings_to_addons(settings),
+                personal_break=past,
                 unwell_days=unwell_days(before),
                 weight_type=EngineWeightType(weight_type),
             )

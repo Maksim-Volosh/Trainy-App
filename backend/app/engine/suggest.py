@@ -35,6 +35,8 @@ from app.engine.types import (
 
 # Said even when the weight would not have changed: the user must know to be careful.
 _CAUTIONS = (Code.SHORT_SICK, Code.SHORT_INJURY, Code.PAIN_HOLD)
+# So is a pause from which the user usually comes back without losses.
+_ALWAYS_SAID = (*_CAUTIONS, Code.BREAK_REDUCE_PERSONAL)
 # Limits that do not make the weight lighter than progression would.
 _NOT_HOLDS = (Code.RETURNING, Code.NO_HELP)
 
@@ -226,7 +228,7 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
     for rule in LIMITS:
         after = rule(draft, judged, config)
         added = [r for r in after.reasons[len(draft.reasons) :] if r.code != Code.INJURY_WARNING]
-        if added and (after.weight != draft.weight or added[-1].code in _CAUTIONS):
+        if added and (after.weight != draft.weight or added[-1].code in _ALWAYS_SAID):
             main = added[-1].code
         draft = after
 

@@ -18,6 +18,7 @@ from app.domain.services.journal import (
     map_set_to_fact,
     muscle_days,
     performances,
+    personal_break,
     progress_of,
     records_by_set,
     unwell_days,
@@ -85,6 +86,8 @@ class GetExercise:
         preferences = await self._preferences.get_settings(user_id)
         workouts = await self._log.list_all(user_id)
         plan = await self._planner.plan(user_id, exercise, workouts)
+        visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
+        finished = [w for w in workouts if not w.is_active]
         suggestion = self._suggest_exercise.execute(
             user_id,
             exercise,
@@ -94,13 +97,13 @@ class GetExercise:
             today,
             target=Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression),
             addons=map_settings_to_addons(preferences),
+            personal_break=personal_break(finished, visible, self._config),
             unwell_days=unwell_days(workouts),
             weight_type=EngineWeightType(
                 (settings and settings.weight_type) or exercise.weight_type
             ),
         )
 
-        visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         done = performances(workouts, exercise_id)
         loaded = muscle_days(workouts, visible, exercise.primary_muscles)
         marks = records_by_set(done, loaded, self._config)

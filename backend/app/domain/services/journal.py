@@ -15,8 +15,15 @@ from app.domain.entities.workout import (
 from app.engine.config import EngineConfig
 from app.engine.progress import Progress, Status, judge_progress
 from app.engine.records import Record, find_records
-from app.engine.rules import rest_of_muscles
-from app.engine.types import BreakReason, Kind, Session, SetFact
+from app.engine.rules import personal_break_share, rest_of_muscles
+from app.engine.types import (
+    BreakReason,
+    Kind,
+    PastExercise,
+    PersonalBreak,
+    Session,
+    SetFact,
+)
 
 
 @dataclass(frozen=True)
@@ -105,6 +112,23 @@ def unwell_days(workouts: list[WorkoutEntity]) -> list[date]:
     """Workouts the user came to after sickness or an injury."""
     unwell = (BreakReason.SICK, BreakReason.INJURY)
     return sorted(w.performed_on for w in workouts if w.break_reason in unwell)
+
+
+def personal_break(
+    workouts: list[WorkoutEntity],
+    exercises: dict[int, ExerciseEntity],
+    config: EngineConfig,
+) -> PersonalBreak | None:
+    """What the user lost over their past pauses, judged over all their exercises."""
+    past = []
+    for exercise_id in {item.exercise_id for w in workouts for item in w.exercises}:
+        exercise = exercises.get(exercise_id)
+        if exercise is None:
+            continue
+        sessions = tuple(map_performance_to_session(p) for p in performances(workouts, exercise_id))
+        loaded = tuple(muscle_days(workouts, exercises, exercise.primary_muscles))
+        past.append(PastExercise(sessions, loaded))
+    return personal_break_share(past, tuple(unwell_days(workouts)), config)
 
 
 def records_by_set(
