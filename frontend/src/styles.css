@@ -1481,3 +1481,22 @@ button.icon {
 .day.movable > label:first-of-type {
   padding-right: 48px;
 }
+
+/* A longer explanation under a switch, in line with its text. */
+.more {
+  margin-left: calc(22px + var(--s3));
+}
+
+.more > summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.more > p {
+  margin: 0 0 var(--s2);
+  color: var(--hint);
+  font-size: 14px;
+}

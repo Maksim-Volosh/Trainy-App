@@ -30,11 +30,11 @@ const FIELDS: ProfileField[] = [
   'body_weight',
 ];
 const SWITCHES = [
-  ['reserve', 'profile.reserve', 'profile.reserveHint'],
-  ['breaks', 'profile.breaks', 'profile.breaksHint'],
-  ['adjust', 'profile.adjust', 'profile.adjustHint'],
-  ['plateau', 'profile.plateau', 'profile.plateauHint'],
-  ['muscle_counter', 'profile.counter', 'profile.counterHint'],
+  ['reserve', 'profile.reserve', 'profile.reserveHint', 'profile.reserveMore'],
+  ['breaks', 'profile.breaks', 'profile.breaksHint', 'profile.breaksMore'],
+  ['adjust', 'profile.adjust', 'profile.adjustHint', 'profile.adjustMore'],
+  ['plateau', 'profile.plateau', 'profile.plateauHint', 'profile.plateauMore'],
+  ['muscle_counter', 'profile.counter', 'profile.counterHint', 'profile.counterMore'],
 ] as const;
 const RESTS = [
   ['rest_compound_seconds', 'default_rest_compound', 'profile.restCompound'],
@@ -111,14 +111,25 @@ function SettingsSections({ initial }: { initial: Settings }) {
 
       <section className="card" data-coach="addons">
         <h2>{t('profile.addons')}</h2>
-        {SWITCHES.map(([key, label, hint]) => (
-          <Check
-            key={key}
-            label={label}
-            hint={hint}
-            checked={settings[key]}
-            onChange={(value) => change({ [key]: value })}
-          />
+        {SWITCHES.map(([key, label, hint, more]) => (
+          <div key={key} className="addon">
+            <Check
+              label={label}
+              hint={hint}
+              checked={settings[key]}
+              onChange={(value) => change({ [key]: value })}
+            />
+            <details className="more">
+              <summary aria-label={t('profile.moreAbout', { name: t(label) })}>
+                {t('profile.more')}
+              </summary>
+              {t(more)
+                .split('\n')
+                .map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+            </details>
+          </div>
         ))}
       </section>
 
