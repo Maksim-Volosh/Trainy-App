@@ -69,7 +69,6 @@ function Next({ why }: { why: Why }) {
           })}
         </p>
       )}
-      {goals.length > 0 && <p className="hint">{t('why.nextHint')}</p>}
     </>
   );
 }
@@ -99,13 +98,12 @@ function Explanation({ why, scope }: { why: Why; scope: Scope }) {
       <Next why={why} />
       {why.compared.length > 0 && (
         <>
-          <p className="hint">{t('why.levelHint')}</p>
           <h3 className="label">{t('why.compared')}</h3>
           {[...why.compared].reverse().map((workout) => (
             <div key={workout.date} className="why-workout">
               <p>
                 <small>{formatDate(workout.date)}</small>
-                {workout.latest && <span className="status action">{t('why.latest')}</span>}
+                {workout.latest && <span className="why-new">{t('why.latest')}</span>}
               </p>
               <p className="why-sets">
                 {workout.sets.map((done, at) => (
@@ -116,7 +114,12 @@ function Explanation({ why, scope }: { why: Why; scope: Scope }) {
               </p>
             </div>
           ))}
-          <p className="hint">{t('why.legend')}</p>
+          <details className="card">
+            <summary>{t('why.how')}</summary>
+            <p className="hint">{t('why.levelHint')}</p>
+            <p className="hint">{t('why.legend')}</p>
+            {why.goals.length > 0 && <p className="hint">{t('why.nextHint')}</p>}
+          </details>
         </>
       )}
     </>

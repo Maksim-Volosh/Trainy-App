@@ -1959,20 +1959,30 @@ button.chip.time {
 }
 
 /* "Why this verdict": the compared workouts, set by set. */
-.why-sets {
+/* One compared workout: the date with its mark, then the sets, all on one left edge. */
+.why-workout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+.why-workout p {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s2);
-}
-
-.why-workout p:first-child {
-  display: flex;
-  gap: var(--s2);
   align-items: center;
+  margin: 0;
 }
 
+.why-new {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+/* Every set is a pill, so that a marked one does not stick out of the row. */
 .why-sets span {
-  padding: 0 var(--s2);
+  padding: 2px var(--s2);
   border-radius: var(--r1);
   background: var(--raised);
 }
@@ -1986,7 +1996,6 @@ button.chip.time {
 .why-sets .warmup,
 .why-sets .other,
 .why-sets .short {
-  background: none;
   color: var(--hint);
 }
 
