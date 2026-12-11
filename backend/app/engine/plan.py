@@ -1,11 +1,20 @@
 """The sets still to do in a running workout, filled in so that one tap records them."""
 
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import ROUND_CEILING, Decimal
 
 from app.engine.config import EngineConfig
 from app.engine.sets import counted, counted_sets, round_to_step
-from app.engine.types import Code, Kind, Reason, Scheme, Session, SetFact, Suggestion
+from app.engine.types import (
+    Code,
+    Kind,
+    Reason,
+    Scheme,
+    Session,
+    SetFact,
+    Suggestion,
+    WeightType,
+)
 
 
 @dataclass(frozen=True)
@@ -80,3 +89,20 @@ def remaining_sets(
     if suggestion.scheme == Scheme.STRAIGHT or heavy_done:
         return tuple(next_set for _ in left)
     return tuple(left)
+
+
+def lighter_weight(
+    weight: Decimal, step: Decimal, weight_type: WeightType, config: EngineConfig
+) -> Decimal | None:
+    """A share lighter, rounded up to the step; None when there is nothing lighter.
+
+    A negative weight is help from a machine: more of it is easier.
+    """
+    eased = weight - abs(weight) * config.pain_lighter
+    new = (eased / step).to_integral_value(ROUND_CEILING) * step
+    if new >= weight:
+        new = weight - step
+    if weight_type != WeightType.ASSISTED and weight > 0:
+        floor = Decimal(0) if weight_type == WeightType.ADDED else step
+        new = max(new, floor)
+    return new if new < weight else None
