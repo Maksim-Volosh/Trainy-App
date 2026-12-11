@@ -431,18 +431,6 @@ def test_r2_the_bottom_of_the_range_is_the_one_of_the_target() -> None:
     assert suggestion.weight == Decimal(100)
 
 
-def test_r3_the_step_follows_the_plates_really_used() -> None:
-    history = weekly(sets("60", 12, 12, 12), sets("62.5", 13, 12))
-
-    assert run(history, step="5").weight == Decimal(65)
-
-
-def test_r3_a_step_of_the_user_is_kept() -> None:
-    history = weekly(sets("62.5", 13, 12))
-
-    assert run(history, step="5", step_is_own=True).weight == Decimal("67.5")
-
-
 def test_r4_a_light_day_does_not_move_the_weight() -> None:
     history = weekly(sets("60", 10, 10, 10), sets("60", 11, 11, 11), sets("42.5", 12, 12, 12))
     suggestion = run(history)

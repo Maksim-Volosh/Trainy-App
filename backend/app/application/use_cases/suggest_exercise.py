@@ -4,11 +4,11 @@ from dataclasses import asdict, dataclass
 from datetime import date
 from decimal import Decimal
 
-from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.exercise import Equipment, ExerciseEntity
 from app.domain.entities.suggestion import NewSuggestionEntity
 from app.domain.entities.workout import HistoryEntry
 from app.engine.config import ENGINE_VERSION, EngineConfig
-from app.engine.sets import counted_sets, working_weight
+from app.engine.sets import counted_sets, observed_step, working_weight
 from app.engine.suggest import suggest
 from app.engine.types import (
     Addons,
@@ -25,6 +25,8 @@ from app.engine.types import (
 
 # How much history the journal keeps with a suggestion; the rules look no further.
 _JOURNAL_SESSIONS = 8
+# Stacks differ from gym to gym; plates and dumbbells go by the library step.
+_STACKS = (Equipment.MACHINE, Equipment.CABLE)
 
 
 @dataclass(frozen=True)
@@ -53,8 +55,27 @@ class SuggestExercise:
     def __init__(self, config: EngineConfig) -> None:
         self._config = config
 
+    def step_for(
+        self,
+        exercise: ExerciseEntity,
+        own_step: Decimal | None,
+        weight_type: WeightType,
+        history: list[HistoryEntry],
+    ) -> Decimal:
+        """The one step for the suggestion and for the hints during the workout."""
+        if own_step:
+            return own_step
+        if exercise.equipment not in _STACKS or weight_type != WeightType.TOTAL:
+            return exercise.step
+        return observed_step(map_history_to_sessions(history), exercise.step)
+
     def _entry(
-        self, user_id: int, exercise_id: int, facts: Facts, made: Suggestion
+        self,
+        user_id: int,
+        exercise_id: int,
+        facts: Facts,
+        made: Suggestion,
+        step_is_own: bool,
     ) -> NewSuggestionEntity:
         # Decimals and dates become strings: the journal is read by people and scripts.
         stored_facts = json.loads(
@@ -63,7 +84,7 @@ class SuggestExercise:
                     "history": [asdict(s) for s in facts.history[-_JOURNAL_SESSIONS:]],
                     "target": asdict(facts.target),
                     "step": facts.step,
-                    "step_is_own": facts.step_is_own,
+                    "step_is_own": step_is_own,
                     "break_reason": facts.break_reason,
                     "addons": asdict(facts.addons),
                     "muscle_days": facts.muscle_days[-30:],
@@ -93,12 +114,11 @@ class SuggestExercise:
         self,
         user_id: int,
         exercise: ExerciseEntity,
-        step: Decimal,
+        own_step: Decimal | None,
         history: list[HistoryEntry],
         muscle_days: list[date],
         today: date,
         *,
-        step_is_own: bool,
         unwell_days: list[date],
         target: Target,
         weight_type: WeightType,
@@ -114,7 +134,7 @@ class SuggestExercise:
         facts = Facts(
             sessions,
             target,
-            step,
+            self.step_for(exercise, own_step, weight_type, history),
             today,
             break_reason=break_reason,
             addons=addons or Addons(),
@@ -126,7 +146,6 @@ class SuggestExercise:
             readiness_low=readiness_low,
             pain=pain,
             light_start=light_start,
-            step_is_own=step_is_own,
         )
         made = suggest(facts, self._config)
         done = [s for s in sessions if counted_sets(s)]
@@ -135,5 +154,5 @@ class SuggestExercise:
         return ExerciseSuggestion(
             made,
             working_weight(done[-1], target.scheme, target.reps_low),
-            self._entry(user_id, exercise.id, facts, made),
+            self._entry(user_id, exercise.id, facts, made, own_step is not None),
         )

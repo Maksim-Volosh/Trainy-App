@@ -250,8 +250,12 @@ class WorkoutViewBuilder:
         pain = pain_of(limits, exercise)
         weight_type = (own and own.weight_type) or exercise.weight_type
         lighter = None
-        step = (own and own.step) or exercise.step
         done_before = performances(before, exercise.id)
+        history = [map_performance_to_history(p) for p in reversed(done_before)]
+        own_step = own.step if own else None
+        step = self._suggest_exercise.step_for(
+            exercise, own_step, EngineWeightType(weight_type), history
+        )
         loaded = muscle_days(before, exercises, exercise.primary_muscles)
         previous = done_before[-1] if done_before else None
         records = records_by_set(
@@ -266,15 +270,13 @@ class WorkoutViewBuilder:
         if item.plan is not None:
             plan = item.plan
             target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
-            history = [map_performance_to_history(p) for p in reversed(done_before)]
             suggestion = self._suggest_exercise.execute(
                 user_id,
                 exercise,
-                step,
+                own_step,
                 history,
                 loaded,
                 workout.performed_on,
-                step_is_own=bool(own and own.step),
                 target=target,
                 break_reason=break_reason_for(
                     workout.break_reason or BreakReason.REST, limits, exercise

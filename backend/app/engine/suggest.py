@@ -9,7 +9,6 @@ from app.engine.sets import (
     counted_sets,
     detect_scheme,
     judged_sets,
-    observed_step,
     reserve_of,
     round_to_step,
     working_weight,
@@ -241,8 +240,7 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
             main=code,
         )
 
-    step = facts.step if facts.step_is_own else observed_step(history, facts.step)
-    facts = _skip_light_day(replace(facts, history=history, step=step), config)
+    facts = _skip_light_day(replace(facts, history=history), config)
     off = _find_off_range(facts)
     judged = facts if off is None else _as_last(facts, off.usual)
     draft = Draft(weight=working_weight(judged.history[-1], target.scheme, target.reps_low))

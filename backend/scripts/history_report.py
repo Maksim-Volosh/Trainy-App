@@ -24,6 +24,7 @@ from app.application.services.fitnotes import parse_fitnotes  # noqa: E402
 from app.domain.services import schedule  # noqa: E402
 from app.domain.services.search_text import normalize_search_text  # noqa: E402
 from app.engine import rules  # noqa: E402
+from app.engine import sets as engine_sets  # noqa: E402
 from app.engine.config import EngineConfig  # noqa: E402
 from app.engine.sets import judged_sets, working_weight  # noqa: E402
 from app.engine.suggest import default_target, suggest  # noqa: E402
@@ -183,7 +184,12 @@ def compare(
                 if now.day not in known:
                     known[now.day] = personal_before(sessions, loaded, now.day, config)
                 extra["personal_break"] = known[now.day]
-            facts = Facts(past, target, step, now.day, **extra)  # type: ignore[arg-type]
+            used = step
+            stack = exercise["equipment"] in ("machine", "cable")
+            observe = getattr(engine_sets, "observed_step", None)  # main does not have it
+            if observe and stack and exercise["weight_type"] == "total":
+                used = observe(past, step)
+            facts = Facts(past, target, used, now.day, **extra)  # type: ignore[arg-type]
             suggestion = suggest(facts, config)
             # The code of main picks the working weight without the range.
             low = (target.reps_low,) if "reps_low" in signature(working_weight).parameters else ()

@@ -231,6 +231,7 @@ class RequestContainer:
             self.rest_rules(),
             UnitOfWork(self._session),
             self._settings.engine,
+            ExerciseSettingsRepository(self._session),
         )
 
     def control_rest(self) -> ControlRest:

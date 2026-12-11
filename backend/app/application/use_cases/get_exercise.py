@@ -85,7 +85,6 @@ class GetExercise:
             raise ExerciseNotFoundError
         settings = await self._settings.get(user_id, exercise_id)
         history = await self._workouts.history(user_id, exercise_id, limit=None)
-        step = (settings and settings.step) or exercise.step
         days = await self._workouts.days_loading(user_id, exercise.primary_muscles)
         preferences = await self._preferences.get_settings(user_id)
         workouts = await self._log.list_all(user_id)
@@ -102,11 +101,10 @@ class GetExercise:
         suggestion = self._suggest_exercise.execute(
             user_id,
             exercise,
-            step,
+            settings.step if settings else None,
             history,
             days,
             today,
-            step_is_own=bool(settings and settings.step),
             target=Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression),
             addons=map_settings_to_addons(preferences),
             personal_break=personal_break(finished, visible, self._config),

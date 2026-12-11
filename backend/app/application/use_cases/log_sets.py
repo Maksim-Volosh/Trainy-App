@@ -12,6 +12,7 @@ from app.domain.entities.workout import (
 )
 from app.domain.exceptions import ExerciseNotFoundError, WorkoutNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
+from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.rest_message_repository import IRestMessageRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
@@ -44,8 +45,10 @@ class LogSets:
         rest_rules: RestRules,
         uow: IUnitOfWork,
         config: EngineConfig,
+        exercise_settings: IExerciseSettingsRepository,
     ) -> None:
         self._config = config
+        self._exercise_settings = exercise_settings
         self._log = log
         self._locks = locks
         self._exercises = exercises
@@ -83,7 +86,10 @@ class LogSets:
             raise ExerciseNotFoundError
         target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
         sets = tuple(map_set_to_fact(s) for s in item.sets)
-        found = probe(sets, target, exercise.step, exercise.is_compound, self._config)
+        # A new exercise has no history yet: only the user's own step can differ.
+        own = await self._exercise_settings.get(user_id, exercise.id)
+        step = (own and own.step) or exercise.step
+        found = probe(sets, target, step, exercise.is_compound, self._config)
         for position in found.lighter:
             logged = item.sets[position]
             if logged.values.type != SetType.WARMUP:

@@ -6,8 +6,8 @@ from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal
 from app.engine.config import IMPORT_WARMUP_SHARE
 from app.engine.types import Kind, Scheme, Session, SetFact
 
-# Plates and stacks finer than the library step, and how far back the weights are looked at.
-_FINER_STEPS = (Decimal("2.5"), Decimal("1.25"), Decimal(1), Decimal("0.5"))
+# Steps finer than the library one, down to the smallest plate; and how far back to look.
+_FINER_STEPS = (Decimal("2.5"), Decimal("1.25"))
 _STEP_WORKOUTS = 10
 
 

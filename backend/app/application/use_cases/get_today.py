@@ -282,21 +282,24 @@ class GetToday:
             done = performances(workouts, exercise.id)
             loaded = muscle_days(workouts, exercises, exercise.primary_muscles)
             pain = pain_of(limits, exercise)
+            own_step = own.step if own else None
+            weight_type = EngineWeightType((own and own.weight_type) or exercise.weight_type)
+            history = [map_performance_to_history(p) for p in reversed(done)]
+            step = self._suggest_exercise.step_for(exercise, own_step, weight_type, history)
             suggestion = self._suggest_exercise.execute(
                 user_id,
                 exercise,
-                (own and own.step) or exercise.step,
-                [map_performance_to_history(p) for p in reversed(done)],
+                own_step,
+                history,
                 loaded,
                 today,
-                step_is_own=bool(own and own.step),
                 target=Target(
                     plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression
                 ),
                 break_reason=break_reason_for(break_reason or BreakReason.REST, limits, exercise),
                 pain=pain is not None,
                 unwell_days=unwell_days(workouts),
-                weight_type=EngineWeightType((own and own.weight_type) or exercise.weight_type),
+                weight_type=weight_type,
                 addons=map_settings_to_addons(settings),
                 personal_break=past,
                 felt_easier_last=felt_easier_last(workouts, exercise.id),
@@ -340,7 +343,7 @@ class GetToday:
             if done and not second and not warmed & set(exercise.primary_muscles):
                 warmups = warmup_sets(
                     weight,
-                    (own and own.step) or exercise.step,
+                    step,
                     (),
                     self._config,
                     scheme=plan.scheme,
