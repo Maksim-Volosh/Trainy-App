@@ -3,7 +3,6 @@ from datetime import datetime, timedelta
 
 from app.application.services.workout_view import RestRules
 from app.application.use_cases.change_workout import find_item
-from app.domain.entities.exercise import ExerciseSettingsEntity
 from app.domain.exceptions import ExerciseNotFoundError, WorkoutNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
@@ -12,7 +11,6 @@ from app.domain.interfaces.rest_message_repository import IRestMessageRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
-from app.domain.services.supersets import partner_of
 
 _LIMIT_SECONDS = 900
 
@@ -41,7 +39,7 @@ class ControlRest:
         self._uow = uow
 
     async def adjust(self, user_id: int, delta: int, now: datetime) -> None:
-        """Lengthen or shorten the running rest and remember the new length."""
+        """Lengthen or shorten the running rest, and the next ones of this exercise today."""
         await self._locks.lock_user(user_id)
         workout = await self._log.active(user_id)
         if workout is None or workout.rest is None:
@@ -52,18 +50,9 @@ class ControlRest:
         item = next((i for i in workout.exercises if i.id == rest.workout_exercise_id), None)
         # A warm-up rest has its own default and says nothing about the working one.
         warmup = bool(item and item.sets and item.sets[-1].values.type == "warmup")
-        paired = item is not None and partner_of(workout.exercises, item) is not None
-        if paired and not warmup and seconds > 0:
-            # The rest of a pair belongs to the pair, not to one of its exercises.
-            coach = await self._preferences.get_coach(user_id)
-            await self._preferences.save_coach(user_id, replace(coach, pair_rest_seconds=seconds))
-        elif item is not None and not warmup and seconds > 0:
+        if item is not None and not warmup and seconds > 0:
+            # Only for the rest of this exercise in this workout: the settings stay as they are.
             await self._log.set_exercise_rest(item.id, seconds)
-            own = await self._exercise_settings.get(user_id, item.exercise_id)
-            own = own or ExerciseSettingsEntity(None, None, None, None)
-            await self._exercise_settings.save(
-                user_id, item.exercise_id, replace(own, rest_seconds=seconds)
-            )
         if seconds == 0 or ends_at <= now:
             await self._log.set_rest(workout.id, None)
             await self._messages.clear(user_id)

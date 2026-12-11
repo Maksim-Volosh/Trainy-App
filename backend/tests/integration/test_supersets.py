@@ -44,10 +44,10 @@ async def test_the_rest_comes_after_the_second_of_a_pair(
     fire_at: datetime = await database.fetchval("SELECT fire_at FROM rest_messages")
     assert fire_at == datetime.fromisoformat(second["rest"]["ends_at"])
 
-    # The changed length is the user's rest of a pair from now on.
+    # The buttons change only the running rest, not the pair's default.
     await client.post("/api/rest/adjust", json={"delta": 30}, headers=auth)
     coach = (await client.get("/api/coach-settings", headers=auth)).json()
-    assert coach["pair_rest_seconds"] == 150
+    assert coach["pair_rest_seconds"] == 120
 
 
 async def test_splitting_a_pair_clears_both(

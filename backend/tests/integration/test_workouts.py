@@ -210,6 +210,8 @@ async def test_rest_message_is_sent_moved_and_deleted(
     current = (await client.get("/api/workouts/current", headers=auth)).json()
     assert current["rest"]["seconds"] == 165
     assert current["exercises"][0]["rest_seconds"] == 165
+    # The buttons are for this rest only: the exercise's saved settings stay untouched.
+    assert await database.fetchval("SELECT count(*) FROM exercise_settings") == 0
 
     await database.execute("UPDATE rest_messages SET fire_at = now() - interval '1 second'")
     await run_worker(settings, messenger)
