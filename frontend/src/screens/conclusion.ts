@@ -1,19 +1,10 @@
-/** The rules of the engine told as one conclusion, the way a coach would say it. */
+/** The engine names the main reason and what a limit took away; this puts them into words. */
 
 import type { Suggestion } from '../api/client';
 import { formatNumber, formatWeight } from '../format';
 import { t, type TranslationKey } from '../i18n';
 
 type Reason = Suggestion['reasons'][number];
-
-// Rules that keep a weight which was already due to go up.
-const HOLDS = [
-  'break_hold',
-  'rotation_hold',
-  'short_sick',
-  'short_injury',
-  'limit_reached',
-] as const;
 
 function params(reason: Reason, suggestion: Suggestion): Record<string, string> {
   const numbers = Object.fromEntries(
@@ -27,37 +18,42 @@ function params(reason: Reason, suggestion: Suggestion): Record<string, string> 
   };
 }
 
+export function mainReason(suggestion: Suggestion): Reason {
+  return [...suggestion.reasons].reverse().find((reason) => reason.code === suggestion.main)!;
+}
+
+/** Some texts have a shorter version for when a number is not known. */
+function textKey(reason: Reason): TranslationKey {
+  if (reason.code === 'break_reduce' && !reason.params.before) return 'coach.break_reduce_short';
+  if (reason.code === 'more_reps' && !reason.params.percent) return 'coach.more_reps_zero';
+  return `coach.${reason.code}`;
+}
+
+/** A heavier weight than the suggested one may be offered unless something hurts. */
+export function offeredWouldBe(suggestion: Suggestion): number | null {
+  const hurts = suggestion.main === 'pain_hold' || suggestion.flags.includes('injury');
+  return hurts ? null : suggestion.would_be;
+}
+
+function explain(suggestion: Suggestion): string {
+  const main = mainReason(suggestion);
+  const said = t(textKey(main), params(main, suggestion));
+  const off = suggestion.reasons.find((reason) => reason.code === 'off_range');
+  if (!off) return said;
+  const values = params(off, suggestion);
+  const usual = t('coach.off_range', values);
+  if (main !== off) {
+    const rest = main.code === 'break_reduce';
+    return `${usual} ${rest ? t('coach.off_range_rest', params(main, suggestion)) : said}`;
+  }
+  return suggestion.weight !== null && suggestion.weight > Number(off.params.usual)
+    ? `${usual} ${t('coach.off_range_more', values)}`
+    : usual;
+}
+
 export function conclusion(suggestion: Suggestion): string {
-  const { weight, previous_weight: previous } = suggestion;
-  // The injury warning is shown apart.
-  const reasons = suggestion.reasons.filter((reason) => reason.code !== 'injury_warning');
-  const last = reasons.at(-1)!;
-  const values = params(last, suggestion);
-
-  if (last.code === 'off_range') {
-    // What the usual weight became: less after a long rest, more if it was due to go up.
-    const usual = Number(last.params.usual);
-    const rest = reasons.find((r) => r.code === 'break_reduce');
-    const said = t('coach.off_range', values);
-    if (weight !== null && weight < usual && rest) {
-      return `${said} ${t('coach.off_range_rest', params(rest, suggestion))}`;
-    }
-    return weight !== null && weight > usual
-      ? `${said} ${t('coach.off_range_more', values)}`
-      : said;
-  }
-
-  const due = Math.max(...reasons.slice(0, -1).map((r) => r.weight ?? -Infinity));
-  const held = HOLDS.find((code) => code === last.code);
-  if (held && weight !== null && due > weight) {
-    return t('coach.held', {
-      ...values,
-      why: t(`coach.why.${held}`, values),
-      due: formatWeight(due),
-    });
-  }
-  if (last.code === 'break_reduce' && previous !== null && previous !== weight) {
-    return t('coach.break_reduce_from', { ...values, previous: formatWeight(previous) });
-  }
-  return t(`coach.${last.code}` as TranslationKey, values);
+  const wouldBe = offeredWouldBe(suggestion);
+  if (wouldBe === null) return explain(suggestion);
+  const without = t('coach.would_be', { would_be: formatWeight(wouldBe) });
+  return `${explain(suggestion)} ${without}`;
 }

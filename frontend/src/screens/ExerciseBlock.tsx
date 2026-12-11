@@ -16,6 +16,7 @@ import { formatNumber, formatWeight, parseNumber, today } from '../format';
 import { options, t } from '../i18n';
 import { confirm } from '../telegram';
 import { SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
+import { offeredWouldBe } from './conclusion';
 import { SuggestionBlock } from './SuggestionBlock';
 import { moved, useDragOrder, type RowProps } from './useDragOrder';
 import { useSetQueue, type Edit } from './useSetQueue';
@@ -41,6 +42,7 @@ export interface ExerciseActions {
   replace: (exerciseId: number, reason: ReplaceReason) => void;
   pickReplacement: (reason: ReplaceReason) => void;
   skipRest: () => void;
+  restMore: () => void;
   reload: () => void;
   open: () => void;
   history: () => void;
@@ -322,6 +324,10 @@ function offersFor(item: WorkoutExercise): Offer[] {
   }
   // The choice belongs to the start of the exercise.
   if (!suggestion || suggestion.weight === null || item.sets.length) return [];
+  const wouldBe = offeredWouldBe(suggestion);
+  if (wouldBe !== null) {
+    return [{ label: t('workout.take', { weight: formatWeight(wouldBe) }), weight: wouldBe }];
+  }
   return suggestion.options.flatMap((option) => {
     const weight = formatWeight(suggestion.weight!);
     const other = formatWeight(option.weight);
@@ -347,6 +353,7 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
   return {
     ...suggestion,
     weight: heavier.weight,
+    main: 'took_weight',
     reps_high: heavier.reps_high ?? suggestion.reps_high,
     reasons: [
       ...suggestion.reasons,
@@ -364,6 +371,8 @@ export function ExerciseBlock(props: Props) {
   // A weight taken from an offer, for the sets still to do.
   const [chosen, setChosen] = useState<number | null>(null);
   const [pending, setPending] = useState<Pending[]>([]);
+  // The number of sets the longer rest was taken after: the button is for once.
+  const [rested, setRested] = useState<number | null>(null);
 
   const done = item.sets;
   const waiting = pending.filter((p) => !done.some((s) => s.client_key === p.key));
@@ -516,6 +525,7 @@ export function ExerciseBlock(props: Props) {
               ? 'reason.offer_more_big'
               : `reason.${item.adjustment.code}`,
             {
+              ...item.adjustment.params,
               low: `${item.plan?.reps_low}`,
               high: `${item.plan?.reps_high}`,
               step: formatNumber(item.step),
@@ -523,6 +533,18 @@ export function ExerciseBlock(props: Props) {
             },
           )}
         </p>
+      )}
+      {active && item.adjustment?.code === 'rest_more' && rested !== item.sets.length && (
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => {
+            setRested(item.sets.length);
+            actions.restMore();
+          }}
+        >
+          {t('workout.restMore', { extra: item.adjustment.params.extra })}
+        </button>
       )}
 
       <ul className="list sets">

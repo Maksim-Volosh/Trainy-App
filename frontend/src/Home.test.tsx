@@ -47,6 +47,10 @@ const CARD = {
       },
     ],
     flags: [],
+    options: [],
+    main: 'top_reached',
+    would_be: null,
+    limit: null,
   },
   history: [
     {

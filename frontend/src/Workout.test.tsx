@@ -177,6 +177,9 @@ test('offers a careful and a bold weight before the first set', async () => {
     reasons: [{ rule: 'double_progression', code: 'top_reached', weight: 40, params: {} }],
     flags: [],
     options: [{ choice: 'bold', weight: 45, reps_high: null }],
+    main: 'top_reached',
+    would_be: null,
+    limit: null,
   };
   await renderScreen();
   const weight = screen.getByLabelText<HTMLInputElement>('Вес, кг');
@@ -200,6 +203,9 @@ test('brings the usual range back once more weight is taken', async () => {
     reasons: [{ rule: 'double_progression', code: 'more_reps', weight: 40, params: {} }],
     flags: [],
     options: [{ choice: 'weight', weight: 45, reps_high: 12 }],
+    main: 'more_reps',
+    would_be: null,
+    limit: null,
   };
   item.planned = item.planned.map((set) => ({ ...set, weight: 40, reps: 12 }));
   await renderScreen();
@@ -244,6 +250,9 @@ test('offers the usual weight or one counted from a set far heavier than usual',
     ],
     flags: [],
     options: [{ choice: 'strength', weight: 130, reps_high: null }],
+    main: 'off_range',
+    would_be: null,
+    limit: null,
   };
   item.planned = item.planned.map((set) => ({ ...set, weight: 120 }));
   await renderScreen();
@@ -254,6 +263,38 @@ test('offers the usual weight or one counted from a set far heavier than usual',
   fireEvent.click(screen.getByText('По силе: 130 кг'));
   expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('130');
   expect(screen.getByText('От привычного: 120 кг')).toBeTruthy();
+});
+
+test('offers the weight a limit held back and a longer rest after a sharp drop', async () => {
+  const item = workout.exercises[0];
+  item.suggestion = {
+    weight: 40,
+    previous_weight: 40,
+    reps_low: 8,
+    reps_high: 12,
+    sets: 3,
+    scheme: 'straight',
+    lead_ins: [],
+    reasons: [{ rule: 'reserve', code: 'limit_reached', weight: 40, params: {} }],
+    flags: [],
+    options: [],
+    main: 'limit_reached',
+    would_be: 42.5,
+    limit: 'limit_reached',
+  };
+  item.adjustment = {
+    rule: 'adjust',
+    code: 'rest_more',
+    weight: 40,
+    params: { first: '12', reps: '8', extra: '60' },
+  };
+  await renderScreen();
+
+  expect(screen.getByText('Повторы упали с 12 до 8. Отдохни подольше: +60 с')).toBeTruthy();
+  fireEvent.click(screen.getByText('Взять 42,5 кг'));
+  expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('42,5');
+  fireEvent.click(screen.getByRole('button', { name: '+60 с' }));
+  expect(screen.queryByRole('button', { name: '+60 с' })).toBeNull();
 });
 
 test('a deleted set leaves the screen at once and gives its number back', async () => {

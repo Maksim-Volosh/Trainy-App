@@ -22,6 +22,7 @@ import { options, t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { MuscleBars } from './MuscleBars';
 import { PlanActions } from './PlanActions';
+import { mainReason } from './conclusion';
 import { reasonText } from './SuggestionBlock';
 
 interface Props {
@@ -38,7 +39,7 @@ function DayList({ day, onOpen }: { day: TodayDay; onOpen: (id: number) => void 
       {day.exercises.map((row) => {
         const { suggestion } = row;
         const warning = suggestion.reasons.find((r) => r.code === 'injury_warning');
-        const main = suggestion.reasons.filter((r) => r !== warning).at(-1);
+        const main = mainReason(suggestion);
         return (
           <li key={row.exercise_id}>
             <button

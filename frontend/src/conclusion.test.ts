@@ -1,10 +1,42 @@
 import { expect, test } from 'vitest';
 
 import type { Suggestion } from './api/client';
+import { ru } from './i18n/ru';
 import { conclusion } from './screens/conclusion';
 import { reasonText } from './screens/SuggestionBlock';
 
 type Reason = Suggestion['reasons'][number];
+
+// The compiler asks for every code here; the test asks for its text.
+const CODES: Record<Reason['code'], true> = {
+  first_time: true,
+  top_reached: true,
+  top_steady: true,
+  add_reps: true,
+  all_done: true,
+  limit_reached: true,
+  too_easy: true,
+  missed_once: true,
+  missed_twice: true,
+  rotation_hold: true,
+  break_hold: true,
+  break_reduce: true,
+  returning: true,
+  short_sick: true,
+  short_injury: true,
+  injury_warning: true,
+  too_heavy: true,
+  offer_more: true,
+  more_reps: true,
+  off_range: true,
+  took_weight: true,
+  pain_hold: true,
+  readiness_hold: true,
+  at_floor: true,
+  no_help: true,
+  rest_more: true,
+  enough_for_today: true,
+};
 
 const reason = (code: Reason['code'], weight: number, params: Reason['params'] = {}): Reason => ({
   rule: 'break',
@@ -13,9 +45,13 @@ const reason = (code: Reason['code'], weight: number, params: Reason['params'] =
   params,
 });
 
-const suggestion = (weight: number, previous: number, ...reasons: Reason[]): Suggestion => ({
+const suggestion = (
+  weight: number,
+  reasons: Reason[],
+  more: Partial<Suggestion> = {},
+): Suggestion => ({
   weight,
-  previous_weight: previous,
+  previous_weight: weight,
   reps_low: 8,
   reps_high: 12,
   sets: 3,
@@ -24,53 +60,83 @@ const suggestion = (weight: number, previous: number, ...reasons: Reason[]): Sug
   reasons,
   flags: [],
   options: [],
+  main: reasons.at(-1)!.code,
+  would_be: null,
+  limit: null,
+  ...more,
 });
 
-test('says in one conclusion why a weight that is due waits after a rest', () => {
-  const held = suggestion(
-    60,
-    60,
-    reason('top_reached', 65, { top: '12', step: '5' }),
-    reason('break_hold', 60, { days: '13', percent: '0' }),
-  );
-
-  expect(conclusion(held)).toBe(
-    'В прошлый раз всё получилось, и пора бы прибавить, но мышцы отдыхали 13 дней. ' +
-      'Сегодня закрепим 60 кг. Пойдёт хорошо, в следующий раз возьмём 65 кг.',
-  );
+test('has a text for every code', () => {
+  for (const code of Object.keys(CODES)) expect(ru).toHaveProperty([`coach.${code}`]);
 });
 
-test('speaks only of the lighter start after a long rest', () => {
-  const lighter = suggestion(
-    70,
-    90,
-    reason('top_reached', 95, { top: '12', step: '5' }),
-    reason('break_reduce', 70, { days: '47', percent: '20' }),
-  );
+const off = reason('off_range', 120, { heavy: '140', reps: '3', usual: '120' });
+const reduced = { days: '47', percent: '10', before: '90', n: '3' };
 
-  expect(conclusion(lighter)).toBe(
-    'Мышцы отдыхали 47 дней, поэтому начинаем легче: 70 кг вместо 90 кг. ' +
-      'За пару тренировок вернём вес.',
-  );
-});
-
-test('keeps the rest in mind when a far heavier set is left out', () => {
-  const off = suggestion(
-    115,
-    140,
-    reason('break_reduce', 115, { days: '16', percent: '5' }),
-    reason('off_range', 115, { heavy: '140', reps: '3', usual: '120' }),
-  );
-
-  expect(conclusion(off)).toBe(
-    'В прошлый раз твой рабочий вес был 120 кг, возьмём его за основу: 140\u00a0кг\u00a0×\u00a03 пока тяжеловато. ' +
-      'Но мышцы отдыхали 16 дней, поэтому начнём легче: 115 кг.',
-  );
+test.each([
+  [
+    'add repetitions',
+    suggestion(60, [reason('add_reps', 60, { top: '12' })]),
+    'Вес тот же. Добираем до 12 повторений во всех подходах, потом прибавим.',
+  ],
+  [
+    'a big step',
+    suggestion(20, [reason('more_reps', 20, { top: '15', step: '2.5', percent: '12' })]),
+    'Следующий вес тяжелее сразу на 12 % (2,5 кг) — это много. Сначала доберём до 15 повторений. Есть шаг поменьше? Поменяй его в настройках упражнения.',
+  ],
+  [
+    'a lighter start with the way back',
+    suggestion(80, [reason('break_reduce', 80, reduced)], { would_be: 90 }),
+    'Мышцы отдыхали 47 дней, поэтому начинаем на 10 % легче. Если пойдёт хорошо, вернёмся к 90 кг за 3 трен. Без этого было бы 90 кг.',
+  ],
+  [
+    'a lighter start with nothing to come back to',
+    suggestion(80, [reason('break_reduce', 80, { days: '47', percent: '10' })]),
+    'Мышцы отдыхали 47 дней, поэтому начинаем на 10 % легче.',
+  ],
+  [
+    'the way back',
+    suggestion(85, [reason('returning', 85, { before: '90', step: '5' })]),
+    'Возвращаемся к 90 кг. Все подходы получились — прибавляем 5 кг.',
+  ],
+  [
+    'the limit',
+    suggestion(60, [reason('limit_reached', 60)], { would_be: 62.5 }),
+    'Всё сделано, но каждый подход был на пределе. Один раз закрепим этот вес, потом прибавим. Без этого было бы 62,5 кг.',
+  ],
+  [
+    'pain, with no heavier weight',
+    suggestion(80, [reason('pain_hold', 80)], { would_be: 85 }),
+    'В прошлый раз здесь было неприятно. Вес не прибавляем. Если больно — замени или убери упражнение, не терпи.',
+  ],
+  [
+    'the main code before a warning',
+    suggestion(50, [reason('short_injury', 50, { days: '3' }), reason('injury_warning', 50)], {
+      main: 'short_injury',
+      flags: ['injury'],
+      would_be: 52.5,
+    }),
+    'После травмы лучше не спешить: сегодня без прибавки.',
+  ],
+  [
+    'a far heavier set left out',
+    suggestion(120, [off]),
+    'В прошлый раз твой рабочий вес был 120 кг, возьмём его за основу: 140\u00a0кг\u00a0×\u00a03 пока тяжеловато.',
+  ],
+  [
+    'a far heavier set after a rest',
+    suggestion(115, [off, reason('break_reduce', 115, { days: '25', percent: '4' })], {
+      flags: ['after_break'],
+    }),
+    'В прошлый раз твой рабочий вес был 120 кг, возьмём его за основу: 140\u00a0кг\u00a0×\u00a03 пока тяжеловато. Но мышцы отдыхали 25 дней, поэтому начнём легче: 115 кг.',
+  ],
+])('says one conclusion: %s', (_, given, expected) => {
+  expect(conclusion(given)).toBe(expected);
 });
 
 test('names the usual weight in the short line and what became of it', () => {
-  const off = reason('off_range', 0, { heavy: '140', reps: '3', usual: '120' });
-  const short = (weight: number) => reasonText(off, suggestion(weight, 140, off));
+  const left = reason('off_range', 0, { heavy: '140', reps: '3', usual: '120' });
+  const short = (weight: number) => reasonText(left, suggestion(weight, [left]));
 
   expect(short(120)).toBe('Берём за основу 120 кг.');
   expect(short(115)).toBe('Берём за основу 120 кг, после отдыха чуть легче.');

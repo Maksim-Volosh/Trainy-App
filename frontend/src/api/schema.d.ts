@@ -422,6 +422,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/workouts/{workout_id}/exercises/{workout_exercise_id}/rest-more': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Rest More */
+    post: operations['rest_more_api_workouts__workout_id__exercises__workout_exercise_id__rest_more_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/rest/adjust': {
     parameters: {
       query?: never;
@@ -683,7 +700,13 @@ export interface components {
       | 'offer_more'
       | 'more_reps'
       | 'off_range'
-      | 'took_weight';
+      | 'took_weight'
+      | 'pain_hold'
+      | 'readiness_hold'
+      | 'at_floor'
+      | 'no_help'
+      | 'rest_more'
+      | 'enough_for_today';
     /** DayChoiceData */
     DayChoiceData: {
       /** Id */
@@ -1320,7 +1343,16 @@ export interface components {
      * Rule
      * @enum {string}
      */
-    Rule: 'first_time' | 'double_progression' | 'reserve' | 'failure' | 'break' | 'adjust';
+    Rule:
+      | 'first_time'
+      | 'double_progression'
+      | 'reserve'
+      | 'failure'
+      | 'break'
+      | 'adjust'
+      | 'pain'
+      | 'readiness'
+      | 'bounds';
     /**
      * Schedule
      * @enum {string}
@@ -1463,6 +1495,10 @@ export interface components {
       flags: components['schemas']['Flag'][];
       /** Options */
       options: components['schemas']['OptionData'][];
+      main: components['schemas']['Code'];
+      /** Would Be */
+      would_be: number | null;
+      limit: components['schemas']['Code'] | null;
     };
     /** TargetData */
     TargetData: {
@@ -2807,6 +2843,40 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['WorkoutResponse'] | null;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  rest_more_api_workouts__workout_id__exercises__workout_exercise_id__rest_more_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        workout_id: number;
+        workout_exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['WorkoutResponse'];
         };
       };
       /** @description Validation Error */

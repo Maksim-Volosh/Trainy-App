@@ -188,6 +188,9 @@ export const deleteSet = (id: number, setId: number) =>
 export const reorderSets = (id: number, itemId: number, ids: number[]) =>
   request<Workout>('PUT', `/workouts/${id}/exercises/${itemId}/sets/order`, { ids });
 
+export const restMore = (id: number, itemId: number) =>
+  request<Workout>('POST', `/workouts/${id}/exercises/${itemId}/rest-more`);
+
 export const adjustRest = (delta: number) => request<void>('POST', '/rest/adjust', { delta });
 
 export const skipRest = () => request<void>('POST', '/rest/skip');

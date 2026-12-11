@@ -123,9 +123,10 @@ def _choose(
         and not is_familiar(draft.weight, facts, config)
     ):
         heavier = Option(Choice.WEIGHT, draft.weight, target.reps_high)
-        draft = draft.explain(
-            Rule.DOUBLE_PROGRESSION, Code.MORE_REPS, last_weight, top=top, step=facts.step
-        )
+        params: dict[str, object] = {"top": top, "step": facts.step}
+        if last_weight:
+            params["percent"] = round(facts.step * 100 / abs(last_weight))
+        draft = draft.explain(Rule.DOUBLE_PROGRESSION, Code.MORE_REPS, last_weight, **params)
         return draft, top, (heavier,)
 
     clearly_easy = all(s.reps >= target.reps_high + config.offer_extra_reps for s in sets) or (
