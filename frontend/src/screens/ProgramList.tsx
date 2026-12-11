@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 
 import { listPrograms } from '../api/client';
-import { LoadError, Skeleton } from '../components';
+import { Cell, LoadError, Skeleton } from '../components';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 
@@ -24,29 +24,29 @@ export function ProgramList({ version, onOpen }: Props) {
       {error !== undefined && <LoadError onRetry={reload} />}
       {error === undefined && data === undefined && <Skeleton />}
       {data?.length === 0 && <p className="hint">{t('programs.empty')}</p>}
-      <ul className="list">
-        {data?.map((program) => (
-          <li key={program.id}>
-            <button type="button" className="item program-row" onClick={() => onOpen(program.id)}>
-              <span>
-                {program.name}
-                <small>
-                  {[
-                    t('programs.days', { count: `${program.days}` }),
-                    ...(program.is_active ? [t('programs.active')] : []),
-                  ].join(' · ')}
-                </small>
-              </span>
-              <span className="chevron" aria-hidden="true">
-                ›
-              </span>
-            </button>
-          </li>
-        ))}
+      {data && data.length > 0 && (
+        <ul className="group">
+          {data.map((program) => (
+            <li key={program.id}>
+              <Cell
+                title={<span className="cell-title">{program.name}</span>}
+                sub={t('programs.days', { count: `${program.days}` })}
+                value={
+                  program.is_active && (
+                    <span className="status growing">{t('programs.active')}</span>
+                  )
+                }
+                onClick={() => onOpen(program.id)}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+      <ul className="group">
+        <li>
+          <Cell coach="new-program" title={t('programs.create')} onClick={() => onOpen(null)} />
+        </li>
       </ul>
-      <button data-coach="new-program" type="button" onClick={() => onOpen(null)}>
-        {t('programs.create')}
-      </button>
     </>
   );
 }

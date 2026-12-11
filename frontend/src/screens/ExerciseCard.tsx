@@ -87,6 +87,11 @@ function Settings({ exercise }: { exercise: Exercise }) {
           />
         </label>
       </div>
+      <p className="hint">
+        {settings.rest_seconds === null
+          ? t('card.restDefault', { count: `${defaults.rest_seconds}` })
+          : t('card.restOwn', { count: `${settings.rest_seconds}` })}
+      </p>
       <label>
         {t('form.weightType')}
         <select
@@ -141,7 +146,8 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
         </p>
       )}
       <p>
-        {t('card.status')}: {t(`status.${exercise.status}`)}
+        {t('card.status')}:{' '}
+        <span className={`status ${exercise.status}`}>{t(`status.${exercise.status}`)}</span>
       </p>
       {exercise.status_history.length > 1 && (
         <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -160,7 +166,12 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
       )}
       {exercise.trend && <TrendChart trend={exercise.trend} />}
       {exercise.status === 'plateau' && (
-        <button type="button" className="secondary" onClick={() => setStuck(true)}>
+        <button
+          type="button"
+          className="secondary"
+          aria-haspopup="dialog"
+          onClick={() => setStuck(true)}
+        >
           {t('plateau.try')}
         </button>
       )}
@@ -202,7 +213,7 @@ const RECENT = 3;
 function Recent({ history, onAll }: { history: History[]; onAll: () => void }) {
   return (
     <>
-      <h2>{t('card.history')}</h2>
+      <h2 className="label">{t('card.history')}</h2>
       {history.slice(0, RECENT).map((entry) => (
         <div key={entry.performed_on}>
           <HistoryEntry entry={entry} />
@@ -240,38 +251,44 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory }: Prop
     <>
       <h1>{exercise.name}</h1>
       <p className="hint">
-        {[exercise.name_en, t(`equipment.${exercise.equipment}`)].filter(Boolean).join(' · ')}
+        {[
+          t(`equipment.${exercise.equipment}`),
+          muscles([...exercise.primary_muscles, ...exercise.secondary_muscles]).toLowerCase(),
+        ]
+          .filter(Boolean)
+          .join(' · ')}
       </p>
-      {exercise.images.length > 0 && (
-        <div className="row">
-          {exercise.images.map((url) => (
-            <img key={url} className="photo" src={url} alt="" />
-          ))}
-        </div>
-      )}
-      {exercise.primary_muscles.length > 0 && (
-        <p>
-          {t('card.primary')}: {muscles(exercise.primary_muscles)}
-        </p>
-      )}
-      {exercise.secondary_muscles.length > 0 && (
-        <p>
-          {t('card.secondary')}: {muscles(exercise.secondary_muscles)}
-        </p>
-      )}
-      {exercise.technique.length > 0 && (
-        <>
-          <h2>{t('card.technique')}</h2>
+      <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
+      {exercise.history.length > 0 && <Progress exercise={exercise} onChanged={reload} />}
+      {exercise.history.length > 0 && <Recent history={exercise.history} onAll={onHistory} />}
+      <details className="card">
+        <summary>{t(exercise.images.length ? 'card.techniquePhoto' : 'card.technique')}</summary>
+        {exercise.name_en && <p className="hint">{exercise.name_en}</p>}
+        {exercise.primary_muscles.length > 0 && (
+          <p>
+            {t('card.primary')}: {muscles(exercise.primary_muscles)}
+          </p>
+        )}
+        {exercise.secondary_muscles.length > 0 && (
+          <p>
+            {t('card.secondary')}: {muscles(exercise.secondary_muscles)}
+          </p>
+        )}
+        {exercise.images.length > 0 && (
+          <div className="row">
+            {exercise.images.map((url) => (
+              <img key={url} className="photo" src={url} alt="" />
+            ))}
+          </div>
+        )}
+        {exercise.technique.length > 0 && (
           <ul className="technique">
             {exercise.technique.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
-        </>
-      )}
-      <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
-      {exercise.history.length > 0 && <Progress exercise={exercise} onChanged={reload} />}
-      {exercise.history.length > 0 && <Recent history={exercise.history} onAll={onHistory} />}
+        )}
+      </details>
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
       {exercise.is_custom && (
         <>

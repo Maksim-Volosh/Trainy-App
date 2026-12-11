@@ -49,7 +49,7 @@ afterEach(() => {
 async function openNewProgram() {
   render(<Home user={{ first_name: 'Макс' }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Программы' }));
-  fireEvent.click(await screen.findByText('Новая программа', { selector: 'button' }));
+  fireEvent.click(await screen.findByText('+ Новая программа'));
   fireEvent.change(await screen.findByLabelText('Название'), { target: { value: 'Фулбади' } });
 }
 

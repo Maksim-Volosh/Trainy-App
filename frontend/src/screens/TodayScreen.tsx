@@ -79,7 +79,7 @@ function DayList({
   onPlateau: (id: number) => void;
 }) {
   return (
-    <ul className="list stack">
+    <ul className="group">
       {day.exercises.map((row) => {
         const changes = day.plan?.changes.filter((c) => c.exercise_id === row.exercise_id) ?? [];
         if (changes.some((c) => c.kind === 'removed')) return null;
@@ -87,42 +87,60 @@ function DayList({
         const suggestion = sets ? { ...row.suggestion, sets } : row.suggestion;
         const warning = suggestion.reasons.find((r) => r.code === 'injury_warning');
         const main = mainReason(suggestion);
+        const afterBreak = suggestion.flags.includes('after_break');
         return (
           <li key={row.exercise_id}>
             <button
               type="button"
               data-coach="today-row"
-              className="card today-row"
+              className="cell today-row"
               onClick={() => onOpen(row.exercise_id)}
             >
-              <span>{row.name}</span>
-              <strong>
-                {suggestion.weight === null
-                  ? t('today.firstTime')
-                  : t('today.target', {
-                      weight: formatWeight(suggestion.weight),
-                      reps: `${suggestion.reps_low}–${suggestion.reps_high}`,
-                      sets: formatNumber(suggestion.sets),
-                    })}
-              </strong>
-              {suggestion.weight !== null && main && <small>{reasonText(main, suggestion)}</small>}
-              {warning && <small className="error">{reasonText(warning, suggestion)}</small>}
-              <span className="badges">
-                {row.pain && <em className="danger">{t('badge.pain')}</em>}
-                {row.record_close && <em>{t('badge.record')}</em>}
-                {suggestion.flags.includes('after_break') && <em>{t('badge.break')}</em>}
-                {row.plateau && <em>{t('badge.plateau')}</em>}
+              <span className="cell-main">
+                <span className="cell-title">{row.name}</span>
+                <strong>
+                  {suggestion.weight === null
+                    ? t('today.firstTime')
+                    : t('today.target', {
+                        weight: formatWeight(suggestion.weight),
+                        reps: `${suggestion.reps_low}–${suggestion.reps_high}`,
+                        sets: formatNumber(suggestion.sets),
+                      })}
+                </strong>
+                {suggestion.weight !== null && main && (
+                  <small>{reasonText(main, suggestion)}</small>
+                )}
+                {warning && <small className="error">{reasonText(warning, suggestion)}</small>}
+              </span>
+              <span className="chevron" aria-hidden="true">
+                ›
               </span>
             </button>
-            {row.plateau && (
-              <button type="button" className="link" onClick={() => onPlateau(row.exercise_id)}>
-                {t('plateau.try')}
-              </button>
-            )}
-            {row.pain && (
-              <button type="button" className="link" onClick={() => onReplace(row.exercise_id)}>
-                {t('today.replaceToday')}
-              </button>
+            {(row.pain || row.record_close || afterBreak || row.plateau) && (
+              <div className="marks">
+                {row.pain && <span className="status pain">{t('badge.pain')}</span>}
+                {row.record_close && <span className="status">{t('badge.record')}</span>}
+                {afterBreak && <span className="status">{t('badge.break')}</span>}
+                {row.plateau && (
+                  <button
+                    type="button"
+                    className="status plateau"
+                    aria-haspopup="dialog"
+                    onClick={() => onPlateau(row.exercise_id)}
+                  >
+                    {t('badge.plateau')} ›
+                  </button>
+                )}
+                {row.pain && (
+                  <button
+                    type="button"
+                    className="status action"
+                    onClick={() => onReplace(row.exercise_id)}
+                  >
+                    {t('today.replaceToday')}
+                  </button>
+                )}
+              </div>
             )}
           </li>
         );
@@ -142,8 +160,8 @@ export function TodayScreen({
   const [dayId, setDayId] = useState<number | null>(null);
   const [reason, setReason] = useState<BreakReason | null>(null);
   const [skipped, setSkipped] = useState(false);
-  const [reporting, setReporting] = useState(false);
-  const [choosing, setChoosing] = useState(false);
+  // The panel of everything but the next day of the program, and the step inside it.
+  const [other, setOther] = useState<'menu' | 'days' | 'pause' | null>(null);
   const [hurting, setHurting] = useState(false);
   const [stuck, setStuck] = useState<number | null>(null);
   const [status, setStatus] = useState<'idle' | 'starting' | 'failed'>('idle');
@@ -170,7 +188,6 @@ export function TodayScreen({
         setDayId(null);
         setReason(null);
         setSkipped(false);
-        setReporting(false);
         setBudget(null);
         setShortening(false);
         onWorkout(workout.id);
@@ -182,6 +199,7 @@ export function TodayScreen({
   // "All is well" closes the question; the other answers stay in sight.
   const answer = (value: BreakReason) => {
     // Where it hurts is asked first; the reason follows.
+    setOther(null);
     if (value === 'injury') {
       setHurting(true);
       return;
@@ -189,7 +207,6 @@ export function TodayScreen({
     setReason(value);
     if (value === 'rest') {
       setSkipped(true);
-      setReporting(false);
     }
   };
   const { active, day } = data;
@@ -198,7 +215,6 @@ export function TodayScreen({
       () => {
         setReason('injury');
         setSkipped(true);
-        setReporting(false);
         reload();
         return true;
       },
@@ -221,6 +237,9 @@ export function TodayScreen({
       setEarly(planned);
     } else start(day!.id);
   };
+  // A pause is asked about in the panel only when no card on the screen asks already.
+  const canPause =
+    !!day && !resting && day.can_report && !data.missed && !(day.ask_break_reason && !skipped);
   const removed = (day?.plan?.changes ?? []).filter((c) => c.kind === 'removed').map((c) => c.name);
   const countFor = (item: PlannedWorkout) => {
     setStatus('starting');
@@ -293,7 +312,7 @@ export function TodayScreen({
                 </p>
                 <button
                   type="button"
-                  className="chip"
+                  className="chip time"
                   aria-haspopup="dialog"
                   onClick={() => {
                     setBudget(budget ?? usualBudget(day));
@@ -304,6 +323,9 @@ export function TodayScreen({
                     ? t('today.shortened', { count: `${day.plan.minutes_estimate}` })
                     : t('today.minutes', { count: `${day.minutes}` })}
                 </button>
+                {(reason === 'sick' || reason === 'injury') && (
+                  <p className="hint">{t(`today.noted.${reason}`)}</p>
+                )}
               </div>
               {data.missed && (
                 <div className="card">
@@ -369,21 +391,6 @@ export function TodayScreen({
                   onClose={() => setShortening(false)}
                 />
               )}
-              {day.can_report && !data.missed && !(day.ask_break_reason && !skipped) && (
-                <>
-                  <button
-                    type="button"
-                    className="link"
-                    aria-expanded={reporting}
-                    onClick={() => setReporting(!reporting)}
-                  >
-                    {t('today.pauseLink')}
-                  </button>
-                  {reporting && (
-                    <PauseAnswers name={t('today.pauseLink')} selected={reason} onSelect={answer} />
-                  )}
-                </>
-              )}
             </>
           ) : (
             <>
@@ -397,48 +404,72 @@ export function TodayScreen({
             </>
           )}
           {status === 'failed' && <p className="error">{t('today.failed')}</p>}
-          {day && !resting && (
-            <>
-              <button
-                type="button"
-                data-coach="start"
-                className="bottom"
-                disabled={busy}
-                onClick={begin}
-              >
-                {t('today.start')}
-              </button>
-              {data.days.length > 1 && (
-                <button
-                  type="button"
-                  className="secondary"
-                  aria-expanded={choosing}
-                  onClick={() => setChoosing(!choosing)}
-                >
-                  {t('today.otherDay')}
-                </button>
-              )}
-              {choosing && (
-                <Chips
-                  name={t('today.otherDay')}
-                  values={data.days.map((d) => d.id)}
-                  selected={day.id}
-                  label={(id) => data.days.find((d) => d.id === id)!.name}
-                  onSelect={(id) => {
-                    setDayId(id);
-                    setChoosing(false);
-                  }}
-                />
-              )}
-            </>
-          )}
-          <button type="button" className="secondary" disabled={busy} onClick={() => start(null)}>
-            {t('today.empty')}
-          </button>
-          {data.rest_day && !resting && (
-            <button type="button" className="link" onClick={() => setDayId(null)}>
-              {t('today.restBack')}
+          {!day && (
+            <button type="button" className="secondary" disabled={busy} onClick={() => start(null)}>
+              {t('today.empty')}
             </button>
+          )}
+          {other && (
+            <Sheet title={t('today.other')} onClose={() => setOther(null)}>
+              {other === 'menu' && (
+                <>
+                  {day && !resting && data.days.length > 1 && (
+                    <button type="button" className="choice" onClick={() => setOther('days')}>
+                      <strong>{t('today.otherDay')}</strong>
+                      <small>{t('today.otherDayHint')}</small>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="choice"
+                    disabled={busy}
+                    onClick={() => {
+                      setOther(null);
+                      start(null);
+                    }}
+                  >
+                    <strong>{t('today.empty')}</strong>
+                    <small>{t('today.emptyHint')}</small>
+                  </button>
+                  {canPause && (
+                    <button type="button" className="choice" onClick={() => setOther('pause')}>
+                      <strong>{t('today.pauseChoice')}</strong>
+                      <small>{t('today.pauseHint')}</small>
+                    </button>
+                  )}
+                  {data.rest_day && !resting && (
+                    <button
+                      type="button"
+                      className="choice"
+                      onClick={() => {
+                        setOther(null);
+                        setDayId(null);
+                      }}
+                    >
+                      <strong>{t('today.restBack')}</strong>
+                    </button>
+                  )}
+                </>
+              )}
+              {other === 'days' &&
+                data.days.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="choice"
+                    aria-pressed={item.id === day?.id}
+                    onClick={() => {
+                      setDayId(item.id);
+                      setOther(null);
+                    }}
+                  >
+                    <strong>{item.name}</strong>
+                  </button>
+                ))}
+              {other === 'pause' && (
+                <PauseAnswers name={t('today.pauseChoice')} selected={reason} onSelect={answer} />
+              )}
+            </Sheet>
           )}
           {hurting && <PainSheet onArea={hurt} onClose={() => setHurting(false)} />}
           {early && (
@@ -472,12 +503,26 @@ export function TodayScreen({
           )}
         </>
       )}
-      {data.muscles && (
+      {(data.muscles || (!active && day)) && (
         <ul className="group">
-          <li>
-            <Cell title={weekLine(data.muscles)} onClick={onWeek} />
-          </li>
+          {!active && day && (
+            <li>
+              <Cell title={t('today.other')} onClick={() => setOther('menu')} />
+            </li>
+          )}
+          {data.muscles && (
+            <li>
+              <Cell title={weekLine(data.muscles)} onClick={onWeek} />
+            </li>
+          )}
         </ul>
+      )}
+      {!active && day && !resting && (
+        <div className="dock">
+          <button type="button" data-coach="start" disabled={busy} onClick={begin}>
+            {t('today.start')}
+          </button>
+        </div>
       )}
     </>
   );

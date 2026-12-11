@@ -26,7 +26,9 @@ const tabMark = (tab: 'today' | 'progress' | 'programs' | 'profile', label: Tran
   </span>
 );
 const mark = (text: string) => <span className="mark">{text}</span>;
-const badge = (key: TranslationKey) => <span className="badges">{<em>{t(key)}</em>}</span>;
+const badge = (key: TranslationKey, kind = '') => (
+  <span className={`status ${kind}`}>{t(key)}</span>
+);
 
 const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> = {
   tabs: {
@@ -57,7 +59,7 @@ const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> 
           rows={[
             [badge('badge.record'), 'guide.today.record'],
             [badge('badge.break'), 'guide.today.break'],
-            [badge('badge.plateau'), 'guide.today.plateau'],
+            [badge('badge.plateau', 'plateau'), 'guide.today.plateau'],
           ]}
         />
         <p>{t('guide.today.buttons')}</p>

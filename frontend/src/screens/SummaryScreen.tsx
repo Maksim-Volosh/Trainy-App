@@ -56,8 +56,7 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
       </div>
       {allDone && <p>{t('summary.short')}</p>}
 
-      <h2>{t('summary.records')}</h2>
-      {records.length === 0 && <p className="hint">{t('summary.noRecords')}</p>}
+      {records.length > 0 && <h2>{t('summary.records')}</h2>}
       {records.map(({ item, set, record }) => (
         <p key={set.id} className="record-line">
           <Cup color={record.color} />

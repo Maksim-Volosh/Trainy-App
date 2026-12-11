@@ -277,7 +277,7 @@ test('on a rest day offers a day and asks whether it counts for its date', async
 
 test.each([
   [true, 'Тебя не было'],
-  [false, 'Болел или что-то болит?'],
+  [false, 'Другая тренировка'],
 ])('takes the answer about a pause (asked: %s)', async (asked, opener) => {
   const day = {
     id: 5,
@@ -300,7 +300,10 @@ test.each([
   render(<Home user={{ first_name: 'Макс' } as never} />);
 
   const found = await screen.findByText(opener, { exact: false });
-  if (!asked) fireEvent.click(found);
+  if (!asked) {
+    fireEvent.click(found);
+    fireEvent.click(screen.getByText('Был перерыв'));
+  }
   fireEvent.click(screen.getByText('Что-то болит'));
   fireEvent.click(screen.getByRole('button', { name: 'Плечо' }));
 
@@ -331,4 +334,41 @@ test('has four tabs, and the week line of today opens the week of the progress',
   expect(screen.getByRole('button', { name: 'Неделя' }).getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(screen.getByRole('button', { name: 'Упражнения' }));
   expect(await screen.findByText('Все упражнения и свои')).toBeTruthy();
+});
+
+test('keeps the other ways to train in one panel', async () => {
+  const day = {
+    id: 5,
+    name: 'День 3',
+    number: 1,
+    total: 2,
+    minutes: 40,
+    usual_minutes: null,
+    plan: null,
+    exercises: [],
+    ask_break_reason: false,
+    can_report: false,
+  };
+  const urls: string[] = [];
+  vi.stubGlobal('fetch', (url: string) => {
+    urls.push(url);
+    const days = [
+      { id: 5, name: 'День 3', planned: null },
+      { id: 6, name: 'День 4', planned: null },
+    ];
+    const data = url.startsWith('/api/today')
+      ? { ...TODAY, program_name: 'Фулбади', days, day }
+      : null;
+    return Promise.resolve(new Response(JSON.stringify(data)));
+  });
+  render(<Home user={{ first_name: 'Макс' }} />);
+
+  fireEvent.click(await screen.findByText('Другая тренировка'));
+  expect(screen.getByText('Пустая тренировка')).toBeTruthy();
+  expect(screen.queryByText('Был перерыв')).toBeNull();
+  fireEvent.click(screen.getByText('Другой день'));
+  fireEvent.click(screen.getByText('День 4'));
+
+  expect(screen.queryByRole('dialog')).toBeNull();
+  await vi.waitFor(() => expect(urls.at(-1)).toContain('day_id=6'));
 });

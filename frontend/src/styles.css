@@ -14,6 +14,12 @@
   --danger: #ff6b6b;
   --info: #5ab0ff;
   --gold: #f2b73d;
+  /* A plateau is a warning, not an action: it never takes the accent. */
+  --warn: var(--gold);
+  --good-soft: rgb(61 220 132 / 14%);
+  --warn-soft: rgb(242 183 61 / 14%);
+  --danger-soft: rgb(255 107 107 / 14%);
+  --info-soft: rgb(90 176 255 / 14%);
 
   --s1: 4px;
   --s2: 8px;
@@ -26,6 +32,9 @@
   --r3: 20px;
   --fast: 140ms;
   --slow: 260ms;
+  --tap: 48px;
+  /* The height of the main button at the bottom and the air around it. */
+  --dock: calc(60px + var(--s4));
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -127,7 +136,7 @@ h1 {
 }
 
 h2 {
-  font-size: 18px;
+  font-size: 22px;
 }
 
 .screen[hidden] {
@@ -299,7 +308,7 @@ legend {
 }
 
 .suggestion strong {
-  font-size: 24px;
+  font-size: 20px;
 }
 
 .photo {
@@ -375,18 +384,6 @@ button.item {
   font-size: 14px;
 }
 
-.screen button.item.program-row {
-  justify-content: space-between;
-  margin-bottom: var(--s2);
-  padding: var(--s3) var(--s4);
-  background: var(--surface);
-}
-
-.program-row .chevron {
-  color: var(--hint);
-  font-size: 24px;
-}
-
 /* The main action stays under the thumb while the list scrolls. */
 button.bottom {
   position: sticky;
@@ -435,7 +432,7 @@ h2 {
 
 summary {
   min-height: 32px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -520,7 +517,7 @@ label.target input {
   padding: 4px 0;
   background: none;
   color: var(--hint);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -539,31 +536,19 @@ label.target input {
 }
 
 /* Today and history */
-button.today-row,
-button.history-row {
-  align-items: flex-start;
-  gap: 2px;
-  font-weight: 400;
-  text-align: left;
-}
-
 .today-row strong {
-  font-size: 18px;
+  font-size: 20px;
+  line-height: 1.25;
 }
 
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+.cell-title {
+  font-weight: 600;
 }
 
-.badges em {
-  padding: 0 8px;
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--accent);
-  font-size: 13px;
-  font-style: normal;
+button.cell.history-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s1);
 }
 
 .history-head {
@@ -698,7 +683,7 @@ button.bar-row {
 }
 
 .restbar strong {
-  font-size: 24px;
+  font-size: 28px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -709,7 +694,7 @@ button.bar-row {
 
 .restbar.over strong {
   padding-left: 8px;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .onboarding {
@@ -808,7 +793,7 @@ input[type='checkbox']:checked {
 input[type='checkbox']:checked::after {
   content: '✓';
   color: var(--accent-text);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1;
 }
@@ -886,17 +871,13 @@ button.help {
   margin: 0;
 }
 
-.legend .badges em {
-  border: 1px solid var(--line);
-}
-
 .tab-mark {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
   width: 92px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1050,14 +1031,9 @@ button.pager-list {
 }
 
 .exercise h2 {
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.2;
   text-wrap: balance;
-}
-
-.superset-mark {
-  padding-left: var(--inset);
-  color: var(--info);
 }
 
 /* The two of a superset share one frame in the list of the workout. */
@@ -1186,7 +1162,7 @@ button.set-done {
   padding: var(--s1) var(--s3) var(--s1) var(--s1);
   background: var(--surface);
   color: var(--text);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   text-align: left;
 }
@@ -1271,7 +1247,7 @@ button.type-pick {
   padding: 0;
   border: 1px solid transparent;
   background: var(--raised);
-  font-size: 34px;
+  font-size: 40px;
   font-weight: 700;
   text-align: center;
 }
@@ -1287,7 +1263,7 @@ button.type-pick {
   border: 1px solid var(--line);
   background: var(--raised);
   color: var(--text);
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 500;
 }
 
@@ -1312,7 +1288,7 @@ button.type-pick {
 
 button.log {
   min-height: 60px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -1484,7 +1460,7 @@ button.icon {
 }
 
 .coach h2 {
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .coach .changes {
@@ -1659,10 +1635,6 @@ button.icon {
 
 .exercise-note.pain::before {
   content: '● ';
-}
-
-.badges em.danger {
-  color: var(--danger);
 }
 
 /* The main one of several choices. */
@@ -1849,12 +1821,94 @@ h2.label {
   animation: fade var(--fast) var(--ease);
 }
 
-/* The way out of a plateau belongs to the card above it. */
-li > button + button.link {
-  margin-top: calc(-1 * var(--s2));
-}
-
 /* A group heading on the page keeps its distance from its first card. */
 section > h2 + .list.stack {
   margin-top: var(--s2);
+}
+
+/* A short state of something: a mark, or a button that says more. */
+.status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 24px;
+  padding: 0 var(--s2);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--hint);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+button.status {
+  position: relative;
+  min-height: 24px;
+}
+
+/* Drawn small, pressed with the whole thumb. */
+button.status::after {
+  content: '';
+  position: absolute;
+  inset: -10px 0;
+}
+
+.status.growing {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.status.plateau {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.status.pain {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.status.superset {
+  margin-left: var(--inset);
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.status.action {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  padding: 0 var(--s4) var(--s3);
+}
+
+/* The chip under a title starts where the title does. */
+button.chip.time {
+  margin: var(--s2) 0 0 var(--inset);
+}
+
+/* The main action: last on the screen, above the tabs, never lying on the last row. */
+.screen.with-tabs {
+  min-height: 100dvh;
+}
+
+.dock {
+  position: sticky;
+  z-index: 1;
+  bottom: calc(60px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom)));
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding: var(--s5) 0 var(--s2);
+  background: linear-gradient(transparent, var(--bg) var(--s5));
+}
+
+.dock button {
+  min-height: 60px;
+  font-size: 20px;
 }

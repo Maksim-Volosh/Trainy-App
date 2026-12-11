@@ -570,9 +570,9 @@ export function ExerciseBlock(props: Props) {
     <section className="exercise" aria-label={item.name}>
       <header>
         {item.superset && (
-          <small className="superset-mark">
+          <span className="status superset">
             {t('superset.mark', { number: `${item.superset.position}` })}
-          </small>
+          </span>
         )}
         <h2>{item.name}</h2>
         {item.replaced_name && <small>{t('workout.replaced', { name: item.replaced_name })}</small>}

@@ -27,6 +27,9 @@ export const ru = {
     'Все тренировки с этим упражнением. Нажми, чтобы открыть тренировку и поправить подходы.',
   'exerciseHistory.empty': 'Этого упражнения ещё не было.',
   'card.technique': 'Техника',
+  'card.techniquePhoto': 'Техника и фото',
+  'card.restDefault': 'Отдых: {count} с — по умолчанию.',
+  'card.restOwn': 'Отдых: {count} с — своё.',
   'card.primary': 'Основные мышцы',
   'card.secondary': 'Помогают',
   'card.settings': 'Настройки',
@@ -76,8 +79,8 @@ export const ru = {
 
   'programs.title': 'Программы',
   'programs.empty': 'Программы пока нет. Создай свою: дни и упражнения в них.',
-  'programs.create': 'Новая программа',
-  'programs.active': 'активная',
+  'programs.create': '+ Новая программа',
+  'programs.active': 'Активная',
   'programs.days': 'дней: {count}',
 
   'program.newTitle': 'Новая программа',
@@ -292,7 +295,7 @@ export const ru = {
   'tab.profile': 'Профиль',
 
   'today.dayOf': 'День {number} из {total}',
-  'today.minutes': '≈\u00a0{count} мин · Мало времени?',
+  'today.minutes': '≈\u00a0{count} мин · Сократить',
   'today.shortened': '≈\u00a0{count} мин · сокращено',
   'today.removed': 'Убрано на сегодня: {names}',
   'short.title': 'Сколько есть времени?',
@@ -317,7 +320,7 @@ export const ru = {
   'program.priority': 'Главное — не убирать, когда мало времени',
   'program.priorityHint': 'Без отметки главные — первые два и все базовые.',
   'profile.minutesHint':
-    'Под это время подбирается программа и сокращается тренировка, когда нажмёшь «Мало времени».',
+    'Под это время подбирается программа и сокращается тренировка, когда нажмёшь «Сократить».',
   'today.last': 'прошлая тренировка {date}',
   'today.start': 'Начать',
   'today.otherDay': 'Другой день',
@@ -371,7 +374,13 @@ export const ru = {
   'news.nothing': 'Ничего',
   'news.ok': 'Понятно',
   'today.breakAsk': 'Тебя не было {days} дн. Если болел или что-то болит, скажи — сделаем полегче.',
-  'today.pauseLink': 'Болел или что-то болит?',
+  'today.other': 'Другая тренировка',
+  'today.otherDayHint': 'Выбрать день программы',
+  'today.emptyHint': 'Без плана, упражнения добавишь сам',
+  'today.pauseChoice': 'Был перерыв',
+  'today.pauseHint': 'Болел, травма или просто не ходил — подскажем вес мягче',
+  'today.noted.sick': 'Учли: ты болел.',
+  'today.noted.injury': 'Учли: что-то болит.',
   'today.pause.sick': 'Болел',
   'today.pause.injury': 'Что-то болит',
   'today.pause.rest': 'Всё хорошо',
@@ -463,8 +472,7 @@ export const ru = {
   'summary.duration': 'Длительность: {count} мин',
   'summary.totals': 'Упражнений: {exercises}, подходов: {sets}',
   'summary.records': 'Рекорды',
-  'summary.exercises': 'Упражнения',
-  'summary.noRecords': 'Без новых рекордов.',
+  'summary.exercises': 'Что сделано',
   'summary.easier': 'Сегодня было легче обычного?',
   'summary.yes': 'Да',
   'summary.no': 'Нет',
@@ -697,7 +705,7 @@ export const ru = {
   'guide.today.break': 'мышцы давно не работали, вес снижен или не растёт.',
   'guide.today.plateau': 'несколько тренировок без роста.',
   'guide.today.buttons':
-    '«Начать» открывает тренировку. «Другой день» меняет день программы. «Пустая тренировка» нужна, если хочешь добавлять упражнения сам.',
+    '«Начать» открывает тренировку. «Другая тренировка» — другой день программы, пустая тренировка (упражнения добавляешь сам) или отметка о перерыве.',
   'guide.today.bars':
     'Строка «За неделю» открывает полоски: сколько подходов получила каждая мышца с понедельника и сколько их по плану. Половинки появляются, когда мышца только помогала.',
 

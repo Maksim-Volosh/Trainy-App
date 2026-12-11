@@ -28,7 +28,7 @@ function title(item: HistoryItem): string {
 
 function WorkoutRow({ item, onOpen }: { item: HistoryItem; onOpen: (id: number) => void }) {
   return (
-    <button type="button" className="card history-row" onClick={() => onOpen(item.id)}>
+    <button type="button" className="cell history-row" onClick={() => onOpen(item.id)}>
       <span className="history-head">
         <strong>{title(item)}</strong>
         <span className="cups">
@@ -160,8 +160,8 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
 
       {selected === null ? (
         <>
-          <h2>{t('calendar.past')}</h2>
-          <ul className="list stack">
+          <h2 className="label">{t('calendar.past')}</h2>
+          <ul className="group" hidden={!past.length}>
             {past.slice(0, shown).map((item) => (
               <li key={item.id}>
                 <WorkoutRow item={item} onOpen={onOpen} />
@@ -186,7 +186,7 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
               <PlanActions planned={item} onChanged={() => setChanged((value) => value + 1)} />
             </section>
           ))}
-          <ul className="list stack">
+          <ul className="group" hidden={!onSelected.length}>
             {onSelected.map((item) => (
               <li key={item.id}>
                 <WorkoutRow item={item} onOpen={onOpen} />
