@@ -61,7 +61,7 @@ test('another range changes the exercise in the program and marks it as its own'
   const onClose = vi.fn();
   render(<PlateauSheet exerciseId={3} onClose={onClose} />);
 
-  expect(await screen.findByText(/стоят 5 тренировок/)).toBeTruthy();
+  expect(await screen.findByText(/тренировок: 5/)).toBeTruthy();
   fireEvent.click(screen.getByText('Другой диапазон: 6–10'));
   await waitFor(() => expect(onClose).toHaveBeenCalled());
   expect(saved.mock.calls[0][0].days[0].exercises[0]).toMatchObject({
@@ -84,8 +84,8 @@ test('one more set', async () => {
 test('the trend says how much it grew', () => {
   const points = [100, 100, 104, 104].map((e1rm, i) => ({ date: `2026-11-0${i + 1}`, e1rm }));
   render(<TrendChart trend={{ points, change_percent: 4, weeks: 6 }} />);
-  expect(screen.getByText('+4 % за 6 нед.')).toBeTruthy();
+  expect(screen.getByText('Расчётный максимум: +4 % за 6 нед.')).toBeTruthy();
   cleanup();
   render(<TrendChart trend={{ points, change_percent: 0, weeks: 6 }} />);
-  expect(screen.getByText('Без изменений за 6 нед.')).toBeTruthy();
+  expect(screen.getByText('Расчётный максимум не меняется 6 нед.')).toBeTruthy();
 });

@@ -139,7 +139,7 @@ export function ProfileForm({ profile, fields, onChange, bare }: Props) {
             label={(value) => t('profile.minutesValue', { count: `${value}` })}
             onSelect={(minutes) => onChange({ minutes })}
           />
-          <p className="hint">{t('profile.minutesHint')}</p>
+          {!bare && <p className="hint">{t('profile.minutesHint')}</p>}
         </Field>
       );
     }

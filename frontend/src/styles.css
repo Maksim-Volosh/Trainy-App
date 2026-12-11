@@ -576,7 +576,7 @@ button.history-row {
 
 button.bar-row {
   display: grid;
-  grid-template-columns: 112px 1fr 56px;
+  grid-template-columns: 112px 1fr max-content;
   gap: 8px;
   align-items: center;
   width: 100%;
@@ -588,6 +588,13 @@ button.bar-row {
   font-weight: 400;
   line-height: 1.2;
   text-align: left;
+}
+
+/* One line per fact, and one width for all rows so the bars line up. */
+.bar-row small {
+  min-width: 84px;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .bar {
@@ -694,7 +701,8 @@ button.bar-row {
   color: var(--accent);
 }
 
-.how-to ul {
+.how-to ul,
+.news {
   margin: 0;
   padding-left: var(--s4);
 }
@@ -1011,6 +1019,7 @@ button.pager-list {
 }
 
 .superset-mark {
+  padding-left: var(--inset);
   color: var(--info);
 }
 
@@ -1620,4 +1629,14 @@ button.choice.primary {
   width: 20px;
   height: 20px;
   border-radius: 50%;
+}
+
+/* The way out of a plateau belongs to the card above it. */
+li > button + button.link {
+  margin-top: calc(-1 * var(--s2));
+}
+
+/* A group heading on the page keeps its distance from its first card. */
+section > h2 + .list.stack {
+  margin-top: var(--s2);
 }

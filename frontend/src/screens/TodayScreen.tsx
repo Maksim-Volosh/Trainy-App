@@ -274,6 +274,14 @@ export function TodayScreen({
             <>
               <div>
                 <h1>{day.name}</h1>
+                <p className="hint">
+                  {[
+                    t('today.dayOf', { number: `${day.number}`, total: `${day.total}` }),
+                    ...(data.last_workout
+                      ? [t('today.last', { date: formatDate(data.last_workout) })]
+                      : []),
+                  ].join(' · ')}
+                </p>
                 <button
                   type="button"
                   className="chip"
@@ -287,14 +295,6 @@ export function TodayScreen({
                     ? t('today.shortened', { count: `${day.plan.minutes_estimate}` })
                     : t('today.minutes', { count: `${day.minutes}` })}
                 </button>
-                <p className="hint">
-                  {[
-                    t('today.dayOf', { number: `${day.number}`, total: `${day.total}` }),
-                    ...(data.last_workout
-                      ? [t('today.last', { date: formatDate(data.last_workout) })]
-                      : []),
-                  ].join(' · ')}
-                </p>
               </div>
               {data.missed && (
                 <div className="card">

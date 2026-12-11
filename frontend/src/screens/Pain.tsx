@@ -157,7 +157,7 @@ export function WhatsNew({ onDone }: { onDone: () => void }) {
   return (
     <div className="card">
       <h2>{t('news.title')}</h2>
-      <ul>
+      <ul className="news">
         <li>{t('news.shortTime')}</li>
         <li>{t('news.pain')}</li>
         <li>{t('news.rest')}</li>
