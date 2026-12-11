@@ -52,7 +52,7 @@ function Settings({ exercise }: { exercise: Exercise }) {
   };
 
   return (
-    <form className="stack" onSubmit={submit} onChange={() => setStatus('idle')}>
+    <form className="card" onSubmit={submit} onChange={() => setStatus('idle')}>
       <h2>{t('card.settings')}</h2>
       <label>
         {t('card.note')}

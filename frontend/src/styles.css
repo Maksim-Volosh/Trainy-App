@@ -134,6 +134,53 @@ h2 {
   display: none;
 }
 
+/* Text lying straight on the page starts where the text inside cards starts
+   (card padding plus its border), so the screen reads along one left edge. */
+:root {
+  --inset: calc(var(--s4) + 1px);
+}
+
+.screen
+  :is(h1, h2, p, .technique):not(
+    :is(.card, .suggestion, .day, .entry, .left, li, button, label, .sheet, .panel, .coach, aside) *
+  ),
+.screen
+  button.link:not(:is(.card, .suggestion, .day, .entry, .left, .sheet, .panel, .coach, aside) *) {
+  padding-left: var(--inset);
+}
+
+/* A field on the page: its caption follows the text edge, the box stays at the page edge. */
+.screen
+  label:not(.check):not(:is(.card, .suggestion, .day, .entry, .left, .sheet, .panel, .coach) *) {
+  padding-left: var(--inset);
+}
+
+.screen
+  label:not(.check):not(:is(.card, .suggestion, .day, .entry, .left, .sheet, .panel, .coach) *)
+  > :is(input, select, textarea) {
+  width: calc(100% + var(--inset));
+  margin-left: calc(-1 * var(--inset));
+}
+
+/* A day of a program is a box of cards: its title follows the text of those cards. */
+.screen .day > :is(h2, label:not(.check)) {
+  padding-left: var(--inset);
+}
+
+.screen .day > label:not(.check) > :is(input, select, textarea) {
+  width: calc(100% + var(--inset));
+  margin-left: calc(-1 * var(--inset));
+}
+
+/* Rows without a card (the exercise list) follow the same edge. */
+.screen button.item:not(.sheet *) {
+  padding-left: var(--inset);
+}
+
+.screen .technique:not(.sheet *) {
+  padding-left: calc(var(--inset) + 20px);
+}
+
 .hint,
 small {
   color: var(--hint);
@@ -1149,6 +1196,10 @@ button.log {
 .tools button {
   min-height: 44px;
   font-weight: 500;
+}
+
+.tools button.link {
+  grid-column: 1 / -1;
 }
 
 button.link {
