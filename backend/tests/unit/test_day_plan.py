@@ -1,7 +1,15 @@
 """Cutting a day of the program down to the time the user has (spec 5.2)."""
 
+from dataclasses import replace
+
 from app.engine.config import EngineConfig
-from app.engine.day_plan import DayItem, estimate_minutes, shorten, time_factor
+from app.engine.day_plan import (
+    DayItem,
+    estimate_minutes,
+    estimate_seconds,
+    shorten,
+    time_factor,
+)
 
 CONFIG = EngineConfig()
 
@@ -39,8 +47,9 @@ def test_cheap_cuts_come_first() -> None:
     plan = shorten(DAY, 45, CONFIG)
     assert [i.warmups for i in plan.items] == [1, 1, 1, 0, 0, 0]
     assert [i.rest_seconds for i in plan.items] == [120, 120, 120, 75, 75, 75]
-    assert [i.sets for i in plan.items] == [3, 3, 3, 2, 2, 2]
-    assert plan.removed == () and plan.minutes == 41
+    # The pair of arm exercises fits the time with all its sets.
+    assert [i.sets for i in plan.items] == [3, 3, 3, 3, 3, 3]
+    assert plan.removed == () and plan.minutes == 44
 
 
 def test_repeated_isolation_goes_before_the_sets_of_the_main_lifts() -> None:
@@ -82,3 +91,21 @@ def test_the_personal_factor_needs_three_workouts_and_has_limits() -> None:
     assert time_factor([3, 3, 3], CONFIG) == 1.5
     assert time_factor([0.1, 0.1, 0.1], CONFIG) == 0.8
     assert estimate_minutes(DAY, CONFIG, 1.5) == 81
+
+
+def test_antagonist_isolation_is_paired_before_sets_are_cut() -> None:
+    plan = shorten(DAY, 45, CONFIG)
+    assert [i.superset_group for i in plan.items] == [None, None, None, None, 1, 1]
+
+
+def test_a_pair_rests_once_a_round_and_needs_no_transition() -> None:
+    curl = replace(isolation(0, "biceps"), superset_group=1)
+    pushdown = replace(isolation(1, "triceps"), superset_group=1)
+    apart = estimate_seconds((isolation(0, "biceps"), isolation(1, "triceps")), CONFIG)
+    # 6 sets and 2 rests of the pair instead of 6 sets, 4 rests and a transition.
+    assert apart - estimate_seconds((curl, pushdown), CONFIG) == 4 * 90 - 2 * 120 + 90
+
+
+def test_barbell_lifts_and_unrelated_muscles_are_not_paired() -> None:
+    day = (compound(0, "biceps"), compound(1, "triceps"), isolation(2, "calves"))
+    assert all(i.superset_group is None for i in shorten(day, 5, CONFIG).items)

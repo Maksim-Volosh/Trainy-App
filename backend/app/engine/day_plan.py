@@ -2,7 +2,7 @@
 
 The cuts go from the cheapest for the result to the dearest: warm-ups, rest, sets of the
 isolation exercises, isolation for a muscle trained anyway, sets of the main lifts, the
-other isolation. Supersets (not built yet) would go between rest and sets.
+other isolation. Pairing antagonist isolation exercises goes between rest and sets.
 """
 
 from collections.abc import Callable, Sequence
@@ -10,6 +10,13 @@ from dataclasses import dataclass, replace
 from statistics import median
 
 from app.engine.config import EngineConfig
+
+# Muscles that rest while the other one works.
+_ANTAGONISTS = (
+    ("biceps", "triceps"),
+    ("quadriceps", "hamstrings"),
+    ("chest", "rear_delt"),
+)
 
 # This many exercises at the start of a day are the main ones unless the user says so.
 _MAIN_FIRST = 2
@@ -25,6 +32,7 @@ class DayItem:
     priority: bool | None  # the user's "main"; None decides by itself
     primary: tuple[str, ...]
     secondary: tuple[str, ...]
+    superset_group: int | None = None  # the same number for the two of a pair
 
     @property
     def is_main(self) -> bool:
@@ -41,18 +49,30 @@ class ShortPlan:
     fits: bool
 
 
+def _pairs(items: Sequence[DayItem]) -> list[tuple[DayItem, DayItem]]:
+    groups: dict[int, list[DayItem]] = {}
+    for item in items:
+        if item.superset_group is not None:
+            groups.setdefault(item.superset_group, []).append(item)
+    return [(g[0], g[1]) for g in groups.values() if len(g) == 2]
+
+
 def estimate_seconds(items: Sequence[DayItem], config: EngineConfig) -> int:
     if not items:
         return 0
+    pairs = _pairs(items)
+    paired = {item.key for pair in pairs for item in pair}
+    # A pair rests once a round and is walked to as one exercise.
     return (
         config.overhead_seconds
-        + config.transition_seconds * (len(items) - 1)
+        + config.transition_seconds * (len(items) - len(pairs) - 1)
         + sum(
             i.sets * config.set_seconds
-            + max(0, i.sets - 1) * i.rest_seconds
+            + (0 if i.key in paired else max(0, i.sets - 1) * i.rest_seconds)
             + i.warmups * config.warmup_set_seconds
             for i in items
         )
+        + sum(max(0, max(a.sets, b.sets) - 1) * config.pair_rest_seconds for a, b in pairs)
     )
 
 
@@ -71,6 +91,13 @@ def time_factor(ratios: Sequence[float], config: EngineConfig) -> float:
 def _repeats(item: DayItem, others: Sequence[DayItem]) -> bool:
     worked = {m for o in others if o.key != item.key for m in (*o.primary, *o.secondary)}
     return bool(item.primary) and set(item.primary) <= worked
+
+
+def _antagonists(first: DayItem, second: DayItem) -> bool:
+    return any(
+        (a in first.primary and b in second.primary) or (b in first.primary and a in second.primary)
+        for a, b in _ANTAGONISTS
+    )
 
 
 def shorten(
@@ -94,6 +121,23 @@ def shorten(
 
     change_all(lambda item: replace(item, warmups=min(item.warmups, 1)))
     change_all(shorter_rest)
+
+    def pair_up() -> None:
+        for first in range(len(items)):
+            for second in range(first + 1, len(items)):
+                a, b = items[first], items[second]
+                free = a.superset_group is None and b.superset_group is None
+                if fits() or not free or a.is_compound or b.is_compound or not _antagonists(a, b):
+                    continue
+                group = max(i.superset_group or 0 for i in items) + 1
+                before = estimate_seconds(items, config)
+                items[first] = replace(a, superset_group=group)
+                items[second] = replace(b, superset_group=group)
+                # A very short own rest can make a pair slower than two exercises.
+                if estimate_seconds(items, config) >= before:
+                    items[first], items[second] = a, b
+
+    pair_up()
     change_all(lambda item: item if item.is_compound else fewer_sets(item))
 
     # From here on one exercise at a time, from the end of the day.

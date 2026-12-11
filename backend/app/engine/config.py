@@ -117,3 +117,4 @@ class EngineConfig:
     short_rest_compound: int = 120
     short_rest_isolation: int = 75
     short_sets: int = 2
+    pair_rest_seconds: int = 120  # after both exercises of a superset
