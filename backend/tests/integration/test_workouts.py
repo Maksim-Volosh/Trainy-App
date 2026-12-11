@@ -154,9 +154,12 @@ async def test_an_easy_lighter_set_keeps_the_advised_goal(
     workout, sets_url = await start_with_exercise(client, auth)
     assert workout["exercises"][0]["suggestion"]["weight"] == 42.5
     # 37.5 for many repetitions is easy, but 40 is already the step above it.
-    done = (await client.post(sets_url, json=new_set(37.5, 15), headers=auth)).json()
+    done = (
+        await client.post(sets_url, json=new_set(37.5, 15, reps_in_reserve=3), headers=auth)
+    ).json()
     item = done["exercises"][0]
     assert item["adjustment"]["code"] == "goal_kept"
+    assert item["adjustment"]["params"]["reserve"] == "3"
     assert item["adjustment"]["weight"] == 42.5
     assert item["suggestion"]["weight"] == 42.5
     # The advice stands: the next sets are the advised weight, as the suggestion plans them.

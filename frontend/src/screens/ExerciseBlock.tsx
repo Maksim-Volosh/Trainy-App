@@ -622,7 +622,9 @@ export function ExerciseBlock(props: Props) {
           {t(
             item.adjustment.code === 'offer_more' && item.adjustment.params.big
               ? 'reason.offer_more_big'
-              : `reason.${item.adjustment.code}`,
+              : item.adjustment.code === 'goal_kept' && item.adjustment.params.reserve
+                ? 'reason.goal_kept_reserve'
+                : `reason.${item.adjustment.code}`,
             {
               ...item.adjustment.params,
               low: `${item.plan?.reps_low}`,

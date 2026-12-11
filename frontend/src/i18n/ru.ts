@@ -190,6 +190,8 @@ export const ru = {
   'coach.too_heavy': 'Тяжеловато. Дальше берём {weight}, чтобы уложиться в {low}–{high}.',
   'coach.offer_more':
     'Отлично, идёт легко. Можно остаться на {keep} кг или взять смелее — {weight} кг.',
+  'coach.goal_kept_reserve':
+    'Цель была {weight} кг на {goal_reps}. Ты сделал {done_weight} × {done_reps} и мог ещё {reserve} — легко, бери {weight} на {goal_reps}.',
   'coach.goal_kept':
     'Цель была {weight} кг на {goal_reps}. Ты сделал {done_weight} × {done_reps} — легко, бери {weight} на {goal_reps}.',
   'coach.rest_more': 'Повторы упали с {first} до {reps}. Отдохни подольше: +{extra} с',
@@ -252,6 +254,8 @@ export const ru = {
   'reason.too_heavy': 'Тяжеловато. Дальше берём {weight}, чтобы уложиться в {low}–{high}.',
   'reason.offer_more':
     'Отлично, идёт легко. Можно остаться на {keep} кг или взять смелее — {weight} кг.',
+  'reason.goal_kept_reserve':
+    'Цель была {weight} кг на {goal_reps}. Ты сделал {done_weight} × {done_reps} и мог ещё {reserve} — легко, бери {weight} на {goal_reps}.',
   'reason.goal_kept':
     'Цель была {weight} кг на {goal_reps}. Ты сделал {done_weight} × {done_reps} — легко, бери {weight} на {goal_reps}.',
   'workout.take': 'Взять {weight}',

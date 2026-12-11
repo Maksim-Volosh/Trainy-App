@@ -320,16 +320,14 @@ class WorkoutViewBuilder:
                         and adjustment.weight is not None
                         and adjustment.weight <= decision.weight
                     ):
-                        adjustment = Reason(
-                            Rule.ADJUST,
-                            Code.GOAL_KEPT,
-                            decision.weight,
-                            {
-                                "done_weight": str(last.weight),
-                                "done_reps": str(last.reps),
-                                "goal_reps": str(decision.reps_high),
-                            },
-                        )
+                        kept = {
+                            "done_weight": str(last.weight),
+                            "done_reps": str(last.reps),
+                            "goal_reps": str(decision.reps_high),
+                        }
+                        if last.reps_in_reserve:
+                            kept["reserve"] = str(last.reps_in_reserve)
+                        adjustment = Reason(Rule.ADJUST, Code.GOAL_KEPT, decision.weight, kept)
             search = None
             new = not any(counted(tuple(map_set_to_fact(s) for s in p.sets)) for p in done_before)
             if new and pain is None and helps_with_first_weight(coach, experience):
