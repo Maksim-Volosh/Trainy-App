@@ -98,13 +98,13 @@ class GetProgress:
             status = progress.status
             if status == Status.PLATEAU and not show_plateau:
                 status = Status.HOLDING
-            # The same workouts the status was judged by; the latest two are "now".
+            # Compared as the status is: the latest two workouts against the ones before.
             judged: list[Performance] = []
             if status != Status.LOW_DATA:
                 counted = {s.day for s in progress.sessions}
                 judged = [p for p in done if p.day in counted]
             split = max(1, len(judged) - 2)
-            before = self._best(judged[:1])
+            before = self._best(judged[:split])
             after = self._best(judged[split:]) or self._best(done[-1:])
             if after is None:  # nothing but warm-ups
                 continue

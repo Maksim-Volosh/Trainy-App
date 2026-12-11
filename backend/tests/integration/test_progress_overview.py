@@ -88,3 +88,18 @@ async def test_the_accent_colour_is_saved(
     assert (await client.get("/api/coach-settings", headers=auth)).json()["accent"] == "blue"
     wrong = await client.put("/api/coach-settings", json=coach | {"accent": "red"}, headers=auth)
     assert wrong.status_code == 422
+
+
+async def test_the_line_compares_what_the_status_is_judged_by(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    # A light first workout, then the same weight for weeks: stuck, not "30 kg -> 40 kg".
+    for weeks, weight in ((4, 30), (3, 40), (2, 40), (1, 40), (0, 40)):
+        await do(client, auth, bench, TODAY - timedelta(weeks=weeks), weight)
+
+    [row] = (await overview(client, auth))["exercises"]
+    assert row["status"] == "plateau"
+    assert row["before"]["weight"] == 40
+    assert row["after"]["weight"] == 40
