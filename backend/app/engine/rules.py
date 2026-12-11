@@ -4,7 +4,7 @@ after them and say what keeps the weight from it."""
 
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from itertools import pairwise
 from statistics import median
@@ -159,6 +159,17 @@ def rest_of_muscles(muscle_days: tuple[date, ...], start: date, end: date) -> in
     return max((later - earlier).days for earlier, later in pairwise(days))
 
 
+def _recent_rest(facts: Facts, config: EngineConfig) -> int:
+    """The longest time without load since the exercise was done, of those still felt.
+
+    A pause that ended long ago has been worked off by the training since.
+    """
+    start, today = facts.history[-1].day, facts.today
+    days = [start, *(day for day in facts.muscle_days if start < day < today), today]
+    since = today - timedelta(days=config.familiar_days)
+    return max((later - earlier).days for earlier, later in pairwise(days) if later >= since)
+
+
 def _best_estimate(session: Session, config: EngineConfig) -> Decimal | None:
     estimates = (estimate_max(fact, config) for fact in counted_sets(session))
     return max((e for e in estimates if e is not None), default=None)
@@ -221,8 +232,10 @@ def _apply_return(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     scheme = facts.target.scheme
     before = _weight_in_range(facts.history[:index], facts)
     since = facts.history[index:]
-    if before is None or any(
-        working_weight(s, scheme) >= before or _missed(s, facts) for s in since
+    if (
+        before is None
+        or len(since) > config.return_workouts
+        or any(working_weight(s, scheme) >= before or _missed(s, facts) for s in since)
     ):
         return draft
     weight = working_weight(since[-1], scheme)
@@ -253,7 +266,7 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         return draft
     last = facts.history[-1]
     last_weight = working_weight(last, facts.target.scheme)
-    pause = rest_of_muscles(facts.muscle_days, last.day, facts.today)
+    pause = _recent_rest(facts, config)
     reason = facts.break_reason
     level = max((b for b in config.breaks if pause >= b.days), key=lambda b: b.days, default=None)
 

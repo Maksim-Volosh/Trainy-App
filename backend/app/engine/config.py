@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "14"
+ENGINE_VERSION = "15"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -59,6 +59,8 @@ class EngineConfig:
     personal_returns: int = 3
     # From this long a pause on the table applies, whatever the earlier pauses showed.
     personal_max_days: int = 90
+    # The way back to the weight from before a break lasts this many workouts after it.
+    return_workouts: int = 4
     # The first step is also what counts as a break of the muscles.
     breaks: tuple[BreakStep, ...] = (
         BreakStep(21, Decimal(5), Decimal(10), Decimal(10)),

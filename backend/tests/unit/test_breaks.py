@@ -176,3 +176,40 @@ def test_past_pauses_say_nothing_about_a_pause_of_three_months(ago: int, weight:
 
     assert made.weight == Decimal(weight)
     assert (Code.BREAK_REDUCE_PERSONAL in [r.code for r in made.reasons]) is (ago < 90)
+
+
+@pytest.mark.parametrize(
+    ("last", "muscle_days", "weight", "main"),
+    [
+        # A summer pause the muscles have long worked off: only the exercise was rotated out.
+        (189, (101, 94, 80, 66, 52, 45, 38, 31, 24, 17, 10, 3), "60", Code.ROTATION_HOLD),
+        # A long pause right before today.
+        (189, (), "45", Code.BREAK_REDUCE),
+        # A long pause that ended lately, with other exercises since.
+        (200, (10, 3), "45", Code.BREAK_REDUCE),
+    ],
+)
+def test_only_a_recent_pause_of_the_muscles_lowers_the_weight(
+    last: int, muscle_days: tuple[int, ...], weight: str, main: Code
+) -> None:
+    facts = Facts(
+        (session(last, "60", 12),),
+        STRAIGHT,
+        Decimal("2.5"),
+        TODAY,
+        muscle_days=tuple(TODAY - timedelta(days=ago) for ago in muscle_days),
+    )
+
+    suggestion = suggest(facts, CONFIG)
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(weight), main)
+
+
+@pytest.mark.parametrize(("since", "returning"), [(4, True), (5, False)])
+def test_the_way_back_ends_after_a_few_workouts(since: int, returning: bool) -> None:
+    after = [session(3 + 7 * i, "60", 9) for i in reversed(range(since))]
+    history = (session(80, "70", 10), *after)
+
+    suggestion = suggest(Facts(history, STRAIGHT, Decimal("2.5"), TODAY), CONFIG)
+
+    assert (suggestion.main == Code.RETURNING) is returning
