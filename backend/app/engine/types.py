@@ -28,6 +28,13 @@ class BreakReason(StrEnum):
     INJURY = "injury"
 
 
+class WeightType(StrEnum):
+    TOTAL = "total"
+    PER_DUMBBELL = "per_dumbbell"
+    ADDED = "added"  # on top of the body weight
+    ASSISTED = "assisted"  # negative: how much the machine helps
+
+
 class Rule(StrEnum):
     FIRST_TIME = "first_time"
     DOUBLE_PROGRESSION = "double_progression"
@@ -35,6 +42,9 @@ class Rule(StrEnum):
     FAILURE = "failure"
     BREAK = "break"
     ADJUST = "adjust"
+    PAIN = "pain"
+    READINESS = "readiness"
+    BOUNDS = "bounds"
 
 
 class Code(StrEnum):
@@ -61,6 +71,12 @@ class Code(StrEnum):
     MORE_REPS = "more_reps"
     OFF_RANGE = "off_range"
     TOOK_WEIGHT = "took_weight"
+    PAIN_HOLD = "pain_hold"
+    READINESS_HOLD = "readiness_hold"
+    AT_FLOOR = "at_floor"
+    NO_HELP = "no_help"
+    REST_MORE = "rest_more"
+    ENOUGH_FOR_TODAY = "enough_for_today"
 
 
 class Flag(StrEnum):
@@ -81,6 +97,7 @@ class SetFact:
 class Session:
     day: date
     sets: tuple[SetFact, ...]
+    imported: bool = False
 
 
 @dataclass(frozen=True)
@@ -111,6 +128,11 @@ class Facts:
     muscle_days: tuple[date, ...] = ()
     # Workouts the user came to after sickness or an injury.
     unwell_days: tuple[date, ...] = ()
+    weight_type: WeightType = WeightType.TOTAL
+    # The exercise hurt and the limit on it is still on.
+    pain: bool = False
+    # The user said they do not feel up to much today.
+    readiness_low: bool = False
 
 
 @dataclass(frozen=True)
@@ -153,3 +175,8 @@ class Suggestion:
     reasons: tuple[Reason, ...]
     flags: tuple[Flag, ...]
     options: tuple[Option, ...] = ()
+    # The code whose text explains the weight.
+    main: Code = Code.FIRST_TIME
+    # What progression would have given, when a limit made it lighter.
+    would_be: Decimal | None = None
+    limit: Code | None = None

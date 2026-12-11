@@ -200,7 +200,7 @@ async def test_card_suggests_the_next_weight_and_keeps_a_journal(
     assert [reason["code"] for reason in suggestion["reasons"]] == ["top_reached"]
     assert await database.fetchval("SELECT count(*) FROM suggestions") == 1
 
-    later = (await client.get(url.replace("2024-11-10", "2024-12-10"), headers=me)).json()
+    later = (await client.get(url.replace("2024-11-10", "2025-03-10"), headers=me)).json()
     assert later["suggestion"]["flags"] == ["after_break"]
     assert later["suggestion"]["weight"] == 20.0
 

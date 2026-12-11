@@ -1,13 +1,19 @@
 """How a logged session is read: which sets count and which weight they were done at."""
 
 from collections import Counter
-from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal
+from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal
 
+from app.engine.config import IMPORT_WARMUP_SHARE
 from app.engine.types import Kind, Scheme, Session, SetFact
 
 
 def round_to_step(weight: Decimal, step: Decimal) -> Decimal:
     return (weight / step).quantize(Decimal(1), rounding=ROUND_HALF_UP) * step
+
+
+def round_up_to_step(weight: Decimal, step: Decimal) -> Decimal:
+    """Towards the heavier side: less help for assisted exercises."""
+    return (weight / step).quantize(Decimal(1), rounding=ROUND_CEILING) * step
 
 
 def bold_weight(sets: list[SetFact], reps: int, left: int, cap: Decimal, step: Decimal) -> Decimal:
@@ -27,7 +33,11 @@ def counted(sets: tuple[SetFact, ...]) -> list[SetFact]:
 
 
 def counted_sets(session: Session) -> list[SetFact]:
-    return counted(session.sets)
+    sets = counted(session.sets)
+    if not session.imported or not sets:
+        return sets
+    light = max(s.weight for s in sets) * IMPORT_WARMUP_SHARE
+    return [s for s in sets if s.weight >= light]
 
 
 def working_weight(session: Session, scheme: Scheme) -> Decimal:

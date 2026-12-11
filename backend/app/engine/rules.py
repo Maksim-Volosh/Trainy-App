@@ -1,5 +1,6 @@
-"""The rule chain: base, reserve, failure, break. Each rule looks at the facts and either
-leaves the draft alone or changes the weight and says why."""
+"""The rules of a suggestion. Each looks at the facts and either leaves the draft alone or
+changes the weight and says why. The base ones say what progression gives; the limits come
+after them and say what keeps the weight from it."""
 
 from dataclasses import dataclass, replace
 from datetime import date
@@ -7,7 +8,12 @@ from decimal import Decimal
 from itertools import pairwise
 
 from app.engine.config import EngineConfig
-from app.engine.sets import judged_sets, reserve_of, round_to_step, working_weight
+from app.engine.sets import (
+    judged_sets,
+    reserve_of,
+    round_up_to_step,
+    working_weight,
+)
 from app.engine.types import (
     BreakReason,
     Code,
@@ -17,6 +23,7 @@ from app.engine.types import (
     Reason,
     Rule,
     Session,
+    WeightType,
 )
 
 
@@ -25,6 +32,8 @@ class Draft:
     weight: Decimal
     reasons: tuple[Reason, ...] = ()
     flags: tuple[Flag, ...] = ()
+    # The weight that was due before the reserve rule held it.
+    due: Decimal | None = None
 
     def explain(self, rule: Rule, code: Code, weight: Decimal, **params: object) -> Draft:
         reason = Reason(rule, code, weight, {key: str(value) for key, value in params.items()})
@@ -49,7 +58,12 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
     if all(s.reps >= high for s in sets):
         # Every set at the top and none weaker than the one before: room for two steps,
         # unless that is more than a small share of the weight.
-        steady = len(sets) > 1 and all(b.reps >= a.reps for a, b in pairwise(sets))
+        # A set with nothing left says the weight is not that easy.
+        steady = (
+            len(sets) > 1
+            and all(b.reps >= a.reps for a, b in pairwise(sets))
+            and all(reserve_of(s) != 0 for s in sets)
+        )
         double = facts.step * 2
         if steady and double <= abs(draft.weight) * config.steady_cap:
             return draft.explain(
@@ -69,19 +83,40 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
     return draft.explain(Rule.DOUBLE_PROGRESSION, Code.ADD_REPS, draft.weight, top=high)
 
 
+def _at_the_limit(session: Session, facts: Facts) -> bool:
+    """Every set done with nothing left, and not past the top of the range."""
+    target = facts.target
+    sets = judged_sets(session, target.scheme)
+    enough = target.reps_high if target.progression == Progression.REPS else target.reps_low
+    return (
+        all(reserve_of(s) == 0 for s in sets)
+        and all(s.reps >= enough for s in sets)
+        and not all(s.reps > target.reps_high for s in sets)
+    )
+
+
 def apply_reserve(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.addons.reserve:
         return draft
-    sets = judged_sets(facts.history[-1], facts.target.scheme)
+    target = facts.target
+    last = facts.history[-1]
+    sets = judged_sets(last, target.scheme)
     # Not every set has to be marked, but the last one has to be.
     if reserve_of(sets[-1]) is None:
         return draft
+    last_weight = working_weight(last, target.scheme)
+    if _at_the_limit(last, facts):
+        previous = facts.history[-2] if len(facts.history) > 1 else None
+        # The limit holds a weight once.
+        if (
+            previous is not None
+            and working_weight(previous, target.scheme) == last_weight
+            and _at_the_limit(previous, facts)
+        ):
+            return draft
+        held = replace(draft, due=draft.weight)
+        return held.explain(Rule.RESERVE, Code.LIMIT_REACHED, last_weight)
     reserves = [value for s in sets if (value := reserve_of(s)) is not None]
-    target = facts.target
-    last_weight = working_weight(facts.history[-1], target.scheme)
-    enough = target.reps_high if target.progression == Progression.REPS else target.reps_low
-    if all(s.reps >= enough for s in sets) and all(v == 0 for v in reserves):
-        return draft.explain(Rule.RESERVE, Code.LIMIT_REACHED, last_weight)
     middle = (target.reps_low + target.reps_high) / 2
     easy = all(v >= config.easy_reps_in_reserve for v in reserves)
     if easy and all(s.reps >= middle for s in sets) and draft.weight == last_weight:
@@ -123,74 +158,138 @@ def _find_break(facts: Facts, config: EngineConfig) -> int | None:
     history = facts.history
     for index in range(len(history) - 1, 0, -1):
         rest = rest_of_muscles(facts.muscle_days, history[index - 1].day, history[index].day)
-        if rest >= config.break_days:
+        if rest >= config.breaks[0].days:
             return index
     return None
 
 
+def _weight_in_range(history: tuple[Session, ...], facts: Facts) -> Decimal | None:
+    """The latest working weight every set of which stayed within the range."""
+    for session in reversed(history):
+        if not _missed(session, facts):
+            return working_weight(session, facts.target.scheme)
+    return None
+
+
+def _way_back(weight: Decimal, before: Decimal, step: Decimal) -> Decimal:
+    """Half of what is left, at least a step."""
+    return min(before, weight + max(step, round_up_to_step((before - weight) / 2, step)))
+
+
 def _apply_return(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
-    """Until the weight from before the break is back, doing all sets is enough to add."""
+    """Back to the weight from before the break while every set gets done."""
     index = _find_break(facts, config)
-    if index is None or len(facts.history) - index > config.return_workouts:
+    if index is None:
         return draft
     scheme = facts.target.scheme
-    before = working_weight(facts.history[index - 1], scheme)
-    if any(working_weight(s, scheme) >= before for s in facts.history[index:]):
+    before = _weight_in_range(facts.history[:index], facts)
+    since = facts.history[index:]
+    if before is None or any(
+        working_weight(s, scheme) >= before or _missed(s, facts) for s in since
+    ):
         return draft
-    last = facts.history[-1]
-    weight = working_weight(last, scheme)
-    if _missed(last, facts) or draft.weight > weight:
-        return draft
-    return draft.explain(
-        Rule.BREAK, Code.RETURNING, min(weight + facts.step, before), before=before
-    )
+    weight = working_weight(since[-1], scheme)
+    back = _way_back(weight, before, facts.step)
+    return draft.explain(Rule.BREAK, Code.RETURNING, back, before=before, step=back - weight)
+
+
+def _warn_injury(draft: Draft) -> Draft:
+    draft = replace(draft, flags=(*draft.flags, Flag.INJURY))
+    return draft.explain(Rule.BREAK, Code.INJURY_WARNING, draft.weight)
+
+
+def _hold_unwell(draft: Draft, facts: Facts, pause: int) -> Draft:
+    """No adding after sickness or with an injury."""
+    weight = min(draft.weight, working_weight(facts.history[-1], facts.target.scheme))
+    if facts.break_reason == BreakReason.SICK:
+        return draft.explain(Rule.BREAK, Code.SHORT_SICK, weight, days=pause)
+    return _warn_injury(draft.explain(Rule.BREAK, Code.SHORT_INJURY, weight, days=pause))
 
 
 def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.addons.breaks:
         return draft
     last = facts.history[-1]
-    pause = rest_of_muscles(facts.muscle_days, last.day, facts.today)
-    unwell = facts.break_reason in (BreakReason.SICK, BreakReason.INJURY)
-    if unwell and config.short_break_days <= pause < config.break_days:
-        weight = min(draft.weight, working_weight(last, facts.target.scheme))
-        if facts.break_reason == BreakReason.SICK:
-            return draft.explain(Rule.BREAK, Code.SHORT_SICK, weight, days=pause)
-        draft = replace(draft, flags=(*draft.flags, Flag.INJURY))
-        draft = draft.explain(Rule.BREAK, Code.SHORT_INJURY, weight, days=pause)
-        return draft.explain(Rule.BREAK, Code.INJURY_WARNING, weight)
-    exercise_days = (facts.today - last.day).days
     last_weight = working_weight(last, facts.target.scheme)
-    if pause < (config.break_days if unwell else config.muscle_break_days):
-        if exercise_days < config.exercise_break_days:
-            return _apply_return(draft, facts, config)
+    pause = rest_of_muscles(facts.muscle_days, last.day, facts.today)
+    reason = facts.break_reason
+    level = max((b for b in config.breaks if pause >= b.days), key=lambda b: b.days, default=None)
+
+    if level is None:
+        if reason == BreakReason.INJURY or (
+            reason == BreakReason.SICK and pause >= config.break_days
+        ):
+            return _hold_unwell(draft, facts, pause)
+        exercise_days = (facts.today - last.day).days
         # The exercise was only rotated out: nothing to reduce, but no reason to add.
+        if exercise_days >= config.exercise_break_days and pause < config.exercise_break_days:
+            if draft.weight <= last_weight:
+                return draft
+            return draft.explain(Rule.BREAK, Code.ROTATION_HOLD, last_weight, days=exercise_days)
+        return _apply_return(draft, facts, config)
+
+    percent = {BreakReason.SICK: level.sick, BreakReason.INJURY: level.injury}.get(
+        reason, level.rest
+    )
+    # Subtracting the size of the weight also means more help for assisted exercises.
+    reduced = min(
+        last_weight,
+        round_up_to_step(last_weight - abs(last_weight) * percent / 100, facts.step),
+    )
+    if reduced == last_weight:
+        # The step is too coarse for the reduction.
+        if reason in (BreakReason.SICK, BreakReason.INJURY):
+            return _hold_unwell(draft, facts, pause)
         if draft.weight <= last_weight:
             return draft
-        return draft.explain(Rule.BREAK, Code.ROTATION_HOLD, last_weight, days=exercise_days)
+        return draft.explain(Rule.BREAK, Code.BREAK_HOLD, last_weight, days=pause)
 
-    level = max((b for b in config.breaks if pause >= b.days), key=lambda b: b.days, default=None)
-    reason = facts.break_reason
-    if level is None:
-        percent = Decimal(0)
-    elif reason == BreakReason.SICK:
-        percent = level.sick
-    elif reason == BreakReason.INJURY:
-        percent = level.injury
-    else:
-        percent = level.rest
-
+    params: dict[str, object] = {
+        "days": pause,
+        "percent": round((last_weight - reduced) * 100 / abs(last_weight)),
+    }
+    before = _weight_in_range(facts.history, facts)
+    if before is not None and before > reduced:
+        weight, workouts = reduced, 0
+        while weight < before:
+            weight, workouts = _way_back(weight, before, facts.step), workouts + 1
+        params |= {"before": before, "n": workouts}
     draft = replace(draft, flags=(*draft.flags, Flag.AFTER_BREAK))
-    # Subtracting the size of the weight also means more help for assisted exercises.
-    reduced = round_to_step(last_weight - abs(last_weight) * percent / 100, facts.step)
-    weight = min(draft.weight, reduced if percent else last_weight)
-    code = Code.BREAK_REDUCE if weight < last_weight else Code.BREAK_HOLD
-    draft = draft.explain(Rule.BREAK, code, weight, days=pause, percent=percent)
-    if reason == BreakReason.INJURY:
-        draft = replace(draft, flags=(*draft.flags, Flag.INJURY))
-        draft = draft.explain(Rule.BREAK, Code.INJURY_WARNING, weight)
+    draft = draft.explain(Rule.BREAK, Code.BREAK_REDUCE, min(draft.weight, reduced), **params)
+    return _warn_injury(draft) if reason == BreakReason.INJURY else draft
+
+
+def apply_pain(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
+    if not facts.pain:
+        return draft
+    weight = min(draft.weight, working_weight(facts.history[-1], facts.target.scheme))
+    return draft.explain(Rule.PAIN, Code.PAIN_HOLD, weight)
+
+
+def apply_readiness(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
+    last_weight = working_weight(facts.history[-1], facts.target.scheme)
+    if not facts.readiness_low or draft.weight <= last_weight:
+        return draft
+    return draft.explain(Rule.READINESS, Code.READINESS_HOLD, last_weight)
+
+
+def apply_bounds(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
+    """The weight stays what its type can mean; a rule never moves it past what was done."""
+    last_weight = working_weight(facts.history[-1], facts.target.scheme)
+    if facts.weight_type == WeightType.ASSISTED:
+        most = max(Decimal(0), last_weight)
+        if draft.weight > most:
+            return draft.explain(Rule.BOUNDS, Code.NO_HELP, most)
+        return draft
+    if last_weight < 0:
+        return draft  # assistance, whatever the type says
+    floor = Decimal(0) if facts.weight_type == WeightType.ADDED else facts.step
+    least = min(floor, last_weight)
+    if draft.weight < least:
+        return draft.explain(Rule.BOUNDS, Code.AT_FLOOR, least)
     return draft
 
 
-# The order is fixed: a new rule is added to the chain without touching the others.
-CHAIN = (apply_double_progression, apply_reserve, apply_failure, apply_break)
+# The order is fixed: a new rule is added to a chain without touching the others.
+BASE = (apply_double_progression, apply_reserve, apply_failure)
+LIMITS = (apply_break, apply_pain, apply_readiness, apply_bounds)

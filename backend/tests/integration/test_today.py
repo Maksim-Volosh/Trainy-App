@@ -103,13 +103,13 @@ async def test_a_long_break_asks_for_its_reason(
 ) -> None:
     auth = headers(make_init_data)
     days, _ = await make_program(client, auth)
-    await do_workout(client, auth, days[0], TODAY - timedelta(days=16))
+    await do_workout(client, auth, days[0], TODAY - timedelta(days=100))
     params = {"today": TODAY.isoformat()}
     rest = (await client.get("/api/today", params=params, headers=auth)).json()
     assert rest["day"]["ask_break_reason"]
-    assert rest["day"]["exercises"][0]["suggestion"]["weight"] == 37.5
+    assert rest["day"]["exercises"][0]["suggestion"]["weight"] == 35
     sick = await client.get("/api/today", params={**params, "break_reason": "sick"}, headers=auth)
-    assert sick.json()["day"]["exercises"][0]["suggestion"]["weight"] == 35
+    assert sick.json()["day"]["exercises"][0]["suggestion"]["weight"] == 32.5
 
 
 async def test_a_stale_exercise_is_not_taken_for_being_away(
@@ -143,7 +143,7 @@ async def test_history_and_the_exercise_card(
 ) -> None:
     auth = headers(make_init_data)
     days, exercise = await make_program(client, auth)
-    for ago in (8, 6, 4, 2):
+    for ago in (28, 21, 14, 7):
         await do_workout(client, auth, days[0], TODAY - timedelta(days=ago))
 
     history = (await client.get("/api/history", headers=auth)).json()

@@ -184,7 +184,8 @@ class WorkoutViewBuilder:
             session = map_performance_to_session(previous) if previous else None
             planned = remaining_sets(decision, session, done, adjustment)
             if not warm and planned:
-                planned = (*warmup_sets(decision.weight, step, done, self._config), *planned)
+                warmups = warmup_sets(decision.weight, step, done, self._config, scheme=plan.scheme)
+                planned = (*warmups, *planned)
         return ExerciseView(
             item=item,
             exercise=exercise,

@@ -3,7 +3,7 @@ from decimal import Decimal
 from enum import StrEnum
 
 from app.engine.config import EngineConfig
-from app.engine.rules import CHAIN, Draft, apply_break, rest_of_muscles
+from app.engine.rules import BASE, LIMITS, Draft, apply_break, rest_of_muscles
 from app.engine.sets import (
     bold_weight,
     counted_sets,
@@ -30,7 +30,13 @@ from app.engine.types import (
     SetFact,
     Suggestion,
     Target,
+    WeightType,
 )
+
+# Said even when the weight would not have changed: the user must know to be careful.
+_CAUTIONS = (Code.SHORT_SICK, Code.SHORT_INJURY, Code.PAIN_HOLD)
+# Limits that do not make the weight lighter than progression would.
+_NOT_HOLDS = (Code.RETURNING, Code.NO_HELP)
 
 
 class Outcome(StrEnum):
@@ -66,12 +72,11 @@ def is_familiar(weight: Decimal, facts: Facts, config: EngineConfig) -> bool:
     for session in reversed(facts.history):
         if (facts.today - session.day).days > config.familiar_days:
             break
-        if any(
-            s.weight >= weight and s.reps >= facts.target.reps_low for s in counted_sets(session)
-        ):
+        done = [s for s in counted_sets(session) if s.weight >= weight]
+        if done and all(s.reps >= facts.target.reps_low for s in done):
             rest = rest_of_muscles(facts.muscle_days, session.day, facts.today)
             unwell = any(session.day < day <= facts.today for day in facts.unwell_days)
-            return rest < config.muscle_break_days and not unwell
+            return rest < config.breaks[0].days and not unwell
     return False
 
 
@@ -88,6 +93,9 @@ def with_taken_weight(suggestion: Suggestion, done: tuple[SetFact, ...]) -> Sugg
                 reps_high=option.reps_high,
                 reasons=(*suggestion.reasons, taken),
                 options=(),
+                main=Code.TOOK_WEIGHT,
+                would_be=None,
+                limit=None,
             )
     return suggestion
 
@@ -102,15 +110,15 @@ def _choose(
     target = facts.target
     last = facts.history[-1]
     last_weight = working_weight(last, target.scheme)
-    held = Flag.AFTER_BREAK in draft.flags or Flag.INJURY in draft.flags
-    if held or draft.weight <= last_weight:
+    if draft.weight <= last_weight:
         return draft, target.reps_high, ()
     sets = judged_sets(last, target.scheme)
 
-    top = target.reps_high + config.big_step_extra_reps
+    top = target.reps_high
+    if target.progression == Progression.REPS:
+        top += config.big_step_extra_reps
     if (
-        target.progression == Progression.REPS
-        and is_big_step(facts.step, last_weight, config)
+        is_big_step(facts.step, last_weight, config)
         and not all(s.reps >= top for s in sets)
         and not is_familiar(draft.weight, facts, config)
     ):
@@ -199,7 +207,7 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
     off = _find_off_range(facts)
     judged = facts if off is None else _as_last(facts, off.usual)
     draft = Draft(weight=working_weight(judged.history[-1], target.scheme))
-    for rule in CHAIN:
+    for rule in BASE:
         draft = rule(draft, judged, config)
     draft, reps_high, options = _choose(draft, judged, config)
     if off is not None:
@@ -211,8 +219,34 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
             reps=off.heavy.reps,
             usual=off.usual[0].weight,
         )
+
+    base = draft
+    main = base_main = base.reasons[-1].code
+    for rule in LIMITS:
+        after = rule(draft, judged, config)
+        added = [r for r in after.reasons[len(draft.reasons) :] if r.code != Code.INJURY_WARNING]
+        if added and (after.weight != draft.weight or added[-1].code in _CAUTIONS):
+            main = added[-1].code
+        draft = after
+
+    limit, due = None, None
+    if main != base_main:
+        # A limit took over: the choices progression offered are gone.
+        options, reps_high = (), target.reps_high
+        if main not in _NOT_HOLDS:
+            limit, due = main, base.weight
+    else:
+        if draft.flags:
+            options, reps_high = (), target.reps_high
+        if main == Code.LIMIT_REACHED:
+            limit, due = main, base.due
+
+    if off is not None:
+        # Already reduced for a break, so a limit does not take the choice away.
         strength = _by_strength(off, facts, config)
-        options = (Option(Choice.STRENGTH, strength),) if strength > draft.weight else ()
+        careful = main in _CAUTIONS or Flag.INJURY in draft.flags
+        offered = strength > draft.weight and not careful
+        options = (Option(Choice.STRENGTH, strength),) if offered else ()
 
     lead_ins: tuple[LeadIn, ...] = ()
     if target.scheme == Scheme.PYRAMID and draft.weight > 0:
@@ -232,26 +266,61 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
         reasons=draft.reasons,
         flags=draft.flags,
         options=options,
+        main=main,
+        would_be=due if due is not None and due > draft.weight else None,
+        limit=limit,
     )
 
 
-def adjust_during_workout(
-    done: SetFact, target: Target, step: Decimal, config: EngineConfig
-) -> Reason | None:
-    """Rule 7: the failure rule applied to a single set.
+def _sharp_drop(done: SetFact, first: SetFact, rested: int, config: EngineConfig) -> Reason | None:
+    """Far fewer repetitions than the first set at this weight managed."""
+    if done.weight != first.weight:
+        return None
+    short = rested < config.drop_rest_seconds
+    share = config.drop_share if short else config.severe_drop_share
+    if done.reps > first.reps * share:
+        return None
+    params = {"first": str(first.reps), "reps": str(done.reps)}
+    if short:
+        params["extra"] = str(config.rest_more_seconds)
+    code = Code.REST_MORE if short else Code.ENOUGH_FOR_TODAY
+    return Reason(Rule.ADJUST, code, done.weight, params)
 
-    TOO_HEAVY means the next sets get the new weight; OFFER_MORE is only a proposal.
+
+def adjust_during_workout(
+    done: SetFact,
+    target: Target,
+    step: Decimal,
+    config: EngineConfig,
+    *,
+    weight_type: WeightType = WeightType.TOTAL,
+    first: SetFact | None = None,
+    rested: int | None = None,
+) -> Reason | None:
+    """The failure rule applied to a single set.
+
+    first is the first working set when done is a later one, rested the seconds before it.
+    TOO_HEAVY means the next sets get the new weight; the rest is only a proposal.
     """
+    if first is not None and rested is not None:
+        dropped = _sharp_drop(done, first, rested, config)
+        if dropped is not None:
+            return dropped
     reserve = reserve_of(done)
     missed = done.reps < target.reps_low
-    gave_out = done.kind == Kind.FAILURE and done.reps < target.reps_high
+    # Nothing left near the bottom: the next set would fall short.
+    gave_out = reserve == 0 and done.reps <= target.reps_low + 1
     if missed or gave_out:
-        return Reason(
-            Rule.ADJUST,
-            Code.TOO_HEAVY,
-            done.weight - step,
-            {"low": str(target.reps_low), "high": str(target.reps_high)},
-        )
+        params = {"low": str(target.reps_low), "high": str(target.reps_high)}
+        lighter = done.weight - step
+        if weight_type != WeightType.ASSISTED and done.weight >= 0:
+            floor = Decimal(0) if weight_type == WeightType.ADDED else step
+            if done.weight <= floor:
+                return Reason(Rule.BOUNDS, Code.AT_FLOOR, done.weight, params)
+            lighter = max(lighter, floor)
+        return Reason(Rule.ADJUST, Code.TOO_HEAVY, lighter, params)
+    if weight_type == WeightType.ASSISTED and done.weight + step > 0:
+        return None
     # The nearer to the bottom of the range, the more has to be left in reserve.
     easy = reserve is not None and (
         (done.reps >= target.reps_high and reserve >= config.easy_reps_in_reserve)

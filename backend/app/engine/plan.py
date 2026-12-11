@@ -16,13 +16,24 @@ class PlannedSet:
 
 
 def warmup_sets(
-    weight: Decimal | None, step: Decimal, done: tuple[SetFact, ...], config: EngineConfig
+    weight: Decimal | None,
+    step: Decimal,
+    done: tuple[SetFact, ...],
+    config: EngineConfig,
+    *,
+    scheme: Scheme = Scheme.STRAIGHT,
 ) -> tuple[PlannedSet, ...]:
     """Light sets before the first working one, as shares of the working weight.
 
     Only worth it with a real weight; the caller decides whether the muscles are warm.
+    The lead-ins of a pyramid are its warm-up already.
     """
-    if weight is None or weight < config.warmup_min_weight or counted(done):
+    if (
+        scheme == Scheme.PYRAMID
+        or weight is None
+        or weight < config.warmup_min_weight
+        or counted(done)
+    ):
         return ()
     plan: list[PlannedSet] = []
     for share, reps in config.warmups:

@@ -84,7 +84,7 @@ async def test_a_workout_from_start_to_finish(
     assert item["suggestion"]["weight"] is None
     assert [row["weight"] for row in item["planned"]] == [None, None, None]
 
-    body = new_set(40, 10, type="failure")
+    body = new_set(40, 9, type="failure")
     first = (await client.post(sets_url, json=body, headers=auth)).json()
     done = first["exercises"][0]["sets"]
     assert done[0]["reps_in_reserve"] == 0

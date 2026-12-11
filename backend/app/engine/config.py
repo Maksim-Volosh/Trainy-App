@@ -1,7 +1,10 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "10"
+ENGINE_VERSION = "11"
+# In an imported workout a set lighter than this share of the heaviest one of the exercise
+# that day was a warm-up: FitNotes does not mark them.
+IMPORT_WARMUP_SHARE = Decimal("0.6")
 
 
 @dataclass(frozen=True)
@@ -29,23 +32,19 @@ class EngineConfig:
     # repetitions; none below this working weight.
     warmups: tuple[tuple[Decimal, int], ...] = ((Decimal("0.5"), 8), (Decimal("0.75"), 4))
     warmup_min_weight: Decimal = Decimal(20)
-    # Below this a pause changes nothing, even after sickness or an injury.
+    # After sickness, from this long a pause means not adding weight.
     break_days: int = 7
-    # A pause of the muscles for rest or being busy counts from this long: a workout
-    # moved by a few days is an ordinary week.
-    muscle_break_days: int = 10
     # An exercise left out this long, while its muscles worked, is not progressed.
     exercise_break_days: int = 14
-    # From this long a pause, sickness or an injury already means not adding weight.
+    # From this long away the user is asked why.
     short_break_days: int = 4
+    # The first step is also what counts as a break of the muscles.
     breaks: tuple[BreakStep, ...] = (
-        BreakStep(7, Decimal(0), Decimal(5), Decimal(10)),
-        BreakStep(14, Decimal(5), Decimal(10), Decimal(15)),
-        BreakStep(21, Decimal(10), Decimal(15), Decimal(20)),
-        BreakStep(36, Decimal(20), Decimal(25), Decimal(30)),
+        BreakStep(21, Decimal(5), Decimal(10), Decimal(10)),
+        BreakStep(42, Decimal(10), Decimal(15), Decimal(15)),
+        BreakStep(90, Decimal(15), Decimal(20), Decimal(20)),
+        BreakStep(180, Decimal(25), Decimal(30), Decimal(30)),
     )
-    # How many workouts after a break may still add weight on the way back.
-    return_workouts: int = 6
     # "Clearly easier than usual": reps above the range with at least this many left.
     overachieve_reserve: int = 2
     # During a workout, this many reps above the range is a reason to offer more weight.
@@ -66,11 +65,21 @@ class EngineConfig:
     familiar_days: int = 42
     # Records by estimated maximum (Epley) count only sets up to this many reps.
     estimate_max_reps: int = 12
-    # A plateau: this many workouts without a break, no heavier weight and the
-    # estimated maximum grown by less than this share.
+    # A plateau: this many workouts without a break, spanning at least these days, with
+    # the estimated maximum grown by less than this share and no more reps at any weight.
     plateau_workouts: int = 5
+    plateau_days: int = 21
     plateau_growth: Decimal = Decimal("0.02")
     # Blue records count from the first workout after a pause of the muscles this long.
     record_break_days: int = 14
     # The progress status starts again only after a break this long.
     status_break_days: int = 21
+    # During a workout: a set at the first working weight with this share of its reps or
+    # less asks for a longer rest, if the rest was shorter than the limit; with the lower
+    # share after a long rest, the exercise is enough for today.
+    drop_share: Decimal = Decimal("0.7")
+    severe_drop_share: Decimal = Decimal("0.6")
+    drop_rest_seconds: int = 150
+    rest_more_seconds: int = 60
+    # The time of a set itself, taken off the time between two records to get the rest.
+    set_seconds: int = 45

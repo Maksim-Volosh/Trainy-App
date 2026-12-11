@@ -183,27 +183,30 @@ def test_scheme_detection(sets: list[SetFact], scheme: Scheme) -> None:
 
 
 def test_sixteen_days_of_vacation() -> None:
-    suggestion = run(session(16, *[work("60", 10)] * 3))
+    suggestion = run(session(25, *[work("60", 10)] * 3))
 
     assert suggestion.weight == Decimal("57.5")
     assert codes(suggestion)[-1] == Code.BREAK_REDUCE
-    assert suggestion.reasons[-1].params == {"days": "16", "percent": "5"}
+    # 5 % rounded up to the step is 4 % in fact: the text says what was taken off.
+    assert suggestion.reasons[-1].params == {"days": "25", "percent": "4", "before": "60", "n": "1"}
 
 
 @pytest.mark.parametrize(
     ("days", "reason", "weight"),
     [
-        (3, BreakReason.INJURY, "102.5"),
-        (6, BreakReason.INJURY, "100"),  # sickness or injury: no adding from 4 days
-        (7, BreakReason.REST, "102.5"),
-        (10, BreakReason.REST, "100"),
-        (7, BreakReason.SICK, "95"),
-        (7, BreakReason.INJURY, "90"),
-        (14, BreakReason.BUSY, "95"),
-        (21, BreakReason.SICK, "85"),
-        (35, BreakReason.REST, "90"),
-        (36, BreakReason.REST, "80"),
-        (36, BreakReason.INJURY, "70"),
+        (3, BreakReason.INJURY, "100"),  # no adding with an injury, however short the pause
+        (6, BreakReason.SICK, "102.5"),
+        (20, BreakReason.REST, "102.5"),
+        (7, BreakReason.SICK, "100"),
+        (20, BreakReason.INJURY, "100"),
+        (21, BreakReason.REST, "95"),
+        (21, BreakReason.BUSY, "95"),
+        (21, BreakReason.SICK, "90"),
+        (42, BreakReason.REST, "90"),
+        (42, BreakReason.INJURY, "85"),
+        (90, BreakReason.REST, "85"),
+        (180, BreakReason.REST, "75"),
+        (180, BreakReason.SICK, "70"),
     ],
 )
 def test_break_table(days: int, reason: BreakReason, weight: str) -> None:
@@ -229,7 +232,7 @@ def test_break_after_a_miss_never_raises_the_weight() -> None:
 
 
 def test_assisted_break_means_more_help() -> None:
-    suggestion = run(session(40, *[work("-30", 10)] * 3), step=Decimal(5))
+    suggestion = run(session(200, *[work("-30", 10)] * 3), step=Decimal(5))
 
     assert suggestion.weight == Decimal(-35)
 
@@ -308,14 +311,19 @@ def test_rotating_an_exercise_out_is_not_a_break() -> None:
 
 
 def test_reduction_follows_the_rest_of_the_muscles() -> None:
-    last = session(40, *[work("100", 10)] * 3)
-    # Trained until 16 days ago, then nothing.
-    muscle_days = tuple(TODAY - timedelta(days=d) for d in (36, 31, 25, 20, 16))
+    last = session(60, *[work("100", 10)] * 3)
+    # Trained until 25 days ago, then nothing.
+    muscle_days = tuple(TODAY - timedelta(days=d) for d in (55, 45, 35, 30, 25))
 
     suggestion = suggest(Facts((last,), STRAIGHT, STEP, TODAY, muscle_days=muscle_days), CONFIG)
 
     assert suggestion.weight == Decimal(95)
-    assert suggestion.reasons[-1].params == {"days": "16", "percent": "5"}
+    assert suggestion.reasons[-1].params == {
+        "days": "25",
+        "percent": "5",
+        "before": "100",
+        "n": "2",
+    }
 
 
 def test_rotation_does_not_start_the_return_after_a_break() -> None:
@@ -353,7 +361,7 @@ def test_every_workout_adds_once_all_sets_are_done() -> None:
     [
         (5, BreakReason.REST, "52.5", Code.TOP_REACHED),
         (5, BreakReason.BUSY, "52.5", Code.TOP_REACHED),
-        (5, BreakReason.SICK, "50", Code.SHORT_SICK),
+        (10, BreakReason.SICK, "50", Code.SHORT_SICK),
         (5, BreakReason.INJURY, "50", Code.INJURY_WARNING),
         (3, BreakReason.SICK, "52.5", Code.TOP_REACHED),
     ],
@@ -447,8 +455,9 @@ def after_pause(
     [
         (7, (), "62.5"),  # once a week is an ordinary week
         (9, (), "62.5"),  # a workout moved by a day or two
-        (10, (), "60"),
-        (14, (), "57.5"),
+        (10, (), "62.5"),
+        (20, (), "62.5"),  # up to three weeks off changes nothing
+        (21, (), "57.5"),
         (7, (3,), "62.5"),  # chest on Wednesday, bench on Monday only
         (13, (3, 8), "62.5"),
         (14, (3, 10), "60"),  # a missed turn of the exercise: no reason to add or reduce
@@ -462,7 +471,9 @@ def test_pauses_of_the_exercise_and_of_the_muscle(
 
 
 def test_sickness_still_counts_from_a_week() -> None:
-    assert after_pause(7, reason=BreakReason.SICK).weight == Decimal("57.5")
+    suggestion = after_pause(7, reason=BreakReason.SICK)
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(60), Code.SHORT_SICK)
 
 
 def test_a_set_far_heavier_than_usual_is_left_out() -> None:
@@ -497,9 +508,9 @@ def test_more_by_strength_than_the_usual_weight_is_a_choice() -> None:
 
 
 def test_both_weights_are_reduced_after_a_break() -> None:
-    suggestion = run(session(16, work("100", 10), work("140", 3)), step=Decimal(5))
+    suggestion = run(session(25, work("100", 10), work("140", 3)), step=Decimal(5))
 
-    # 5 % off both: 100 and 115, to the nearest step.
+    # 5 % off both, 100 and 115, rounded up to the step.
     assert suggestion.weight == Decimal(95)
     assert options(suggestion) == [(Choice.STRENGTH, Decimal(110))]
 
@@ -557,7 +568,6 @@ def test_a_weight_lifted_lately_is_no_big_step() -> None:
     "suggestion",
     [
         after_going_lighter(heavy_days=49),  # more than six weeks ago
-        after_going_lighter(muscle_gap=True),  # the muscles rested in between
         after_going_lighter(unwell=(10,)),  # sick or injured since
         after_going_lighter(reason=BreakReason.SICK),
     ],
@@ -565,6 +575,13 @@ def test_a_weight_lifted_lately_is_no_big_step() -> None:
 def test_an_old_weight_is_a_big_step_again(suggestion: Suggestion) -> None:
     assert (suggestion.weight, suggestion.reps_high) == (Decimal(20), 15)
     assert suggestion.options == (Option(Choice.WEIGHT, Decimal(25), 12),)
+
+
+def test_after_a_break_of_the_muscles_the_old_weight_comes_back() -> None:
+    suggestion = after_going_lighter(heavy_days=28, muscle_gap=True)
+
+    assert (suggestion.weight, suggestion.reps_high) == (Decimal(25), 12)
+    assert (suggestion.main, suggestion.options) == (Code.RETURNING, ())
 
 
 def test_illness_before_the_heavy_workout_does_not_count() -> None:

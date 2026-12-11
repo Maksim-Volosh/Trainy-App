@@ -5,7 +5,7 @@ until the all-time best is matched again; only the latest blue stays, on the bes
 """
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from enum import StrEnum
 
@@ -72,6 +72,36 @@ class _Best:
         return self.weight >= other.weight and self.reps[self.weight] >= other.reps[other.weight]
 
 
+def _one_gold_of_a_kind(
+    session: Session, marks: list[Record | None], config: EngineConfig
+) -> list[Record | None]:
+    """The records of a workout are measured against the ones before it, so several sets
+    may beat the same one: the cup of each kind stays on the best of them, the first of
+    equal ones."""
+    best: dict[RecordKind, int] = {}
+
+    def value(kind: RecordKind, index: int) -> tuple[Decimal, int]:
+        fact = session.sets[index]
+        if kind == RecordKind.ESTIMATE:
+            return estimate_max(fact, config) or Decimal(0), 0
+        return fact.weight, fact.reps
+
+    for index, record in enumerate(marks):
+        if record is None or record.color != RecordColor.GOLD:
+            continue
+        for kind in record.kinds:
+            if kind not in best or value(kind, index) > value(kind, best[kind]):
+                best[kind] = index
+    result: list[Record | None] = []
+    for index, record in enumerate(marks):
+        if record is not None and record.color == RecordColor.GOLD:
+            kinds = tuple(k for k in record.kinds if best[k] == index)
+            keep = kinds or record.form_returned
+            record = replace(record, kinds=kinds) if keep else None
+        result.append(record)
+    return result
+
+
 def find_records(
     history: tuple[Session, ...],
     after_break: Callable[[int], bool],
@@ -123,5 +153,5 @@ def find_records(
             marks.append(record)
         for fact in counted:
             all_time.add(fact)
-        result.append(marks)
+        result.append(_one_gold_of_a_kind(session, marks, config))
     return result

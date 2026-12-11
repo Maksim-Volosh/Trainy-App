@@ -106,13 +106,13 @@ def performance(day: int, *facts: SetFact) -> Performance:
 
 
 def test_progress_statuses() -> None:
-    same = tuple(session(i, fact("20", 10)) for i in range(5))
+    same = tuple(session(7 * i, fact("20", 10)) for i in range(5))
     assert judge_progress(same, CONFIG).status == Status.PLATEAU
     assert judge_progress(same[:3], CONFIG).status == Status.HOLDING
     assert judge_progress(same[:1], CONFIG).status == Status.LOW_DATA
-    heavier = (*same[:4], session(9, fact("22.5", 8)))
+    heavier = (*same[:4], session(35, fact("22.5", 8)))
     assert judge_progress(heavier, CONFIG).status == Status.GROWING
-    more_reps = (*same[:4], session(9, fact("20", 11)))
+    more_reps = (*same[:4], session(35, fact("20", 11)))
     assert judge_progress(more_reps, CONFIG).status == Status.GROWING
 
 
