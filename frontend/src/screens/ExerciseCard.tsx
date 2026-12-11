@@ -187,17 +187,14 @@ export function HistoryEntry({ entry }: { entry: History }) {
   );
 }
 
-/** The card shows the latest workout; all of them are one tap away. */
-function Recent({ history, onAll }: { history: History[]; onAll: () => void }) {
+/** The card shows the latest workout; the button for all of them is at the top. */
+function Recent({ history }: { history: History[] }) {
   return (
     <>
       <h2 className="label">{t('card.history')}</h2>
       <div className="card">
         <HistoryEntry entry={history[0]} />
       </div>
-      <button type="button" className="secondary" onClick={onAll}>
-        {t('card.allHistory', { count: `${history.length}` })}
-      </button>
     </>
   );
 }
@@ -234,6 +231,11 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory }: Prop
           .filter(Boolean)
           .join(' · ')}
       </p>
+      {exercise.history.length > 0 && (
+        <button type="button" className="secondary" onClick={onHistory}>
+          {t('card.allHistory', { count: `${exercise.history.length}` })}
+        </button>
+      )}
       <section className="card">
         <h2>{t('card.technique')}</h2>
         {exercise.images.length > 0 && (
@@ -264,7 +266,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory }: Prop
       </section>
       <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
       {exercise.history.length > 0 && <Progress exercise={exercise} onChanged={reload} />}
-      {exercise.history.length > 0 && <Recent history={exercise.history} onAll={onHistory} />}
+      {exercise.history.length > 0 && <Recent history={exercise.history} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
       {exercise.is_custom && (
         <>

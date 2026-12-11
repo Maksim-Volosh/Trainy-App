@@ -53,6 +53,7 @@ export interface ExerciseActions {
   superset: (withNext: boolean) => void;
   reload: () => void;
   open: () => void;
+  history: () => void;
 }
 
 interface Props {
@@ -586,6 +587,14 @@ export function ExerciseBlock(props: Props) {
         <h2>{item.name}</h2>
         {item.replaced_name && <small>{t('workout.replaced', { name: item.replaced_name })}</small>}
       </header>
+      <div className="exercise-links">
+        <button type="button" className="secondary" onClick={actions.open}>
+          {t('workout.about')}
+        </button>
+        <button type="button" className="secondary" onClick={actions.history}>
+          {t('workout.history')}
+        </button>
+      </div>
 
       {active && item.pain && (
         <p className="exercise-note pain">{painText(item.pain.area, item.pain_today)}</p>
@@ -809,16 +818,6 @@ export function ExerciseBlock(props: Props) {
           )}
           <button type="button" className="choice" onClick={() => setSheet('step')}>
             <strong>{t('workout.step', { step: formatNumber(item.step) })}</strong>
-          </button>
-          <button
-            type="button"
-            className="choice"
-            onClick={() => {
-              setSheet(null);
-              actions.open();
-            }}
-          >
-            <strong>{t('workout.about')}</strong>
           </button>
           <hr />
           <button

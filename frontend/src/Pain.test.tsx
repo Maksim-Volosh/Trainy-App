@@ -41,6 +41,7 @@ function renderWorkout() {
       version={0}
       onPick={() => undefined}
       onOpenExercise={() => undefined}
+      onOpenHistory={() => undefined}
       onFinished={() => undefined}
       onDeleted={() => undefined}
     />,

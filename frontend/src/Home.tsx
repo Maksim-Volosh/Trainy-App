@@ -201,6 +201,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             version={version}
             onPick={pick}
             onOpenExercise={openExercise}
+            onOpenHistory={openHistory}
             onFinished={finished}
             onDeleted={deleted}
           />

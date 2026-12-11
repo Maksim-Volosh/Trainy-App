@@ -1800,6 +1800,13 @@ button.choice.primary {
   font-weight: 400;
 }
 
+/* Where the exercise and its history open, right under its name. */
+.exercise-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
 /* A recorded workout: one set to a line, the cup beside the set it was won with. */
 .done-sets {
   margin: 0;

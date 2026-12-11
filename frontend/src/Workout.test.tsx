@@ -12,6 +12,8 @@ const requests: { method: string; url: string; body: Record<string, unknown> }[]
 let workout: Workout;
 let coach: object;
 let experience: string | null;
+const onOpenExercise = vi.fn();
+const onOpenHistory = vi.fn();
 
 beforeEach(() => {
   requests.length = 0;
@@ -47,7 +49,8 @@ function renderScreen() {
       id={11}
       version={0}
       onPick={() => undefined}
-      onOpenExercise={() => undefined}
+      onOpenExercise={onOpenExercise}
+      onOpenHistory={onOpenHistory}
       onFinished={() => undefined}
       onDeleted={() => undefined}
     />,
@@ -469,6 +472,15 @@ test('a workout without a single set is not finished quietly', async () => {
   fireEvent.click(screen.getByText('Удалить'));
 
   await vi.waitFor(() => expect(requests.some((r) => r.url.endsWith('/finish'))).toBe(true));
+});
+
+test('the technique and the history open from under the exercise name', async () => {
+  await renderScreen();
+  fireEvent.click(screen.getAllByRole('button', { name: 'Техника' })[0]);
+  fireEvent.click(screen.getAllByRole('button', { name: 'История' })[0]);
+
+  expect(onOpenExercise).toHaveBeenCalledWith(workout.exercises[0].exercise_id);
+  expect(onOpenHistory).toHaveBeenCalledWith(workout.exercises[0].exercise_id);
 });
 
 test('hides the question about the reserve from a beginner', async () => {
