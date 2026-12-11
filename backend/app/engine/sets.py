@@ -9,6 +9,8 @@ from app.engine.types import Kind, Scheme, Session, SetFact
 # Steps finer than the library one, down to the smallest plate; and how far back to look.
 _FINER_STEPS = (Decimal("2.5"), Decimal("1.25"))
 _STEP_WORKOUTS = 10
+# A weight with this many sets in the range, in one workout, is the user's own.
+_OWN_SETS = 2
 
 
 def round_to_step(weight: Decimal, step: Decimal) -> Decimal:
@@ -55,6 +57,11 @@ def working_weight(session: Session, scheme: Scheme, reps_low: int) -> Decimal:
     if scheme == Scheme.PYRAMID:
         return max(weights)
     in_range = [s.weight for s in counted_sets(session) if s.reps >= reps_low]
+    # One set with a weight is a peak, not the weight the user works with.
+    counts = Counter(in_range)
+    own = [weight for weight, count in counts.items() if count >= _OWN_SETS]
+    if own:
+        return max(own)
     if in_range:
         return max(in_range)
     counts = Counter(weights)

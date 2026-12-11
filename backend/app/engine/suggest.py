@@ -38,7 +38,7 @@ _UNWELL = (BreakReason.SICK, BreakReason.INJURY)
 # Said even when the weight would not have changed: the user must know to be careful.
 _CAUTIONS = (Code.SHORT_SICK, Code.SHORT_INJURY, Code.PAIN_HOLD)
 # So is a pause from which the user usually comes back without losses.
-_ALWAYS_SAID = (*_CAUTIONS, Code.BREAK_REDUCE_PERSONAL)
+_ALWAYS_SAID = (*_CAUTIONS, Code.BREAK_REDUCE_PERSONAL, Code.LONG_GAP_HOLD, Code.LONG_GAP_EASE)
 # Limits that do not make the weight lighter than progression would.
 _NOT_HOLDS = (Code.RETURNING, Code.NO_HELP)
 

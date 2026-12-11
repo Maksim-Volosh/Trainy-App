@@ -683,3 +683,50 @@ def test_one_set_with_a_weight_does_not_prove_it() -> None:
     made = suggest(Facts(history, STRAIGHT, STEP, date(2026, 12, 11)), CONFIG)
 
     assert made.weight == Decimal(60)
+
+
+# The exercise left out for long while its muscles worked on.
+GAP_SETS = (work("80", 14), work("100", 12), work("90", 14), work("90", 15))
+
+
+def after_gap(days: int, *sets: SetFact, step: str = "5") -> Suggestion:
+    muscles = tuple(TODAY - timedelta(days=d) for d in reversed(range(3, days, 7)))
+    last = session(days, *sets)
+    facts = Facts((last,), STRAIGHT, Decimal(step), TODAY, muscle_days=muscles)
+    return suggest(facts, CONFIG)
+
+
+def test_one_set_is_a_peak_not_the_working_weight() -> None:
+    # 90 had two sets in the range, 100 only one.
+    made = after_gap(10, *GAP_SETS)
+
+    assert made.weight == Decimal(95)
+    assert codes(made)[-1] == Code.TOP_REACHED
+
+
+def test_a_pause_of_the_exercise_keeps_the_usual_weight() -> None:
+    made = after_gap(100, *GAP_SETS)
+
+    assert (made.weight, made.main) == (Decimal(90), Code.LONG_GAP_HOLD)
+    planned = remaining_sets(made, None, (), None)
+    assert [(p.weight, p.reps) for p in planned] == [(Decimal(90), 12)] * 3
+
+
+def test_half_a_year_far_above_the_top_takes_one_step_off_the_usual_weight() -> None:
+    made = after_gap(189, *GAP_SETS)
+
+    assert (made.weight, made.main) == (Decimal(85), Code.LONG_GAP_EASE)
+    assert Flag.AFTER_BREAK in made.flags
+
+
+def test_half_a_year_with_sets_near_the_top_takes_two_steps_off() -> None:
+    made = after_gap(189, work("100", 12), work("90", 11), work("90", 12), work("90", 12))
+
+    assert (made.weight, made.main) == (Decimal(80), Code.LONG_GAP_EASE)
+
+
+def test_a_long_pause_of_the_muscles_is_still_the_break_table() -> None:
+    last = session(189, *GAP_SETS)
+    made = suggest(Facts((last,), STRAIGHT, Decimal(5), TODAY), CONFIG)
+
+    assert made.main == Code.BREAK_REDUCE

@@ -26,6 +26,8 @@ const CODES: Record<Reason['code'], true> = {
   missed_once: true,
   missed_twice: true,
   rotation_hold: true,
+  long_gap_hold: true,
+  long_gap_ease: true,
   break_hold: true,
   break_reduce: true,
   break_reduce_personal: true,

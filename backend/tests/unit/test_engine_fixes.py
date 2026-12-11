@@ -367,8 +367,14 @@ def pairs(*done: tuple[str, int]) -> tuple[SetFact, ...]:
     return tuple(work(weight, reps) for weight, reps in done)
 
 
-def test_r2_the_working_weight_is_the_heaviest_one_within_the_range() -> None:
+def test_r2_the_working_weight_is_the_heaviest_one_with_two_sets_in_the_range() -> None:
     suggestion = run(weekly(pairs(("10", 10), ("10", 12), ("15", 10))))
+
+    assert suggestion.weight == Decimal(10)
+
+
+def test_r2_one_set_is_the_working_weight_when_no_weight_had_two() -> None:
+    suggestion = run(weekly(pairs(("10", 10), ("12.5", 10), ("15", 10))))
 
     assert suggestion.weight == Decimal(15)
 

@@ -181,8 +181,9 @@ def test_past_pauses_say_nothing_about_a_pause_of_three_months(ago: int, weight:
 @pytest.mark.parametrize(
     ("last", "muscle_days", "weight", "main"),
     [
-        # A summer pause the muscles have long worked off: only the exercise was rotated out.
-        (189, (101, 94, 80, 66, 52, 45, 38, 31, 24, 17, 10, 3), "60", Code.ROTATION_HOLD),
+        # A summer pause the muscles have long worked off: only the exercise was left out, for
+        # half a year; sets that were not far above the top give two steps less.
+        (189, (101, 94, 80, 66, 52, 45, 38, 31, 24, 17, 10, 3), "55", Code.LONG_GAP_EASE),
         # A long pause right before today.
         (189, (), "45", Code.BREAK_REDUCE),
         # A long pause that ended lately, with other exercises since.

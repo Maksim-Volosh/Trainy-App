@@ -285,6 +285,33 @@ def _reduced(weight: Decimal, percent: Decimal, step: Decimal) -> Decimal:
     return min(weight, round_up_to_step(weight - abs(weight) * percent / 100, step))
 
 
+def _after_long_gap(draft: Draft, facts: Facts, config: EngineConfig, days: int) -> Draft:
+    """Long since this exercise, though the muscles worked: the habit has faded a little.
+
+    No more than the usual weight; after half a year a step under it, two when the sets
+    with it were not far above the top of the range.
+    """
+    last = facts.history[-1]
+    usual = working_weight(last, facts.target.scheme, facts.target.reps_low)
+    step = facts.step
+    code = Code.LONG_GAP_HOLD
+    weight = usual
+    if days >= config.gap_ease_days:
+        code = Code.LONG_GAP_EASE
+        weakest = min(s.reps for s in counted_sets(last) if s.weight == usual)
+        steps = 1 if weakest >= facts.target.reps_high + config.offer_extra_reps else 2
+        weight = usual - step * steps
+        if facts.weight_type != WeightType.ASSISTED and usual > 0:
+            floor = Decimal(0) if facts.weight_type == WeightType.ADDED else step
+            weight = max(weight, floor)
+    if draft.weight < weight:
+        return draft  # another rule already goes lower
+    last_weight = working_weight(last, facts.target.scheme, facts.target.reps_low)
+    if weight < last_weight:
+        draft = replace(draft, flags=(*draft.flags, Flag.AFTER_BREAK))
+    return draft.explain(Rule.BREAK, code, weight, days=days, weeks=days // 7, usual=usual)
+
+
 def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.addons.breaks:
         return draft
@@ -300,6 +327,8 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         ):
             return _hold_unwell(draft, facts, pause)
         exercise_days = (facts.today - last.day).days
+        if exercise_days >= config.gap_hold_days:
+            return _after_long_gap(draft, facts, config, exercise_days)
         # The exercise was only rotated out: nothing to reduce, but no reason to add.
         if exercise_days >= config.exercise_break_days and pause < config.exercise_break_days:
             if draft.weight <= last_weight:

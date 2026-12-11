@@ -66,6 +66,8 @@ class Code(StrEnum):
     MISSED_ONCE = "missed_once"
     MISSED_TWICE = "missed_twice"
     ROTATION_HOLD = "rotation_hold"
+    LONG_GAP_HOLD = "long_gap_hold"  # long since this exercise, muscles worked: usual weight
+    LONG_GAP_EASE = "long_gap_ease"  # very long since it: a step or two under the usual weight
     BREAK_HOLD = "break_hold"
     BREAK_REDUCE = "break_reduce"
     BREAK_REDUCE_PERSONAL = "break_reduce_personal"

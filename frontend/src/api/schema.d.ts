@@ -852,6 +852,8 @@ export interface components {
       | 'missed_once'
       | 'missed_twice'
       | 'rotation_hold'
+      | 'long_gap_hold'
+      | 'long_gap_ease'
       | 'break_hold'
       | 'break_reduce'
       | 'break_reduce_personal'
