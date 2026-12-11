@@ -179,6 +179,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/programs/from-template': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create From Template */
+    post: operations['create_from_template_api_programs_from_template_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/programs/{program_id}': {
     parameters: {
       query?: never;
@@ -209,6 +226,23 @@ export interface paths {
     put?: never;
     /** Activate Program */
     post: operations['activate_program_api_programs__program_id__activate_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/templates/preview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Preview Template */
+    get: operations['preview_template_api_templates_preview_get'];
+    put?: never;
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -750,6 +784,9 @@ export interface components {
      */
     Code:
       | 'first_time'
+      | 'first_time_light'
+      | 'probe_up'
+      | 'probe_found'
       | 'top_reached'
       | 'top_steady'
       | 'add_reps'
@@ -1678,6 +1715,35 @@ export interface components {
       /** @default reps */
       progression: components['schemas']['Progression'];
     };
+    /** TemplateDayData */
+    TemplateDayData: {
+      /** Name */
+      name: string;
+      /** Minutes */
+      minutes: number;
+      /** Exercises */
+      exercises: components['schemas']['TemplateExerciseData'][];
+    };
+    /** TemplateExerciseData */
+    TemplateExerciseData: {
+      /** Exercise Id */
+      exercise_id: number;
+      /** Name */
+      name: string;
+      /** Sets */
+      sets: number;
+      /** Reps Low */
+      reps_low: number;
+      /** Reps High */
+      reps_high: number;
+    };
+    /** TemplatePreviewResponse */
+    TemplatePreviewResponse: {
+      /** Name */
+      name: string;
+      /** Days */
+      days: components['schemas']['TemplateDayData'][];
+    };
     /** TodayDayData */
     TodayDayData: {
       /** Id */
@@ -1811,6 +1877,12 @@ export interface components {
       caution_note: ('raise' | 'bench' | 'overhead' | 'upright_row') | null;
       /** Lighter Weight */
       lighter_weight: number | null;
+      /** Probing */
+      probing: boolean;
+      /** How To */
+      how_to: string[];
+      /** How To Open */
+      how_to_open: boolean;
     };
     /** WorkoutResponse */
     WorkoutResponse: {
@@ -2385,6 +2457,37 @@ export interface operations {
       };
     };
   };
+  create_from_template_api_programs_from_template_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
   get_program_api_programs__program_id__get: {
     parameters: {
       query?: never;
@@ -2505,6 +2608,37 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  preview_template_api_templates_preview_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TemplatePreviewResponse'];
+        };
       };
       /** @description Validation Error */
       422: {

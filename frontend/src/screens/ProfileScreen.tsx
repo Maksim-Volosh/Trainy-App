@@ -24,16 +24,9 @@ import { CautionChips } from './Pain';
 
 export const APP_VERSION = '1.0';
 
-const FIELDS: ProfileField[] = [
-  'experience',
-  'goal',
-  'days_per_week',
-  'minutes',
-  'sex',
-  'birth_year',
-  'height_cm',
-  'body_weight',
-];
+const FIELDS: ProfileField[] = ['experience', 'goal', 'days_per_week', 'minutes'];
+// Nothing uses these yet.
+const ABOUT_ME: ProfileField[] = ['sex', 'birth_year', 'height_cm', 'body_weight'];
 const SWITCHES = [
   ['breaks', 'profile.breaks', 'profile.breaksHint', 'profile.breaksMore'],
   ['adjust', 'profile.adjust', 'profile.adjustHint', 'profile.adjustMore'],
@@ -76,6 +69,7 @@ const RESERVE_MODES = [
 function Training(props: {
   initial: CoachSettings;
   reserve: boolean;
+  experience: Profile['experience'];
   onReserve: (on: boolean) => void;
 }) {
   const [coach, setCoach] = useState(props.initial);
@@ -117,6 +111,15 @@ function Training(props: {
       <CautionChips selected={coach.cautions} onChange={(cautions) => change({ cautions })} />
       <p className="hint">{t('cautions.hint')}</p>
       <Check
+        label="profile.firstWeight"
+        hint="profile.firstWeightHint"
+        checked={
+          coach.first_weight_help ??
+          (props.experience === 'beginner' || props.experience === 'up_to_year')
+        }
+        onChange={(first_weight_help) => change({ first_weight_help })}
+      />
+      <Check
         label="profile.keepAwake"
         checked={coach.keep_awake}
         onChange={(keep_awake) => change({ keep_awake })}
@@ -130,7 +133,8 @@ function Training(props: {
   );
 }
 
-function SettingsSections({ initial }: { initial: Settings }) {
+function SettingsSections(props: { initial: Settings; experience: Profile['experience'] }) {
+  const { initial } = props;
   const coach = useLoad(useCallback(() => getCoachSettings(), [])).data;
   const [settings, setSettings] = useState(initial);
   const [failed, setFailed] = useState(false);
@@ -156,6 +160,7 @@ function SettingsSections({ initial }: { initial: Settings }) {
         <Training
           initial={coach}
           reserve={settings.reserve}
+          experience={props.experience}
           onReserve={(reserve) => change({ reserve })}
         />
       )}
@@ -246,7 +251,7 @@ function Questionnaire({ initial }: { initial: Profile }) {
   return (
     <details className="card">
       <summary>{t('profile.form')}</summary>
-      <p className="hint">{t('profile.noEffect')}</p>
+      <p className="hint">{t('profile.formHint')}</p>
       <ProfileForm
         profile={profile}
         fields={FIELDS}
@@ -255,6 +260,17 @@ function Questionnaire({ initial }: { initial: Profile }) {
           setProfile((current) => ({ ...current, ...change }));
         }}
       />
+      <details>
+        <summary>{t('profile.me')}</summary>
+        <ProfileForm
+          profile={profile}
+          fields={ABOUT_ME}
+          onChange={(change) => {
+            setStatus('idle');
+            setProfile((current) => ({ ...current, ...change }));
+          }}
+        />
+      </details>
       {status === 'failed' && <p className="error">{t('notSaved')}</p>}
       <button type="button" onClick={() => void save()}>
         {t(status === 'saved' ? 'saved' : 'save')}
@@ -290,7 +306,7 @@ export function ProfileScreen({ onImport, onReplayHints }: Props) {
     <>
       <h1>{t('profile.title')}</h1>
       <Questionnaire initial={profile.data} />
-      <SettingsSections initial={settings.data} />
+      <SettingsSections initial={settings.data} experience={profile.data.experience} />
       <section className="card">
         <h2>{t('profile.data')}</h2>
         <button type="button" className="secondary" onClick={onImport}>

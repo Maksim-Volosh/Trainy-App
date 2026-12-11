@@ -329,6 +329,16 @@ interface Offer {
 /** Other weights than the one filled in: after an easy workout, or after an easy set. */
 function offersFor(item: WorkoutExercise): Offer[] {
   const { suggestion, adjustment } = item;
+  if (adjustment?.code === 'probe_up' && adjustment.weight !== null) {
+    const stay = Number(adjustment.params.from);
+    return [
+      {
+        label: t('workout.take', { weight: formatWeight(adjustment.weight) }),
+        weight: adjustment.weight,
+      },
+      { label: t('workout.keep', { weight: formatWeight(stay) }), weight: stay },
+    ];
+  }
   if (adjustment?.code === 'offer_more' && adjustment.weight !== null) {
     const offers = [
       {
@@ -551,6 +561,16 @@ export function ExerciseBlock(props: Props) {
       {active && !item.pain && item.caution_note && (
         <p className="exercise-note">{t(`caution.${item.caution_note}`)}</p>
       )}
+      {active && item.how_to.length > 0 && (
+        <details className="how-to" open={item.how_to_open}>
+          <summary>{t('workout.howTo')}</summary>
+          <ul>
+            {item.how_to.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </details>
+      )}
       {item.note && <p className="pinned">{item.note}</p>}
       {active && advice && <SuggestionBlock suggestion={advice} history={item.recent} compact />}
       {active && item.adjustment && (
@@ -641,7 +661,7 @@ export function ExerciseBlock(props: Props) {
             item={item}
             onChange={(update) => change(current.id, update)}
           />
-          {props.askReserve && current.fields.type === 'work' && (
+          {(props.askReserve || item.probing) && current.fields.type === 'work' && (
             <Reserve
               value={current.reserve}
               hint={props.reserveHint}

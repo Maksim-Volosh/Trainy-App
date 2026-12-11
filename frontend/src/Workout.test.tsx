@@ -491,3 +491,23 @@ test('keeps the screen awake and asks again after coming back', async () => {
   await vi.waitFor(() => expect(release).toHaveBeenCalled());
   Reflect.deleteProperty(navigator, 'wakeLock');
 });
+
+test('shows how to do it and leads a beginner to the working weight', async () => {
+  experience = 'beginner';
+  Object.assign(workout.exercises[0], {
+    probing: true,
+    how_to: ['Сведи лопатки'],
+    how_to_open: true,
+    adjustment: { rule: 'adjust', code: 'probe_up', weight: 30, params: { from: '20' } },
+  });
+  await renderScreen();
+
+  expect(screen.getByText('Сведи лопатки')).toBeTruthy();
+  expect(screen.getByText(/Легко пошло. Попробуй тяжелее: 30 кг/)).toBeTruthy();
+  // Asked even from a beginner while the weight is being looked for.
+  expect(screen.getByText('Ещё мог:')).toBeTruthy();
+  expect(screen.getByText('Оставить 20 кг')).toBeTruthy();
+  fireEvent.click(screen.getByText('Взять 30 кг'));
+  fireEvent.click(screen.getByLabelText('Записать подход 1'));
+  expect(await screen.findByText(/^30 кг ×/)).toBeTruthy();
+});

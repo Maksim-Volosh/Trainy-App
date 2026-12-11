@@ -84,6 +84,9 @@ export const WORKOUT: Workout = {
       pain_today: false,
       caution_note: null,
       lighter_weight: null,
+      probing: false,
+      how_to: [],
+      how_to_open: false,
     },
   ],
 };

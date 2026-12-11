@@ -10,6 +10,9 @@ type Reason = Suggestion['reasons'][number];
 // The compiler asks for every code here; the test asks for its text.
 const CODES: Record<Reason['code'], true> = {
   first_time: true,
+  first_time_light: true,
+  probe_up: true,
+  probe_found: true,
   top_reached: true,
   top_steady: true,
   add_reps: true,

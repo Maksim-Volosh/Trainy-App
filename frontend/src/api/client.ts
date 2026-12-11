@@ -44,6 +44,7 @@ export type Profile = Schemas['ProfileResponse'];
 export type CoachSettings = Schemas['CoachSettingsData'];
 export type ReserveMode = Schemas['ReserveMode'];
 export type Area = Schemas['Area'];
+export type TemplatePreview = Schemas['TemplatePreviewResponse'];
 export type Limit = Schemas['LimitData'];
 export type ProfileData = Schemas['ProfileData'];
 
@@ -104,6 +105,10 @@ export const applyImport = (id: number, choices: ImportChoice[]) =>
   request<ImportReport>('POST', `/imports/${id}/apply`, { choices });
 
 export const listPrograms = () => request<ProgramSummary[]>('GET', '/programs');
+
+export const getTemplatePreview = () => request<TemplatePreview>('GET', '/templates/preview');
+
+export const createFromTemplate = () => request<Program>('POST', '/programs/from-template');
 
 export const getProgramDefaults = () => request<ProgramDefaults>('GET', '/programs/defaults');
 

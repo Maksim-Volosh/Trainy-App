@@ -672,6 +672,33 @@ button.bar-row {
   min-height: 100vh;
 }
 
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.step button.link {
+  min-height: 44px;
+}
+
+.how-to {
+  color: var(--hint);
+  font-size: 14px;
+}
+
+.how-to summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+}
+
+.how-to ul {
+  margin: 0;
+  padding-left: var(--s4);
+}
+
 .field {
   display: flex;
   flex-direction: column;

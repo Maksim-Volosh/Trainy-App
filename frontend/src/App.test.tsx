@@ -56,24 +56,61 @@ test('lets the user retry after a server error', async () => {
   expect(await screen.findByText('Привет, Макс')).toBeTruthy();
 });
 
-test('walks a new user through the questionnaire, any step of which can be skipped', async () => {
+test('walks a beginner from the questions to a ready program', async () => {
+  const coach = { cautions: [], seen_whats_new: false, first_weight_help: null };
+  const preview = {
+    name: 'Всё тело, 3 дня',
+    days: ['День А', 'День Б'].map((name) => ({
+      name,
+      minutes: 45,
+      exercises: [{ exercise_id: 1, name: `Упражнение ${name}`, sets: 3 }],
+    })),
+  };
   const fetch = respond(200, { first_name: 'Макс' }, false);
+  const usual = fetch.getMockImplementation()!;
+  fetch.mockImplementation((url: string, init: RequestInit) => {
+    const body =
+      url === '/api/coach-settings' && init.method === 'GET'
+        ? coach
+        : url === '/api/templates/preview'
+          ? preview
+          : url === '/api/programs'
+            ? []
+            : url === '/api/programs/from-template'
+              ? {}
+              : null;
+    return body ? Promise.resolve(new Response(JSON.stringify(body))) : usual(url, init);
+  });
   render(<App />);
   fireEvent.click(await screen.findByText('Начать'));
-  // The experience slider: its third step.
-  fireEvent.change(screen.getByLabelText('Опыт'), { target: { value: '2' } });
+  expect(screen.getByText('Шаг 1 из 6')).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Опыт'), { target: { value: '0' } });
+  // Under the answer: what it changes.
+  expect(screen.getByText(/Начнём с лёгких весов и будем прибавлять/)).toBeTruthy();
   fireEvent.click(screen.getByText('Дальше'));
   for (let step = 0; step < 3; step += 1) fireEvent.click(screen.getByText('Пропустить'));
-  fireEvent.click(screen.getByText('Нет, начну с нуля'));
-  fireEvent.click(screen.getByText('Пока без программы'));
-  fireEvent.click(screen.getByText('Перейти в Trainy'));
+  fireEvent.click(screen.getByText('Плечо'));
+  fireEvent.click(screen.getByText('Дальше'));
+
+  fireEvent.click(await screen.findByText('Показать все дни'));
+  expect(screen.getByText('Упражнение День Б')).toBeTruthy();
+  fireEvent.click(screen.getByText('Взять эту программу'));
+  expect(await screen.findByText(/Первая тренировка — День А. Начнём с лёгких весов/)).toBeTruthy();
+  fireEvent.click(screen.getByText('На главную'));
 
   expect(await screen.findByText('Привет, Макс')).toBeTruthy();
-  const saved = fetch.mock.calls.find(([, init]) => init.method === 'PUT')!;
-  expect(JSON.parse(saved[1].body as string)).toMatchObject({
-    experience: 'one_to_three',
+  const bodies = (url: string) =>
+    fetch.mock.calls
+      .filter(([called, init]) => called === url && init.method === 'PUT')
+      .map(([, init]) => JSON.parse(init.body as string) as object);
+  expect(bodies('/api/profile').at(-1)).toMatchObject({
+    experience: 'beginner',
     onboarded: true,
   });
+  expect(bodies('/api/coach-settings')).toMatchObject([
+    { cautions: ['shoulder'] },
+    { seen_whats_new: true },
+  ]);
 });
 
 test('points at one thing at a time and remembers what was seen', async () => {
