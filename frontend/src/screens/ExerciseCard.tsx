@@ -163,11 +163,14 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
 }
 
 /** One workout of the exercise: its date, sets, cups and notes. */
-export function HistoryEntry({ entry }: { entry: History }) {
+export function HistoryEntry({ entry, caption }: { entry: History; caption?: string }) {
   return (
     <>
       <p>
-        <small>{formatDate(entry.performed_on)}</small>
+        <small>
+          {caption && `${caption} · `}
+          {formatDate(entry.performed_on)}
+        </small>
       </p>
       <ul className="done-sets">
         {entry.sets.map((set, i) => (
@@ -189,9 +192,8 @@ export function HistoryEntry({ entry }: { entry: History }) {
 function Recent({ history }: { history: History[] }) {
   return (
     <>
-      <h2 className="label">{t('card.history')}</h2>
       <div className="card">
-        <HistoryEntry entry={history[0]} />
+        <HistoryEntry entry={history[0]} caption={t('card.history')} />
       </div>
     </>
   );

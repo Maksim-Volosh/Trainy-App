@@ -334,9 +334,10 @@ async def test_the_explanation_draws_a_trend_from_the_fourth_workout(
     params = {"today": TODAY.isoformat()}
     for weeks in (4, 3, 2):
         await do_workout(client, auth, days[0], TODAY - timedelta(weeks=weeks))
-    assert (await client.get(url, params=params, headers=auth)).json()["trend"] is None
+    assert (await client.get(url, params=params, headers=auth)).json()["trend"] == []
 
     await do_workout(client, auth, days[0], TODAY - timedelta(weeks=1))
     trend = (await client.get(url, params=params, headers=auth)).json()["trend"]
-    assert len(trend["points"]) == 4
-    assert (trend["change_percent"], trend["since"]) == (None, None)
+    assert [point["date"] for point in trend] == [
+        (TODAY - timedelta(weeks=weeks)).isoformat() for weeks in (4, 3, 2, 1)
+    ]

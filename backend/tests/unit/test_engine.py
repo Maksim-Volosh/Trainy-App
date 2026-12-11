@@ -6,7 +6,6 @@ from decimal import Decimal
 import pytest
 
 from app.engine.config import EngineConfig
-from app.engine.sets import is_ladder
 from app.engine.suggest import (
     Outcome,
     adjust_during_workout,
@@ -108,7 +107,14 @@ def test_otherwise_adds_repetitions() -> None:
 
 def test_drop_sets_and_lighter_sets_do_not_count() -> None:
     suggestion = run(
-        session(3, work("20", 8), work("40", 12), work("40", 12), work("30", 5, kind=Kind.DROP))
+        session(
+            3,
+            work("20", 8),
+            work("40", 12),
+            work("40", 12),
+            work("40", 12),
+            work("30", 5, kind=Kind.DROP),
+        )
     )
 
     assert suggestion.weight == Decimal("42.5")
@@ -612,17 +618,12 @@ def test_taking_the_heavier_weight_brings_the_range_back() -> None:
     assert (codes(taken)[-1], taken.options) == (Code.TOOK_WEIGHT, ())
 
 
-@pytest.mark.parametrize(
-    ("best", "code", "weight"), [(12, "top_best", 62.5), (9, "add_reps_best", 60)]
-)
-def test_in_a_ladder_the_best_set_decides(best: int, code: str, weight: float) -> None:
-    sets = tuple(
-        SetFact(Kind.WORK, Decimal(w), reps) for w, reps in ((40, 12), (50, 12), (60, best))
-    )
-    last = Session(date(2026, 11, 30), sets)
-    assert is_ladder(last, Scheme.STRAIGHT, 8, 3)
+def test_equal_sets_of_a_program_all_have_to_reach_the_top() -> None:
+    """Lighter sets before the working weight do not turn it into a ladder."""
+    done = ((40, 12), (50, 12), (60, 12), (60, 9))
+    last = Session(date(2026, 11, 30), tuple(SetFact(Kind.WORK, Decimal(w), r) for w, r in done))
     made = suggest(
         Facts((last,), Target(Scheme.STRAIGHT, 3, 8, 12), Decimal("2.5"), date(2026, 12, 2)),
         EngineConfig(),
     )
-    assert (made.main, float(made.weight or 0)) == (code, weight)
+    assert (made.main, made.weight) == (Code.ADD_REPS, Decimal(60))

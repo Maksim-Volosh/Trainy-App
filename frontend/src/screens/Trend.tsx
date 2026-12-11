@@ -10,14 +10,12 @@ const LEFT = 36;
 const RIGHT = 8;
 const TOP = 10;
 const BOTTOM = 24;
-// A change below this share of the level is not drawn as a cliff and not called a change.
+// A change below this share of the result is not drawn as a cliff.
 const FLAT_SPAN = 0.1;
-const SAME_PERCENT = 3;
 
-/** The level the verdict is judged by: numbers on the side, dates below, any point on tap. */
-export function TrendChart({ trend }: { trend: NonNullable<Why['trend']> }) {
+/** The best set of every workout: numbers on the side, dates below, any day on tap. */
+export function TrendChart({ points }: { points: Why['trend'] }) {
   const [picked, setPicked] = useState<number>();
-  const { points, change_percent: change, since } = trend;
   const days = points.map((p) => Date.parse(p.date));
   const values = points.map((p) => p.e1rm);
   const low = Math.min(...values);
@@ -31,7 +29,6 @@ export function TrendChart({ trend }: { trend: NonNullable<Why['trend']> }) {
   const selected = picked ?? points.length - 1;
   const point = points[selected];
   const last = points.length - 1;
-  const then = points.findIndex((p) => p.date === since);
 
   const pick = (event: MouseEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -40,16 +37,6 @@ export function TrendChart({ trend }: { trend: NonNullable<Why['trend']> }) {
       points.reduce((best, _, i) => (Math.abs(x(i) - at) < Math.abs(x(best) - at) ? i : best), 0),
     );
   };
-
-  const set = `${formatWeight(point.weight)} × ${point.reps}`;
-  // A rise at the end that only brings back what was there before looks like growth.
-  const dip = then >= 0 ? Math.min(...values.slice(then)) : 0;
-  const back =
-    change !== null &&
-    Math.abs(change) < SAME_PERCENT &&
-    then >= 0 &&
-    dip < values[then] * 0.97 &&
-    values[last] > dip * 1.02;
 
   return (
     <div className="trend">
@@ -73,7 +60,6 @@ export function TrendChart({ trend }: { trend: NonNullable<Why['trend']> }) {
         {points.map((p, i) => (
           <circle key={p.date} cx={x(i)} cy={y(p.e1rm)} r={i === selected ? 5 : 2.5} />
         ))}
-        {then >= 0 && <circle className="then" cx={x(then)} cy={y(values[then])} r={7} />}
         <text x={LEFT} y={HEIGHT - 6}>
           {formatDate(points[0].date)}
         </text>
@@ -82,13 +68,12 @@ export function TrendChart({ trend }: { trend: NonNullable<Why['trend']> }) {
         </text>
       </svg>
       <p className="trend-point" aria-live="polite">
-        {t('trend.point', { date: formatDate(point.date), level: formatWeight(point.e1rm) })}
-        <small className="meta line">
-          {t('trend.set', { set, date: formatDate(point.set_date) })}
-        </small>
+        {t('trend.point', {
+          date: formatDate(point.date),
+          set: `${formatWeight(point.weight)} × ${point.reps}`,
+        })}
+        <small className="meta line">{t('trend.level', { level: formatWeight(point.e1rm) })}</small>
       </p>
-      {back && <p>{t('trend.back')}</p>}
-      <p className="hint">{t('trend.tap')}</p>
     </div>
   );
 }

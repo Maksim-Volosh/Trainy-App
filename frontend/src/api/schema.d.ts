@@ -843,8 +843,6 @@ export interface components {
       | 'top_reached'
       | 'top_steady'
       | 'add_reps'
-      | 'top_best'
-      | 'add_reps_best'
       | 'all_done'
       | 'limit_reached'
       | 'too_easy'
@@ -1846,8 +1844,6 @@ export interface components {
       previous_weight: number | null;
       /** Next Weight */
       next_weight: number | null;
-      /** Next Best */
-      next_best: boolean;
       /** Reps Low */
       reps_low: number;
       /** Reps High */
@@ -1981,15 +1977,6 @@ export interface components {
       /** Muscles */
       muscles: components['schemas']['MuscleData'][] | null;
     };
-    /** TrendData */
-    TrendData: {
-      /** Points */
-      points: components['schemas']['TrendPointData'][];
-      /** Change Percent */
-      change_percent: number | null;
-      /** Since */
-      since: string | null;
-    };
     /** TrendPointData */
     TrendPointData: {
       /**
@@ -2003,11 +1990,6 @@ export interface components {
       weight: number;
       /** Reps */
       reps: number;
-      /**
-       * Set Date
-       * Format: date
-       */
-      set_date: string;
     };
     /** UserResponse */
     UserResponse: {
@@ -2066,7 +2048,8 @@ export interface components {
       prior: components['schemas']['PriorBestResponse'] | null;
       /** Reasons */
       reasons: components['schemas']['ReasonResponse'][];
-      trend: components['schemas']['TrendData'] | null;
+      /** Trend */
+      trend: components['schemas']['TrendPointData'][];
       /** Stage Paused On */
       stage_paused_on: string | null;
       change: components['schemas']['Change'] | null;

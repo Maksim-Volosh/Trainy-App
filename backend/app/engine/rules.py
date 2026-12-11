@@ -13,7 +13,6 @@ from app.engine.config import EngineConfig
 from app.engine.records import estimate_max
 from app.engine.sets import (
     counted_sets,
-    is_ladder,
     judged_sets,
     reserve_of,
     round_up_to_step,
@@ -63,20 +62,6 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
             Rule.DOUBLE_PROGRESSION, Code.ALL_DONE, draft.weight + facts.step, step=facts.step
         )
     high = facts.target.reps_high
-    target = facts.target
-    if target.scheme == Scheme.STRAIGHT and is_ladder(
-        last, target.scheme, target.reps_low, target.sets
-    ):
-        # In a ladder only the best set with the working weight has to reach the top.
-        if max(s.reps for s in sets) >= high:
-            return draft.explain(
-                Rule.DOUBLE_PROGRESSION,
-                Code.TOP_BEST,
-                draft.weight + facts.step,
-                top=high,
-                step=facts.step,
-            )
-        return draft.explain(Rule.DOUBLE_PROGRESSION, Code.ADD_REPS_BEST, draft.weight, top=high)
     # Every planned set has to reach the top; a pyramid has one heavy set by design.
     enough = facts.target.scheme == Scheme.PYRAMID or len(sets) >= facts.target.sets
     if enough and all(s.reps >= high for s in sets):

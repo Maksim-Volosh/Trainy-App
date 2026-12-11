@@ -29,6 +29,13 @@ function textKey(reason: Reason): TranslationKey {
   return `coach.${reason.code}`;
 }
 
+/** In a ladder only its heavy set has to reach the top, and the words say so. */
+const LADDER: Partial<Record<Reason['code'], TranslationKey>> = {
+  add_reps: 'coach.ladder_add_reps',
+  top_reached: 'coach.ladder_top',
+  top_steady: 'coach.ladder_top',
+};
+
 /** A heavier weight than the suggested one may be offered unless something hurts. */
 export function offeredWouldBe(suggestion: Suggestion): number | null {
   const hurts = suggestion.main === 'pain_hold' || suggestion.flags.includes('injury');
@@ -37,7 +44,8 @@ export function offeredWouldBe(suggestion: Suggestion): number | null {
 
 function explain(suggestion: Suggestion): string {
   const main = mainReason(suggestion);
-  const said = t(textKey(main), params(main, suggestion));
+  const ladder = suggestion.scheme === 'pyramid' ? LADDER[main.code] : undefined;
+  const said = t(ladder ?? textKey(main), params(main, suggestion));
   const off = suggestion.reasons.find((reason) => reason.code === 'off_range');
   if (!off) return said;
   const values = params(off, suggestion);

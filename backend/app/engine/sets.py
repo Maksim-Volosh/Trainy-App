@@ -88,10 +88,3 @@ def detect_scheme(session: Session) -> Scheme:
     ramp = weights[: first_top + 1]
     is_pyramid = weights.count(top) <= 2 and len(set(ramp)) >= 3 and ramp == sorted(ramp)
     return Scheme.PYRAMID if is_pyramid else Scheme.STRAIGHT
-
-
-def is_ladder(session: Session, scheme: Scheme, reps_low: int, sets: int) -> bool:
-    """Lighter sets besides the working weight, so that not all planned sets are done with it."""
-    weight = working_weight(session, scheme, reps_low)
-    done = [s.weight for s in counted_sets(session)]
-    return any(w < weight for w in done) and done.count(weight) < sets

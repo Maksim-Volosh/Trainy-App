@@ -44,22 +44,14 @@ function Todo(props: Props & { change: Why['change'] }) {
 }
 
 function Explanation({ why, ...props }: Props & { why: Why }) {
-  const { status, stage_start, stage_paused_on } = why;
+  const { status } = why;
   return (
     <>
       <p>
         <span className={`status ${status}`}>{formatStatus(status, why.since)}</span>
       </p>
       <p>{verdict(why)}</p>
-      {stage_start && stage_paused_on && (
-        <p className="hint">
-          {t('why.sinceBreak', {
-            date: formatDate(stage_start),
-            since: formatDate(stage_paused_on),
-          })}
-        </p>
-      )}
-      {why.trend && <TrendChart trend={why.trend} />}
+      {why.trend.length > 0 && <TrendChart points={why.trend} />}
       {why.prior && (
         <p>
           {priorText(why.prior)} <small className="meta line">{formatDate(why.prior.day)}</small>
@@ -67,7 +59,7 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
       )}
       <Reasons reasons={why.reasons} />
       <Todo {...props} change={why.change} />
-      {why.trend && (
+      {why.trend.length > 0 && (
         <details className="card">
           <summary>{t('why.how')}</summary>
           <p className="hint">{t('why.levelHint')}</p>

@@ -23,17 +23,12 @@ const why = {
   reasons: [],
   stage_paused_on: null,
   change: null,
-  trend: {
-    points: ['2020-04-18', '2020-11-02'].map((date, i) => ({
-      date,
-      e1rm: i ? 82 : 91,
-      weight: 70,
-      reps: 8,
-      set_date: date,
-    })),
-    change_percent: -10,
-    since: '2020-04-18',
-  },
+  trend: ['2020-04-18', '2020-11-02'].map((date, i) => ({
+    date,
+    e1rm: i ? 82 : 91,
+    weight: 70,
+    reps: 8,
+  })),
 };
 
 function show(body: object) {
@@ -46,7 +41,7 @@ test('a decline says since when, both levels and what ends it', async () => {
 
   expect(await screen.findByText(/на 10\s% ниже\./)).toBeTruthy();
   expect(screen.getByText('спад с 18 апреля 2020')).toBeTruthy();
-  expect(screen.getByText(/2 ноября 2020: уровень 82 кг/)).toBeTruthy();
+  expect(screen.getByText(/2 ноября 2020: 70 кг × 8/)).toBeTruthy();
 });
 
 test('says why nothing is to be changed while training is uneven', async () => {
@@ -75,7 +70,6 @@ test('says why nothing is to be changed while training is uneven', async () => {
                   limit: null,
                   previous_weight: 60,
                   next_weight: 62.5,
-                  next_best: false,
                 },
               },
         ),
@@ -85,7 +79,7 @@ test('says why nothing is to be changed while training is uneven', async () => {
   render(<WhySheet exerciseId={3} onClose={vi.fn()} />);
 
   expect(await screen.findByText('Что делать')).toBeTruthy();
-  expect(screen.getByText('Все подходы (3) по 12 — следующий вес 62,5 кг.')).toBeTruthy();
+  expect(screen.getByText('Следующий вес — 62,5 кг.')).toBeTruthy();
   expect(screen.getByText(/прибавке мешают пропуски/)).toBeTruthy();
 });
 
@@ -121,5 +115,4 @@ test('after a long pause it shows the stage, what was before it and the reasons'
 
   expect(await screen.findByText(/До перерыва: 70 кг × 10 — ещё не вернул/)).toBeTruthy();
   expect(screen.getByText(/на мышцу «Грудь»: 4,7/)).toBeTruthy();
-  expect(screen.getByText(/с 16 июля 2020 тренировок не было/)).toBeTruthy();
 });

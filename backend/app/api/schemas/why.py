@@ -22,17 +22,10 @@ Day = date  # for classes that have a field named `date`
 
 
 class TrendPointData(BaseModel):
-    date: date
+    date: Day
     e1rm: float
-    weight: float  # the set the level is taken from
+    weight: float
     reps: int
-    set_date: Day
-
-
-class TrendData(BaseModel):
-    points: list[TrendPointData]
-    change_percent: int | None
-    since: date | None
 
 
 class WhyResponse(BaseModel):
@@ -46,7 +39,7 @@ class WhyResponse(BaseModel):
     stage_start: date | None
     prior: PriorBestResponse | None
     reasons: list[ReasonResponse]
-    trend: TrendData | None
+    trend: list[TrendPointData]  # empty while there is too little to draw
     stage_paused_on: date | None
     change: Change | None
 
@@ -84,20 +77,13 @@ def map_explanation_to_response(found: ProgressExplanation) -> WhyResponse:
         reasons=[ReasonResponse.model_validate(asdict(r)) for r in found.reasons],
         stage_paused_on=found.stage_paused_on,
         change=found.change,
-        trend=None
-        if found.trend is None
-        else TrendData(
-            points=[
-                TrendPointData(
-                    date=p.day,
-                    e1rm=_kilograms(p.level),
-                    weight=float(p.weight),
-                    reps=p.reps,
-                    set_date=p.set_day,
-                )
-                for p in found.trend.points
-            ],
-            change_percent=found.trend.change_percent,
-            since=found.trend.since,
-        ),
+        trend=[
+            TrendPointData(
+                date=r.day,
+                e1rm=_kilograms(r.strength),
+                weight=float(r.weight),
+                reps=r.reps,
+            )
+            for r in found.trend
+        ],
     )

@@ -1,6 +1,6 @@
 from dataclasses import dataclass
-from datetime import date, timedelta
-from decimal import ROUND_HALF_UP, Decimal
+from datetime import date
+from decimal import Decimal
 
 from app.application.use_cases.get_progress import Scope
 from app.domain.exceptions import ExerciseNotFoundError
@@ -13,16 +13,19 @@ from app.domain.services.journal import body_of, map_performance_to_session, per
 from app.domain.services.stage import Stage, active_program
 from app.engine.change import Change, advise_change
 from app.engine.config import EngineConfig
-from app.engine.progress import Point, Progress, Status, judge_progress
+from app.engine.progress import Progress, Status, best_set, judge_progress, strength
 from app.engine.reasons import Reason
 from app.engine.stage import PriorBest, prior_best
 
 
 @dataclass(frozen=True)
-class Trend:
-    points: tuple[Point, ...]  # the level at each workout, oldest first
-    change_percent: int | None  # today's level against the compared one
-    since: date | None  # the day of the compared one
+class DayResult:
+    """The best set of one workout: what the chart shows, each day with its own."""
+
+    day: date
+    strength: Decimal  # what it makes for a single repetition
+    weight: Decimal
+    reps: int
 
 
 @dataclass(frozen=True)
@@ -33,24 +36,19 @@ class ProgressExplanation:
     stage_start: date | None
     prior: PriorBest | None  # the best set before the stage
     reasons: tuple[Reason, ...]  # only where it is not growing
-    trend: Trend | None
+    trend: tuple[DayResult, ...]
     stage_paused_on: date | None
 
 
-def _trend(progress: Progress, config: EngineConfig) -> Trend | None:
-    """The level the status is judged by, from what it is compared with: never at odds."""
-    points, then = progress.points, progress.then
-    if len(points) < config.trend_min_workouts:
-        return None
-    start = points[-1].day - timedelta(days=config.growth_days)
-    if then is not None:
-        start = min(start, then.day)
-    shown = tuple(p for p in points if p.day >= start)
-    change = None
-    if then is not None:
-        percent = (points[-1].level / then.level - 1) * 100
-        change = int(percent.quantize(Decimal(1), rounding=ROUND_HALF_UP))
-    return Trend(shown, change, then.day if then else None)
+def _trend(progress: Progress, body: Decimal, config: EngineConfig) -> tuple[DayResult, ...]:
+    """Empty while there are too few workouts to draw a line."""
+    results = []
+    for session in progress.sessions:
+        fact = best_set(session, body, config)
+        score = None if fact is None else strength(fact, body, config)
+        if fact is not None and score is not None:
+            results.append(DayResult(session.day, score, fact.weight, fact.reps))
+    return tuple(results) if len(results) >= config.trend_min_workouts else ()
 
 
 class ExplainProgress:
@@ -101,6 +99,6 @@ class ExplainProgress:
             reasons=()
             if progress.status == Status.GROWING or not done
             else stage.reasons(exercise, done, body),
-            trend=_trend(progress, self._config),
+            trend=_trend(progress, body, self._config),
             stage_paused_on=stage.paused_on,
         )

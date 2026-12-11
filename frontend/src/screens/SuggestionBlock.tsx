@@ -91,13 +91,7 @@ export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
         {compact && <> {why}</>}
       </p>
       {suggestion.next_weight != null && (
-        <p className="next">
-          {t(suggestion.next_best ? 'hint.nextBest' : 'hint.nextAll', {
-            high: `${suggestion.reps_high}`,
-            sets: `${suggestion.sets}`,
-            weight: formatWeight(suggestion.next_weight),
-          })}
-        </p>
+        <p className="next">{t('hint.next', { weight: formatWeight(suggestion.next_weight) })}</p>
       )}
       {open && (
         <>

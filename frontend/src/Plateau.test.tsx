@@ -63,15 +63,13 @@ test('one more set', async () => {
   expect(saved.mock.calls[0][0].days[0].exercises[0]).toMatchObject({ sets: 4, custom: true });
 });
 
-test('the trend names the point and says when the rise only brings the level back', () => {
+test('the chart shows the set of the very day it names', () => {
   const points = [100, 100, 90, 100].map((e1rm, i) => ({
     date: `2020-11-0${i + 1}`,
     e1rm,
-    weight: 80,
+    weight: 80 + i,
     reps: 8,
-    set_date: `2020-11-0${i + 1}`,
   }));
-  render(<TrendChart trend={{ points, change_percent: 0, since: '2020-11-01' }} />);
-  expect(screen.getByText(/4 ноября 2020: уровень 100 кг/)).toBeTruthy();
-  expect(screen.getByText(/возврат после спада/)).toBeTruthy();
+  render(<TrendChart points={points} />);
+  expect(screen.getByText(/4 ноября 2020: 83 кг × 8/)).toBeTruthy();
 });

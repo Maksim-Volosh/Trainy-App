@@ -8,7 +8,7 @@ from app.domain.entities.exercise import Equipment, ExerciseEntity
 from app.domain.entities.suggestion import NewSuggestionEntity
 from app.domain.entities.workout import HistoryEntry
 from app.engine.config import ENGINE_VERSION, EngineConfig
-from app.engine.sets import counted_sets, is_ladder, observed_step, working_weight
+from app.engine.sets import counted_sets, observed_step, working_weight
 from app.engine.suggest import suggest
 from app.engine.types import (
     Addons,
@@ -17,7 +17,6 @@ from app.engine.types import (
     Facts,
     Kind,
     PersonalBreak,
-    Scheme,
     Session,
     SetFact,
     Suggestion,
@@ -32,10 +31,8 @@ _STACKS = (Equipment.MACHINE, Equipment.CABLE)
 # The ordinary course of progression, where saying what comes next makes sense.
 _LEADS_ON = (
     Code.ADD_REPS,
-    Code.ADD_REPS_BEST,
     Code.TOP_REACHED,
     Code.TOP_STEADY,
-    Code.TOP_BEST,
     Code.OFF_RANGE,
 )
 
@@ -45,7 +42,6 @@ class ExerciseSuggestion:
     decision: Suggestion
     previous_weight: Decimal | None  # the working weight of the last workout
     next_weight: Decimal | None = None  # what comes after the top of the range is reached
-    next_best: bool = False  # one best set is enough for it: the sets are a ladder
     # For the journal; the use case that starts or finishes a workout stores it.
     entry: NewSuggestionEntity | None = None
 
@@ -169,7 +165,5 @@ class SuggestExercise:
             made,
             working_weight(done[-1], target.scheme, target.reps_low),
             next_weight=made.weight + step if made.main in _LEADS_ON else None,
-            next_best=target.scheme == Scheme.STRAIGHT
-            and is_ladder(done[-1], target.scheme, target.reps_low, target.sets),
             entry=self._entry(user_id, exercise.id, facts, made, own_step is not None),
         )

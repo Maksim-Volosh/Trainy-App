@@ -182,6 +182,10 @@ h2 {
   padding-left: var(--inset);
 }
 
+.sheet > .trend {
+  padding-left: var(--inset);
+}
+
 .sheet-head > h2 {
   padding-left: var(--inset);
 }
@@ -1758,12 +1762,6 @@ button.choice.primary {
 
 .trend circle {
   fill: var(--info);
-}
-
-.trend circle.then {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1.5;
 }
 
 .trend text {
