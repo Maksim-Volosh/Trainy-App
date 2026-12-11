@@ -31,8 +31,6 @@ function conclusion(exercises: ExerciseProgress[]): string {
   return t('progress.notGrowing', {
     count: `${down + stuck}`,
     total: `${total}`,
-    down: `${down}`,
-    stuck: `${stuck}`,
   });
 }
 
@@ -85,7 +83,6 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
       )}
       <p>{conclusion(data.exercises)}</p>
       <Reasons reasons={data.reasons} />
-      <p className="hint">{t('progress.period')}</p>
       {data.exercises.length > 0 && (
         <input
           type="search"

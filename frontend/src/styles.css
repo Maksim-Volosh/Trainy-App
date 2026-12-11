@@ -1989,3 +1989,10 @@ button.chip.time {
   background: none;
   color: var(--hint);
 }
+
+/* A line of text under a row of a group starts where the row does. */
+.group > li > .hint {
+  margin: 0;
+  padding: 0 var(--s4) var(--s2);
+  font-size: 14px;
+}

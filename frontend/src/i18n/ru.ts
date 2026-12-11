@@ -606,10 +606,9 @@ export const ru = {
   'today.weekDone': 'За неделю подходов: {done}',
   'progress.title': 'Прогресс',
   'progress.allGrow': 'Растут все упражнения, о которых можно судить: {total}.',
-  'progress.notGrowing': 'Не растёт {count} из {total}: спад — {down}, стоят — {stuck}.',
+  'progress.notGrowing': 'Не растёт {count} из {total}.',
   'progress.empty':
     'Пока рано судить. Ответ появится, когда одно и то же упражнение наберёт 6 тренировок за 6 недель и дольше.',
-  'progress.period': 'Упражнения за последние 8 недель. Нажми на любое, чтобы открыть его.',
   'progress.growing': 'Растут',
   'progress.slow': 'Растут медленно',
   'progress.decline': 'Спад',

@@ -44,7 +44,7 @@ test('the bad news comes first, with since when, and opens its card', async () =
   const onOpen = vi.fn();
   render(<ProgressScreen version={0} onOpen={onOpen} onLibrary={vi.fn()} />);
 
-  expect(await screen.findByText('Не растёт 2 из 3: спад — 1, стоят — 1.')).toBeTruthy();
+  expect(await screen.findByText('Не растёт 2 из 3.')).toBeTruthy();
   expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual([
     'Спад',
     'Стоят на месте',

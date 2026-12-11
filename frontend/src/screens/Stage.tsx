@@ -39,21 +39,21 @@ function reasonText({ code, count, total, value, muscle, day }: Reason): string 
     muscle: muscle ? t(`muscle.${muscle}`) : '',
     date: day ? formatDate(day) : '',
   };
-  return t(`reason.${code}`, values);
+  return t(`reason.${code}`, values).replaceAll('..', '.');
 }
 
 export function Reasons({ reasons }: { reasons: Reason[] }) {
   if (!reasons.length) return null;
   return (
-    <>
-      <h3 className="label">{t('reason.title')}</h3>
+    <details className="card">
+      <summary>{t('reason.title')}</summary>
       <ol className="reasons">
         {reasons.map((reason) => (
           <li key={reason.code}>{reasonText(reason)}</li>
         ))}
       </ol>
       <p className="hint">{t('reason.unseen')}</p>
-    </>
+    </details>
   );
 }
 
