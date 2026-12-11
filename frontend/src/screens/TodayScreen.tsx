@@ -23,6 +23,7 @@ import { useLoad } from '../useLoad';
 import { MuscleBars } from './MuscleBars';
 import { PlanActions } from './PlanActions';
 import { mainReason } from './conclusion';
+import { ShortTimeSheet, usualBudget } from './ShortTime';
 import { reasonText } from './SuggestionBlock';
 
 interface Props {
@@ -55,7 +56,10 @@ function DayList({ day, onOpen }: { day: TodayDay; onOpen: (id: number) => void 
   return (
     <ul className="list stack">
       {day.exercises.map((row) => {
-        const { suggestion } = row;
+        const changes = day.plan?.changes.filter((c) => c.exercise_id === row.exercise_id) ?? [];
+        if (changes.some((c) => c.kind === 'removed')) return null;
+        const sets = changes.find((c) => c.kind === 'sets')?.after;
+        const suggestion = sets ? { ...row.suggestion, sets } : row.suggestion;
         const warning = suggestion.reasons.find((r) => r.code === 'injury_warning');
         const main = mainReason(suggestion);
         return (
@@ -98,13 +102,16 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
   const [reporting, setReporting] = useState(false);
   const [choosing, setChoosing] = useState(false);
   const [status, setStatus] = useState<'idle' | 'starting' | 'failed'>('idle');
+  // The time there is; null is as long as it takes.
+  const [budget, setBudget] = useState<number | null>(null);
+  const [shortening, setShortening] = useState(false);
   // A workout of a coming date is being started today.
   const [early, setEarly] = useState<PlannedWorkout | null>(null);
 
   const load = useCallback(() => {
     void version;
-    return getToday(today(), dayId, reason);
-  }, [version, dayId, reason]);
+    return getToday(today(), dayId, reason, budget);
+  }, [version, dayId, reason, budget]);
   const { data, error, reload } = useLoad<Today>(load);
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
@@ -112,13 +119,15 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
 
   const start = (id: number | null) => {
     setStatus('starting');
-    startWorkout(today(), id, reason).then(
+    startWorkout(today(), id, reason, budget).then(
       (workout) => {
         setStatus('idle');
         setDayId(null);
         setReason(null);
         setSkipped(false);
         setReporting(false);
+        setBudget(null);
+        setShortening(false);
         onWorkout(workout.id);
       },
       () => setStatus('failed'),
@@ -146,9 +155,12 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
     .sort((a, b) => a.on.localeCompare(b.on))[0];
 
   const begin = () => {
-    if (planned && planned.on > today()) setEarly(planned);
-    else start(day!.id);
+    if (planned && planned.on > today()) {
+      setShortening(false);
+      setEarly(planned);
+    } else start(day!.id);
   };
+  const removed = (day?.plan?.changes ?? []).filter((c) => c.kind === 'removed').map((c) => c.name);
   const countFor = (item: PlannedWorkout) => {
     setStatus('starting');
     changePlan({
@@ -198,10 +210,22 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
             <>
               <div>
                 <h1>{day.name}</h1>
+                <button
+                  type="button"
+                  className="chip"
+                  aria-haspopup="dialog"
+                  onClick={() => {
+                    setBudget(budget ?? usualBudget(day));
+                    setShortening(true);
+                  }}
+                >
+                  {day.plan && day.plan.changes.length > 0
+                    ? t('today.shortened', { count: `${day.plan.minutes_estimate}` })
+                    : t('today.minutes', { count: `${day.minutes}` })}
+                </button>
                 <p className="hint">
                   {[
                     t('today.dayOf', { number: `${day.number}`, total: `${day.total}` }),
-                    t('today.minutes', { count: `${day.minutes}` }),
                     ...(data.last_workout
                       ? [t('today.last', { date: formatDate(data.last_workout) })]
                       : []),
@@ -239,6 +263,19 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
                 </div>
               )}
               <DayList day={day} onOpen={onOpenExercise} />
+              {removed.length > 0 && (
+                <p className="hint">{t('today.removed', { names: removed.join(', ') })}</p>
+              )}
+              {shortening && (
+                <ShortTimeSheet
+                  day={day}
+                  budget={budget}
+                  busy={busy}
+                  onBudget={setBudget}
+                  onStart={begin}
+                  onClose={() => setShortening(false)}
+                />
+              )}
               {day.can_report && !data.missed && !(day.ask_break_reason && !skipped) && (
                 <>
                   <button

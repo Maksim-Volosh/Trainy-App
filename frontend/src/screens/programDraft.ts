@@ -23,6 +23,7 @@ export interface ItemDraft extends TargetDraft {
   rest: string;
   /** Without own settings the program's are used, and the fields here are ignored. */
   custom: boolean;
+  priority: boolean | null; // kept when time is short; null decides by itself
 }
 
 export interface DayDraft {
@@ -96,6 +97,7 @@ export function toDraft(program: Program): Draft {
         name: item.name,
         rest: item.rest_seconds === null ? '' : `${item.rest_seconds}`,
         custom: item.custom,
+        priority: item.priority ?? null,
       })),
     })),
   };
@@ -125,6 +127,7 @@ export function toRequest(draft: Draft): ProgramRequest {
         exercise_id: item.exercise_id,
         rest_seconds: item.rest.trim() === '' ? null : Number(item.rest),
         custom: item.custom,
+        priority: item.priority,
       })),
     })),
   };

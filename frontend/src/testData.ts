@@ -54,6 +54,8 @@ export const WORKOUT: Workout = {
   server_time: '2026-12-10T10:05:00Z',
   rest: null,
   easier_than_usual: false,
+  shortened: false,
+  removed: [],
   exercises: [
     {
       id: 21,

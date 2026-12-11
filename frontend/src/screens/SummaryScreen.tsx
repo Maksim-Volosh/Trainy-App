@@ -31,6 +31,12 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
       ? Math.round((Date.parse(workout.finished_at) - Date.parse(workout.started_at)) / 60000)
       : null;
 
+  const allDone =
+    workout.shortened &&
+    workout.exercises.every(
+      (item) => item.sets.filter((s) => s.type !== 'warmup').length >= (item.plan?.sets ?? 1),
+    );
+
   const save = (change: { felt_easier?: Easier; note?: string | null }) =>
     saveWorkoutDetails(id, {
       ...detailsOf(workout),
@@ -48,6 +54,7 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
         {minutes !== null && <p>{t('summary.duration', { count: `${minutes}` })}</p>}
         <p>{t('summary.totals', { exercises: `${exercises.length}`, sets: `${sets}` })}</p>
       </div>
+      {allDone && <p>{t('summary.short')}</p>}
 
       <h2>{t('summary.records')}</h2>
       {records.length === 0 && <p className="hint">{t('summary.noRecords')}</p>}

@@ -490,6 +490,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/workouts/{workout_id}/exercises/restore': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Restore Exercise */
+    post: operations['restore_exercise_api_workouts__workout_id__exercises_restore_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/today': {
     parameters: {
       query?: never;
@@ -709,6 +726,33 @@ export interface components {
       | 'no_help'
       | 'rest_more'
       | 'enough_for_today';
+    /** CutChangeData */
+    CutChangeData: {
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: 'warmup' | 'rest' | 'sets' | 'removed';
+      /** Exercise Id */
+      exercise_id: number | null;
+      /** Name */
+      name: string | null;
+      /** Before */
+      before: number | null;
+      /** After */
+      after: number | null;
+    };
+    /** CutData */
+    CutData: {
+      /** Budget */
+      budget: number;
+      /** Minutes Estimate */
+      minutes_estimate: number;
+      /** Fits */
+      fits: boolean;
+      /** Changes */
+      changes: components['schemas']['CutChangeData'][];
+    };
     /** DayChoiceData */
     DayChoiceData: {
       /** Id */
@@ -737,6 +781,8 @@ export interface components {
        * @default true
        */
       custom: boolean;
+      /** Priority */
+      priority?: boolean | null;
     };
     /** DayExerciseResponse */
     DayExerciseResponse: {
@@ -758,6 +804,8 @@ export interface components {
        * @default true
        */
       custom: boolean;
+      /** Priority */
+      priority?: boolean | null;
       /** Name */
       name: string;
     };
@@ -1289,6 +1337,13 @@ export interface components {
      * @enum {string}
      */
     RecordKind: 'weight' | 'reps' | 'estimate';
+    /** RemovedExerciseData */
+    RemovedExerciseData: {
+      /** Exercise Id */
+      exercise_id: number;
+      /** Name */
+      name: string;
+    };
     /** ReplaceExerciseRequest */
     ReplaceExerciseRequest: {
       /** Exercise Id */
@@ -1340,6 +1395,11 @@ export interface components {
       seconds: number;
       /** Workout Exercise Id */
       workout_exercise_id: number;
+    };
+    /** RestoreExerciseRequest */
+    RestoreExerciseRequest: {
+      /** Exercise Id */
+      exercise_id: number;
     };
     /**
      * Rule
@@ -1470,6 +1530,8 @@ export interface components {
        */
       today: string;
       break_reason?: components['schemas']['BreakReason'] | null;
+      /** Minutes */
+      minutes?: number | null;
     };
     /**
      * Status
@@ -1526,6 +1588,9 @@ export interface components {
       total: number;
       /** Minutes */
       minutes: number;
+      /** Usual Minutes */
+      usual_minutes: number | null;
+      plan: components['schemas']['CutData'] | null;
       /** Exercises */
       exercises: components['schemas']['TodayExerciseData'][];
       /** Ask Break Reason */
@@ -1661,6 +1726,10 @@ export interface components {
       rest: components['schemas']['RestData'] | null;
       /** Easier Than Usual */
       easier_than_usual: boolean;
+      /** Shortened */
+      shortened: boolean;
+      /** Removed */
+      removed: components['schemas']['RemovedExerciseData'][];
       /** Exercises */
       exercises: components['schemas']['WorkoutExerciseData'][];
     };
@@ -2985,12 +3054,50 @@ export interface operations {
       };
     };
   };
+  restore_exercise_api_workouts__workout_id__exercises_restore_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        workout_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RestoreExerciseRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['WorkoutResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
   get_today_api_today_get: {
     parameters: {
       query: {
         today: string;
         day_id?: number | null;
         break_reason?: components['schemas']['BreakReason'] | null;
+        minutes?: number | null;
       };
       header?: {
         'x-init-data'?: string;

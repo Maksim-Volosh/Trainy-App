@@ -187,6 +187,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
             name: exercise.name,
             rest: '',
             custom: false,
+            priority: null,
           },
         ],
       })),

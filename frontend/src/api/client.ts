@@ -116,10 +116,16 @@ export const activateProgram = (id: number) => request<void>('POST', `/programs/
 
 export const deleteProgram = (id: number) => request<void>('DELETE', `/programs/${id}`);
 
-export function getToday(today: string, dayId: number | null, reason: BreakReason | null) {
+export function getToday(
+  today: string,
+  dayId: number | null,
+  reason: BreakReason | null,
+  minutes: number | null = null,
+) {
   const params = new URLSearchParams({ today });
   if (dayId !== null) params.set('day_id', `${dayId}`);
   if (reason !== null) params.set('break_reason', reason);
+  if (minutes !== null) params.set('minutes', `${minutes}`);
   return request<Today>('GET', `/today?${params}`);
 }
 
@@ -132,8 +138,15 @@ export const getHistory = () => request<HistoryItem[]>('GET', '/history');
 
 export const getCurrentWorkout = () => request<Workout | null>('GET', '/workouts/current');
 
-export const startWorkout = (today: string, dayId: number | null, reason: BreakReason | null) =>
-  request<Workout>('POST', '/workouts', { today, day_id: dayId, break_reason: reason });
+export const startWorkout = (
+  today: string,
+  dayId: number | null,
+  reason: BreakReason | null,
+  minutes: number | null = null,
+) => request<Workout>('POST', '/workouts', { today, day_id: dayId, break_reason: reason, minutes });
+
+export const restoreExercise = (id: number, exerciseId: number) =>
+  request<Workout>('POST', `/workouts/${id}/exercises/restore`, { exercise_id: exerciseId });
 
 export const getWorkout = (id: number) => request<Workout>('GET', `/workouts/${id}`);
 

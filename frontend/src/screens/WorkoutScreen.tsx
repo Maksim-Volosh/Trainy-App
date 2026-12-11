@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react
 import {
   addSet,
   addWorkoutExercise,
+  restoreExercise,
   deleteSet,
   deleteWorkout,
   finishWorkout,
@@ -477,6 +478,24 @@ export function WorkoutScreen(props: Props) {
           >
             {t('workout.addExercise')}
           </button>
+          {active && workout.removed.length > 0 && (
+            <>
+              <h2>{t('workout.removed')}</h2>
+              {workout.removed.map((item) => (
+                <div key={item.exercise_id} className="row">
+                  <p className="hint">{item.name}</p>
+                  <button
+                    type="button"
+                    className="secondary"
+                    aria-label={`${t('workout.restore')}: ${item.name}`}
+                    onClick={() => void run(() => restoreExercise(id, item.exercise_id))}
+                  >
+                    {t('workout.restore')}
+                  </button>
+                </div>
+              ))}
+            </>
+          )}
           {note}
         </Sheet>
       )}

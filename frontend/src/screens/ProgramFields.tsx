@@ -93,6 +93,17 @@ export function ExerciseSettings(props: {
           onChange={(event) => props.onChange({ rest: event.target.value })}
         />
       </label>
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={item.priority === true}
+          onChange={(event) => props.onChange({ priority: event.target.checked || null })}
+        />
+        <span>
+          {t('program.priority')}
+          <small>{t('program.priorityHint')}</small>
+        </span>
+      </label>
     </>
   );
 }
