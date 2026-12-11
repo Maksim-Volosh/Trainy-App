@@ -30,19 +30,20 @@ const row = (id: number, name: string, status: string, from: number | null, to: 
 test('says how many exercises grow, shows each change and opens its card', async () => {
   server([row(1, 'Жим', 'growing', 40, 45), row(2, 'Присед', 'plateau', 60, 60)]);
   const onOpen = vi.fn();
-  render(<ProgressScreen version={0} onOpen={onOpen} />);
+  render(<ProgressScreen version={0} onOpen={onOpen} onLibrary={vi.fn()} />);
 
   expect(await screen.findByText(/Растёт упражнений: 1 из 2/)).toBeTruthy();
   expect(screen.getByText('40×8 → 45×8')).toBeTruthy();
   expect(screen.getByText('Похоже на плато')).toBeTruthy();
-  expect(screen.getByText('эта неделя')).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Поиск упражнения'), { target: { value: 'при' } });
+  expect(screen.queryByText('Жим')).toBeNull();
   fireEvent.click(screen.getByText('Присед'));
   expect(onOpen).toHaveBeenCalledWith(2);
 });
 
 test('a newcomer is told when the answer will appear', async () => {
   server([row(1, 'Жим', 'low_data', null, 40)]);
-  render(<ProgressScreen version={0} onOpen={vi.fn()} />);
+  render(<ProgressScreen version={0} onOpen={vi.fn()} onLibrary={vi.fn()} />);
 
   expect(await screen.findByText(/на двух тренировках/)).toBeTruthy();
   expect(screen.getByText('40×8')).toBeTruthy();

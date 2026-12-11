@@ -1,9 +1,9 @@
-/** "Am I getting anywhere": one sentence, the exercises by status, the weeks. */
-import { useCallback } from 'react';
+/** "Am I getting anywhere": one sentence and the exercises by status. */
+import { useCallback, useState } from 'react';
 
 import { getProgress, type ExerciseProgress, type ProgressOverview } from '../api/client';
-import { LoadError, Skeleton } from '../components';
-import { formatDate, formatSet, today } from '../format';
+import { Cell, LoadError, Skeleton } from '../components';
+import { formatSet, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 
@@ -29,60 +29,76 @@ function change({ before, after, status }: ExerciseProgress): string {
   return status === 'growing' ? `${to}, ${t('progress.moreReps')}` : `${from} → ${to}`;
 }
 
-export function ProgressScreen(props: { version: number; onOpen: (id: number) => void }) {
-  const { version, onOpen } = props;
+interface Props {
+  version: number;
+  onOpen: (id: number) => void;
+  /** All exercises and making an own one. */
+  onLibrary: () => void;
+}
+
+export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
+  const [query, setQuery] = useState('');
   const load = useCallback(() => {
     void version;
     return getProgress(today());
   }, [version]);
   const { data, error, reload } = useLoad<ProgressOverview>(load);
 
-  if (error !== undefined) return <LoadError onRetry={reload} />;
+  const library = (
+    <ul className="group">
+      <li>
+        <Cell title={t('progress.all')} onClick={onLibrary} />
+      </li>
+    </ul>
+  );
+  if (error !== undefined) {
+    return (
+      <>
+        <LoadError onRetry={reload} />
+        {library}
+      </>
+    );
+  }
   if (!data) return <Skeleton />;
+
+  const wanted = query.trim().toLowerCase();
+  const found = data.exercises.filter((row) => row.name.toLowerCase().includes(wanted));
 
   return (
     <>
-      <h1>{t('progress.title')}</h1>
       <p>{conclusion(data.exercises)}</p>
       <p className="hint">{t('progress.period')}</p>
+      {data.exercises.length > 0 && (
+        <input
+          type="search"
+          value={query}
+          placeholder={t('progress.search')}
+          aria-label={t('progress.search')}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      )}
+      {wanted && !found.length && <p className="hint">{t('progress.notFound')}</p>}
       {GROUPS.map((status) => {
-        const rows = data.exercises.filter((row) => row.status === status);
+        const rows = found.filter((row) => row.status === status);
         if (!rows.length) return null;
         return (
           <section key={status}>
-            <h2>{t(`progress.${status}`)}</h2>
-            <ul className="list stack">
+            <h2 className="label">{t(`progress.${status}`)}</h2>
+            <ul className="group">
               {rows.map((row) => (
                 <li key={row.exercise_id}>
-                  <button
-                    type="button"
-                    className="card today-row"
+                  <Cell
+                    title={row.name}
+                    value={change(row)}
                     onClick={() => onOpen(row.exercise_id)}
-                  >
-                    <span>{row.name}</span>
-                    <strong>{change(row)}</strong>
-                  </button>
+                  />
                 </li>
               ))}
             </ul>
           </section>
         );
       })}
-      <section className="card">
-        <h2>{t('progress.weeks')}</h2>
-        <ul className="list">
-          {data.weeks.map((week, index) => (
-            <li key={week.start} className="week-row">
-              <span>
-                {index === data.weeks.length - 1
-                  ? t('progress.thisWeek')
-                  : t('progress.week', { date: formatDate(week.start) })}
-              </span>
-              <strong>{week.workouts}</strong>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {library}
     </>
   );
 }

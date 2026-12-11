@@ -74,6 +74,8 @@ const PREVIEW = {
 };
 const REPORT = { added_workouts: 2, added_sets: 5, duplicate_sets: 0, created_exercises: 1 };
 
+const WEEKS = [{ start: '2026-11-02', workouts: 2 }];
+
 const requests: { method: string; url: string; body: unknown }[] = [];
 let createStatus = 201;
 
@@ -97,6 +99,9 @@ beforeEach(() => {
     if (method === 'POST') {
       return Promise.resolve(new Response(JSON.stringify({ id: 7 }), { status: createStatus }));
     }
+    if (url.startsWith('/api/progress')) {
+      return Promise.resolve(new Response(JSON.stringify({ weeks: WEEKS, exercises: [] })));
+    }
     const body = url.startsWith('/api/today')
       ? TODAY
       : url === '/api/workouts/current'
@@ -115,7 +120,8 @@ afterEach(() => {
 
 async function openList() {
   render(<Home user={{ first_name: 'Макс' }} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Упражнения' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Прогресс' }));
+  fireEvent.click(await screen.findByText('Все упражнения и свои'));
   return screen.findByText(SUMMARY.name);
 }
 
@@ -206,10 +212,12 @@ test('shows the chosen day of the calendar and skips a planned workout', async (
     }
     if (url.startsWith('/api/plan')) return respond(sent.length ? [] : [planned]);
     if (url === '/api/history') return respond([]);
+    if (url.startsWith('/api/progress')) return respond({ weeks: WEEKS, exercises: [] });
     if (url.startsWith('/api/today')) return respond(TODAY);
     return respond(null);
   });
   render(<Home user={{ first_name: 'Макс' }} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Прогресс' }));
   fireEvent.click(screen.getByRole('button', { name: 'Календарь' }));
   // Without a chosen day the past workouts are listed; today is chosen by a tap.
   expect(await screen.findByText('Прошлые тренировки')).toBeTruthy();
@@ -297,4 +305,30 @@ test.each([
   fireEvent.click(screen.getByRole('button', { name: 'Плечо' }));
 
   await vi.waitFor(() => expect(urls.at(-1)).toContain('break_reason=injury'));
+});
+
+test('has four tabs, and the week line of today opens the week of the progress', async () => {
+  vi.stubGlobal('fetch', (url: string) => {
+    const muscle = { muscle: 'chest', sets: 4, planned: 10, target: null, sources: [] };
+    const data = url.startsWith('/api/today')
+      ? { ...TODAY, muscles: [muscle] }
+      : url.startsWith('/api/progress')
+        ? { weeks: WEEKS, exercises: [] }
+        : null;
+    return Promise.resolve(new Response(JSON.stringify(data)));
+  });
+  render(<Home user={{ first_name: 'Макс' }} />);
+
+  expect([...document.querySelectorAll('.tabbar button')].map((b) => b.textContent)).toEqual([
+    'Сегодня',
+    'Прогресс',
+    'Программы',
+    'Профиль',
+  ]);
+  fireEvent.click(await screen.findByText('За неделю: 4 из 10 подходов'));
+
+  expect(await screen.findByText('эта неделя')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Неделя' }).getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(screen.getByRole('button', { name: 'Упражнения' }));
+  expect(await screen.findByText('Все упражнения и свои')).toBeTruthy();
 });

@@ -7,11 +7,12 @@ import {
   type Area,
   startWorkout,
   type BreakReason,
+  type MuscleVolume,
   type PlannedWorkout,
   type Today,
   type TodayDay,
 } from '../api/client';
-import { Chips, LoadError, Sheet, Skeleton } from '../components';
+import { Cell, Chips, LoadError, Sheet, Skeleton } from '../components';
 import {
   formatDate,
   formatNumber,
@@ -22,7 +23,6 @@ import {
 } from '../format';
 import { options, t } from '../i18n';
 import { useLoad } from '../useLoad';
-import { MuscleBars } from './MuscleBars';
 import { PlanActions } from './PlanActions';
 import { mainReason } from './conclusion';
 import { LimitCard, PainSheet, WhatsNew } from './Pain';
@@ -37,7 +37,16 @@ interface Props {
   onWorkout: (id: number) => void;
   onOpenExercise: (id: number) => void;
   onPrograms: () => void;
-  onProgress: () => void;
+  /** The sets of the week, in the progress tab. */
+  onWeek: () => void;
+}
+
+function weekLine(muscles: MuscleVolume[]): string {
+  const sum = (of: (m: MuscleVolume) => number) =>
+    muscles.reduce((total, muscle) => total + of(muscle), 0);
+  const done = formatNumber(sum((m) => m.sets));
+  const plan = sum((m) => m.planned ?? 0);
+  return plan ? t('today.week', { done, plan: formatNumber(plan) }) : t('today.weekDone', { done });
 }
 
 const PAUSE_ANSWERS: BreakReason[] = ['sick', 'injury', 'rest'];
@@ -128,7 +137,7 @@ export function TodayScreen({
   onWorkout,
   onOpenExercise,
   onPrograms,
-  onProgress,
+  onWeek,
 }: Props) {
   const [dayId, setDayId] = useState<number | null>(null);
   const [reason, setReason] = useState<BreakReason | null>(null);
@@ -463,10 +472,13 @@ export function TodayScreen({
           )}
         </>
       )}
-      <button type="button" className="link" onClick={onProgress}>
-        {t('progress.link')}
-      </button>
-      {data.muscles && <MuscleBars muscles={data.muscles} />}
+      {data.muscles && (
+        <ul className="group">
+          <li>
+            <Cell title={weekLine(data.muscles)} onClick={onWeek} />
+          </li>
+        </ul>
+      )}
     </>
   );
 }

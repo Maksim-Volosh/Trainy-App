@@ -14,24 +14,24 @@ import { ExerciseHistory } from './screens/ExerciseHistory';
 import { ExerciseList } from './screens/ExerciseList';
 import { TabIcon } from './components';
 import { Guide, type Topic } from './screens/guide';
-import { CalendarScreen } from './screens/CalendarScreen';
 import { ImportScreen } from './screens/ImportScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { ProgramEditor } from './screens/ProgramEditor';
 import { ProgramList } from './screens/ProgramList';
 import { ProgramView } from './screens/ProgramView';
-import { ProgressScreen } from './screens/ProgressScreen';
+import { ProgressTab, type ProgressSection } from './screens/ProgressTab';
 import { SummaryScreen } from './screens/SummaryScreen';
 import { TodayScreen } from './screens/TodayScreen';
 import { WorkoutScreen } from './screens/WorkoutScreen';
 import { confirm } from './telegram';
 
-type Tab = 'today' | 'programs' | 'history' | 'list' | 'profile';
+type Tab = 'today' | 'progress' | 'programs' | 'profile';
 
 type Route =
-  | { name: Tab }
+  | { name: Exclude<Tab, 'progress'> }
+  | { name: 'progress'; section?: ProgressSection }
+  | { name: 'list' }
   | { name: 'import' }
-  | { name: 'progress' }
   | { name: 'program'; id: number | null }
   | { name: 'view'; id: number }
   | { name: 'pick'; onPick: (exercise: ExerciseSummary) => void }
@@ -44,13 +44,9 @@ type Route =
 
 const TABS: { tab: Tab; label: TranslationKey }[] = [
   { tab: 'today', label: 'tab.today' },
+  { tab: 'progress', label: 'tab.progress' },
   { tab: 'programs', label: 'tab.programs' },
-  { tab: 'history', label: 'tab.history' },
-  { tab: 'list', label: 'tab.exercises' },
-  {
-    tab: 'profile',
-    label: 'tab.profile',
-  },
+  { tab: 'profile', label: 'tab.profile' },
 ];
 
 function TabBar({ current, onSelect }: { current: Tab; onSelect: (tab: Tab) => void }) {
@@ -172,6 +168,11 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
     setStack((current) => [...current.slice(0, -1), { name: 'summary', id }]);
   };
 
+  const openWeek = () => {
+    refresh();
+    scrolls.current = [];
+    setStack([{ name: 'progress', section: 'week' }]);
+  };
   const openExercise = (id: number) => push({ name: 'card', id });
   const openWorkout = (id: number) => push({ name: 'workout', id });
   const openHistory = (id: number) => push({ name: 'exerciseHistory', id });
@@ -187,7 +188,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onWorkout={openWorkout}
             onOpenExercise={openExercise}
             onPrograms={() => toRoot('programs')}
-            onProgress={() => push({ name: 'progress' })}
+            onWeek={openWeek}
           />
         );
       case 'workout':
@@ -217,16 +218,16 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
         );
       case 'summary':
         return <SummaryScreen id={route.id} onClose={() => toRoot('today')} />;
-      case 'history':
+      case 'progress':
         return (
-          <CalendarScreen
+          <ProgressTab
             version={version}
-            onOpen={openWorkout}
-            onProgress={() => push({ name: 'progress' })}
+            initial={route.section}
+            onOpenExercise={openExercise}
+            onOpenWorkout={openWorkout}
+            onLibrary={() => push({ name: 'list' })}
           />
         );
-      case 'progress':
-        return <ProgressScreen version={version} onOpen={openExercise} />;
       case 'profile':
         return (
           <ProfileScreen

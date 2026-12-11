@@ -1,0 +1,101 @@
+/** Everything about "how is it going": exercises, the sets of the week, the calendar. */
+import { useCallback, useState } from 'react';
+
+import { getProgress, getToday, type ProgressOverview, type Today } from '../api/client';
+import { LoadError, Skeleton } from '../components';
+import { formatDate, today } from '../format';
+import { t } from '../i18n';
+import { useLoad } from '../useLoad';
+import { CalendarScreen } from './CalendarScreen';
+import { MuscleBars } from './MuscleBars';
+import { ProgressScreen } from './ProgressScreen';
+
+const SECTIONS = [
+  ['exercises', 'progress.segExercises'],
+  ['week', 'progress.segWeek'],
+  ['calendar', 'progress.segCalendar'],
+] as const;
+export type ProgressSection = (typeof SECTIONS)[number][0];
+
+function Week({ version }: { version: number }) {
+  const load = useCallback(() => {
+    void version;
+    return Promise.all([getToday(today(), null, null, null), getProgress(today())]);
+  }, [version]);
+  const { data, error, reload } = useLoad<[Today, ProgressOverview]>(load);
+
+  if (error !== undefined) return <LoadError onRetry={reload} />;
+  if (!data) return <Skeleton />;
+  const [{ muscles }, { weeks }] = data;
+
+  return (
+    <>
+      {muscles ? (
+        <MuscleBars muscles={muscles} />
+      ) : (
+        <p className="hint">{t('progress.noCounter')}</p>
+      )}
+      <section className="card">
+        <h2>{t('progress.weeks')}</h2>
+        <ul className="list">
+          {weeks.map((week, index) => (
+            <li key={week.start} className="week-row">
+              <span>
+                {index === weeks.length - 1
+                  ? t('progress.thisWeek')
+                  : t('progress.week', { date: formatDate(week.start) })}
+              </span>
+              <strong>{week.workouts}</strong>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
+
+interface Props {
+  version: number;
+  initial?: ProgressSection;
+  onOpenExercise: (id: number) => void;
+  onOpenWorkout: (id: number) => void;
+  onLibrary: () => void;
+}
+
+export function ProgressTab(props: Props) {
+  const { version } = props;
+  const [section, setSection] = useState<ProgressSection>(props.initial ?? 'exercises');
+  const at = SECTIONS.findIndex(([name]) => name === section);
+
+  return (
+    <>
+      <h1>{t('progress.title')}</h1>
+      <div className="seg" role="group" aria-label={t('progress.title')}>
+        <i aria-hidden="true" style={{ transform: `translateX(${at * 100}%)` }} />
+        {SECTIONS.map(([name, label]) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={section === name}
+            onClick={() => setSection(name)}
+          >
+            {t(label)}
+          </button>
+        ))}
+      </div>
+      <div key={section} className="seg-body">
+        {section === 'exercises' && (
+          <ProgressScreen
+            version={version}
+            onOpen={props.onOpenExercise}
+            onLibrary={props.onLibrary}
+          />
+        )}
+        {section === 'week' && <Week version={version} />}
+        {section === 'calendar' && (
+          <CalendarScreen version={version} onOpen={props.onOpenWorkout} />
+        )}
+      </div>
+    </>
+  );
+}

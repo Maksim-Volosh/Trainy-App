@@ -19,10 +19,7 @@ function Legend({ rows }: { rows: [ReactNode, TranslationKey][] }) {
   );
 }
 
-const tabMark = (
-  tab: 'today' | 'programs' | 'history' | 'list' | 'profile',
-  label: TranslationKey,
-) => (
+const tabMark = (tab: 'today' | 'progress' | 'programs' | 'profile', label: TranslationKey) => (
   <span className="tab-mark">
     <TabIcon tab={tab} />
     {t(label)}
@@ -40,9 +37,8 @@ const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> 
         <Legend
           rows={[
             [tabMark('today', 'tab.today'), 'guide.tabs.today'],
+            [tabMark('progress', 'tab.progress'), 'guide.tabs.progress'],
             [tabMark('programs', 'tab.programs'), 'guide.tabs.programs'],
-            [tabMark('history', 'tab.history'), 'guide.tabs.history'],
-            [tabMark('list', 'tab.exercises'), 'guide.tabs.exercises'],
             [tabMark('profile', 'tab.profile'), 'guide.tabs.profile'],
           ]}
         />
