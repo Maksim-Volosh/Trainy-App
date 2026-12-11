@@ -129,11 +129,3 @@ export function toRequest(draft: Draft): ProgramRequest {
     })),
   };
 }
-
-export function move<T>(list: T[], index: number, shift: number): T[] {
-  const target = index + shift;
-  if (target < 0 || target >= list.length) return list;
-  const result = [...list];
-  [result[index], result[target]] = [result[target], result[index]];
-  return result;
-}

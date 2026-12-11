@@ -16,7 +16,6 @@ import { confirm } from '../telegram';
 import { useLoad } from '../useLoad';
 import {
   emptyDraft,
-  move,
   newKey,
   toDraft,
   toRequest,
@@ -27,6 +26,7 @@ import {
 } from './programDraft';
 import { ExerciseSettings, TargetFields } from './ProgramFields';
 import { formatItem } from './programFormat';
+import { moved, useDragOrder, type RowProps } from './useDragOrder';
 
 interface Props {
   id: number | null;
@@ -38,19 +38,12 @@ interface Props {
 
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 
-function Controls(props: {
-  onMove: (shift: number) => void;
-  onCopy?: () => void;
-  onRemove: () => void;
-}) {
+/** Fields keep their own touches: holding one must not start moving the row. */
+const FIELD = 'input, select, textarea, button';
+
+function Controls(props: { onCopy?: () => void; onRemove: () => void }) {
   return (
     <div className="row compact">
-      <button type="button" className="secondary" onClick={() => props.onMove(-1)}>
-        {t('program.up')}
-      </button>
-      <button type="button" className="secondary" onClick={() => props.onMove(1)}>
-        {t('program.down')}
-      </button>
       {props.onCopy && (
         <button type="button" className="secondary" onClick={props.onCopy}>
           {t('program.copy')}
@@ -68,14 +61,23 @@ function Item(props: {
   shared: TargetDraft;
   config: ProgramDefaults;
   onChange: (changes: Partial<ItemDraft>) => void;
-  onMove: (shift: number) => void;
   onRemove: () => void;
+  row: RowProps;
 }) {
-  const { item } = props;
+  const { item, row } = props;
   return (
-    <details className="card">
+    <details
+      {...row}
+      className={['card', 'movable', row.className].filter(Boolean).join(' ')}
+      onPointerDown={(event) => {
+        if (!(event.target as Element).closest(FIELD)) row.onPointerDown(event);
+      }}
+    >
       <summary>
         {item.name} <small>{formatItem(item, props.shared)}</small>
+        <span className="grip" aria-hidden="true">
+          ≡
+        </span>
       </summary>
       <ExerciseSettings
         item={item}
@@ -83,8 +85,44 @@ function Item(props: {
         config={props.config}
         onChange={props.onChange}
       />
-      <Controls onMove={props.onMove} onRemove={props.onRemove} />
+      <Controls onRemove={props.onRemove} />
     </details>
+  );
+}
+
+/** The exercises of one day: hold one and drag it to change the order. */
+function Items(props: {
+  day: DayDraft;
+  shared: TargetDraft;
+  config: ProgramDefaults;
+  onChange: (update: (day: DayDraft) => DayDraft) => void;
+}) {
+  const { day, onChange } = props;
+  const drag = useDragOrder((from, to) =>
+    onChange((d) => ({ ...d, items: moved(d.items, from, to) })),
+  );
+  if (day.items.length === 0) return null;
+  return (
+    <div className="stack drag-list">
+      {day.items.map((item, position) => (
+        <Item
+          key={item.key}
+          item={item}
+          shared={props.shared}
+          config={props.config}
+          row={drag(position)}
+          onChange={(changes) =>
+            onChange((d) => ({
+              ...d,
+              items: d.items.map((i) => (i.key === item.key ? { ...i, ...changes } : i)),
+            }))
+          }
+          onRemove={() =>
+            onChange((d) => ({ ...d, items: d.items.filter((i) => i.key !== item.key) }))
+          }
+        />
+      ))}
+    </div>
   );
 }
 
@@ -102,6 +140,9 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
       onUnsaved(true);
     },
     [onUnsaved],
+  );
+  const dragDay = useDragOrder((from, to) =>
+    change((current) => ({ ...current, days: moved(current.days, from, to) })),
   );
   const changeDay = (key: number, update: (day: DayDraft) => DayDraft) =>
     change((current) => ({
@@ -205,78 +246,83 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
         </select>
       </label>
 
-      {draft.days.map((day, index) => (
-        <section className="day" key={day.key}>
-          <label>
-            {t('program.dayName')}
-            <input
-              value={day.name}
-              maxLength={80}
-              onChange={(event) => changeDay(day.key, (d) => ({ ...d, name: event.target.value }))}
-            />
-          </label>
-          {draft.schedule === 'weekdays' && (
-            <div className="row compact">
-              {WEEKDAYS.map((weekday) => (
-                <button
-                  key={weekday}
-                  type="button"
-                  className="chip"
-                  aria-pressed={day.weekdays.includes(weekday)}
-                  onClick={() =>
-                    changeDay(day.key, (d) => ({
-                      ...d,
-                      weekdays: d.weekdays.includes(weekday)
-                        ? d.weekdays.filter((value) => value !== weekday)
-                        : [...d.weekdays, weekday],
-                    }))
+      {(draft.days.length > 1 || draft.days.some((day) => day.items.length > 1)) && (
+        <p className="hint">{t('program.dragHint')}</p>
+      )}
+      <div className="stack drag-list">
+        {draft.days.map((day, index) => {
+          const row = dragDay(index);
+          return (
+            <section
+              key={day.key}
+              {...row}
+              className={['day', 'movable', row.className].filter(Boolean).join(' ')}
+              onPointerDown={(event) => {
+                // A day is long and full of fields: it moves by its handle only.
+                if ((event.target as Element).closest('.day-grip')) row.onPointerDown(event);
+              }}
+            >
+              {draft.days.length > 1 && (
+                <span className="grip day-grip" aria-hidden="true">
+                  ≡
+                </span>
+              )}
+              <label>
+                {t('program.dayName')}
+                <input
+                  value={day.name}
+                  maxLength={80}
+                  onChange={(event) =>
+                    changeDay(day.key, (d) => ({ ...d, name: event.target.value }))
                   }
-                >
-                  {t(`weekday.${weekday}`)}
-                </button>
-              ))}
-            </div>
-          )}
-          {day.items.map((item, position) => (
-            <Item
-              key={item.key}
-              item={item}
-              shared={draft.defaults}
-              config={defaults}
-              onChange={(changes) =>
-                changeDay(day.key, (d) => ({
-                  ...d,
-                  items: d.items.map((i) => (i.key === item.key ? { ...i, ...changes } : i)),
-                }))
-              }
-              onMove={(shift) =>
-                changeDay(day.key, (d) => ({ ...d, items: move(d.items, position, shift) }))
-              }
-              onRemove={() =>
-                changeDay(day.key, (d) => ({
-                  ...d,
-                  items: d.items.filter((i) => i.key !== item.key),
-                }))
-              }
-            />
-          ))}
-          <button
-            data-coach="add-exercise"
-            type="button"
-            className="secondary"
-            onClick={() => addExercise(day.key)}
-          >
-            {t('program.addExercise')}
-          </button>
-          <Controls
-            onMove={(shift) => change((c) => ({ ...c, days: move(c.days, index, shift) }))}
-            onCopy={() => copyDay(index)}
-            onRemove={() =>
-              change((c) => ({ ...c, days: c.days.filter((d) => d.key !== day.key) }))
-            }
-          />
-        </section>
-      ))}
+                />
+              </label>
+              {draft.schedule === 'weekdays' && (
+                <div className="row compact">
+                  {WEEKDAYS.map((weekday) => (
+                    <button
+                      key={weekday}
+                      type="button"
+                      className="chip"
+                      aria-pressed={day.weekdays.includes(weekday)}
+                      onClick={() =>
+                        changeDay(day.key, (d) => ({
+                          ...d,
+                          weekdays: d.weekdays.includes(weekday)
+                            ? d.weekdays.filter((value) => value !== weekday)
+                            : [...d.weekdays, weekday],
+                        }))
+                      }
+                    >
+                      {t(`weekday.${weekday}`)}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <Items
+                day={day}
+                shared={draft.defaults}
+                config={defaults}
+                onChange={(update) => changeDay(day.key, update)}
+              />
+              <button
+                data-coach="add-exercise"
+                type="button"
+                className="secondary"
+                onClick={() => addExercise(day.key)}
+              >
+                {t('program.addExercise')}
+              </button>
+              <Controls
+                onCopy={() => copyDay(index)}
+                onRemove={() =>
+                  change((c) => ({ ...c, days: c.days.filter((d) => d.key !== day.key) }))
+                }
+              />
+            </section>
+          );
+        })}
+      </div>
       <button data-coach="add-day" type="button" className="secondary" onClick={addDay}>
         {t('program.addDay')}
       </button>
