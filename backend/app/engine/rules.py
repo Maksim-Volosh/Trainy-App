@@ -276,7 +276,11 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     reduced = _reduced(last_weight, percent, facts.step)
     personal = facts.personal_break
     # The user's own pauses may only make the reduction smaller, and only after rest.
-    if personal is not None and reason in (BreakReason.REST, BreakReason.BUSY):
+    if (
+        personal is not None
+        and pause < config.personal_max_days
+        and reason in (BreakReason.REST, BreakReason.BUSY)
+    ):
         own = _reduced(last_weight, min(percent, personal.loss * 100), facts.step)
         if own != reduced:
             if draft.weight < own:

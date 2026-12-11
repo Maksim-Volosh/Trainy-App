@@ -117,7 +117,7 @@ def test_heavy_losses_never_reduce_more_than_the_table() -> None:
 
 
 def test_small_losses_reduce_less_than_the_table() -> None:
-    suggestion = run(100, personal=PersonalBreak(Decimal("0.05"), 4))
+    suggestion = run(89, personal=PersonalBreak(Decimal("0.05"), 4))
 
     assert (suggestion.weight, suggestion.main) == (Decimal("57.5"), Code.BREAK_REDUCE_PERSONAL)
     assert Flag.AFTER_BREAK in suggestion.flags
@@ -168,3 +168,11 @@ def test_a_pause_is_asked_about_when_long_for_this_user(
 
 def test_nobody_is_asked_before_the_first_workout() -> None:
     assert not long_pause([], TODAY, CONFIG)
+
+
+@pytest.mark.parametrize(("ago", "weight"), [(89, "60"), (90, "52.5"), (200, "45")])
+def test_past_pauses_say_nothing_about_a_pause_of_three_months(ago: int, weight: str) -> None:
+    made = run(ago, personal=PersonalBreak(Decimal(0), 5))
+
+    assert made.weight == Decimal(weight)
+    assert (Code.BREAK_REDUCE_PERSONAL in [r.code for r in made.reasons]) is (ago < 90)
