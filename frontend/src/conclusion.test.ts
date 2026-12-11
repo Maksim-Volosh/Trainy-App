@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 
 import type { Suggestion } from './api/client';
 import { conclusion } from './screens/conclusion';
+import { reasonText } from './screens/SuggestionBlock';
 
 type Reason = Suggestion['reasons'][number];
 
@@ -65,4 +66,13 @@ test('keeps the rest in mind when a far heavier set is left out', () => {
     'В прошлый раз твой рабочий вес был 120 кг, возьмём его за основу: 140\u00a0кг\u00a0×\u00a03 пока тяжеловато. ' +
       'Но мышцы отдыхали 16 дней, поэтому начнём легче: 115 кг.',
   );
+});
+
+test('names the usual weight in the short line and what became of it', () => {
+  const off = reason('off_range', 0, { heavy: '140', reps: '3', usual: '120' });
+  const short = (weight: number) => reasonText(off, suggestion(weight, 140, off));
+
+  expect(short(120)).toBe('Берём за основу 120 кг.');
+  expect(short(115)).toBe('Берём за основу 120 кг, после отдыха чуть легче.');
+  expect(short(125)).toBe('Берём за основу 120 кг и прибавляем.');
 });

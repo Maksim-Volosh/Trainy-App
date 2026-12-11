@@ -12,7 +12,13 @@ export function reasonText(reason: Reason, suggestion: Suggestion): string {
   const params = Object.fromEntries(
     Object.entries(reason.params).map(([key, value]) => [key, formatNumber(Number(value))]),
   );
-  return t(`reason.${reason.code}`, {
+  // What became of the usual weight is said together with it.
+  let code: Parameters<typeof t>[0] = `reason.${reason.code}`;
+  const usual = Number(reason.params.usual);
+  if (reason.code === 'off_range' && suggestion.weight !== null && suggestion.weight !== usual) {
+    code = suggestion.weight < usual ? 'reason.off_range_rest' : 'reason.off_range_more';
+  }
+  return t(code, {
     low: `${suggestion.reps_low}`,
     high: `${suggestion.reps_high}`,
     ...params,
