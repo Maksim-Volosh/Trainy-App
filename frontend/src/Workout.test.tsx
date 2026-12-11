@@ -400,6 +400,22 @@ test('adds a set and takes it away again', async () => {
   expect(rowTexts()).toHaveLength(1);
 });
 
+test('taking a planned set away keeps the numbers of the others', async () => {
+  workout.exercises[0].planned = [
+    { weight: 40, reps: 8, type: 'work' },
+    { weight: 40, reps: 9, type: 'work' },
+    { weight: 40, reps: 10, type: 'work' },
+  ];
+  await renderScreen();
+  expect(rowTexts()).toEqual(['40 кг × 9', '40 кг × 10']);
+
+  fireEvent.click(screen.getByLabelText('Убрать подход'));
+
+  // The first one is gone; the others did not move up the plan.
+  expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('9');
+  expect(rowTexts()).toEqual(['40 кг × 10']);
+});
+
 test('moves an exercise that is held and dragged in the list', async () => {
   workout.exercises.push({ ...workout.exercises[0], id: 22, name: 'Тяга' });
   await renderScreen();

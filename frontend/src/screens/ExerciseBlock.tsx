@@ -580,6 +580,10 @@ export function ExerciseBlock(props: Props) {
   });
 
   const removeRow = (id: string) => {
+    // The rows after it keep their own numbers; the plan is read by place, and they would
+    // otherwise move up it, so that the last one seems to be the one taken away.
+    const at = rows.findIndex((row) => row.id === id);
+    rows.slice(at + 1).forEach((row) => sets.edit(row.id, row.fields));
     sets.drop(
       id,
       ids.filter((row) => row !== id),
