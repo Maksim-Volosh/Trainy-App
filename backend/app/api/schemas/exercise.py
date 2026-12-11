@@ -24,8 +24,6 @@ from app.engine.types import Choice, Code, Flag, Reason, Rule, Scheme
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
 
-Day = date  # for classes that have a field named `date`
-
 
 class ExerciseSummaryResponse(BaseModel):
     id: int
@@ -108,20 +106,6 @@ class BestData(BaseModel):
     estimate: float | None
 
 
-class TrendPointData(BaseModel):
-    date: date
-    e1rm: float
-    weight: float  # the set the level is taken from
-    reps: int
-    set_date: Day
-
-
-class TrendData(BaseModel):
-    points: list[TrendPointData]
-    change_percent: int | None
-    since: date | None
-
-
 class ExerciseResponse(BaseModel):
     id: int
     name: str
@@ -144,7 +128,6 @@ class ExerciseResponse(BaseModel):
     working_weight: float | None
     best_weight: BestData | None
     best_estimate: BestData | None
-    trend: TrendData | None
 
 
 class ExerciseRequest(BaseModel):
@@ -227,22 +210,6 @@ def map_card_to_response(
         suggestion=map_suggestion_to_data(card.suggestion),
         status=card.progress.status,
         status_since=card.progress.since,
-        trend=None
-        if card.trend is None
-        else TrendData(
-            points=[
-                TrendPointData(
-                    date=p.day,
-                    e1rm=round(float(p.level), 1),
-                    weight=float(p.weight),
-                    reps=p.reps,
-                    set_date=p.set_day,
-                )
-                for p in card.trend.points
-            ],
-            change_percent=card.trend.change_percent,
-            since=card.trend.since,
-        ),
         status_history=[
             map_history_to_data(
                 HistoryEntry(

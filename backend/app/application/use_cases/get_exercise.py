@@ -1,6 +1,6 @@
 from dataclasses import dataclass
-from datetime import date, timedelta
-from decimal import ROUND_HALF_UP, Decimal
+from datetime import date
+from decimal import Decimal
 
 from app.application.services.workout_planner import WorkoutPlanner
 from app.application.services.workout_view import map_settings_to_addons
@@ -28,7 +28,7 @@ from app.domain.services.journal import (
 )
 from app.domain.services.stage import training_days
 from app.engine.config import EngineConfig
-from app.engine.progress import Point, Progress
+from app.engine.progress import Progress
 from app.engine.records import Record, estimate_max
 from app.engine.sets import counted_sets, detect_scheme, working_weight
 from app.engine.stage import stage_start
@@ -45,40 +45,16 @@ class Best:
 
 
 @dataclass(frozen=True)
-class Trend:
-    points: tuple[Point, ...]  # the level at each workout, oldest first
-    change_percent: int | None  # today's level against the compared one
-    since: date | None  # the day of the compared one
-
-
-@dataclass(frozen=True)
 class ExerciseCard:
     exercise: ExerciseEntity
     settings: ExerciseSettingsEntity | None
     history: list[HistoryEntry]  # the latest workouts, newest first
     suggestion: ExerciseSuggestion
     progress: Progress
-    trend: Trend | None
     working_weight: Decimal | None
     best_weight: Best | None
     best_estimate: Best | None
     records: list[list[Record | None]]  # for the sets of `history`
-
-
-def _trend(progress: Progress, config: EngineConfig) -> Trend | None:
-    """The level the status is judged by, from what it is compared with: never at odds."""
-    points, then = progress.points, progress.then
-    if len(points) < config.trend_min_workouts:
-        return None
-    start = points[-1].day - timedelta(days=config.growth_days)
-    if then is not None:
-        start = min(start, then.day)
-    shown = tuple(p for p in points if p.day >= start)
-    change = None
-    if then is not None:
-        percent = (points[-1].level / then.level - 1) * 100
-        change = int(percent.quantize(Decimal(1), rounding=ROUND_HALF_UP))
-    return Trend(shown, change, then.day if then else None)
 
 
 class GetExercise:
@@ -166,7 +142,6 @@ class GetExercise:
             history,
             suggestion,
             progress=progress,
-            trend=_trend(progress, self._config),
             working_weight=(
                 working_weight(last, detect_scheme(last), plan.reps_low)
                 if last and counted_sets(last)

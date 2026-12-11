@@ -46,8 +46,10 @@ class Stage:
         self.start = stage_start(days, config)
         first = self.start or (days[0] if days else today)
         self._pause = None
+        self.paused_on: date | None = None
         if self.start is not None:
-            self._pause = (self.start - days[days.index(self.start) - 1]).days
+            self.paused_on = days[days.index(self.start) - 1]
+            self._pause = (self.start - self.paused_on).days
         current = [w for w in trained if w.performed_on >= first]
         current_days = sorted({w.performed_on for w in current})
         self._weeks = max(1, round(((today - first).days + 1) / 7))
@@ -55,6 +57,7 @@ class Stage:
         ends = [*current_days, today]
         gaps = sorted(((b - a).days for a, b in pairwise(ends)), reverse=True)
         self._gaps = tuple(gaps[:2])
+        self._longest = max(pairwise(ends), key=lambda pair: pair[1] - pair[0], default=None)
         self._hard = self._hard_sets(current)
         self._share = self._planned_share(current, program)
 
@@ -134,5 +137,7 @@ class Stage:
             weights=weights,
             planned_share=self._share,
             regained=back,
+            paused_on=self.paused_on,
+            longest_gap=self._longest,
         )
         return reasons(facts, self._config)

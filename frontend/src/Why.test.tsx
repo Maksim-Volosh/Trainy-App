@@ -34,6 +34,18 @@ const why = {
   prior: null,
   reasons: [],
   peak: null,
+  stage_paused_on: null,
+  trend: {
+    points: ['2020-04-18', '2020-11-02'].map((date, i) => ({
+      date,
+      e1rm: i ? 82 : 91,
+      weight: 70,
+      reps: 8,
+      set_date: date,
+    })),
+    change_percent: -10,
+    since: '2020-04-18',
+  },
 };
 
 function show(body: object) {
@@ -46,8 +58,7 @@ test('a decline says since when, both levels and what ends it', async () => {
 
   expect(await screen.findByText(/на 10\s% ниже\./)).toBeTruthy();
   expect(screen.getByText('спад с 18 апреля 2020')).toBeTruthy();
-  expect(screen.getByText('уровень 91 кг')).toBeTruthy();
-  expect(screen.getByText('уровень 82 кг')).toBeTruthy();
+  expect(screen.getByText(/2 ноября 2020: уровень 82 кг/)).toBeTruthy();
   expect(screen.getByText(/на двух следующих тренировках: станет «стоит на месте»/)).toBeTruthy();
 });
 
@@ -76,6 +87,7 @@ test('after a long pause it shows the stage, what was before it and the reasons'
   show({
     ...why,
     stage_start: '2020-09-03',
+    stage_paused_on: '2020-07-16',
     prior: { day: '2020-04-18', weight: 70, reps: 10, regained: false },
     reasons: [
       {
@@ -91,5 +103,5 @@ test('after a long pause it shows the stage, what was before it and the reasons'
 
   expect(await screen.findByText(/До перерыва: 70 кг × 10 — ещё не вернул/)).toBeTruthy();
   expect(screen.getByText(/на мышцу «Грудь»: 4,7/)).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'За всё время' })).toBeTruthy();
+  expect(screen.getByText(/с 16 июля 2020 тренировок не было/)).toBeTruthy();
 });

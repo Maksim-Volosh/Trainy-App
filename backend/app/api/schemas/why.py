@@ -39,6 +39,23 @@ class GoalData(BaseModel):
     becomes: Status
 
 
+Day = date  # for classes that have a field named `date`
+
+
+class TrendPointData(BaseModel):
+    date: date
+    e1rm: float
+    weight: float  # the set the level is taken from
+    reps: int
+    set_date: Day
+
+
+class TrendData(BaseModel):
+    points: list[TrendPointData]
+    change_percent: int | None
+    since: date | None
+
+
 class WhyResponse(BaseModel):
     status: Status
     since: date | None
@@ -55,6 +72,8 @@ class WhyResponse(BaseModel):
     prior: PriorBestResponse | None
     reasons: list[ReasonResponse]
     peak: LevelData | None
+    trend: TrendData | None
+    stage_paused_on: date | None
 
 
 def _kilograms(value: Decimal) -> float:
@@ -112,4 +131,21 @@ def map_explanation_to_response(found: ProgressExplanation) -> WhyResponse:
         else PriorBestResponse.model_validate(asdict(found.prior)),
         reasons=[ReasonResponse.model_validate(asdict(r)) for r in found.reasons],
         peak=_map_point(found.peak),
+        stage_paused_on=found.stage_paused_on,
+        trend=None
+        if found.trend is None
+        else TrendData(
+            points=[
+                TrendPointData(
+                    date=p.day,
+                    e1rm=_kilograms(p.level),
+                    weight=float(p.weight),
+                    reps=p.reps,
+                    set_date=p.set_day,
+                )
+                for p in found.trend.points
+            ],
+            change_percent=found.trend.change_percent,
+            since=found.trend.since,
+        ),
     )

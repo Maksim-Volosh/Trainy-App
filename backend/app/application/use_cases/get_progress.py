@@ -61,6 +61,7 @@ class ProgressOverview:
     weeks: list[Week]  # oldest first
     exercises: list[ExerciseProgress]  # the latest done first
     stage_start: date | None  # None: there was no long pause
+    stage_paused_on: date | None
     reasons: tuple[Reason, ...]  # what holds for the exercises that do not grow
 
 
@@ -168,4 +169,4 @@ class GetProgress:
             None, [], regained=all(not r.prior or r.prior.regained for r in stuck)
         )
         summary = _summary(shared, stuck, self._config.reason_limit) if stuck else ()
-        return ProgressOverview(weeks, shown, stage.start, summary)
+        return ProgressOverview(weeks, shown, stage.start, stage.paused_on, summary)

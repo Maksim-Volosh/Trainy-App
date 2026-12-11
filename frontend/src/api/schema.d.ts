@@ -1093,7 +1093,6 @@ export interface components {
       working_weight: number | null;
       best_weight: components['schemas']['BestData'] | null;
       best_estimate: components['schemas']['BestData'] | null;
-      trend: components['schemas']['TrendData'] | null;
     };
     /**
      * ExerciseSettingsData
@@ -1591,6 +1590,8 @@ export interface components {
       exercises: components['schemas']['ExerciseProgressResponse'][];
       /** Stage Start */
       stage_start: string | null;
+      /** Stage Paused On */
+      stage_paused_on: string | null;
       /** Reasons */
       reasons: components['schemas']['ReasonResponse'][];
     };
@@ -1639,6 +1640,8 @@ export interface components {
       muscle: components['schemas']['Muscle'] | null;
       /** Day */
       day: string | null;
+      /** Since */
+      since: string | null;
     };
     /**
      * RecordColor
@@ -2097,6 +2100,9 @@ export interface components {
       /** Reasons */
       reasons: components['schemas']['ReasonResponse'][];
       peak: components['schemas']['LevelData'] | null;
+      trend: components['schemas']['TrendData'] | null;
+      /** Stage Paused On */
+      stage_paused_on: string | null;
     };
     /** WorkoutDetailsRequest */
     WorkoutDetailsRequest: {

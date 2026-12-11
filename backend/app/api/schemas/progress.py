@@ -29,6 +29,7 @@ class ReasonResponse(BaseModel):
     value: float | None
     muscle: Muscle | None
     day: date | None
+    since: date | None
 
 
 class ExerciseProgressResponse(BaseModel):
@@ -52,6 +53,7 @@ class ProgressResponse(BaseModel):
     weeks: list[WeekResponse]
     exercises: list[ExerciseProgressResponse]
     stage_start: date | None
+    stage_paused_on: date | None  # the last workout before the pause the stage began after
     reasons: list[ReasonResponse]
 
 

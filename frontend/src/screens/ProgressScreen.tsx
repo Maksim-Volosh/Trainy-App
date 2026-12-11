@@ -1,17 +1,12 @@
 /** "Am I getting anywhere": one sentence and the exercises by status. */
 import { useCallback, useState } from 'react';
 
-import {
-  getProgress,
-  type ExerciseProgress,
-  type ProgressOverview,
-  type Scope,
-} from '../api/client';
+import { getProgress, type ExerciseProgress, type ProgressOverview } from '../api/client';
 import { Cell, LoadError, Skeleton } from '../components';
-import { formatSet, formatStatus, today } from '../format';
+import { formatDate, formatSet, formatStatus, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
-import { priorText, Reasons, ScopeSwitch } from './Stage';
+import { priorText, Reasons } from './Stage';
 import { WhySheet } from './Why';
 
 // The bad news first.
@@ -49,11 +44,10 @@ interface Props {
 export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
   const [query, setQuery] = useState('');
   const [why, setWhy] = useState<number | null>(null);
-  const [scope, setScope] = useState<Scope>('stage');
   const load = useCallback(() => {
     void version;
-    return getProgress(today(), scope);
-  }, [version, scope]);
+    return getProgress(today());
+  }, [version]);
   const { data, error, reload } = useLoad<ProgressOverview>(load);
 
   const library = (
@@ -78,8 +72,13 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
 
   return (
     <>
-      {data.stage_start && (
-        <ScopeSwitch start={data.stage_start} scope={scope} onChange={setScope} />
+      {data.stage_start && data.stage_paused_on && (
+        <p className="hint">
+          {t('why.sinceBreak', {
+            date: formatDate(data.stage_start),
+            since: formatDate(data.stage_paused_on),
+          })}
+        </p>
       )}
       <p>{conclusion(data.exercises)}</p>
       <Reasons reasons={data.reasons} />
@@ -107,7 +106,7 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
                     value={change(row)}
                     onClick={() => onOpen(row.exercise_id)}
                   />
-                  {row.status === 'low_data' && scope === 'stage' && data.stage_start && (
+                  {row.status === 'low_data' && data.stage_start && (
                     <p className="hint">{t('progress.times', { count: `${row.workouts}` })}</p>
                   )}
                   {row.prior && <p className="hint">{priorText(row.prior)}</p>}
@@ -129,7 +128,7 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
       })}
       {library}
       {why !== null && (
-        <WhySheet exerciseId={why} scope={scope} onClose={() => setWhy(null)} onChanged={reload} />
+        <WhySheet exerciseId={why} onClose={() => setWhy(null)} onChanged={reload} />
       )}
     </>
   );

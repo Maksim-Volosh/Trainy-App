@@ -35,6 +35,8 @@ class StageFacts:
     weights: tuple[Decimal, ...]  # the weight of the best set, latest workouts, oldest first
     planned_share: int | None  # percent of the planned day that gets done
     regained: bool  # the best set from before the pause
+    paused_on: date | None = None  # the last workout before the pause
+    longest_gap: tuple[date, date] | None = None  # from the workout before it to the one after
 
 
 @dataclass(frozen=True)
@@ -45,21 +47,27 @@ class Reason:
     value: Decimal | None = None
     muscle: str | None = None
     day: date | None = None
+    since: date | None = None  # where the pause the reason speaks of began
 
 
 def reasons(facts: StageFacts, config: EngineConfig) -> tuple[Reason, ...]:
     """The most important first, as many as the config allows."""
     found: list[Reason] = []
     if facts.pause_days is not None and not facts.regained:
-        found.append(Reason(ReasonCode.BREAK, count=facts.pause_days, day=facts.start))
+        found.append(
+            Reason(ReasonCode.BREAK, count=facts.pause_days, day=facts.start, since=facts.paused_on)
+        )
     longest = facts.longest_gaps[0] if facts.longest_gaps else 0
     if facts.per_week < config.reason_workouts_per_week or longest >= config.reason_gap_days:
+        gap = facts.longest_gap
         found.append(
             Reason(
                 ReasonCode.IRREGULAR,
                 value=facts.per_week,
                 count=longest,
                 total=facts.longest_gaps[1] if len(facts.longest_gaps) > 1 else None,
+                since=gap[0] if gap else None,
+                day=gap[1] if gap else None,
             )
         )
     if facts.done is not None and facts.done < facts.weeks * config.reason_exercise_per_week:

@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from 'react';
 
-import type { Exercise } from '../api/client';
+import type { Why } from '../api/client';
 import { formatDate, formatNumber, formatWeight } from '../format';
 import { t } from '../i18n';
 
@@ -15,7 +15,7 @@ const FLAT_SPAN = 0.1;
 const SAME_PERCENT = 3;
 
 /** The level the verdict is judged by: numbers on the side, dates below, any point on tap. */
-export function TrendChart({ trend }: { trend: NonNullable<Exercise['trend']> }) {
+export function TrendChart({ trend }: { trend: NonNullable<Why['trend']> }) {
   const [picked, setPicked] = useState<number>();
   const { points, change_percent: change, since } = trend;
   const days = points.map((p) => Date.parse(p.date));
@@ -42,24 +42,14 @@ export function TrendChart({ trend }: { trend: NonNullable<Exercise['trend']> })
   };
 
   const set = `${formatWeight(point.weight)} × ${point.reps}`;
-  // The example is shown only where the plain formula gives the number: not with body weight
-  // added or repetitions above the counted ones.
-  const plain = Math.abs(point.weight * (1 + point.reps / 30) - point.e1rm) < 0.5;
-
-  let conclusion = '';
-  if (change !== null && since && then >= 0) {
-    const same = Math.abs(change) < SAME_PERCENT;
-    const values_ = {
-      date: formatDate(since),
-      then: formatWeight(points[then].e1rm),
-      now: formatWeight(points[last].e1rm),
-      change: `${change > 0 ? '+' : '−'}${formatNumber(Math.abs(change))}`,
-    };
-    conclusion = t(same ? 'trend.same' : 'trend.change', values_);
-    const dip = Math.min(...values.slice(then));
-    if (same && dip < points[then].e1rm * 0.97 && points[last].e1rm > dip * 1.02)
-      conclusion = `${conclusion} ${t('trend.back')}`;
-  }
+  // A rise at the end that only brings back what was there before looks like growth.
+  const dip = then >= 0 ? Math.min(...values.slice(then)) : 0;
+  const back =
+    change !== null &&
+    Math.abs(change) < SAME_PERCENT &&
+    then >= 0 &&
+    dip < values[then] * 0.97 &&
+    values[last] > dip * 1.02;
 
   return (
     <div className="trend">
@@ -67,7 +57,7 @@ export function TrendChart({ trend }: { trend: NonNullable<Exercise['trend']> })
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
-        aria-label={conclusion || t('trend.title')}
+        aria-label={t('trend.title')}
         onClick={pick}
       >
         {[...new Set([high, low])].map((value) => (
@@ -91,23 +81,14 @@ export function TrendChart({ trend }: { trend: NonNullable<Exercise['trend']> })
           {formatDate(points[last].date)}
         </text>
       </svg>
-      <p className="hint">{t('trend.tap')}</p>
       <p className="trend-point" aria-live="polite">
         {t('trend.point', { date: formatDate(point.date), level: formatWeight(point.e1rm) })}
         <small className="meta line">
           {t('trend.set', { set, date: formatDate(point.set_date) })}
         </small>
       </p>
-      {conclusion && <p>{conclusion}</p>}
-      <h3>{t('trend.how')}</h3>
-      <ol>
-        <li>
-          {t('trend.how1')}
-          {plain && ` ${t('trend.example', { set, level: formatWeight(point.e1rm) })}`}
-        </li>
-        <li>{t('trend.how2')}</li>
-        <li>{t('trend.how3')}</li>
-      </ol>
+      {back && <p>{t('trend.back')}</p>}
+      <p className="hint">{t('trend.tap')}</p>
     </div>
   );
 }

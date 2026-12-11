@@ -15,7 +15,6 @@ import { formatDate, formatWeight, today, formatStatus } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SuggestionBlock } from './SuggestionBlock';
-import { TrendChart } from './Trend';
 import { WhySheet } from './Why';
 
 interface Props {
@@ -156,7 +155,6 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
           {formatStatus(exercise.status, exercise.status_since)} · {t('why.open')} ›
         </button>
       </p>
-      {exercise.trend && <TrendChart trend={exercise.trend} />}
       {why && (
         <WhySheet exerciseId={exercise.id} onClose={() => setWhy(false)} onChanged={onChanged} />
       )}

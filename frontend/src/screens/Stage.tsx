@@ -1,43 +1,16 @@
-/** The current stage against the whole history, and the likely reasons of standing still. */
-import type { Reason, Scope } from '../api/client';
+/** The likely reasons of standing still, and what was lifted before the last long pause. */
+import type { Reason } from '../api/client';
 import { formatDate, formatNumber, formatWeight } from '../format';
 import { t } from '../i18n';
 
-interface SwitchProps {
-  start: string;
-  scope: Scope;
-  onChange: (scope: Scope) => void;
-}
-
-export function ScopeSwitch({ start, scope, onChange }: SwitchProps) {
-  const scopes = [
-    ['stage', t('scope.stage', { date: formatDate(start) })],
-    ['all', t('scope.all')],
-  ] as const;
-  return (
-    <div className="seg two" role="group" aria-label={t('scope.label')}>
-      <i aria-hidden="true" style={{ transform: `translateX(${scope === 'all' ? 100 : 0}%)` }} />
-      {scopes.map(([name, label]) => (
-        <button
-          key={name}
-          type="button"
-          aria-pressed={scope === name}
-          onClick={() => onChange(name)}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function reasonText({ code, count, total, value, muscle, day }: Reason): string {
+function reasonText({ code, count, total, value, muscle, day, since }: Reason): string {
   const values = {
     count: `${count ?? ''}`,
     total: `${total ?? ''}`,
     value: value === null ? '' : formatNumber(value),
     muscle: muscle ? t(`muscle.${muscle}`) : '',
     date: day ? formatDate(day) : '',
+    since: since ? formatDate(since) : '',
   };
   return t(`reason.${code}`, values).replaceAll('..', '.');
 }

@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
+from decimal import ROUND_HALF_UP, Decimal
 
 from app.application.use_cases.get_progress import Scope
 from app.domain.exceptions import ExerciseNotFoundError
@@ -11,10 +12,17 @@ from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.journal import body_of, map_performance_to_session, performances
 from app.domain.services.stage import Stage, active_program
 from app.engine.config import EngineConfig
-from app.engine.progress import Point, Status
+from app.engine.progress import Point, Progress, Status
 from app.engine.reasons import Reason
 from app.engine.stage import PriorBest, prior_best
 from app.engine.why import Explanation, explain
+
+
+@dataclass(frozen=True)
+class Trend:
+    points: tuple[Point, ...]  # the level at each workout, oldest first
+    change_percent: int | None  # today's level against the compared one
+    since: date | None  # the day of the compared one
 
 
 @dataclass(frozen=True)
@@ -26,6 +34,24 @@ class ProgressExplanation:
     prior: PriorBest | None  # the best set before the stage
     reasons: tuple[Reason, ...]  # only where it is not growing
     peak: Point | None  # the best level ever, over the whole history
+    trend: Trend | None
+    stage_paused_on: date | None
+
+
+def _trend(progress: Progress, config: EngineConfig) -> Trend | None:
+    """The level the status is judged by, from what it is compared with: never at odds."""
+    points, then = progress.points, progress.then
+    if len(points) < config.trend_min_workouts:
+        return None
+    start = points[-1].day - timedelta(days=config.growth_days)
+    if then is not None:
+        start = min(start, then.day)
+    shown = tuple(p for p in points if p.day >= start)
+    change = None
+    if then is not None:
+        percent = (points[-1].level / then.level - 1) * 100
+        change = int(percent.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    return Trend(shown, change, then.day if then else None)
 
 
 class ExplainProgress:
@@ -79,4 +105,6 @@ class ExplainProgress:
             if progress.status == Status.GROWING or not done
             else stage.reasons(exercise, done, body),
             peak=peak,
+            trend=_trend(progress, self._config),
+            stage_paused_on=stage.paused_on,
         )

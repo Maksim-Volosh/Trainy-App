@@ -325,12 +325,12 @@ async def test_the_target_comes_from_the_day_done_last(
     assert added["exercises"][0]["plan"]["reps_high"] == 8
 
 
-async def test_the_card_draws_a_trend_from_the_fourth_workout(
+async def test_the_explanation_draws_a_trend_from_the_fourth_workout(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:
     auth = headers(make_init_data)
     days, exercise = await make_program(client, auth)
-    url = f"/api/exercises/{exercise}"
+    url = f"/api/exercises/{exercise}/why"
     params = {"today": TODAY.isoformat()}
     for weeks in (4, 3, 2):
         await do_workout(client, auth, days[0], TODAY - timedelta(weeks=weeks))
