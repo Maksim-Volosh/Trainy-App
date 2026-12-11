@@ -1,10 +1,10 @@
 import type { History, Status } from './api/client';
 import { t } from './i18n';
 
-const dayFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
+const dayFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' });
 const dateFormat = new Intl.DateTimeFormat('ru-RU', {
   day: 'numeric',
-  month: 'short',
+  month: 'long',
   year: 'numeric',
 });
 
@@ -13,24 +13,19 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', {
 export function formatDate(day: string): string {
   const [year, month, date] = day.split('-').map(Number);
   const format = year === new Date().getFullYear() ? dayFormat : dateFormat;
-  return plain(format.format(new Date(year, month - 1, date)));
-}
-
-/** Without the dots of the short forms: "9 дек", not "9 дек." before a full stop or a dot. */
-function plain(date: string): string {
-  return date.replace(/\./g, '').replace(/\sг$/, '');
+  return format.format(new Date(year, month - 1, date)).replace(/\sг\.$/, '');
 }
 
 const weekdayFormat = new Intl.DateTimeFormat('ru-RU', {
   weekday: 'short',
   day: 'numeric',
-  month: 'short',
+  month: 'long',
 });
 
-/** A coming date with its weekday: "пт, 11 дек". */
+/** A coming date with its weekday: "пт, 11 декабря". */
 export function formatWeekday(day: string): string {
   const [year, month, date] = day.split('-').map(Number);
-  return plain(weekdayFormat.format(new Date(year, month - 1, date)));
+  return weekdayFormat.format(new Date(year, month - 1, date));
 }
 
 /** The phone's calendar date as YYYY-MM-DD. */

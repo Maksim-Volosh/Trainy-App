@@ -45,7 +45,7 @@ test('a decline says since when, both levels and what ends it', async () => {
   show(why);
 
   expect(await screen.findByText(/на 10\s% ниже\./)).toBeTruthy();
-  expect(screen.getByText('спад с 18 апр 2020')).toBeTruthy();
+  expect(screen.getByText('спад с 18 апреля 2020')).toBeTruthy();
   expect(screen.getByText('уровень 91 кг')).toBeTruthy();
   expect(screen.getByText('уровень 82 кг')).toBeTruthy();
   expect(screen.getByText(/на двух следующих тренировках: станет «стоит на месте»/)).toBeTruthy();

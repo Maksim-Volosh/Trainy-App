@@ -81,7 +81,7 @@ test('one more set', async () => {
 test('the trend says how the level moved since the compared day', () => {
   const points = [100, 100, 104, 104].map((e1rm, i) => ({ date: `2020-11-0${i + 1}`, e1rm }));
   render(<TrendChart trend={{ points, change_percent: -10, since: '2020-04-18' }} />);
-  expect(screen.getByText('Уровень: −10 % по сравнению с 18 апр 2020')).toBeTruthy();
+  expect(screen.getByText('Уровень: −10 % по сравнению с 18 апреля 2020')).toBeTruthy();
   cleanup();
   render(<TrendChart trend={{ points, change_percent: 0, since: '2020-04-18' }} />);
   expect(screen.getByText(/уровень почти не меняется/)).toBeTruthy();

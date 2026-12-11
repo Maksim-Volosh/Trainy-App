@@ -55,7 +55,7 @@ test('the bad news comes first, with since when, and opens its card', async () =
   expect(screen.queryByText('Жим')).toBeNull();
   fireEvent.click(screen.getByText('Присед'));
   expect(onOpen).toHaveBeenCalledWith(2);
-  fireEvent.click(screen.getByRole('button', { name: /^стоит с 18 апр 2020.*почему/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^стоит с 18 апреля 2020.*почему/ }));
   expect(screen.getByRole('dialog', { name: 'Почему такой вывод' })).toBeTruthy();
 });
 
