@@ -13,7 +13,7 @@ from app.domain.services.journal import (
     progress_of,
 )
 from app.engine.config import EngineConfig
-from app.engine.progress import Status
+from app.engine.progress import Evidence, Status
 from app.engine.records import estimate_max
 from app.engine.types import Kind
 
@@ -26,6 +26,8 @@ class Result:
     weight: Decimal
     reps: int
     performed_on: date
+    # Further sets, when growth shows only in them.
+    more_reps: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -47,6 +49,13 @@ class Week:
 class ProgressOverview:
     weeks: list[Week]  # oldest first
     exercises: list[ExerciseProgress]  # the latest done first
+
+
+def _result(evidence: Evidence | None) -> Result | None:
+    if evidence is None:
+        return None
+    reps, *more = evidence.reps
+    return Result(evidence.weight, reps, evidence.day, tuple(more))
 
 
 class GetProgress:
@@ -98,14 +107,12 @@ class GetProgress:
             status = progress.status
             if status == Status.PLATEAU and not show_plateau:
                 status = Status.HOLDING
-            # Compared as the status is: the latest two workouts against the ones before.
-            judged: list[Performance] = []
-            if status != Status.LOW_DATA:
-                counted = {s.day for s in progress.sessions}
-                judged = [p for p in done if p.day in counted]
-            split = max(1, len(judged) - 2)
-            before = self._best(judged[:split])
-            after = self._best(judged[split:]) or self._best(done[-1:])
+            # The sets the status was decided by; with too little data only the latest one.
+            before, after = (
+                (None, self._best(done[-1:]))
+                if status == Status.LOW_DATA
+                else (_result(progress.before), _result(progress.after))
+            )
             if after is None:  # nothing but warm-ups
                 continue
             rows.append(

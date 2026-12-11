@@ -1506,6 +1506,8 @@ export interface components {
        * Format: date
        */
       performed_on: string;
+      /** More Reps */
+      more_reps: number[];
     };
     /**
      * Progression

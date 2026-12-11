@@ -9,7 +9,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const result = (weight: number) => ({ weight, reps: 8, performed_on: '2026-11-02' });
+const result = (weight: number) => ({ weight, reps: 8, more_reps: [], performed_on: '2026-11-02' });
 const weeks = [0, 0, 0, 0, 0, 1, 2, 1].map((workouts, i) => ({
   start: `2026-11-0${i + 1}`,
   workouts,

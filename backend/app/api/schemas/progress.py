@@ -11,6 +11,7 @@ class ProgressResultResponse(BaseModel):
     weight: float
     reps: int
     performed_on: date
+    more_reps: list[int]
 
 
 class ExerciseProgressResponse(BaseModel):

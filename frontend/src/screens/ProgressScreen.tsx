@@ -21,10 +21,15 @@ function conclusion(exercises: ExerciseProgress[]): string {
   });
 }
 
+/** A set, with the further ones when growth shows only in them. */
+function sets(result: ExerciseProgress['after']): string {
+  return [formatSet({ type: 'work', ...result }), ...result.more_reps].join(', ');
+}
+
 function change({ before, after, status }: ExerciseProgress): string {
-  const to = formatSet({ type: 'work', ...after });
+  const to = sets(after);
   if (!before) return to;
-  const from = formatSet({ type: 'work', ...before });
+  const from = sets(before);
   if (from !== to) return `${from} → ${to}`;
   // The same best set and still growing: more repetitions in the whole workout.
   return status === 'growing' ? `${to}, ${t('progress.moreReps')}` : `${from} → ${to}`;
