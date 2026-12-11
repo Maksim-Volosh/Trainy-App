@@ -1,17 +1,17 @@
 import { useState, type MouseEvent } from 'react';
 
 import type { Exercise } from '../api/client';
-import { formatDate, formatNumber, formatSet, formatWeight } from '../format';
+import { formatDate, formatNumber, formatWeight } from '../format';
 import { t } from '../i18n';
 
 const WIDTH = 320;
-const HEIGHT = 150;
+const HEIGHT = 130;
 const LEFT = 36;
 const RIGHT = 8;
 const TOP = 10;
 const BOTTOM = 24;
 // A change below this share of the level is not drawn as a cliff and not called a change.
-const FLAT_SPAN = 0.15;
+const FLAT_SPAN = 0.1;
 const SAME_PERCENT = 3;
 
 /** The level the verdict is judged by: numbers on the side, dates below, any point on tap. */
@@ -40,6 +40,11 @@ export function TrendChart({ trend }: { trend: NonNullable<Exercise['trend']> })
       points.reduce((best, _, i) => (Math.abs(x(i) - at) < Math.abs(x(best) - at) ? i : best), 0),
     );
   };
+
+  const set = `${formatWeight(point.weight)} × ${point.reps}`;
+  // The example is shown only where the plain formula gives the number: not with body weight
+  // added or repetitions above the counted ones.
+  const plain = Math.abs(point.weight * (1 + point.reps / 30) - point.e1rm) < 0.5;
 
   let conclusion = '';
   if (change !== null && since && then >= 0) {
@@ -86,17 +91,23 @@ export function TrendChart({ trend }: { trend: NonNullable<Exercise['trend']> })
           {formatDate(points[last].date)}
         </text>
       </svg>
+      <p className="hint">{t('trend.tap')}</p>
       <p className="trend-point" aria-live="polite">
         {t('trend.point', { date: formatDate(point.date), level: formatWeight(point.e1rm) })}
         <small className="meta line">
-          {t('trend.set', {
-            set: formatSet({ type: 'work', weight: point.weight, reps: point.reps }),
-            date: formatDate(point.set_date),
-          })}
+          {t('trend.set', { set, date: formatDate(point.set_date) })}
         </small>
       </p>
       {conclusion && <p>{conclusion}</p>}
-      <p className="hint">{t('trend.what')}</p>
+      <h3>{t('trend.how')}</h3>
+      <ol>
+        <li>
+          {t('trend.how1')}
+          {plain && ` ${t('trend.example', { set, level: formatWeight(point.e1rm) })}`}
+        </li>
+        <li>{t('trend.how2')}</li>
+        <li>{t('trend.how3')}</li>
+      </ol>
     </div>
   );
 }

@@ -1736,8 +1736,18 @@ button.choice.primary {
   margin-top: var(--s4);
 }
 
+.trend ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: var(--s2) 0 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--hint);
+}
+
 .trend h3 {
-  margin: 0;
+  margin: var(--s4) 0 0;
   font-size: 13px;
   font-weight: 600;
   color: var(--hint);
@@ -1782,6 +1792,7 @@ button.choice.primary {
 }
 
 .trend-point {
+  margin-top: var(--s3);
   font-weight: 600;
 }
 
@@ -1790,16 +1801,18 @@ button.choice.primary {
 }
 
 /* A recorded workout: one set to a line, the cup beside the set it was won with. */
+.done-sets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .done-sets li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s2);
   padding: var(--s1) var(--inset);
-}
-
-.card .done-sets {
-  margin: 0;
 }
 
 .card .done-sets li {

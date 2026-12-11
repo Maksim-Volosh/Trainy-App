@@ -88,11 +88,11 @@ test('the trend says how the level moved since the compared day', () => {
   }));
   render(<TrendChart trend={{ points, change_percent: -10, since: '2020-11-01' }} />);
   expect(
-    screen.getByText('Сейчас 100 кг, 1 ноября 2020 было 100 кг: −10\u00a0%.', {
+    screen.getByText('1 ноября 2020 было 100 кг, сейчас 100 кг: −10\u00a0%.', {
       normalizer: (text) => text,
     }),
   ).toBeTruthy();
   cleanup();
   render(<TrendChart trend={{ points, change_percent: 0, since: '2020-11-01' }} />);
-  expect(screen.getByText(/почти без изменений.*возвращение после просадки/)).toBeTruthy();
+  expect(screen.getByText(/прибавки нет.*возврат после спада/)).toBeTruthy();
 });
