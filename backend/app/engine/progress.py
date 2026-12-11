@@ -6,7 +6,7 @@ from enum import StrEnum
 
 from app.engine.config import EngineConfig
 from app.engine.records import estimate_max
-from app.engine.sets import counted_sets, detect_scheme, working_weight
+from app.engine.sets import counted_sets, detect_scheme, judged_sets, working_weight
 from app.engine.types import Session
 
 
@@ -33,7 +33,8 @@ def _most_reps(sessions: tuple[Session, ...]) -> dict[Decimal, int]:
     best: dict[Decimal, int] = {}
     for session in sessions:
         total: dict[Decimal, int] = {}
-        for fact in counted_sets(session):
+        # Working sets only: imported light sets would pass for growth.
+        for fact in judged_sets(session, detect_scheme(session)):
             total[fact.weight] = total.get(fact.weight, 0) + fact.reps
         for weight, reps in total.items():
             best[weight] = max(reps, best.get(weight, 0))

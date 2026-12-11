@@ -248,3 +248,17 @@ def test_light_imported_sets_are_not_counted_in_the_week() -> None:
 
     assert performances([workout], 7)[0].imported
     assert set_count(workout, item) == 2
+
+
+def test_light_sets_of_an_imported_history_are_not_growth() -> None:
+    """FitNotes does not mark warm-ups: more reps with the light weight say nothing."""
+    history = tuple(
+        Session(START + timedelta(days=day), tuple(fact(w, r) for w, r in sets), imported=True)
+        for day, sets in (
+            (0, (("20", 12), ("30", 10), ("30", 10))),
+            (14, (("20", 14), ("30", 6), ("20", 8))),
+            (84, (("20", 14), ("30", 7), ("30", 8))),
+        )
+    )
+
+    assert judge_progress(history, CONFIG).status != Status.GROWING
