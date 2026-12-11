@@ -15,13 +15,30 @@ export function setUpTelegram(): void {
   }
 }
 
+// Telegram refuses a new dialog while the previous one is still closing.
+const DIALOG_GAP_MS = 400;
+let lastClosed = 0;
+const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
 /** Telegram's own dialog inside Telegram, the browser one elsewhere. */
-export function confirm(message: string): Promise<boolean> {
+export async function confirm(message: string): Promise<boolean> {
   const app = window.Telegram?.WebApp;
-  if (app?.initData && app.isVersionAtLeast('6.2')) {
-    return new Promise((resolve) => app.showConfirm(message, resolve));
+  if (!(app?.initData && app.isVersionAtLeast('6.2'))) return window.confirm(message);
+  const show = () =>
+    new Promise<boolean>((resolve) =>
+      app.showConfirm(message, (answer) => {
+        lastClosed = Date.now();
+        resolve(answer);
+      }),
+    );
+  await pause(Math.max(0, lastClosed + DIALOG_GAP_MS - Date.now()));
+  try {
+    return await show();
+  } catch {
+    // Still busy: one more try after a pause; an unanswered dialog counts as «no».
+    await pause(DIALOG_GAP_MS);
+    return show().catch(() => false);
   }
-  return Promise.resolve(window.confirm(message));
 }
 
 export function haptic(kind: 'tap' | 'success'): void {
