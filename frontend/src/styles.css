@@ -307,6 +307,12 @@ legend {
   background: var(--bg);
 }
 
+.suggestion button.link.inline {
+  display: inline;
+  min-height: 0;
+  vertical-align: baseline;
+}
+
 .suggestion strong {
   font-size: 20px;
 }
@@ -1209,6 +1215,11 @@ span.set-type.done {
   border: 1px solid var(--line);
   border-radius: var(--r3);
   background: var(--surface);
+  /* Clear of Telegram's buttons above and of the rest timer below. */
+  scroll-margin: calc(
+      var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + var(--s3)
+    )
+    0 calc(80px + var(--tg-safe-area-inset-bottom, 0px));
 }
 
 .entry-head {
@@ -1924,4 +1935,10 @@ button.chip.time {
   width: 12px;
   height: 12px;
   border-radius: 50%;
+}
+
+/* A heading that opens a hint is a heading first; the sign next to it says it can be tapped. */
+.card h2 button.link {
+  color: var(--text);
+  font-weight: inherit;
 }

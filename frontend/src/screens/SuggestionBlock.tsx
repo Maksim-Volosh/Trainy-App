@@ -57,6 +57,18 @@ export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
     );
   }
 
+  // Inside a workout it is a link in the line: the button that records must stay on screen.
+  const why = (
+    <button
+      type="button"
+      className={compact ? 'link inline' : 'secondary'}
+      aria-expanded={open}
+      onClick={() => setOpen(!open)}
+    >
+      {t('hint.why')}
+    </button>
+  );
+
   return (
     <section className={compact ? 'suggestion compact' : 'suggestion'}>
       {!compact && <small>{t('hint.title')}</small>}
@@ -74,7 +86,10 @@ export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
         </p>
       )}
       {warning && <p className="error">{reasonText(warning, suggestion)}</p>}
-      <p>{conclusion(suggestion)}</p>
+      <p>
+        {conclusion(suggestion)}
+        {compact && <> {why}</>}
+      </p>
       {open && (
         <>
           {basis(reasons, history).map((workout) => (
@@ -96,14 +111,7 @@ export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
           {suggestion.scheme === 'pyramid' && <p>{t('hint.pyramid')}</p>}
         </>
       )}
-      <button
-        type="button"
-        className="secondary"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        {t('hint.why')}
-      </button>
+      {!compact && why}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import {
   getExercise,
@@ -435,6 +435,15 @@ export function ExerciseBlock(props: Props) {
   };
   const planned = active ? item.planned.slice(waiting.length) : [];
   const recorded = done.length + waiting.length;
+  // The recorded rows push the next set down: bring it back above the rest timer.
+  const entry = useRef<HTMLDivElement>(null);
+  const seenRecorded = useRef(recorded);
+  useEffect(() => {
+    if (recorded > seenRecorded.current) {
+      entry.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    }
+    seenRecorded.current = recorded;
+  }, [recorded]);
   const count = active ? planned.length || (recorded ? 0 : 1) : 0;
   const ids = sets.queue ?? Array.from({ length: count }, (_, index) => `s${recorded + index + 1}`);
   const advice = item.suggestion && withTakenWeight(item.suggestion, chosen);
@@ -688,7 +697,7 @@ export function ExerciseBlock(props: Props) {
       )}
 
       {current && !correcting && (
-        <div className="entry">
+        <div className="entry" ref={entry}>
           <SetEntry
             number={recorded + 1}
             fields={current.fields}
