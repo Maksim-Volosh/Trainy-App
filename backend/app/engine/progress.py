@@ -24,7 +24,7 @@ class Evidence:
 
     day: date
     weight: Decimal
-    reps: tuple[int, ...]  # one set; more when growth shows in a further set
+    reps: tuple[int, ...]  # of one weight, most first; one when the weights differ
 
 
 @dataclass(frozen=True)
@@ -46,20 +46,28 @@ def _reps_low(session: Session, config: EngineConfig) -> int:
     return min(config.compound_reps[0], config.isolation_reps[0])
 
 
-def _estimate(fact: SetFact, config: EngineConfig) -> Decimal:
-    return estimate_max(fact, config) or Decimal(0)
+Pool = list[tuple[SetFact, date]]
 
 
-def _best_set(sessions: tuple[Session, ...], config: EngineConfig) -> Evidence:
+def _all_sets(sessions: tuple[Session, ...]) -> Pool:
+    return [(f, s.day) for s in sessions for f in counted_sets(s)]
+
+
+def _range_sets(sessions: tuple[Session, ...], config: EngineConfig) -> Pool:
+    """The sets that reached the bottom of the range."""
+    return [(f, s.day) for s in sessions for f in counted_sets(s) if f.reps >= _reps_low(s, config)]
+
+
+def _best_set(pool: Pool, config: EngineConfig) -> Evidence:
     """By the estimated maximum, else by weight and repetitions."""
     _, weight, reps, day = max(
-        (_estimate(f, config), f.weight, f.reps, s.day) for s in sessions for f in counted_sets(s)
+        (estimate_max(f, config) or Decimal(0), f.weight, f.reps, day) for f, day in pool
     )
     return Evidence(day, weight, (reps,))
 
 
-def _best_estimate(sessions: tuple[Session, ...], config: EngineConfig) -> Decimal | None:
-    estimates = (estimate_max(f, config) for s in sessions for f in counted_sets(s))
+def _best_estimate(pool: Pool, config: EngineConfig) -> Decimal | None:
+    estimates = (estimate_max(f, config) for f, _ in pool)
     return max((e for e in estimates if e is not None), default=None)
 
 
@@ -77,11 +85,13 @@ def _hard_sets(session: Session, config: EngineConfig) -> list[SetFact]:
     ]
 
 
-def _most_reps(sessions: tuple[Session, ...], config: EngineConfig) -> dict[Decimal, Evidence]:
-    """By weight: the best workout's hard sets within the range, most repetitions first."""
+def _most_reps(
+    sessions: tuple[Session, ...], config: EngineConfig, *, in_range: bool = True
+) -> dict[Decimal, Evidence]:
+    """By weight: the best workout's hard sets, most repetitions first."""
     best: dict[Decimal, Evidence] = {}
     for session in sessions:
-        low = _reps_low(session, config)
+        low = _reps_low(session, config) if in_range else 0
         by_weight: dict[Decimal, list[int]] = {}
         for fact in _hard_sets(session, config):
             if fact.reps >= low:
@@ -103,21 +113,27 @@ def _first_difference(before: Evidence, after: Evidence) -> Comparison:
     )
 
 
+def _pools(
+    earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
+) -> tuple[Pool, Pool]:
+    """The sets within the range of both sides.
+
+    All of them for an exercise that was not done within it before. The later pool is empty
+    when it fell out of the range: heavier sets short of it are no growth.
+    """
+    before = _range_sets(earlier, config)
+    if before:
+        return before, _range_sets(later, config)
+    return _all_sets(earlier), _all_sets(later)
+
+
 def _growth(
     earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
 ) -> Comparison | None:
     """What shows that the latest workouts are better than the ones before them."""
-    before, now = _best_estimate(earlier, config), _best_estimate(later, config)
-    if before is not None and now is not None:
-        if now >= before * (1 + config.plateau_growth):
-            return _best_set(earlier, config), _best_set(later, config)
-    elif before is None:
-        # No estimate without a positive weight: assistance shrinking is growth too.
-        def heaviest(sessions: tuple[Session, ...]) -> Decimal:
-            return max(working_weight(s, detect_scheme(s), _reps_low(s, config)) for s in sessions)
-
-        if heaviest(later) > heaviest(earlier):
-            return _best_set(earlier, config), _best_set(later, config)
+    old, new = _pools(earlier, later, config)
+    before, now = _best_estimate(old, config), _best_estimate(new, config)
+    # More repetitions at the same weight come first: the easiest change to see.
     done = _most_reps(earlier, config)
     # A light day with more repetitions is no growth: the set must be near the earlier best.
     floor = Decimal(0) if before is None else before * config.hard_share
@@ -128,7 +144,33 @@ def _growth(
             and (weight <= 0 or _strength(weight, after.reps[0]) >= floor)
         ):
             return _first_difference(done[weight], after)
+    if before is not None and now is not None:
+        if now >= before * (1 + config.plateau_growth):
+            first, last = _best_set(old, config), _best_set(new, config)
+            # A lighter weight with more repetitions does not read as getting stronger.
+            if last.weight >= first.weight:
+                return first, last
+    elif before is None:
+        # No estimate without a positive weight: assistance shrinking is growth too.
+        def heaviest(sessions: tuple[Session, ...]) -> Decimal:
+            return max(working_weight(s, detect_scheme(s), _reps_low(s, config)) for s in sessions)
+
+        if heaviest(later) > heaviest(earlier):
+            return _best_set(_all_sets(earlier), config), _best_set(_all_sets(later), config)
     return None
+
+
+def _unchanged(
+    earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
+) -> Comparison:
+    """Without growth: the repetitions at the heaviest weight both sides have."""
+    for in_range in (True, False):
+        before = _most_reps(earlier, config, in_range=in_range)
+        after = _most_reps(later, config, in_range=in_range)
+        if common := before.keys() & after.keys():
+            return before[max(common)], after[max(common)]
+    old, new = _pools(earlier, later, config)
+    return _best_set(old, config), _best_set(new or _all_sets(later), config)
 
 
 def judge_progress(history: tuple[Session, ...], config: EngineConfig) -> Progress:
@@ -149,6 +191,5 @@ def judge_progress(history: tuple[Session, ...], config: EngineConfig) -> Progre
     return Progress(
         Status.PLATEAU if stuck else Status.HOLDING,
         sessions,
-        _best_set(earlier, config),
-        _best_set(later, config),
+        *_unchanged(earlier, later, config),
     )

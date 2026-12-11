@@ -468,3 +468,61 @@ def test_the_one_heavy_set_of_a_pyramid_at_the_top_still_adds_weight() -> None:
 
 def test_one_set_short_of_the_target_at_the_top_adds_weight() -> None:
     assert run(weekly(sets("60", 12, 12))).weight == Decimal(65)
+
+
+def shown(history: tuple[Session, ...]) -> tuple[Status, str, str]:
+    progress = judge_progress(history, CONFIG)
+    assert progress.before is not None and progress.after is not None
+    before, after = (
+        f"{side.weight}x{','.join(map(str, side.reps))}"
+        for side in (progress.before, progress.after)
+    )
+    return progress.status, before, after
+
+
+def test_growth_is_shown_at_the_same_weight() -> None:
+    history = weekly(
+        pairs(("30", 10)),
+        pairs(("35", 5), ("30", 9)),
+        pairs(("30", 10)),
+        pairs(("30", 10)),
+        pairs(("30", 12)),
+    )
+
+    assert shown(history) == (Status.GROWING, "30x10", "30x12")
+
+
+def test_sets_below_the_range_are_no_growth_when_the_ones_within_did_not_improve() -> None:
+    plain = sets("20", 10, 10)
+    history = weekly(plain, plain, plain, plain, pairs(("20", 10), ("25", 7)))
+
+    assert shown(history)[0] == Status.PLATEAU
+
+
+def test_reps_above_the_estimate_limit_are_not_overlooked() -> None:
+    history = weekly(
+        sets("7.5", 14, 14), sets("7.5", 10, 10), sets("7.5", 14, 15), sets("7.5", 11, 8)
+    )
+
+    assert shown(history) == (Status.GROWING, "7.5x14", "7.5x15")
+
+
+def test_a_lighter_weight_never_done_before_is_no_growth() -> None:
+    heavy = sets("32.5", 8)
+    history = weekly(heavy, heavy, heavy, sets("30", 12))
+
+    assert shown(history)[0] == Status.HOLDING
+
+
+def test_holding_shows_the_reps_of_the_same_weight() -> None:
+    full = sets("20", 9, 9)
+    short = sets("20", 9, 8)
+    history = weekly(full, full, short, short)
+
+    assert shown(history) == (Status.HOLDING, "20x9,9", "20x9,8")
+
+
+def test_holding_below_the_range_still_compares_the_same_weight() -> None:
+    history = weekly(pairs(("20", 3), ("17.5", 7)), sets("17.5", 6, 6))
+
+    assert shown(history) == (Status.HOLDING, "17.5x7", "17.5x6,6")

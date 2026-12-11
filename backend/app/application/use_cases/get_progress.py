@@ -26,7 +26,7 @@ class Result:
     weight: Decimal
     reps: int
     performed_on: date
-    # Further sets, when growth shows only in them.
+    # Further sets at the same weight, where they are part of the comparison.
     more_reps: tuple[int, ...] = ()
 
 
