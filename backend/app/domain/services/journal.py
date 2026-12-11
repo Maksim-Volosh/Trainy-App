@@ -37,6 +37,7 @@ def map_performance_to_session(performance: Performance) -> Session:
 
 def map_performance_to_history(performance: Performance) -> HistoryEntry:
     return HistoryEntry(
+        performance.workout_id,
         performance.day,
         tuple(
             SetEntity(v.type, v.weight, v.reps, v.reps_in_reserve, v.note)

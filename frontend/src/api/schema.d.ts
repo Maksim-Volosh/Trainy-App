@@ -854,6 +854,8 @@ export interface components {
     };
     /** HistoryData */
     HistoryData: {
+      /** Workout Id */
+      workout_id: number | null;
       /**
        * Performed On
        * Format: date

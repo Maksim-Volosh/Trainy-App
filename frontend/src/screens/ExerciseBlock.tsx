@@ -43,6 +43,7 @@ export interface ExerciseActions {
   skipRest: () => void;
   reload: () => void;
   open: () => void;
+  history: () => void;
 }
 
 interface Props {
@@ -647,7 +648,10 @@ export function ExerciseBlock(props: Props) {
           <button type="button" className="secondary" onClick={actions.open}>
             {t('workout.about')}
           </button>
-          <button type="button" className="link danger" onClick={() => void removeExercise()}>
+          <button type="button" className="secondary" onClick={actions.history}>
+            {t('workout.history')}
+          </button>
+          <button type="button" className="secondary danger" onClick={() => void removeExercise()}>
             {t('workout.removeExercise')}
           </button>
         </div>

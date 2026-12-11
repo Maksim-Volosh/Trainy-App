@@ -22,6 +22,11 @@ export const ru = {
   'list.other': 'Остальные',
 
   'card.history': 'Последние тренировки',
+  'card.allHistory': 'Вся история ({count})',
+  'exerciseHistory.hint':
+    'Все тренировки с этим упражнением. Нажми, чтобы открыть тренировку и поправить подходы.',
+  'exerciseHistory.empty': 'Этого упражнения ещё не было.',
+  'workout.history': 'История',
   'card.technique': 'Техника',
   'card.primary': 'Основные мышцы',
   'card.secondary': 'Помогают',

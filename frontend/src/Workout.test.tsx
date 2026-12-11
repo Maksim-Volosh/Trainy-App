@@ -42,6 +42,7 @@ function renderScreen() {
       version={0}
       onPick={() => undefined}
       onOpenExercise={() => undefined}
+      onExerciseHistory={() => undefined}
       onFinished={() => undefined}
       onDeleted={() => undefined}
     />,

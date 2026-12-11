@@ -1,0 +1,47 @@
+/** Every workout with one exercise, newest first; a tap opens that workout to correct it. */
+import { useCallback } from 'react';
+
+import { getExercise } from '../api/client';
+import { LoadError, Skeleton } from '../components';
+import { today } from '../format';
+import { t } from '../i18n';
+import { useLoad } from '../useLoad';
+import { HistoryEntry } from './ExerciseCard';
+
+interface Props {
+  id: number;
+  version: number;
+  onOpen: (workoutId: number) => void;
+}
+
+export function ExerciseHistory({ id, version, onOpen }: Props) {
+  const load = useCallback(() => {
+    void version;
+    return getExercise(id, today());
+  }, [id, version]);
+  const { data, error, reload } = useLoad(load);
+  if (error !== undefined) return <LoadError onRetry={reload} />;
+  if (!data) return <Skeleton />;
+
+  return (
+    <>
+      <h1>{data.name}</h1>
+      <p className="hint">{t('exerciseHistory.hint')}</p>
+      {data.history.length === 0 && <p className="hint">{t('exerciseHistory.empty')}</p>}
+      <ul className="list stack">
+        {data.history.map((entry) => (
+          <li key={`${entry.workout_id}-${entry.performed_on}`}>
+            <button
+              type="button"
+              className="card"
+              disabled={entry.workout_id === null}
+              onClick={() => entry.workout_id !== null && onOpen(entry.workout_id)}
+            >
+              <HistoryEntry entry={entry} />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

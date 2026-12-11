@@ -144,6 +144,7 @@ class WorkoutRepository(IWorkoutRepository):
         rows = (await self._session.execute(statement)).all()
         return [
             HistoryEntry(
+                workout_id=workout_id,
                 performed_on=day,
                 sets=tuple(
                     SetEntity(
@@ -156,7 +157,7 @@ class WorkoutRepository(IWorkoutRepository):
                     for _, _, model in group
                 ),
             )
-            for (_, day), group in groupby(rows, key=lambda row: (row[0], row[1]))
+            for (workout_id, day), group in groupby(rows, key=lambda row: (row[0], row[1]))
         ]
 
     async def days_loading(self, user_id: int, muscles: tuple[Muscle, ...]) -> list[date]:

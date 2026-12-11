@@ -42,6 +42,8 @@ class SetEntity:
 class HistoryEntry:
     """Sets of one exercise in one workout, in the order they were done."""
 
+    # None where the sets are a summary the engine judged, not a stored workout.
+    workout_id: int | None
     performed_on: date
     sets: tuple[SetEntity, ...]
 

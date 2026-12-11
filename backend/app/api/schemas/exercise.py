@@ -60,6 +60,7 @@ class SetData(BaseModel):
 
 
 class HistoryData(BaseModel):
+    workout_id: int | None
     performed_on: date
     sets: list[SetData]
 
@@ -207,6 +208,7 @@ def map_card_to_response(
         status_history=[
             map_history_to_data(
                 HistoryEntry(
+                    None,
                     s.day,
                     tuple(
                         SetEntity(SetType(f.kind), f.weight, f.reps, f.reps_in_reserve, None)
@@ -224,6 +226,7 @@ def map_card_to_response(
 
 def map_history_to_data(entry: HistoryEntry) -> HistoryData:
     return HistoryData(
+        workout_id=entry.workout_id,
         performed_on=entry.performed_on,
         sets=[
             SetData(

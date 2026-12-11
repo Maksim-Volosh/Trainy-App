@@ -10,6 +10,7 @@ import {
 import { t, type TranslationKey } from './i18n';
 import { ExerciseCard } from './screens/ExerciseCard';
 import { ExerciseForm } from './screens/ExerciseForm';
+import { ExerciseHistory } from './screens/ExerciseHistory';
 import { ExerciseList } from './screens/ExerciseList';
 import { TabIcon } from './components';
 import { Guide, type Topic } from './screens/guide';
@@ -33,6 +34,7 @@ type Route =
   | { name: 'view'; id: number }
   | { name: 'pick'; onPick: (exercise: ExerciseSummary) => void }
   | { name: 'card'; id: number }
+  | { name: 'exerciseHistory'; id: number }
   | { name: 'form'; exercise?: Exercise }
   | { name: 'workout'; id: number }
   | { name: 'summary'; id: number }
@@ -170,6 +172,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
 
   const openExercise = (id: number) => push({ name: 'card', id });
   const openWorkout = (id: number) => push({ name: 'workout', id });
+  const openHistory = (id: number) => push({ name: 'exerciseHistory', id });
   const pick = (onPick: (exercise: ExerciseSummary) => void) => push({ name: 'pick', onPick });
 
   const render = (route: Route) => {
@@ -191,6 +194,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             version={version}
             onPick={pick}
             onOpenExercise={openExercise}
+            onExerciseHistory={openHistory}
             onFinished={finished}
             onDeleted={deleted}
           />
@@ -278,8 +282,11 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             version={version}
             onEdit={(exercise) => push({ name: 'form', exercise })}
             onDeleted={deleted}
+            onHistory={() => openHistory(route.id)}
           />
         );
+      case 'exerciseHistory':
+        return <ExerciseHistory id={route.id} version={version} onOpen={openWorkout} />;
       case 'form':
         return <ExerciseForm exercise={route.exercise} onSaved={saved} />;
     }

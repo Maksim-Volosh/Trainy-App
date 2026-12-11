@@ -63,6 +63,7 @@ interface Props {
   version: number;
   onPick: (onPick: (exercise: ExerciseSummary) => void) => void;
   onOpenExercise: (id: number) => void;
+  onExerciseHistory: (id: number) => void;
   onFinished: (workoutId: number | null) => void;
   onDeleted: () => void;
 }
@@ -200,6 +201,7 @@ export function WorkoutScreen(props: Props) {
     },
     reload: load,
     open: () => props.onOpenExercise(item.exercise_id),
+    history: () => props.onExerciseHistory(item.exercise_id),
   });
 
   const complete = async () => {

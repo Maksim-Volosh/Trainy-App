@@ -21,6 +21,7 @@ interface Props {
   version: number;
   onEdit: (exercise: Exercise) => void;
   onDeleted: () => void;
+  onHistory: () => void;
 }
 
 function toNumber(value: string): number | null {
@@ -159,32 +160,47 @@ function Progress({ exercise }: { exercise: Exercise }) {
   );
 }
 
-function Recent({ history }: { history: History[] }) {
+/** One workout of the exercise: its date, sets, cups and notes. */
+export function HistoryEntry({ entry }: { entry: History }) {
   return (
     <>
-      <h2>{t('card.history')}</h2>
-      {history.map((entry) => (
-        <div key={entry.performed_on}>
-          <p>
-            <small>{formatDate(entry.performed_on)}</small>
-          </p>
-          <p>
-            {entry.sets.map(formatSet).join(', ')}
-            {entry.sets.some((set) => set.record === 'gold') && <Cup color="gold" />}
-            {entry.sets.some((set) => set.record === 'blue') && <Cup color="blue" />}
-          </p>
-          {entry.sets.some((set) => set.note) && (
-            <p className="hint">
-              {entry.sets.flatMap((set) => (set.note ? [set.note] : [])).join(' · ')}
-            </p>
-          )}
-        </div>
-      ))}
+      <p>
+        <small>{formatDate(entry.performed_on)}</small>
+      </p>
+      <p>
+        {entry.sets.map(formatSet).join(', ')}
+        {entry.sets.some((set) => set.record === 'gold') && <Cup color="gold" />}
+        {entry.sets.some((set) => set.record === 'blue') && <Cup color="blue" />}
+      </p>
+      {entry.sets.some((set) => set.note) && (
+        <p className="hint">
+          {entry.sets.flatMap((set) => (set.note ? [set.note] : [])).join(' · ')}
+        </p>
+      )}
     </>
   );
 }
 
-export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
+/** The card shows the latest few; all of them are one tap away. */
+const RECENT = 3;
+
+function Recent({ history, onAll }: { history: History[]; onAll: () => void }) {
+  return (
+    <>
+      <h2>{t('card.history')}</h2>
+      {history.slice(0, RECENT).map((entry) => (
+        <div key={entry.performed_on}>
+          <HistoryEntry entry={entry} />
+        </div>
+      ))}
+      <button type="button" className="secondary" onClick={onAll}>
+        {t('card.allHistory', { count: `${history.length}` })}
+      </button>
+    </>
+  );
+}
+
+export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory }: Props) {
   const load = useCallback(() => {
     void version;
     return getExercise(id, today());
@@ -240,7 +256,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted }: Props) {
       )}
       <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
       {exercise.history.length > 0 && <Progress exercise={exercise} />}
-      {exercise.history.length > 0 && <Recent history={exercise.history} />}
+      {exercise.history.length > 0 && <Recent history={exercise.history} onAll={onHistory} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
       {exercise.is_custom && (
         <>
