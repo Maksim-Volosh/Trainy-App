@@ -11,10 +11,12 @@ from app.api.schemas.program import (
     map_request_to_draft,
     map_summary_to_response,
 )
+from app.api.schemas.template import TemplatePreviewResponse, map_preview_to_response
 from app.core.container import RequestContainer
 from app.domain.entities.user import UserEntity
 
 router = APIRouter(prefix="/programs", tags=["programs"])
+templates_router = APIRouter(prefix="/templates", tags=["programs"])
 
 
 @router.get("", response_model=list[ProgramSummaryResponse])
@@ -43,6 +45,23 @@ async def create_program(
     program_id = await container.save_program().execute(
         user.id, None, map_request_to_draft(request)
     )
+    return map_program_to_response(await container.manage_programs().get(user.id, program_id))
+
+
+@templates_router.get("/preview", response_model=TemplatePreviewResponse)
+async def preview_template(
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> TemplatePreviewResponse:
+    return map_preview_to_response(await container.program_from_template().preview(user.id))
+
+
+@router.post("/from-template", response_model=ProgramResponse, status_code=status.HTTP_201_CREATED)
+async def create_from_template(
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> ProgramResponse:
+    program_id = await container.program_from_template().take(user.id)
     return map_program_to_response(await container.manage_programs().get(user.id, program_id))
 
 

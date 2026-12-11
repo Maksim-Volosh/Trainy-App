@@ -72,6 +72,7 @@ def create_app() -> FastAPI:
     app.include_router(imports.router, prefix="/api")
     app.include_router(plan.router, prefix="/api")
     app.include_router(programs.router, prefix="/api")
+    app.include_router(programs.templates_router, prefix="/api")
     app.include_router(workouts.router, prefix="/api")
     app.include_router(today.router, prefix="/api")
     app.include_router(preferences.router, prefix="/api")

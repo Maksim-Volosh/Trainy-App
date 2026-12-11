@@ -24,6 +24,7 @@ from app.application.use_cases.manage_plan import ManagePlan
 from app.application.use_cases.manage_preferences import ManagePreferences
 from app.application.use_cases.manage_programs import ManagePrograms
 from app.application.use_cases.preview_import import PreviewImport
+from app.application.use_cases.program_from_template import ProgramFromTemplate
 from app.application.use_cases.read_workout import ReadWorkout
 from app.application.use_cases.register_user import RegisterUser
 from app.application.use_cases.save_exercise_settings import SaveExerciseSettings
@@ -124,6 +125,17 @@ class RequestContainer:
     def save_program(self) -> SaveProgram:
         return SaveProgram(
             ProgramRepository(self._session), self._exercises(), UnitOfWork(self._session)
+        )
+
+    def program_from_template(self) -> ProgramFromTemplate:
+        return ProgramFromTemplate(
+            PreferencesRepository(self._session),
+            self._exercises(),
+            ProgramRepository(self._session),
+            self.save_program(),
+            self.rest_rules(),
+            self._settings.engine,
+            UnitOfWork(self._session),
         )
 
     def manage_programs(self) -> ManagePrograms:
