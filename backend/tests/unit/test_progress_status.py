@@ -165,3 +165,13 @@ def test_warmups_are_left_out_and_the_body_is_added() -> None:
     assert progress.now is not None
     assert (progress.status, round(progress.now.level, 2)) == (Status.PLATEAU, Decimal(76))
     assert judge(history).status == Status.LOW_DATA
+
+
+@pytest.mark.parametrize(("first", "settled"), [("40", 1), ("55", 0)])
+def test_a_light_start_after_a_pause_is_not_compared_with(first: str, settled: int) -> None:
+    history = weekly(sets((first, 10)), *[sets(("60", 10))] * 8)
+
+    progress = judge_progress(history, history[-1].day, CONFIG, since=history[0].day)
+
+    assert progress.settled == settled
+    assert progress.status != Status.GROWING

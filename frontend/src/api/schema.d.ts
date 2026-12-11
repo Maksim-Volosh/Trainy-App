@@ -2042,6 +2042,8 @@ export interface components {
       low_data: components['schemas']['LowData'] | null;
       /** Workouts */
       workouts: number;
+      /** Settled */
+      settled: number;
       /** Last Date */
       last_date: string | null;
       then: components['schemas']['LevelData'] | null;

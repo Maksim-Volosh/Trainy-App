@@ -15,6 +15,7 @@ function verdict(why: Why): string {
   const { status, low_data, then, now, since, last_date, stage_start, workouts } = why;
   if (status === 'low_data') {
     if (!last_date) return t('why.empty');
+    if (low_data === 'few' && why.settled > 0) return t('why.settling', { count: `${workouts}` });
     if (stage_start && low_data === 'few')
       return t('why.fewStage', { date: formatDate(stage_start), count: `${workouts}` });
     return t(`why.${low_data ?? 'few'}`, { date: formatDate(last_date) });

@@ -15,6 +15,7 @@ const why = {
   since: '2020-04-18',
   low_data: null,
   workouts: 18,
+  settled: 0,
   last_date: '2020-11-02',
   then: point,
   now: { ...point, day: '2020-11-02', level: 82 },

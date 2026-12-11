@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "24"
+ENGINE_VERSION = "25"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -119,6 +119,11 @@ class EngineConfig:
     # Within the current stage (after the latest pause of all training) horizons are short:
     # growth is measured over half of it, a decline and standing still show sooner.
     stage_min_days: int = 42
+    # The first workouts after the pause, at most this many, are not a point to compare with
+    # when they are far below what the next ones show: the user was only getting back into it.
+    settle_workouts: int = 2
+    settle_share: Decimal = Decimal("0.85")
+    settle_look: int = 3
     stage_slow_share: Decimal = Decimal("0.02")
     stage_decline_days: int = 42
     stage_plateau_days: int = 42

@@ -5,7 +5,7 @@ workouts, so one good or bad day, lead-ins and heavy singles do not move it. All
 is read.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import Decimal
 from enum import StrEnum
@@ -49,6 +49,7 @@ class Progress:
     low_data: LowData | None = None
     then: Point | None = None  # what today's level is compared with; None with too little data
     needed: Decimal | None = None  # the level that would make the status better
+    settled: int = 0  # workouts after the pause that were left out as getting back into it
 
     @property
     def now(self) -> Point | None:
@@ -102,6 +103,23 @@ def _peak(points: list[Point], until: date) -> Point | None:
     return max((p for p in points if p.day <= until), key=lambda p: p.level, default=None)
 
 
+def _settling_in(history: tuple[Session, ...], body: Decimal, config: EngineConfig) -> int:
+    """How many of the first workouts of the stage were far below the ones after them."""
+    scores = [
+        score
+        for session in history
+        if (fact := best_set(session, body, config)) is not None
+        and (score := strength(fact, body, config)) is not None
+    ]
+    skipped = 0
+    for index in range(min(config.settle_workouts, len(scores) - config.settle_look)):
+        later = max(scores[index + 1 : index + 1 + config.settle_look])
+        if scores[index] >= later * config.settle_share:
+            break
+        skipped += 1
+    return skipped
+
+
 def judge_progress(
     history: tuple[Session, ...],
     today: date,
@@ -113,9 +131,25 @@ def judge_progress(
 
     With `since`, only the stage from that day is judged, over horizons that fit it.
     """
-    stage = since is not None
-    if since is not None:
-        history = tuple(s for s in history if s.day >= since)
+    if since is None:
+        return _judge(history, today, config, body, stage=False)
+    history = tuple(s for s in history if s.day >= since)
+    days = _by_day(history)
+    settled = _settling_in(tuple(days), body, config)
+    if settled:
+        counted = [s for s in days if best_set(s, body, config) is not None]
+        history = tuple(s for s in history if s.day >= counted[settled].day)
+    return replace(_judge(history, today, config, body, stage=True), settled=settled)
+
+
+def _judge(
+    history: tuple[Session, ...],
+    today: date,
+    config: EngineConfig,
+    body: Decimal,
+    *,
+    stage: bool,
+) -> Progress:
     sessions, points = _points(history, body, config)
     done = (tuple(points), tuple(sessions))
 
