@@ -157,12 +157,14 @@ async def test_history_and_the_exercise_card(
     assert card["working_weight"] == 40
     assert card["best_weight"]["weight"] == 40
     assert card["best_estimate"]["estimate"] == 56
-    assert card["status"] == "holding"
+    assert (card["status"], card["status_since"]) == ("low_data", None)
 
-    await do_workout(client, auth, days[0], TODAY)
+    for weeks in range(13, 4, -1):
+        await do_workout(client, auth, days[0], TODAY - timedelta(weeks=weeks))
     card = (await client.get(f"/api/exercises/{exercise}", headers=auth)).json()
     assert card["status"] == "plateau"
-    assert len(card["status_history"]) == 5
+    assert card["status_since"] == (TODAY - timedelta(weeks=13)).isoformat()
+    assert len(card["status_history"]) == 13
 
 
 async def test_a_missed_workout_is_asked_about_until_moved(
@@ -337,4 +339,4 @@ async def test_the_card_draws_a_trend_from_the_fourth_workout(
     await do_workout(client, auth, days[0], TODAY - timedelta(weeks=1))
     trend = (await client.get(url, params=params, headers=auth)).json()["trend"]
     assert len(trend["points"]) == 4
-    assert (trend["change_percent"], trend["weeks"]) == (0, 3)
+    assert (trend["change_percent"], trend["since"]) == (None, None)

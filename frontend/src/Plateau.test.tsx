@@ -78,11 +78,11 @@ test('one more set', async () => {
   expect(saved.mock.calls[0][0].days[0].exercises[0]).toMatchObject({ sets: 4, custom: true });
 });
 
-test('the trend says how much it grew', () => {
-  const points = [100, 100, 104, 104].map((e1rm, i) => ({ date: `2026-11-0${i + 1}`, e1rm }));
-  render(<TrendChart trend={{ points, change_percent: 4, weeks: 6 }} />);
-  expect(screen.getByText('Расчётный максимум: +4 % за 6 нед.')).toBeTruthy();
+test('the trend says how the level moved since the compared day', () => {
+  const points = [100, 100, 104, 104].map((e1rm, i) => ({ date: `2020-11-0${i + 1}`, e1rm }));
+  render(<TrendChart trend={{ points, change_percent: -10, since: '2020-04-18' }} />);
+  expect(screen.getByText('Уровень: −10 % по сравнению с 18 апр. 2020 г.')).toBeTruthy();
   cleanup();
-  render(<TrendChart trend={{ points, change_percent: 0, weeks: 6 }} />);
-  expect(screen.getByText('Расчётный максимум не меняется 6 нед.')).toBeTruthy();
+  render(<TrendChart trend={{ points, change_percent: 0, since: '2020-04-18' }} />);
+  expect(screen.getByText(/уровень почти не меняется/)).toBeTruthy();
 });

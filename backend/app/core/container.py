@@ -283,6 +283,7 @@ class RequestContainer:
             ExerciseSettingsRepository(self._session),
             PreferencesRepository(self._session),
             WorkoutLogRepository(self._session),
+            ProgramRepository(self._session),
             self._settings.engine,
         )
 
@@ -291,6 +292,8 @@ class RequestContainer:
             self._exercises(),
             WorkoutLogRepository(self._session),
             PreferencesRepository(self._session),
+            ExerciseSettingsRepository(self._session),
+            ProgramRepository(self._session),
             self._settings.engine,
         )
 

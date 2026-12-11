@@ -20,6 +20,7 @@ import {
   formatWeekday,
   formatWeight,
   today,
+  formatStatus,
 } from '../format';
 import { options, t } from '../i18n';
 import { useLoad } from '../useLoad';
@@ -116,19 +117,19 @@ function DayList({
                 ›
               </span>
             </button>
-            {(row.pain || row.record_close || afterBreak || row.plateau) && (
+            {(row.pain || row.record_close || afterBreak || row.stall) && (
               <div className="marks">
                 {row.pain && <span className="status pain">{t('badge.pain')}</span>}
                 {row.record_close && <span className="status">{t('badge.record')}</span>}
                 {afterBreak && <span className="status">{t('badge.break')}</span>}
-                {row.plateau && (
+                {row.stall && (
                   <button
                     type="button"
-                    className="status plateau"
+                    className={`status ${row.stall}`}
                     aria-haspopup="dialog"
                     onClick={() => onPlateau(row.exercise_id)}
                   >
-                    {t('badge.plateau')} ›
+                    {formatStatus(row.stall, row.stall_since)} ›
                   </button>
                 )}
                 {row.pain && (

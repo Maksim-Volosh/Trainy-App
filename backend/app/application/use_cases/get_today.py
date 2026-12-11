@@ -29,6 +29,7 @@ from app.domain.services.areas import break_reason_for, note_for, pain_of
 from app.domain.services.duration import personal_factor
 from app.domain.services.first_weight import light_start
 from app.domain.services.journal import (
+    body_of,
     felt_easier_last,
     map_performance_to_history,
     muscle_days,
@@ -40,10 +41,12 @@ from app.domain.services.journal import (
 from app.domain.services.muscle_volume import MuscleVolume, planned_volume, weekly_volume
 from app.domain.services.next_day import next_day
 from app.domain.services.schedule import long_pause, missed_workout, planned_workouts
+from app.domain.services.stage import training_days
 from app.engine.config import EngineConfig
 from app.engine.day_plan import DayItem, estimate_minutes, shorten
 from app.engine.plan import PlannedSet, warmup_sets
 from app.engine.progress import Status
+from app.engine.stage import stage_start
 from app.engine.types import BreakReason, Flag, Target
 from app.engine.types import WeightType as EngineWeightType
 
@@ -53,7 +56,9 @@ class TodayExercise:
     exercise: ExerciseEntity
     suggestion: ExerciseSuggestion
     record_close: bool  # the suggested weight has never been lifted
-    plateau: bool
+    # Set where the exercise is going down or stuck, and the user wants the marks.
+    stall: Status | None
+    stall_since: date | None
     pain: LimitEntity | None
     caution_note: str | None
 
@@ -185,6 +190,7 @@ class GetToday:
                     coach,
                     limits,
                     profile.experience,
+                    profile.body_weight,
                 )
                 day = replace(day, usual_minutes=profile.minutes)
                 factor = personal_factor(
@@ -263,6 +269,7 @@ class GetToday:
         coach: CoachSettingsEntity,
         limits: list[LimitEntity],
         experience: Experience | None,
+        body_weight: Decimal | None,
     ) -> TodayDay:
         rows = []
         # Only about being away: muscles can wait for weeks while the user keeps training.
@@ -273,6 +280,7 @@ class GetToday:
             and long_pause(sorted({w.performed_on for w in workouts}), today, self._config)
         )
         past = personal_break(workouts, exercises, self._config)
+        since = stage_start(training_days(workouts), self._config)
         items: list[DayItem] = []
         warmed: set[Muscle] = set()
         for position, named in enumerate(day.exercises):
@@ -313,9 +321,12 @@ class GetToday:
             )
             weight = suggestion.decision.weight
             best = max((s.values.weight for p in done for s in p.sets), default=None)
-            plateau = (
+            body = body_of(weight_type, body_weight, self._config)
+            progress = progress_of(done, today, self._config, body, since)
+            stalled = (
                 settings.plateau
-                and progress_of(done, loaded, today, self._config).status == Status.PLATEAU
+                and pain is None
+                and progress.status in (Status.DECLINE, Status.PLATEAU)
             )
             rows.append(
                 TodayExercise(
@@ -328,7 +339,8 @@ class GetToday:
                         and weight > best
                         and Flag.AFTER_BREAK not in suggestion.decision.flags
                     ),
-                    plateau=plateau and pain is None,
+                    stall=progress.status if stalled else None,
+                    stall_since=progress.since if stalled else None,
                     pain=pain,
                     caution_note=note_for(exercise, coach.cautions, limits),
                 )

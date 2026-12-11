@@ -1,133 +1,108 @@
-/** Why an exercise is growing, holding or stuck, with the workouts that say so. */
-import { useCallback } from 'react';
+/** Why an exercise is growing, stuck or going down, with the workouts that say so. */
+import { useCallback, useState } from 'react';
 
-import { getWhy, type Why } from '../api/client';
+import { getWhy, type Scope, type Why } from '../api/client';
 import { LoadError, Sheet, Skeleton } from '../components';
-import { formatDate, formatSet, formatWeight, today } from '../format';
+import { formatDate, formatNumber, formatSet, formatStatus, formatWeight, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { PlateauOptions } from './Plateau';
+import { priorText, Reasons, ScopeSwitch } from './Stage';
 
-type Side = NonNullable<Why['before']>;
+type Level = NonNullable<Why['now']>;
 
-const reps = (side: Side) => side.reps.join(', ');
-const set = (side: Side) => `${formatWeight(side.weight)} × ${reps(side)}`;
-
-const DAY = 24 * 60 * 60 * 1000;
-
-function verdict(why: Why): string[] {
-  const { before, after, compared, workouts } = why;
-  if (why.break_since) return [t('why.away', { date: formatDate(why.break_since) })];
-  const restarted = why.restarted ? [t('why.restarted')] : [];
-  if (!workouts) return [t('why.empty')];
-  const from = compared[0].date;
-  const to = compared[compared.length - 1].date;
-  if (!before || !after) return [t('why.one', { date: formatDate(to) }), ...restarted];
-  const dates = { count: `${workouts}`, from: formatDate(from), to: formatDate(to) };
-  const lines = [t(workouts === 2 ? 'why.pair' : 'why.compare', dates)];
-  const maximum = {
-    before: why.estimate_before === null ? '' : formatWeight(why.estimate_before),
-    after: why.estimate_after === null ? '' : formatWeight(why.estimate_after),
-  };
-  if (why.status === 'growing') {
-    if (why.grown_by === 'reps') {
-      lines.push(
-        t('why.reps', {
-          weight: formatWeight(after.weight),
-          before: reps(before),
-          after: reps(after),
-        }),
-      );
-    } else if (why.grown_by === 'estimate') {
-      lines.push(t('why.estimate', maximum));
-    } else {
-      const weights = { before: formatWeight(before.weight), after: formatWeight(after.weight) };
-      lines.push(t(why.grown_by === 'heavy' ? 'why.heavy' : 'why.weight', weights));
-    }
-    return [...lines, ...restarted];
+function verdict(why: Why, scope: Scope): string {
+  const { status, low_data, then, now, since, last_date, stage_start, workouts } = why;
+  if (status === 'low_data') {
+    if (!last_date) return t('why.empty');
+    if (scope === 'stage' && stage_start && low_data === 'few')
+      return t('why.fewStage', { date: formatDate(stage_start), count: `${workouts}` });
+    return t(`why.${low_data ?? 'few'}`, { date: formatDate(last_date) });
   }
-  lines.push(t('why.none'));
-  const { estimate_before: was, estimate_after: now } = why;
-  if (was !== null && now !== null) {
-    lines.push(t('why.numbers', { ...maximum, percent: `${why.plateau_growth_percent}` }));
-    if (now >= was * (1 + why.plateau_growth_percent / 100)) lines.push(t('why.lighter'));
-  }
-  if (why.status === 'holding') {
-    const span = Math.round((Date.parse(to) - Date.parse(from)) / DAY);
-    lines.push(
-      workouts >= why.plateau_workouts && span >= why.plateau_days
-        ? t('why.hidden')
-        : t('why.notYet', {
-            workouts: `${why.plateau_workouts}`,
-            days: `${why.plateau_days}`,
-            count: `${workouts}`,
-            span: `${span}`,
-          }),
-    );
-  }
-  return [...lines, ...restarted];
+  if (!then || !now) return '';
+  const percent = formatNumber(Math.abs(Math.round((now.level / then.level - 1) * 100)));
+  const values = { percent, date: formatDate(since ?? then.day) };
+  if (scope === 'stage' && stage_start && (status === 'growing' || status === 'slow'))
+    return t('why.upStage', values);
+  if (scope === 'stage' && stage_start && status === 'decline')
+    return t('why.declineStage', values);
+  return t(`why.${status}`, values);
 }
 
-function legend(compared: Why['compared']): string {
-  const roles = new Set(compared.flatMap((w) => w.sets.map((s) => s.role)));
-  const lows = [
-    ...new Set(
-      compared.flatMap((w) => (w.sets.some((s) => s.role === 'short') ? [w.reps_low] : [])),
-    ),
-  ];
-  const reasons = [
-    roles.has('warmup') && t('why.warmup'),
-    roles.has('light') && t('why.light'),
-    roles.has('short') && t('why.short', { reps: lows.sort((a, b) => a - b).join(' или ') }),
-  ].filter(Boolean);
-  return reasons.length ? t('why.legendMuted', { reasons: reasons.join('; ') }) : '';
+function level(point: Level): string {
+  return t('why.level', { level: formatWeight(point.level) });
 }
 
-function Explanation({ why }: { why: Why }) {
-  const { before, after } = why;
-  const muted = legend(why.compared);
+function Side({ title, point }: { title: string; point: Level }) {
+  return (
+    <p>
+      {title} · {formatDate(point.day)}: <strong>{level(point)}</strong>
+      <small>
+        {' '}
+        · {formatSet({ type: 'work', ...point })}, {formatDate(point.set_date)}
+      </small>
+    </p>
+  );
+}
+
+function Next({ why }: { why: Why }) {
+  const { goals, needed, now, status } = why;
+  if (needed === null || !now) return null;
+  return (
+    <>
+      <h3 className="label">{t('why.next')}</h3>
+      {goals.map((goal) => (
+        <p key={`${goal.weight}-${goal.reps}`}>
+          <strong>
+            {formatWeight(goal.weight)} × {goal.reps}
+          </strong>{' '}
+          {t(goal.workouts === 1 ? 'why.once' : 'why.twice', {
+            status: t(`status.${goal.becomes}`),
+          })}
+        </p>
+      ))}
+      {goals.length === 0 && (
+        <p>
+          {t(status === 'decline' ? 'why.farDown' : 'why.far', {
+            needed: formatWeight(needed),
+            now: formatWeight(now.level),
+          })}
+        </p>
+      )}
+      {goals.length > 0 && <p className="hint">{t('why.nextHint')}</p>}
+    </>
+  );
+}
+
+function Explanation({ why, scope }: { why: Why; scope: Scope }) {
+  const { then, now, status } = why;
   return (
     <>
       <p>
-        <span className={`status ${why.status}`}>{t(`status.${why.status}`)}</span>
+        <span className={`status ${status}`}>{formatStatus(status, why.since)}</span>
       </p>
-      {verdict(why).map((line) => (
-        <p key={line}>{line}</p>
-      ))}
-      {before && after && (
+      <p>{verdict(why, scope)}</p>
+      {why.prior && (
+        <p>
+          {priorText(why.prior)}
+          <small> · {formatDate(why.prior.day)}</small>
+        </p>
+      )}
+      {then && now && (
         <div className="card">
-          <p>
-            {t('why.before')}: <strong>{set(before)}</strong>
-            <small> · {formatDate(before.date)}</small>
-          </p>
-          <p>
-            {t(why.workouts === 2 ? 'why.last' : 'why.after')}: <strong>{set(after)}</strong>
-            <small> · {formatDate(after.date)}</small>
-          </p>
+          {why.peak && status !== 'decline' && <Side title={t('why.peak')} point={why.peak} />}
+          <Side title={t(status === 'decline' ? 'why.peak' : 'why.then')} point={then} />
+          <Side title={t('why.now')} point={now} />
         </div>
       )}
-      {why.already && <p>{t(why.status === 'growing' ? 'why.already' : 'why.coming')}</p>}
-      {why.goals.length > 0 && (
-        <>
-          <h3 className="label">{t('why.next')}</h3>
-          <p className="why-goals">
-            {why.goals.map((goal, index) => (
-              <span key={`${goal.weight}-${goal.reps}`}>
-                {index > 0 && <small>{t('why.or')} </small>}
-                <strong>
-                  {formatWeight(goal.weight)} × {goal.reps}
-                </strong>
-              </span>
-            ))}
-          </p>
-          <p className="hint">{t('why.nextHint')}</p>
-        </>
-      )}
+      <Reasons reasons={why.reasons} />
+      <Next why={why} />
       {why.compared.length > 0 && (
         <>
+          <p className="hint">{t('why.levelHint')}</p>
           <h3 className="label">{t('why.compared')}</h3>
-          {[...why.compared].reverse().map((workout, index) => (
-            <div key={`${workout.date}-${index}`} className="why-workout">
+          {[...why.compared].reverse().map((workout) => (
+            <div key={workout.date} className="why-workout">
               <p>
                 <small>{formatDate(workout.date)}</small>
                 {workout.latest && <span className="status action">{t('why.latest')}</span>}
@@ -141,10 +116,7 @@ function Explanation({ why }: { why: Why }) {
               </p>
             </div>
           ))}
-          <p className="hint">
-            {before && `${t('why.legendDeciding')} `}
-            {muted}
-          </p>
+          <p className="hint">{t('why.legend')}</p>
         </>
       )}
     </>
@@ -157,11 +129,13 @@ interface Props {
   onChanged?: () => void;
   /** Replacing for one workout only; absent where there is no workout to start. */
   onToday?: () => void;
+  scope?: Scope;
 }
 
 export function WhySheet(props: Props) {
   const { exerciseId } = props;
-  const load = useCallback(() => getWhy(exerciseId, today()), [exerciseId]);
+  const [scope, setScope] = useState<Scope>(props.scope ?? 'stage');
+  const load = useCallback(() => getWhy(exerciseId, today(), scope), [exerciseId, scope]);
   const { data, error, reload } = useLoad(load);
 
   return (
@@ -172,8 +146,11 @@ export function WhySheet(props: Props) {
         <Skeleton />
       ) : (
         <>
-          <Explanation why={data} />
-          {data.status === 'plateau' && <PlateauOptions {...props} />}
+          {data.stage_start && (
+            <ScopeSwitch start={data.stage_start} scope={scope} onChange={setScope} />
+          )}
+          <Explanation why={data} scope={scope} />
+          {data.actions && <PlateauOptions {...props} />}
         </>
       )}
     </Sheet>

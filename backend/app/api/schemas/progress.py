@@ -4,22 +4,43 @@ from datetime import date
 from pydantic import BaseModel
 
 from app.application.use_cases.get_progress import ProgressOverview
+from app.domain.entities.exercise import Muscle
 from app.engine.progress import Status
+from app.engine.reasons import ReasonCode
 
 
 class ProgressResultResponse(BaseModel):
     weight: float
     reps: int
     performed_on: date
-    more_reps: list[int]
+
+
+class PriorBestResponse(BaseModel):
+    day: date
+    weight: float
+    reps: int
+    regained: bool
+
+
+class ReasonResponse(BaseModel):
+    code: ReasonCode
+    count: int | None
+    total: int | None
+    value: float | None
+    muscle: Muscle | None
+    day: date | None
 
 
 class ExerciseProgressResponse(BaseModel):
     exercise_id: int
     name: str
     status: Status
+    since: date | None
     before: ProgressResultResponse | None
     after: ProgressResultResponse
+    workouts: int
+    prior: PriorBestResponse | None
+    reasons: list[ReasonResponse]
 
 
 class WeekResponse(BaseModel):
@@ -30,6 +51,8 @@ class WeekResponse(BaseModel):
 class ProgressResponse(BaseModel):
     weeks: list[WeekResponse]
     exercises: list[ExerciseProgressResponse]
+    stage_start: date | None
+    reasons: list[ReasonResponse]
 
 
 def map_overview_to_response(overview: ProgressOverview) -> ProgressResponse:

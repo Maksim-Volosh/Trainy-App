@@ -11,7 +11,7 @@ import {
 } from '../api/client';
 import { Cup, LoadError, Skeleton } from '../components';
 import { confirm } from '../telegram';
-import { formatDate, formatSet, formatWeight, today } from '../format';
+import { formatDate, formatSet, formatWeight, today, formatStatus } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SuggestionBlock } from './SuggestionBlock';
@@ -152,7 +152,7 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
           aria-haspopup="dialog"
           onClick={() => setWhy(true)}
         >
-          {t(`status.${exercise.status}`)} · {t('why.open')} ›
+          {formatStatus(exercise.status, exercise.status_since)} · {t('why.open')} ›
         </button>
       </p>
       {exercise.trend && <TrendChart trend={exercise.trend} />}

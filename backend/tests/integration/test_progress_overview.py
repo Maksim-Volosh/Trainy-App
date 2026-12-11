@@ -50,11 +50,11 @@ async def test_the_last_eight_weeks_by_exercise(
     bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
     squat = (await exercise_ids(client, auth, "присед"))[0]
     await do(client, auth, squat, MONDAY - timedelta(weeks=9), 60)
-    for weeks, weight in ((2, 40), (1, 42.5), (0, 45)):
-        await do(client, auth, bench, TODAY - timedelta(weeks=weeks), weight)
+    for weeks in range(14, -1, -1):
+        await do(client, auth, bench, TODAY - timedelta(weeks=weeks), 40 if weeks > 2 else 45)
 
     body = await overview(client, auth)
-    assert [w["workouts"] for w in body["weeks"]] == [0, 0, 0, 0, 0, 1, 1, 1]
+    assert [w["workouts"] for w in body["weeks"]] == [1] * 8
     [row] = body["exercises"]
     assert row["exercise_id"] == bench
     assert row["status"] == "growing"
@@ -90,50 +90,50 @@ async def test_the_accent_colour_is_saved(
     assert wrong.status_code == 422
 
 
-async def test_the_line_compares_what_the_status_is_judged_by(
+async def test_a_stuck_exercise_says_since_when(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:
     auth = headers(make_init_data)
     bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
-    # A light first workout, then the same weight for weeks: stuck, not "30 kg -> 40 kg".
-    for weeks, weight in ((4, 30), (3, 40), (2, 40), (1, 40), (0, 40)):
-        await do(client, auth, bench, TODAY - timedelta(weeks=weeks), weight)
+    # A light first workout, then the same weight for months: stuck, not "30 kg -> 40 kg".
+    for weeks in range(14, -1, -1):
+        await do(client, auth, bench, TODAY - timedelta(weeks=weeks), 30 if weeks == 14 else 40)
 
     [row] = (await overview(client, auth))["exercises"]
     assert row["status"] == "plateau"
+    assert row["since"] == (TODAY - timedelta(weeks=12)).isoformat()
     assert row["before"]["weight"] == 40
     assert row["after"]["weight"] == 40
 
 
-async def test_the_verdict_explains_itself_and_its_promise_holds(
+async def test_the_verdict_explains_itself(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:
     auth = headers(make_init_data)
     bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
-    for days in (29, 22, 15, 8, 1):
-        await do(client, auth, bench, TODAY - timedelta(days=days), 60)
+    for weeks in range(13, -1, -1):
+        await do(client, auth, bench, TODAY - timedelta(weeks=weeks, days=1), 60)
     url = f"/api/exercises/{bench}/why"
     params = {"today": TODAY.isoformat()}
 
     found = (await client.get(url, params=params, headers=auth)).json()
-    assert found["status"] == "plateau"
-    assert found["workouts"] == 5
-    assert [w["latest"] for w in found["compared"]] == [False, False, False, True, True]
-    # Equal workouts: the first of the two latest is the one shown.
-    assert found["compared"][-2]["sets"] == [
-        {"type": "work", "weight": 60, "reps": 8, "role": "deciding"}
+    assert (found["status"], found["workouts"], found["actions"]) == ("plateau", 14, True)
+    assert found["then"]["day"] == (TODAY - timedelta(weeks=13, days=1)).isoformat()
+    assert (found["then"]["level"], found["now"]["level"], found["needed"]) == (76, 76, 79.8)
+    assert [w["latest"] for w in found["compared"]] == [False, True, True, True, True]
+    assert found["compared"][-1]["sets"] == [
+        {"type": "work", "weight": 60, "reps": 8, "role": "best"}
     ]
-    assert [(g["weight"], g["reps"]) for g in found["goals"]] == [(60, 9), (62.5, 7)]
+    assert [(g["weight"], g["reps"], g["workouts"], g["becomes"]) for g in found["goals"]] == [
+        (60, 10, 2, "growing"),
+        (62.5, 9, 2, "growing"),
+    ]
 
-    await do(client, auth, bench, TODAY, 62.5)
-    grown = (await client.get(url, params=params, headers=auth)).json()
-    assert (grown["status"], grown["grown_by"]) == ("growing", "estimate")
-
-    # A long pause: the comparison starts again, and says so.
+    # A long pause: nothing is claimed, and nothing is promised.
     later = {"today": (TODAY + timedelta(days=60)).isoformat()}
     away = (await client.get(url, params=later, headers=auth)).json()
-    assert (away["status"], away["break_since"]) == ("low_data", TODAY.isoformat())
-    assert away["compared"] == [] and away["goals"] == []
+    assert (away["status"], away["low_data"]) == ("low_data", "away")
+    assert away["goals"] == [] and not away["actions"]
 
     other = await client.get(url, params=params, headers=headers(make_init_data, OTHER_ID))
     assert other.status_code == 200 and other.json()["compared"] == []

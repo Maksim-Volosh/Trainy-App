@@ -9,7 +9,6 @@ import pytest
 
 from app.engine.config import EngineConfig
 from app.engine.plan import remaining_sets, warmup_sets
-from app.engine.progress import Status, judge_progress
 from app.engine.records import RecordColor, RecordKind, find_records
 from app.engine.suggest import adjust_during_workout, suggest
 from app.engine.types import (
@@ -140,36 +139,6 @@ def test_a4_a_weight_missed_twice_is_not_familiar() -> None:
 
 
 # A5, A15
-
-
-def test_a5_growing_reps_above_the_estimate_limit_are_growth() -> None:
-    history = weekly(*(sets("8", r, r, r) for r in (12, 13, 14, 15, 15)))
-
-    assert judge_progress(history, CONFIG).status == Status.GROWING
-
-
-def test_a15_going_up_and_back_is_a_plateau() -> None:
-    history = weekly(
-        sets("60", 12, 12, 12),
-        sets("62.5", 10, 9, 8),
-        sets("62.5", 10, 9, 8),
-        sets("60", 12, 11, 11),
-        sets("60", 12, 12, 11),
-    )
-
-    assert judge_progress(history, CONFIG).status == Status.PLATEAU
-
-
-def test_a15_a_growing_weight_is_still_growth() -> None:
-    history = weekly(sets("60", 10), sets("62.5", 10), sets("65", 10))
-
-    assert judge_progress(history, CONFIG).status == Status.GROWING
-
-
-def test_a_full_window_of_ten_days_is_no_plateau_yet() -> None:
-    history = weekly(*(sets("60", 10, 10, 10) for _ in range(5)), last=2, every=2)
-
-    assert judge_progress(history, CONFIG).status == Status.HOLDING
 
 
 # A6
@@ -398,26 +367,6 @@ def pairs(*done: tuple[str, int]) -> tuple[SetFact, ...]:
     return tuple(work(weight, reps) for weight, reps in done)
 
 
-def test_r1_growth_on_the_rope_is_seen_across_mixed_weights() -> None:
-    history = weekly(
-        pairs(("17.5", 14), ("20", 10)),
-        pairs(("20", 14), ("25", 10), ("25", 8)),
-        pairs(("20", 10), ("22.5", 10), ("20", 8)),
-        pairs(("20", 10), ("22.5", 12), ("25", 8)),
-        pairs(("20", 10), ("22.5", 10), ("22.5", 11)),
-    )
-
-    assert judge_progress(history, CONFIG).status == Status.GROWING
-
-
-def test_r1_a_back_off_set_short_of_the_range_is_no_growth() -> None:
-    plain, extra = sets("120", 10), pairs(("120", 10), ("120", 6))
-
-    assert (
-        judge_progress(weekly(plain, plain, plain, extra, plain), CONFIG).status == Status.PLATEAU
-    )
-
-
 def test_r2_the_working_weight_is_the_heaviest_one_within_the_range() -> None:
     suggestion = run(weekly(pairs(("10", 10), ("10", 12), ("15", 10))))
 
@@ -468,86 +417,3 @@ def test_the_one_heavy_set_of_a_pyramid_at_the_top_still_adds_weight() -> None:
 
 def test_one_set_short_of_the_target_at_the_top_adds_weight() -> None:
     assert run(weekly(sets("60", 12, 12))).weight == Decimal(65)
-
-
-def shown(history: tuple[Session, ...]) -> tuple[Status, str, str]:
-    progress = judge_progress(history, CONFIG)
-    assert progress.before is not None and progress.after is not None
-    before, after = (
-        f"{side.weight}x{','.join(map(str, side.reps))}"
-        for side in (progress.before, progress.after)
-    )
-    return progress.status, before, after
-
-
-def test_growth_is_shown_at_the_same_weight() -> None:
-    history = weekly(
-        pairs(("30", 10)),
-        pairs(("35", 5), ("30", 9)),
-        pairs(("30", 10)),
-        pairs(("30", 10)),
-        pairs(("30", 12)),
-    )
-
-    assert shown(history) == (Status.GROWING, "30x10", "30x12")
-
-
-def test_sets_below_the_range_are_no_growth_when_the_ones_within_did_not_improve() -> None:
-    plain = sets("20", 10, 10)
-    history = weekly(plain, plain, plain, plain, pairs(("20", 10), ("25", 5)))
-
-    assert shown(history)[0] == Status.PLATEAU
-
-
-def test_reps_above_the_estimate_limit_are_not_overlooked() -> None:
-    history = weekly(
-        sets("7.5", 14, 14), sets("7.5", 10, 10), sets("7.5", 14, 15), sets("7.5", 11, 8)
-    )
-
-    assert shown(history) == (Status.GROWING, "7.5x14", "7.5x15")
-
-
-def test_a_lighter_weight_never_done_before_is_no_growth() -> None:
-    heavy = sets("32.5", 8)
-    history = weekly(heavy, heavy, heavy, sets("30", 12))
-
-    assert shown(history)[0] == Status.HOLDING
-
-
-def test_holding_shows_the_reps_of_the_same_weight() -> None:
-    full = sets("20", 9, 9)
-    short = sets("20", 9, 8)
-    history = weekly(full, full, short, short)
-
-    assert shown(history) == (Status.HOLDING, "20x9,9", "20x9,8")
-
-
-def test_holding_below_the_range_still_compares_the_same_weight() -> None:
-    history = weekly(pairs(("20", 3), ("17.5", 7)), sets("17.5", 6, 6))
-
-    assert shown(history) == (Status.HOLDING, "17.5x7", "17.5x6,6")
-
-
-def test_a_clearly_heavier_weight_in_the_heavy_range_is_growth() -> None:
-    history = tuple(
-        Session(TODAY - timedelta(days=ago), pairs(*done), imported=True)
-        for ago, done in (
-            (24, (("30", 14), ("40", 10), ("60", 8), ("60", 6))),
-            (14, (("30", 14), ("40", 12), ("60", 12))),
-            (9, (("40", 12), ("50", 12), ("65", 8), ("65", 5))),
-            (3, (("40", 14), ("50", 12), ("60", 10), ("65", 7))),
-            (0, (("40", 12), ("50", 12), ("70", 7), ("60", 8), ("60", 9))),
-        )
-    )
-
-    assert shown(history) == (Status.GROWING, "65x8", "70x7")
-
-
-@pytest.mark.parametrize("heavier", [("25", 5), ("22.5", 6)])
-def test_a_heavier_weight_needs_the_heavy_range_and_no_lower_estimate(
-    heavier: tuple[str, int],
-) -> None:
-    plain = sets("20", 12, 12)
-    history = weekly(plain, plain, plain, pairs(("20", 12), heavier))
-
-    assert shown(history)[0] == Status.HOLDING

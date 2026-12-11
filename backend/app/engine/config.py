@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "18"
+ENGINE_VERSION = "19"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -88,25 +88,60 @@ class EngineConfig:
     familiar_days: int = 42
     # Records by estimated maximum (Epley) count only sets up to this many reps.
     estimate_max_reps: int = 12
-    # A plateau: this many workouts without a break, spanning at least these days, with
-    # the estimated maximum grown by less than this share and no more reps at any weight.
-    plateau_workouts: int = 5
-    plateau_days: int = 21
-    plateau_growth: Decimal = Decimal("0.02")
-    # The trend of an exercise: how far back it looks, how many workouts it needs and
-    # how many at each end are compared; a change below plateau_growth is no change.
-    trend_days: int = 91
+    # The progress status. The strength of a set is Epley with the repetitions capped, sets
+    # shorter than the minimum are left out; the level is the best set of the workout that
+    # ranks this high among the last ones.
+    status_min_reps: int = 3
+    status_reps_cap: int = 15
+    level_workouts: int = 4
+    level_rank: int = 2
+    # No status: not done for this long, too few workouts in all or lately, or not enough of
+    # them yet since a pause of the exercise.
+    status_stale_days: int = 42
+    status_min_workouts: int = 6
+    status_recent_workouts: int = 3
+    status_pause_days: int = 28
+    back_workouts: int = 3
+    back_days: int = 21
+    # Decline: this share of the peak or less, and the peak at least this long ago.
+    decline_share: Decimal = Decimal("0.95")
+    decline_days: int = 56
+    # Growing: above the best level of this long ago and earlier by this share.
+    growth_days: int = 84
+    growth_share: Decimal = Decimal("0.05")
+    # Growing slowly: above the best of half a year ago, and not below the last months.
+    slow_days: int = 182
+    slow_share: Decimal = Decimal("0.04")
+    slow_floor: Decimal = Decimal("0.98")
+    # Standing still: since the level was first this close to today's; a plateau after this long.
+    stuck_share: Decimal = Decimal("0.97")
+    plateau_days: int = 84
+    # Within the current stage (after the latest pause of all training) horizons are short:
+    # growth is measured over half of it, a decline and standing still show sooner.
+    stage_min_days: int = 42
+    stage_slow_share: Decimal = Decimal("0.02")
+    stage_decline_days: int = 42
+    stage_plateau_days: int = 42
+    # The likely reasons of standing still, counted from the log.
+    reason_limit: int = 3
+    reason_workouts_per_week: Decimal = Decimal(2)
+    reason_gap_days: int = 14
+    reason_exercise_per_week: Decimal = Decimal("0.75")
+    reason_hard_sets: Decimal = Decimal(10)
+    hard_set_share: Decimal = Decimal("0.85")
+    reason_weight_turns: int = 2
+    reason_planned_percent: int = 80
+    reason_planned_workouts: int = 3
+    # The goal of "why": from these repetitions, at most this far above the latest workouts.
+    goal_min_reps: int = 5
+    goal_reach: Decimal = Decimal("1.1")
+    goal_lookback: int = 6
+    # Assumed where the exercise is done with the body weight and the user never told it.
+    unknown_body_weight: Decimal = Decimal(70)
+    # The line of the level in the exercise card needs this many workouts.
     trend_min_workouts: int = 4
-    trend_edge: int = 3
     # Blue records count from the first workout after a pause of the muscles this long.
     record_break_days: int = 14
-    # The progress status starts again only after a break this long.
-    status_break_days: int = 21
-    # And when the exercise itself was left this long, whatever its muscles did.
-    status_gap_days: int = 42
-    # Progress counts the sets at least this strong against the best one of the workout
-    # (Epley); growth in repetitions needs a set this close to the earlier best.
-    hard_share: Decimal = Decimal("0.9")
     # A single workout at no more than this share of the weight before it was a light day.
     light_day_share: Decimal = Decimal("0.85")
     # During a workout: a set at the first working weight with this share of its reps or

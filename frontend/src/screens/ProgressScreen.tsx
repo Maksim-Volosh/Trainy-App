@@ -1,38 +1,44 @@
 /** "Am I getting anywhere": one sentence and the exercises by status. */
 import { useCallback, useState } from 'react';
 
-import { getProgress, type ExerciseProgress, type ProgressOverview } from '../api/client';
+import {
+  getProgress,
+  type ExerciseProgress,
+  type ProgressOverview,
+  type Scope,
+} from '../api/client';
 import { Cell, LoadError, Skeleton } from '../components';
-import { formatSet, today } from '../format';
+import { formatSet, formatStatus, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
+import { priorText, Reasons, ScopeSwitch } from './Stage';
 import { WhySheet } from './Why';
 
-const GROUPS = ['growing', 'holding', 'plateau', 'low_data'] as const;
+// The bad news first.
+const GROUPS = ['decline', 'stuck', 'slow', 'growing', 'low_data'] as const;
+
+function groupOf(status: ExerciseProgress['status']): (typeof GROUPS)[number] {
+  return status === 'holding' || status === 'plateau' ? 'stuck' : status;
+}
 
 function conclusion(exercises: ExerciseProgress[]): string {
-  const total = exercises.filter((row) => row.status !== 'low_data').length;
-  const count = exercises.filter((row) => row.status === 'growing').length;
+  const groups = exercises.map((row) => groupOf(row.status));
+  const total = groups.filter((group) => group !== 'low_data').length;
   if (!total) return t('progress.empty');
-  if (!count) return t('progress.none');
-  return t(count * 2 >= total ? 'progress.yes' : 'progress.some', {
-    count: `${count}`,
+  const down = groups.filter((group) => group === 'decline').length;
+  const stuck = groups.filter((group) => group === 'stuck').length;
+  if (!down && !stuck) return t('progress.allGrow', { total: `${total}` });
+  return t('progress.notGrowing', {
+    count: `${down + stuck}`,
     total: `${total}`,
+    down: `${down}`,
+    stuck: `${stuck}`,
   });
 }
 
-/** A set, with the further ones when growth shows only in them. */
-function sets(result: ExerciseProgress['after']): string {
-  return [formatSet({ type: 'work', ...result }), ...result.more_reps].join(', ');
-}
-
-function change({ before, after, status }: ExerciseProgress): string {
-  const to = sets(after);
-  if (!before) return to;
-  const from = sets(before);
-  if (from !== to) return `${from} → ${to}`;
-  // The same best set and still growing: more repetitions in the whole workout.
-  return status === 'growing' ? `${to}, ${t('progress.moreReps')}` : `${from} → ${to}`;
+function change({ before, after }: ExerciseProgress): string {
+  const set = (result: ExerciseProgress['after']) => formatSet({ type: 'work', ...result });
+  return before ? `${set(before)} → ${set(after)}` : set(after);
 }
 
 interface Props {
@@ -45,10 +51,11 @@ interface Props {
 export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
   const [query, setQuery] = useState('');
   const [why, setWhy] = useState<number | null>(null);
+  const [scope, setScope] = useState<Scope>('stage');
   const load = useCallback(() => {
     void version;
-    return getProgress(today());
-  }, [version]);
+    return getProgress(today(), scope);
+  }, [version, scope]);
   const { data, error, reload } = useLoad<ProgressOverview>(load);
 
   const library = (
@@ -73,7 +80,11 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
 
   return (
     <>
+      {data.stage_start && (
+        <ScopeSwitch start={data.stage_start} scope={scope} onChange={setScope} />
+      )}
       <p>{conclusion(data.exercises)}</p>
+      <Reasons reasons={data.reasons} />
       <p className="hint">{t('progress.period')}</p>
       {data.exercises.length > 0 && (
         <input
@@ -85,12 +96,12 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
         />
       )}
       {wanted && !found.length && <p className="hint">{t('progress.notFound')}</p>}
-      {GROUPS.map((status) => {
-        const rows = found.filter((row) => row.status === status);
+      {GROUPS.map((group) => {
+        const rows = found.filter((row) => groupOf(row.status) === group);
         if (!rows.length) return null;
         return (
-          <section key={status}>
-            <h2 className="label">{t(`progress.${status}`)}</h2>
+          <section key={group}>
+            <h2 className="label">{t(`progress.${group}`)}</h2>
             <ul className="group">
               {rows.map((row) => (
                 <li key={row.exercise_id}>
@@ -99,14 +110,18 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
                     value={change(row)}
                     onClick={() => onOpen(row.exercise_id)}
                   />
+                  {row.status === 'low_data' && scope === 'stage' && data.stage_start && (
+                    <p className="hint">{t('progress.times', { count: `${row.workouts}` })}</p>
+                  )}
+                  {row.prior && <p className="hint">{priorText(row.prior)}</p>}
                   <div className="marks">
                     <button
                       type="button"
-                      className={`status ${status}`}
+                      className={`status ${row.status}`}
                       aria-haspopup="dialog"
                       onClick={() => setWhy(row.exercise_id)}
                     >
-                      {t(`status.${status}`)} · {t('why.open')} ›
+                      {formatStatus(row.status, row.since)} · {t('why.open')} ›
                     </button>
                   </div>
                 </li>
@@ -117,7 +132,7 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
       })}
       {library}
       {why !== null && (
-        <WhySheet exerciseId={why} onClose={() => setWhy(null)} onChanged={reload} />
+        <WhySheet exerciseId={why} scope={scope} onClose={() => setWhy(null)} onChanged={reload} />
       )}
     </>
   );

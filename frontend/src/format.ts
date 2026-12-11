@@ -1,4 +1,4 @@
-import type { History } from './api/client';
+import type { History, Status } from './api/client';
 import { t } from './i18n';
 
 const dayFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
@@ -33,6 +33,13 @@ export function today(): string {
   const now = new Date();
   const two = (value: number) => `${value}`.padStart(2, '0');
   return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+}
+
+/** The progress verdict in words; a decline and standing still say since when. */
+export function formatStatus(status: Status, since?: string | null): string {
+  if (since && (status === 'decline' || status === 'holding' || status === 'plateau'))
+    return t(`status.${status}Since`, { date: formatDate(since) });
+  return t(`status.${status}`);
 }
 
 export function formatNumber(value: number): string {

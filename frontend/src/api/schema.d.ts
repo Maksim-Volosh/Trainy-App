@@ -872,8 +872,6 @@ export interface components {
       date: string;
       /** Latest */
       latest: boolean;
-      /** Reps Low */
-      reps_low: number;
       /** Sets */
       sets: components['schemas']['ComparedSetData'][];
     };
@@ -1005,18 +1003,6 @@ export interface components {
       /** Detail */
       detail: string;
     };
-    /** EvidenceData */
-    EvidenceData: {
-      /**
-       * Date
-       * Format: date
-       */
-      date: string;
-      /** Weight */
-      weight: number;
-      /** Reps */
-      reps: number[];
-    };
     /** ExerciseCreatedResponse */
     ExerciseCreatedResponse: {
       /** Id */
@@ -1047,8 +1033,15 @@ export interface components {
       /** Name */
       name: string;
       status: components['schemas']['Status'];
+      /** Since */
+      since: string | null;
       before: components['schemas']['ProgressResultResponse'] | null;
       after: components['schemas']['ProgressResultResponse'];
+      /** Workouts */
+      workouts: number;
+      prior: components['schemas']['PriorBestResponse'] | null;
+      /** Reasons */
+      reasons: components['schemas']['ReasonResponse'][];
     };
     /** ExerciseRequest */
     ExerciseRequest: {
@@ -1092,6 +1085,8 @@ export interface components {
       history: components['schemas']['HistoryData'][];
       suggestion: components['schemas']['SuggestionData'];
       status: components['schemas']['Status'];
+      /** Status Since */
+      status_since: string | null;
       /** Status History */
       status_history: components['schemas']['HistoryData'][];
       /** Working Weight */
@@ -1155,13 +1150,10 @@ export interface components {
       weight: number;
       /** Reps */
       reps: number;
+      /** Workouts */
+      workouts: number;
+      becomes: components['schemas']['Status'];
     };
-    /**
-     * Growth
-     * @description Which rule saw the growth.
-     * @enum {string}
-     */
-    Growth: 'reps' | 'estimate' | 'weight' | 'heavy';
     /** HTTPValidationError */
     HTTPValidationError: {
       /** Detail */
@@ -1252,6 +1244,25 @@ export interface components {
       /** Reps */
       reps: number;
     };
+    /** LevelData */
+    LevelData: {
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Level */
+      level: number;
+      /**
+       * Set Date
+       * Format: date
+       */
+      set_date: string;
+      /** Weight */
+      weight: number;
+      /** Reps */
+      reps: number;
+    };
     /** LimitAnswerRequest */
     LimitAnswerRequest: {
       /**
@@ -1297,6 +1308,11 @@ export interface components {
       note: string | null;
       record: components['schemas']['RecordData'] | null;
     };
+    /**
+     * LowData
+     * @enum {string}
+     */
+    LowData: 'few' | 'returning' | 'away';
     /**
      * MatchConfidence
      * @enum {string}
@@ -1453,6 +1469,20 @@ export interface components {
        */
       original_date: string;
     };
+    /** PriorBestResponse */
+    PriorBestResponse: {
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Weight */
+      weight: number;
+      /** Reps */
+      reps: number;
+      /** Regained */
+      regained: boolean;
+    };
     /** ProfileData */
     ProfileData: {
       experience?: components['schemas']['Experience'] | null;
@@ -1559,6 +1589,10 @@ export interface components {
       weeks: components['schemas']['WeekResponse'][];
       /** Exercises */
       exercises: components['schemas']['ExerciseProgressResponse'][];
+      /** Stage Start */
+      stage_start: string | null;
+      /** Reasons */
+      reasons: components['schemas']['ReasonResponse'][];
     };
     /** ProgressResultResponse */
     ProgressResultResponse: {
@@ -1571,14 +1605,17 @@ export interface components {
        * Format: date
        */
       performed_on: string;
-      /** More Reps */
-      more_reps: number[];
     };
     /**
      * Progression
      * @enum {string}
      */
     Progression: 'reps' | 'every';
+    /**
+     * ReasonCode
+     * @enum {string}
+     */
+    ReasonCode: 'break' | 'irregular' | 'rare' | 'volume' | 'jumps' | 'skipped';
     /** ReasonData */
     ReasonData: {
       rule: components['schemas']['Rule'];
@@ -1589,6 +1626,19 @@ export interface components {
       params: {
         [key: string]: string;
       };
+    };
+    /** ReasonResponse */
+    ReasonResponse: {
+      code: components['schemas']['ReasonCode'];
+      /** Count */
+      count: number | null;
+      /** Total */
+      total: number | null;
+      /** Value */
+      value: number | null;
+      muscle: components['schemas']['Muscle'] | null;
+      /** Day */
+      day: string | null;
     };
     /**
      * RecordColor
@@ -1713,7 +1763,7 @@ export interface components {
      * SetRole
      * @enum {string}
      */
-    SetRole: 'deciding' | 'counted' | 'warmup' | 'light' | 'short';
+    SetRole: 'best' | 'other' | 'warmup' | 'short';
     /**
      * SetType
      * @enum {string}
@@ -1813,7 +1863,7 @@ export interface components {
      * Status
      * @enum {string}
      */
-    Status: 'growing' | 'holding' | 'plateau' | 'low_data';
+    Status: 'growing' | 'slow' | 'holding' | 'plateau' | 'decline' | 'low_data';
     /** SuggestionData */
     SuggestionData: {
       /** Weight */
@@ -1926,8 +1976,9 @@ export interface components {
       suggestion: components['schemas']['SuggestionData'];
       /** Record Close */
       record_close: boolean;
-      /** Plateau */
-      plateau: boolean;
+      stall: components['schemas']['Status'] | null;
+      /** Stall Since */
+      stall_since: string | null;
       pain: components['schemas']['PainData'] | null;
       /** Caution Note */
       caution_note: ('raise' | 'bench' | 'overhead' | 'upright_row') | null;
@@ -1957,9 +2008,9 @@ export interface components {
       /** Points */
       points: components['schemas']['TrendPointData'][];
       /** Change Percent */
-      change_percent: number;
-      /** Weeks */
-      weeks: number;
+      change_percent: number | null;
+      /** Since */
+      since: string | null;
     };
     /** TrendPointData */
     TrendPointData: {
@@ -2014,31 +2065,29 @@ export interface components {
     /** WhyResponse */
     WhyResponse: {
       status: components['schemas']['Status'];
-      grown_by: components['schemas']['Growth'] | null;
+      /** Since */
+      since: string | null;
+      low_data: components['schemas']['LowData'] | null;
       /** Workouts */
       workouts: number;
-      before: components['schemas']['EvidenceData'] | null;
-      after: components['schemas']['EvidenceData'] | null;
-      /** Estimate Before */
-      estimate_before: number | null;
-      /** Estimate After */
-      estimate_after: number | null;
+      /** Last Date */
+      last_date: string | null;
+      then: components['schemas']['LevelData'] | null;
+      now: components['schemas']['LevelData'] | null;
+      /** Needed */
+      needed: number | null;
       /** Compared */
       compared: components['schemas']['ComparedData'][];
       /** Goals */
       goals: components['schemas']['GoalData'][];
-      /** Already */
-      already: boolean;
-      /** Break Since */
-      break_since: string | null;
-      /** Restarted */
-      restarted: boolean;
-      /** Plateau Workouts */
-      plateau_workouts: number;
-      /** Plateau Days */
-      plateau_days: number;
-      /** Plateau Growth Percent */
-      plateau_growth_percent: number;
+      /** Actions */
+      actions: boolean;
+      /** Stage Start */
+      stage_start: string | null;
+      prior: components['schemas']['PriorBestResponse'] | null;
+      /** Reasons */
+      reasons: components['schemas']['ReasonResponse'][];
+      peak: components['schemas']['LevelData'] | null;
     };
     /** WorkoutDetailsRequest */
     WorkoutDetailsRequest: {
@@ -2369,6 +2418,7 @@ export interface operations {
     parameters: {
       query?: {
         today?: string | null;
+        scope?: 'stage' | 'all';
       };
       header?: {
         'x-init-data'?: string;
@@ -4049,6 +4099,7 @@ export interface operations {
     parameters: {
       query?: {
         today?: string | null;
+        scope?: 'stage' | 'all';
       };
       header?: {
         'x-init-data'?: string;

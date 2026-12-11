@@ -1805,6 +1805,19 @@ h2.label {
   transition: transform var(--slow) var(--ease);
 }
 
+.seg.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.seg.two > i {
+  width: calc((100% - 4px) / 2);
+}
+
+.reasons {
+  margin: 0;
+  padding-left: var(--s4);
+}
+
 .seg button {
   position: relative;
   min-height: 0;
@@ -1870,11 +1883,13 @@ button.status::after {
   color: var(--good);
 }
 
+.status.holding,
 .status.plateau {
   background: var(--warn-soft);
   color: var(--warn);
 }
 
+.status.decline,
 .status.pain {
   background: var(--danger-soft);
   color: var(--danger);
@@ -1944,16 +1959,10 @@ button.chip.time {
 }
 
 /* "Why this verdict": the compared workouts, set by set. */
-.why-goals,
 .why-sets {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s2);
-}
-
-.why-goals {
-  gap: var(--s3);
-  font-size: 20px;
 }
 
 .why-workout p:first-child {
@@ -1968,14 +1977,14 @@ button.chip.time {
   background: var(--raised);
 }
 
-.why-sets .deciding {
+.why-sets .best {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 700;
 }
 
 .why-sets .warmup,
-.why-sets .light,
+.why-sets .other,
 .why-sets .short {
   background: none;
   color: var(--hint);

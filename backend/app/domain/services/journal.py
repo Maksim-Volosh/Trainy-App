@@ -2,8 +2,9 @@
 
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 
-from app.domain.entities.exercise import ExerciseEntity, Muscle
+from app.domain.entities.exercise import ExerciseEntity, Muscle, WeightType
 from app.domain.entities.program import DayExerciseEntity
 from app.domain.entities.workout import (
     FeltEasier,
@@ -14,7 +15,7 @@ from app.domain.entities.workout import (
     WorkoutSource,
 )
 from app.engine.config import EngineConfig
-from app.engine.progress import Progress, Status, judge_progress
+from app.engine.progress import Progress, judge_progress
 from app.engine.records import Record, find_records
 from app.engine.rules import personal_break_share, rest_of_muscles
 from app.engine.types import (
@@ -160,34 +161,19 @@ def records_by_set(
     }
 
 
-def sessions_since_break(
-    done: list[Performance], days: list[date], today: date, config: EngineConfig
-) -> tuple[Session, ...] | None:
-    """The workouts progress is judged by: those since the latest long break.
-
-    A week or two off is ordinary life: the status stays. A long pause of the muscles, or
-    a longer one of the exercise itself, starts it again; None while it lasts.
-    """
-    loaded = tuple(days)
-    sessions = tuple(map_performance_to_session(p) for p in done)
-    start = 0
-    for index in range(1, len(sessions)):
-        rest = rest_of_muscles(loaded, sessions[index - 1].day, sessions[index].day)
-        gap = (sessions[index].day - sessions[index - 1].day).days
-        if rest >= config.status_break_days or gap >= config.status_gap_days:
-            start = index
-    if sessions and (
-        rest_of_muscles(loaded, sessions[-1].day, today) >= config.status_break_days
-        or (today - sessions[-1].day).days >= config.status_gap_days
-    ):
-        return None
-    return sessions[start:]
+def body_of(weight_type: str, body_weight: Decimal | None, config: EngineConfig) -> Decimal:
+    """What progress adds to each weight: the body, for weight on top of it or help."""
+    if weight_type not in (WeightType.ADDED, WeightType.ASSISTED):
+        return Decimal(0)
+    return body_weight or config.unknown_body_weight
 
 
 def progress_of(
-    done: list[Performance], days: list[date], today: date, config: EngineConfig
+    done: list[Performance],
+    today: date,
+    config: EngineConfig,
+    body: Decimal = Decimal(0),
+    since: date | None = None,
 ) -> Progress:
-    sessions = sessions_since_break(done, days, today, config)
-    if sessions is None:
-        return Progress(Status.LOW_DATA, ())
-    return judge_progress(sessions, config)
+    sessions = tuple(map_performance_to_session(p) for p in done)
+    return judge_progress(sessions, today, config, body, since)

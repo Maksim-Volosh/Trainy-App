@@ -113,8 +113,8 @@ class TrendPointData(BaseModel):
 
 class TrendData(BaseModel):
     points: list[TrendPointData]
-    change_percent: int
-    weeks: int
+    change_percent: int | None
+    since: date | None
 
 
 class ExerciseResponse(BaseModel):
@@ -134,6 +134,7 @@ class ExerciseResponse(BaseModel):
     history: list[HistoryData]
     suggestion: SuggestionData
     status: Status
+    status_since: date | None
     status_history: list[HistoryData]  # the workouts the status was judged by
     working_weight: float | None
     best_weight: BestData | None
@@ -220,6 +221,7 @@ def map_card_to_response(
         ],
         suggestion=map_suggestion_to_data(card.suggestion),
         status=card.progress.status,
+        status_since=card.progress.since,
         trend=None
         if card.trend is None
         else TrendData(
@@ -228,7 +230,7 @@ def map_card_to_response(
                 for day, value in card.trend.points
             ],
             change_percent=card.trend.change_percent,
-            weeks=card.trend.weeks,
+            since=card.trend.since,
         ),
         status_history=[
             map_history_to_data(

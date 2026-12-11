@@ -27,6 +27,7 @@ const CARD = {
   settings: { step: null, rest_seconds: null, weight_type: null, note: null },
   status: 'holding',
   status_history: [],
+  status_since: null,
   working_weight: 22.5,
   best_weight: null,
   best_estimate: null,
@@ -100,7 +101,11 @@ beforeEach(() => {
       return Promise.resolve(new Response(JSON.stringify({ id: 7 }), { status: createStatus }));
     }
     if (url.startsWith('/api/progress')) {
-      return Promise.resolve(new Response(JSON.stringify({ weeks: WEEKS, exercises: [] })));
+      return Promise.resolve(
+        new Response(
+          JSON.stringify({ weeks: WEEKS, exercises: [], stage_start: null, reasons: [] }),
+        ),
+      );
     }
     const body = url.startsWith('/api/today')
       ? TODAY
@@ -212,7 +217,8 @@ test('shows the chosen day of the calendar and skips a planned workout', async (
     }
     if (url.startsWith('/api/plan')) return respond(sent.length ? [] : [planned]);
     if (url === '/api/history') return respond([]);
-    if (url.startsWith('/api/progress')) return respond({ weeks: WEEKS, exercises: [] });
+    if (url.startsWith('/api/progress'))
+      return respond({ weeks: WEEKS, exercises: [], stage_start: null, reasons: [] });
     if (url.startsWith('/api/today')) return respond(TODAY);
     return respond(null);
   });
@@ -316,7 +322,7 @@ test('has four tabs, and the week line of today opens the week of the progress',
     const data = url.startsWith('/api/today')
       ? { ...TODAY, muscles: [muscle] }
       : url.startsWith('/api/progress')
-        ? { weeks: WEEKS, exercises: [] }
+        ? { weeks: WEEKS, exercises: [], stage_start: null, reasons: [] }
         : null;
     return Promise.resolve(new Response(JSON.stringify(data)));
   });

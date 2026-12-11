@@ -1,243 +1,172 @@
-"""Where an exercise is going: growing, holding or stuck."""
+"""Where an exercise is going: growing, creeping, standing still or going down.
+
+The rules are about the level: the second strongest of the best sets of the last four
+workouts, so one good or bad day, lead-ins and heavy singles do not move it. All of the history
+is read.
+"""
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from enum import StrEnum
 
 from app.engine.config import EngineConfig
-from app.engine.records import estimate_max
-from app.engine.sets import counted_sets, detect_scheme, working_weight
-from app.engine.types import Scheme, Session, SetFact
+from app.engine.types import Kind, Session, SetFact
 
 
 class Status(StrEnum):
     GROWING = "growing"
+    SLOW = "slow"
     HOLDING = "holding"
     PLATEAU = "plateau"
+    DECLINE = "decline"
     LOW_DATA = "low_data"
 
 
-class Growth(StrEnum):
-    """Which rule saw the growth."""
-
-    REPS = "reps"  # more repetitions at the same weight
-    ESTIMATE = "estimate"  # the estimated maximum
-    WEIGHT = "weight"  # a heavier weight where there is no estimate
-    HEAVY = "heavy"  # a clearly heavier weight in the heavy range
+class LowData(StrEnum):
+    FEW = "few"  # too few workouts or too short a history
+    RETURNING = "returning"  # back from a pause not long enough ago
+    AWAY = "away"  # not done lately
 
 
 @dataclass(frozen=True)
-class Evidence:
-    """What of one side of the comparison the status was decided by."""
+class Point:
+    """The level at one workout and the set that stands for it."""
 
-    day: date
+    day: date  # the workout the level is taken at
+    level: Decimal
+    set_day: date
     weight: Decimal
-    reps: tuple[int, ...]  # of one weight, most first; one when the weights differ
+    reps: int
 
 
 @dataclass(frozen=True)
 class Progress:
     status: Status
-    sessions: tuple[Session, ...]  # the workouts the status was judged by, oldest first
-    # The earlier workouts and the latest two; None while there is nothing to compare.
-    before: Evidence | None = None
-    after: Evidence | None = None
-    grown_by: Growth | None = None
+    points: tuple[Point, ...]  # the level at every workout, oldest first
+    sessions: tuple[Session, ...]  # the same workouts
+    since: date | None = None  # when the peak was or the standing still began
+    low_data: LowData | None = None
+    then: Point | None = None  # what today's level is compared with; None with too little data
+    needed: Decimal | None = None  # the level that would make the status better
+
+    @property
+    def now(self) -> Point | None:
+        return self.points[-1] if self.points else None
 
 
-Comparison = tuple[Evidence, Evidence]
-
-
-def reps_low_of(session: Session, config: EngineConfig) -> int:
-    """The bottom of the usual range of this kind of workout."""
-    if detect_scheme(session) == Scheme.PYRAMID:
-        return config.heavy_reps[0]
-    return min(config.compound_reps[0], config.isolation_reps[0])
-
-
-Pool = list[tuple[SetFact, date]]
-
-
-def _all_sets(sessions: tuple[Session, ...]) -> Pool:
-    return [(f, s.day) for s in sessions for f in counted_sets(s)]
-
-
-def _range_sets(sessions: tuple[Session, ...], config: EngineConfig) -> Pool:
-    """The sets that reached the bottom of the range."""
-    return [
-        (f, s.day) for s in sessions for f in counted_sets(s) if f.reps >= reps_low_of(s, config)
-    ]
-
-
-def _best_set(pool: Pool, config: EngineConfig) -> Evidence:
-    """By the estimated maximum, else by weight and repetitions."""
-    _, weight, reps, day = max(
-        (estimate_max(f, config) or Decimal(0), f.weight, f.reps, day) for f, day in pool
-    )
-    return Evidence(day, weight, (reps,))
-
-
-def best_estimate_of(pool: Pool, config: EngineConfig) -> Decimal | None:
-    estimates = (estimate_max(f, config) for f, _ in pool)
-    return max((e for e in estimates if e is not None), default=None)
-
-
-def _strength(weight: Decimal, reps: int) -> Decimal:
-    """Epley without the limit on repetitions: to compare sets of one workout."""
-    return weight * (1 + Decimal(reps) / 30)
-
-
-def hard_sets(session: Session, config: EngineConfig) -> list[SetFact]:
-    """The sets close to the best of the workout: lead-ins and warm-ups are left out."""
-    done = counted_sets(session)
-    top = max(_strength(f.weight, f.reps) for f in done)
-    return [
-        f for f in done if f.weight <= 0 or _strength(f.weight, f.reps) >= top * config.hard_share
-    ]
-
-
-def _most_reps(
-    sessions: tuple[Session, ...], config: EngineConfig, *, in_range: bool = True
-) -> dict[Decimal, Evidence]:
-    """By weight: the best workout's hard sets, most repetitions first."""
-    best: dict[Decimal, Evidence] = {}
-    for session in sessions:
-        low = reps_low_of(session, config) if in_range else 0
-        by_weight: dict[Decimal, list[int]] = {}
-        for fact in hard_sets(session, config):
-            if fact.reps >= low:
-                by_weight.setdefault(fact.weight, []).append(fact.reps)
-        for weight, reps in by_weight.items():
-            done = Evidence(session.day, weight, tuple(sorted(reps, reverse=True)))
-            if weight not in best or done.reps > best[weight].reps:
-                best[weight] = done
-    return best
-
-
-def _first_difference(before: Evidence, after: Evidence) -> Comparison:
-    """Both cut after the set that made the difference."""
-    pairs = zip(before.reps, after.reps, strict=False)
-    index = next((i for i, (a, b) in enumerate(pairs) if a != b), len(before.reps))
-    return (
-        Evidence(before.day, before.weight, before.reps[: index + 1]),
-        Evidence(after.day, after.weight, after.reps[: index + 1]),
-    )
-
-
-def comparison_pools(
-    earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
-) -> tuple[Pool, Pool]:
-    """The sets within the range of both sides.
-
-    All of them for an exercise that was not done within it before. The later pool is empty
-    when it fell out of the range: heavier sets short of it are no growth.
-    """
-    before = _range_sets(earlier, config)
-    if before:
-        return before, _range_sets(later, config)
-    return _all_sets(earlier), _all_sets(later)
-
-
-def _heavier(
-    earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
-) -> Comparison | None:
-    """A clearly heavier weight within the heavy range that is no weaker by the estimate.
-
-    Such a set is growth even when it is short of the usual range of the workout.
-    """
-    old, new = (
-        [(f, day) for f, day in _all_sets(side) if f.weight > 0 and f.reps >= config.heavy_reps[0]]
-        for side in (earlier, later)
-    )
-    best = best_estimate_of(old, config)
-    if best is None:
+def strength(fact: SetFact, body: Decimal, config: EngineConfig) -> Decimal | None:
+    """Epley with the repetitions capped; None for warm-ups, singles and doubles."""
+    weight = fact.weight + body
+    if fact.kind == Kind.WARMUP or fact.reps < config.status_min_reps or weight <= 0:
         return None
-    top, reps, day = max((f.weight, f.reps, day) for f, day in old)
-    heavier = [
-        (f, when)
-        for f, when in new
-        if f.weight >= top * (1 + config.plateau_growth)
-        and (estimate_max(f, config) or Decimal(0)) >= best
-    ]
-    if not heavier:
-        return None
-    return Evidence(day, top, (reps,)), _best_set(heavier, config)
+    return weight * (1 + Decimal(min(fact.reps, config.status_reps_cap)) / 30)
 
 
-def _growth(
-    earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
-) -> tuple[Growth, Comparison] | None:
-    """What shows that the latest workouts are better than the ones before them."""
-    old, new = comparison_pools(earlier, later, config)
-    before, now = best_estimate_of(old, config), best_estimate_of(new, config)
-    # More repetitions at the same weight come first: the easiest change to see.
-    done = _most_reps(earlier, config)
-    # A light day with more repetitions is no growth: the set must be near the earlier best.
-    floor = Decimal(0) if before is None else before * config.hard_share
-    for weight, after in sorted(_most_reps(later, config).items(), reverse=True):
-        if (
-            weight in done
-            and after.reps > done[weight].reps
-            and (weight <= 0 or _strength(weight, after.reps[0]) >= floor)
-        ):
-            return Growth.REPS, _first_difference(done[weight], after)
-    if before is not None and now is not None:
-        if now >= before * (1 + config.plateau_growth):
-            first, last = _best_set(old, config), _best_set(new, config)
-            # A lighter weight with more repetitions does not read as getting stronger.
-            if last.weight >= first.weight:
-                return Growth.ESTIMATE, (first, last)
-    elif before is None:
-        # No estimate without a positive weight: assistance shrinking is growth too.
-        def heaviest(sessions: tuple[Session, ...]) -> Decimal:
-            return max(
-                working_weight(s, detect_scheme(s), reps_low_of(s, config)) for s in sessions
-            )
-
-        if heaviest(later) > heaviest(earlier):
-            before_set = _best_set(_all_sets(earlier), config)
-            return Growth.WEIGHT, (before_set, _best_set(_all_sets(later), config))
-    heavier = _heavier(earlier, later, config)
-    return None if heavier is None else (Growth.HEAVY, heavier)
+def best_set(session: Session, body: Decimal, config: EngineConfig) -> SetFact | None:
+    scored = [(s, f) for f in session.sets if (s := strength(f, body, config)) is not None]
+    return max(scored, key=lambda pair: pair[0])[1] if scored else None
 
 
-def _unchanged(
-    earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
-) -> Comparison:
-    """Without growth: the repetitions at the heaviest weight both sides have."""
-    for in_range in (True, False):
-        before = _most_reps(earlier, config, in_range=in_range)
-        after = _most_reps(later, config, in_range=in_range)
-        if common := before.keys() & after.keys():
-            return before[max(common)], after[max(common)]
-    old, new = comparison_pools(earlier, later, config)
-    return _best_set(old, config), _best_set(new or _all_sets(later), config)
+def _by_day(history: tuple[Session, ...]) -> list[Session]:
+    days: dict[date, Session] = {}
+    for session in history:
+        known = days.get(session.day)
+        sets = session.sets if known is None else known.sets + session.sets
+        days[session.day] = Session(session.day, sets, session.imported)
+    return [days[day] for day in sorted(days)]
 
 
-def split_at(sessions: tuple[Session, ...]) -> int:
-    """Where the latest workouts start: those before are what they are compared with."""
-    return max(1, len(sessions) - 2)
+def _points(
+    history: tuple[Session, ...], body: Decimal, config: EngineConfig
+) -> tuple[list[Session], list[Point]]:
+    sessions: list[Session] = []
+    best: list[tuple[Decimal, date, SetFact]] = []
+    points: list[Point] = []
+    for session in _by_day(history):
+        fact = best_set(session, body, config)
+        if fact is None:
+            continue
+        score = strength(fact, body, config)
+        assert score is not None
+        sessions.append(session)
+        best.append((score, session.day, fact))
+        window = sorted(best[-config.level_workouts :], key=lambda b: (b[0], b[1]), reverse=True)
+        level, set_day, shown = window[min(config.level_rank, len(window)) - 1]
+        points.append(Point(session.day, level, set_day, shown.weight, shown.reps))
+    return sessions, points
 
 
-def judge_progress(history: tuple[Session, ...], config: EngineConfig) -> Progress:
-    """History is oldest first and cut by the caller at the latest break."""
-    sessions = tuple(s for s in history if counted_sets(s))[-config.plateau_workouts :]
-    if len(sessions) < 2:
-        return Progress(Status.LOW_DATA, sessions)
-    # The latest two workouts against the ones before them.
-    split = split_at(sessions)
-    earlier, later = sessions[:split], sessions[split:]
-    grown = _growth(earlier, later, config)
-    if grown is not None:
-        rule, (before, after) = grown
-        return Progress(Status.GROWING, sessions, before, after, rule)
-    stuck = (
-        len(sessions) >= config.plateau_workouts
-        and (sessions[-1].day - sessions[0].day).days >= config.plateau_days
-    )
+def _peak(points: list[Point], until: date) -> Point | None:
+    """The highest level up to that day, the earliest of equal ones."""
+    return max((p for p in points if p.day <= until), key=lambda p: p.level, default=None)
+
+
+def judge_progress(
+    history: tuple[Session, ...],
+    today: date,
+    config: EngineConfig,
+    body: Decimal = Decimal(0),
+    since: date | None = None,
+) -> Progress:
+    """History is all of it, oldest first. `body` is added to the weight of each set.
+
+    With `since`, only the stage from that day is judged, over horizons that fit it.
+    """
+    stage = since is not None
+    if since is not None:
+        history = tuple(s for s in history if s.day >= since)
+    sessions, points = _points(history, body, config)
+    done = (tuple(points), tuple(sessions))
+
+    def low(reason: LowData) -> Progress:
+        return Progress(Status.LOW_DATA, *done, low_data=reason)
+
+    if not points:
+        return low(LowData.FEW)
+    last = points[-1].day
+    if (today - last).days > config.status_stale_days:
+        return low(LowData.AWAY)
+    recent = sum(p.day > last - timedelta(days=config.growth_days) for p in points)
+    span = (last - points[0].day).days
+    horizon = min(config.growth_days, span // 2) if stage else config.growth_days
+    decline_days = config.stage_decline_days if stage else config.decline_days
+    plateau_days = config.stage_plateau_days if stage else config.plateau_days
+    old = _peak(points, last - timedelta(days=horizon))
+    if len(points) < config.status_min_workouts or recent < config.status_recent_workouts:
+        return low(LowData.FEW)
+    if old is None or (stage and span < config.stage_min_days):
+        return low(LowData.FEW)
+    for index in range(len(points) - 1, 0, -1):
+        back = points[index].day
+        if (back - points[index - 1].day).days >= config.status_pause_days:
+            after = len(points) - index
+            if after < config.back_workouts or (last - back).days < config.back_days:
+                return low(LowData.RETURNING)
+            break
+
+    level = points[-1].level
+    peak = _peak(points, last)
+    assert peak is not None
+    if level <= peak.level * config.decline_share and (last - peak.day).days >= decline_days:
+        floor = peak.level * config.decline_share
+        return Progress(Status.DECLINE, *done, since=peak.day, then=peak, needed=floor)
+    growth = old.level * (1 + config.growth_share)
+    if level >= growth:
+        return Progress(Status.GROWING, *done, then=old)
+    older = _peak(points, last - timedelta(days=config.slow_days))
+    slow = None
+    if older is not None:
+        slow = max(older.level * (1 + config.slow_share), old.level * config.slow_floor)
+    elif stage:
+        older, slow = old, old.level * (1 + config.stage_slow_share)
+    if older is not None and slow is not None and level >= slow:
+        return Progress(Status.SLOW, *done, then=older, needed=growth)
+    start = next(p for p in points if p.level >= level * config.stuck_share)
     return Progress(
-        Status.PLATEAU if stuck else Status.HOLDING,
-        sessions,
-        *_unchanged(earlier, later, config),
+        Status.PLATEAU if (last - start.day).days >= plateau_days else Status.HOLDING,
+        *done,
+        since=start.day,
+        then=start,
+        needed=growth if slow is None else min(slow, growth),
     )

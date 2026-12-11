@@ -1,36 +1,21 @@
-"""What a progress status rests on, and what would count as growth next time."""
+"""What a progress status rests on, and what would make it better."""
 
-from collections import Counter
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 from enum import StrEnum
 
 from app.engine.config import EngineConfig
-from app.engine.progress import (
-    Progress,
-    Status,
-    best_estimate_of,
-    comparison_pools,
-    hard_sets,
-    judge_progress,
-    reps_low_of,
-    split_at,
-)
-from app.engine.sets import counted_sets, observed_step
+from app.engine.progress import Progress, Status, best_set, judge_progress, strength
+from app.engine.sets import observed_step
 from app.engine.types import Kind, Session, SetFact
-
-# How far a next goal is looked for.
-_MOST_REPS = 15
-_MOST_STEPS = 6
 
 
 class SetRole(StrEnum):
-    DECIDING = "deciding"  # the status was decided by it
-    COUNTED = "counted"
-    WARMUP = "warmup"  # a warm-up or a drop set
-    LIGHT = "light"  # far weaker than the best of the workout: a lead-in
-    SHORT = "short"  # below the repetition range
+    BEST = "best"  # the best set of the workout: the only one that counts
+    OTHER = "other"
+    WARMUP = "warmup"
+    SHORT = "short"  # a single or a double
 
 
 @dataclass(frozen=True)
@@ -42,131 +27,132 @@ class MarkedSet:
 @dataclass(frozen=True)
 class Compared:
     day: date
-    latest: bool  # one of those compared with the earlier ones
-    reps_low: int
+    latest: bool  # part of today's level
     sets: tuple[MarkedSet, ...]
 
 
 @dataclass(frozen=True)
 class Goal:
-    """One set that would make the status "growing"."""
+    """One set that, done in this many workouts in a row, changes the status."""
 
     weight: Decimal
     reps: int
+    workouts: int
+    becomes: Status
 
 
 @dataclass(frozen=True)
 class Explanation:
     progress: Progress
     compared: tuple[Compared, ...]  # oldest first
-    # The best estimated maximum of each side, as the estimate rule compares them.
-    estimate_before: Decimal | None
-    estimate_after: Decimal | None
     goals: tuple[Goal, ...]  # more repetitions first, then more weight
-    already: bool  # growing after the next workout whatever is done in it
 
 
-def _mark(
-    session: Session, progress: Progress, ranged: bool, config: EngineConfig
-) -> tuple[MarkedSet, ...]:
-    """`ranged` is whether sets below the range are left out of the comparison."""
-    deciding: Counter[tuple[Decimal, int]] = Counter()
-    for side in (progress.before, progress.after):
-        if side is not None and side.day == session.day:
-            deciding |= Counter((side.weight, reps) for reps in side.reps)
-    counted = counted_sets(session)
-    hard = hard_sets(session, config) if counted else []
+# What counts as better than each status.
+_BETTER = {
+    Status.DECLINE: (Status.GROWING, Status.SLOW, Status.HOLDING, Status.PLATEAU),
+    Status.PLATEAU: (Status.GROWING, Status.SLOW),
+    Status.HOLDING: (Status.GROWING, Status.SLOW),
+    Status.SLOW: (Status.GROWING,),
+}
+
+
+def _mark(session: Session, body: Decimal, config: EngineConfig) -> tuple[MarkedSet, ...]:
+    best = best_set(session, body, config)
     marked = []
     for fact in session.sets:
-        key = (fact.weight, fact.reps)
-        if fact.kind not in (Kind.WORK, Kind.FAILURE):
+        if fact.kind == Kind.WARMUP:
             role = SetRole.WARMUP
-        elif deciding[key] and fact in counted:
-            deciding[key] -= 1
-            role = SetRole.DECIDING
-        elif fact not in hard:
-            role = SetRole.LIGHT
-        elif ranged and fact.reps < reps_low_of(session, config):
+        elif fact is best:
+            role = SetRole.BEST
+        elif fact.reps < config.status_min_reps:
             role = SetRole.SHORT
         else:
-            role = SetRole.COUNTED
+            role = SetRole.OTHER
         marked.append(MarkedSet(fact, role))
     return tuple(marked)
 
 
-def _grows(
-    history: tuple[Session, ...], sets: tuple[SetFact, ...], day: date, config: EngineConfig
-) -> bool:
-    return judge_progress((*history, Session(day, sets)), config).status == Status.GROWING
-
-
-def _promised(history: tuple[Session, ...], goal: Goal, day: date, config: EngineConfig) -> bool:
-    """True alone, after a lead-in and on top of the latest workout: never by its shape."""
-    done = SetFact(Kind.WORK, goal.weight, goal.reps)
-    lead_in = SetFact(Kind.WORK, goal.weight / 2, 12)
-    workouts = ((done,), (lead_in, done), (*history[-1].sets, done))
-    return all(_grows(history, sets, day, config) for sets in workouts)
+def _compared(progress: Progress, body: Decimal, config: EngineConfig) -> tuple[Compared, ...]:
+    """The workouts behind the level then and the level now."""
+    size = config.level_workouts
+    end = len(progress.sessions)
+    latest = set(range(max(0, end - size), end))
+    shown = set(latest)
+    if progress.then is not None:
+        at = next(i for i, p in enumerate(progress.points) if p.day == progress.then.day)
+        shown |= set(range(max(0, at - size + 1), at + 1))
+    return tuple(
+        Compared(
+            progress.sessions[i].day,
+            i in latest,
+            _mark(progress.sessions[i], body, config),
+        )
+        for i in sorted(shown)
+    )
 
 
 def _goals(
-    history: tuple[Session, ...], step: Decimal, day: date, config: EngineConfig
+    history: tuple[Session, ...],
+    progress: Progress,
+    step: Decimal,
+    today: date,
+    config: EngineConfig,
+    body: Decimal,
+    since: date | None,
 ) -> tuple[Goal, ...]:
-    # The heaviest weight of the latest workout, else of the one before it.
-    weights = [max(f.weight for f in counted_sets(s)) for s in reversed(history[-2:])]
+    better = _BETTER.get(progress.status)
+    if better is None:
+        return ()
+    last = progress.sessions[-1]
+    latest = best_set(last, body, config)
+    assert latest is not None
     step = observed_step(history, step)
-    found: list[Goal] = []
-    for weight in weights:
-        for reps in range(1, _MOST_REPS + 1):
-            if _promised(history, Goal(weight, reps), day, config):
-                found.append(Goal(weight, reps))
-                break
+    # Nothing far above what was done lately is promised.
+    ceiling = config.goal_reach * max(
+        s
+        for session in progress.sessions[-config.goal_lookback :]
+        for f in session.sets
+        if (s := strength(f, body, config)) is not None
+    )
+    first_day = max(today, last.day + timedelta(days=1))
+
+    def status_after(done: SetFact, workouts: int) -> Status:
+        extra = tuple(Session(first_day + timedelta(weeks=n), (done,)) for n in range(workouts))
+        return judge_progress((*history, *extra), extra[-1].day, config, body, since).status
+
+    for workouts in range(1, config.level_rank + 1):
+        found: list[Goal] = []
+        for weight in (latest.weight, latest.weight + step):
+            most = found[0].reps - 1 if found else config.status_reps_cap
+            for reps in range(config.goal_min_reps, most + 1):
+                done = SetFact(Kind.WORK, weight, reps)
+                score = strength(done, body, config)
+                if score is None or score > ceiling:
+                    break
+                becomes = status_after(done, workouts)
+                if becomes in better:
+                    found.append(Goal(weight, reps, workouts, becomes))
+                    break
         if found:
-            break
-    # A heavier weight, with no more repetitions than the first way asks for.
-    most = found[0].reps if found else _MOST_REPS
-    base = found[0].weight if found else weights[0]
-    for steps in range(1, _MOST_STEPS + 1):
-        weight = base + step * steps
-        for reps in range(config.heavy_reps[0], most + 1):
-            if _promised(history, Goal(weight, reps), day, config):
-                return (*found, Goal(weight, reps))
-    return tuple(found)
+            return tuple(found)
+    return ()
 
 
 def explain(
-    history: tuple[Session, ...], step: Decimal, today: date, config: EngineConfig
+    history: tuple[Session, ...],
+    step: Decimal,
+    today: date,
+    config: EngineConfig,
+    body: Decimal = Decimal(0),
+    since: date | None = None,
 ) -> Explanation:
-    """History is the one `judge_progress` takes; `step` is the weight step of the exercise."""
-    done = tuple(s for s in history if counted_sets(s))
-    progress = judge_progress(done, config)
-    sessions = progress.sessions
-    if not sessions:
-        return Explanation(progress, (), None, None, (), False)
-    split = split_at(sessions) if len(sessions) > 1 else len(sessions)
-    earlier, later = sessions[:split], sessions[split:]
-    old, new = comparison_pools(earlier, later, config)
-    ranged = any(f.reps >= reps_low_of(s, config) for s in earlier for f in counted_sets(s))
-    # Warm-ups are shown too: take the workouts as logged.
-    logged = history[history.index(sessions[0]) :]
-    compared = tuple(
-        Compared(
-            s.day,
-            s.day >= later[0].day if later else False,
-            reps_low_of(s, config),
-            _mark(s, progress, ranged, config),
-        )
-        for s in logged
-        if counted_sets(s)
-    )
-    day = max(today, sessions[-1].day + timedelta(days=1))
-    # The weakest next workout there can be: if growth survives it, it survives any.
-    weakest = SetFact(Kind.WORK, min(f.weight for s in sessions for f in counted_sets(s)), 1)
-    already = _grows(done, (weakest,), day, config)
+    """History is all of it, oldest first; `step` is the weight step of the exercise."""
+    progress = judge_progress(history, today, config, body, since)
+    if not progress.sessions:
+        return Explanation(progress, (), ())
     return Explanation(
         progress,
-        compared,
-        best_estimate_of(old, config) if later else None,
-        best_estimate_of(new, config) if later else None,
-        () if already else _goals(done, step, day, config),
-        already,
+        _compared(progress, body, config),
+        _goals(history, progress, step, today, config, body, since),
     )

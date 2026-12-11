@@ -16,6 +16,7 @@ from app.application.use_cases.get_today import Today, TodayDay
 from app.application.use_cases.list_history import HistoryItem
 from app.domain.entities.exercise import Muscle
 from app.domain.entities.workout import WorkoutSource
+from app.engine.progress import Status
 
 
 class ActiveWorkoutData(BaseModel):
@@ -34,7 +35,8 @@ class TodayExerciseData(BaseModel):
     name: str
     suggestion: SuggestionData
     record_close: bool
-    plateau: bool
+    stall: Status | None
+    stall_since: date | None
     pain: PainData | None
     caution_note: CautionNote | None
 
@@ -161,7 +163,8 @@ def map_today_to_response(today: Today) -> TodayResponse:
                     name=row.exercise.name,
                     suggestion=map_suggestion_to_data(row.suggestion),
                     record_close=row.record_close,
-                    plateau=row.plateau,
+                    stall=row.stall,
+                    stall_since=row.stall_since,
                     pain=map_to_pain(row.pain),
                     caution_note=row.caution_note,
                 )

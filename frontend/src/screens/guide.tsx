@@ -59,7 +59,8 @@ const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> 
           rows={[
             [badge('badge.record'), 'guide.today.record'],
             [badge('badge.break'), 'guide.today.break'],
-            [badge('badge.plateau', 'plateau'), 'guide.today.plateau'],
+            [badge('status.plateau', 'plateau'), 'guide.today.plateau'],
+            [badge('status.decline', 'decline'), 'guide.today.decline'],
           ]}
         />
         <p>{t('guide.today.buttons')}</p>

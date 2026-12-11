@@ -1,6 +1,6 @@
-from dataclasses import dataclass, replace
-from datetime import date
-from decimal import Decimal
+from dataclasses import dataclass
+from datetime import date, timedelta
+from decimal import ROUND_HALF_UP, Decimal
 
 from app.application.services.workout_planner import WorkoutPlanner
 from app.application.services.workout_view import map_settings_to_addons
@@ -15,6 +15,7 @@ from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
 from app.domain.services.first_weight import light_start
 from app.domain.services.journal import (
+    body_of,
     felt_easier_last,
     map_performance_to_session,
     map_set_to_fact,
@@ -25,11 +26,12 @@ from app.domain.services.journal import (
     records_by_set,
     unwell_days,
 )
+from app.domain.services.stage import training_days
 from app.engine.config import EngineConfig
-from app.engine.progress import Progress, Status
+from app.engine.progress import Progress
 from app.engine.records import Record, estimate_max
 from app.engine.sets import counted_sets, detect_scheme, working_weight
-from app.engine.trend import Trend, judge_trend
+from app.engine.stage import stage_start
 from app.engine.types import Target
 from app.engine.types import WeightType as EngineWeightType
 
@@ -40,6 +42,13 @@ class Best:
     reps: int
     performed_on: date
     estimate: Decimal | None
+
+
+@dataclass(frozen=True)
+class Trend:
+    points: tuple[tuple[date, Decimal], ...]  # the level at each workout, oldest first
+    change_percent: int | None  # today's level against the compared one
+    since: date | None  # the day of the compared one
 
 
 @dataclass(frozen=True)
@@ -54,6 +63,22 @@ class ExerciseCard:
     best_weight: Best | None
     best_estimate: Best | None
     records: list[list[Record | None]]  # for the sets of `history`
+
+
+def _trend(progress: Progress, config: EngineConfig) -> Trend | None:
+    """The level the status is judged by, from what it is compared with: never at odds."""
+    points, then = progress.points, progress.then
+    if len(points) < config.trend_min_workouts:
+        return None
+    start = points[-1].day - timedelta(days=config.growth_days)
+    if then is not None:
+        start = min(start, then.day)
+    shown = tuple((p.day, p.level) for p in points if p.day >= start)
+    change = None
+    if then is not None:
+        percent = (points[-1].level / then.level - 1) * 100
+        change = int(percent.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    return Trend(shown, change, then.day if then else None)
 
 
 class GetExercise:
@@ -117,9 +142,11 @@ class GetExercise:
         done = performances(workouts, exercise_id)
         loaded = muscle_days(workouts, visible, exercise.primary_muscles)
         marks = records_by_set(done, loaded, self._config)
-        progress = progress_of(done, loaded, today, self._config)
-        if progress.status == Status.PLATEAU and not preferences.plateau:
-            progress = replace(progress, status=Status.HOLDING)
+        body_weight = (await self._preferences.get_profile(user_id)).body_weight
+        weight_type = (settings and settings.weight_type) or exercise.weight_type
+        body = body_of(weight_type, body_weight, self._config)
+        since = stage_start(training_days(workouts), self._config)
+        progress = progress_of(done, today, self._config, body, since)
 
         lifted = [
             Best(
@@ -139,9 +166,7 @@ class GetExercise:
             history,
             suggestion,
             progress=progress,
-            trend=judge_trend(
-                tuple(map_performance_to_session(p) for p in done), today, self._config
-            ),
+            trend=_trend(progress, self._config),
             working_weight=(
                 working_weight(last, detect_scheme(last), plan.reps_low)
                 if last and counted_sets(last)

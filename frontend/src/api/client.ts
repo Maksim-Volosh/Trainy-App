@@ -2,6 +2,10 @@ import type { components } from './schema';
 
 type Schemas = components['schemas'];
 
+export type Status = components['schemas']['Status'];
+export type Reason = components['schemas']['ReasonResponse'];
+// The current stage, since the latest long pause, or the whole history.
+export type Scope = 'stage' | 'all';
 export type User = Schemas['UserResponse'];
 export type ExerciseSummary = Schemas['ExerciseSummaryResponse'];
 export type Exercise = Schemas['ExerciseResponse'];
@@ -88,11 +92,11 @@ export function searchExercises(q: string, muscle: Muscle | '', equipment: Equip
 export const getExercise = (id: number, today: string) =>
   request<Exercise>('GET', `/exercises/${id}?today=${today}`);
 
-export const getWhy = (id: number, today: string) =>
-  request<Why>('GET', `/exercises/${id}/why?today=${today}`);
+export const getWhy = (id: number, today: string, scope: Scope = 'stage') =>
+  request<Why>('GET', `/exercises/${id}/why?today=${today}&scope=${scope}`);
 
-export const getProgress = (today: string) =>
-  request<ProgressOverview>('GET', `/progress?today=${today}`);
+export const getProgress = (today: string, scope: Scope = 'stage') =>
+  request<ProgressOverview>('GET', `/progress?today=${today}&scope=${scope}`);
 
 export const createExercise = (data: ExerciseRequest) =>
   request<{ id: number }>('POST', '/exercises', data);

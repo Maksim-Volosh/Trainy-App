@@ -1,17 +1,22 @@
+from dataclasses import asdict
 from datetime import date
+from decimal import Decimal
 
 from pydantic import BaseModel
 
+from app.api.schemas.progress import PriorBestResponse, ReasonResponse
 from app.application.use_cases.explain_progress import ProgressExplanation
 from app.domain.entities.workout import SetType
-from app.engine.progress import Evidence, Growth, Status
+from app.engine.progress import LowData, Point, Status
 from app.engine.why import SetRole
 
 
-class EvidenceData(BaseModel):
-    date: date
+class LevelData(BaseModel):
+    day: date
+    level: float
+    set_date: date
     weight: float
-    reps: list[int]
+    reps: int
 
 
 class ComparedSetData(BaseModel):
@@ -24,37 +29,48 @@ class ComparedSetData(BaseModel):
 class ComparedData(BaseModel):
     date: date
     latest: bool
-    reps_low: int
     sets: list[ComparedSetData]
 
 
 class GoalData(BaseModel):
     weight: float
     reps: int
+    workouts: int
+    becomes: Status
 
 
 class WhyResponse(BaseModel):
     status: Status
-    grown_by: Growth | None
+    since: date | None
+    low_data: LowData | None
     workouts: int
-    before: EvidenceData | None
-    after: EvidenceData | None
-    estimate_before: float | None
-    estimate_after: float | None
+    last_date: date | None
+    then: LevelData | None
+    now: LevelData | None
+    needed: float | None
     compared: list[ComparedData]
     goals: list[GoalData]
-    already: bool
-    break_since: date | None
-    restarted: bool
-    plateau_workouts: int
-    plateau_days: int
-    plateau_growth_percent: int
+    actions: bool
+    stage_start: date | None
+    prior: PriorBestResponse | None
+    reasons: list[ReasonResponse]
+    peak: LevelData | None
 
 
-def _map_evidence(evidence: Evidence | None) -> EvidenceData | None:
-    if evidence is None:
+def _kilograms(value: Decimal) -> float:
+    return round(float(value), 1)
+
+
+def _map_point(point: Point | None) -> LevelData | None:
+    if point is None:
         return None
-    return EvidenceData(date=evidence.day, weight=float(evidence.weight), reps=list(evidence.reps))
+    return LevelData(
+        day=point.day,
+        level=_kilograms(point.level),
+        set_date=point.set_day,
+        weight=float(point.weight),
+        reps=point.reps,
+    )
 
 
 def map_explanation_to_response(found: ProgressExplanation) -> WhyResponse:
@@ -62,25 +78,17 @@ def map_explanation_to_response(found: ProgressExplanation) -> WhyResponse:
     progress = explanation.progress
     return WhyResponse(
         status=progress.status,
-        grown_by=progress.grown_by,
+        since=progress.since,
+        low_data=progress.low_data,
         workouts=len(progress.sessions),
-        before=_map_evidence(progress.before),
-        after=_map_evidence(progress.after),
-        estimate_before=(
-            None
-            if explanation.estimate_before is None
-            else round(float(explanation.estimate_before), 1)
-        ),
-        estimate_after=(
-            None
-            if explanation.estimate_after is None
-            else round(float(explanation.estimate_after), 1)
-        ),
+        last_date=found.last_day,
+        then=_map_point(progress.then),
+        now=_map_point(progress.now),
+        needed=None if progress.needed is None else _kilograms(progress.needed),
         compared=[
             ComparedData(
                 date=workout.day,
                 latest=workout.latest,
-                reps_low=workout.reps_low,
                 sets=[
                     ComparedSetData(
                         type=SetType(marked.fact.kind),
@@ -93,11 +101,15 @@ def map_explanation_to_response(found: ProgressExplanation) -> WhyResponse:
             )
             for workout in explanation.compared
         ],
-        goals=[GoalData(weight=float(g.weight), reps=g.reps) for g in explanation.goals],
-        already=explanation.already,
-        break_since=found.break_since,
-        restarted=found.restarted,
-        plateau_workouts=found.plateau_workouts,
-        plateau_days=found.plateau_days,
-        plateau_growth_percent=found.plateau_growth_percent,
+        goals=[
+            GoalData(weight=float(g.weight), reps=g.reps, workouts=g.workouts, becomes=g.becomes)
+            for g in explanation.goals
+        ],
+        actions=found.actions,
+        stage_start=found.stage_start,
+        prior=None
+        if found.prior is None
+        else PriorBestResponse.model_validate(asdict(found.prior)),
+        reasons=[ReasonResponse.model_validate(asdict(r)) for r in found.reasons],
+        peak=_map_point(found.peak),
     )

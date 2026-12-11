@@ -1,24 +1,33 @@
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import Literal
 
 from app.domain.interfaces.exercise_repository import IExerciseRepository
+from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
+from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.journal import (
     Performance,
+    body_of,
+    map_performance_to_session,
     map_set_to_fact,
-    muscle_days,
     performances,
     progress_of,
 )
+from app.domain.services.stage import Stage, active_program
 from app.engine.config import EngineConfig
-from app.engine.progress import Evidence, Status
+from app.engine.progress import Point, Status
+from app.engine.reasons import Reason, ReasonCode
 from app.engine.records import estimate_max
+from app.engine.stage import PriorBest, prior_best
 from app.engine.types import Kind
 
 # The screen always looks this far back, the current week included.
 WEEKS = 8
+# The current stage, since the latest long pause, or the whole history.
+Scope = Literal["stage", "all"]
 
 
 @dataclass(frozen=True)
@@ -26,8 +35,6 @@ class Result:
     weight: Decimal
     reps: int
     performed_on: date
-    # Further sets at the same weight, where they are part of the comparison.
-    more_reps: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -35,8 +42,12 @@ class ExerciseProgress:
     exercise_id: int
     name: str
     status: Status
+    since: date | None  # of a decline or of standing still
     before: Result | None  # None while there is nothing to compare with
     after: Result
+    workouts: int  # with the exercise, in what is judged
+    prior: PriorBest | None  # the best set before the stage
+    reasons: tuple[Reason, ...]  # only where it is not growing
 
 
 @dataclass(frozen=True)
@@ -49,13 +60,22 @@ class Week:
 class ProgressOverview:
     weeks: list[Week]  # oldest first
     exercises: list[ExerciseProgress]  # the latest done first
+    stage_start: date | None  # None: there was no long pause
+    reasons: tuple[Reason, ...]  # what holds for the exercises that do not grow
 
 
-def _result(evidence: Evidence | None) -> Result | None:
-    if evidence is None:
-        return None
-    reps, *more = evidence.reps
-    return Result(evidence.weight, reps, evidence.day, tuple(more))
+def _summary(
+    shared: tuple[Reason, ...], rows: list[ExerciseProgress], limit: int
+) -> tuple[Reason, ...]:
+    """The facts about all workouts, and the muscle with the fewest sets among the rows."""
+    volume = [r for row in rows for r in row.reasons if r.code == ReasonCode.VOLUME]
+    least = sorted(volume, key=lambda r: r.value or Decimal(0))[:1]
+    order = list(ReasonCode)
+    return tuple(sorted([*shared, *least], key=lambda r: order.index(r.code))[:limit])
+
+
+def _result(point: Point | None) -> Result | None:
+    return None if point is None else Result(point.weight, point.reps, point.set_day)
 
 
 class GetProgress:
@@ -64,9 +84,13 @@ class GetProgress:
         exercises: IExerciseRepository,
         log: IWorkoutLogRepository,
         preferences: IPreferencesRepository,
+        settings: IExerciseSettingsRepository,
+        programs: IProgramRepository,
         config: EngineConfig,
     ) -> None:
         self._exercises = exercises
+        self._settings = settings
+        self._programs = programs
         self._log = log
         self._preferences = preferences
         self._config = config
@@ -84,7 +108,7 @@ class GetProgress:
         _, weight, reps, day = max(sets)
         return Result(weight, reps, day)
 
-    async def execute(self, user_id: int, today: date) -> ProgressOverview:
+    async def execute(self, user_id: int, today: date, scope: Scope) -> ProgressOverview:
         first = today - timedelta(days=today.weekday(), weeks=WEEKS - 1)
         workouts = await self._log.list_all(user_id)
         trained = [w.performed_on for w in workouts if any(item.sets for item in w.exercises)]
@@ -95,28 +119,53 @@ class GetProgress:
         ]
 
         visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
-        show_plateau = (await self._preferences.get_settings(user_id)).plateau
+        body_weight = (await self._preferences.get_profile(user_id)).body_weight
+        program = await active_program(self._programs, user_id)
+        stage = Stage(workouts, visible, program, today, self._config)
+        since = stage.start if scope == "stage" else None
         rows = []
         for exercise_id in {item.exercise_id for w in workouts for item in w.exercises}:
             exercise = visible.get(exercise_id)
             done = performances(workouts, exercise_id)
             if exercise is None or not done or max(p.day for p in done) < first:
                 continue
-            days = muscle_days(workouts, visible, exercise.primary_muscles)
-            progress = progress_of(done, days, today, self._config)
-            status = progress.status
-            if status == Status.PLATEAU and not show_plateau:
-                status = Status.HOLDING
-            # The sets the status was decided by; with too little data only the latest one.
+            own = await self._settings.get(user_id, exercise_id)
+            weight_type = (own and own.weight_type) or exercise.weight_type
+            body = body_of(weight_type, body_weight, self._config)
+            progress = progress_of(done, today, self._config, body, since)
+            # The sets that stand for the level then and now; with too little data the latest.
+            # Over the whole history, what does not grow stands next to the best ever.
+            compared = progress.then
+            growing = progress.status in (Status.GROWING, Status.SLOW)
+            if scope == "all" and compared is not None and not growing:
+                compared = max(progress.points, key=lambda point: point.level)
             before, after = (
                 (None, self._best(done[-1:]))
-                if status == Status.LOW_DATA
-                else (_result(progress.before), _result(progress.after))
+                if progress.status == Status.LOW_DATA
+                else (_result(compared), _result(progress.now))
             )
             if after is None:  # nothing but warm-ups
                 continue
-            rows.append(
-                (done[-1].day, ExerciseProgress(exercise_id, exercise.name, status, before, after))
+            sessions = tuple(map_performance_to_session(p) for p in done)
+            row = ExerciseProgress(
+                exercise_id,
+                exercise.name,
+                progress.status,
+                progress.since,
+                before,
+                after,
+                workouts=len(progress.points),
+                prior=prior_best(sessions, stage.start, body, self._config),
+                reasons=()
+                if progress.status == Status.GROWING
+                else stage.reasons(exercise, done, body),
             )
+            rows.append((done[-1].day, row))
         rows.sort(key=lambda row: (-row[0].toordinal(), row[1].name, row[1].exercise_id))
-        return ProgressOverview(weeks, [row for _, row in rows])
+        shown = [row for _, row in rows]
+        stuck = [r for r in shown if r.status not in (Status.GROWING, Status.LOW_DATA)]
+        shared = stage.reasons(
+            None, [], regained=all(not r.prior or r.prior.regained for r in stuck)
+        )
+        summary = _summary(shared, stuck, self._config.reason_limit) if stuck else ()
+        return ProgressOverview(weeks, shown, stage.start, summary)
