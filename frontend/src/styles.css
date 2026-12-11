@@ -143,10 +143,9 @@ h2 {
   display: none;
 }
 
-/* Text lying straight on the page starts where the text inside cards starts
-   (card padding plus its border), so the screen reads along one left edge. */
+/* Text and chips lying straight on the page start at the edge of the cards. */
 :root {
-  --inset: calc(var(--s4) + 1px);
+  --inset: 0px;
 }
 
 .screen
@@ -1720,7 +1719,7 @@ button.choice.primary {
   position: absolute;
   top: 0;
   right: 0;
-  left: var(--inset);
+  left: var(--s4);
   height: 1px;
   background: var(--line);
 }
