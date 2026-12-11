@@ -30,6 +30,6 @@ test('lists every workout with the exercise and opens the one tapped', async () 
   render(<ExerciseHistory id={3} version={0} onOpen={onOpen} />);
 
   expect(await screen.findByText('Жим штанги лёжа')).toBeTruthy();
-  fireEvent.click(screen.getByText('37,5×10'));
+  fireEvent.click(screen.getByText('37,5 кг × 10'));
   expect(onOpen).toHaveBeenCalledWith(5);
 });

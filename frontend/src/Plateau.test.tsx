@@ -79,10 +79,20 @@ test('one more set', async () => {
 });
 
 test('the trend says how the level moved since the compared day', () => {
-  const points = [100, 100, 104, 104].map((e1rm, i) => ({ date: `2020-11-0${i + 1}`, e1rm }));
-  render(<TrendChart trend={{ points, change_percent: -10, since: '2020-04-18' }} />);
-  expect(screen.getByText('Уровень: −10 % по сравнению с 18 апреля 2020')).toBeTruthy();
+  const points = [100, 100, 90, 100].map((e1rm, i) => ({
+    date: `2020-11-0${i + 1}`,
+    e1rm,
+    weight: 80,
+    reps: 8,
+    set_date: `2020-11-0${i + 1}`,
+  }));
+  render(<TrendChart trend={{ points, change_percent: -10, since: '2020-11-01' }} />);
+  expect(
+    screen.getByText('Сейчас 100 кг, 1 ноября 2020 было 100 кг: −10\u00a0%.', {
+      normalizer: (text) => text,
+    }),
+  ).toBeTruthy();
   cleanup();
-  render(<TrendChart trend={{ points, change_percent: 0, since: '2020-04-18' }} />);
-  expect(screen.getByText(/уровень почти не меняется/)).toBeTruthy();
+  render(<TrendChart trend={{ points, change_percent: 0, since: '2020-11-01' }} />);
+  expect(screen.getByText(/почти без изменений.*возвращение после просадки/)).toBeTruthy();
 });

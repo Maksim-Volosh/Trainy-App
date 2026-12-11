@@ -28,7 +28,7 @@ from app.domain.services.journal import (
 )
 from app.domain.services.stage import training_days
 from app.engine.config import EngineConfig
-from app.engine.progress import Progress
+from app.engine.progress import Point, Progress
 from app.engine.records import Record, estimate_max
 from app.engine.sets import counted_sets, detect_scheme, working_weight
 from app.engine.stage import stage_start
@@ -46,7 +46,7 @@ class Best:
 
 @dataclass(frozen=True)
 class Trend:
-    points: tuple[tuple[date, Decimal], ...]  # the level at each workout, oldest first
+    points: tuple[Point, ...]  # the level at each workout, oldest first
     change_percent: int | None  # today's level against the compared one
     since: date | None  # the day of the compared one
 
@@ -73,7 +73,7 @@ def _trend(progress: Progress, config: EngineConfig) -> Trend | None:
     start = points[-1].day - timedelta(days=config.growth_days)
     if then is not None:
         start = min(start, then.day)
-    shown = tuple((p.day, p.level) for p in points if p.day >= start)
+    shown = tuple(p for p in points if p.day >= start)
     change = None
     if then is not None:
         percent = (points[-1].level / then.level - 1) * 100

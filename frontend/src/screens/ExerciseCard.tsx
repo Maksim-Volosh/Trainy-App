@@ -11,7 +11,7 @@ import {
 } from '../api/client';
 import { Cup, LoadError, Skeleton } from '../components';
 import { confirm } from '../telegram';
-import { formatDate, formatSet, formatWeight, today, formatStatus } from '../format';
+import { formatDate, formatWeight, today, formatStatus } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SuggestionBlock } from './SuggestionBlock';
@@ -127,8 +127,8 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
         <p className="record-line">
           <Cup color="gold" />
           <span>
-            {t('card.best')}: {formatWeight(best.weight)} × {best.reps}{' '}
-            <small className="meta">· {formatDate(best.performed_on)}</small>
+            {t('card.best')}: {formatWeight(best.weight)} × {best.reps}
+            <small className="meta line">{formatDate(best.performed_on)}</small>
           </span>
         </p>
       )}
@@ -136,9 +136,11 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
         <p className="record-line">
           <Cup color="gold" />
           <span>
-            {t('card.estimate')}: {formatWeight(estimate.estimate)}{' '}
-            <small className="meta">
-              · {formatWeight(estimate.weight)} × {estimate.reps}
+            {t('card.estimate')}: {formatWeight(estimate.estimate)}
+            <small className="meta line">
+              {t('card.estimateFrom', {
+                set: `${formatWeight(estimate.weight)} × ${estimate.reps}`,
+              })}
             </small>
           </span>
         </p>
@@ -169,32 +171,30 @@ export function HistoryEntry({ entry }: { entry: History }) {
       <p>
         <small>{formatDate(entry.performed_on)}</small>
       </p>
-      <p>
-        {entry.sets.map(formatSet).join(', ')}
-        {entry.sets.some((set) => set.record === 'gold') && <Cup color="gold" />}
-        {entry.sets.some((set) => set.record === 'blue') && <Cup color="blue" />}
-      </p>
-      {entry.sets.some((set) => set.note) && (
-        <p className="hint">
-          {entry.sets.flatMap((set) => (set.note ? [set.note] : [])).join(' · ')}
-        </p>
-      )}
+      <ul className="done-sets">
+        {entry.sets.map((set, i) => (
+          <li key={i}>
+            <span>
+              {formatWeight(set.weight)} × {set.reps}
+              {set.type !== 'work' && <small className="meta"> {t(`set.${set.type}`)}</small>}
+            </span>
+            {set.record && <Cup color={set.record} />}
+            {set.note && <small className="meta line">{set.note}</small>}
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
 
-/** The card shows the latest few; all of them are one tap away. */
-const RECENT = 3;
-
+/** The card shows the latest workout; all of them are one tap away. */
 function Recent({ history, onAll }: { history: History[]; onAll: () => void }) {
   return (
     <>
       <h2 className="label">{t('card.history')}</h2>
-      {history.slice(0, RECENT).map((entry) => (
-        <div key={entry.performed_on}>
-          <HistoryEntry entry={entry} />
-        </div>
-      ))}
+      <div className="card">
+        <HistoryEntry entry={history[0]} />
+      </div>
       <button type="button" className="secondary" onClick={onAll}>
         {t('card.allHistory', { count: `${history.length}` })}
       </button>
@@ -234,22 +234,8 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory }: Prop
           .filter(Boolean)
           .join(' · ')}
       </p>
-      <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
-      {exercise.history.length > 0 && <Progress exercise={exercise} onChanged={reload} />}
-      {exercise.history.length > 0 && <Recent history={exercise.history} onAll={onHistory} />}
-      <details className="card">
-        <summary>{t(exercise.images.length ? 'card.techniquePhoto' : 'card.technique')}</summary>
-        {exercise.name_en && <p className="hint">{exercise.name_en}</p>}
-        {exercise.primary_muscles.length > 0 && (
-          <p>
-            {t('card.primary')}: {muscles(exercise.primary_muscles)}
-          </p>
-        )}
-        {exercise.secondary_muscles.length > 0 && (
-          <p>
-            {t('card.secondary')}: {muscles(exercise.secondary_muscles)}
-          </p>
-        )}
+      <section className="card">
+        <h2>{t('card.technique')}</h2>
         {exercise.images.length > 0 && (
           <div className="row">
             {exercise.images.map((url) => (
@@ -264,7 +250,21 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory }: Prop
             ))}
           </ul>
         )}
-      </details>
+        {exercise.primary_muscles.length > 0 && (
+          <p>
+            {t('card.primary')}: {muscles(exercise.primary_muscles)}
+          </p>
+        )}
+        {exercise.secondary_muscles.length > 0 && (
+          <p>
+            {t('card.secondary')}: {muscles(exercise.secondary_muscles)}
+          </p>
+        )}
+        {exercise.name_en && <p className="hint">{exercise.name_en}</p>}
+      </section>
+      <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
+      {exercise.history.length > 0 && <Progress exercise={exercise} onChanged={reload} />}
+      {exercise.history.length > 0 && <Recent history={exercise.history} onAll={onHistory} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
       {exercise.is_custom && (
         <>

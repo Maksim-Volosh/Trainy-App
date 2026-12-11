@@ -24,6 +24,8 @@ from app.engine.types import Choice, Code, Flag, Reason, Rule, Scheme
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
 
+Day = date  # for classes that have a field named `date`
+
 
 class ExerciseSummaryResponse(BaseModel):
     id: int
@@ -109,6 +111,9 @@ class BestData(BaseModel):
 class TrendPointData(BaseModel):
     date: date
     e1rm: float
+    weight: float  # the set the level is taken from
+    reps: int
+    set_date: Day
 
 
 class TrendData(BaseModel):
@@ -226,8 +231,14 @@ def map_card_to_response(
         if card.trend is None
         else TrendData(
             points=[
-                TrendPointData(date=day, e1rm=round(float(value), 1))
-                for day, value in card.trend.points
+                TrendPointData(
+                    date=p.day,
+                    e1rm=round(float(p.level), 1),
+                    weight=float(p.weight),
+                    reps=p.reps,
+                    set_date=p.set_day,
+                )
+                for p in card.trend.points
             ],
             change_percent=card.trend.change_percent,
             since=card.trend.since,

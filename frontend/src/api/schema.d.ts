@@ -2021,6 +2021,15 @@ export interface components {
       date: string;
       /** E1Rm */
       e1rm: number;
+      /** Weight */
+      weight: number;
+      /** Reps */
+      reps: number;
+      /**
+       * Set Date
+       * Format: date
+       */
+      set_date: string;
     };
     /** UserResponse */
     UserResponse: {

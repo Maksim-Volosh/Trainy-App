@@ -110,6 +110,7 @@ export function WorkoutScreen(props: Props) {
   const [feelingOpen, setFeelingOpen] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const [shortOpen, setShortOpen] = useState(false);
+  const [emptyOpen, setEmptyOpen] = useState(false);
   // The workout exercise on the screen; null until the user turns the page.
   const [chosen, setChosen] = useState<number | null>(null);
   const reordered = useRef(false);
@@ -280,8 +281,13 @@ export function WorkoutScreen(props: Props) {
   const finish = async () => {
     const started = workout.started_at ? Date.parse(workout.started_at) : null;
     const minutes = started === null ? null : (Date.now() + offset - started) / 60_000;
+    // An empty workout is not kept: say so instead of asking to finish it.
+    if (recorded === 0) {
+      setEmptyOpen(true);
+      return;
+    }
     // Probably opened by mistake or to try things out: ask instead of keeping it quietly.
-    if (minutes !== null && minutes < SHORT_MINUTES && recorded > 0 && recorded < SHORT_SETS) {
+    if (minutes !== null && minutes < SHORT_MINUTES && recorded < SHORT_SETS) {
       setShortOpen(true);
       return;
     }
@@ -569,6 +575,25 @@ export function WorkoutScreen(props: Props) {
             </>
           )}
           {note}
+        </Sheet>
+      )}
+
+      {emptyOpen && (
+        <Sheet title={t('workout.noSets')} onClose={() => setEmptyOpen(false)}>
+          <p className="hint">{t('workout.noSetsText')}</p>
+          <button type="button" className="choice" onClick={() => setEmptyOpen(false)}>
+            <strong>{t('workout.noSetsStay')}</strong>
+          </button>
+          <button
+            type="button"
+            className="choice"
+            onClick={() => {
+              setEmptyOpen(false);
+              void complete();
+            }}
+          >
+            <strong>{t('workout.shortDelete')}</strong>
+          </button>
         </Sheet>
       )}
 

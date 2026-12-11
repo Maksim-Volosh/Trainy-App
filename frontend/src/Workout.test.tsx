@@ -460,6 +460,17 @@ test('a short workout with a set or two asks whether to keep it', async () => {
   );
 });
 
+test('a workout without a single set is not finished quietly', async () => {
+  workout.exercises[0].sets = [];
+  await renderScreen();
+  fireEvent.click(screen.getByText('Завершить'));
+  expect(screen.getByText('Нет ни одного подхода')).toBeTruthy();
+  expect(requests.some((r) => r.url.endsWith('/finish'))).toBe(false);
+  fireEvent.click(screen.getByText('Удалить'));
+
+  await vi.waitFor(() => expect(requests.some((r) => r.url.endsWith('/finish'))).toBe(true));
+});
+
 test('hides the question about the reserve from a beginner', async () => {
   experience = 'beginner';
   await renderScreen();

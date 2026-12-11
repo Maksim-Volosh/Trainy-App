@@ -1733,17 +1733,85 @@ button.choice.primary {
 }
 
 .trend {
+  margin-top: var(--s4);
+}
+
+.trend h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hint);
+}
+
+.trend svg {
   display: block;
   width: 100%;
   margin-top: var(--s2);
-  fill: var(--accent);
+  cursor: pointer;
 }
 
 .trend polyline {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--info);
   stroke-width: 2;
   stroke-linejoin: round;
+}
+
+.trend circle {
+  fill: var(--info);
+}
+
+.trend circle.then {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.trend text {
+  fill: var(--hint);
+  font-size: 12px;
+}
+
+.trend line {
+  stroke: var(--line);
+}
+
+.trend line.pick {
+  stroke: var(--hint);
+  stroke-dasharray: 3 3;
+}
+
+.trend-point {
+  font-weight: 600;
+}
+
+.trend-point small {
+  font-weight: 400;
+}
+
+/* A recorded workout: one set to a line, the cup beside the set it was won with. */
+.done-sets li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--inset);
+}
+
+.card .done-sets {
+  margin: 0;
+}
+
+.card .done-sets li {
+  padding-inline: 0;
+}
+
+button.card .done-sets {
+  text-align: left;
+}
+
+.done-sets li small.line {
+  flex-basis: 100%;
 }
 
 /* Progress: workouts in each week */
