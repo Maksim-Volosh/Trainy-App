@@ -87,7 +87,6 @@ interface Props {
   version: number;
   onPick: (onPick: (exercise: ExerciseSummary) => void) => void;
   onOpenExercise: (id: number) => void;
-  onExerciseHistory: (id: number) => void;
   onFinished: (workoutId: number | null) => void;
   onDeleted: () => void;
 }
@@ -260,7 +259,6 @@ export function WorkoutScreen(props: Props) {
     superset: (withNext) => void run(() => setSuperset(id, item.id, withNext)),
     reload: load,
     open: () => props.onOpenExercise(item.exercise_id),
-    history: () => props.onExerciseHistory(item.exercise_id),
   });
 
   const complete = async () => {
@@ -359,43 +357,56 @@ export function WorkoutScreen(props: Props) {
     </label>
   );
 
-  // Asked at the top while nothing is done yet; later it waits at the bottom.
-  const feelingFirst = workout.feeling === null && recorded === 0;
   // With no earlier weight anywhere the answer has no increase to hold back.
   const nothingToAdd =
     workout.exercises.length > 0 &&
     workout.exercises.every((item) => item.suggestion?.previous_weight == null);
-  const question = (
-    <>
-      <p>{t('workout.feeling')}</p>
-      <Chips
-        name={t('workout.feeling')}
-        values={FEELING_VALUES}
-        selected={workout.feeling}
-        label={(value) => FEELINGS[value - 1]}
-        onSelect={(value) => {
-          setFeelingOpen(false);
-          details({ feeling: value });
-        }}
-      />
-      <small>
-        {t(
+  // What the answer changes; said in the folded row, so nothing below it moves.
+  const felt =
+    coach?.readiness === false
+      ? t('workout.feelingStored')
+      : workout.feeling !== null && workout.feeling <= 2 && coach?.readiness
+        ? t('workout.heldToday')
+        : nothingToAdd
+          ? t('workout.feelingKept')
+          : null;
+  // One row of one height, before and after the answer.
+  const feeling =
+    workout.feeling === null || feelingOpen ? (
+      <div
+        className="feeling"
+        title={t(
           coach?.readiness === false
             ? 'stored.only'
             : nothingToAdd
               ? 'workout.feelingFirstHint'
               : 'workout.feelingHint',
         )}
-      </small>
-    </>
-  );
-  const feeling = feelingOpen ? (
-    <div className="stack">{question}</div>
-  ) : (
-    <button type="button" className="link" onClick={() => setFeelingOpen(true)}>
-      {t('workout.feeling')} {workout.feeling !== null && FEELINGS[workout.feeling - 1]}
-    </button>
-  );
+      >
+        <Chips
+          name={t('workout.feeling')}
+          values={FEELING_VALUES}
+          selected={workout.feeling}
+          label={(value) => FEELINGS[value - 1]}
+          onSelect={(value) => {
+            setFeelingOpen(false);
+            details({ feeling: value });
+          }}
+        />
+        <small>{t('workout.feelingShort')}</small>
+      </div>
+    ) : (
+      <button type="button" className="feeling link" onClick={() => setFeelingOpen(true)}>
+        <small>
+          {[t('workout.feelingDone', { face: FEELINGS[workout.feeling - 1] }), felt]
+            .filter(Boolean)
+            .join(' · ')}
+        </small>
+      </button>
+    );
+
+  // Nothing is left of the plan: finishing becomes the main thing to do.
+  const allPlanned = exercises.length > 0 && exercises.every((item) => !item.planned.length);
 
   const gym = coach ? { bar: coach.bar_weight, smallest: coach.smallest_plate } : null;
 
@@ -413,17 +424,19 @@ export function WorkoutScreen(props: Props) {
           </p>
         </div>
         {active && (
-          <button data-coach="finish" type="button" onClick={() => void finish()}>
-            {t('workout.finish')}
+          <button
+            data-coach="finish"
+            type="button"
+            className={allPlanned ? undefined : 'secondary'}
+            onClick={() => void finish()}
+          >
+            {t(allPlanned ? 'workout.finishReady' : 'workout.finish')}
           </button>
         )}
       </header>
 
       {failed && <p className="error">{t('workout.failed')}</p>}
-      {active && coach?.readiness && workout.feeling !== null && workout.feeling <= 2 && (
-        <p className="hint">{t('workout.heldToday')}</p>
-      )}
-      {active && feelingFirst && <section className="card">{question}</section>}
+      {active && feeling}
       {active && exercises.length === 0 && (
         <>
           <p className="hint">{t('workout.empty')}</p>
@@ -449,7 +462,8 @@ export function WorkoutScreen(props: Props) {
               {t('workout.position', {
                 number: `${index + 1}`,
                 count: `${exercises.length}`,
-              })}
+              })}{' '}
+              ▾
               <span className="dots">
                 {exercises.map((item, position) => (
                   <i
@@ -487,8 +501,6 @@ export function WorkoutScreen(props: Props) {
       )}
 
       {!active && exercises.map(block)}
-
-      {active && !feelingFirst && feeling}
 
       {!active && (
         <>

@@ -48,7 +48,6 @@ function renderScreen() {
       version={0}
       onPick={() => undefined}
       onOpenExercise={() => undefined}
-      onExerciseHistory={() => undefined}
       onFinished={() => undefined}
       onDeleted={() => undefined}
     />,
@@ -375,7 +374,7 @@ test('adds a set and takes it away again', async () => {
   await renderScreen();
   fireEvent.click(screen.getByText('+ Подход'));
   expect(rowTexts()).toHaveLength(2);
-  fireEvent.click(screen.getByText('Убрать подход'));
+  fireEvent.click(screen.getByLabelText('Убрать подход'));
   expect(rowTexts()).toHaveLength(1);
 });
 
@@ -539,4 +538,47 @@ test('a pair turns the page after a set and back', async () => {
     within(screen.getByLabelText('Тяга штанги в наклоне')).getByLabelText('Записать подход 1'),
   );
   await vi.waitFor(() => expect(shown('Жим штанги лёжа')).toBe(true));
+});
+
+const menu = () => fireEvent.click(screen.getByRole('button', { name: 'Ещё ⋯' }));
+
+test('keeps three actions under the set and the rest behind "more"', async () => {
+  await renderScreen();
+  const tools = document.querySelector('.tools')!;
+  expect([...tools.querySelectorAll('button')].map((b) => b.textContent)).toEqual([
+    '+ Подход',
+    'Болит',
+    'Ещё ⋯',
+  ]);
+  expect(screen.queryByText('Убрать упражнение')).toBeNull();
+
+  menu();
+  fireEvent.click(screen.getByText('Шаг: 2,5 кг'));
+  expect(screen.getByRole('dialog', { name: 'Шаг веса' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+
+  menu();
+  fireEvent.click(screen.getByText('Заменить упражнение'));
+  expect(await screen.findByRole('dialog', { name: 'Почему меняем?' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+
+  menu();
+  fireEvent.click(screen.getByText('Убрать упражнение'));
+  await vi.waitFor(() => expect(requests.some((r) => r.method === 'DELETE')).toBe(true));
+});
+
+test('finishing becomes the main action once the plan is done', async () => {
+  await renderScreen();
+  expect(screen.getByRole('button', { name: 'Завершить' }).className).toBe('secondary');
+  fireEvent.click(screen.getByLabelText('Записать подход 1'));
+  await screen.findByLabelText('Записать подход 2');
+  fireEvent.click(screen.getByLabelText('Записать подход 2'));
+  expect(await screen.findByRole('button', { name: 'Готово — завершить' })).toBeTruthy();
+});
+
+test('folds the feeling into one row where it was asked', async () => {
+  await renderScreen();
+  workout.feeling = 2;
+  fireEvent.click(screen.getByRole('button', { name: '😕' }));
+  expect(await screen.findByText(/Самочувствие: 😕 · Понял. Сегодня держим веса/)).toBeTruthy();
 });

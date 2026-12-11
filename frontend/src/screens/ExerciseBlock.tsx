@@ -53,7 +53,6 @@ export interface ExerciseActions {
   superset: (withNext: boolean) => void;
   reload: () => void;
   open: () => void;
-  history: () => void;
 }
 
 interface Props {
@@ -411,7 +410,7 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
 
 export function ExerciseBlock(props: Props) {
   const { workoutId, item, active, actions, partner } = props;
-  const [sheet, setSheet] = useState<'replace' | 'step' | 'pain' | null>(
+  const [sheet, setSheet] = useState<'more' | 'replace' | 'step' | 'pain' | null>(
     props.startReplacing ? 'replace' : null,
   );
   const [why, setWhy] = useState<ReplaceReason | null>(null);
@@ -695,6 +694,7 @@ export function ExerciseBlock(props: Props) {
             fields={current.fields}
             item={item}
             onChange={(update) => change(current.id, update)}
+            onDrop={rows.length > 1 || recorded > 0 ? () => removeRow(current.id) : undefined}
           />
           {(props.askReserve || item.probing) && current.fields.type === 'work' && (
             <Reserve
@@ -713,11 +713,6 @@ export function ExerciseBlock(props: Props) {
           >
             {t('workout.log')}
           </button>
-          {(rows.length > 1 || recorded > 0) && (
-            <button type="button" className="link" onClick={() => removeRow(current.id)}>
-              {t('workout.dropRow')}
-            </button>
-          )}
         </div>
       )}
       {left.length > 0 && (
@@ -748,43 +743,21 @@ export function ExerciseBlock(props: Props) {
       )}
 
       {active && (
-        <div className="tools" data-coach="exercise-menu">
+        <div className="tools">
           <button type="button" className="secondary" onClick={addSet}>
             {t('workout.addSet')}
-          </button>
-          <button
-            type="button"
-            className="secondary"
-            onClick={() => {
-              setWhy(null);
-              setSheet('replace');
-            }}
-          >
-            {t('workout.replace')}
           </button>
           <button type="button" className="secondary" onClick={() => setSheet('pain')}>
             {t('workout.pain')}
           </button>
-          {(item.superset || props.hasNext) && (
-            <button
-              type="button"
-              className="secondary"
-              onClick={() => actions.superset(!item.superset)}
-            >
-              {t(item.superset ? 'superset.split' : 'superset.pair')}
-            </button>
-          )}
-          <button type="button" className="secondary" onClick={() => setSheet('step')}>
-            {t('workout.step', { step: formatNumber(item.step) })}
-          </button>
-          <button type="button" className="secondary" onClick={actions.open}>
-            {t('workout.about')}
-          </button>
-          <button type="button" className="secondary" onClick={actions.history}>
-            {t('workout.history')}
-          </button>
-          <button type="button" className="secondary danger" onClick={() => void removeExercise()}>
-            {t('workout.removeExercise')}
+          <button
+            type="button"
+            className="secondary"
+            data-coach="exercise-menu"
+            aria-haspopup="dialog"
+            onClick={() => setSheet('more')}
+          >
+            {t('workout.moreMenu')}
           </button>
         </div>
       )}
@@ -800,6 +773,56 @@ export function ExerciseBlock(props: Props) {
             onSelect={props.onPairRest}
           />
         </>
+      )}
+      {sheet === 'more' && (
+        <Sheet title={t('workout.menu')} onClose={() => setSheet(null)}>
+          <button
+            type="button"
+            className="choice"
+            onClick={() => {
+              setWhy(null);
+              setSheet('replace');
+            }}
+          >
+            <strong>{t('workout.replace')}</strong>
+          </button>
+          {(item.superset || props.hasNext) && (
+            <button
+              type="button"
+              className="choice"
+              onClick={() => {
+                setSheet(null);
+                actions.superset(!item.superset);
+              }}
+            >
+              <strong>{t(item.superset ? 'superset.split' : 'superset.pair')}</strong>
+            </button>
+          )}
+          <button type="button" className="choice" onClick={() => setSheet('step')}>
+            <strong>{t('workout.step', { step: formatNumber(item.step) })}</strong>
+          </button>
+          <button
+            type="button"
+            className="choice"
+            onClick={() => {
+              setSheet(null);
+              actions.open();
+            }}
+          >
+            <strong>{t('workout.about')}</strong>
+          </button>
+          <hr />
+          <button
+            type="button"
+            className="choice danger"
+            onClick={() => {
+              setSheet(null);
+              void removeExercise();
+            }}
+          >
+            <strong>{t('workout.removeExercise')}</strong>
+          </button>
+        </Sheet>
       )}
       {sheet === 'replace' && (
         <ReplacePanel

@@ -79,10 +79,12 @@ interface Props {
   fields: Fields;
   item: WorkoutExercise;
   onChange: (fields: Partial<Fields>) => void;
+  /** Takes this set off the plan; absent where there is nothing to take off. */
+  onDrop?: () => void;
 }
 
 /** The type of a set and the two big steppers; the button that records comes from the caller. */
-export function SetEntry({ number, fields, item, onChange }: Props) {
+export function SetEntry({ number, fields, item, onChange, onDrop }: Props) {
   const [choosing, setChoosing] = useState(false);
   const gym = useContext(GymContext);
   const weight = parseNumber(fields.weight);
@@ -103,6 +105,16 @@ export function SetEntry({ number, fields, item, onChange }: Props) {
         >
           {t(`setType.${fields.type}`)} ▾
         </button>
+        {onDrop && (
+          <button
+            type="button"
+            className="icon drop"
+            aria-label={t('workout.dropRow')}
+            onClick={onDrop}
+          >
+            ✕
+          </button>
+        )}
       </div>
       <div className="steppers">
         <Stepper

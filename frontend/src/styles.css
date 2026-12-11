@@ -1322,17 +1322,53 @@ button.log {
 
 .tools {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--s2);
 }
 
 .tools button {
-  min-height: 44px;
+  padding: 0 var(--s1);
   font-weight: 500;
 }
 
-.tools button.link {
-  grid-column: 1 / -1;
+/* Away from the button that records. */
+.entry-head button.drop {
+  margin-left: var(--s1);
+  color: var(--hint);
+}
+
+.entry-head strong {
+  margin-right: auto;
+}
+
+.sheet hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.feeling {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+}
+
+.feeling .chips {
+  flex-wrap: nowrap;
+  gap: var(--s1);
+}
+
+.feeling .chip {
+  padding: 0;
+  font-size: 20px;
+}
+
+button.feeling {
+  padding-left: var(--inset);
+  line-height: 1.3;
 }
 
 button.link {
