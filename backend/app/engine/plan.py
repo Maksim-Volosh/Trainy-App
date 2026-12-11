@@ -89,6 +89,8 @@ def remaining_sets(
         return tuple(PlannedSet(adjustment.weight, low) for _ in left)
     if not done_sets:
         return tuple(left)
+    if adjustment is not None and adjustment.code == Code.GOAL_KEPT:
+        return tuple(left)  # a lighter set was easy: the advised weight and goal stand
     # The next sets repeat the one just done, with the weight the user chose for it.
     latest = done_sets[-1]
     same_weight = latest.weight == suggestion.weight

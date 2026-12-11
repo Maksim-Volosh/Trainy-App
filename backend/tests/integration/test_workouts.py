@@ -142,7 +142,7 @@ async def test_the_next_workout_gets_a_suggestion_and_records(
     )
 
 
-async def test_a_lighter_weight_than_advised_is_not_offered_the_advised_one_again(
+async def test_an_easy_lighter_set_keeps_the_advised_goal(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:
     auth = headers(make_init_data)
@@ -156,8 +156,13 @@ async def test_a_lighter_weight_than_advised_is_not_offered_the_advised_one_agai
     # 37.5 for many repetitions is easy, but 40 is already the step above it.
     done = (await client.post(sets_url, json=new_set(37.5, 15), headers=auth)).json()
     item = done["exercises"][0]
-    assert item["adjustment"] is None
+    assert item["adjustment"]["code"] == "goal_kept"
+    assert item["adjustment"]["weight"] == 42.5
     assert item["suggestion"]["weight"] == 42.5
+    # The advice stands: the next sets are the advised weight, as the suggestion plans them.
+    assert [(p["weight"], p["reps"]) for p in item["planned"] if p["type"] == "work"] == [
+        (42.5, 8)
+    ] * 2
 
 
 async def test_only_the_first_exercise_on_a_muscle_warms_it_up(

@@ -35,6 +35,7 @@ const CODES: Record<Reason['code'], true> = {
   injury_warning: true,
   too_heavy: true,
   offer_more: true,
+  goal_kept: true,
   more_reps: true,
   off_range: true,
   took_weight: true,

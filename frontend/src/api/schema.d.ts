@@ -861,6 +861,7 @@ export interface components {
       | 'injury_warning'
       | 'too_heavy'
       | 'offer_more'
+      | 'goal_kept'
       | 'more_reps'
       | 'off_range'
       | 'took_weight'

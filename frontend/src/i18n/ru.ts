@@ -188,7 +188,10 @@ export const ru = {
   'coach.at_floor': 'Меньше уже некуда. Сделай сколько получится или замени на вариант полегче.',
   'coach.no_help': 'Помощь уже не нужна: делай без неё.',
   'coach.too_heavy': 'Тяжеловато. Дальше берём {weight}, чтобы уложиться в {low}–{high}.',
-  'coach.offer_more': 'Отлично, идёт легко. Можно прибавить {step} кг.',
+  'coach.offer_more':
+    'Отлично, идёт легко. Можно остаться на {keep} кг или взять смелее — {weight} кг.',
+  'coach.goal_kept':
+    'Цель была {weight} кг на {goal_reps}. Ты сделал {done_weight} × {done_reps} — легко, бери {weight} на {goal_reps}.',
   'coach.rest_more': 'Повторы упали с {first} до {reps}. Отдохни подольше: +{extra} с',
   'coach.enough_for_today':
     'Повторы сильно упали. На сегодня этого упражнения хватит — можно переходить к следующему.',
@@ -247,7 +250,10 @@ export const ru = {
     'Повторы сильно упали. На сегодня этого упражнения хватит — можно переходить к следующему.',
   'reason.took_weight': 'Взят вес больше: снова {low}–{high} повторений.',
   'reason.too_heavy': 'Тяжеловато. Дальше берём {weight}, чтобы уложиться в {low}–{high}.',
-  'reason.offer_more': 'Отлично, идёт легко. Можно прибавить {step} кг.',
+  'reason.offer_more':
+    'Отлично, идёт легко. Можно остаться на {keep} кг или взять смелее — {weight} кг.',
+  'reason.goal_kept':
+    'Цель была {weight} кг на {goal_reps}. Ты сделал {done_weight} × {done_reps} — легко, бери {weight} на {goal_reps}.',
   'workout.take': 'Взять {weight}',
 
   'weight.kg': '{weight} кг',

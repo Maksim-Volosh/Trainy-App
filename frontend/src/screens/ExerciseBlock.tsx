@@ -362,6 +362,9 @@ function offersFor(item: WorkoutExercise): Offer[] {
         weight: adjustment.weight,
       },
     ];
+    // The weight of the set just done is the one to stay with.
+    const keep = adjustment.weight - Number(adjustment.params.step);
+    offers.push({ label: t('workout.keep', { weight: formatWeight(keep) }), weight: keep });
     const bold = Number(adjustment.params.bold);
     if (bold) {
       offers.push({ label: t('offer.bold', { weight: formatWeight(bold) }), weight: bold });
@@ -625,6 +628,9 @@ export function ExerciseBlock(props: Props) {
               low: `${item.plan?.reps_low}`,
               high: `${item.plan?.reps_high}`,
               step: formatNumber(item.step),
+              keep: formatWeight(
+                (item.adjustment.weight ?? 0) - Number(item.adjustment.params.step ?? 0),
+              ),
               weight: item.adjustment.weight === null ? '' : formatWeight(item.adjustment.weight),
             },
           )}

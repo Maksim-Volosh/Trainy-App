@@ -75,6 +75,7 @@ class Code(StrEnum):
     INJURY_WARNING = "injury_warning"
     TOO_HEAVY = "too_heavy"
     OFFER_MORE = "offer_more"
+    GOAL_KEPT = "goal_kept"  # a lighter easy set than advised: the advised goal stands
     MORE_REPS = "more_reps"
     OFF_RANGE = "off_range"
     TOOK_WEIGHT = "took_weight"
