@@ -131,8 +131,8 @@ def test_planned_rows_show_the_goal_and_follow_the_chosen_weight() -> None:
 @pytest.mark.parametrize(
     ("sets", "reps"),
     [
-        # Reps above the range stay when the weight does.
-        ((fact("20", 14), fact("20", 10), fact("20", 9)), [14, 12, 12]),
+        # Reps above the range are not asked for again: the plan shows the goal.
+        ((fact("20", 14), fact("20", 10), fact("20", 9)), [12, 12, 12]),
         # Repetitions growing towards the top: the rows show the top.
         ((fact("10", 15), fact("20", 11), fact("20", 10)), [12, 12, 12]),
         ((fact("20", 12), fact("20", 7), fact("20", 6)), [12, 8, 8]),

@@ -49,13 +49,19 @@ function Todo(props: Props & { change: Why['change'] }) {
 }
 
 function Explanation({ why, ...props }: Props & { why: Why }) {
-  const { status } = why;
+  const { status, stage_start, stage_paused_on } = why;
   return (
     <>
       <p>
         <span className={`status ${status}`}>{formatStatus(status, why.since)}</span>
       </p>
       <p>{verdict(why)}</p>
+      {/* Where the break is one of the reasons it is told there, with the same dates. */}
+      {stage_start && stage_paused_on && !why.reasons.some((r) => r.code === 'break') && (
+        <p className="hint">
+          {t('why.break', { since: formatDate(stage_paused_on), date: formatDate(stage_start) })}
+        </p>
+      )}
       {why.trend.length > 0 && <TrendChart points={why.trend} />}
       {why.prior && (
         <p>

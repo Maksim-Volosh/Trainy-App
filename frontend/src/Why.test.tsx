@@ -114,5 +114,6 @@ test('after a long pause it shows the stage, what was before it and the reasons'
   });
 
   expect(await screen.findByText(/До перерыва: 70 кг × 10 — ещё не вернул/)).toBeTruthy();
+  expect(screen.getByText(/Перерыв был с 16 июля 2020 по 3 сентября 2020/)).toBeTruthy();
   expect(screen.getByText(/на мышцу «Грудь»: 4,7/)).toBeTruthy();
 });
