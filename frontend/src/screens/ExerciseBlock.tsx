@@ -84,6 +84,18 @@ interface Pending {
   failed: boolean;
 }
 
+type SetKind = Fields['type'];
+
+/** Nothing left means a maximum set; any other answer makes it an ordinary one again. */
+function withReserve(
+  type: SetKind,
+  value: number | null,
+): { type: SetKind; reserve: number | null } {
+  if (value === 0 && type === 'work') return { type: 'failure', reserve: 0 };
+  if (type === 'failure') return { type: 'work', reserve: value };
+  return { type, reserve: value };
+}
+
 function Reserve(props: {
   value: number | null;
   hint?: boolean;
@@ -153,7 +165,14 @@ function DoneSet(props: {
           item={props.item}
           onChange={(change) => setFields({ ...fields, ...change })}
         />
-        <Reserve value={reserve} onChange={setReserve} />
+        <Reserve
+          value={fields.type === 'failure' ? 0 : reserve}
+          onChange={(value) => {
+            const next = withReserve(fields.type, value);
+            setReserve(next.reserve);
+            setFields({ ...fields, type: next.type });
+          }}
+        />
         <input
           aria-label={t('workout.setNote')}
           placeholder={t('workout.setNote')}
@@ -168,7 +187,7 @@ function DoneSet(props: {
             actions.update(set.id, {
               ...values,
               ...edited,
-              reps_in_reserve: reserve,
+              reps_in_reserve: edited?.type === 'work' ? reserve : null,
               note: note.trim() || null,
             });
             props.onClose();
@@ -528,6 +547,12 @@ export function ExerciseBlock(props: Props) {
   const change = (id: string, update: Edit) => {
     // A drop set is done without a break.
     if (update.type === 'drop') actions.skipRest();
+    if ('reserve' in update) {
+      const type = rows.find((row) => row.id === id)?.fields.type ?? 'work';
+      const next = withReserve(type, update.reserve ?? null);
+      sets.edit(id, { ...update, reserve: next.reserve, type: next.type });
+      return;
+    }
     sets.edit(id, update);
   };
 
@@ -722,13 +747,14 @@ export function ExerciseBlock(props: Props) {
             onChange={(update) => change(current.id, update)}
             onDrop={rows.length > 1 || recorded > 0 ? () => removeRow(current.id) : undefined}
           />
-          {(props.askReserve || item.probing) && current.fields.type === 'work' && (
-            <Reserve
-              value={current.reserve}
-              hint={props.reserveHint}
-              onChange={(reserve) => change(current.id, { reserve })}
-            />
-          )}
+          {(props.askReserve || item.probing) &&
+            (current.fields.type === 'work' || current.fields.type === 'failure') && (
+              <Reserve
+                value={current.fields.type === 'failure' ? 0 : current.reserve}
+                hint={props.reserveHint}
+                onChange={(reserve) => change(current.id, { reserve })}
+              />
+            )}
           <button
             type="button"
             className="log"

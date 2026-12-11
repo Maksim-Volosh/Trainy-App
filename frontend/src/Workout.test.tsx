@@ -111,6 +111,20 @@ test('keeps the reserve chosen before the set is recorded', async () => {
   expect(posted()[0].body).toMatchObject({ reps_in_reserve: 3 });
 });
 
+test('nothing left makes the set a maximum one, and another answer takes it back', async () => {
+  await renderScreen();
+  fireEvent.click(inReserve('0'));
+  expect(screen.getByText('Максимум ▾')).toBeTruthy();
+
+  fireEvent.click(inReserve('2'));
+  expect(screen.getByText('Обычный ▾')).toBeTruthy();
+
+  fireEvent.click(inReserve('0'));
+  fireEvent.click(screen.getByLabelText('Записать подход 1'));
+  await vi.waitFor(() => expect(posted()).toHaveLength(1));
+  expect(posted()[0].body).toMatchObject({ type: 'failure', reps_in_reserve: null });
+});
+
 test('shows a set at once, before the server answers', async () => {
   await renderScreen();
   vi.stubGlobal('fetch', () => new Promise(() => undefined));
