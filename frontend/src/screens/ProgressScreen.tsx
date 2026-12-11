@@ -6,6 +6,7 @@ import { Cell, LoadError, Skeleton } from '../components';
 import { formatSet, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
+import { PlateauSheet } from './Plateau';
 
 const GROUPS = ['growing', 'holding', 'plateau', 'low_data'] as const;
 
@@ -38,6 +39,7 @@ interface Props {
 
 export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
   const [query, setQuery] = useState('');
+  const [stuck, setStuck] = useState<number | null>(null);
   const load = useCallback(() => {
     void version;
     return getProgress(today());
@@ -92,6 +94,18 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
                     value={change(row)}
                     onClick={() => onOpen(row.exercise_id)}
                   />
+                  {status === 'plateau' && (
+                    <div className="marks">
+                      <button
+                        type="button"
+                        className="status plateau"
+                        aria-haspopup="dialog"
+                        onClick={() => setStuck(row.exercise_id)}
+                      >
+                        {t('plateau.try')} ›
+                      </button>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
@@ -99,6 +113,9 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
         );
       })}
       {library}
+      {stuck !== null && (
+        <PlateauSheet exerciseId={stuck} onClose={() => setStuck(null)} onChanged={reload} />
+      )}
     </>
   );
 }

@@ -39,6 +39,8 @@ test('says how many exercises grow, shows each change and opens its card', async
   expect(screen.queryByText('Жим')).toBeNull();
   fireEvent.click(screen.getByText('Присед'));
   expect(onOpen).toHaveBeenCalledWith(2);
+  fireEvent.click(screen.getByRole('button', { name: 'Что попробовать ›' }));
+  expect(screen.getByRole('dialog', { name: 'Похоже на плато' })).toBeTruthy();
 });
 
 test('a newcomer is told when the answer will appear', async () => {
