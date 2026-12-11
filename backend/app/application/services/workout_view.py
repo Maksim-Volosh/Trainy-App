@@ -310,6 +310,16 @@ class WorkoutViewBuilder:
                         first=first,
                         rested=rested,
                     )
+                    # A lighter weight than the advised one is no reason to offer the advised
+                    # weight again as a new step, and with fewer repetitions at that.
+                    if (
+                        adjustment is not None
+                        and adjustment.code == Code.OFFER_MORE
+                        and decision.weight is not None
+                        and adjustment.weight is not None
+                        and adjustment.weight <= decision.weight
+                    ):
+                        adjustment = None
             search = None
             new = not any(counted(tuple(map_set_to_fact(s) for s in p.sets)) for p in done_before)
             if new and pain is None and helps_with_first_weight(coach, experience):

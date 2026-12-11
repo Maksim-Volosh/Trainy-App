@@ -142,6 +142,24 @@ async def test_the_next_workout_gets_a_suggestion_and_records(
     )
 
 
+async def test_a_lighter_weight_than_advised_is_not_offered_the_advised_one_again(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout, sets_url = await start_with_exercise(client, auth)
+    for _ in range(3):
+        await client.post(sets_url, json=new_set(40, 12), headers=auth)
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+
+    workout, sets_url = await start_with_exercise(client, auth)
+    assert workout["exercises"][0]["suggestion"]["weight"] == 42.5
+    # 37.5 for many repetitions is easy, but 40 is already the step above it.
+    done = (await client.post(sets_url, json=new_set(37.5, 15), headers=auth)).json()
+    item = done["exercises"][0]
+    assert item["adjustment"] is None
+    assert item["suggestion"]["weight"] == 42.5
+
+
 async def test_only_the_first_exercise_on_a_muscle_warms_it_up(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:
