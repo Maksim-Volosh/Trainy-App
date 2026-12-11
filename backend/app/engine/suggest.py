@@ -201,15 +201,18 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
     target = facts.target
     history = tuple(s for s in facts.history if counted_sets(s))
     if not history:
+        light = facts.light_start
+        code = Code.FIRST_TIME if light is None else Code.FIRST_TIME_LIGHT
         return Suggestion(
-            weight=None,
+            weight=light,
             reps_low=target.reps_low,
             reps_high=target.reps_high,
             sets=target.sets,
             scheme=target.scheme,
             lead_ins=(),
-            reasons=(Reason(Rule.FIRST_TIME, Code.FIRST_TIME, None),),
+            reasons=(Reason(Rule.FIRST_TIME, code, light),),
             flags=(Flag.LOW_DATA,),
+            main=code,
         )
 
     facts = replace(facts, history=history)

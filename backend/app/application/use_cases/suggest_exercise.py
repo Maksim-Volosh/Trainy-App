@@ -8,7 +8,7 @@ from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.suggestion import NewSuggestionEntity
 from app.domain.entities.workout import HistoryEntry
 from app.engine.config import ENGINE_VERSION, EngineConfig
-from app.engine.sets import working_weight
+from app.engine.sets import counted_sets, working_weight
 from app.engine.suggest import suggest
 from app.engine.types import (
     Addons,
@@ -106,6 +106,7 @@ class SuggestExercise:
         felt_easier_last: bool = False,
         readiness_low: bool = False,
         pain: bool = False,
+        light_start: Decimal | None = None,
     ) -> ExerciseSuggestion:
         sessions = map_history_to_sessions(history)
         facts = Facts(
@@ -122,12 +123,14 @@ class SuggestExercise:
             felt_easier_last=felt_easier_last,
             readiness_low=readiness_low,
             pain=pain,
+            light_start=light_start,
         )
         made = suggest(facts, self._config)
-        if made.weight is None:
+        done = [s for s in sessions if counted_sets(s)]
+        if made.weight is None or not done:
             return ExerciseSuggestion(made, None)
         return ExerciseSuggestion(
             made,
-            working_weight(sessions[-1], target.scheme),
+            working_weight(done[-1], target.scheme),
             self._entry(user_id, exercise.id, facts, made),
         )

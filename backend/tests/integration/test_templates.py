@@ -1,7 +1,7 @@
 from httpx import AsyncClient
 
 from tests.integration.conftest import InitDataFactory
-from tests.integration.test_workouts import headers
+from tests.integration.test_workouts import TODAY, headers, new_set
 
 
 async def test_the_answers_lead_to_a_program_taken_in_one_tap(
@@ -33,3 +33,33 @@ async def test_the_answers_lead_to_a_program_taken_in_one_tap(
     assert [e["name"] for e in program["days"][0]["exercises"]] == [
         e["name"] for e in preview["days"][0]["exercises"]
     ]
+
+
+async def test_a_beginner_finds_the_working_weight(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    answers = {"experience": "beginner", "goal": "muscle", "days_per_week": 3, "minutes": 60}
+    await client.put("/api/profile", json=answers, headers=auth)
+    program = (await client.post("/api/programs/from-template", headers=auth)).json()
+    day = program["days"][0]["id"]
+    started = await client.post("/api/workouts", json={"today": TODAY, "day_id": day}, headers=auth)
+    workout = started.json()
+    press = workout["exercises"][0]
+    assert press["suggestion"]["main"] == "first_time_light"
+    assert press["suggestion"]["weight"] == 20
+    assert press["probing"]
+    assert press["how_to"] and press["how_to_open"]
+    assert [(p["weight"], p["type"]) for p in press["planned"]] == [(20, "work")] * 3
+
+    url = f"/api/workouts/{workout['id']}/exercises/{press['id']}/sets"
+    heavier = []
+    for weight, reps, left in ((20, 12, 4), (30, 12, 4), (40, 10, 2)):
+        body = new_set(weight, reps, rest=False) | {"reps_in_reserve": left}
+        sent = await client.post(url, json=body, headers=auth)
+        press = sent.json()["exercises"][0]
+        heavier.append((press["adjustment"]["code"], press["adjustment"]["weight"]))
+    assert heavier == [("probe_up", 30), ("probe_up", 40), ("probe_found", 40)]
+    assert [s["type"] for s in press["sets"]] == ["warmup", "warmup", "work"]
+    assert [(p["weight"], p["reps"]) for p in press["planned"]] == [(40, 8)] * 3
+    assert not press["probing"]

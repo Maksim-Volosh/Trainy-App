@@ -8,6 +8,7 @@ from app.domain.entities.workout import (
     SetType,
     SetValues,
     WorkoutEntity,
+    WorkoutExerciseEntity,
 )
 from app.domain.exceptions import ExerciseNotFoundError, WorkoutNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
@@ -16,6 +17,12 @@ from app.domain.interfaces.rest_message_repository import IRestMessageRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
+from app.domain.services.first_weight import helps_with_first_weight
+from app.domain.services.journal import map_set_to_fact, performances
+from app.engine.config import EngineConfig
+from app.engine.probe import probe
+from app.engine.sets import counted
+from app.engine.types import Target
 
 
 def _normalized(values: SetValues) -> SetValues:
@@ -35,7 +42,9 @@ class LogSets:
         messages: IRestMessageRepository,
         rest_rules: RestRules,
         uow: IUnitOfWork,
+        config: EngineConfig,
     ) -> None:
+        self._config = config
         self._log = log
         self._locks = locks
         self._exercises = exercises
@@ -50,6 +59,34 @@ class LogSets:
         if workout is None:
             raise WorkoutNotFoundError
         return workout
+
+    async def _settle_warmups(
+        self, user_id: int, workout_id: int, workout_exercise_id: int
+    ) -> None:
+        """Once the working weight is found, the lighter sets before it were a warm-up."""
+        workouts = await self._log.list_all(user_id)
+        index = next(i for i, w in enumerate(workouts) if w.id == workout_id)
+        item: WorkoutExerciseEntity = find_item(workouts[index], workout_exercise_id)
+        plan = item.plan
+        if plan is None or not workouts[index].is_active:
+            return
+        for earlier in performances(workouts[:index], item.exercise_id):
+            if counted(tuple(map_set_to_fact(s) for s in earlier.sets)):
+                return
+        coach = await self._preferences.get_coach(user_id)
+        profile = await self._preferences.get_profile(user_id)
+        if not helps_with_first_weight(coach, profile.experience):
+            return
+        exercise = await self._exercises.get_visible(item.exercise_id, user_id)
+        if exercise is None:
+            raise ExerciseNotFoundError
+        target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
+        sets = tuple(map_set_to_fact(s) for s in item.sets)
+        found = probe(sets, target, exercise.step, exercise.is_compound, self._config)
+        for position in found.lighter:
+            logged = item.sets[position]
+            if logged.values.type != SetType.WARMUP:
+                await self._log.update_set(logged.id, replace(logged.values, type=SetType.WARMUP))
 
     async def add(
         self,
@@ -86,6 +123,7 @@ class LogSets:
                             user_id, exercise.name, len(item.sets) + 2, rest.ends_at
                         )
             await self._log.set_rest(workout.id, rest)
+            await self._settle_warmups(user_id, workout.id, item.id)
         await self._uow.commit()
 
     async def update(self, user_id: int, workout_id: int, set_id: int, values: SetValues) -> None:

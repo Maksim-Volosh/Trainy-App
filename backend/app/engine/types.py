@@ -51,6 +51,9 @@ class Code(StrEnum):
     """Why the weight is what it is; texts are templates in the interface."""
 
     FIRST_TIME = "first_time"
+    FIRST_TIME_LIGHT = "first_time_light"
+    PROBE_UP = "probe_up"
+    PROBE_FOUND = "probe_found"
     TOP_REACHED = "top_reached"
     TOP_STEADY = "top_steady"
     ADD_REPS = "add_reps"
@@ -154,6 +157,8 @@ class Facts:
     # The user said the last workout with this exercise was easier than usual.
     felt_easier_last: bool = False
     personal_break: PersonalBreak | None = None
+    # Where to start with an exercise never done; None leaves the choice to the user.
+    light_start: Decimal | None = None
 
 
 @dataclass(frozen=True)

@@ -11,7 +11,11 @@ from app.application.use_cases.suggest_exercise import ExerciseSuggestion, Sugge
 from app.domain.entities.exercise import ExerciseEntity, Muscle
 from app.domain.entities.limit import LimitEntity
 from app.domain.entities.plan import PlannedWorkoutEntity
-from app.domain.entities.preferences import CoachSettingsEntity, UserSettingsEntity
+from app.domain.entities.preferences import (
+    CoachSettingsEntity,
+    Experience,
+    UserSettingsEntity,
+)
 from app.domain.entities.program import DayEntity, ProgramEntity, Schedule
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.interfaces.exercise_repository import IExerciseRepository
@@ -23,6 +27,7 @@ from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.areas import break_reason_for, note_for, pain_of
 from app.domain.services.duration import personal_factor
+from app.domain.services.first_weight import light_start
 from app.domain.services.journal import (
     felt_easier_last,
     map_performance_to_history,
@@ -178,6 +183,7 @@ class GetToday:
                     break_reason,
                     coach,
                     limits,
+                    profile.experience,
                 )
                 day = replace(day, usual_minutes=profile.minutes)
                 factor = personal_factor(
@@ -247,6 +253,7 @@ class GetToday:
         break_reason: BreakReason | None,
         coach: CoachSettingsEntity,
         limits: list[LimitEntity],
+        experience: Experience | None,
     ) -> TodayDay:
         rows = []
         # Only about being away: muscles can wait for weeks while the user keeps training.
@@ -283,6 +290,13 @@ class GetToday:
                 addons=map_settings_to_addons(settings),
                 personal_break=past,
                 felt_easier_last=felt_easier_last(workouts, exercise.id),
+                light_start=light_start(
+                    exercise,
+                    (own and own.weight_type) or exercise.weight_type,
+                    coach,
+                    experience,
+                    self._config,
+                ),
             )
             weight = suggestion.decision.weight
             best = max((s.values.weight for p in done for s in p.sets), default=None)
@@ -309,7 +323,8 @@ class GetToday:
             chosen_rest = (own.rest_seconds if own else None) or plan.rest_seconds
             pause = self._rest_rules.working(chosen_rest, exercise.is_compound, settings)
             warmups: tuple[PlannedSet, ...] = ()
-            if not warmed & set(exercise.primary_muscles):
+            # A light start is a warm-up of its own.
+            if done and not warmed & set(exercise.primary_muscles):
                 warmups = warmup_sets(
                     weight,
                     (own and own.step) or exercise.step,

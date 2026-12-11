@@ -13,6 +13,7 @@ from app.domain.interfaces.exercise_settings_repository import IExerciseSettings
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
+from app.domain.services.first_weight import light_start
 from app.domain.services.journal import (
     felt_easier_last,
     map_performance_to_session,
@@ -89,6 +90,13 @@ class GetExercise:
         plan = await self._planner.plan(user_id, exercise, workouts)
         visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         finished = [w for w in workouts if not w.is_active]
+        light = light_start(
+            exercise,
+            (settings and settings.weight_type) or exercise.weight_type,
+            await self._preferences.get_coach(user_id),
+            (await self._preferences.get_profile(user_id)).experience,
+            self._config,
+        )
         suggestion = self._suggest_exercise.execute(
             user_id,
             exercise,
@@ -104,6 +112,7 @@ class GetExercise:
             weight_type=EngineWeightType(
                 (settings and settings.weight_type) or exercise.weight_type
             ),
+            light_start=light,
         )
 
         done = performances(workouts, exercise_id)

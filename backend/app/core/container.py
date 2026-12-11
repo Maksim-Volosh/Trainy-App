@@ -229,6 +229,7 @@ class RequestContainer:
             RestMessageRepository(self._session),
             self.rest_rules(),
             UnitOfWork(self._session),
+            self._settings.engine,
         )
 
     def control_rest(self) -> ControlRest:

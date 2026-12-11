@@ -10,7 +10,11 @@ from app.domain.entities.exercise import (
     WeightType,
 )
 from app.domain.entities.limit import LimitEntity
-from app.domain.entities.preferences import CoachSettingsEntity, UserSettingsEntity
+from app.domain.entities.preferences import (
+    CoachSettingsEntity,
+    Experience,
+    UserSettingsEntity,
+)
 from app.domain.entities.workout import (
     HistoryEntry,
     SetType,
@@ -23,6 +27,7 @@ from app.domain.interfaces.limit_repository import ILimitRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.services.areas import break_reason_for, note_for, pain_of
 from app.domain.services.exercise_defaults import ExerciseDefaults
+from app.domain.services.first_weight import helps_with_first_weight, light_start
 from app.domain.services.journal import (
     felt_easier_last,
     map_performance_to_history,
@@ -36,10 +41,20 @@ from app.domain.services.journal import (
 )
 from app.engine.config import EngineConfig
 from app.engine.plan import PlannedSet, lighter_weight, remaining_sets, warmup_sets
+from app.engine.probe import probe
 from app.engine.records import Record
 from app.engine.sets import counted
 from app.engine.suggest import adjust_during_workout, overachieved, with_taken_weight
-from app.engine.types import Addons, BreakReason, PersonalBreak, Reason, Scheme, SetFact, Target
+from app.engine.types import (
+    Addons,
+    BreakReason,
+    Code,
+    PersonalBreak,
+    Reason,
+    Scheme,
+    SetFact,
+    Target,
+)
 from app.engine.types import WeightType as EngineWeightType
 
 
@@ -60,6 +75,9 @@ class ExerciseView:
     pain: LimitEntity | None
     caution_note: str | None
     lighter_weight: Decimal | None  # what "make it easier" would take
+    probing: bool  # a new exercise: the working weight is being looked for
+    how_to: tuple[str, ...]  # technique, shown to a beginner
+    how_to_open: bool
 
 
 @dataclass(frozen=True)
@@ -133,6 +151,7 @@ class WorkoutViewBuilder:
         before = all_workouts[:index]
         past = personal_break(before, exercises, self._config)
         coach = await self._preferences.get_coach(user_id)
+        experience = (await self._preferences.get_profile(user_id)).experience
         # "So-so" or worse on the scale of five.
         readiness_low = coach.readiness and workout.feeling in (1, 2)
         config = self._config
@@ -166,6 +185,7 @@ class WorkoutViewBuilder:
                 config,
                 coach,
                 limits,
+                experience,
             )
             # What was left of a replaced exercise is done by its replacement now.
             if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
@@ -200,6 +220,7 @@ class WorkoutViewBuilder:
         warmup_config: EngineConfig,
         coach: CoachSettingsEntity,
         limits: list[LimitEntity],
+        experience: Experience | None,
     ) -> ExerciseView:
         pain = pain_of(limits, exercise)
         weight_type = (own and own.weight_type) or exercise.weight_type
@@ -216,6 +237,7 @@ class WorkoutViewBuilder:
         ids = {s.id for s in item.sets}
         suggestion, adjustment = None, None
         planned: tuple[PlannedSet, ...] = ()
+        probing = False
         if item.plan is not None:
             plan = item.plan
             target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
@@ -238,6 +260,7 @@ class WorkoutViewBuilder:
                 readiness_low=readiness_low,
                 unwell_days=unwell_days(before),
                 weight_type=EngineWeightType(weight_type),
+                light_start=light_start(exercise, weight_type, coach, experience, self._config),
             )
             done = tuple(map_set_to_fact(s) for s in item.sets)
             decision = with_taken_weight(suggestion.decision, done)
@@ -259,12 +282,26 @@ class WorkoutViewBuilder:
                         first=first,
                         rested=rested,
                     )
+            search = None
+            new = not any(counted(tuple(map_set_to_fact(s) for s in p.sets)) for p in done_before)
+            if new and pain is None and helps_with_first_weight(coach, experience):
+                search = probe(done, target, step, exercise.is_compound, self._config)
+                probing = search.active
+                if search.reason is not None:
+                    adjustment = search.reason
+                elif probing and adjustment and adjustment.code != Code.TOO_HEAVY:
+                    adjustment = None
             base = done_counted[-1].weight if done_counted else decision.weight
             if base is not None:
                 lighter = lighter_weight(base, step, EngineWeightType(weight_type), self._config)
             session = map_performance_to_session(previous) if previous else None
             planned = remaining_sets(decision, session, done, adjustment)
-            if not warm and planned:
+            if search is not None and search.planned is not None:
+                planned = search.planned
+            elif probing and adjustment is not None and adjustment.code == Code.TOO_HEAVY:
+                planned = (PlannedSet(adjustment.weight, target.reps_low),) * target.sets
+            # The light sets of the search are the warm-up already.
+            if not warm and planned and search is None:
                 warmups = warmup_sets(
                     decision.weight, step, done, warmup_config, scheme=plan.scheme
                 )
@@ -291,4 +328,8 @@ class WorkoutViewBuilder:
             pain=pain,
             caution_note=note_for(exercise, coach.cautions, limits),
             lighter_weight=lighter,
+            probing=probing,
+            how_to=exercise.technique if experience == Experience.BEGINNER else (),
+            # Open for the first two workouts with the exercise.
+            how_to_open=len(done_before) < 2,
         )

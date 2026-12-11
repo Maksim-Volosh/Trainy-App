@@ -136,6 +136,9 @@ class WorkoutExerciseData(BaseModel):
     pain_today: bool  # marked in this very workout
     caution_note: CautionNote | None
     lighter_weight: float | None
+    probing: bool
+    how_to: list[str]
+    how_to_open: bool
 
 
 class RemovedExerciseData(BaseModel):
@@ -241,6 +244,9 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         pain_today=item.pain_area is not None,
         caution_note=view.caution_note,
         lighter_weight=None if view.lighter_weight is None else float(view.lighter_weight),
+        probing=view.probing,
+        how_to=list(view.how_to),
+        how_to_open=view.how_to_open,
     )
 
 

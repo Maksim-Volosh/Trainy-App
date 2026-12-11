@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "13"
+ENGINE_VERSION = "14"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -20,6 +20,17 @@ class BreakStep:
 @dataclass(frozen=True)
 class EngineConfig:
     sets: int = 3
+    # The light start of a new exercise, in kg; negative is help from the machine.
+    light_compound: Decimal = Decimal(20)  # a barbell (the empty bar), machine or cable
+    light_isolation: Decimal = Decimal(10)
+    light_dumbbell: Decimal = Decimal(5)
+    light_assisted: Decimal = Decimal(-40)
+    # Looking for the working weight: the next set is heavier by this share, but by no
+    # fewer steps than these; a set with this much left or less settles it.
+    probe_share: Decimal = Decimal("0.25")
+    probe_steps_compound: int = 2
+    probe_steps_isolation: int = 1
+    probe_found_reserve: int = 3
     # "Make it easier" after pain: the share taken off the working weight.
     pain_lighter: Decimal = Decimal("0.2")
     compound_reps: tuple[int, int] = (8, 12)
