@@ -77,8 +77,8 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
                 step=facts.step,
             )
         return draft.explain(Rule.DOUBLE_PROGRESSION, Code.ADD_REPS_BEST, draft.weight, top=high)
-    # One set at the top says nothing about the rest of a workout; a pyramid has one by design.
-    enough = facts.target.scheme == Scheme.PYRAMID or len(sets) >= facts.target.sets - 1
+    # Every planned set has to reach the top; a pyramid has one heavy set by design.
+    enough = facts.target.scheme == Scheme.PYRAMID or len(sets) >= facts.target.sets
     if enough and all(s.reps >= high for s in sets):
         # Every set at the top and none weaker than the one before: room for two steps,
         # unless that is more than a small share of the weight.

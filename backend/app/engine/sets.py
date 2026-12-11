@@ -91,8 +91,7 @@ def detect_scheme(session: Session) -> Scheme:
 
 
 def is_ladder(session: Session, scheme: Scheme, reps_low: int, sets: int) -> bool:
-    """Ramping up to the working weight, so that few sets are done with it."""
+    """Lighter sets besides the working weight, so that not all planned sets are done with it."""
     weight = working_weight(session, scheme, reps_low)
     done = [s.weight for s in counted_sets(session)]
-    lighter = {w for w in done if w < weight}
-    return len(lighter) >= 2 or (bool(lighter) and done.count(weight) < sets - 1)
+    return any(w < weight for w in done) and done.count(weight) < sets

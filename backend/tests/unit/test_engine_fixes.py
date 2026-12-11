@@ -415,5 +415,6 @@ def test_the_one_heavy_set_of_a_pyramid_at_the_top_still_adds_weight() -> None:
     assert suggestion.weight == Decimal("62.5")
 
 
-def test_one_set_short_of_the_target_at_the_top_adds_weight() -> None:
-    assert run(weekly(sets("60", 12, 12))).weight == Decimal(65)
+def test_only_all_planned_sets_at_the_top_add_weight() -> None:
+    assert run(weekly(sets("60", 12, 12))).weight == Decimal(60)
+    assert run(weekly(sets("60", 12, 12, 12))).weight == Decimal(65)

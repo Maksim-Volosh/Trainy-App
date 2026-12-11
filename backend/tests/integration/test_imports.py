@@ -189,8 +189,8 @@ async def test_adductors(client: AsyncClient, me: dict[str, str]) -> None:
 async def test_card_suggests_the_next_weight(
     client: AsyncClient, me: dict[str, str], database: asyncpg.Connection
 ) -> None:
-    # Two sets: one set at the top of the range does not add weight.
-    await apply(client, me, await upload(client, me, SECOND_DAY.replace(",10,", ",15,") * 2))
+    # All three planned sets at the top of the range add weight.
+    await apply(client, me, await upload(client, me, SECOND_DAY.replace(",10,", ",15,") * 3))
     done = (await client.get("/api/exercises", headers=me)).json()[0]
     url = f"/api/exercises/{done['id']}?today=2024-11-10"
 
