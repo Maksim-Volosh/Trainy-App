@@ -66,3 +66,10 @@ class AccessDeniedError(Exception):
 
     def __init__(self) -> None:
         super().__init__(self.message)
+
+
+class LimitNotFoundError(Exception):
+    message = "Limit not found."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)

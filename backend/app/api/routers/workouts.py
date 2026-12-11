@@ -276,3 +276,16 @@ async def restore_exercise(
 ) -> WorkoutResponse:
     await container.change_workout().restore_exercise(user.id, workout_id, request.exercise_id)
     return await _respond(container, user.id, workout_id)
+
+
+@router.post(
+    "/workouts/{workout_id}/exercises/{workout_exercise_id}/stop", response_model=WorkoutResponse
+)
+async def stop_workout_exercise(
+    workout_id: int,
+    workout_exercise_id: int,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> WorkoutResponse:
+    await container.change_workout().stop_exercise(user.id, workout_id, workout_exercise_id)
+    return await _respond(container, user.id, workout_id)

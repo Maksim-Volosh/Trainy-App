@@ -5,6 +5,7 @@ from typing import Any
 from sqlalchemy import case, delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.domain.entities.preferences import Area
 from app.domain.entities.workout import (
     FeltEasier,
     LoggedSetEntity,
@@ -64,6 +65,7 @@ def map_model_to_workout_exercise(
         replaced_exercise_id=model.replaced_exercise_id,
         replace_reason=None if reason is None else ReplaceReason(reason),
         sets=tuple(sets),
+        pain_area=None if model.pain_area is None else Area(model.pain_area),
     )
 
 
@@ -233,6 +235,20 @@ class WorkoutLogRepository(IWorkoutLogRepository):
                 note=details.note,
                 break_reason=details.break_reason,
             )
+        )
+
+    async def mark_pain(self, workout_exercise_id: int, area: Area) -> None:
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(WorkoutExerciseModel.id == workout_exercise_id)
+            .values(pain_area=area)
+        )
+
+    async def set_planned_sets(self, workout_exercise_id: int, sets: int) -> None:
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(WorkoutExerciseModel.id == workout_exercise_id)
+            .values(sets=sets)
         )
 
     async def save_trim(self, workout_id: int, trim: TrimEntity) -> None:

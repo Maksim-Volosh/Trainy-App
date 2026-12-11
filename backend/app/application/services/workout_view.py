@@ -9,7 +9,8 @@ from app.domain.entities.exercise import (
     ExerciseSettingsEntity,
     WeightType,
 )
-from app.domain.entities.preferences import UserSettingsEntity
+from app.domain.entities.limit import LimitEntity
+from app.domain.entities.preferences import CoachSettingsEntity, UserSettingsEntity
 from app.domain.entities.workout import (
     HistoryEntry,
     SetType,
@@ -18,7 +19,9 @@ from app.domain.entities.workout import (
 )
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
+from app.domain.interfaces.limit_repository import ILimitRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
+from app.domain.services.areas import break_reason_for, note_for, pain_of
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.domain.services.journal import (
     felt_easier_last,
@@ -32,7 +35,7 @@ from app.domain.services.journal import (
     unwell_days,
 )
 from app.engine.config import EngineConfig
-from app.engine.plan import PlannedSet, remaining_sets, warmup_sets
+from app.engine.plan import PlannedSet, lighter_weight, remaining_sets, warmup_sets
 from app.engine.records import Record
 from app.engine.sets import counted
 from app.engine.suggest import adjust_during_workout, overachieved, with_taken_weight
@@ -54,6 +57,9 @@ class ExerciseView:
     records: dict[int, Record]  # by set ID
     replaced_name: str | None
     weight_type: WeightType
+    pain: LimitEntity | None
+    caution_note: str | None
+    lighter_weight: Decimal | None  # what "make it easier" would take
 
 
 @dataclass(frozen=True)
@@ -95,7 +101,9 @@ class WorkoutViewBuilder:
         suggest_exercise: SuggestExercise,
         rest_rules: RestRules,
         config: EngineConfig,
+        limits: ILimitRepository,
     ) -> None:
+        self._limits = limits
         self._exercises = exercises
         self._exercise_settings = exercise_settings
         self._preferences = preferences
@@ -131,6 +139,7 @@ class WorkoutViewBuilder:
         if workout.trim and workout.trim.short_warmup:
             # The set closest to the working weight is the one that stays.
             config = replace(config, warmups=config.warmups[-1:])
+        limits = await self._limits.list_active(user_id)
         views = []
         easier = False
         for position, item in enumerate(workout.exercises):
@@ -155,12 +164,14 @@ class WorkoutViewBuilder:
                 past,
                 readiness_low,
                 config,
+                coach,
+                limits,
             )
             # What was left of a replaced exercise is done by its replacement now.
             if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
                 view = replace(view, planned=(), adjustment=None)
             views.append(view)
-            if view.suggestion is not None:
+            if view.suggestion is not None and view.pain is None:
                 done = tuple(map_set_to_fact(s) for s in item.sets)
                 easier = easier or overachieved(
                     view.suggestion.decision, done, self._config.overachieve_reserve
@@ -187,7 +198,12 @@ class WorkoutViewBuilder:
         past: PersonalBreak | None,
         readiness_low: bool,
         warmup_config: EngineConfig,
+        coach: CoachSettingsEntity,
+        limits: list[LimitEntity],
     ) -> ExerciseView:
+        pain = pain_of(limits, exercise)
+        weight_type = (own and own.weight_type) or exercise.weight_type
+        lighter = None
         step = (own and own.step) or exercise.step
         done_before = performances(before, exercise.id)
         loaded = muscle_days(before, exercises, exercise.primary_muscles)
@@ -204,7 +220,6 @@ class WorkoutViewBuilder:
             plan = item.plan
             target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
             history = [map_performance_to_history(p) for p in reversed(done_before)]
-            weight_type = (own and own.weight_type) or exercise.weight_type
             suggestion = self._suggest_exercise.execute(
                 user_id,
                 exercise,
@@ -213,7 +228,10 @@ class WorkoutViewBuilder:
                 loaded,
                 workout.performed_on,
                 target=target,
-                break_reason=workout.break_reason or BreakReason.REST,
+                break_reason=break_reason_for(
+                    workout.break_reason or BreakReason.REST, limits, exercise
+                ),
+                pain=pain is not None,
                 addons=map_settings_to_addons(settings),
                 personal_break=past,
                 felt_easier_last=felt_easier_last(before, exercise.id),
@@ -225,7 +243,8 @@ class WorkoutViewBuilder:
             decision = with_taken_weight(suggestion.decision, done)
             suggestion = replace(suggestion, decision=decision)
             done_counted = counted(done)
-            if settings.adjust and done_counted:
+            # Nothing about pain may push towards more, or towards going on.
+            if settings.adjust and done_counted and pain is None:
                 last = done_counted[-1]
                 # The light sets of a pyramid say nothing about the heavy one.
                 heavy = decision.weight is None or last.weight >= decision.weight
@@ -240,6 +259,9 @@ class WorkoutViewBuilder:
                         first=first,
                         rested=rested,
                     )
+            base = done_counted[-1].weight if done_counted else decision.weight
+            if base is not None:
+                lighter = lighter_weight(base, step, EngineWeightType(weight_type), self._config)
             session = map_performance_to_session(previous) if previous else None
             planned = remaining_sets(decision, session, done, adjustment)
             if not warm and planned:
@@ -265,5 +287,8 @@ class WorkoutViewBuilder:
                 if item.replaced_exercise_id in exercises
                 else None
             ),
-            weight_type=(own and own.weight_type) or exercise.weight_type,
+            weight_type=weight_type,
+            pain=pain,
+            caution_note=note_for(exercise, coach.cautions, limits),
+            lighter_weight=lighter,
         )

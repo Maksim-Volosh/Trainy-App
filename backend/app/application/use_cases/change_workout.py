@@ -11,10 +11,15 @@ from app.domain.entities.workout import (
 )
 from app.domain.exceptions import ExerciseNotFoundError, WorkoutNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
+from app.domain.interfaces.limit_repository import ILimitRepository
+from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.rest_message_repository import IRestMessageRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
+from app.domain.services.areas import order_replacements
+from app.domain.services.journal import map_set_to_fact
+from app.engine.sets import counted
 
 _REPLACEMENTS = 5
 
@@ -37,7 +42,11 @@ class ChangeWorkout:
         messages: IRestMessageRepository,
         planner: WorkoutPlanner,
         uow: IUnitOfWork,
+        limits: ILimitRepository,
+        preferences: IPreferencesRepository,
     ) -> None:
+        self._limits = limits
+        self._preferences = preferences
         self._log = log
         self._locks = locks
         self._exercises = exercises
@@ -123,6 +132,17 @@ class ChangeWorkout:
             await self._messages.clear(user_id)
         await self._uow.commit()
 
+    async def stop_exercise(self, user_id: int, workout_id: int, workout_exercise_id: int) -> None:
+        """No more sets of it today; the recorded ones stay."""
+        workout = await self._workout(user_id, workout_id)
+        item = find_item(workout, workout_exercise_id)
+        done = len(counted(tuple(map_set_to_fact(s) for s in item.sets)))
+        if not done:
+            await self.remove_exercise(user_id, workout_id, workout_exercise_id)
+            return
+        await self._log.set_planned_sets(item.id, done)
+        await self._uow.commit()
+
     async def reorder(self, user_id: int, workout_id: int, ids: list[int]) -> None:
         workout = await self._workout(user_id, workout_id)
         # IDs of other workouts are ignored; missing ones keep their order at the end.
@@ -147,7 +167,10 @@ class ChangeWorkout:
     async def replacements(
         self, user_id: int, workout_id: int, workout_exercise_id: int
     ) -> list[tuple[ExerciseEntity, bool]]:
-        """Up to five alike exercises: done before first, then the same equipment."""
+        """Up to five alike exercises: done before first, then the same equipment.
+
+        For a sore area the ones loading it less come first.
+        """
         workout = await self._log.get(workout_id, user_id)
         if workout is None:
             raise WorkoutNotFoundError
@@ -155,12 +178,19 @@ class ChangeWorkout:
         current = await self._exercise(user_id, item.exercise_id)
         taken = {other.exercise_id for other in workout.exercises}
         done = await self._locks.used_exercise_ids(user_id)
-        alike = [
+        muscles = set(current.primary_muscles)
+        candidates = [
             e
             for e in await self._exercises.search(user_id, "", None, None)
-            if e.id not in taken
-            and e.movement_type == current.movement_type
-            and set(e.primary_muscles) & set(current.primary_muscles)
+            if e.id not in taken and muscles & {*e.primary_muscles, *e.secondary_muscles}
         ]
-        alike.sort(key=lambda e: (e.id not in done, e.equipment != current.equipment, e.name))
-        return [(e, e.id in done) for e in alike[:_REPLACEMENTS]]
+        coach = await self._preferences.get_coach(user_id)
+        found = order_replacements(
+            current,
+            candidates,
+            done,
+            coach.cautions,
+            await self._limits.list_active(user_id),
+            _REPLACEMENTS,
+        )
+        return [(e, e.id in done) for e in found]

@@ -4,6 +4,13 @@ from typing import Literal
 from pydantic import BaseModel
 
 from app.api.schemas.exercise import SuggestionData, map_suggestion_to_data
+from app.api.schemas.limit import (
+    CautionNote,
+    LimitData,
+    PainData,
+    map_limit_to_response,
+    map_to_pain,
+)
 from app.api.schemas.plan import PlannedWorkoutData, map_planned_to_data
 from app.application.use_cases.get_today import Today, TodayDay
 from app.application.use_cases.list_history import HistoryItem
@@ -28,6 +35,8 @@ class TodayExerciseData(BaseModel):
     suggestion: SuggestionData
     record_close: bool
     plateau: bool
+    pain: PainData | None
+    caution_note: CautionNote | None
 
 
 class CutChangeData(BaseModel):
@@ -79,6 +88,8 @@ class TodayResponse(BaseModel):
     last_workout: date | None
     missed: PlannedWorkoutData | None
     rest_day: bool
+    limit_questions: list[LimitData]
+    whats_new: bool
     muscles: list[MuscleData] | None  # null when the counter is switched off
 
 
@@ -146,6 +157,8 @@ def map_today_to_response(today: Today) -> TodayResponse:
                     suggestion=map_suggestion_to_data(row.suggestion),
                     record_close=row.record_close,
                     plateau=row.plateau,
+                    pain=map_to_pain(row.pain),
+                    caution_note=row.caution_note,
                 )
                 for row in found.exercises
             ],
@@ -192,6 +205,10 @@ def map_today_to_response(today: Today) -> TodayResponse:
         missed=None if today.missed is None else map_planned_to_data(today.missed),
         rest_day=today.rest_day,
         muscles=muscles,
+        limit_questions=[
+            map_limit_to_response(limit, today.exercise_names) for limit in today.limit_questions
+        ],
+        whats_new=today.whats_new,
     )
 
 

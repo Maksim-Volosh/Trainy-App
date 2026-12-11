@@ -3,6 +3,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from enum import StrEnum
 
+from app.domain.entities.preferences import Area
 from app.engine.types import BreakReason, Progression, Scheme
 
 
@@ -99,6 +100,7 @@ class WorkoutExerciseEntity:
     replaced_exercise_id: int | None
     replace_reason: ReplaceReason | None
     sets: tuple[LoggedSetEntity, ...]
+    pain_area: Area | None = None  # marked in this workout
 
 
 @dataclass(frozen=True)

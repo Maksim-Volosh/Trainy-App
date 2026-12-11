@@ -74,6 +74,7 @@ class ExerciseEntity:
     owner_id: int | None  # None for library exercises
     name: str
     name_en: str | None  # only library exercises have it
+    slug: str | None  # only library exercises have it
     synonyms: tuple[str, ...]
     primary_muscles: tuple[Muscle, ...]  # empty when none of the groups fits
     secondary_muscles: tuple[Muscle, ...]

@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from app.api.routers import (
     exercises,
     imports,
+    limits,
     me,
     plan,
     preferences,
@@ -25,6 +26,7 @@ from app.domain.exceptions import (
     IncompleteMappingError,
     InvalidImportFileError,
     InvalidInitDataError,
+    LimitNotFoundError,
     ProgramNotFoundError,
     WorkoutNotFoundError,
 )
@@ -38,6 +40,7 @@ _ERROR_STATUSES: dict[type[Exception], int] = {
     ImportNotFoundError: 404,
     ProgramNotFoundError: 404,
     WorkoutNotFoundError: 404,
+    LimitNotFoundError: 404,
     IncompleteMappingError: 422,
     InvalidImportFileError: 422,
 }
@@ -72,6 +75,7 @@ def create_app() -> FastAPI:
     app.include_router(workouts.router, prefix="/api")
     app.include_router(today.router, prefix="/api")
     app.include_router(preferences.router, prefix="/api")
+    app.include_router(limits.router, prefix="/api")
 
     @app.get("/api/health", include_in_schema=False)
     async def health() -> dict[str, str]:

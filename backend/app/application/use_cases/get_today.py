@@ -9,16 +9,19 @@ from app.application.services.workout_view import RestRules, map_settings_to_add
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
 from app.domain.entities.exercise import ExerciseEntity, Muscle
+from app.domain.entities.limit import LimitEntity
 from app.domain.entities.plan import PlannedWorkoutEntity
-from app.domain.entities.preferences import UserSettingsEntity
+from app.domain.entities.preferences import CoachSettingsEntity, UserSettingsEntity
 from app.domain.entities.program import DayEntity, ProgramEntity, Schedule
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
+from app.domain.interfaces.limit_repository import ILimitRepository
 from app.domain.interfaces.plan_repository import IPlanRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
+from app.domain.services.areas import break_reason_for, note_for, pain_of
 from app.domain.services.duration import personal_factor
 from app.domain.services.journal import (
     felt_easier_last,
@@ -46,6 +49,8 @@ class TodayExercise:
     suggestion: ExerciseSuggestion
     record_close: bool  # the suggested weight has never been lifted
     plateau: bool
+    pain: LimitEntity | None
+    caution_note: str | None
 
 
 @dataclass(frozen=True)
@@ -89,6 +94,8 @@ class Today:
     # A program tied to weekdays has nothing planned for today.
     rest_day: bool
     upcoming: dict[int, PlannedWorkoutEntity]  # by day ID, the next date of each day
+    limit_questions: list[LimitEntity]  # time to ask how it is now
+    whats_new: bool
 
 
 class GetToday:
@@ -104,7 +111,9 @@ class GetToday:
         rest_rules: RestRules,
         plan: IPlanRepository,
         config: EngineConfig,
+        limits: ILimitRepository,
     ) -> None:
+        self._limits = limits
         self._log = log
         self._programs = programs
         self._exercises = exercises
@@ -130,6 +139,8 @@ class GetToday:
         exercises = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         settings = await self._preferences.get_settings(user_id)
         profile = await self._preferences.get_profile(user_id)
+        coach = await self._preferences.get_coach(user_id)
+        limits = await self._limits.list_active(user_id)
         program = None
         for summary in await self._programs.list_summaries(user_id):
             if summary.is_active:
@@ -157,7 +168,16 @@ class GetToday:
             chosen = chosen or next_day(program, workouts, today, changes)
             if chosen is not None:
                 day = await self._day(
-                    user_id, program, chosen, done, exercises, settings, today, break_reason
+                    user_id,
+                    program,
+                    chosen,
+                    done,
+                    exercises,
+                    settings,
+                    today,
+                    break_reason,
+                    coach,
+                    limits,
                 )
                 day = replace(day, usual_minutes=profile.minutes)
                 factor = personal_factor(
@@ -181,6 +201,9 @@ class GetToday:
             missed=missed,
             rest_day=rest_day,
             upcoming=upcoming,
+            limit_questions=[limit for limit in limits if limit.ask_on <= today],
+            # Only for someone who knew the app before.
+            whats_new=bool(done) and not coach.seen_whats_new,
         )
 
     def _rest_seconds(self, settings: UserSettingsEntity) -> Callable[[int | None, bool], int]:
@@ -222,6 +245,8 @@ class GetToday:
         settings: UserSettingsEntity,
         today: date,
         break_reason: BreakReason | None,
+        coach: CoachSettingsEntity,
+        limits: list[LimitEntity],
     ) -> TodayDay:
         rows = []
         # Only about being away: muscles can wait for weeks while the user keeps training.
@@ -240,6 +265,7 @@ class GetToday:
             own = await self._exercise_settings.get(user_id, exercise.id)
             done = performances(workouts, exercise.id)
             loaded = muscle_days(workouts, exercises, exercise.primary_muscles)
+            pain = pain_of(limits, exercise)
             suggestion = self._suggest_exercise.execute(
                 user_id,
                 exercise,
@@ -250,7 +276,8 @@ class GetToday:
                 target=Target(
                     plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression
                 ),
-                break_reason=break_reason or BreakReason.REST,
+                break_reason=break_reason_for(break_reason or BreakReason.REST, limits, exercise),
+                pain=pain is not None,
                 unwell_days=unwell_days(workouts),
                 weight_type=EngineWeightType((own and own.weight_type) or exercise.weight_type),
                 addons=map_settings_to_addons(settings),
@@ -268,12 +295,15 @@ class GetToday:
                     exercise=exercise,
                     suggestion=suggestion,
                     record_close=(
-                        weight is not None
+                        pain is None
+                        and weight is not None
                         and best is not None
                         and weight > best
                         and Flag.AFTER_BREAK not in suggestion.decision.flags
                     ),
-                    plateau=plateau,
+                    plateau=plateau and pain is None,
+                    pain=pain,
+                    caution_note=note_for(exercise, coach.cautions, limits),
                 )
             )
             chosen_rest = (own.rest_seconds if own else None) or plan.rest_seconds

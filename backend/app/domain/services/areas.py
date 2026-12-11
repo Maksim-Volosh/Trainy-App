@@ -1,0 +1,146 @@
+"""Which movements load which part of the body, and what follows from it.
+
+Nothing is forbidden: the table only orders replacements, shows a note and says
+which exercises a sore area is about.
+"""
+
+from collections.abc import Iterable
+
+from app.domain.entities.exercise import ExerciseEntity, MovementType
+from app.domain.entities.limit import LimitEntity
+from app.domain.entities.preferences import Area
+from app.engine.types import BreakReason
+
+_DIPS = {"dips-chest", "dips-triceps", "assisted-dips", "bench-dips"}
+_ROWS = {"barbell-row", "pendlay-row", "tbar-row"}
+
+
+def in_zone(area: Area, slug: str | None, movement: str, equipment: str) -> bool:
+    """Whether the movement is one the area asks to be careful with."""
+    match area:
+        case Area.SHOULDER:
+            return movement in ("vertical_press", "raise") or slug in _DIPS
+        case Area.ELBOW:
+            return movement in ("elbow_flexion", "elbow_extension")
+        case Area.KNEE:
+            return movement == "squat" or slug == "leg-extension"
+        case Area.BACK:
+            return (
+                movement == "hip_hinge"
+                or slug in _ROWS
+                or (movement == "squat" and equipment == "barbell")
+            )
+        case Area.OTHER:
+            return True
+
+
+def covers(area: Area, exercise: ExerciseEntity) -> bool:
+    return in_zone(area, exercise.slug, exercise.movement_type, exercise.equipment)
+
+
+def pain_of(limits: Iterable[LimitEntity], exercise: ExerciseEntity) -> LimitEntity | None:
+    """The oldest active limit that holds the exercise."""
+    return next(
+        (
+            limit
+            for limit in limits
+            if limit.exercise_id == exercise.id
+            or (limit.exercise_id is None and covers(limit.area, exercise))
+        ),
+        None,
+    )
+
+
+def break_reason_for(
+    reason: BreakReason, limits: Iterable[LimitEntity], exercise: ExerciseEntity
+) -> BreakReason:
+    """An injury with a named area concerns only the exercises of that area.
+
+    For the others the pause was plain rest: a sore shoulder says nothing about squats.
+    """
+    areas = [limit.area for limit in limits if limit.exercise_id is None]
+    if reason != BreakReason.INJURY or not areas:
+        return reason
+    return reason if any(covers(area, exercise) for area in areas) else BreakReason.REST
+
+
+def caution_note(slug: str | None, movement: str, equipment: str) -> str | None:
+    """The key of the note about the shoulder under an exercise."""
+    if slug == "upright-row":
+        return "upright_row"
+    if movement == MovementType.RAISE:
+        return "raise"
+    if movement == MovementType.VERTICAL_PRESS or slug in _DIPS:
+        return "overhead"
+    if movement == MovementType.HORIZONTAL_PRESS:
+        return "bench" if equipment in ("barbell", "smith") else "overhead"
+    return None
+
+
+def note_for(
+    exercise: ExerciseEntity, cautions: Iterable[Area], limits: Iterable[LimitEntity]
+) -> str | None:
+    watched = set(cautions) | {limit.area for limit in limits}
+    if Area.SHOULDER not in watched:
+        return None
+    return caution_note(exercise.slug, exercise.movement_type, exercise.equipment)
+
+
+def order_replacements(
+    current: ExerciseEntity,
+    candidates: list[ExerciseEntity],
+    done: set[int],
+    cautions: Iterable[Area],
+    limits: list[LimitEntity],
+    count: int,
+) -> list[ExerciseEntity]:
+    """Alike exercises, those that load a watched area less coming first.
+
+    `candidates` are the exercises sharing a muscle with the current one, as a primary
+    or a secondary. One the user marked as unpleasant is not offered at all.
+    """
+    marked = {limit.exercise_id for limit in limits}
+    own = [limit.area for limit in limits if limit.exercise_id == current.id]
+    areas = set(cautions) | {limit.area for limit in limits if limit.exercise_id is None}
+    areas |= set(own)
+    muscles = set(current.primary_muscles)
+    pool = [e for e in candidates if e.id not in marked]
+
+    def usual(e: ExerciseEntity) -> tuple[bool, bool, str]:
+        return e.id not in done, e.equipment != current.equipment, e.name
+
+    def loads(e: ExerciseEntity) -> bool:
+        return any(covers(area, e) for area in areas)
+
+    alike = sorted(
+        (
+            e
+            for e in pool
+            if e.movement_type == current.movement_type and muscles & set(e.primary_muscles)
+        ),
+        key=lambda e: (loads(e), *usual(e)),
+    )
+    sore = bool(own) or any(covers(area, current) for area in areas)
+    if not sore:
+        return alike[:count]
+
+    def spared(e: ExerciseEntity) -> tuple[bool, bool, bool, bool, str]:
+        # For a press overhead the closest thing is a press on an incline.
+        incline = current.movement_type == MovementType.VERTICAL_PRESS and (
+            e.slug or ""
+        ).startswith("incline")
+        return not incline, not e.is_compound, *usual(e)
+
+    first = sorted((e for e in pool if not loads(e)), key=spared)[:3]
+    machines = sorted(
+        (
+            e
+            for e in pool
+            if e not in first
+            and e.equipment in ("machine", "cable")
+            and muscles & set(e.primary_muscles)
+        ),
+        key=lambda e: (e.movement_type != current.movement_type, *usual(e)),
+    )[:1]
+    rest = [e for e in alike if e not in first and e not in machines]
+    return [*first, *machines, *rest][:count]

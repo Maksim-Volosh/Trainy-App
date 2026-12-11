@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from datetime import datetime
 
+from app.domain.entities.preferences import Area
 from app.domain.entities.workout import (
     NewWorkoutEntity,
     NewWorkoutExerciseEntity,
@@ -76,3 +77,10 @@ class IWorkoutLogRepository(ABC):
 
     @abstractmethod
     async def set_rest(self, workout_id: int, rest: RestEntity | None) -> None: ...
+
+    @abstractmethod
+    async def mark_pain(self, workout_exercise_id: int, area: Area) -> None: ...
+
+    @abstractmethod
+    async def set_planned_sets(self, workout_exercise_id: int, sets: int) -> None:
+        """How many working sets this workout aims at; the program is not touched."""

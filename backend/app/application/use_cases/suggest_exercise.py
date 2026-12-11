@@ -105,6 +105,7 @@ class SuggestExercise:
         personal_break: PersonalBreak | None = None,
         felt_easier_last: bool = False,
         readiness_low: bool = False,
+        pain: bool = False,
     ) -> ExerciseSuggestion:
         sessions = map_history_to_sessions(history)
         facts = Facts(
@@ -120,6 +121,7 @@ class SuggestExercise:
             personal_break=personal_break,
             felt_easier_last=felt_easier_last,
             readiness_low=readiness_low,
+            pain=pain,
         )
         made = suggest(facts, self._config)
         if made.weight is None:

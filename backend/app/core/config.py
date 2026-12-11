@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     # A "rest is over" message disappears on its own after this long.
     rest_message_ttl_seconds: int = 600
     # A workout with no new sets for this long is finished by itself.
+    # "It hurts": when to ask how it is now.
+    pain_ask_days: int = 14
     auto_finish_hours: int = 4
     search_similarity_threshold: float = 0.4
 

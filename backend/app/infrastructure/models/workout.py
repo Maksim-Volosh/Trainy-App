@@ -89,6 +89,7 @@ class WorkoutExerciseModel(Base):
         ForeignKey("exercises.id", deferrable=True, initially="DEFERRED")
     )
     replace_reason: Mapped[str | None] = mapped_column(String(16))
+    pain_area: Mapped[str | None] = mapped_column(String(16))
 
 
 class SetModel(Base):

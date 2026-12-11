@@ -12,6 +12,7 @@ from app.api.schemas.exercise import (
     map_reason_to_data,
     map_suggestion_to_data,
 )
+from app.api.schemas.limit import CautionNote, PainData, map_to_pain
 from app.application.services.workout_view import ExerciseView, WorkoutView
 from app.domain.entities.exercise import Equipment, ExerciseEntity, WeightType
 from app.domain.entities.workout import (
@@ -131,6 +132,10 @@ class WorkoutExerciseData(BaseModel):
     sets: list[LoggedSetData]
     planned: list[PlannedSetData]
     adjustment: ReasonData | None
+    pain: PainData | None
+    pain_today: bool  # marked in this very workout
+    caution_note: CautionNote | None
+    lighter_weight: float | None
 
 
 class RemovedExerciseData(BaseModel):
@@ -232,6 +237,10 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
             for p in view.planned
         ],
         adjustment=None if view.adjustment is None else map_reason_to_data(view.adjustment),
+        pain=map_to_pain(view.pain),
+        pain_today=item.pain_area is not None,
+        caution_note=view.caution_note,
+        lighter_weight=None if view.lighter_weight is None else float(view.lighter_weight),
     )
 
 

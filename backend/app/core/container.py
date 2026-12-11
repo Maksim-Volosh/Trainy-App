@@ -19,6 +19,7 @@ from app.application.use_cases.get_exercise import GetExercise
 from app.application.use_cases.get_today import GetToday
 from app.application.use_cases.list_history import ListHistory
 from app.application.use_cases.log_sets import LogSets
+from app.application.use_cases.manage_limits import ManageLimits
 from app.application.use_cases.manage_plan import ManagePlan
 from app.application.use_cases.manage_preferences import ManagePreferences
 from app.application.use_cases.manage_programs import ManagePrograms
@@ -43,6 +44,7 @@ from app.infrastructure.repositories.exercise_settings_repository import (
     ExerciseSettingsRepository,
 )
 from app.infrastructure.repositories.import_repository import ImportRepository
+from app.infrastructure.repositories.limit_repository import LimitRepository
 from app.infrastructure.repositories.plan_repository import PlanRepository
 from app.infrastructure.repositories.preferences_repository import PreferencesRepository
 from app.infrastructure.repositories.program_repository import ProgramRepository
@@ -144,6 +146,7 @@ class RequestContainer:
             self.suggest_exercise(),
             self.rest_rules(),
             self._settings.engine,
+            LimitRepository(self._session),
         )
 
     def workout_planner(self) -> WorkoutPlanner:
@@ -183,6 +186,16 @@ class RequestContainer:
             self.get_today(),
         )
 
+    def manage_limits(self) -> ManageLimits:
+        return ManageLimits(
+            LimitRepository(self._session),
+            WorkoutLogRepository(self._session),
+            WorkoutRepository(self._session),
+            self._exercises(),
+            UnitOfWork(self._session),
+            self._settings.pain_ask_days,
+        )
+
     def change_workout(self) -> ChangeWorkout:
         return ChangeWorkout(
             WorkoutLogRepository(self._session),
@@ -191,6 +204,8 @@ class RequestContainer:
             RestMessageRepository(self._session),
             self.workout_planner(),
             UnitOfWork(self._session),
+            LimitRepository(self._session),
+            PreferencesRepository(self._session),
         )
 
     def log_sets(self) -> LogSets:
@@ -237,6 +252,7 @@ class RequestContainer:
             self.rest_rules(),
             PlanRepository(self._session),
             self._settings.engine,
+            LimitRepository(self._session),
         )
 
     def manage_plan(self) -> ManagePlan:

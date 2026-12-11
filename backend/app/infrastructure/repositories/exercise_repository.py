@@ -25,6 +25,7 @@ _MIN_FUZZY_LENGTH = 4
 
 def map_model_to_entity(model: ExerciseModel) -> ExerciseEntity:
     return ExerciseEntity(
+        slug=model.slug,
         id=model.id,
         owner_id=model.owner_id,
         name=model.name_ru,
