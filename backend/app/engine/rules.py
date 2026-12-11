@@ -47,6 +47,18 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
         )
     high = facts.target.reps_high
     if all(s.reps >= high for s in sets):
+        # Every set at the top and none weaker than the one before: room for two steps,
+        # unless that is more than a small share of the weight.
+        steady = len(sets) > 1 and all(b.reps >= a.reps for a, b in pairwise(sets))
+        double = facts.step * 2
+        if steady and double <= abs(draft.weight) * config.steady_cap:
+            return draft.explain(
+                Rule.DOUBLE_PROGRESSION,
+                Code.TOP_STEADY,
+                draft.weight + double,
+                top=high,
+                step=double,
+            )
         return draft.explain(
             Rule.DOUBLE_PROGRESSION,
             Code.TOP_REACHED,

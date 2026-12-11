@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "9"
+ENGINE_VERSION = "10"
 
 
 @dataclass(frozen=True)
@@ -50,6 +50,9 @@ class EngineConfig:
     # repetitions left, and never add more than this share at once.
     bold_reserve: int = 2
     bold_cap: Decimal = Decimal("0.10")
+    # Every set at the top of the range with no drop: two steps at once, if they add no
+    # more than this share of the weight.
+    steady_cap: Decimal = Decimal("0.10")
     # A step heavier than this share of the weight is a jump: repetitions grow first,
     # up to this many above the range.
     big_step: Decimal = Decimal("0.10")
@@ -63,5 +66,7 @@ class EngineConfig:
     # estimated maximum grown by less than this share.
     plateau_workouts: int = 5
     plateau_growth: Decimal = Decimal("0.02")
+    # Blue records count from the first workout after a pause of the muscles this long.
+    record_break_days: int = 14
     # The progress status starts again only after a break this long.
     status_break_days: int = 21

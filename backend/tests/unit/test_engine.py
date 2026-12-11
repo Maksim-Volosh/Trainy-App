@@ -79,6 +79,26 @@ def test_top_reached_adds_a_step() -> None:
     assert codes(suggestion) == [Code.TOP_REACHED]
 
 
+def test_steady_sets_at_the_top_add_two_steps() -> None:
+    suggestion = run(session(3, work("60", 12), work("60", 12), work("60", 12)))
+
+    assert suggestion.weight == Decimal("65")
+    assert codes(suggestion) == [Code.TOP_STEADY]
+
+
+def test_two_steps_never_add_more_than_a_tenth() -> None:
+    # 40 kg: two steps would be 12.5 %, one is taken.
+    suggestion = run(session(3, work("40", 12), work("40", 12), work("40", 12)))
+
+    assert codes(suggestion) == [Code.TOP_REACHED]
+
+
+def test_a_drop_between_sets_adds_one_step() -> None:
+    suggestion = run(session(3, work("60", 14), work("60", 13), work("60", 12)))
+
+    assert (suggestion.weight, codes(suggestion)) == (Decimal("62.5"), [Code.TOP_REACHED])
+
+
 def test_otherwise_adds_repetitions() -> None:
     suggestion = run(session(3, work("20", 12), work("20", 11), work("20", 10)))
 
@@ -187,7 +207,8 @@ def test_sixteen_days_of_vacation() -> None:
     ],
 )
 def test_break_table(days: int, reason: BreakReason, weight: str) -> None:
-    suggestion = run(session(days, *[work("100", 12)] * 3), reason=reason)
+    # The last set dropped a little: one step, as the table expects.
+    suggestion = run(session(days, work("100", 13), *[work("100", 12)] * 2), reason=reason)
 
     assert suggestion.weight == Decimal(weight)
 
@@ -340,7 +361,7 @@ def test_every_workout_adds_once_all_sets_are_done() -> None:
 def test_a_short_pause_after_sickness_does_not_add_weight(
     days_ago: int, reason: BreakReason, weight: str, code: Code
 ) -> None:
-    suggestion = run(session(days_ago, *[work("50", 12)] * 3), reason=reason)
+    suggestion = run(session(days_ago, work("50", 13), *[work("50", 12)] * 2), reason=reason)
 
     assert suggestion.weight == Decimal(weight)
     assert codes(suggestion)[-1] == code
@@ -358,7 +379,8 @@ def options(suggestion: Suggestion) -> list[tuple[Choice, Decimal]]:
 
 
 def test_an_easy_workout_also_offers_a_bold_jump() -> None:
-    suggestion = run(session(3, *[work("60", 12, reserve=4)] * 3))
+    # The last sets dropped a little, so the usual answer is one step.
+    suggestion = run(session(3, work("60", 13, reserve=4), *[work("60", 12, reserve=4)] * 2))
 
     assert suggestion.weight == Decimal("62.5")
     # 60 x (12 + 4) estimates 92; 10 repetitions with 2 left is 65.7, the cap is 66.
@@ -415,7 +437,7 @@ def after_pause(
     reason: BreakReason = BreakReason.REST,
 ) -> Suggestion:
     """Every set done `exercise_days` ago; `chest_days` ago other exercises loaded the muscles."""
-    last = session(exercise_days, *[work("60", 12)] * 3)
+    last = session(exercise_days, work("60", 13), *[work("60", 12)] * 2)
     days = sorted(TODAY - timedelta(days=ago) for ago in (exercise_days, *chest_days))
     return suggest(Facts((last,), STRAIGHT, STEP, TODAY, reason, muscle_days=tuple(days)), CONFIG)
 

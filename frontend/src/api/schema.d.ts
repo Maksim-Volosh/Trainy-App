@@ -623,6 +623,7 @@ export interface components {
     Code:
       | 'first_time'
       | 'top_reached'
+      | 'top_steady'
       | 'add_reps'
       | 'all_done'
       | 'limit_reached'

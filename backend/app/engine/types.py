@@ -42,6 +42,7 @@ class Code(StrEnum):
 
     FIRST_TIME = "first_time"
     TOP_REACHED = "top_reached"
+    TOP_STEADY = "top_steady"
     ADD_REPS = "add_reps"
     ALL_DONE = "all_done"
     LIMIT_REACHED = "limit_reached"
