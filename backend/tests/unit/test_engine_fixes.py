@@ -494,7 +494,7 @@ def test_growth_is_shown_at_the_same_weight() -> None:
 
 def test_sets_below_the_range_are_no_growth_when_the_ones_within_did_not_improve() -> None:
     plain = sets("20", 10, 10)
-    history = weekly(plain, plain, plain, plain, pairs(("20", 10), ("25", 7)))
+    history = weekly(plain, plain, plain, plain, pairs(("20", 10), ("25", 5)))
 
     assert shown(history)[0] == Status.PLATEAU
 
@@ -526,3 +526,28 @@ def test_holding_below_the_range_still_compares_the_same_weight() -> None:
     history = weekly(pairs(("20", 3), ("17.5", 7)), sets("17.5", 6, 6))
 
     assert shown(history) == (Status.HOLDING, "17.5x7", "17.5x6,6")
+
+
+def test_a_clearly_heavier_weight_in_the_heavy_range_is_growth() -> None:
+    history = tuple(
+        Session(TODAY - timedelta(days=ago), pairs(*done), imported=True)
+        for ago, done in (
+            (24, (("30", 14), ("40", 10), ("60", 8), ("60", 6))),
+            (14, (("30", 14), ("40", 12), ("60", 12))),
+            (9, (("40", 12), ("50", 12), ("65", 8), ("65", 5))),
+            (3, (("40", 14), ("50", 12), ("60", 10), ("65", 7))),
+            (0, (("40", 12), ("50", 12), ("70", 7), ("60", 8), ("60", 9))),
+        )
+    )
+
+    assert shown(history) == (Status.GROWING, "65x8", "70x7")
+
+
+@pytest.mark.parametrize("heavier", [("25", 5), ("22.5", 6)])
+def test_a_heavier_weight_needs_the_heavy_range_and_no_lower_estimate(
+    heavier: tuple[str, int],
+) -> None:
+    plain = sets("20", 12, 12)
+    history = weekly(plain, plain, plain, pairs(("20", 12), heavier))
+
+    assert shown(history)[0] == Status.HOLDING

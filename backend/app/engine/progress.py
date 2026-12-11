@@ -127,6 +127,32 @@ def _pools(
     return _all_sets(earlier), _all_sets(later)
 
 
+def _heavier(
+    earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
+) -> Comparison | None:
+    """A clearly heavier weight within the heavy range that is no weaker by the estimate.
+
+    Such a set is growth even when it is short of the usual range of the workout.
+    """
+    old, new = (
+        [(f, day) for f, day in _all_sets(side) if f.weight > 0 and f.reps >= config.heavy_reps[0]]
+        for side in (earlier, later)
+    )
+    best = _best_estimate(old, config)
+    if best is None:
+        return None
+    top, reps, day = max((f.weight, f.reps, day) for f, day in old)
+    heavier = [
+        (f, when)
+        for f, when in new
+        if f.weight >= top * (1 + config.plateau_growth)
+        and (estimate_max(f, config) or Decimal(0)) >= best
+    ]
+    if not heavier:
+        return None
+    return Evidence(day, top, (reps,)), _best_set(heavier, config)
+
+
 def _growth(
     earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
 ) -> Comparison | None:
@@ -157,7 +183,7 @@ def _growth(
 
         if heaviest(later) > heaviest(earlier):
             return _best_set(_all_sets(earlier), config), _best_set(_all_sets(later), config)
-    return None
+    return _heavier(earlier, later, config)
 
 
 def _unchanged(
