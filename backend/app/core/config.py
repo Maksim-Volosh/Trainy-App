@@ -35,8 +35,6 @@ class Settings(BaseSettings):
     auto_finish_hours: int = 4
     search_similarity_threshold: float = 0.4
 
-    exercise_history_limit: int = 5
-
     engine: EngineConfig = EngineConfig()
 
     postgres_host: str = "localhost"

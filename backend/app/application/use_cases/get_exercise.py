@@ -65,7 +65,6 @@ class GetExercise:
         suggest_exercise: SuggestExercise,
         preferences: IPreferencesRepository,
         log: IWorkoutLogRepository,
-        history_limit: int,
         config: EngineConfig,
         planner: WorkoutPlanner,
     ) -> None:
@@ -77,7 +76,6 @@ class GetExercise:
         self._settings = settings
         self._workouts = workouts
         self._suggest_exercise = suggest_exercise
-        self._history_limit = history_limit
 
     async def execute(self, user_id: int, exercise_id: int, today: date) -> ExerciseCard:
         exercise = await self._exercises.get_visible(exercise_id, user_id)
@@ -138,7 +136,7 @@ class GetExercise:
         return ExerciseCard(
             exercise,
             settings,
-            history[: self._history_limit],
+            history,
             suggestion,
             progress=progress,
             trend=judge_trend(
@@ -155,7 +153,5 @@ class GetExercise:
                 key=lambda b: b.estimate or 0,
                 default=None,
             ),
-            records=[
-                [marks.get(s.id) for s in p.sets] for p in reversed(done[-self._history_limit :])
-            ],
+            records=[[marks.get(s.id) for s in p.sets] for p in reversed(done)],
         )

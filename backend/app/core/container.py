@@ -118,7 +118,6 @@ class RequestContainer:
             self.suggest_exercise(),
             PreferencesRepository(self._session),
             WorkoutLogRepository(self._session),
-            self._settings.exercise_history_limit,
             self._settings.engine,
             self.workout_planner(),
         )
