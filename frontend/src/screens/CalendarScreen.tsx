@@ -55,9 +55,14 @@ function WorkoutRow({ item, onOpen }: { item: HistoryItem; onOpen: (id: number) 
   );
 }
 
+/** Past workouts under the calendar come this many at a time. */
+const PAGE = 10;
+
 export function CalendarScreen(props: { version: number; onOpen: (id: number) => void }) {
   const { version, onOpen } = props;
-  const [selected, setSelected] = useState(today);
+  // A chosen day shows only itself; without one the past workouts are listed.
+  const [selected, setSelected] = useState<string | null>(null);
+  const [shown, setShown] = useState(PAGE);
   // The first day of the month on screen.
   const [month, setMonth] = useState(() => `${today().slice(0, 7)}-01`);
   const [changed, setChanged] = useState(0);
@@ -92,6 +97,7 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
     setMonth(toDay(new Date(first.getFullYear(), first.getMonth() + months, 1)));
   const onSelected = done.filter((item) => item.performed_on === selected);
   const plannedSelected = planned.filter((item) => item.on === selected);
+  const past = [...done].sort((a, b) => b.performed_on.localeCompare(a.performed_on));
 
   return (
     <>
@@ -144,7 +150,7 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
                 ...(isPlanned ? [t('calendar.planned')] : []),
               ].join(', ')}
               aria-pressed={day === selected}
-              onClick={() => setSelected(day)}
+              onClick={() => setSelected(day === selected ? null : day)}
             >
               {index + 1}
             </button>
@@ -153,24 +159,48 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
       </div>
       <p className="hint">{t('calendar.legend')}</p>
 
-      <h2>{formatDate(selected)}</h2>
-      {plannedSelected.map((item) => (
-        <section className="card" key={`${item.day_id}-${item.original_date}`}>
-          <p>
-            <strong>{item.day_name}</strong> · {t('calendar.planned')}
-          </p>
-          <PlanActions planned={item} onChanged={() => setChanged((value) => value + 1)} />
-        </section>
-      ))}
-      <ul className="list stack">
-        {onSelected.map((item) => (
-          <li key={item.id}>
-            <WorkoutRow item={item} onOpen={onOpen} />
-          </li>
-        ))}
-      </ul>
-      {!onSelected.length && !plannedSelected.length && (
-        <p className="hint">{t(done.length ? 'calendar.nothing' : 'history.empty')}</p>
+      {selected === null ? (
+        <>
+          <h2>{t('calendar.past')}</h2>
+          <ul className="list stack">
+            {past.slice(0, shown).map((item) => (
+              <li key={item.id}>
+                <WorkoutRow item={item} onOpen={onOpen} />
+              </li>
+            ))}
+          </ul>
+          {past.length > shown && (
+            <button type="button" className="secondary" onClick={() => setShown(shown + PAGE)}>
+              {t('calendar.more')}
+            </button>
+          )}
+          {!past.length && <p className="hint">{t('history.empty')}</p>}
+        </>
+      ) : (
+        <>
+          <h2>{formatDate(selected)}</h2>
+          {plannedSelected.map((item) => (
+            <section className="card" key={`${item.day_id}-${item.original_date}`}>
+              <p>
+                <strong>{item.day_name}</strong> · {t('calendar.planned')}
+              </p>
+              <PlanActions planned={item} onChanged={() => setChanged((value) => value + 1)} />
+            </section>
+          ))}
+          <ul className="list stack">
+            {onSelected.map((item) => (
+              <li key={item.id}>
+                <WorkoutRow item={item} onOpen={onOpen} />
+              </li>
+            ))}
+          </ul>
+          {!onSelected.length && !plannedSelected.length && (
+            <p className="hint">{t('calendar.nothing')}</p>
+          )}
+          <button type="button" className="link" onClick={() => setSelected(null)}>
+            {t('calendar.all')}
+          </button>
+        </>
       )}
     </>
   );

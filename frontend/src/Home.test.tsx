@@ -207,6 +207,10 @@ test('shows the chosen day of the calendar and skips a planned workout', async (
   });
   render(<Home user={{ first_name: 'Макс' }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Календарь' }));
+  // Without a chosen day the past workouts are listed; today is chosen by a tap.
+  expect(await screen.findByText('Прошлые тренировки')).toBeTruthy();
+  await vi.waitFor(() => expect(document.querySelector('.date.planned')).not.toBeNull());
+  fireEvent.click(document.querySelector<HTMLElement>('.date.now')!);
 
   fireEvent.click(await screen.findByText('Пропустить'));
 
