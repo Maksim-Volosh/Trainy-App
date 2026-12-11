@@ -20,6 +20,7 @@ from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.journal import (
+    felt_easier_last,
     map_performance_to_history,
     muscle_days,
     performances,
@@ -202,6 +203,7 @@ class GetToday:
                 weight_type=EngineWeightType((own and own.weight_type) or exercise.weight_type),
                 addons=map_settings_to_addons(settings),
                 personal_break=past,
+                felt_easier_last=felt_easier_last(workouts, exercise.id),
             )
             weight = suggestion.decision.weight
             best = max((s.values.weight for p in done for s in p.sets), default=None)

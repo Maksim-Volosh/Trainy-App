@@ -68,6 +68,8 @@ class SuggestExercise:
                     "muscle_days": facts.muscle_days[-30:],
                     "unwell_days": facts.unwell_days[-8:],
                     "weight_type": facts.weight_type,
+                    "felt_easier_last": facts.felt_easier_last,
+                    "readiness_low": facts.readiness_low,
                     "personal_break": (
                         None if facts.personal_break is None else asdict(facts.personal_break)
                     ),
@@ -101,6 +103,8 @@ class SuggestExercise:
         break_reason: BreakReason = BreakReason.REST,
         addons: Addons | None = None,
         personal_break: PersonalBreak | None = None,
+        felt_easier_last: bool = False,
+        readiness_low: bool = False,
     ) -> ExerciseSuggestion:
         sessions = map_history_to_sessions(history)
         facts = Facts(
@@ -114,6 +118,8 @@ class SuggestExercise:
             unwell_days=tuple(unwell_days),
             weight_type=WeightType(weight_type),
             personal_break=personal_break,
+            felt_easier_last=felt_easier_last,
+            readiness_low=readiness_low,
         )
         made = suggest(facts, self._config)
         if made.weight is None:

@@ -6,6 +6,7 @@ from datetime import date
 from app.domain.entities.exercise import ExerciseEntity, Muscle
 from app.domain.entities.program import DayExerciseEntity
 from app.domain.entities.workout import (
+    FeltEasier,
     HistoryEntry,
     LoggedSetEntity,
     SetEntity,
@@ -69,6 +70,15 @@ def performances(workouts: list[WorkoutEntity], exercise_id: int) -> list[Perfor
             imported = workout.source == WorkoutSource.IMPORT
             result.append(Performance(workout.id, workout.performed_on, sets, imported))
     return result
+
+
+def felt_easier_last(workouts: list[WorkoutEntity], exercise_id: int) -> bool:
+    """The user's answer after the latest workout with the exercise; workouts are oldest first."""
+    done = performances(workouts, exercise_id)
+    if not done:
+        return False
+    answers = {w.id: w.felt_easier for w in workouts}
+    return answers[done[-1].workout_id] == FeltEasier.YES
 
 
 def latest_plan(

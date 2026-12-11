@@ -74,6 +74,7 @@ class Code(StrEnum):
     TOOK_WEIGHT = "took_weight"
     PAIN_HOLD = "pain_hold"
     READINESS_HOLD = "readiness_hold"
+    BOLD_BY_ANSWER = "bold_by_answer"
     AT_FLOOR = "at_floor"
     NO_HELP = "no_help"
     REST_MORE = "rest_more"
@@ -150,6 +151,8 @@ class Facts:
     pain: bool = False
     # The user said they do not feel up to much today.
     readiness_low: bool = False
+    # The user said the last workout with this exercise was easier than usual.
+    felt_easier_last: bool = False
     personal_break: PersonalBreak | None = None
 
 
@@ -171,6 +174,7 @@ class Choice(StrEnum):
     BOLD = "bold"  # a bigger jump than one step
     WEIGHT = "weight"  # add the step now instead of more repetitions
     STRENGTH = "strength"  # what a set far heavier than usual says the user can do
+    CAREFUL = "careful"  # one step, where the bold jump became the suggestion
 
 
 @dataclass(frozen=True)

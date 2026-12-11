@@ -139,8 +139,14 @@ def _choose(
     if not clearly_easy or last_weight <= 0:
         return draft, target.reps_high, ()
     bold = bold_weight(sets, _middle(target), config.bold_reserve, config.bold_cap, facts.step)
-    options = (Option(Choice.BOLD, bold),) if bold > draft.weight else ()
-    return draft, target.reps_high, options
+    if bold <= draft.weight:
+        return draft, target.reps_high, ()
+    # The user's own word makes the bolder jump the suggestion; the usual one stays on offer.
+    if facts.felt_easier_last:
+        careful = Option(Choice.CAREFUL, draft.weight)
+        draft = draft.explain(Rule.DOUBLE_PROGRESSION, Code.BOLD_BY_ANSWER, bold)
+        return draft, target.reps_high, (careful,)
+    return draft, target.reps_high, (Option(Choice.BOLD, bold),)
 
 
 @dataclass(frozen=True)

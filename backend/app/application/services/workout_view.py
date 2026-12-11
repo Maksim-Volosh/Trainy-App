@@ -21,6 +21,7 @@ from app.domain.interfaces.exercise_settings_repository import IExerciseSettings
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.domain.services.journal import (
+    felt_easier_last,
     map_performance_to_history,
     map_performance_to_session,
     map_set_to_fact,
@@ -122,6 +123,9 @@ class WorkoutViewBuilder:
         index = next(i for i, w in enumerate(all_workouts) if w.id == workout.id)
         before = all_workouts[:index]
         past = personal_break(before, exercises, self._config)
+        coach = await self._preferences.get_coach(user_id)
+        # "So-so" or worse on the scale of five.
+        readiness_low = coach.readiness and workout.feeling in (1, 2)
         views = []
         easier = False
         for position, item in enumerate(workout.exercises):
@@ -134,7 +138,17 @@ class WorkoutViewBuilder:
                 for o in earlier
             )
             view = await self._view(
-                user_id, workout, item, exercise, own, settings, before, exercises, warm, past
+                user_id,
+                workout,
+                item,
+                exercise,
+                own,
+                settings,
+                before,
+                exercises,
+                warm,
+                past,
+                readiness_low,
             )
             # What was left of a replaced exercise is done by its replacement now.
             if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
@@ -159,6 +173,7 @@ class WorkoutViewBuilder:
         exercises: dict[int, ExerciseEntity],
         warm: bool,
         past: PersonalBreak | None,
+        readiness_low: bool,
     ) -> ExerciseView:
         step = (own and own.step) or exercise.step
         done_before = performances(before, exercise.id)
@@ -188,6 +203,8 @@ class WorkoutViewBuilder:
                 break_reason=workout.break_reason or BreakReason.REST,
                 addons=map_settings_to_addons(settings),
                 personal_break=past,
+                felt_easier_last=felt_easier_last(before, exercise.id),
+                readiness_low=readiness_low,
                 unwell_days=unwell_days(before),
                 weight_type=EngineWeightType(weight_type),
             )

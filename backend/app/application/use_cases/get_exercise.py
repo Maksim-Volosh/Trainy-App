@@ -14,6 +14,7 @@ from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
 from app.domain.services.journal import (
+    felt_easier_last,
     map_performance_to_session,
     map_set_to_fact,
     muscle_days,
@@ -98,6 +99,7 @@ class GetExercise:
             target=Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression),
             addons=map_settings_to_addons(preferences),
             personal_break=personal_break(finished, visible, self._config),
+            felt_easier_last=felt_easier_last(finished, exercise.id),
             unwell_days=unwell_days(workouts),
             weight_type=EngineWeightType(
                 (settings and settings.weight_type) or exercise.weight_type

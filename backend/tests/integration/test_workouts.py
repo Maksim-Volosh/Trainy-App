@@ -440,3 +440,29 @@ async def test_a_sharp_drop_asks_for_a_longer_rest(
     longer = (await client.post(url, headers=auth)).json()
     assert longer["exercises"][0]["rest_seconds"] == item["rest_seconds"] + 60
     assert longer["rest"]["seconds"] == body["rest"]["seconds"] + 60
+
+
+async def test_the_answers_of_the_user_change_the_next_suggestion(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout, sets_url = await start_with_exercise(client, auth)
+    for reps in (18, 17, 16):
+        await client.post(sets_url, json=new_set(60, reps), headers=auth)
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+    details = {"feeling": None, "felt_easier": "yes", "note": None, "break_reason": None}
+    await client.put(f"/api/workouts/{workout['id']}", json=details, headers=auth)
+
+    workout, _ = await start_with_exercise(client, auth)
+    assert workout["exercises"][0]["suggestion"]["main"] == "bold_by_answer"
+
+    url = f"/api/workouts/{workout['id']}"
+    tired = {**details, "feeling": 2, "felt_easier": None}
+    held = (await client.put(url, json=tired, headers=auth)).json()
+    assert held["exercises"][0]["suggestion"]["main"] == "readiness_hold"
+    assert held["exercises"][0]["suggestion"]["weight"] == 60
+
+    coach = (await client.get("/api/coach-settings", headers=auth)).json()
+    await client.put("/api/coach-settings", json={**coach, "readiness": False}, headers=auth)
+    free = (await client.get(url, headers=auth)).json()
+    assert free["exercises"][0]["suggestion"]["weight"] > 60
