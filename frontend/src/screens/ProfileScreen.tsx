@@ -16,7 +16,7 @@ import {
   type SettingsData,
 } from '../api/client';
 import { LoadError, Skeleton } from '../components';
-import { parseNumber } from '../format';
+import { formatNumber, parseNumber } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { ProfileForm, type ProfileField } from './ProfileForm';
@@ -59,6 +59,8 @@ function Check(props: {
     </label>
   );
 }
+
+const PLATE_SIZES = [1.25, 2.5, 5];
 
 const RESERVE_MODES = [
   ['auto', 'profile.reserveAuto'],
@@ -107,6 +109,30 @@ function Training(props: {
         </select>
       </label>
       <p className="hint">{t('profile.reserveHint')}</p>
+      <label>
+        {t('profile.bar')}
+        <input
+          inputMode="decimal"
+          defaultValue={formatNumber(coach.bar_weight)}
+          onBlur={(event) => {
+            const bar = parseNumber(event.target.value);
+            if (bar !== null && bar >= 0 && bar <= 50) change({ bar_weight: bar });
+          }}
+        />
+      </label>
+      <label>
+        {t('profile.smallestPlate')}
+        <select
+          value={coach.smallest_plate}
+          onChange={(event) => change({ smallest_plate: Number(event.target.value) })}
+        >
+          {PLATE_SIZES.map((size) => (
+            <option key={size} value={size}>
+              {formatNumber(size)}
+            </option>
+          ))}
+        </select>
+      </label>
       <p>{t('cautions.title')}</p>
       <CautionChips selected={coach.cautions} onChange={(cautions) => change({ cautions })} />
       <p className="hint">{t('cautions.hint')}</p>

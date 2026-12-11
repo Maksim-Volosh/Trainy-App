@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 
 import type { SetType, WorkoutExercise } from '../api/client';
 import { Sheet } from '../components';
 import { formatNumber, parseNumber } from '../format';
 import { t } from '../i18n';
+import { GymContext, plateLine } from './plates';
 
 export interface Fields {
   type: SetType;
@@ -83,6 +84,12 @@ interface Props {
 /** The type of a set and the two big steppers; the button that records comes from the caller. */
 export function SetEntry({ number, fields, item, onChange }: Props) {
   const [choosing, setChoosing] = useState(false);
+  const gym = useContext(GymContext);
+  const weight = parseNumber(fields.weight);
+  const plates =
+    gym && weight !== null && item.equipment === 'barbell' && item.weight_type === 'total'
+      ? plateLine(weight, gym)
+      : null;
   return (
     <>
       <div className="entry-head">
@@ -118,6 +125,7 @@ export function SetEntry({ number, fields, item, onChange }: Props) {
           onChange={(reps) => onChange({ reps })}
         />
       </div>
+      {plates && <p className="hint">{plates}</p>}
       {choosing && (
         <Sheet title={t('workout.typeTitle')} onClose={() => setChoosing(false)}>
           {TYPES.map((type) => (

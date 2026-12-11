@@ -39,6 +39,7 @@ import { useLoad } from '../useLoad';
 import { ExerciseBlock, type ExerciseActions } from './ExerciseBlock';
 import { toDraft, toRequest } from './programDraft';
 import { clockOffset } from './rest';
+import { GymContext } from './plates';
 import { takeReplaceRequest } from './replaceRequest';
 import { RestBar } from './RestBar';
 import { moved, useDragOrder } from './useDragOrder';
@@ -384,8 +385,10 @@ export function WorkoutScreen(props: Props) {
     </button>
   );
 
+  const gym = coach ? { bar: coach.bar_weight, smallest: coach.smallest_plate } : null;
+
   return (
-    <>
+    <GymContext.Provider value={gym}>
       <header className="workout-head">
         <div>
           <h1>{workout.day_name ?? t('workout.title')}</h1>
@@ -584,6 +587,6 @@ export function WorkoutScreen(props: Props) {
           />
         </>
       )}
-    </>
+    </GymContext.Provider>
   );
 }
