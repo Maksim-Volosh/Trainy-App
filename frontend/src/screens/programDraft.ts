@@ -24,6 +24,7 @@ export interface ItemDraft extends TargetDraft {
   /** Without own settings the program's are used, and the fields here are ignored. */
   custom: boolean;
   priority: boolean | null; // kept when time is short; null decides by itself
+  superset: number | null; // the same number for the two of a pair
 }
 
 export interface DayDraft {
@@ -50,6 +51,20 @@ export const newKey = () => ++lastKey;
 export function repsFor(scheme: Scheme, config: ProgramDefaults) {
   const range = scheme === 'pyramid' ? config.heavy_reps : config.reps;
   return { reps_low: `${range.low}`, reps_high: `${range.high}` };
+}
+
+export const isPairedWithNext = (items: ItemDraft[], index: number) =>
+  items[index].superset !== null && items[index + 1]?.superset === items[index].superset;
+
+/** Pairs the exercise with the next one, or splits them; earlier pairs of both end. */
+export function pairWithNext(items: ItemDraft[], index: number, on: boolean): ItemDraft[] {
+  const two = [items[index], items[index + 1]];
+  const old = two.map((item) => item.superset).filter((group) => group !== null);
+  const group = on ? Math.max(0, ...items.map((item) => item.superset ?? 0)) + 1 : null;
+  return items.map((item) => {
+    if (two.includes(item)) return { ...item, superset: group };
+    return old.includes(item.superset!) ? { ...item, superset: null } : item;
+  });
 }
 
 export function emptyDraft(config: ProgramDefaults): Draft {
@@ -98,6 +113,7 @@ export function toDraft(program: Program): Draft {
         rest: item.rest_seconds === null ? '' : `${item.rest_seconds}`,
         custom: item.custom,
         priority: item.priority ?? null,
+        superset: item.superset_group ?? null,
       })),
     })),
   };
@@ -128,6 +144,7 @@ export function toRequest(draft: Draft): ProgramRequest {
         rest_seconds: item.rest.trim() === '' ? null : Number(item.rest),
         custom: item.custom,
         priority: item.priority,
+        superset_group: item.superset,
       })),
     })),
   };

@@ -13,7 +13,7 @@ import {
   type WorkoutExercise,
 } from '../api/client';
 import { Chips, Cup, Sheet } from '../components';
-import { formatNumber, formatWeight, parseNumber, today } from '../format';
+import { formatClock, formatNumber, formatWeight, parseNumber, today } from '../format';
 import { options, t } from '../i18n';
 import { confirm } from '../telegram';
 import { SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
@@ -24,6 +24,7 @@ import { moved, useDragOrder, type RowProps } from './useDragOrder';
 import { useSetQueue, type Edit } from './useSetQueue';
 
 const RESERVES = [0, 1, 2, 3, 4];
+const PAIR_RESTS = [90, 120, 150, 180];
 const STEPS = [0.5, 1, 1.25, 2, 2.5, 5, 10];
 
 const reserveLabel = (value: number) => (value === 4 ? '4+' : `${value}`);
@@ -48,6 +49,8 @@ export interface ExerciseActions {
   reportPain: (area: Area) => Promise<boolean>;
   /** No more sets of this exercise today. */
   stop: () => void;
+  /** Pair with the next exercise, or split the pair. */
+  superset: (withNext: boolean) => void;
   reload: () => void;
   open: () => void;
   history: () => void;
@@ -55,6 +58,12 @@ export interface ExerciseActions {
 
 interface Props {
   workoutId: number;
+  /** The other exercise of the superset. */
+  partner?: WorkoutExercise;
+  /** There is an exercise after this one to pair with. */
+  hasNext: boolean;
+  pairRest: number | null;
+  onPairRest: (seconds: number) => void;
   item: WorkoutExercise;
   active: boolean;
   /** Ask how many repetitions were left; the user may switch this off. */
@@ -394,7 +403,7 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
 }
 
 export function ExerciseBlock(props: Props) {
-  const { workoutId, item, active, actions } = props;
+  const { workoutId, item, active, actions, partner } = props;
   const [sheet, setSheet] = useState<'replace' | 'step' | 'pain' | null>(
     props.startReplacing ? 'replace' : null,
   );
@@ -548,9 +557,17 @@ export function ExerciseBlock(props: Props) {
     actions.removeExercise();
   };
 
+  const next = partner?.planned[0];
+  const nextWeight = next?.weight ?? partner?.suggestion?.weight ?? null;
+
   return (
     <section className="exercise" aria-label={item.name}>
       <header>
+        {item.superset && (
+          <small className="superset-mark">
+            {t('superset.mark', { number: `${item.superset.position}` })}
+          </small>
+        )}
         <h2>{item.name}</h2>
         {item.replaced_name && <small>{t('workout.replaced', { name: item.replaced_name })}</small>}
       </header>
@@ -637,6 +654,16 @@ export function ExerciseBlock(props: Props) {
         ))}
       </ul>
       {waiting.some((p) => p.failed) && <p className="error">{t('workout.notSent')}</p>}
+
+      {active && partner && next && (
+        <p className="hint">
+          {t('superset.next', {
+            name: partner.name,
+            weight: nextWeight === null ? '?' : formatWeight(nextWeight),
+            reps: `${next.reps}`,
+          })}
+        </p>
+      )}
 
       {active && shown.length > 0 && (
         <div className="offers" data-coach="offers">
@@ -730,6 +757,15 @@ export function ExerciseBlock(props: Props) {
           <button type="button" className="secondary" onClick={() => setSheet('pain')}>
             {t('workout.pain')}
           </button>
+          {(item.superset || props.hasNext) && (
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => actions.superset(!item.superset)}
+            >
+              {t(item.superset ? 'superset.split' : 'superset.pair')}
+            </button>
+          )}
           <button type="button" className="secondary" onClick={() => setSheet('step')}>
             {t('workout.step', { step: formatNumber(item.step) })}
           </button>
@@ -743,6 +779,19 @@ export function ExerciseBlock(props: Props) {
             {t('workout.removeExercise')}
           </button>
         </div>
+      )}
+      {active && item.superset && (
+        <>
+          {item.superset.heavy_warning && <p className="hint">{t('superset.heavy')}</p>}
+          <small>{t('superset.rest')}</small>
+          <Chips
+            name={t('superset.rest')}
+            values={PAIR_RESTS}
+            selected={props.pairRest}
+            label={formatClock}
+            onSelect={props.onPairRest}
+          />
+        </>
       )}
       {sheet === 'replace' && (
         <ReplacePanel

@@ -177,6 +177,11 @@ export const removeWorkoutExercise = (id: number, itemId: number) =>
 export const getReplacements = (id: number, itemId: number) =>
   request<Replacement[]>('GET', `/workouts/${id}/exercises/${itemId}/replacements`);
 
+export const setSuperset = (id: number, itemId: number, withNext: boolean) =>
+  request<Workout>('PATCH', `/workouts/${id}/exercises/${itemId}`, {
+    superset_with_next: withNext,
+  });
+
 export const replaceWorkoutExercise = (
   id: number,
   itemId: number,

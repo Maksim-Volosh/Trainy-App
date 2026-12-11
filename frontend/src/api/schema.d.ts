@@ -367,7 +367,8 @@ export interface paths {
     delete: operations['remove_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__delete'];
     options?: never;
     head?: never;
-    patch?: never;
+    /** Change Workout Exercise */
+    patch: operations['change_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__patch'];
     trace?: never;
   };
   '/api/workouts/{workout_id}/exercises/{workout_exercise_id}/replacements': {
@@ -772,6 +773,11 @@ export interface components {
       readiness: boolean;
       /** Seen Whats New */
       seen_whats_new: boolean;
+      /**
+       * Pair Rest Seconds
+       * @default 120
+       */
+      pair_rest_seconds: number;
       /** Bar Weight */
       bar_weight: number;
       /** Smallest Plate */
@@ -821,7 +827,7 @@ export interface components {
        * Kind
        * @enum {string}
        */
-      kind: 'warmup' | 'rest' | 'sets' | 'removed';
+      kind: 'warmup' | 'rest' | 'sets' | 'removed' | 'superset';
       /** Exercise Id */
       exercise_id: number | null;
       /** Name */
@@ -872,6 +878,8 @@ export interface components {
       custom: boolean;
       /** Priority */
       priority?: boolean | null;
+      /** Superset Group */
+      superset_group?: number | null;
     };
     /** DayExerciseResponse */
     DayExerciseResponse: {
@@ -895,6 +903,8 @@ export interface components {
       custom: boolean;
       /** Priority */
       priority?: boolean | null;
+      /** Superset Group */
+      superset_group?: number | null;
       /** Name */
       name: string;
     };
@@ -1703,6 +1713,20 @@ export interface components {
       would_be: number | null;
       limit: components['schemas']['Code'] | null;
     };
+    /** SupersetData */
+    SupersetData: {
+      /** Position */
+      position: number;
+      /** Partner Id */
+      partner_id: number;
+      /** Heavy Warning */
+      heavy_warning: boolean;
+    };
+    /** SupersetRequest */
+    SupersetRequest: {
+      /** Superset With Next */
+      superset_with_next: boolean;
+    };
     /** TargetData */
     TargetData: {
       scheme: components['schemas']['Scheme'];
@@ -1883,6 +1907,7 @@ export interface components {
       how_to: string[];
       /** How To Open */
       how_to_open: boolean;
+      superset: components['schemas']['SupersetData'] | null;
     };
     /** WorkoutResponse */
     WorkoutResponse: {
@@ -2938,6 +2963,44 @@ export interface operations {
       cookie?: never;
     };
     requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['WorkoutResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  change_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__patch: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        workout_id: number;
+        workout_exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SupersetRequest'];
+      };
+    };
     responses: {
       /** @description Successful Response */
       200: {

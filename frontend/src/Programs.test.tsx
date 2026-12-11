@@ -87,6 +87,7 @@ test('builds a day with an exercise and saves it twice without duplicating', asy
               progression: 'reps',
               custom: false,
               priority: null,
+              superset_group: null,
             },
           ],
         },

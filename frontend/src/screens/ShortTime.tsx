@@ -27,6 +27,7 @@ function changeLines(plan: NonNullable<TodayDay['plan']>): string[] {
     if (kind === 'sets')
       lines.push(t('short.sets', { name: name!, after: `${after}`, before: `${before}` }));
     if (kind === 'removed') lines.push(t('short.removed', { name: name! }));
+    if (kind === 'superset') lines.push(t('short.superset', { names: name! }));
   }
   return lines;
 }

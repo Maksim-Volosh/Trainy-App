@@ -1010,6 +1010,27 @@ button.pager-list {
   text-wrap: balance;
 }
 
+.superset-mark {
+  color: var(--info);
+}
+
+/* The two of a superset share one frame in the list of the workout. */
+.order li[data-pair] {
+  border: 1px solid var(--info);
+  border-radius: var(--r2);
+}
+
+.order li[data-pair='1'] {
+  border-bottom: 0;
+  border-radius: var(--r2) var(--r2) 0 0;
+}
+
+.order li[data-pair='1'] + li[data-pair='2'] {
+  margin-top: calc(-1 * var(--s2));
+  border-top: 0;
+  border-radius: 0 0 var(--r2) var(--r2);
+}
+
 .pinned {
   padding-left: var(--s2);
   border-left: 3px solid var(--accent);

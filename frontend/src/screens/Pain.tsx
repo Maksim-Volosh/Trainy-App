@@ -161,6 +161,7 @@ export function WhatsNew({ onDone }: { onDone: () => void }) {
         <li>{t('news.shortTime')}</li>
         <li>{t('news.pain')}</li>
         <li>{t('news.rest')}</li>
+        <li>{t('news.superset')}</li>
       </ul>
       <p>{t('news.cautions')}</p>
       <CautionChips selected={cautions ?? []} onChange={setCautions} />

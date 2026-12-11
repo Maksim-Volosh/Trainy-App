@@ -38,6 +38,7 @@ export const COACH = {
   first_weight_help: null,
   readiness: true,
   seen_whats_new: false,
+  pair_rest_seconds: 120,
   bar_weight: 20,
   smallest_plate: 1.25,
 };
@@ -87,6 +88,7 @@ export const WORKOUT: Workout = {
       probing: false,
       how_to: [],
       how_to_open: false,
+      superset: null,
     },
   ],
 };

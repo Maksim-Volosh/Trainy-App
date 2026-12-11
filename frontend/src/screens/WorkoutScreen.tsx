@@ -20,8 +20,10 @@ import {
   reorderWorkout,
   restMore,
   replaceWorkoutExercise,
+  saveCoachSettings,
   saveProgram,
   saveWorkoutDetails,
+  setSuperset,
   skipRest,
   updateSet,
   type ExerciseSummary,
@@ -115,7 +117,7 @@ export function WorkoutScreen(props: Props) {
   const touch = useRef<{ x: number; y: number }>(undefined);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const settings = useLoad(useCallback(() => getSettings(), []));
-  const coach = useLoad(useCallback(() => getCoachSettings(), [])).data;
+  const { data: coach, reload: reloadCoach } = useLoad(useCallback(() => getCoachSettings(), []));
   const profile = useLoad(useCallback(() => getProfile(), [])).data;
   const running = state !== undefined && state.workout.finished_at === null;
   useWakeLock(running && coach?.keep_awake === true);
@@ -207,9 +209,19 @@ export function WorkoutScreen(props: Props) {
         }),
     );
 
+  const partnerOf = (item: WorkoutExercise) =>
+    exercises.find((other) => other.id === item.superset?.partner_id);
+
   const actionsFor = (item: WorkoutExercise): ExerciseActions => ({
     log: async (values, nextIsDrop, key) => {
       if (settings.data?.vibration) haptic('tap');
+      // In a superset the other one is next; a warm-up or a drop set stays here.
+      const partner = partnerOf(item);
+      const turn = values.type === 'work' || values.type === 'failure';
+      if (turn && !nextIsDrop && partner?.planned.length) {
+        setChosen(partner.id);
+        window.scrollTo?.(0, 0);
+      }
       return run(() => addSet(id, item.id, { ...values, client_key: key, rest: !nextIsDrop }));
     },
     update: (setId, values) => void run(() => updateSet(id, setId, values)),
@@ -244,6 +256,7 @@ export function WorkoutScreen(props: Props) {
     skipRest: () => {
       if (workout.rest) void run(() => skipRest().then(() => getWorkout(id)));
     },
+    superset: (withNext) => void run(() => setSuperset(id, item.id, withNext)),
     reload: load,
     open: () => props.onOpenExercise(item.exercise_id),
     history: () => props.onExerciseHistory(item.exercise_id),
@@ -311,6 +324,15 @@ export function WorkoutScreen(props: Props) {
       key={`${item.id}-${item.exercise_id}`}
       workoutId={id}
       item={item}
+      partner={partnerOf(item)}
+      hasNext={position < exercises.length - 1}
+      pairRest={coach?.pair_rest_seconds ?? null}
+      onPairRest={(seconds) => {
+        if (!coach) return;
+        void saveCoachSettings({ ...coach, pair_rest_seconds: seconds }).then(reloadCoach, () =>
+          setFailed(true),
+        );
+      }}
       active={active}
       askReserve={askReserve}
       reserveHint={askReserve && reserveHintFor(id)}
@@ -467,7 +489,7 @@ export function WorkoutScreen(props: Props) {
           <p className="hint">{t('workout.listHint')}</p>
           <ul className="list order">
             {exercises.map((item, position) => (
-              <li key={item.id} {...dragExercise(position)}>
+              <li key={item.id} {...dragExercise(position)} data-pair={item.superset?.position}>
                 <button
                   type="button"
                   className="choice"

@@ -511,3 +511,32 @@ test('shows how to do it and leads a beginner to the working weight', async () =
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
   expect(await screen.findByText(/^30 кг ×/)).toBeTruthy();
 });
+
+test('a pair turns the page after a set and back', async () => {
+  const [first] = workout.exercises;
+  workout.exercises = [
+    { ...first, superset: { position: 1, partner_id: 22, heavy_warning: false } },
+    {
+      ...structuredClone(first),
+      id: 22,
+      exercise_id: 8,
+      name: 'Тяга штанги в наклоне',
+      superset: { position: 2, partner_id: 21, heavy_warning: false },
+    },
+  ];
+  await renderScreen();
+  const shown = (name: string) => !screen.getByLabelText(name).closest('[hidden]');
+  expect(screen.getByText('Суперсет · 1 из 2')).toBeTruthy();
+  expect(screen.getByText('Дальше: Тяга штанги в наклоне — 40 кг × 10')).toBeTruthy();
+
+  fireEvent.click(
+    within(screen.getByLabelText('Жим штанги лёжа')).getByLabelText('Записать подход 1'),
+  );
+  await vi.waitFor(() => expect(shown('Тяга штанги в наклоне')).toBe(true));
+  expect(shown('Жим штанги лёжа')).toBe(false);
+
+  fireEvent.click(
+    within(screen.getByLabelText('Тяга штанги в наклоне')).getByLabelText('Записать подход 1'),
+  );
+  await vi.waitFor(() => expect(shown('Жим штанги лёжа')).toBe(true));
+});

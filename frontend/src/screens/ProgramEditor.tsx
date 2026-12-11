@@ -18,6 +18,8 @@ import {
   emptyDraft,
   newKey,
   toDraft,
+  isPairedWithNext,
+  pairWithNext,
   toRequest,
   type DayDraft,
   type Draft,
@@ -62,6 +64,8 @@ function Item(props: {
   config: ProgramDefaults;
   onChange: (changes: Partial<ItemDraft>) => void;
   onRemove: () => void;
+  /** Undefined for the last exercise of a day. */
+  superset?: { on: boolean; set: (on: boolean) => void };
   row: RowProps;
 }) {
   const { item, row } = props;
@@ -85,6 +89,16 @@ function Item(props: {
         config={props.config}
         onChange={props.onChange}
       />
+      {props.superset && (
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={props.superset.on}
+            onChange={(event) => props.superset!.set(event.target.checked)}
+          />
+          <span>{t('superset.pair')}</span>
+        </label>
+      )}
       <Controls onRemove={props.onRemove} />
     </details>
   );
@@ -111,6 +125,15 @@ function Items(props: {
           shared={props.shared}
           config={props.config}
           row={drag(position)}
+          superset={
+            position < day.items.length - 1
+              ? {
+                  on: isPairedWithNext(day.items, position),
+                  set: (on) =>
+                    onChange((d) => ({ ...d, items: pairWithNext(d.items, position, on) })),
+                }
+              : undefined
+          }
           onChange={(changes) =>
             onChange((d) => ({
               ...d,
@@ -188,6 +211,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
             rest: '',
             custom: false,
             priority: null,
+            superset: null,
           },
         ],
       })),
