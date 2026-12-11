@@ -19,6 +19,7 @@ from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
 from app.domain.services.first_weight import helps_with_first_weight
 from app.domain.services.journal import map_set_to_fact, performances
+from app.domain.services.supersets import partner_of
 from app.engine.config import EngineConfig
 from app.engine.probe import probe
 from app.engine.sets import counted
@@ -88,6 +89,23 @@ class LogSets:
             if logged.values.type != SetType.WARMUP:
                 await self._log.update_set(logged.id, replace(logged.values, type=SetType.WARMUP))
 
+    async def _pair_rest(
+        self, user_id: int, workout: WorkoutEntity, item_id: int, usual: int
+    ) -> int:
+        """The rest after a working set; in a pair it comes once both have done a set."""
+        item = find_item(workout, item_id)
+        partner = partner_of(workout.exercises, item)
+        if partner is None:
+            return usual
+        done = len(counted(tuple(map_set_to_fact(s) for s in item.sets)))
+        theirs = len(counted(tuple(map_set_to_fact(s) for s in partner.sets)))
+        left = partner.plan is None or theirs < partner.plan.sets
+        if left and theirs < done:
+            return 0  # the partner's turn
+        if left or workout.exercises.index(item) > workout.exercises.index(partner):
+            return (await self._preferences.get_coach(user_id)).pair_rest_seconds
+        return usual
+
     async def add(
         self,
         user_id: int,
@@ -115,7 +133,11 @@ class LogSets:
                     seconds = self._rest_rules.warmup(settings)
                 else:
                     chosen = item.plan.rest_seconds if item.plan else None
-                    seconds = self._rest_rules.working(chosen, exercise.is_compound, settings)
+                    usual = self._rest_rules.working(chosen, exercise.is_compound, settings)
+                    # Read again: the set just recorded counts.
+                    seconds = await self._pair_rest(
+                        user_id, await self._workout(user_id, workout_id), item.id, usual
+                    )
                 if seconds > 0:
                     rest = RestEntity(now + timedelta(seconds=seconds), seconds, item.id)
                     if settings.bot_messages:

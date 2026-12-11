@@ -40,7 +40,7 @@ class TodayExerciseData(BaseModel):
 
 
 class CutChangeData(BaseModel):
-    kind: Literal["warmup", "rest", "sets", "removed"]
+    kind: Literal["warmup", "rest", "sets", "removed", "superset"]
     exercise_id: int | None  # None: about all warm-ups
     name: str | None
     before: int | None  # warm-up sets, seconds of rest or sets
@@ -133,6 +133,11 @@ def _map_cut(day: TodayDay) -> CutData | None:
         add("sets", position, sets)
     for position in cut.removed:
         add("removed", position, None)
+    for first, second in cut.pairs:
+        names = " + ".join(day.exercises[p].exercise.name for p in (first, second))
+        changes.append(
+            CutChangeData(kind="superset", exercise_id=None, name=names, before=None, after=None)
+        )
     return CutData(budget=cut.budget, minutes_estimate=cut.minutes, fits=cut.fits, changes=changes)
 
 

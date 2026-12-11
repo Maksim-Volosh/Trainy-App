@@ -39,6 +39,7 @@ from app.domain.services.journal import (
     records_by_set,
     unwell_days,
 )
+from app.domain.services.supersets import partner_of
 from app.engine.config import EngineConfig
 from app.engine.plan import PlannedSet, lighter_weight, remaining_sets, warmup_sets
 from app.engine.probe import probe
@@ -56,6 +57,13 @@ from app.engine.types import (
     Target,
 )
 from app.engine.types import WeightType as EngineWeightType
+
+
+@dataclass(frozen=True)
+class SupersetView:
+    position: int  # 1 or 2
+    partner_id: int
+    heavy_warning: bool
 
 
 @dataclass(frozen=True)
@@ -78,6 +86,7 @@ class ExerciseView:
     probing: bool  # a new exercise: the working weight is being looked for
     how_to: tuple[str, ...]  # technique, shown to a beginner
     how_to_open: bool
+    superset: SupersetView | None = None
 
 
 @dataclass(frozen=True)
@@ -170,6 +179,22 @@ class WorkoutViewBuilder:
                 set(exercises[o.exercise_id].primary_muscles) & set(exercise.primary_muscles)
                 for o in earlier
             )
+            partner = partner_of(workout.exercises, item)
+            superset = None
+            if partner is not None:
+                other = exercises[partner.exercise_id]
+                second = partner in earlier
+                superset = SupersetView(
+                    position=2 if second else 1,
+                    partner_id=partner.id,
+                    heavy_warning=(
+                        exercise.is_compound
+                        and other.is_compound
+                        and bool(set(exercise.primary_muscles) & set(other.primary_muscles))
+                    ),
+                )
+                # Warm-ups come only before the pair starts.
+                warm = warm or second
             view = await self._view(
                 user_id,
                 workout,
@@ -190,7 +215,7 @@ class WorkoutViewBuilder:
             # What was left of a replaced exercise is done by its replacement now.
             if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
                 view = replace(view, planned=(), adjustment=None)
-            views.append(view)
+            views.append(replace(view, superset=superset))
             if view.suggestion is not None and view.pain is None:
                 done = tuple(map_set_to_fact(s) for s in item.sets)
                 easier = easier or overachieved(

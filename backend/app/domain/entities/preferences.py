@@ -53,6 +53,7 @@ class CoachSettingsEntity:
     first_weight_help: bool | None = None  # None decides by experience
     readiness: bool = True
     seen_whats_new: bool = False
+    pair_rest_seconds: int = 120  # after both exercises of a superset
     bar_weight: Decimal = Decimal("20")
     smallest_plate: Decimal = Decimal("1.25")
 

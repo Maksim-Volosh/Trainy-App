@@ -66,6 +66,7 @@ def map_model_to_workout_exercise(
         replace_reason=None if reason is None else ReplaceReason(reason),
         sets=tuple(sets),
         pain_area=None if model.pain_area is None else Area(model.pain_area),
+        superset_group=model.superset_group,
     )
 
 
@@ -140,6 +141,7 @@ def _plan_columns(exercise: NewWorkoutExerciseEntity) -> dict[str, object]:
         "rest_seconds": plan.rest_seconds,
         "replaced_exercise_id": exercise.replaced_exercise_id,
         "replace_reason": exercise.replace_reason,
+        "superset_group": exercise.superset_group,
     }
 
 
@@ -242,6 +244,13 @@ class WorkoutLogRepository(IWorkoutLogRepository):
             update(WorkoutExerciseModel)
             .where(WorkoutExerciseModel.id == workout_exercise_id)
             .values(pain_area=area)
+        )
+
+    async def set_superset(self, workout_exercise_ids: list[int], group: int | None) -> None:
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(WorkoutExerciseModel.id.in_(workout_exercise_ids))
+            .values(superset_group=group)
         )
 
     async def set_planned_sets(self, workout_exercise_id: int, sets: int) -> None:

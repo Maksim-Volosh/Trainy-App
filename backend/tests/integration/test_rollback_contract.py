@@ -57,6 +57,7 @@ COACH = {
     "first_weight_help": True,
     "readiness": False,
     "seen_whats_new": True,
+    "pair_rest_seconds": 120,
     "bar_weight": 15.0,
     "smallest_plate": 2.5,
 }

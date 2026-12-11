@@ -34,6 +34,7 @@ def map_model_to_plan(model: ProgramExerciseModel) -> DayExerciseEntity:
         progression=Progression(model.progression),
         custom=model.custom,
         priority=model.priority,
+        superset_group=model.superset_group,
     )
 
 
@@ -65,6 +66,7 @@ class ProgramRepository(IProgramRepository):
                 progression=item.progression,
                 custom=item.custom,
                 priority=item.priority,
+                superset_group=item.superset_group,
             )
             for position, item in enumerate(day.exercises)
         )

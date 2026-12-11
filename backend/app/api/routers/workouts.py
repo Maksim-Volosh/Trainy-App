@@ -13,6 +13,7 @@ from app.api.schemas.workout import (
     RestoreExerciseRequest,
     SetValuesData,
     StartWorkoutRequest,
+    SupersetRequest,
     WorkoutDetailsRequest,
     WorkoutResponse,
     map_data_to_details,
@@ -118,6 +119,22 @@ async def reorder_workout(
     container: RequestContainer = Depends(get_container),
 ) -> WorkoutResponse:
     await container.change_workout().reorder(user.id, workout_id, request.ids)
+    return await _respond(container, user.id, workout_id)
+
+
+@router.patch(
+    "/workouts/{workout_id}/exercises/{workout_exercise_id}", response_model=WorkoutResponse
+)
+async def change_workout_exercise(
+    workout_id: int,
+    workout_exercise_id: int,
+    request: SupersetRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> WorkoutResponse:
+    await container.change_workout().set_superset(
+        user.id, workout_id, workout_exercise_id, request.superset_with_next
+    )
     return await _respond(container, user.id, workout_id)
 
 

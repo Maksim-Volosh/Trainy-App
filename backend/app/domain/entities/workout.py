@@ -101,6 +101,7 @@ class WorkoutExerciseEntity:
     replace_reason: ReplaceReason | None
     sets: tuple[LoggedSetEntity, ...]
     pain_area: Area | None = None  # marked in this workout
+    superset_group: int | None = None
 
 
 @dataclass(frozen=True)
@@ -158,6 +159,7 @@ class NewWorkoutExerciseEntity:
     plan: PlanEntity
     replaced_exercise_id: int | None = None
     replace_reason: ReplaceReason | None = None
+    superset_group: int | None = None
 
 
 @dataclass(frozen=True)

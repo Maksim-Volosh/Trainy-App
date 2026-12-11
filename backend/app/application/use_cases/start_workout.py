@@ -77,11 +77,15 @@ class StartWorkout:
                 cut = seen.day.cut
         removed: list[RemovedExerciseEntity] = []
         exercises: list[NewWorkoutExerciseEntity] = []
+        groups: dict[int, int] = {}
         if day_id is not None:
             day = await self._programs.get_day(day_id, user_id)
             if day is None:
                 raise ProgramNotFoundError
             day_name = day.name
+            used = max((n.plan.superset_group or 0 for n in day.exercises), default=0)
+            for number, pair in enumerate(cut.pairs if cut else (), used + 1):
+                groups.update(dict.fromkeys(pair, number))
             for position, named in enumerate(day.exercises):
                 plan = named.plan
                 rest = await self._planner.rest_for(user_id, plan.exercise_id, plan.rest_seconds)
@@ -100,9 +104,12 @@ class StartWorkout:
                     target = replace(target, sets=cut.sets[position][1])
                 if cut and position in cut.rest:
                     target = replace(target, rest_seconds=cut.rest[position][1])
-                exercises.append(NewWorkoutExerciseEntity(plan.exercise_id, target))
+                group = groups.get(position, plan.superset_group)
+                exercises.append(
+                    NewWorkoutExerciseEntity(plan.exercise_id, target, superset_group=group)
+                )
         trim = None
-        if cut and (removed or cut.short_warmup or cut.sets or cut.rest):
+        if cut and (removed or cut.short_warmup or cut.sets or cut.rest or cut.pairs):
             trim = TrimEntity(cut.short_warmup, tuple(removed))
         workout_id = await self._log.create(
             NewWorkoutEntity(

@@ -90,6 +90,7 @@ class WorkoutExerciseModel(Base):
     )
     replace_reason: Mapped[str | None] = mapped_column(String(16))
     pain_area: Mapped[str | None] = mapped_column(String(16))
+    superset_group: Mapped[int | None] = mapped_column(SmallInteger)
 
 
 class SetModel(Base):

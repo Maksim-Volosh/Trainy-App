@@ -69,6 +69,7 @@ class TodayCut:
     rest: dict[int, tuple[int, int]]  # seconds before and after
     sets: dict[int, tuple[int, int]]
     removed: tuple[int, ...]
+    pairs: tuple[tuple[int, int], ...]  # supersets offered to save time
 
 
 @dataclass(frozen=True)
@@ -237,6 +238,14 @@ class GetToday:
                 if i.sets < before[i.key].sets
             },
             removed=tuple(i.key for i in plan.removed),
+            pairs=tuple(
+                (a.key, b.key)
+                for index, a in enumerate(plan.items)
+                for b in plan.items[index + 1 :]
+                if a.superset_group is not None
+                and a.superset_group == b.superset_group
+                and before[a.key].superset_group is None
+            ),
         )
         full = estimate_minutes(day.items, self._config, factor)
         return replace(day, minutes=full, cut=cut)
@@ -324,7 +333,10 @@ class GetToday:
             pause = self._rest_rules.working(chosen_rest, exercise.is_compound, settings)
             warmups: tuple[PlannedSet, ...] = ()
             # A light start is a warm-up of its own.
-            if done and not warmed & set(exercise.primary_muscles):
+            second = plan.superset_group is not None and any(
+                o.plan.superset_group == plan.superset_group for o in day.exercises[:position]
+            )
+            if done and not second and not warmed & set(exercise.primary_muscles):
                 warmups = warmup_sets(
                     weight,
                     (own and own.step) or exercise.step,
@@ -343,6 +355,7 @@ class GetToday:
                     plan.priority,
                     tuple(exercise.primary_muscles),
                     tuple(exercise.secondary_muscles),
+                    plan.superset_group,
                 )
             )
         return TodayDay(

@@ -61,6 +61,10 @@ class RestoreExerciseRequest(BaseModel):
     exercise_id: int
 
 
+class SupersetRequest(BaseModel):
+    superset_with_next: bool  # False splits the pair
+
+
 class AddExerciseRequest(BaseModel):
     exercise_id: int
 
@@ -114,6 +118,12 @@ class RestData(BaseModel):
     workout_exercise_id: int
 
 
+class SupersetData(BaseModel):
+    position: int  # 1 or 2
+    partner_id: int  # the workout exercise done in turns with this one
+    heavy_warning: bool  # both are compound lifts for one muscle
+
+
 class WorkoutExerciseData(BaseModel):
     id: int
     exercise_id: int
@@ -139,6 +149,7 @@ class WorkoutExerciseData(BaseModel):
     probing: bool
     how_to: list[str]
     how_to_open: bool
+    superset: SupersetData | None
 
 
 class RemovedExerciseData(BaseModel):
@@ -247,6 +258,13 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         probing=view.probing,
         how_to=list(view.how_to),
         how_to_open=view.how_to_open,
+        superset=None
+        if view.superset is None
+        else SupersetData(
+            position=view.superset.position,
+            partner_id=view.superset.partner_id,
+            heavy_warning=view.superset.heavy_warning,
+        ),
     )
 
 

@@ -34,6 +34,7 @@ def personal_factor(
                     None,
                     (),
                     (),
+                    item.superset_group,
                 )
             )
         # To the last set: the workout may have been closed hours later by itself.

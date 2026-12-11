@@ -87,7 +87,15 @@ def experimental(client: httpx.Client) -> Json:
             "today": today,
         },
     )
-    # Later stages add here: a superset.
+    other = call(client, "GET", "/exercises", params={"q": "разгибание на блоке"})[0]
+    workout = call(
+        client,
+        "POST",
+        f"/workouts/{workout['id']}/exercises",
+        json={"exercise_id": other["id"]},
+    )
+    pair = f"/workouts/{workout['id']}/exercises/{workout['exercises'][0]['id']}"
+    call(client, "PATCH", pair, json={"superset_with_next": True})
     call(client, "POST", f"/workouts/{workout['id']}/finish")
     return {"workout_id": workout["id"], "exercise_id": item["exercise_id"], "coach": coach}
 
@@ -109,6 +117,7 @@ def back(client: httpx.Client, state: Json) -> None:
     workout = call(client, "GET", f"/workouts/{state['workout_id']}")
     sets = [s for e in workout["exercises"] for s in e["sets"]]
     assert len(sets) >= 3, "sets lost"
+    assert any(e["superset"] for e in workout["exercises"]), "superset lost"
     limits = call(client, "GET", "/limits")
     assert any(item["area"] == "shoulder" for item in limits), "limit lost"
     call(client, "GET", "/settings")

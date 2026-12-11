@@ -93,13 +93,35 @@ class ChangeWorkout:
         if any(other.exercise_id == exercise_id for other in workout.exercises):
             return
         plan = await self._planner.plan(user_id, exercise, await self._log.list_all(user_id))
-        new = NewWorkoutExerciseEntity(exercise.id, plan, item.exercise_id, reason)
+        # The replacement takes the place in the pair too.
+        new = NewWorkoutExerciseEntity(
+            exercise.id, plan, item.exercise_id, reason, item.superset_group
+        )
         if item.sets:
+            await self._log.set_superset([item.id], None)
             # What was done stays; the replacement goes right after it.
             position = workout.exercises.index(item) + 1
             await self._log.add_exercise(workout.id, new, position)
         else:
             await self._log.replace_exercise(item.id, new)
+        await self._uow.commit()
+
+    async def set_superset(
+        self, user_id: int, workout_id: int, workout_exercise_id: int, with_next: bool
+    ) -> None:
+        """Pair the exercise with the next one, or split the pair it is in."""
+        workout = await self._workout(user_id, workout_id)
+        item = find_item(workout, workout_exercise_id)
+        position = workout.exercises.index(item)
+        pair = [item, *workout.exercises[position + 1 : position + 2]] if with_next else [item]
+        if with_next and len(pair) < 2:
+            return
+        groups = {i.superset_group for i in pair} - {None}
+        split = [i.id for i in workout.exercises if i in pair or i.superset_group in groups]
+        await self._log.set_superset(split, None)
+        if with_next:
+            used = [i.superset_group or 0 for i in workout.exercises]
+            await self._log.set_superset([i.id for i in pair], max(used) + 1)
         await self._uow.commit()
 
     async def restore_exercise(self, user_id: int, workout_id: int, exercise_id: int) -> None:

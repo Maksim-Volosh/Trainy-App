@@ -55,3 +55,4 @@ class ProgramExerciseModel(Base):
     progression: Mapped[str] = mapped_column(String(16), server_default="reps")
     custom: Mapped[bool] = mapped_column(server_default=false())
     priority: Mapped[bool | None]  # the main one, kept when time is short; None: auto
+    superset_group: Mapped[int | None] = mapped_column(SmallInteger)

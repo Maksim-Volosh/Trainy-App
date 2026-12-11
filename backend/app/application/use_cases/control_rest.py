@@ -12,6 +12,7 @@ from app.domain.interfaces.rest_message_repository import IRestMessageRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
+from app.domain.services.supersets import partner_of
 
 _LIMIT_SECONDS = 900
 
@@ -51,7 +52,12 @@ class ControlRest:
         item = next((i for i in workout.exercises if i.id == rest.workout_exercise_id), None)
         # A warm-up rest has its own default and says nothing about the working one.
         warmup = bool(item and item.sets and item.sets[-1].values.type == "warmup")
-        if item is not None and not warmup and seconds > 0:
+        paired = item is not None and partner_of(workout.exercises, item) is not None
+        if paired and not warmup and seconds > 0:
+            # The rest of a pair belongs to the pair, not to one of its exercises.
+            coach = await self._preferences.get_coach(user_id)
+            await self._preferences.save_coach(user_id, replace(coach, pair_rest_seconds=seconds))
+        elif item is not None and not warmup and seconds > 0:
             await self._log.set_exercise_rest(item.id, seconds)
             own = await self._exercise_settings.get(user_id, item.exercise_id)
             own = own or ExerciseSettingsEntity(None, None, None, None)

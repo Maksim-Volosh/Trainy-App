@@ -82,5 +82,8 @@ class IWorkoutLogRepository(ABC):
     async def mark_pain(self, workout_exercise_id: int, area: Area) -> None: ...
 
     @abstractmethod
+    async def set_superset(self, workout_exercise_ids: list[int], group: int | None) -> None: ...
+
+    @abstractmethod
     async def set_planned_sets(self, workout_exercise_id: int, sets: int) -> None:
         """How many working sets this workout aims at; the program is not touched."""
