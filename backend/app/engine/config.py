@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "22"
+ENGINE_VERSION = "23"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -122,6 +122,13 @@ class EngineConfig:
     stage_slow_share: Decimal = Decimal("0.02")
     stage_decline_days: int = 42
     stage_plateau_days: int = 42
+    # A weight is the user's own when one workout had this many sets in the range with it. One
+    # among the latest few workouts is taken up again, if no pause longer than the gap lies
+    # between them and today; after a pause the lighter weight is secured first.
+    proven_sets: int = 2
+    proven_workouts: int = 4
+    proven_lookback: int = 8
+    proven_gap_days: int = 14
     # Standing still this long with regular training asks for one more set, and this long
     # for a similar exercise instead.
     change_sets_days: int = 28

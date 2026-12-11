@@ -32,6 +32,8 @@ _STACKS = (Equipment.MACHINE, Equipment.CABLE)
 _LEADS_ON = (
     Code.ADD_REPS,
     Code.SETS_SHORT,
+    Code.PROVEN,
+    Code.SECURE_FIRST,
     Code.TOP_REACHED,
     Code.TOP_STEADY,
     Code.OFF_RANGE,

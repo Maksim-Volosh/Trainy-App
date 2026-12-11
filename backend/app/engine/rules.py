@@ -62,8 +62,14 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
             Rule.DOUBLE_PROGRESSION, Code.ALL_DONE, draft.weight + facts.step, step=facts.step
         )
     high = facts.target.reps_high
-    # Every planned set has to reach the top; a pyramid has one heavy set by design.
-    enough = facts.target.scheme == Scheme.PYRAMID or len(sets) >= facts.target.sets
+    # Every planned set has to reach the top; a pyramid has one heavy set by design. Fewer
+    # will do when they are clearly above it and the exercise was not left for long.
+    light = (
+        len(sets) >= config.proven_sets
+        and all(s.reps >= high + config.offer_extra_reps for s in sets)
+        and (facts.today - last.day).days <= config.proven_gap_days
+    )
+    enough = facts.target.scheme == Scheme.PYRAMID or len(sets) >= facts.target.sets or light
     if enough and all(s.reps >= high for s in sets):
         # Every set at the top and none weaker than the one before: room for two steps,
         # unless that is more than a small share of the weight.

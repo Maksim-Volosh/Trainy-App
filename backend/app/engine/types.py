@@ -57,6 +57,8 @@ class Code(StrEnum):
     TOP_REACHED = "top_reached"
     TOP_STEADY = "top_steady"
     ADD_REPS = "add_reps"
+    PROVEN = "proven"  # a heavier weight of the latest workouts is taken up again
+    SECURE_FIRST = "secure_first"  # there was a heavier one, but a pause lies after it
     SETS_SHORT = "sets_short"  # the sets done reached the top, but not all planned ones
     ALL_DONE = "all_done"
     LIMIT_REACHED = "limit_reached"

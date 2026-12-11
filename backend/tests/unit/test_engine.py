@@ -640,6 +640,46 @@ def test_while_repetitions_grow_the_plan_shows_the_top_of_the_range() -> None:
 
 
 def test_two_sets_at_the_top_out_of_three_ask_for_the_third() -> None:
-    suggestion = run(session(3, work("60", 14), work("60", 14)))
+    suggestion = run(session(3, work("60", 12), work("60", 12)))
 
     assert (suggestion.main, suggestion.weight) == (Code.SETS_SHORT, Decimal(60))
+
+
+def test_two_sets_far_above_the_top_are_enough() -> None:
+    suggestion = run(session(3, work("60", 14), work("60", 14)))
+
+    assert (suggestion.main, suggestion.weight) == (Code.TOP_STEADY, Decimal(65))
+
+
+def on(day: date, *sets: SetFact) -> Session:
+    return Session(day, sets)
+
+
+@pytest.mark.parametrize(
+    ("pause", "code", "weight"), [(6, Code.PROVEN, 80), (18, Code.SECURE_FIRST, 60)]
+)
+def test_a_heavier_weight_of_lately_is_taken_up_unless_a_pause_followed(
+    pause: int, code: Code, weight: int
+) -> None:
+    today = date(2026, 12, 11)
+    last = today - timedelta(days=pause)
+    history = (
+        on(last - timedelta(days=14), work("80", 12), work("80", 8)),
+        on(last - timedelta(days=7), work("80", 6), work("80", 10)),
+        on(last, work("60", 12), work("60", 9)),
+    )
+
+    made = suggest(Facts(history, STRAIGHT, STEP, today), CONFIG)
+
+    assert (made.main, made.weight) == (code, Decimal(weight))
+
+
+def test_one_set_with_a_weight_does_not_prove_it() -> None:
+    history = (
+        on(date(2026, 12, 1), work("65", 8), work("65", 5)),
+        on(date(2026, 12, 8), work("60", 8), work("60", 9), work("60", 9)),
+    )
+
+    made = suggest(Facts(history, STRAIGHT, STEP, date(2026, 12, 11)), CONFIG)
+
+    assert made.weight == Decimal(60)

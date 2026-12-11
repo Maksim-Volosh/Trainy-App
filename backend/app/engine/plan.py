@@ -66,7 +66,7 @@ def remaining_sets(
     same = [max(s.reps, low) for s in before if s.weight == suggestion.weight]
 
     # While the repetitions are being brought up to the top, the plan shows that goal.
-    goals = (Code.ADD_REPS, Code.SETS_SHORT)
+    goals = (Code.ADD_REPS, Code.SETS_SHORT, Code.PROVEN, Code.SECURE_FIRST)
     reaching = suggestion.main in (*goals, Code.OFF_RANGE) and any(
         r.code in goals for r in suggestion.reasons
     )

@@ -16,6 +16,8 @@ const CODES: Record<Reason['code'], true> = {
   top_reached: true,
   top_steady: true,
   add_reps: true,
+  proven: true,
+  secure_first: true,
   sets_short: true,
   all_done: true,
   limit_reached: true,

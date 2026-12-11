@@ -1,6 +1,7 @@
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from enum import StrEnum
+from itertools import pairwise
 
 from app.engine.config import EngineConfig
 from app.engine.rules import BASE, LIMITS, Draft, apply_break, missed, rest_of_muscles
@@ -222,6 +223,51 @@ def _skip_light_day(facts: Facts, config: EngineConfig) -> Facts:
     return replace(facts, history=(*facts.history[:-2], normal))
 
 
+@dataclass(frozen=True)
+class _Proven:
+    """A weight heavier than the latest one that was worked with in full sets."""
+
+    sets: tuple[SetFact, ...]  # of the workout that proved it, with that weight
+    weight: Decimal
+    lately: bool  # among the latest workouts, with no pause after it
+
+
+def _find_proven(facts: Facts, config: EngineConfig) -> _Proven | None:
+    target = facts.target
+    careful = facts.pain or facts.break_reason in _UNWELL
+    if target.scheme != Scheme.STRAIGHT or careful or len(facts.history) < 2:
+        return None
+    low = target.reps_low
+    current = working_weight(facts.history[-1], target.scheme, low)
+    recent = facts.history[-config.proven_lookback :]
+    found: tuple[Decimal, int] | None = None
+    for index, session in enumerate(recent):
+        within = [s.weight for s in counted_sets(session) if s.reps >= low]
+        full = [w for w in within if w > current and within.count(w) >= config.proven_sets]
+        if full and (found is None or max(full) >= found[0]):
+            found = (max(full), index)
+    if current <= 0 or found is None:
+        return None
+    # Two light workouts running are a step down taken on purpose.
+    light = found[0] * config.light_day_share
+    if all(working_weight(x, target.scheme, low) <= light for x in recent[-2:]):
+        return None
+    weight, index = found
+    # Falling short with it since then takes the proof back.
+    for session in reversed(recent[index + 1 :]):
+        tried = [s for s in counted_sets(session) if s.weight >= weight]
+        if tried:
+            if all(s.reps < low for s in tried):
+                return None
+            break
+    days = [s.day for s in recent[index:]] + [facts.today]
+    lately = len(recent) - index <= config.proven_workouts and all(
+        (b - a).days <= config.proven_gap_days for a, b in pairwise(days)
+    )
+    sets = tuple(s for s in counted_sets(recent[index]) if s.weight == weight)
+    return _Proven(sets, weight, lately)
+
+
 def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
     target = facts.target
     history = tuple(s for s in facts.history if counted_sets(s))
@@ -242,11 +288,24 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
 
     facts = _skip_light_day(replace(facts, history=history), config)
     off = _find_off_range(facts)
+    proven = None if off is not None else _find_proven(facts, config)
     judged = facts if off is None else _as_last(facts, off.usual)
+    if proven is not None and proven.lately:
+        judged = _as_last(facts, proven.sets)
     draft = Draft(weight=working_weight(judged.history[-1], target.scheme, target.reps_low))
     for rule in BASE:
         draft = rule(draft, judged, config)
     draft, reps_high, options = _choose(draft, judged, config)
+    if proven is not None:
+        held = draft.reasons[-1].code in (Code.ADD_REPS, Code.SETS_SHORT)
+        if proven.lately and held:
+            draft = draft.explain(
+                Rule.DOUBLE_PROGRESSION, Code.PROVEN, draft.weight, usual=proven.weight
+            )
+        elif not proven.lately and held:
+            draft = draft.explain(
+                Rule.DOUBLE_PROGRESSION, Code.SECURE_FIRST, draft.weight, usual=proven.weight
+            )
     if off is not None:
         draft = draft.explain(
             Rule.FAILURE,
