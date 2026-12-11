@@ -1003,6 +1003,8 @@ export interface components {
       sets: number;
       /** Target */
       target: number | null;
+      /** Planned */
+      planned: number | null;
       /** Sources */
       sources: components['schemas']['VolumeSourceData'][];
     };

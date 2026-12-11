@@ -6,7 +6,7 @@ import { t } from '../i18n';
 
 export function MuscleBars({ muscles }: { muscles: MuscleVolume[] }) {
   const [open, setOpen] = useState<string>();
-  const shown = muscles.filter((m) => m.sets > 0 || m.target !== null);
+  const shown = muscles.filter((m) => m.sets > 0 || m.target !== null || m.planned !== null);
   const idle = muscles.filter((m) => !shown.includes(m));
   const scale = Math.max(1, ...shown.map((m) => Math.max(m.sets, m.target ?? 0)));
 
@@ -30,6 +30,12 @@ export function MuscleBars({ muscles }: { muscles: MuscleVolume[] }) {
               {m.target === null
                 ? t('volume.count', { count: formatNumber(m.sets) })
                 : t('volume.of', { count: formatNumber(m.sets), target: `${m.target}` })}
+              {m.planned !== null && (
+                <>
+                  <br />
+                  {t('volume.planned', { count: formatNumber(m.planned) })}
+                </>
+              )}
             </small>
           </button>
           {open === m.muscle &&

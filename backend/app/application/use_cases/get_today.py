@@ -2,12 +2,13 @@
 
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
+from decimal import Decimal
 from statistics import median
 
 from app.application.services.workout_view import RestRules, map_settings_to_addons
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
-from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.exercise import ExerciseEntity, Muscle
 from app.domain.entities.plan import PlannedWorkoutEntity
 from app.domain.entities.preferences import UserSettingsEntity
 from app.domain.entities.program import DayEntity, ProgramEntity, Schedule
@@ -25,7 +26,7 @@ from app.domain.services.journal import (
     progress_of,
     unwell_days,
 )
-from app.domain.services.muscle_volume import MuscleVolume, weekly_volume
+from app.domain.services.muscle_volume import MuscleVolume, planned_volume, weekly_volume
 from app.domain.services.next_day import next_day
 from app.domain.services.schedule import missed_workout, planned_workouts
 from app.engine.config import EngineConfig
@@ -61,6 +62,7 @@ class Today:
     day: TodayDay | None
     last_workout: date | None
     volume: list[MuscleVolume] | None  # None when the counter is switched off
+    planned_volume: dict[Muscle, Decimal]  # by the active program; empty without one
     exercise_names: dict[int, str]
     settings: UserSettingsEntity
     missed: PlannedWorkoutEntity | None
@@ -106,6 +108,7 @@ class GetToday:
         workouts = await self._log.list_all(user_id)
         exercises = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         settings = await self._preferences.get_settings(user_id)
+        profile = await self._preferences.get_profile(user_id)
         program = None
         for summary in await self._programs.list_summaries(user_id):
             if summary.is_active:
@@ -144,6 +147,9 @@ class GetToday:
             day=day,
             last_workout=done[-1].performed_on if done else None,
             volume=weekly_volume(workouts, exercises, today) if settings.muscle_counter else None,
+            planned_volume=(
+                planned_volume(program, exercises, profile.days_per_week) if program else {}
+            ),
             exercise_names={k: e.name for k, e in exercises.items()},
             settings=settings,
             missed=missed,

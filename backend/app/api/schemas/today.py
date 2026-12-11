@@ -48,6 +48,7 @@ class MuscleData(BaseModel):
     muscle: Muscle
     sets: float
     target: int | None
+    planned: float | None  # what the active program gives in a week
     sources: list[VolumeSourceData]
 
 
@@ -104,6 +105,11 @@ def map_today_to_response(today: Today) -> TodayResponse:
                 muscle=v.muscle,
                 sets=float(v.sets),
                 target=today.settings.muscle_targets.get(v.muscle),
+                planned=(
+                    float(today.planned_volume[v.muscle])
+                    if v.muscle in today.planned_volume
+                    else None
+                ),
                 sources=[
                     VolumeSourceData(name=today.exercise_names[k], sets=float(n))
                     for k, n in sorted(v.exercises.items(), key=lambda pair: -pair[1])

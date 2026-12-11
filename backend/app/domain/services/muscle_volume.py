@@ -1,13 +1,17 @@
-"""Sets per muscle over the last seven days."""
+"""Sets per muscle this week (from Monday), and what the program plans for a week."""
 
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 
 from app.domain.entities.exercise import ExerciseEntity, Muscle
+from app.domain.entities.program import ProgramEntity, Schedule
 from app.domain.entities.workout import SetType, WorkoutEntity
 
-DAYS = 7
+
+def _shares(exercise: ExerciseEntity) -> dict[Muscle, Decimal]:
+    shares = {m: Decimal("0.5") for m in exercise.secondary_muscles}
+    return shares | {m: Decimal(1) for m in exercise.primary_muscles}
 
 
 @dataclass(frozen=True)
@@ -21,7 +25,7 @@ def weekly_volume(
     workouts: list[WorkoutEntity], exercises: dict[int, ExerciseEntity], today: date
 ) -> list[MuscleVolume]:
     """Every muscle, in the fixed order; warm-ups do not count."""
-    first = today - timedelta(days=DAYS - 1)
+    first = today - timedelta(days=today.weekday())
     totals: dict[Muscle, dict[int, Decimal]] = {muscle: {} for muscle in Muscle}
     for workout in workouts:
         if not first <= workout.performed_on <= today:
@@ -31,11 +35,32 @@ def weekly_volume(
             sets = sum(1 for s in item.sets if s.values.type != SetType.WARMUP)
             if exercise is None or not sets:
                 continue
-            shares = {m: Decimal("0.5") for m in exercise.secondary_muscles}
-            shares |= {m: Decimal(1) for m in exercise.primary_muscles}
-            for muscle, share in shares.items():
+            for muscle, share in _shares(exercise).items():
                 own = totals[muscle]
                 own[exercise.id] = own.get(exercise.id, Decimal(0)) + share * sets
     return [
         MuscleVolume(muscle, sum(own.values(), Decimal(0)), own) for muscle, own in totals.items()
     ]
+
+
+def planned_volume(
+    program: ProgramEntity, exercises: dict[int, ExerciseEntity], days_per_week: int | None
+) -> dict[Muscle, Decimal]:
+    """Sets per muscle the program gives in a week.
+
+    Days tied to weekdays come that many times; days in turn share the workouts of a week,
+    as many as the user said they train, otherwise one turn of the program a week.
+    """
+    if not program.days:
+        return {}
+    per_turn = Decimal(days_per_week or len(program.days)) / len(program.days)
+    totals: dict[Muscle, Decimal] = {}
+    for day in program.days:
+        times = Decimal(len(day.weekdays)) if program.schedule == Schedule.WEEKDAYS else per_turn
+        for row in day.exercises:
+            exercise = exercises.get(row.plan.exercise_id)
+            if exercise is None:
+                continue
+            for muscle, share in _shares(exercise).items():
+                totals[muscle] = totals.get(muscle, Decimal(0)) + share * row.plan.sets * times
+    return totals

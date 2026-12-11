@@ -67,10 +67,12 @@ async def test_the_next_day_follows_the_last_one(
 ) -> None:
     auth = headers(make_init_data)
     days, _ = await make_program(client, auth)
-    await do_workout(client, auth, days[0], TODAY - timedelta(days=2))
+    # A Wednesday and the Friday after it: the same week, whatever day the tests run.
+    friday = date(2026, 12, 4)
+    await do_workout(client, auth, days[0], friday - timedelta(days=2))
 
     body = (
-        await client.get("/api/today", params={"today": TODAY.isoformat()}, headers=auth)
+        await client.get("/api/today", params={"today": friday.isoformat()}, headers=auth)
     ).json()
     assert body["day"]["id"] == days[1]
     assert body["day"]["number"] == 2
@@ -81,11 +83,19 @@ async def test_the_next_day_follows_the_last_one(
     chest = next(m for m in body["muscles"] if m["muscle"] == "chest")
     assert chest["sets"] == 3
     assert chest["sources"][0]["sets"] == 3
+    # Two days of 3 sets in turn, no answer on how often: one turn a week.
+    assert chest["planned"] == 6
 
     other = await client.get(
-        "/api/today", params={"today": TODAY.isoformat(), "day_id": days[0]}, headers=auth
+        "/api/today", params={"today": friday.isoformat(), "day_id": days[0]}, headers=auth
     )
     assert other.json()["day"]["id"] == days[0]
+
+    monday = await client.get(
+        "/api/today", params={"today": (friday + timedelta(days=3)).isoformat()}, headers=auth
+    )
+    chest = next(m for m in monday.json()["muscles"] if m["muscle"] == "chest")
+    assert chest["sets"] == 0  # a new week
 
 
 async def test_a_long_break_asks_for_its_reason(
