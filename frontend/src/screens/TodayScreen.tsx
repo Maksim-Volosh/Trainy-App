@@ -33,6 +33,24 @@ interface Props {
   onPrograms: () => void;
 }
 
+const PAUSE_ANSWERS: BreakReason[] = ['sick', 'injury', 'rest'];
+
+function PauseAnswers(props: {
+  name: string;
+  selected: BreakReason | null;
+  onSelect: (value: BreakReason) => void;
+}) {
+  return (
+    <Chips
+      name={props.name}
+      values={PAUSE_ANSWERS}
+      selected={props.selected}
+      label={(value) => t(`today.pause.${value as 'sick' | 'injury' | 'rest'}`)}
+      onSelect={props.onSelect}
+    />
+  );
+}
+
 function DayList({ day, onOpen }: { day: TodayDay; onOpen: (id: number) => void }) {
   return (
     <ul className="list stack">
@@ -77,6 +95,7 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
   const [dayId, setDayId] = useState<number | null>(null);
   const [reason, setReason] = useState<BreakReason | null>(null);
   const [skipped, setSkipped] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const [choosing, setChoosing] = useState(false);
   const [status, setStatus] = useState<'idle' | 'starting' | 'failed'>('idle');
   // A workout of a coming date is being started today.
@@ -99,12 +118,21 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
         setDayId(null);
         setReason(null);
         setSkipped(false);
+        setReporting(false);
         onWorkout(workout.id);
       },
       () => setStatus('failed'),
     );
   };
   const busy = status === 'starting';
+  // "All is well" closes the question; the other answers stay in sight.
+  const answer = (value: BreakReason) => {
+    setReason(value);
+    if (value === 'rest') {
+      setSkipped(true);
+      setReporting(false);
+    }
+  };
   const { active, day } = data;
   const away = data.last_workout
     ? Math.round((Date.parse(today()) - Date.parse(data.last_workout)) / 86_400_000)
@@ -207,20 +235,25 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
               {day.ask_break_reason && !skipped && (
                 <div className="card">
                   <p>{breakAsk}</p>
-                  <p className="hint">{t('today.breakHint')}</p>
-                  <Chips
-                    name={breakAsk}
-                    values={options<BreakReason>('breakReason')}
-                    selected={reason}
-                    label={(value) => t(`breakReason.${value}`)}
-                    onSelect={setReason}
-                  />
-                  <button type="button" className="link" onClick={() => setSkipped(true)}>
-                    {t('today.breakSkip')}
-                  </button>
+                  <PauseAnswers name={breakAsk} selected={reason} onSelect={answer} />
                 </div>
               )}
               <DayList day={day} onOpen={onOpenExercise} />
+              {day.can_report && !data.missed && !(day.ask_break_reason && !skipped) && (
+                <>
+                  <button
+                    type="button"
+                    className="link"
+                    aria-expanded={reporting}
+                    onClick={() => setReporting(!reporting)}
+                  >
+                    {t('today.pauseLink')}
+                  </button>
+                  {reporting && (
+                    <PauseAnswers name={t('today.pauseLink')} selected={reason} onSelect={answer} />
+                  )}
+                </>
+              )}
             </>
           ) : (
             <>

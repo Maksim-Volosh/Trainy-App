@@ -233,6 +233,7 @@ test('on a rest day offers a day and asks whether it counts for its date', async
     minutes: 40,
     exercises: [],
     ask_break_reason: false,
+    can_report: true,
   };
   const sent: { url: string; body: unknown }[] = [];
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
@@ -264,4 +265,35 @@ test('on a rest day offers a day and asks whether it counts for its date', async
   await vi.waitFor(() => expect(sent.map((r) => r.url)).toContain('/api/workouts'));
   const change = sent.find((r) => r.url === '/api/plan');
   expect(change?.body).toMatchObject({ day_id: 5, original_date: later, moved_to: today() });
+});
+
+test.each([
+  [true, 'Тебя не было'],
+  [false, 'Болел или что-то болит?'],
+])('takes the answer about a pause (asked: %s)', async (asked, opener) => {
+  const day = {
+    id: 5,
+    name: 'День 3',
+    number: 1,
+    total: 1,
+    minutes: 40,
+    exercises: [],
+    ask_break_reason: asked,
+    can_report: true,
+  };
+  const urls: string[] = [];
+  vi.stubGlobal('fetch', (url: string) => {
+    urls.push(url);
+    const data = url.startsWith('/api/today')
+      ? { ...TODAY, program_name: 'Фулбади', days: [{ id: 5, name: 'День 3', planned: null }], day }
+      : null;
+    return Promise.resolve(new Response(JSON.stringify(data)));
+  });
+  render(<Home user={{ first_name: 'Макс' } as never} />);
+
+  const found = await screen.findByText(opener, { exact: false });
+  if (!asked) fireEvent.click(found);
+  fireEvent.click(screen.getByText('Что-то болит'));
+
+  await vi.waitFor(() => expect(urls.at(-1)).toContain('break_reason=injury'));
 });
