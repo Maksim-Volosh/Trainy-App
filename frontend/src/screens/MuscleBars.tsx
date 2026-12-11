@@ -1,18 +1,33 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
-import type { MuscleVolume } from '../api/client';
+import { getProfile, type MuscleVolume } from '../api/client';
 import { formatNumber } from '../format';
 import { t } from '../i18n';
+import { useLoad } from '../useLoad';
+
+/** Weekly sets by the reviews of studies: it grows, grows clearly better, adds little. */
+const CORRIDOR = [4, 10, 20];
 
 export function MuscleBars({ muscles }: { muscles: MuscleVolume[] }) {
   const [open, setOpen] = useState<string>();
+  const [help, setHelp] = useState(false);
+  const load = useCallback(() => getProfile(), []);
+  const { data: profile } = useLoad(load);
+  // To keep fit, only the lower mark matters.
+  const corridor = profile?.goal === 'fitness' ? CORRIDOR.slice(0, 1) : CORRIDOR;
   const shown = muscles.filter((m) => m.sets > 0 || m.target !== null || m.planned !== null);
   const idle = muscles.filter((m) => !shown.includes(m));
-  const scale = Math.max(1, ...shown.map((m) => Math.max(m.sets, m.target ?? 0)));
+  const marks = (m: MuscleVolume) => (m.target === null ? corridor : [m.target]);
+  const scale = Math.max(1, ...shown.map((m) => Math.max(m.sets, ...marks(m))));
 
   return (
     <section className="card">
-      <h2>{t('volume.title')}</h2>
+      <h2>
+        <button type="button" className="link" aria-expanded={help} onClick={() => setHelp(!help)}>
+          {t('volume.title')} ⓘ
+        </button>
+      </h2>
+      {help && <p className="hint">{t('volume.help')}</p>}
       {shown.map((m) => (
         <div key={m.muscle}>
           <button
@@ -24,7 +39,14 @@ export function MuscleBars({ muscles }: { muscles: MuscleVolume[] }) {
             <span>{t(`muscle.${m.muscle}`)}</span>
             <span className="bar">
               <span style={{ width: `${(m.sets / scale) * 100}%` }} />
-              {m.target !== null && <i style={{ left: `${(m.target / scale) * 100}%` }} />}
+              {marks(m).map((sets) => (
+                <i
+                  key={sets}
+                  data-sets={sets}
+                  className={sets === CORRIDOR[2] && m.target === null ? 'soft' : undefined}
+                  style={{ left: `${(sets / scale) * 100}%` }}
+                />
+              ))}
             </span>
             <small>
               {m.target === null

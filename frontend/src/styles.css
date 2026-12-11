@@ -612,6 +612,10 @@ button.bar-row {
   background: var(--text);
 }
 
+.bar i.soft {
+  opacity: 0.4;
+}
+
 .restbar-space {
   height: 72px;
 }
