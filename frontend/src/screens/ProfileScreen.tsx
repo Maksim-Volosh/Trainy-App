@@ -15,6 +15,7 @@ import {
   type Settings,
   type SettingsData,
 } from '../api/client';
+import { ACCENTS, applyAccent } from '../accent';
 import { LoadError, Skeleton } from '../components';
 import { formatNumber, parseNumber } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
@@ -88,74 +89,96 @@ function Training(props: {
   const mode = coach.reserve_mode === 'auto' && !props.reserve ? 'never' : coach.reserve_mode;
 
   return (
-    <section className="card">
-      <h2>{t('profile.training')}</h2>
-      {failed && <p className="error">{t('notSaved')}</p>}
-      <label>
-        {t('profile.reserve')}
-        <select
-          value={mode}
-          onChange={(event) => {
-            const next = event.target.value as ReserveMode;
-            change({ reserve_mode: next });
-            props.onReserve(next !== 'never');
-          }}
-        >
-          {RESERVE_MODES.map(([value, label]) => (
-            <option key={value} value={value}>
-              {t(label)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <p className="hint">{t('profile.reserveHint')}</p>
-      <label>
-        {t('profile.bar')}
-        <input
-          inputMode="decimal"
-          defaultValue={formatNumber(coach.bar_weight)}
-          onBlur={(event) => {
-            const bar = parseNumber(event.target.value);
-            if (bar !== null && bar >= 0 && bar <= 50) change({ bar_weight: bar });
-          }}
+    <>
+      <section className="card">
+        <h2>{t('profile.training')}</h2>
+        {failed && <p className="error">{t('notSaved')}</p>}
+        <label>
+          {t('profile.reserve')}
+          <select
+            value={mode}
+            onChange={(event) => {
+              const next = event.target.value as ReserveMode;
+              change({ reserve_mode: next });
+              props.onReserve(next !== 'never');
+            }}
+          >
+            {RESERVE_MODES.map(([value, label]) => (
+              <option key={value} value={value}>
+                {t(label)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <p className="hint">{t('profile.reserveHint')}</p>
+        <label>
+          {t('profile.bar')}
+          <input
+            inputMode="decimal"
+            defaultValue={formatNumber(coach.bar_weight)}
+            onBlur={(event) => {
+              const bar = parseNumber(event.target.value);
+              if (bar !== null && bar >= 0 && bar <= 50) change({ bar_weight: bar });
+            }}
+          />
+        </label>
+        <label>
+          {t('profile.smallestPlate')}
+          <select
+            value={coach.smallest_plate}
+            onChange={(event) => change({ smallest_plate: Number(event.target.value) })}
+          >
+            {PLATE_SIZES.map((size) => (
+              <option key={size} value={size}>
+                {formatNumber(size)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <p>{t('cautions.title')}</p>
+        <CautionChips selected={coach.cautions} onChange={(cautions) => change({ cautions })} />
+        <p className="hint">{t('cautions.hint')}</p>
+        <Check
+          label="profile.firstWeight"
+          hint="profile.firstWeightHint"
+          checked={
+            coach.first_weight_help ??
+            (props.experience === 'beginner' || props.experience === 'up_to_year')
+          }
+          onChange={(first_weight_help) => change({ first_weight_help })}
         />
-      </label>
-      <label>
-        {t('profile.smallestPlate')}
-        <select
-          value={coach.smallest_plate}
-          onChange={(event) => change({ smallest_plate: Number(event.target.value) })}
-        >
-          {PLATE_SIZES.map((size) => (
-            <option key={size} value={size}>
-              {formatNumber(size)}
-            </option>
+        <Check
+          label="profile.keepAwake"
+          checked={coach.keep_awake}
+          onChange={(keep_awake) => change({ keep_awake })}
+        />
+        <Check
+          label="profile.readiness"
+          checked={coach.readiness}
+          onChange={(readiness) => change({ readiness })}
+        />
+      </section>
+      <section className="card">
+        <h2>{t('profile.accent')}</h2>
+        <div className="accents">
+          {(Object.keys(ACCENTS) as (keyof typeof ACCENTS)[]).map((accent) => (
+            <button
+              key={accent}
+              type="button"
+              className="secondary"
+              aria-pressed={(coach.accent ?? 'orange') === accent}
+              onClick={() => {
+                applyAccent(accent);
+                change({ accent });
+              }}
+            >
+              <i style={{ background: ACCENTS[accent] }} />
+              {t(`accent.${accent}`)}
+            </button>
           ))}
-        </select>
-      </label>
-      <p>{t('cautions.title')}</p>
-      <CautionChips selected={coach.cautions} onChange={(cautions) => change({ cautions })} />
-      <p className="hint">{t('cautions.hint')}</p>
-      <Check
-        label="profile.firstWeight"
-        hint="profile.firstWeightHint"
-        checked={
-          coach.first_weight_help ??
-          (props.experience === 'beginner' || props.experience === 'up_to_year')
-        }
-        onChange={(first_weight_help) => change({ first_weight_help })}
-      />
-      <Check
-        label="profile.keepAwake"
-        checked={coach.keep_awake}
-        onChange={(keep_awake) => change({ keep_awake })}
-      />
-      <Check
-        label="profile.readiness"
-        checked={coach.readiness}
-        onChange={(readiness) => change({ readiness })}
-      />
-    </section>
+        </div>
+      </section>
+    </>
   );
 }
 

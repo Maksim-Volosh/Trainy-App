@@ -42,6 +42,8 @@ export type Settings = Schemas['SettingsResponse'];
 export type SettingsData = Schemas['SettingsData'];
 export type Profile = Schemas['ProfileResponse'];
 export type CoachSettings = Schemas['CoachSettingsData'];
+export type ProgressOverview = Schemas['ProgressResponse'];
+export type ExerciseProgress = Schemas['ExerciseProgressResponse'];
 export type ReserveMode = Schemas['ReserveMode'];
 export type Area = Schemas['Area'];
 export type TemplatePreview = Schemas['TemplatePreviewResponse'];
@@ -84,6 +86,9 @@ export function searchExercises(q: string, muscle: Muscle | '', equipment: Equip
 
 export const getExercise = (id: number, today: string) =>
   request<Exercise>('GET', `/exercises/${id}?today=${today}`);
+
+export const getProgress = (today: string) =>
+  request<ProgressOverview>('GET', `/progress?today=${today}`);
 
 export const createExercise = (data: ExerciseRequest) =>
   request<{ id: number }>('POST', '/exercises', data);

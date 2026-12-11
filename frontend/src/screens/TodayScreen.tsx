@@ -37,6 +37,7 @@ interface Props {
   onWorkout: (id: number) => void;
   onOpenExercise: (id: number) => void;
   onPrograms: () => void;
+  onProgress: () => void;
 }
 
 const PAUSE_ANSWERS: BreakReason[] = ['sick', 'injury', 'rest'];
@@ -121,7 +122,14 @@ function DayList({
   );
 }
 
-export function TodayScreen({ name, version, onWorkout, onOpenExercise, onPrograms }: Props) {
+export function TodayScreen({
+  name,
+  version,
+  onWorkout,
+  onOpenExercise,
+  onPrograms,
+  onProgress,
+}: Props) {
   const [dayId, setDayId] = useState<number | null>(null);
   const [reason, setReason] = useState<BreakReason | null>(null);
   const [skipped, setSkipped] = useState(false);
@@ -455,6 +463,9 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
           )}
         </>
       )}
+      <button type="button" className="link" onClick={onProgress}>
+        {t('progress.link')}
+      </button>
       {data.muscles && <MuscleBars muscles={data.muscles} />}
     </>
   );

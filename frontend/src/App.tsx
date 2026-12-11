@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { Coach } from './Coach';
-import { ApiError, getMe, getProfile, saveProfile, type Profile, type User } from './api/client';
+import { applyAccent } from './accent';
+import {
+  ApiError,
+  getCoachSettings,
+  getMe,
+  getProfile,
+  saveProfile,
+  type Profile,
+  type User,
+} from './api/client';
 import { Home } from './Home';
 import { t } from './i18n';
 import { Onboarding } from './screens/Onboarding';
@@ -27,6 +36,11 @@ function Start({ user }: { user: User }) {
   const [seen, setSeen] = useState<string[] | null>(null);
 
   useEffect(() => {
+    // The default colour is already in place, so a failure here changes nothing.
+    getCoachSettings().then(
+      (coach) => applyAccent(coach.accent),
+      () => undefined,
+    );
     getProfile().then(
       (data) => {
         setSeen(data.hints_seen ?? null);

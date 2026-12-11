@@ -699,10 +699,33 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/progress': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Progress */
+    get: operations['get_progress_api_progress_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /**
+     * Accent
+     * @description The colour of the main actions; the app draws each one itself.
+     * @enum {string}
+     */
+    Accent: 'orange' | 'blue' | 'violet' | 'pink';
     /** ActiveWorkoutData */
     ActiveWorkoutData: {
       /** Id */
@@ -782,6 +805,8 @@ export interface components {
       bar_weight: number;
       /** Smallest Plate */
       smallest_plate: number;
+      /** @default orange */
+      accent: components['schemas']['Accent'];
     };
     /**
      * Code
@@ -962,6 +987,16 @@ export interface components {
       /** Exercise Id */
       exercise_id: number | null;
       confidence: components['schemas']['MatchConfidence'];
+    };
+    /** ExerciseProgressResponse */
+    ExerciseProgressResponse: {
+      /** Exercise Id */
+      exercise_id: number;
+      /** Name */
+      name: string;
+      status: components['schemas']['Status'];
+      before: components['schemas']['ProgressResultResponse'] | null;
+      after: components['schemas']['ProgressResultResponse'];
     };
     /** ExerciseRequest */
     ExerciseRequest: {
@@ -1453,6 +1488,25 @@ export interface components {
       /** Days */
       days: number;
     };
+    /** ProgressResponse */
+    ProgressResponse: {
+      /** Weeks */
+      weeks: components['schemas']['WeekResponse'][];
+      /** Exercises */
+      exercises: components['schemas']['ExerciseProgressResponse'][];
+    };
+    /** ProgressResultResponse */
+    ProgressResultResponse: {
+      /** Weight */
+      weight: number;
+      /** Reps */
+      reps: number;
+      /**
+       * Performed On
+       * Format: date
+       */
+      performed_on: string;
+    };
     /**
      * Progression
      * @enum {string}
@@ -1869,6 +1923,16 @@ export interface components {
       name: string;
       /** Sets */
       sets: number;
+    };
+    /** WeekResponse */
+    WeekResponse: {
+      /**
+       * Start
+       * Format: date
+       */
+      start: string;
+      /** Workouts */
+      workouts: number;
     };
     /**
      * WeightType
@@ -3833,6 +3897,39 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_progress_api_progress_get: {
+    parameters: {
+      query?: {
+        today?: string | null;
+      };
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgressResponse'];
+        };
       };
       /** @description Validation Error */
       422: {

@@ -20,6 +20,7 @@ import { ProfileScreen } from './screens/ProfileScreen';
 import { ProgramEditor } from './screens/ProgramEditor';
 import { ProgramList } from './screens/ProgramList';
 import { ProgramView } from './screens/ProgramView';
+import { ProgressScreen } from './screens/ProgressScreen';
 import { SummaryScreen } from './screens/SummaryScreen';
 import { TodayScreen } from './screens/TodayScreen';
 import { WorkoutScreen } from './screens/WorkoutScreen';
@@ -30,6 +31,7 @@ type Tab = 'today' | 'programs' | 'history' | 'list' | 'profile';
 type Route =
   | { name: Tab }
   | { name: 'import' }
+  | { name: 'progress' }
   | { name: 'program'; id: number | null }
   | { name: 'view'; id: number }
   | { name: 'pick'; onPick: (exercise: ExerciseSummary) => void }
@@ -185,6 +187,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onWorkout={openWorkout}
             onOpenExercise={openExercise}
             onPrograms={() => toRoot('programs')}
+            onProgress={() => push({ name: 'progress' })}
           />
         );
       case 'workout':
@@ -215,7 +218,15 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
       case 'summary':
         return <SummaryScreen id={route.id} onClose={() => toRoot('today')} />;
       case 'history':
-        return <CalendarScreen version={version} onOpen={openWorkout} />;
+        return (
+          <CalendarScreen
+            version={version}
+            onOpen={openWorkout}
+            onProgress={() => push({ name: 'progress' })}
+          />
+        );
+      case 'progress':
+        return <ProgressScreen version={version} onOpen={openExercise} />;
       case 'profile':
         return (
           <ProfileScreen

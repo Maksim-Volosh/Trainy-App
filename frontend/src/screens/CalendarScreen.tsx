@@ -58,8 +58,12 @@ function WorkoutRow({ item, onOpen }: { item: HistoryItem; onOpen: (id: number) 
 /** Past workouts under the calendar come this many at a time. */
 const PAGE = 10;
 
-export function CalendarScreen(props: { version: number; onOpen: (id: number) => void }) {
-  const { version, onOpen } = props;
+export function CalendarScreen(props: {
+  version: number;
+  onOpen: (id: number) => void;
+  onProgress: () => void;
+}) {
+  const { version, onOpen, onProgress } = props;
   // A chosen day shows only itself; without one the past workouts are listed.
   const [selected, setSelected] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
@@ -102,6 +106,9 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
   return (
     <>
       <h1>{t('calendar.title')}</h1>
+      <button type="button" className="link" onClick={onProgress}>
+        {t('progress.link')}
+      </button>
       <div className="month-head">
         <button
           type="button"

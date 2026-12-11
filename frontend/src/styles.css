@@ -1589,3 +1589,35 @@ button.choice.primary {
   stroke-width: 2;
   stroke-linejoin: round;
 }
+
+/* Progress: workouts in each week */
+.week-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+/* Accent choice in the profile */
+.accents {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
+.accents button {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  border: 2px solid transparent;
+}
+
+.accents button[aria-pressed='true'] {
+  border-color: var(--text);
+}
+
+.accents i {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
