@@ -358,6 +358,18 @@ button.item {
   font-size: 14px;
 }
 
+.screen button.item.program-row {
+  justify-content: space-between;
+  margin-bottom: var(--s2);
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+}
+
+.program-row .chevron {
+  color: var(--hint);
+  font-size: 24px;
+}
+
 /* The main action stays under the thumb while the list scrolls. */
 button.bottom {
   position: sticky;
@@ -621,6 +633,14 @@ button.bar-row {
 
 .bar i.soft {
   opacity: 0.4;
+}
+
+/* While resting, the button that records stays above the timer. */
+.screen:has(.restbar) button.log {
+  position: sticky;
+  z-index: 1;
+  bottom: calc(80px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom)));
+  box-shadow: 0 0 0 var(--s1) var(--surface);
 }
 
 .restbar-space {
@@ -1113,6 +1133,18 @@ button.pager-list {
 .offers button[aria-pressed='true'] {
   background: var(--accent);
   color: var(--accent-text);
+}
+
+.offers button.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.offers button.secondary,
+.offers button.secondary[aria-pressed='true'] {
+  border-color: var(--line);
+  background: var(--raised);
+  color: var(--text);
 }
 
 .adjust {

@@ -68,6 +68,7 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
         </p>
       ))}
 
+      {exercises.length > 0 && <h2>{t('summary.exercises')}</h2>}
       {exercises.map((item) => (
         <div key={item.id}>
           <p>{item.name}</p>

@@ -333,6 +333,8 @@ function StepSheet(props: { item: WorkoutExercise; onSaved: () => void; onClose:
 interface Offer {
   label: string;
   weight: number;
+  /** Set when one answer is advised; otherwise the chosen one is marked. */
+  role?: 'primary' | 'secondary';
 }
 
 /** Other weights than the one filled in: after an easy workout, or after an easy set. */
@@ -344,8 +346,13 @@ function offersFor(item: WorkoutExercise): Offer[] {
       {
         label: t('workout.take', { weight: formatWeight(adjustment.weight) }),
         weight: adjustment.weight,
+        role: 'primary',
       },
-      { label: t('workout.keep', { weight: formatWeight(stay) }), weight: stay },
+      {
+        label: t('workout.keep', { weight: formatWeight(stay) }),
+        weight: stay,
+        role: 'secondary',
+      },
     ];
   }
   if (adjustment?.code === 'offer_more' && adjustment.weight !== null) {
@@ -671,6 +678,7 @@ export function ExerciseBlock(props: Props) {
             <button
               key={offer.label}
               type="button"
+              className={offer.role}
               aria-pressed={taken(offer)}
               onClick={() => take(offer.weight)}
             >

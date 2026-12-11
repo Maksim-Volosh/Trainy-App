@@ -27,7 +27,7 @@ export function ProgramList({ version, onOpen }: Props) {
       <ul className="list">
         {data?.map((program) => (
           <li key={program.id}>
-            <button type="button" className="item" onClick={() => onOpen(program.id)}>
+            <button type="button" className="item program-row" onClick={() => onOpen(program.id)}>
               <span>
                 {program.name}
                 <small>
@@ -36,6 +36,9 @@ export function ProgramList({ version, onOpen }: Props) {
                     ...(program.is_active ? [t('programs.active')] : []),
                   ].join(' · ')}
                 </small>
+              </span>
+              <span className="chevron" aria-hidden="true">
+                ›
               </span>
             </button>
           </li>

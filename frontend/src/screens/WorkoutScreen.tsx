@@ -361,6 +361,10 @@ export function WorkoutScreen(props: Props) {
 
   // Asked at the top while nothing is done yet; later it waits at the bottom.
   const feelingFirst = workout.feeling === null && recorded === 0;
+  // With no earlier weight anywhere the answer has no increase to hold back.
+  const nothingToAdd =
+    workout.exercises.length > 0 &&
+    workout.exercises.every((item) => item.suggestion?.previous_weight == null);
   const question = (
     <>
       <p>{t('workout.feeling')}</p>
@@ -374,7 +378,15 @@ export function WorkoutScreen(props: Props) {
           details({ feeling: value });
         }}
       />
-      <small>{t(coach?.readiness === false ? 'stored.only' : 'workout.feelingHint')}</small>
+      <small>
+        {t(
+          coach?.readiness === false
+            ? 'stored.only'
+            : nothingToAdd
+              ? 'workout.feelingFirstHint'
+              : 'workout.feelingHint',
+        )}
+      </small>
     </>
   );
   const feeling = feelingOpen ? (

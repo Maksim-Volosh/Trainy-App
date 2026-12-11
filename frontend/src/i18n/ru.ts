@@ -459,6 +459,7 @@ export const ru = {
   'summary.duration': 'Длительность: {count} мин',
   'summary.totals': 'Упражнений: {exercises}, подходов: {sets}',
   'summary.records': 'Рекорды',
+  'summary.exercises': 'Упражнения',
   'summary.noRecords': 'Без новых рекордов.',
   'summary.easier': 'Сегодня было легче обычного?',
   'summary.yes': 'Да',
@@ -873,6 +874,7 @@ export const ru = {
   'today.earlyKeep': 'Оставить в плане',
   'today.earlyKeepHint': 'Сегодня это дополнительная тренировка, {date} всё по плану.',
   'workout.couldStill': 'Ещё мог:',
+  'workout.feelingFirstHint': 'Пока просто запомним: прибавлять ещё нечего.',
   'workout.feelingHint':
     'Если так себе — сегодня без прибавки. Снижать не будем: решишь по первому подходу.',
   'workout.heldToday': 'Понял. Сегодня держим веса',
