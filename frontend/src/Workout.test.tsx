@@ -388,3 +388,27 @@ test('moves a recorded set that is held and dragged', async () => {
     }),
   );
 });
+
+test('a short workout with a set or two asks whether to keep it', async () => {
+  // Started five minutes before the server time of the test data.
+  workout.exercises[0].sets = [
+    {
+      id: 30,
+      client_key: null,
+      type: 'work',
+      weight: 40,
+      reps: 10,
+      reps_in_reserve: null,
+      note: null,
+      record: null,
+    },
+  ];
+  await renderScreen();
+  fireEvent.click(screen.getByText('Завершить'));
+  expect(screen.getByText('Короткая тренировка')).toBeTruthy();
+  fireEvent.click(screen.getByText('Удалить'));
+
+  await vi.waitFor(() =>
+    expect(requests.some((r) => r.method === 'DELETE' && r.url === '/api/workouts/11')).toBe(true),
+  );
+});

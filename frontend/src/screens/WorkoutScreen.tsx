@@ -67,6 +67,10 @@ interface Props {
   onDeleted: () => void;
 }
 
+/** A workout this short with this few sets is asked about on finishing. */
+const SHORT_MINUTES = 15;
+const SHORT_SETS = 3;
+
 function Duration({ startedAt, offset }: { startedAt: string; offset: number }) {
   const now = useNow(1000);
   return (
@@ -81,6 +85,7 @@ export function WorkoutScreen(props: Props) {
   const [failed, setFailed] = useState(false);
   const [feelingOpen, setFeelingOpen] = useState(false);
   const [listOpen, setListOpen] = useState(false);
+  const [shortOpen, setShortOpen] = useState(false);
   // The workout exercise on the screen; null until the user turns the page.
   const [chosen, setChosen] = useState<number | null>(null);
   const reordered = useRef(false);
@@ -197,8 +202,7 @@ export function WorkoutScreen(props: Props) {
     open: () => props.onOpenExercise(item.exercise_id),
   });
 
-  const finish = async () => {
-    if (!(await confirm(t('workout.finishConfirm')))) return;
+  const complete = async () => {
     if (
       reordered.current &&
       workout.source === 'program' &&
@@ -211,6 +215,18 @@ export function WorkoutScreen(props: Props) {
       kept = (await finishWorkout(id))?.id ?? null;
     });
     if (done) props.onFinished(kept);
+  };
+
+  const recorded = exercises.reduce((sum, item) => sum + item.sets.length, 0);
+  const finish = async () => {
+    const started = workout.started_at ? Date.parse(workout.started_at) : null;
+    const minutes = started === null ? null : (Date.now() + offset - started) / 60_000;
+    // Probably opened by mistake or to try things out: ask instead of keeping it quietly.
+    if (minutes !== null && minutes < SHORT_MINUTES && recorded > 0 && recorded < SHORT_SETS) {
+      setShortOpen(true);
+      return;
+    }
+    if (await confirm(t('workout.finishConfirm'))) await complete();
   };
 
   const remove = async () => {
@@ -262,6 +278,32 @@ export function WorkoutScreen(props: Props) {
     </label>
   );
 
+  // Asked at the top while nothing is done yet; later it waits at the bottom.
+  const feelingFirst = workout.feeling === null && recorded === 0;
+  const question = (
+    <>
+      <p>{t('workout.feeling')}</p>
+      <Chips
+        name={t('workout.feeling')}
+        values={FEELING_VALUES}
+        selected={workout.feeling}
+        label={(value) => FEELINGS[value - 1]}
+        onSelect={(value) => {
+          setFeelingOpen(false);
+          details({ feeling: value });
+        }}
+      />
+      <small>{t('stored.only')}</small>
+    </>
+  );
+  const feeling = feelingOpen ? (
+    <div className="stack">{question}</div>
+  ) : (
+    <button type="button" className="link" onClick={() => setFeelingOpen(true)}>
+      {t('workout.feeling')} {workout.feeling !== null && FEELINGS[workout.feeling - 1]}
+    </button>
+  );
+
   return (
     <>
       <header className="workout-head">
@@ -283,6 +325,7 @@ export function WorkoutScreen(props: Props) {
       </header>
 
       {failed && <p className="error">{t('workout.failed')}</p>}
+      {active && feelingFirst && <section className="card">{question}</section>}
       {active && exercises.length === 0 && (
         <>
           <p className="hint">{t('workout.empty')}</p>
@@ -347,27 +390,7 @@ export function WorkoutScreen(props: Props) {
 
       {!active && exercises.map(block)}
 
-      {active &&
-        (feelingOpen ? (
-          <div className="stack">
-            <p>{t('workout.feeling')}</p>
-            <Chips
-              name={t('workout.feeling')}
-              values={FEELING_VALUES}
-              selected={workout.feeling}
-              label={(value) => FEELINGS[value - 1]}
-              onSelect={(value) => {
-                setFeelingOpen(false);
-                details({ feeling: value });
-              }}
-            />
-            <small>{t('stored.only')}</small>
-          </div>
-        ) : (
-          <button type="button" className="link" onClick={() => setFeelingOpen(true)}>
-            {t('workout.feeling')} {workout.feeling !== null && FEELINGS[workout.feeling - 1]}
-          </button>
-        ))}
+      {active && !feelingFirst && feeling}
 
       {!active && (
         <>
@@ -418,6 +441,34 @@ export function WorkoutScreen(props: Props) {
             {t('workout.addExercise')}
           </button>
           {note}
+        </Sheet>
+      )}
+
+      {shortOpen && (
+        <Sheet title={t('workout.short')} onClose={() => setShortOpen(false)}>
+          <p className="hint">{t('workout.shortText')}</p>
+          <button
+            type="button"
+            className="choice"
+            onClick={() => {
+              setShortOpen(false);
+              void complete();
+            }}
+          >
+            <strong>{t('workout.shortKeep')}</strong>
+            <small>{t('workout.shortKeepHint')}</small>
+          </button>
+          <button
+            type="button"
+            className="choice"
+            onClick={() => {
+              setShortOpen(false);
+              void run(() => deleteWorkout(id)).then((done) => done && onDeleted());
+            }}
+          >
+            <strong>{t('workout.shortDelete')}</strong>
+            <small>{t('workout.shortDeleteHint')}</small>
+          </button>
         </Sheet>
       )}
 
