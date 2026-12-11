@@ -90,7 +90,7 @@ def records_by_set(
 
     def after_break(index: int) -> bool:
         rest = rest_of_muscles(loaded, sessions[index - 1].day, sessions[index].day)
-        return rest >= config.break_days
+        return rest >= config.record_break_days
 
     marks = find_records(sessions, after_break, config)
     return {

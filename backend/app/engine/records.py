@@ -1,7 +1,7 @@
 """Records of one exercise, computed from its whole history.
 
 Gold beats everything done before. Blue beats the best since coming back from a break,
-until the all-time best is matched again.
+until the all-time best is matched again; only the latest blue stays, on the best since.
 """
 
 from collections.abc import Callable
@@ -84,9 +84,12 @@ def find_records(
     all_time = _Best(config)
     since_return: _Best | None = None
     result: list[list[Record | None]] = []
+    # Where the latest blue cup of this return is: a newer one takes it away.
+    last_blue: tuple[int, int] | None = None
     for index, session in enumerate(history):
         if index and after_break(index):
             since_return = _Best(config)
+            last_blue = None
         counted = counted_sets(session)
         # The first workout ever, or after a break, only sets the starting point.
         marks: list[Record | None] = []
@@ -105,6 +108,10 @@ def find_records(
                     blue = since_return.beaten_by(fact)
                     if blue:
                         record = Record(RecordColor.BLUE, blue)
+                        if last_blue is not None:
+                            row, column = last_blue
+                            (result[row] if row < index else marks)[column] = None
+                        last_blue = (index, len(marks))
             if since_return is not None:
                 since_return.add(fact)
                 if since_return.caught_up(all_time):
@@ -112,6 +119,7 @@ def find_records(
                     color = record.color if record else RecordColor.GOLD
                     record = Record(color, kinds, form_returned=True)
                     since_return = None
+                    last_blue = None
             marks.append(record)
         for fact in counted:
             all_time.add(fact)

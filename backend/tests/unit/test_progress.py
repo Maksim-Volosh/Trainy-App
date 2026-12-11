@@ -59,16 +59,30 @@ def test_blue_records_after_a_break_until_the_form_returns() -> None:
     )
     marks = find_records(history, lambda index: index == 1, CONFIG)
     assert marks[1] == [None]
-    blue = marks[2][0]
-    assert blue is not None
-    assert blue.color == RecordColor.BLUE
+    # The blue cup of 55 moves on to 60, which also brings the old form back.
+    assert marks[2] == [None]
     returned = marks[3][0]
     assert returned is not None
+    assert returned.color == RecordColor.BLUE
     assert returned.form_returned
     gold = marks[4][0]
     assert gold is not None
     assert gold.color == RecordColor.GOLD
     assert not gold.form_returned
+
+
+def test_only_the_latest_blue_record_of_a_return_stays() -> None:
+    history = (
+        session(0, fact("60", 8)),
+        session(30, fact("40", 8)),  # back: the starting point
+        session(33, fact("45", 8), fact("47.5", 8)),
+        session(36, fact("50", 8)),
+    )
+    marks = find_records(history, lambda index: index == 1, CONFIG)
+    assert marks[2] == [None, None]
+    latest = marks[3][0]
+    assert latest is not None
+    assert latest.color == RecordColor.BLUE
 
 
 def test_assisted_weight_records_less_help() -> None:
