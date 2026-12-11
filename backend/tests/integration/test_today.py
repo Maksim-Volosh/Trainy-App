@@ -258,3 +258,66 @@ async def test_a_day_without_a_planned_workout_is_a_rest_day(
     )
     body = (await client.get("/api/today", params=params, headers=auth)).json()
     assert not body["rest_day"]
+
+
+async def test_reading_writes_nothing_to_the_journal(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    await do_workout(client, auth, days[0], TODAY - timedelta(days=4))
+    written = "SELECT count(*) FROM suggestions"
+    before = await database.fetchval(written)
+
+    for ago in (0, 1):
+        params = {"today": (TODAY + timedelta(days=ago)).isoformat()}
+        await client.get("/api/today", params=params, headers=auth)
+    await client.get(f"/api/exercises/{exercise}", headers=auth)
+
+    assert await database.fetchval(written) == before
+
+    started = await client.post(
+        "/api/workouts",
+        json={"today": TODAY.isoformat(), "day_id": days[1]},
+        headers=auth,
+    )
+    assert await database.fetchval(written) == before + 1
+    await client.get(f"/api/workouts/{started.json()['id']}", headers=auth)
+    await client.get("/api/workouts/current", headers=auth)
+    assert await database.fetchval(written) == before + 1
+
+
+async def test_the_target_comes_from_the_day_done_last(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    exercise = (await exercise_ids(client, auth, "сгибания на бицепс"))[0]
+    heavy = {**plan(exercise), "reps_low": 5, "reps_high": 8, "custom": True}
+    program = await client.post(
+        "/api/programs",
+        json={
+            "name": "Два дня",
+            "schedule": "rotation",
+            "days": [
+                {"id": None, "name": "А", "weekdays": [], "exercises": [plan(exercise)]},
+                {"id": None, "name": "Б", "weekdays": [], "exercises": [heavy]},
+            ],
+        },
+        headers=auth,
+    )
+    days = [d["id"] for d in program.json()["days"]]
+    card_url = f"/api/exercises/{exercise}"
+
+    card = (await client.get(card_url, headers=auth)).json()
+    assert card["suggestion"]["reps_high"] == 12
+
+    await do_workout(client, auth, days[1], TODAY - timedelta(days=3))
+    card = (await client.get(card_url, headers=auth)).json()
+    assert (card["suggestion"]["reps_low"], card["suggestion"]["reps_high"]) == (5, 8)
+
+    started = await client.post(
+        "/api/workouts", json={"today": TODAY.isoformat(), "day_id": None}, headers=auth
+    )
+    url = f"/api/workouts/{started.json()['id']}/exercises"
+    added = (await client.post(url, json={"exercise_id": exercise}, headers=auth)).json()
+    assert added["exercises"][0]["plan"]["reps_high"] == 8

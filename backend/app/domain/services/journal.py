@@ -4,11 +4,13 @@ from dataclasses import dataclass
 from datetime import date
 
 from app.domain.entities.exercise import ExerciseEntity, Muscle
+from app.domain.entities.program import DayExerciseEntity
 from app.domain.entities.workout import (
     HistoryEntry,
     LoggedSetEntity,
     SetEntity,
     WorkoutEntity,
+    WorkoutSource,
 )
 from app.engine.config import EngineConfig
 from app.engine.progress import Progress, Status, judge_progress
@@ -24,6 +26,7 @@ class Performance:
     workout_id: int
     day: date
     sets: tuple[LoggedSetEntity, ...]
+    imported: bool = False
 
 
 def map_set_to_fact(item: LoggedSetEntity) -> SetFact:
@@ -32,7 +35,8 @@ def map_set_to_fact(item: LoggedSetEntity) -> SetFact:
 
 
 def map_performance_to_session(performance: Performance) -> Session:
-    return Session(performance.day, tuple(map_set_to_fact(s) for s in performance.sets))
+    sets = tuple(map_set_to_fact(s) for s in performance.sets)
+    return Session(performance.day, sets, performance.imported)
 
 
 def map_performance_to_history(performance: Performance) -> HistoryEntry:
@@ -43,6 +47,7 @@ def map_performance_to_history(performance: Performance) -> HistoryEntry:
             SetEntity(v.type, v.weight, v.reps, v.reps_in_reserve, v.note)
             for v in (s.values for s in performance.sets)
         ),
+        performance.imported,
     )
 
 
@@ -54,8 +59,27 @@ def performances(workouts: list[WorkoutEntity], exercise_id: int) -> list[Perfor
             s for item in workout.exercises if item.exercise_id == exercise_id for s in item.sets
         )
         if sets:
-            result.append(Performance(workout.id, workout.performed_on, sets))
+            imported = workout.source == WorkoutSource.IMPORT
+            result.append(Performance(workout.id, workout.performed_on, sets, imported))
     return result
+
+
+def latest_plan(
+    plans: list[tuple[int, DayExerciseEntity]], workouts: list[WorkoutEntity], exercise_id: int
+) -> DayExerciseEntity:
+    """The target of the program day the exercise was done in last, or of the first day.
+
+    plans are (day ID, target) in the order of the days; workouts are oldest first.
+    """
+    by_day: dict[int, DayExerciseEntity] = {}
+    for day_id, plan in plans:
+        by_day.setdefault(day_id, plan)
+    for workout in reversed(workouts):
+        if workout.program_day_id in by_day and any(
+            item.exercise_id == exercise_id and item.sets for item in workout.exercises
+        ):
+            return by_day[workout.program_day_id]
+    return plans[0][1]
 
 
 def muscle_days(

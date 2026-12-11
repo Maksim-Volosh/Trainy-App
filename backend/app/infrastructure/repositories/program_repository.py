@@ -182,7 +182,9 @@ class ProgramRepository(IProgramRepository):
     async def delete(self, program_id: int) -> None:
         await self._session.execute(delete(ProgramModel).where(ProgramModel.id == program_id))
 
-    async def find_plan(self, user_id: int, exercise_id: int) -> DayExerciseEntity | None:
+    async def find_plans(
+        self, user_id: int, exercise_id: int
+    ) -> list[tuple[int, DayExerciseEntity]]:
         statement = (
             select(ProgramExerciseModel)
             .join(ProgramDayModel, ProgramDayModel.id == ProgramExerciseModel.day_id)
@@ -193,10 +195,9 @@ class ProgramRepository(IProgramRepository):
                 ProgramExerciseModel.exercise_id == exercise_id,
             )
             .order_by(ProgramDayModel.position, ProgramExerciseModel.position)
-            .limit(1)
         )
-        model = await self._session.scalar(statement)
-        return None if model is None else map_model_to_plan(model)
+        models = await self._session.scalars(statement)
+        return [(model.day_id, map_model_to_plan(model)) for model in models]
 
     async def get_day(self, day_id: int, user_id: int) -> DayEntity | None:
         statement = (

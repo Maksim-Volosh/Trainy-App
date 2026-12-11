@@ -116,7 +116,7 @@ class WorkoutRepository(IWorkoutRepository):
         self, user_id: int, exercise_id: int, limit: int | None
     ) -> list[HistoryEntry]:
         latest = (
-            select(WorkoutModel.id, WorkoutModel.performed_on)
+            select(WorkoutModel.id, WorkoutModel.performed_on, WorkoutModel.source)
             .join(WorkoutExerciseModel, WorkoutExerciseModel.workout_id == WorkoutModel.id)
             .join(SetModel, SetModel.workout_exercise_id == WorkoutExerciseModel.id)
             .where(
@@ -129,7 +129,7 @@ class WorkoutRepository(IWorkoutRepository):
             .subquery()
         )
         statement = (
-            select(latest.c.id, latest.c.performed_on, SetModel)
+            select(latest.c.id, latest.c.performed_on, latest.c.source, SetModel)
             .join(WorkoutExerciseModel, WorkoutExerciseModel.workout_id == latest.c.id)
             .join(SetModel, SetModel.workout_exercise_id == WorkoutExerciseModel.id)
             .where(WorkoutExerciseModel.exercise_id == exercise_id)
@@ -154,10 +154,13 @@ class WorkoutRepository(IWorkoutRepository):
                         reps_in_reserve=model.reps_in_reserve,
                         note=model.note,
                     )
-                    for _, _, model in group
+                    for *_, model in group
                 ),
+                imported=source == WorkoutSource.IMPORT,
             )
-            for (workout_id, day), group in groupby(rows, key=lambda row: (row[0], row[1]))
+            for (workout_id, day, source), group in groupby(
+                rows, key=lambda row: (row[0], row[1], row[2])
+            )
         ]
 
     async def days_loading(self, user_id: int, muscles: tuple[Muscle, ...]) -> list[date]:

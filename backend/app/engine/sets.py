@@ -36,8 +36,10 @@ def counted_sets(session: Session) -> list[SetFact]:
     sets = counted(session.sets)
     if not session.imported or not sets:
         return sets
-    light = max(s.weight for s in sets) * IMPORT_WARMUP_SHARE
-    return [s for s in sets if s.weight >= light]
+    heaviest = max(s.weight for s in sets)
+    if heaviest <= 0:
+        return sets
+    return [s for s in sets if s.weight >= heaviest * IMPORT_WARMUP_SHARE]
 
 
 def working_weight(session: Session, scheme: Scheme) -> Decimal:

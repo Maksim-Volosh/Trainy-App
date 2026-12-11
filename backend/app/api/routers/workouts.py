@@ -220,6 +220,22 @@ async def delete_set(
     return await _respond(container, user.id, workout_id) if kept else None
 
 
+@router.post(
+    "/workouts/{workout_id}/exercises/{workout_exercise_id}/rest-more",
+    response_model=WorkoutResponse,
+)
+async def rest_more(
+    workout_id: int,
+    workout_exercise_id: int,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> WorkoutResponse:
+    await container.control_rest().rest_more(
+        user.id, workout_id, workout_exercise_id, datetime.now(UTC)
+    )
+    return await _respond(container, user.id, workout_id)
+
+
 @router.post("/rest/adjust", status_code=status.HTTP_204_NO_CONTENT)
 async def adjust_rest(
     request: RestAdjustRequest,

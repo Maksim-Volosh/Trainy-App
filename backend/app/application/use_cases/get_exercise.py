@@ -2,6 +2,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
 
+from app.application.services.workout_planner import WorkoutPlanner
 from app.application.services.workout_view import map_settings_to_addons
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
 from app.domain.entities.exercise import ExerciseEntity, ExerciseSettingsEntity
@@ -25,6 +26,8 @@ from app.engine.config import EngineConfig
 from app.engine.progress import Progress, Status
 from app.engine.records import Record, estimate_max
 from app.engine.sets import counted_sets, detect_scheme, working_weight
+from app.engine.types import Target
+from app.engine.types import WeightType as EngineWeightType
 
 
 @dataclass(frozen=True)
@@ -59,7 +62,9 @@ class GetExercise:
         log: IWorkoutLogRepository,
         history_limit: int,
         config: EngineConfig,
+        planner: WorkoutPlanner,
     ) -> None:
+        self._planner = planner
         self._preferences = preferences
         self._log = log
         self._config = config
@@ -79,15 +84,20 @@ class GetExercise:
         days = await self._workouts.days_loading(user_id, exercise.primary_muscles)
         preferences = await self._preferences.get_settings(user_id)
         workouts = await self._log.list_all(user_id)
-        suggestion = await self._suggest_exercise.execute(
+        plan = await self._planner.plan(user_id, exercise, workouts)
+        suggestion = self._suggest_exercise.execute(
             user_id,
             exercise,
             step,
             history,
             days,
             today,
+            target=Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression),
             addons=map_settings_to_addons(preferences),
             unwell_days=unwell_days(workouts),
+            weight_type=EngineWeightType(
+                (settings and settings.weight_type) or exercise.weight_type
+            ),
         )
 
         visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}

@@ -12,6 +12,7 @@ from app.domain.entities.exercise import (
 from app.domain.entities.preferences import UserSettingsEntity
 from app.domain.entities.workout import (
     HistoryEntry,
+    SetType,
     WorkoutEntity,
     WorkoutExerciseEntity,
 )
@@ -33,7 +34,8 @@ from app.engine.plan import PlannedSet, remaining_sets, warmup_sets
 from app.engine.records import Record
 from app.engine.sets import counted
 from app.engine.suggest import adjust_during_workout, overachieved, with_taken_weight
-from app.engine.types import Addons, BreakReason, Reason, Scheme, Target
+from app.engine.types import Addons, BreakReason, Reason, Scheme, SetFact, Target
+from app.engine.types import WeightType as EngineWeightType
 
 
 @dataclass(frozen=True)
@@ -98,6 +100,18 @@ class WorkoutViewBuilder:
         self._rest_rules = rest_rules
         self._config = config
 
+    def _rest_before_latest(self, item: WorkoutExerciseEntity) -> tuple[SetFact | None, int | None]:
+        """The first working set and the seconds rested before the latest one."""
+        working = [s for s in item.sets if s.values.type in (SetType.WORK, SetType.FAILURE)]
+        if len(working) < 2:
+            return None, None
+        latest = working[-1]
+        previous = item.sets[item.sets.index(latest) - 1]
+        if latest.done_at is None or previous.done_at is None:
+            return None, None
+        between = int((latest.done_at - previous.done_at).total_seconds())
+        return map_set_to_fact(working[0]), max(0, between - self._config.set_seconds)
+
     async def build(
         self, user_id: int, workout: WorkoutEntity, all_workouts: list[WorkoutEntity]
     ) -> WorkoutView:
@@ -159,7 +173,8 @@ class WorkoutViewBuilder:
             plan = item.plan
             target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
             history = [map_performance_to_history(p) for p in reversed(done_before)]
-            suggestion = await self._suggest_exercise.execute(
+            weight_type = (own and own.weight_type) or exercise.weight_type
+            suggestion = self._suggest_exercise.execute(
                 user_id,
                 exercise,
                 step,
@@ -170,6 +185,7 @@ class WorkoutViewBuilder:
                 break_reason=workout.break_reason or BreakReason.REST,
                 addons=map_settings_to_addons(settings),
                 unwell_days=unwell_days(before),
+                weight_type=EngineWeightType(weight_type),
             )
             done = tuple(map_set_to_fact(s) for s in item.sets)
             decision = with_taken_weight(suggestion.decision, done)
@@ -180,7 +196,16 @@ class WorkoutViewBuilder:
                 # The light sets of a pyramid say nothing about the heavy one.
                 heavy = decision.weight is None or last.weight >= decision.weight
                 if plan.scheme == Scheme.STRAIGHT or heavy:
-                    adjustment = adjust_during_workout(last, target, step, self._config)
+                    first, rested = self._rest_before_latest(item)
+                    adjustment = adjust_during_workout(
+                        last,
+                        target,
+                        step,
+                        self._config,
+                        weight_type=EngineWeightType(weight_type),
+                        first=first,
+                        rested=rested,
+                    )
             session = map_performance_to_session(previous) if previous else None
             planned = remaining_sets(decision, session, done, adjustment)
             if not warm and planned:

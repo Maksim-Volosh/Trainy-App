@@ -31,8 +31,10 @@ class IProgramRepository(ABC):
     async def delete(self, program_id: int) -> None: ...
 
     @abstractmethod
-    async def find_plan(self, user_id: int, exercise_id: int) -> DayExerciseEntity | None:
-        """How the active program wants the exercise done, if it has it."""
+    async def find_plans(
+        self, user_id: int, exercise_id: int
+    ) -> list[tuple[int, DayExerciseEntity]]:
+        """How each day of the active program wants the exercise done, as (day ID, target)."""
 
     @abstractmethod
     async def get_day(self, day_id: int, user_id: int) -> DayEntity | None: ...

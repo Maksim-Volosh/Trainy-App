@@ -416,3 +416,27 @@ async def test_recorded_sets_change_places(
     assert [s["id"] for s in moved.json()["exercises"][0]["sets"]] == [third, first, second]
     again = (await client.get(f"/api/workouts/{workout['id']}", headers=auth)).json()
     assert [s["reps"] for s in again["exercises"][0]["sets"]] == [8, 12, 10]
+
+
+async def test_a_sharp_drop_asks_for_a_longer_rest(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout, sets_url = await start_with_exercise(client, auth)
+    await client.post(sets_url, json=new_set(80, 12), headers=auth)
+    # The first set was recorded two minutes ago: about 75 seconds of rest.
+    await database.execute("UPDATE sets SET done_at = done_at - interval '2 minutes'")
+
+    body = (await client.post(sets_url, json=new_set(80, 8), headers=auth)).json()
+
+    item = body["exercises"][0]
+    advice = item["adjustment"]
+    assert (advice["code"], advice["params"]["first"], advice["params"]["reps"]) == (
+        "rest_more",
+        "12",
+        "8",
+    )
+    url = f"/api/workouts/{workout['id']}/exercises/{item['id']}/rest-more"
+    longer = (await client.post(url, headers=auth)).json()
+    assert longer["exercises"][0]["rest_seconds"] == item["rest_seconds"] + 60
+    assert longer["rest"]["seconds"] == body["rest"]["seconds"] + 60

@@ -46,6 +46,7 @@ class HistoryEntry:
     workout_id: int | None
     performed_on: date
     sets: tuple[SetEntity, ...]
+    imported: bool  # warm-ups are not marked there
 
 
 class ReplaceReason(StrEnum):

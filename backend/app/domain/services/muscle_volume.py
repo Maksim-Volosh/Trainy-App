@@ -6,7 +6,13 @@ from decimal import Decimal
 
 from app.domain.entities.exercise import ExerciseEntity, Muscle
 from app.domain.entities.program import ProgramEntity, Schedule
-from app.domain.entities.workout import SetType, WorkoutEntity
+from app.domain.entities.workout import (
+    SetType,
+    WorkoutEntity,
+    WorkoutExerciseEntity,
+    WorkoutSource,
+)
+from app.engine.config import IMPORT_WARMUP_SHARE
 
 
 def _shares(exercise: ExerciseEntity) -> dict[Muscle, Decimal]:
@@ -21,6 +27,15 @@ class MuscleVolume:
     exercises: dict[int, Decimal]  # where they came from, by exercise ID
 
 
+def set_count(workout: WorkoutEntity, item: WorkoutExerciseEntity) -> int:
+    """Sets that count for the muscles: no warm-ups, also the unmarked ones of an import."""
+    weights = [s.values.weight for s in item.sets if s.values.type != SetType.WARMUP]
+    if workout.source == WorkoutSource.IMPORT and weights and max(weights) > 0:
+        light = max(weights) * IMPORT_WARMUP_SHARE
+        return sum(1 for w in weights if w >= light)
+    return len(weights)
+
+
 def weekly_volume(
     workouts: list[WorkoutEntity], exercises: dict[int, ExerciseEntity], today: date
 ) -> list[MuscleVolume]:
@@ -32,7 +47,7 @@ def weekly_volume(
             continue
         for item in workout.exercises:
             exercise = exercises.get(item.exercise_id)
-            sets = sum(1 for s in item.sets if s.values.type != SetType.WARMUP)
+            sets = set_count(workout, item)
             if exercise is None or not sets:
                 continue
             for muscle, share in _shares(exercise).items():

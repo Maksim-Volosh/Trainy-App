@@ -3,8 +3,16 @@ from decimal import Decimal
 
 import pytest
 
-from app.domain.entities.workout import LoggedSetEntity, SetType, SetValues
-from app.domain.services.journal import Performance, progress_of
+from app.domain.entities.workout import (
+    LoggedSetEntity,
+    SetType,
+    SetValues,
+    WorkoutEntity,
+    WorkoutExerciseEntity,
+    WorkoutSource,
+)
+from app.domain.services.journal import Performance, performances, progress_of
+from app.domain.services.muscle_volume import set_count
 from app.engine.config import EngineConfig
 from app.engine.plan import remaining_sets, warmup_sets
 from app.engine.progress import Status, judge_progress
@@ -206,3 +214,37 @@ def test_warmups_lead_up_to_the_working_weight_until_the_first_working_set() -> 
 def test_no_warmups_for_light_weights() -> None:
     assert warmup_sets(Decimal("17.5"), Decimal("2.5"), (), CONFIG) == ()
     assert warmup_sets(None, Decimal("2.5"), (), CONFIG) == ()
+
+
+def test_light_imported_sets_are_not_counted_in_the_week() -> None:
+    done = tuple(
+        LoggedSetEntity(i, SetValues(SetType.WORK, Decimal(w), 10, None, None), None, None)
+        for i, w in enumerate((20, 60, 60))
+    )
+    item = WorkoutExerciseEntity(
+        id=1,
+        exercise_id=7,
+        plan=None,
+        replaced_exercise_id=None,
+        replace_reason=None,
+        sets=done,
+    )
+    workout = WorkoutEntity(
+        id=1,
+        user_id=1,
+        performed_on=START,
+        source=WorkoutSource.IMPORT,
+        started_at=None,
+        finished_at=None,
+        program_day_id=None,
+        day_name=None,
+        feeling=None,
+        felt_easier=None,
+        note=None,
+        break_reason=None,
+        rest=None,
+        exercises=(item,),
+    )
+
+    assert performances([workout], 7)[0].imported
+    assert set_count(workout, item) == 2

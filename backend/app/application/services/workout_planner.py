@@ -5,7 +5,11 @@ from app.domain.entities.workout import PlanEntity, WorkoutEntity
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
-from app.domain.services.journal import map_performance_to_session, performances
+from app.domain.services.journal import (
+    latest_plan,
+    map_performance_to_session,
+    performances,
+)
 from app.engine.config import EngineConfig
 from app.engine.suggest import default_target
 
@@ -34,8 +38,9 @@ class WorkoutPlanner:
         self, user_id: int, exercise: ExerciseEntity, workouts: list[WorkoutEntity]
     ) -> PlanEntity:
         """The active program's target, or one read from the history."""
-        stored = await self._programs.find_plan(user_id, exercise.id)
-        if stored is not None:
+        plans = await self._programs.find_plans(user_id, exercise.id)
+        if plans:
+            stored = latest_plan(plans, workouts, exercise.id)
             rest = await self.rest_for(user_id, exercise.id, stored.rest_seconds)
             return PlanEntity(
                 stored.scheme,

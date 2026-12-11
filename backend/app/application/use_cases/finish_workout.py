@@ -55,22 +55,23 @@ class FinishWorkout:
         has_sets = any(item.sets for item in workout.exercises)
         outcomes = []
         if has_sets:
-            # Built first: it records the suggestions in the journal and commits them.
             view = await self._views.build(user_id, workout, await self._log.list_all(user_id))
             for exercise in view.exercises:
                 suggestion = exercise.suggestion
-                if suggestion is None or suggestion.journal_id is None:
+                if suggestion is None or suggestion.entry is None:
                     continue
                 done = tuple(map_set_to_fact(s) for s in exercise.item.sets)
                 outcome = classify_outcome(suggestion.decision.weight, done)
-                outcomes.append((suggestion.journal_id, outcome))
+                outcomes.append((suggestion.entry, outcome))
         await self._locks.lock_user(user_id)
         if not has_sets:
             # A set may have arrived while this request was getting here.
             current = await self._log.get(workout.id, user_id)
             if current is None or any(item.sets for item in current.exercises):
                 return True
-        for journal_id, outcome in outcomes:
+        for entry, outcome in outcomes:
+            # Already there since the start, unless the exercise was added later.
+            journal_id, _ = await self._journal.add_if_new(entry)
             await self._journal.set_outcome(journal_id, workout.id, outcome)
         if has_sets:
             await self._log.finish(workout.id, finished_at)

@@ -116,6 +116,7 @@ class RequestContainer:
             WorkoutLogRepository(self._session),
             self._settings.exercise_history_limit,
             self._settings.engine,
+            self.workout_planner(),
         )
 
     def save_program(self) -> SaveProgram:
@@ -130,12 +131,7 @@ class RequestContainer:
         return self._settings.engine
 
     def suggest_exercise(self) -> SuggestExercise:
-        return SuggestExercise(
-            SuggestionRepository(self._session),
-            ProgramRepository(self._session),
-            UnitOfWork(self._session),
-            self._settings.engine,
-        )
+        return SuggestExercise(self._settings.engine)
 
     def rest_rules(self) -> RestRules:
         return RestRules(self.exercise_defaults(), self._settings.rest_warmup_seconds)
@@ -181,6 +177,8 @@ class RequestContainer:
             ProgramRepository(self._session),
             self.workout_planner(),
             self.finish_workout(),
+            SuggestionRepository(self._session),
+            self.workout_views(),
             UnitOfWork(self._session),
         )
 
@@ -212,6 +210,10 @@ class RequestContainer:
             ExerciseSettingsRepository(self._session),
             RestMessageRepository(self._session),
             UnitOfWork(self._session),
+            self._exercises(),
+            PreferencesRepository(self._session),
+            self.rest_rules(),
+            self._settings.engine.rest_more_seconds,
         )
 
     def deliver_rest_messages(self) -> DeliverRestMessages:

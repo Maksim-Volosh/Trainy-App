@@ -1,8 +1,13 @@
 from dataclasses import replace
 from datetime import datetime, timedelta
 
+from app.application.services.workout_view import RestRules
+from app.application.use_cases.change_workout import find_item
 from app.domain.entities.exercise import ExerciseSettingsEntity
+from app.domain.exceptions import ExerciseNotFoundError, WorkoutNotFoundError
+from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
+from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.rest_message_repository import IRestMessageRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
@@ -19,7 +24,15 @@ class ControlRest:
         exercise_settings: IExerciseSettingsRepository,
         messages: IRestMessageRepository,
         uow: IUnitOfWork,
+        exercises: IExerciseRepository,
+        preferences: IPreferencesRepository,
+        rest_rules: RestRules,
+        extra_seconds: int,
     ) -> None:
+        self._exercises = exercises
+        self._preferences = preferences
+        self._rest_rules = rest_rules
+        self._extra = extra_seconds
         self._log = log
         self._locks = locks
         self._exercise_settings = exercise_settings
@@ -49,6 +62,32 @@ class ControlRest:
             await self._log.set_rest(workout.id, None)
             await self._messages.clear(user_id)
         else:
+            await self._log.set_rest(workout.id, replace(rest, seconds=seconds, ends_at=ends_at))
+            await self._messages.reschedule(user_id, ends_at)
+        await self._uow.commit()
+
+    async def rest_more(
+        self, user_id: int, workout_id: int, workout_exercise_id: int, now: datetime
+    ) -> None:
+        """A longer rest for one exercise till the end of this workout."""
+        await self._locks.lock_user(user_id)
+        workout = await self._log.get(workout_id, user_id)
+        if workout is None:
+            raise WorkoutNotFoundError
+        item = find_item(workout, workout_exercise_id)
+        exercise = await self._exercises.get_visible(item.exercise_id, user_id)
+        if exercise is None:
+            raise ExerciseNotFoundError
+        if item.plan is None or not workout.is_active:
+            return
+        settings = await self._preferences.get_settings(user_id)
+        usual = self._rest_rules.working(item.plan.rest_seconds, exercise.is_compound, settings)
+        await self._log.set_exercise_rest(item.id, min(usual + self._extra, _LIMIT_SECONDS))
+        rest = workout.rest
+        if rest is not None and rest.workout_exercise_id == item.id:
+            seconds = min(rest.seconds + self._extra, _LIMIT_SECONDS)
+            # A rest already over starts again for the extra time.
+            ends_at = max(rest.ends_at, now) + timedelta(seconds=self._extra)
             await self._log.set_rest(workout.id, replace(rest, seconds=seconds, ends_at=ends_at))
             await self._messages.reschedule(user_id, ends_at)
         await self._uow.commit()

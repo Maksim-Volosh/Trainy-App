@@ -32,6 +32,7 @@ from app.domain.services.schedule import missed_workout, planned_workouts
 from app.engine.config import EngineConfig
 from app.engine.progress import Status
 from app.engine.types import BreakReason, Flag, Target
+from app.engine.types import WeightType as EngineWeightType
 
 # Time of a set itself, for the length estimate of a day never done yet.
 _SET_SECONDS = 45
@@ -179,7 +180,7 @@ class GetToday:
             own = await self._exercise_settings.get(user_id, exercise.id)
             done = performances(workouts, exercise.id)
             loaded = muscle_days(workouts, exercises, exercise.primary_muscles)
-            suggestion = await self._suggest_exercise.execute(
+            suggestion = self._suggest_exercise.execute(
                 user_id,
                 exercise,
                 (own and own.step) or exercise.step,
@@ -191,6 +192,7 @@ class GetToday:
                 ),
                 break_reason=break_reason or BreakReason.REST,
                 unwell_days=unwell_days(workouts),
+                weight_type=EngineWeightType((own and own.weight_type) or exercise.weight_type),
                 addons=map_settings_to_addons(settings),
             )
             weight = suggestion.decision.weight

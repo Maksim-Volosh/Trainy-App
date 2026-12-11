@@ -94,6 +94,9 @@ class SuggestionData(BaseModel):
     reasons: list[ReasonData]
     flags: list[Flag]
     options: list[OptionData]
+    main: Code  # the code whose text explains the weight
+    would_be: float | None  # what progression gave before a limit
+    limit: Code | None
 
 
 class BestData(BaseModel):
@@ -214,6 +217,7 @@ def map_card_to_response(
                         SetEntity(SetType(f.kind), f.weight, f.reps, f.reps_in_reserve, None)
                         for f in s.sets
                     ),
+                    s.imported,
                 )
             )
             for s in card.progress.sessions
@@ -268,6 +272,9 @@ def map_suggestion_to_data(suggestion: ExerciseSuggestion) -> SuggestionData:
             OptionData(choice=o.choice, weight=float(o.weight), reps_high=o.reps_high)
             for o in decision.options
         ],
+        main=decision.main,
+        would_be=None if decision.would_be is None else float(decision.would_be),
+        limit=decision.limit,
     )
 
 
