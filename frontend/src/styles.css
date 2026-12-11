@@ -143,9 +143,10 @@ h2 {
   display: none;
 }
 
-/* Text and chips lying straight on the page start at the edge of the cards. */
+/* Text lying straight on the page starts a little inside the edge of the cards: their round
+   corners make text set exactly on the edge look as if it sticks out to the left. */
 :root {
-  --inset: 0px;
+  --inset: var(--s2);
 }
 
 .screen
@@ -1899,7 +1900,7 @@ button.status::after {
 
 /* The chip under a title starts where the title does. */
 button.chip.time {
-  margin: var(--s2) 0 0 var(--inset);
+  margin: var(--s2) 0 0;
 }
 
 /* The main action: last on the screen, above the tabs, never lying on the last row. */
