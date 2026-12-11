@@ -14,6 +14,8 @@ import {
   getWorkout,
   listPrograms,
   removeWorkoutExercise,
+  reportPain,
+  stopExercise,
   reorderSets,
   reorderWorkout,
   restMore,
@@ -28,13 +30,14 @@ import {
   type WorkoutExercise,
 } from '../api/client';
 import { Chips, LoadError, Sheet, Skeleton } from '../components';
-import { formatClock, formatDate } from '../format';
+import { formatClock, formatDate, today } from '../format';
 import { t } from '../i18n';
 import { confirm, haptic } from '../telegram';
 import { useLoad } from '../useLoad';
 import { ExerciseBlock, type ExerciseActions } from './ExerciseBlock';
 import { toDraft, toRequest } from './programDraft';
 import { clockOffset } from './rest';
+import { takeReplaceRequest } from './replaceRequest';
 import { RestBar } from './RestBar';
 import { moved, useDragOrder } from './useDragOrder';
 import { useNow } from './useNow';
@@ -108,6 +111,7 @@ export function WorkoutScreen(props: Props) {
   // The workout exercise on the screen; null until the user turns the page.
   const [chosen, setChosen] = useState<number | null>(null);
   const reordered = useRef(false);
+  const [replacing] = useState(takeReplaceRequest);
   const touch = useRef<{ x: number; y: number }>(undefined);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const settings = useLoad(useCallback(() => getSettings(), []));
@@ -170,7 +174,10 @@ export function WorkoutScreen(props: Props) {
 
   // The first exercise with something left to do, until the user chooses one.
   const exercises = state?.workout.exercises ?? [];
-  const first = exercises.find((item) => item.planned.length) ?? exercises[0];
+  const first =
+    exercises.find((item) => item.exercise_id === replacing) ??
+    exercises.find((item) => item.planned.length) ??
+    exercises[0];
   // Kept once picked, so recording the last set does not turn the page by itself.
   if (chosen === null && first) setChosen(first.id);
 
@@ -209,6 +216,21 @@ export function WorkoutScreen(props: Props) {
     remove: (setId) => run(() => deleteSet(id, setId)),
     reorder: (ids) => void run(() => reorderSets(id, item.id, ids)),
     restMore: () => void run(() => restMore(id, item.id)),
+    reportPain: (area) =>
+      run(async () => {
+        await reportPain({
+          area,
+          exercise_id: item.exercise_id,
+          workout_id: id,
+          today: today(),
+        });
+        return getWorkout(id);
+      }),
+    stop: () => {
+      // With nothing recorded the exercise leaves the workout.
+      if (!item.sets.length) setChosen(null);
+      void run(() => stopExercise(id, item.id));
+    },
     removeExercise: () => {
       setChosen(null);
       void run(() => removeWorkoutExercise(id, item.id));
@@ -293,6 +315,7 @@ export function WorkoutScreen(props: Props) {
       askReserve={askReserve}
       reserveHint={askReserve && reserveHintFor(id)}
       actions={actionsFor(item)}
+      startReplacing={active && item.exercise_id === replacing}
       onNext={position < exercises.length - 1 ? () => show(position + 1) : undefined}
     />
   );

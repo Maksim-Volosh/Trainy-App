@@ -294,6 +294,7 @@ test.each([
   const found = await screen.findByText(opener, { exact: false });
   if (!asked) fireEvent.click(found);
   fireEvent.click(screen.getByText('Что-то болит'));
+  fireEvent.click(screen.getByRole('button', { name: 'Плечо' }));
 
   await vi.waitFor(() => expect(urls.at(-1)).toContain('break_reason=injury'));
 });

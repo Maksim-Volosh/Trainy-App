@@ -10,6 +10,8 @@ export const TODAY: Today = {
   rest_day: false,
   last_workout: null,
   muscles: null,
+  limit_questions: [],
+  whats_new: false,
 };
 
 export const SETTINGS = {
@@ -78,6 +80,10 @@ export const WORKOUT: Workout = {
         { weight: 40, reps: 9, type: 'work' },
       ],
       adjustment: null,
+      pain: null,
+      pain_today: false,
+      caution_note: null,
+      lighter_weight: null,
     },
   ],
 };

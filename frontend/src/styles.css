@@ -1504,3 +1504,26 @@ button.icon {
   color: var(--hint);
   font-size: 14px;
 }
+
+/* The note under an exercise name: about pain or about what to take care of. */
+.exercise-note {
+  color: var(--hint);
+  font-size: 14px;
+}
+
+.exercise-note.pain {
+  color: var(--danger);
+}
+
+.exercise-note.pain::before {
+  content: '● ';
+}
+
+.badges em.danger {
+  color: var(--danger);
+}
+
+/* The main one of several choices. */
+button.choice.primary {
+  border: 1px solid var(--accent);
+}

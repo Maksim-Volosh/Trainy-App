@@ -507,6 +507,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/workouts/{workout_id}/exercises/{workout_exercise_id}/stop': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Stop Workout Exercise */
+    post: operations['stop_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__stop_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/today': {
     parameters: {
       query?: never;
@@ -606,6 +623,41 @@ export interface paths {
     put?: never;
     /** Export Data */
     post: operations['export_data_api_export_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/limits': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Limits */
+    get: operations['list_limits_api_limits_get'];
+    put?: never;
+    /** Report Pain */
+    post: operations['report_pain_api_limits_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/limits/{limit_id}/answer': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Answer Limit */
+    post: operations['answer_limit_api_limits__limit_id__answer_post'];
     delete?: never;
     options?: never;
     head?: never;
@@ -1052,6 +1104,34 @@ export interface components {
       /** Reps */
       reps: number;
     };
+    /** LimitAnswerRequest */
+    LimitAnswerRequest: {
+      /**
+       * Answer
+       * @enum {string}
+       */
+      answer: 'gone' | 'still';
+      /**
+       * Today
+       * Format: date
+       */
+      today: string;
+    };
+    /** LimitData */
+    LimitData: {
+      /** Id */
+      id: number;
+      area: components['schemas']['Area'];
+      /** Exercise Id */
+      exercise_id: number | null;
+      /** Exercise Name */
+      exercise_name: string | null;
+      /**
+       * Since
+       * Format: date
+       */
+      since: string;
+    };
     /** LoggedSetData */
     LoggedSetData: {
       /** Id */
@@ -1123,6 +1203,19 @@ export interface components {
       /** Sources */
       sources: components['schemas']['VolumeSourceData'][];
     };
+    /** NewLimitRequest */
+    NewLimitRequest: {
+      area: components['schemas']['Area'];
+      /** Exercise Id */
+      exercise_id?: number | null;
+      /** Workout Id */
+      workout_id?: number | null;
+      /**
+       * Today
+       * Format: date
+       */
+      today: string;
+    };
     /** NewSetRequest */
     NewSetRequest: {
       type: components['schemas']['SetType'];
@@ -1154,6 +1247,15 @@ export interface components {
     OrderRequest: {
       /** Ids */
       ids: number[];
+    };
+    /** PainData */
+    PainData: {
+      area: components['schemas']['Area'];
+      /**
+       * Since
+       * Format: date
+       */
+      since: string;
     };
     /** PlanChangeRequest */
     PlanChangeRequest: {
@@ -1609,6 +1711,9 @@ export interface components {
       record_close: boolean;
       /** Plateau */
       plateau: boolean;
+      pain: components['schemas']['PainData'] | null;
+      /** Caution Note */
+      caution_note: ('raise' | 'bench' | 'overhead' | 'upright_row') | null;
     };
     /** TodayResponse */
     TodayResponse: {
@@ -1623,6 +1728,10 @@ export interface components {
       missed: components['schemas']['PlannedWorkoutData'] | null;
       /** Rest Day */
       rest_day: boolean;
+      /** Limit Questions */
+      limit_questions: components['schemas']['LimitData'][];
+      /** Whats New */
+      whats_new: boolean;
       /** Muscles */
       muscles: components['schemas']['MuscleData'][] | null;
     };
@@ -1695,6 +1804,13 @@ export interface components {
       /** Planned */
       planned: components['schemas']['PlannedSetData'][];
       adjustment: components['schemas']['ReasonData'] | null;
+      pain: components['schemas']['PainData'] | null;
+      /** Pain Today */
+      pain_today: boolean;
+      /** Caution Note */
+      caution_note: ('raise' | 'bench' | 'overhead' | 'upright_row') | null;
+      /** Lighter Weight */
+      lighter_weight: number | null;
     };
     /** WorkoutResponse */
     WorkoutResponse: {
@@ -3091,6 +3207,40 @@ export interface operations {
       };
     };
   };
+  stop_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__stop_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        workout_id: number;
+        workout_exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['WorkoutResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
   get_today_api_today_get: {
     parameters: {
       query: {
@@ -3360,6 +3510,105 @@ export interface operations {
       cookie?: never;
     };
     requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  list_limits_api_limits_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LimitData'][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  report_pain_api_limits_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['NewLimitRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  answer_limit_api_limits__limit_id__answer_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        limit_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LimitAnswerRequest'];
+      };
+    };
     responses: {
       /** @description Successful Response */
       204: {

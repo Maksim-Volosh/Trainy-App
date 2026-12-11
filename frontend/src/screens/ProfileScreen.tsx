@@ -20,6 +20,7 @@ import { parseNumber } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { ProfileForm, type ProfileField } from './ProfileForm';
+import { CautionChips } from './Pain';
 
 export const APP_VERSION = '1.0';
 
@@ -112,6 +113,9 @@ function Training(props: {
         </select>
       </label>
       <p className="hint">{t('profile.reserveHint')}</p>
+      <p>{t('cautions.title')}</p>
+      <CautionChips selected={coach.cautions} onChange={(cautions) => change({ cautions })} />
+      <p className="hint">{t('cautions.hint')}</p>
       <Check
         label="profile.keepAwake"
         checked={coach.keep_awake}

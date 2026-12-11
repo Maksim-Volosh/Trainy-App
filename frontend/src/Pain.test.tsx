@@ -1,0 +1,123 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+
+import { type Workout } from './api/client';
+import { ru } from './i18n/ru';
+import { LimitCard, WhatsNew } from './screens/Pain';
+import { WorkoutScreen } from './screens/WorkoutScreen';
+import { COACH, SETTINGS, WORKOUT } from './testData';
+
+const requests: { method: string; url: string; body: Record<string, unknown> }[] = [];
+let workout: Workout;
+
+beforeEach(() => {
+  requests.length = 0;
+  workout = structuredClone(WORKOUT);
+  localStorage.clear();
+  vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    const method = init.method ?? 'GET';
+    const body = init.body ? JSON.parse(init.body as string) : undefined;
+    requests.push({ method, url, body });
+    const respond = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data)));
+    if (url === '/api/settings') return respond(SETTINGS);
+    if (url === '/api/coach-settings') return respond(COACH);
+    if (url === '/api/profile') return respond({ experience: null });
+    return respond(workout);
+  });
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+const sent = (url: string) => requests.find((r) => r.method !== 'GET' && r.url === url);
+
+function renderWorkout() {
+  render(
+    <WorkoutScreen
+      id={11}
+      version={0}
+      onPick={() => undefined}
+      onOpenExercise={() => undefined}
+      onExerciseHistory={() => undefined}
+      onFinished={() => undefined}
+      onDeleted={() => undefined}
+    />,
+  );
+  return screen.findByText('Жим штанги лёжа');
+}
+
+test('"it hurts" saves the place and offers no way to go on as it was', async () => {
+  workout.exercises[0].lighter_weight = 30;
+  await renderWorkout();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Болит' }));
+  screen.getByText(/Не терпи боль/);
+  fireEvent.click(screen.getByRole('button', { name: 'Плечо' }));
+  await screen.findByText('Что сделаем сейчас?');
+
+  expect(sent('/api/limits')!.body).toMatchObject({ area: 'shoulder', workout_id: 11 });
+  screen.getByRole('button', { name: /^Заменить Сверху/ });
+  screen.getByText('Только если с меньшим весом совсем не больно');
+  expect(screen.queryByText(/продолжить/i)).toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: /^Сделать легче/ }));
+  expect((screen.getByLabelText('Вес, кг') as HTMLInputElement).value).toBe('30');
+});
+
+test('a marked exercise says so in one line', async () => {
+  workout.exercises[0].pain = { area: 'shoulder', since: '2026-12-01' };
+  workout.exercises[0].caution_note = 'bench';
+  await renderWorkout();
+
+  screen.getByText('В прошлый раз здесь было неприятно (плечо). Если больно — замени или убери.');
+  expect(screen.queryByText('Плечо: хват не шире обычного, лопатки сведены')).toBeNull();
+});
+
+test('a watched exercise has a note', async () => {
+  workout.exercises[0].caution_note = 'bench';
+  await renderWorkout();
+
+  screen.getByText('Плечо: хват не шире обычного, лопатки сведены');
+});
+
+test('the question about a sore place takes both answers', async () => {
+  const onDone = vi.fn();
+  render(
+    <LimitCard
+      limit={{
+        id: 3,
+        area: 'shoulder',
+        exercise_id: null,
+        exercise_name: null,
+        since: '2026-12-01',
+      }}
+      onDone={onDone}
+    />,
+  );
+  screen.getByText('Плечо: как сейчас?');
+  screen.getByRole('button', { name: 'Ещё беспокоит' });
+  fireEvent.click(screen.getByRole('button', { name: 'Прошло' }));
+  await vi.waitFor(() => expect(onDone).toHaveBeenCalled());
+  expect(sent('/api/limits/3/answer')!.body).toMatchObject({ answer: 'gone' });
+});
+
+test('what is new asks what to take care of', async () => {
+  const onDone = vi.fn();
+  render(<WhatsNew onDone={onDone} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Плечо' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Понятно' }));
+  await vi.waitFor(() => expect(onDone).toHaveBeenCalled());
+  expect(sent('/api/coach-settings')!.body).toMatchObject({
+    cautions: ['shoulder'],
+    seen_whats_new: true,
+  });
+});
+
+test('no text promises safety or names a diagnosis', () => {
+  expect(Object.values(ru).filter((text) => /безопасн|опасн|диагноз|вредн/i.test(text))).toEqual(
+    [],
+  );
+});

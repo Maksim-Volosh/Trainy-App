@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import {
   getExercise,
   getReplacements,
   saveExerciseSettings,
+  type Area,
   type LoggedSet,
   type Replacement,
   type ReplaceReason,
@@ -17,6 +18,7 @@ import { options, t } from '../i18n';
 import { confirm } from '../telegram';
 import { SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
 import { offeredWouldBe } from './conclusion';
+import { PainSheet, painText } from './Pain';
 import { SuggestionBlock } from './SuggestionBlock';
 import { moved, useDragOrder, type RowProps } from './useDragOrder';
 import { useSetQueue, type Edit } from './useSetQueue';
@@ -43,6 +45,9 @@ export interface ExerciseActions {
   pickReplacement: (reason: ReplaceReason) => void;
   skipRest: () => void;
   restMore: () => void;
+  reportPain: (area: Area) => Promise<boolean>;
+  /** No more sets of this exercise today. */
+  stop: () => void;
   reload: () => void;
   open: () => void;
   history: () => void;
@@ -59,6 +64,8 @@ interface Props {
   actions: ExerciseActions;
   /** Set when there is somewhere to go after the last set. */
   onNext?: () => void;
+  /** Opens the choice of a replacement at once, as asked on the home screen. */
+  startReplacing?: boolean;
 }
 
 /** A set that was pressed but not yet confirmed by the server. */
@@ -197,15 +204,21 @@ function ReplacePanel(props: {
   workoutId: number;
   itemId: number;
   actions: ExerciseActions;
+  /** Set when the way here already said why. */
+  initial: ReplaceReason | null;
+  onPain: () => void;
   onClose: () => void;
 }) {
-  const [reason, setReason] = useState<ReplaceReason | null>(null);
+  const [reason, setReason] = useState<ReplaceReason | null>(props.initial);
   const [similar, setSimilar] = useState<Replacement[]>();
 
-  const choose = (value: ReplaceReason) => {
-    setReason(value);
-    getReplacements(props.workoutId, props.itemId).then(setSimilar, () => setSimilar([]));
-  };
+  const { workoutId, itemId } = props;
+  useEffect(() => {
+    getReplacements(workoutId, itemId).then(setSimilar, () => setSimilar([]));
+  }, [workoutId, itemId]);
+  // Discomfort is about pain: it is asked about first.
+  const choose = (value: ReplaceReason) =>
+    value === 'discomfort' ? props.onPain() : setReason(value);
 
   return (
     <Sheet title={t('replace.title')} onClose={props.onClose}>
@@ -372,7 +385,12 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
 
 export function ExerciseBlock(props: Props) {
   const { workoutId, item, active, actions } = props;
-  const [sheet, setSheet] = useState<'replace' | 'step' | null>(null);
+  const [sheet, setSheet] = useState<'replace' | 'step' | 'pain' | null>(
+    props.startReplacing ? 'replace' : null,
+  );
+  const [why, setWhy] = useState<ReplaceReason | null>(null);
+  // The most to lift after "make it easier".
+  const [eased, setEased] = useState<number | null>(null);
   const sets = useSetQueue(workoutId, item.id, item.exercise_id);
   // A recorded set being corrected: the one being filled in folds meanwhile.
   const [editing, setEditing] = useState<number | null>(null);
@@ -412,13 +430,15 @@ export function ExerciseBlock(props: Props) {
     const offered = chosen !== null && base.weight === (repeated?.weight ?? working ?? base.weight);
     // Reps done with another weight say nothing: a new one starts from the bottom.
     const anew = offered && chosen !== base.weight && item.plan;
+    const filled = offered ? chosen : (base.weight ?? fallback.weight);
+    const capped = eased !== null && filled !== null ? Math.min(filled, eased) : filled;
     return {
       id,
       reserve: edit.reserve ?? null,
       fields: {
         // Warm-up sets come planned as such; anything else starts as a working set.
         type: edit.type ?? ('type' in base ? base.type : ('work' as const)),
-        weight: edit.weight ?? toFieldText(offered ? chosen : (base.weight ?? fallback.weight)),
+        weight: edit.weight ?? toFieldText(capped),
         reps: edit.reps ?? `${anew ? item.plan!.reps_low : base.reps}`,
       },
     };
@@ -428,7 +448,8 @@ export function ExerciseBlock(props: Props) {
   const correcting = done.some((set) => set.id === editing);
   const left = correcting ? rows : rows.slice(1);
 
-  const offers = offersFor(item);
+  // Nothing heavier is offered where it hurt.
+  const offers = item.pain || eased !== null ? [] : offersFor(item);
   const take = (weight: number) => {
     setChosen(weight);
     sets.forgetValues();
@@ -524,6 +545,12 @@ export function ExerciseBlock(props: Props) {
         {item.replaced_name && <small>{t('workout.replaced', { name: item.replaced_name })}</small>}
       </header>
 
+      {active && item.pain && (
+        <p className="exercise-note pain">{painText(item.pain.area, item.pain_today)}</p>
+      )}
+      {active && !item.pain && item.caution_note && (
+        <p className="exercise-note">{t(`caution.${item.caution_note}`)}</p>
+      )}
       {item.note && <p className="pinned">{item.note}</p>}
       {active && advice && <SuggestionBlock suggestion={advice} history={item.recent} compact />}
       {active && item.adjustment && (
@@ -670,8 +697,18 @@ export function ExerciseBlock(props: Props) {
           <button type="button" className="secondary" onClick={addSet}>
             {t('workout.addSet')}
           </button>
-          <button type="button" className="secondary" onClick={() => setSheet('replace')}>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => {
+              setWhy(null);
+              setSheet('replace');
+            }}
+          >
             {t('workout.replace')}
+          </button>
+          <button type="button" className="secondary" onClick={() => setSheet('pain')}>
+            {t('workout.pain')}
           </button>
           <button type="button" className="secondary" onClick={() => setSheet('step')}>
             {t('workout.step', { step: formatNumber(item.step) })}
@@ -692,7 +729,29 @@ export function ExerciseBlock(props: Props) {
           workoutId={workoutId}
           itemId={item.id}
           actions={actions}
+          initial={why}
+          onPain={() => setSheet('pain')}
           onClose={() => setSheet(null)}
+        />
+      )}
+      {sheet === 'pain' && (
+        <PainSheet
+          onArea={actions.reportPain}
+          choices={{
+            replace: () => {
+              setWhy('discomfort');
+              setSheet('replace');
+            },
+            stop: actions.stop,
+            easier:
+              item.lighter_weight === null
+                ? undefined
+                : () => {
+                    setEased(item.lighter_weight);
+                    sets.forgetValues();
+                  },
+          }}
+          onClose={() => setSheet((now) => (now === 'pain' ? null : now))}
         />
       )}
       {sheet === 'step' && (

@@ -3,6 +3,8 @@ import { useCallback, useState } from 'react';
 import {
   changePlan,
   getToday,
+  reportPain,
+  type Area,
   startWorkout,
   type BreakReason,
   type PlannedWorkout,
@@ -23,6 +25,8 @@ import { useLoad } from '../useLoad';
 import { MuscleBars } from './MuscleBars';
 import { PlanActions } from './PlanActions';
 import { mainReason } from './conclusion';
+import { LimitCard, PainSheet, WhatsNew } from './Pain';
+import { askToReplace } from './replaceRequest';
 import { ShortTimeSheet, usualBudget } from './ShortTime';
 import { reasonText } from './SuggestionBlock';
 
@@ -52,7 +56,15 @@ function PauseAnswers(props: {
   );
 }
 
-function DayList({ day, onOpen }: { day: TodayDay; onOpen: (id: number) => void }) {
+function DayList({
+  day,
+  onOpen,
+  onReplace,
+}: {
+  day: TodayDay;
+  onOpen: (id: number) => void;
+  onReplace: (id: number) => void;
+}) {
   return (
     <ul className="list stack">
       {day.exercises.map((row) => {
@@ -83,11 +95,17 @@ function DayList({ day, onOpen }: { day: TodayDay; onOpen: (id: number) => void 
               {suggestion.weight !== null && main && <small>{reasonText(main, suggestion)}</small>}
               {warning && <small className="error">{reasonText(warning, suggestion)}</small>}
               <span className="badges">
+                {row.pain && <em className="danger">{t('badge.pain')}</em>}
                 {row.record_close && <em>{t('badge.record')}</em>}
                 {suggestion.flags.includes('after_break') && <em>{t('badge.break')}</em>}
                 {row.plateau && <em>{t('badge.plateau')}</em>}
               </span>
             </button>
+            {row.pain && (
+              <button type="button" className="link" onClick={() => onReplace(row.exercise_id)}>
+                {t('today.replaceToday')}
+              </button>
+            )}
           </li>
         );
       })}
@@ -101,6 +119,7 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
   const [skipped, setSkipped] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  const [hurting, setHurting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'starting' | 'failed'>('idle');
   // The time there is; null is as long as it takes.
   const [budget, setBudget] = useState<number | null>(null);
@@ -136,6 +155,11 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
   const busy = status === 'starting';
   // "All is well" closes the question; the other answers stay in sight.
   const answer = (value: BreakReason) => {
+    // Where it hurts is asked first; the reason follows.
+    if (value === 'injury') {
+      setHurting(true);
+      return;
+    }
     setReason(value);
     if (value === 'rest') {
       setSkipped(true);
@@ -143,6 +167,17 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
     }
   };
   const { active, day } = data;
+  const hurt = (area: Area) =>
+    reportPain({ area, exercise_id: null, workout_id: null, today: today() }).then(
+      () => {
+        setReason('injury');
+        setSkipped(true);
+        setReporting(false);
+        reload();
+        return true;
+      },
+      () => false,
+    );
   const away = data.last_workout
     ? Math.round((Date.parse(today()) - Date.parse(data.last_workout)) / 86_400_000)
     : 0;
@@ -177,6 +212,18 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
   return (
     <>
       <p className="hint">{t('home.greeting', { name })}</p>
+      {/* One question at a time: the pause and the missed workout come first. */}
+      {!active &&
+        !(day && !resting && (data.missed || (day.ask_break_reason && !skipped))) &&
+        (data.limit_questions.length ? (
+          <LimitCard
+            key={data.limit_questions[0].id}
+            limit={data.limit_questions[0]}
+            onDone={reload}
+          />
+        ) : (
+          data.whats_new && <WhatsNew onDone={reload} />
+        ))}
       {active ? (
         <button type="button" onClick={() => onWorkout(active.id)}>
           {t('today.continue', { time: formatTime(active.started_at) })}
@@ -262,7 +309,14 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
                   <PauseAnswers name={breakAsk} selected={reason} onSelect={answer} />
                 </div>
               )}
-              <DayList day={day} onOpen={onOpenExercise} />
+              <DayList
+                day={day}
+                onOpen={onOpenExercise}
+                onReplace={(id) => {
+                  askToReplace(id);
+                  begin();
+                }}
+              />
               {removed.length > 0 && (
                 <p className="hint">{t('today.removed', { names: removed.join(', ') })}</p>
               )}
@@ -347,6 +401,7 @@ export function TodayScreen({ name, version, onWorkout, onOpenExercise, onProgra
               {t('today.restBack')}
             </button>
           )}
+          {hurting && <PainSheet onArea={hurt} onClose={() => setHurting(false)} />}
           {early && (
             <Sheet
               title={t('today.earlyTitle', { date: formatWeekday(early.on) })}

@@ -43,6 +43,8 @@ export type SettingsData = Schemas['SettingsData'];
 export type Profile = Schemas['ProfileResponse'];
 export type CoachSettings = Schemas['CoachSettingsData'];
 export type ReserveMode = Schemas['ReserveMode'];
+export type Area = Schemas['Area'];
+export type Limit = Schemas['LimitData'];
 export type ProfileData = Schemas['ProfileData'];
 
 export class ApiError extends Error {
@@ -226,3 +228,12 @@ export const getProfile = () => request<Profile>('GET', '/profile');
 export const saveProfile = (data: ProfileData) => request<void>('PUT', '/profile', data);
 
 export const exportData = () => request<void>('POST', '/export');
+
+export const reportPain = (data: Schemas['NewLimitRequest']) =>
+  request<void>('POST', '/limits', data);
+
+export const answerLimit = (id: number, answer: 'gone' | 'still', today: string) =>
+  request<void>('POST', `/limits/${id}/answer`, { answer, today });
+
+export const stopExercise = (id: number, itemId: number) =>
+  request<Workout>('POST', `/workouts/${id}/exercises/${itemId}/stop`);
