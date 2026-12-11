@@ -91,6 +91,11 @@ class EngineConfig:
     plateau_workouts: int = 5
     plateau_days: int = 21
     plateau_growth: Decimal = Decimal("0.02")
+    # The trend of an exercise: how far back it looks, how many workouts it needs and
+    # how many at each end are compared; a change below plateau_growth is no change.
+    trend_days: int = 91
+    trend_min_workouts: int = 4
+    trend_edge: int = 3
     # Blue records count from the first workout after a pause of the muscles this long.
     record_break_days: int = 14
     # The progress status starts again only after a break this long.

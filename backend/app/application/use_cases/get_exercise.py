@@ -29,6 +29,7 @@ from app.engine.config import EngineConfig
 from app.engine.progress import Progress, Status
 from app.engine.records import Record, estimate_max
 from app.engine.sets import counted_sets, detect_scheme, working_weight
+from app.engine.trend import Trend, judge_trend
 from app.engine.types import Target
 from app.engine.types import WeightType as EngineWeightType
 
@@ -48,6 +49,7 @@ class ExerciseCard:
     history: list[HistoryEntry]  # the latest workouts, newest first
     suggestion: ExerciseSuggestion
     progress: Progress
+    trend: Trend | None
     working_weight: Decimal | None
     best_weight: Best | None
     best_estimate: Best | None
@@ -140,6 +142,9 @@ class GetExercise:
             history[: self._history_limit],
             suggestion,
             progress=progress,
+            trend=judge_trend(
+                tuple(map_performance_to_session(p) for p in done), today, self._config
+            ),
             working_weight=(
                 working_weight(last, detect_scheme(last)) if last and counted_sets(last) else None
             ),

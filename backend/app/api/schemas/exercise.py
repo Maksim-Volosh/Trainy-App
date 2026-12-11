@@ -106,6 +106,17 @@ class BestData(BaseModel):
     estimate: float | None
 
 
+class TrendPointData(BaseModel):
+    date: date
+    e1rm: float
+
+
+class TrendData(BaseModel):
+    points: list[TrendPointData]
+    change_percent: int
+    weeks: int
+
+
 class ExerciseResponse(BaseModel):
     id: int
     name: str
@@ -127,6 +138,7 @@ class ExerciseResponse(BaseModel):
     working_weight: float | None
     best_weight: BestData | None
     best_estimate: BestData | None
+    trend: TrendData | None
 
 
 class ExerciseRequest(BaseModel):
@@ -208,6 +220,16 @@ def map_card_to_response(
         ],
         suggestion=map_suggestion_to_data(card.suggestion),
         status=card.progress.status,
+        trend=None
+        if card.trend is None
+        else TrendData(
+            points=[
+                TrendPointData(date=day, e1rm=round(float(value), 1))
+                for day, value in card.trend.points
+            ],
+            change_percent=card.trend.change_percent,
+            weeks=card.trend.weeks,
+        ),
         status_history=[
             map_history_to_data(
                 HistoryEntry(

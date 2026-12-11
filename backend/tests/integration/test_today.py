@@ -321,3 +321,20 @@ async def test_the_target_comes_from_the_day_done_last(
     url = f"/api/workouts/{started.json()['id']}/exercises"
     added = (await client.post(url, json={"exercise_id": exercise}, headers=auth)).json()
     assert added["exercises"][0]["plan"]["reps_high"] == 8
+
+
+async def test_the_card_draws_a_trend_from_the_fourth_workout(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    url = f"/api/exercises/{exercise}"
+    params = {"today": TODAY.isoformat()}
+    for weeks in (4, 3, 2):
+        await do_workout(client, auth, days[0], TODAY - timedelta(weeks=weeks))
+    assert (await client.get(url, params=params, headers=auth)).json()["trend"] is None
+
+    await do_workout(client, auth, days[0], TODAY - timedelta(weeks=1))
+    trend = (await client.get(url, params=params, headers=auth)).json()["trend"]
+    assert len(trend["points"]) == 4
+    assert (trend["change_percent"], trend["weeks"]) == (0, 3)

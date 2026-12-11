@@ -1011,6 +1011,7 @@ export interface components {
       working_weight: number | null;
       best_weight: components['schemas']['BestData'] | null;
       best_estimate: components['schemas']['BestData'] | null;
+      trend: components['schemas']['TrendData'] | null;
     };
     /**
      * ExerciseSettingsData
@@ -1824,6 +1825,25 @@ export interface components {
       whats_new: boolean;
       /** Muscles */
       muscles: components['schemas']['MuscleData'][] | null;
+    };
+    /** TrendData */
+    TrendData: {
+      /** Points */
+      points: components['schemas']['TrendPointData'][];
+      /** Change Percent */
+      change_percent: number;
+      /** Weeks */
+      weeks: number;
+    };
+    /** TrendPointData */
+    TrendPointData: {
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /** E1Rm */
+      e1rm: number;
     };
     /** UserResponse */
     UserResponse: {
