@@ -9,8 +9,8 @@ import {
   type ExerciseSummary,
   type Program,
 } from '../api/client';
-import { LoadError, Sheet, Skeleton } from '../components';
-import { formatDate, today } from '../format';
+import { LoadError, Skeleton } from '../components';
+import { today } from '../format';
 import { t } from '../i18n';
 import { confirm } from '../telegram';
 import { useLoad } from '../useLoad';
@@ -29,7 +29,7 @@ interface Props {
 }
 
 /** What to try when an exercise has not moved; changes go into the active program. */
-export function PlateauSheet({ exerciseId, onClose, onChanged, onToday }: Props) {
+export function PlateauOptions({ exerciseId, onClose, onChanged, onToday }: Props) {
   const [view, setView] = useState<'options' | 'where' | 'similar'>('options');
   const [similar, setSimilar] = useState<ExerciseSummary[]>();
   const [failed, setFailed] = useState(false);
@@ -43,14 +43,8 @@ export function PlateauSheet({ exerciseId, onClose, onChanged, onToday }: Props)
   }, [exerciseId]);
   const { data, error, reload } = useLoad(load);
 
-  const title = t('plateau.title');
-  if (error !== undefined || !data) {
-    return (
-      <Sheet title={title} onClose={onClose}>
-        {error !== undefined ? <LoadError onRetry={reload} /> : <Skeleton />}
-      </Sheet>
-    );
-  }
+  if (error !== undefined) return <LoadError onRetry={reload} />;
+  if (!data) return <Skeleton />;
   const { exercise, program } = data;
   const planned = program?.days
     .flatMap((day) => day.exercises)
@@ -86,21 +80,13 @@ export function PlateauSheet({ exerciseId, onClose, onChanged, onToday }: Props)
   const usual = exercise.is_compound ? [6, 10] : [12, 15];
   const [low, high] =
     planned?.reps_low === usual[0] && planned.reps_high === usual[1] ? [8, 12] : usual;
-  const history = exercise.status_history;
 
   return (
-    <Sheet title={title} onClose={onClose}>
+    <>
+      <h3 className="label">{t('plateau.try')}</h3>
       {failed && <p className="error">{t('notSaved')}</p>}
       {view === 'options' && (
         <>
-          {history.length > 0 && (
-            <p>
-              {t('plateau.stuck', {
-                count: `${history.length}`,
-                date: formatDate(history[0].performed_on),
-              })}
-            </p>
-          )}
           {planned ? (
             <>
               <button
@@ -179,6 +165,6 @@ export function PlateauSheet({ exerciseId, onClose, onChanged, onToday }: Props)
         ) : (
           !failed && <Skeleton />
         ))}
-    </Sheet>
+    </>
   );
 }

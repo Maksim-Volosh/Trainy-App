@@ -18,6 +18,15 @@ class Status(StrEnum):
     LOW_DATA = "low_data"
 
 
+class Growth(StrEnum):
+    """Which rule saw the growth."""
+
+    REPS = "reps"  # more repetitions at the same weight
+    ESTIMATE = "estimate"  # the estimated maximum
+    WEIGHT = "weight"  # a heavier weight where there is no estimate
+    HEAVY = "heavy"  # a clearly heavier weight in the heavy range
+
+
 @dataclass(frozen=True)
 class Evidence:
     """What of one side of the comparison the status was decided by."""
@@ -34,12 +43,13 @@ class Progress:
     # The earlier workouts and the latest two; None while there is nothing to compare.
     before: Evidence | None = None
     after: Evidence | None = None
+    grown_by: Growth | None = None
 
 
 Comparison = tuple[Evidence, Evidence]
 
 
-def _reps_low(session: Session, config: EngineConfig) -> int:
+def reps_low_of(session: Session, config: EngineConfig) -> int:
     """The bottom of the usual range of this kind of workout."""
     if detect_scheme(session) == Scheme.PYRAMID:
         return config.heavy_reps[0]
@@ -55,7 +65,9 @@ def _all_sets(sessions: tuple[Session, ...]) -> Pool:
 
 def _range_sets(sessions: tuple[Session, ...], config: EngineConfig) -> Pool:
     """The sets that reached the bottom of the range."""
-    return [(f, s.day) for s in sessions for f in counted_sets(s) if f.reps >= _reps_low(s, config)]
+    return [
+        (f, s.day) for s in sessions for f in counted_sets(s) if f.reps >= reps_low_of(s, config)
+    ]
 
 
 def _best_set(pool: Pool, config: EngineConfig) -> Evidence:
@@ -66,7 +78,7 @@ def _best_set(pool: Pool, config: EngineConfig) -> Evidence:
     return Evidence(day, weight, (reps,))
 
 
-def _best_estimate(pool: Pool, config: EngineConfig) -> Decimal | None:
+def best_estimate_of(pool: Pool, config: EngineConfig) -> Decimal | None:
     estimates = (estimate_max(f, config) for f, _ in pool)
     return max((e for e in estimates if e is not None), default=None)
 
@@ -76,7 +88,7 @@ def _strength(weight: Decimal, reps: int) -> Decimal:
     return weight * (1 + Decimal(reps) / 30)
 
 
-def _hard_sets(session: Session, config: EngineConfig) -> list[SetFact]:
+def hard_sets(session: Session, config: EngineConfig) -> list[SetFact]:
     """The sets close to the best of the workout: lead-ins and warm-ups are left out."""
     done = counted_sets(session)
     top = max(_strength(f.weight, f.reps) for f in done)
@@ -91,9 +103,9 @@ def _most_reps(
     """By weight: the best workout's hard sets, most repetitions first."""
     best: dict[Decimal, Evidence] = {}
     for session in sessions:
-        low = _reps_low(session, config) if in_range else 0
+        low = reps_low_of(session, config) if in_range else 0
         by_weight: dict[Decimal, list[int]] = {}
-        for fact in _hard_sets(session, config):
+        for fact in hard_sets(session, config):
             if fact.reps >= low:
                 by_weight.setdefault(fact.weight, []).append(fact.reps)
         for weight, reps in by_weight.items():
@@ -113,7 +125,7 @@ def _first_difference(before: Evidence, after: Evidence) -> Comparison:
     )
 
 
-def _pools(
+def comparison_pools(
     earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
 ) -> tuple[Pool, Pool]:
     """The sets within the range of both sides.
@@ -138,7 +150,7 @@ def _heavier(
         [(f, day) for f, day in _all_sets(side) if f.weight > 0 and f.reps >= config.heavy_reps[0]]
         for side in (earlier, later)
     )
-    best = _best_estimate(old, config)
+    best = best_estimate_of(old, config)
     if best is None:
         return None
     top, reps, day = max((f.weight, f.reps, day) for f, day in old)
@@ -155,10 +167,10 @@ def _heavier(
 
 def _growth(
     earlier: tuple[Session, ...], later: tuple[Session, ...], config: EngineConfig
-) -> Comparison | None:
+) -> tuple[Growth, Comparison] | None:
     """What shows that the latest workouts are better than the ones before them."""
-    old, new = _pools(earlier, later, config)
-    before, now = _best_estimate(old, config), _best_estimate(new, config)
+    old, new = comparison_pools(earlier, later, config)
+    before, now = best_estimate_of(old, config), best_estimate_of(new, config)
     # More repetitions at the same weight come first: the easiest change to see.
     done = _most_reps(earlier, config)
     # A light day with more repetitions is no growth: the set must be near the earlier best.
@@ -169,21 +181,25 @@ def _growth(
             and after.reps > done[weight].reps
             and (weight <= 0 or _strength(weight, after.reps[0]) >= floor)
         ):
-            return _first_difference(done[weight], after)
+            return Growth.REPS, _first_difference(done[weight], after)
     if before is not None and now is not None:
         if now >= before * (1 + config.plateau_growth):
             first, last = _best_set(old, config), _best_set(new, config)
             # A lighter weight with more repetitions does not read as getting stronger.
             if last.weight >= first.weight:
-                return first, last
+                return Growth.ESTIMATE, (first, last)
     elif before is None:
         # No estimate without a positive weight: assistance shrinking is growth too.
         def heaviest(sessions: tuple[Session, ...]) -> Decimal:
-            return max(working_weight(s, detect_scheme(s), _reps_low(s, config)) for s in sessions)
+            return max(
+                working_weight(s, detect_scheme(s), reps_low_of(s, config)) for s in sessions
+            )
 
         if heaviest(later) > heaviest(earlier):
-            return _best_set(_all_sets(earlier), config), _best_set(_all_sets(later), config)
-    return _heavier(earlier, later, config)
+            before_set = _best_set(_all_sets(earlier), config)
+            return Growth.WEIGHT, (before_set, _best_set(_all_sets(later), config))
+    heavier = _heavier(earlier, later, config)
+    return None if heavier is None else (Growth.HEAVY, heavier)
 
 
 def _unchanged(
@@ -195,8 +211,13 @@ def _unchanged(
         after = _most_reps(later, config, in_range=in_range)
         if common := before.keys() & after.keys():
             return before[max(common)], after[max(common)]
-    old, new = _pools(earlier, later, config)
+    old, new = comparison_pools(earlier, later, config)
     return _best_set(old, config), _best_set(new or _all_sets(later), config)
+
+
+def split_at(sessions: tuple[Session, ...]) -> int:
+    """Where the latest workouts start: those before are what they are compared with."""
+    return max(1, len(sessions) - 2)
 
 
 def judge_progress(history: tuple[Session, ...], config: EngineConfig) -> Progress:
@@ -205,11 +226,12 @@ def judge_progress(history: tuple[Session, ...], config: EngineConfig) -> Progre
     if len(sessions) < 2:
         return Progress(Status.LOW_DATA, sessions)
     # The latest two workouts against the ones before them.
-    split = max(1, len(sessions) - 2)
+    split = split_at(sessions)
     earlier, later = sessions[:split], sessions[split:]
     grown = _growth(earlier, later, config)
     if grown is not None:
-        return Progress(Status.GROWING, sessions, *grown)
+        rule, (before, after) = grown
+        return Progress(Status.GROWING, sessions, before, after, rule)
     stuck = (
         len(sessions) >= config.plateau_workouts
         and (sessions[-1].day - sessions[0].day).days >= config.plateau_days

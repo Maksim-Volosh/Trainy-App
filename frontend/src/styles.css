@@ -1942,3 +1942,41 @@ button.chip.time {
   color: var(--text);
   font-weight: inherit;
 }
+
+/* "Why this verdict": the compared workouts, set by set. */
+.why-goals,
+.why-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.why-goals {
+  gap: var(--s3);
+  font-size: 20px;
+}
+
+.why-workout p:first-child {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.why-sets span {
+  padding: 0 var(--s2);
+  border-radius: var(--r1);
+  background: var(--raised);
+}
+
+.why-sets .deciding {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.why-sets .warmup,
+.why-sets .light,
+.why-sets .short {
+  background: none;
+  color: var(--hint);
+}

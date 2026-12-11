@@ -26,7 +26,7 @@ import { useLoad } from '../useLoad';
 import { PlanActions } from './PlanActions';
 import { mainReason } from './conclusion';
 import { LimitCard, PainSheet, WhatsNew } from './Pain';
-import { PlateauSheet } from './Plateau';
+import { WhySheet } from './Why';
 import { askToReplace } from './replaceRequest';
 import { ShortTimeSheet, usualBudget } from './ShortTime';
 import { reasonText } from './SuggestionBlock';
@@ -367,7 +367,7 @@ export function TodayScreen({
                 onPlateau={setStuck}
               />
               {stuck !== null && (
-                <PlateauSheet
+                <WhySheet
                   exerciseId={stuck}
                   onClose={() => setStuck(null)}
                   onChanged={reload}

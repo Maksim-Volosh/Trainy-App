@@ -103,3 +103,37 @@ async def test_the_line_compares_what_the_status_is_judged_by(
     assert row["status"] == "plateau"
     assert row["before"]["weight"] == 40
     assert row["after"]["weight"] == 40
+
+
+async def test_the_verdict_explains_itself_and_its_promise_holds(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    for days in (29, 22, 15, 8, 1):
+        await do(client, auth, bench, TODAY - timedelta(days=days), 60)
+    url = f"/api/exercises/{bench}/why"
+    params = {"today": TODAY.isoformat()}
+
+    found = (await client.get(url, params=params, headers=auth)).json()
+    assert found["status"] == "plateau"
+    assert found["workouts"] == 5
+    assert [w["latest"] for w in found["compared"]] == [False, False, False, True, True]
+    # Equal workouts: the first of the two latest is the one shown.
+    assert found["compared"][-2]["sets"] == [
+        {"type": "work", "weight": 60, "reps": 8, "role": "deciding"}
+    ]
+    assert [(g["weight"], g["reps"]) for g in found["goals"]] == [(60, 9), (62.5, 7)]
+
+    await do(client, auth, bench, TODAY, 62.5)
+    grown = (await client.get(url, params=params, headers=auth)).json()
+    assert (grown["status"], grown["grown_by"]) == ("growing", "estimate")
+
+    # A long pause: the comparison starts again, and says so.
+    later = {"today": (TODAY + timedelta(days=60)).isoformat()}
+    away = (await client.get(url, params=later, headers=auth)).json()
+    assert (away["status"], away["break_since"]) == ("low_data", TODAY.isoformat())
+    assert away["compared"] == [] and away["goals"] == []
+
+    other = await client.get(url, params=params, headers=headers(make_init_data, OTHER_ID))
+    assert other.status_code == 200 and other.json()["compared"] == []

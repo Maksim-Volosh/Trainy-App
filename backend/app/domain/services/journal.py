@@ -160,13 +160,13 @@ def records_by_set(
     }
 
 
-def progress_of(
+def sessions_since_break(
     done: list[Performance], days: list[date], today: date, config: EngineConfig
-) -> Progress:
-    """Judged by the workouts since the latest long break.
+) -> tuple[Session, ...] | None:
+    """The workouts progress is judged by: those since the latest long break.
 
     A week or two off is ordinary life: the status stays. A long pause of the muscles, or
-    a longer one of the exercise itself, starts it again.
+    a longer one of the exercise itself, starts it again; None while it lasts.
     """
     loaded = tuple(days)
     sessions = tuple(map_performance_to_session(p) for p in done)
@@ -180,5 +180,14 @@ def progress_of(
         rest_of_muscles(loaded, sessions[-1].day, today) >= config.status_break_days
         or (today - sessions[-1].day).days >= config.status_gap_days
     ):
+        return None
+    return sessions[start:]
+
+
+def progress_of(
+    done: list[Performance], days: list[date], today: date, config: EngineConfig
+) -> Progress:
+    sessions = sessions_since_break(done, days, today, config)
+    if sessions is None:
         return Progress(Status.LOW_DATA, ())
-    return judge_progress(sessions[start:], config)
+    return judge_progress(sessions, config)

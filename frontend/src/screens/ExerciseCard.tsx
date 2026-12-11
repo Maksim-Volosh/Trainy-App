@@ -14,9 +14,9 @@ import { confirm } from '../telegram';
 import { formatDate, formatSet, formatWeight, today } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
-import { PlateauSheet } from './Plateau';
 import { SuggestionBlock } from './SuggestionBlock';
 import { TrendChart } from './Trend';
+import { WhySheet } from './Why';
 
 interface Props {
   id: number;
@@ -114,8 +114,7 @@ function Settings({ exercise }: { exercise: Exercise }) {
 }
 
 function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () => void }) {
-  const [open, setOpen] = useState(false);
-  const [stuck, setStuck] = useState(false);
+  const [why, setWhy] = useState(false);
   const { working_weight: working, best_weight: best, best_estimate: estimate } = exercise;
   return (
     <section className="card">
@@ -147,40 +146,18 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
       )}
       <p>
         {t('card.status')}:{' '}
-        <span className={`status ${exercise.status}`}>{t(`status.${exercise.status}`)}</span>
-      </p>
-      {exercise.status_history.length > 1 && (
-        <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {t('hint.why')}
-        </button>
-      )}
-      {open && (
-        <>
-          <p className="hint">{t('status.judged')}</p>
-          {exercise.status_history.map((entry) => (
-            <p key={entry.performed_on} className="hint">
-              {formatDate(entry.performed_on)}: {entry.sets.map(formatSet).join(', ')}
-            </p>
-          ))}
-        </>
-      )}
-      {exercise.trend && <TrendChart trend={exercise.trend} />}
-      {exercise.status === 'plateau' && (
         <button
           type="button"
-          className="secondary"
+          className={`status ${exercise.status}`}
           aria-haspopup="dialog"
-          onClick={() => setStuck(true)}
+          onClick={() => setWhy(true)}
         >
-          {t('plateau.try')}
+          {t(`status.${exercise.status}`)} · {t('why.open')} ›
         </button>
-      )}
-      {stuck && (
-        <PlateauSheet
-          exerciseId={exercise.id}
-          onClose={() => setStuck(false)}
-          onChanged={onChanged}
-        />
+      </p>
+      {exercise.trend && <TrendChart trend={exercise.trend} />}
+      {why && (
+        <WhySheet exerciseId={exercise.id} onClose={() => setWhy(false)} onChanged={onChanged} />
       )}
     </section>
   );

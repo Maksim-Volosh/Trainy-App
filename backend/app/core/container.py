@@ -13,6 +13,7 @@ from app.application.use_cases.control_rest import ControlRest
 from app.application.use_cases.create_exercise import CreateExercise
 from app.application.use_cases.delete_exercise import DeleteExercise
 from app.application.use_cases.deliver_rest_messages import DeliverRestMessages
+from app.application.use_cases.explain_progress import ExplainProgress
 from app.application.use_cases.export_data import ExportData
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_exercise import GetExercise
@@ -274,6 +275,15 @@ class RequestContainer:
             ProgramRepository(self._session),
             PlanRepository(self._session),
             UnitOfWork(self._session),
+        )
+
+    def explain_progress(self) -> ExplainProgress:
+        return ExplainProgress(
+            self._exercises(),
+            ExerciseSettingsRepository(self._session),
+            PreferencesRepository(self._session),
+            WorkoutLogRepository(self._session),
+            self._settings.engine,
         )
 
     def get_progress(self) -> GetProgress:

@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import { PlateauSheet } from './screens/Plateau';
+import { PlateauOptions } from './screens/Plateau';
 import { TrendChart } from './screens/Trend';
 
 afterEach(() => {
@@ -10,14 +10,12 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const entry = { workout_id: null, performed_on: '2026-11-02', sets: [] };
 const exercise = {
   id: 3,
   name: 'Жим штанги лёжа',
   is_compound: true,
   movement_type: 'push',
   primary_muscles: ['chest'],
-  status_history: [entry, entry, entry, entry, entry],
 };
 const planned = {
   exercise_id: 3,
@@ -59,10 +57,9 @@ function server() {
 test('another range changes the exercise in the program and marks it as its own', async () => {
   const saved = server();
   const onClose = vi.fn();
-  render(<PlateauSheet exerciseId={3} onClose={onClose} />);
+  render(<PlateauOptions exerciseId={3} onClose={onClose} />);
 
-  expect(await screen.findByText(/тренировок: 5/)).toBeTruthy();
-  fireEvent.click(screen.getByText('Другой диапазон: 6–10'));
+  fireEvent.click(await screen.findByText('Другой диапазон: 6–10'));
   await waitFor(() => expect(onClose).toHaveBeenCalled());
   expect(saved.mock.calls[0][0].days[0].exercises[0]).toMatchObject({
     reps_low: 6,
@@ -74,7 +71,7 @@ test('another range changes the exercise in the program and marks it as its own'
 
 test('one more set', async () => {
   const saved = server();
-  render(<PlateauSheet exerciseId={3} onClose={vi.fn()} />);
+  render(<PlateauOptions exerciseId={3} onClose={vi.fn()} />);
 
   fireEvent.click(await screen.findByText('Добавить подход: 3 → 4'));
   await waitFor(() => expect(saved).toHaveBeenCalled());

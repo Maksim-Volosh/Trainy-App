@@ -58,6 +58,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/exercises/{exercise_id}/why': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Explain Progress */
+    get: operations['explain_progress_api_exercises__exercise_id__why_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/exercises/{exercise_id}/settings': {
     parameters: {
       query?: never;
@@ -846,6 +863,29 @@ export interface components {
       | 'no_help'
       | 'rest_more'
       | 'enough_for_today';
+    /** ComparedData */
+    ComparedData: {
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /** Latest */
+      latest: boolean;
+      /** Reps Low */
+      reps_low: number;
+      /** Sets */
+      sets: components['schemas']['ComparedSetData'][];
+    };
+    /** ComparedSetData */
+    ComparedSetData: {
+      type: components['schemas']['SetType'];
+      /** Weight */
+      weight: number;
+      /** Reps */
+      reps: number;
+      role: components['schemas']['SetRole'];
+    };
     /** CutChangeData */
     CutChangeData: {
       /**
@@ -964,6 +1004,18 @@ export interface components {
     ErrorResponse: {
       /** Detail */
       detail: string;
+    };
+    /** EvidenceData */
+    EvidenceData: {
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /** Weight */
+      weight: number;
+      /** Reps */
+      reps: number[];
     };
     /** ExerciseCreatedResponse */
     ExerciseCreatedResponse: {
@@ -1097,6 +1149,19 @@ export interface components {
      * @enum {string}
      */
     Goal: 'muscle' | 'strength' | 'fitness';
+    /** GoalData */
+    GoalData: {
+      /** Weight */
+      weight: number;
+      /** Reps */
+      reps: number;
+    };
+    /**
+     * Growth
+     * @description Which rule saw the growth.
+     * @enum {string}
+     */
+    Growth: 'reps' | 'estimate' | 'weight' | 'heavy';
     /** HTTPValidationError */
     HTTPValidationError: {
       /** Detail */
@@ -1645,6 +1710,11 @@ export interface components {
       record?: components['schemas']['RecordColor'] | null;
     };
     /**
+     * SetRole
+     * @enum {string}
+     */
+    SetRole: 'deciding' | 'counted' | 'warmup' | 'light' | 'short';
+    /**
      * SetType
      * @enum {string}
      */
@@ -1941,6 +2011,35 @@ export interface components {
      * @enum {string}
      */
     WeightType: 'total' | 'per_dumbbell' | 'added' | 'assisted';
+    /** WhyResponse */
+    WhyResponse: {
+      status: components['schemas']['Status'];
+      grown_by: components['schemas']['Growth'] | null;
+      /** Workouts */
+      workouts: number;
+      before: components['schemas']['EvidenceData'] | null;
+      after: components['schemas']['EvidenceData'] | null;
+      /** Estimate Before */
+      estimate_before: number | null;
+      /** Estimate After */
+      estimate_after: number | null;
+      /** Compared */
+      compared: components['schemas']['ComparedData'][];
+      /** Goals */
+      goals: components['schemas']['GoalData'][];
+      /** Already */
+      already: boolean;
+      /** Break Since */
+      break_since: string | null;
+      /** Restarted */
+      restarted: boolean;
+      /** Plateau Workouts */
+      plateau_workouts: number;
+      /** Plateau Days */
+      plateau_days: number;
+      /** Plateau Growth Percent */
+      plateau_growth_percent: number;
+    };
     /** WorkoutDetailsRequest */
     WorkoutDetailsRequest: {
       /** Feeling */
@@ -2254,6 +2353,41 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  explain_progress_api_exercises__exercise_id__why_get: {
+    parameters: {
+      query?: {
+        today?: string | null;
+      };
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['WhyResponse'];
+        };
       };
       /** @description Validation Error */
       422: {

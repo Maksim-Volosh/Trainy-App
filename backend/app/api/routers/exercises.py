@@ -15,6 +15,7 @@ from app.api.schemas.exercise import (
     map_exercise_to_summary,
     map_request_to_entity,
 )
+from app.api.schemas.why import WhyResponse, map_explanation_to_response
 from app.core.container import RequestContainer
 from app.domain.entities.exercise import Equipment, Muscle
 from app.domain.entities.user import UserEntity
@@ -60,6 +61,17 @@ async def get_exercise(
     return map_card_to_response(
         card, container.exercise_defaults(), container.exercise_image_base_url()
     )
+
+
+@router.get("/{exercise_id}/why", response_model=WhyResponse)
+async def explain_progress(
+    exercise_id: int,
+    today: date | None = None,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> WhyResponse:
+    found = await container.explain_progress().execute(user.id, exercise_id, today or date.today())
+    return map_explanation_to_response(found)
 
 
 @router.put("/{exercise_id}", status_code=status.HTTP_204_NO_CONTENT)
