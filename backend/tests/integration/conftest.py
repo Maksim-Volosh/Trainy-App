@@ -1,11 +1,7 @@
-import hashlib
-import hmac
-import json
+import asyncio
 import os
-import time
 from collections.abc import AsyncIterator, Callable, Iterator
 from pathlib import Path
-from urllib.parse import urlencode
 
 import asyncpg
 import pytest
@@ -16,6 +12,7 @@ from alembic import command
 from app.core.config import Settings
 from app.core.container import Container
 from app.main import create_app
+from tests.init_data import sign_init_data
 
 BACKEND = Path(__file__).resolve().parents[2]
 ALLOWED_ID = 42
@@ -45,31 +42,42 @@ def settings() -> Iterator[Settings]:
 
 
 @pytest.fixture(scope="session")
-def migrated_database(settings: Settings) -> None:
-    import asyncio
-
-    async def create_database() -> None:
+def migrated_database(settings: Settings) -> Iterator[None]:
+    async def run(query: str, database: str, *args: str) -> object:
         connection = await asyncpg.connect(
             host=settings.postgres_host,
             port=settings.postgres_port,
             user=settings.postgres_user,
             password=settings.postgres_password.get_secret_value(),
-            database="postgres",
+            database=database,
         )
         try:
-            query = "SELECT 1 FROM pg_database WHERE datname = $1"
-            if not await connection.fetchval(query, settings.postgres_db):
-                await connection.execute(f'CREATE DATABASE "{settings.postgres_db}"')
+            return await connection.fetchval(query, *args)
         finally:
             await connection.close()
 
-    asyncio.run(create_database())
-    config = Config(str(BACKEND / "alembic.ini"))
+    def empty() -> None:
+        for query in ("DROP SCHEMA public CASCADE", "CREATE SCHEMA public"):
+            asyncio.run(run(query, settings.postgres_db))
+
+    query = "SELECT 1 FROM pg_database WHERE datname = $1"
+    if not asyncio.run(run(query, "postgres", settings.postgres_db)):
+        asyncio.run(run(f'CREATE DATABASE "{settings.postgres_db}"', "postgres"))
+    shared = Config(str(BACKEND / "alembic.ini"))
+    own = Config(str(BACKEND / "alembic_exp.ini"))
+    empty()
     # The round trip also proves that every revision has a working downgrade.
-    command.upgrade(config, "head")
-    command.downgrade(config, "base")
-    command.upgrade(config, "head")
-    command.check(config)
+    command.upgrade(shared, "head")
+    command.upgrade(own, "head")
+    command.downgrade(own, "base")
+    command.downgrade(shared, "base")
+    command.upgrade(shared, "head")
+    command.upgrade(own, "head")
+    command.check(shared)
+    command.check(own)
+    yield
+    # The tests of `main` use the same database and know nothing of the second history.
+    empty()
 
 
 @pytest.fixture
@@ -102,14 +110,7 @@ async def client(settings: Settings, database: asyncpg.Connection) -> AsyncItera
 def make_init_data(settings: Settings) -> InitDataFactory:
     # The signature algorithm itself is checked against openssl in the unit tests.
     def make(telegram_id: int, first_name: str = "Макс") -> str:
-        fields = {
-            "auth_date": str(int(time.time())),
-            "user": json.dumps({"id": telegram_id, "first_name": first_name}),
-        }
-        token = settings.bot_token.get_secret_value().encode()
-        secret = hmac.new(b"WebAppData", token, hashlib.sha256).digest()
-        check_string = "\n".join(f"{key}={value}" for key, value in sorted(fields.items()))
-        fields["hash"] = hmac.new(secret, check_string.encode(), hashlib.sha256).hexdigest()
-        return urlencode(fields)
+        token = settings.bot_token.get_secret_value()
+        return sign_init_data(token, telegram_id, first_name)
 
     return make

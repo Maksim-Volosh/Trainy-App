@@ -8,6 +8,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY alembic.ini .
 COPY alembic alembic
+COPY alembic_exp.ini .
+COPY alembic_exp alembic_exp
 COPY app app
 
 RUN useradd --system --no-create-home trainy

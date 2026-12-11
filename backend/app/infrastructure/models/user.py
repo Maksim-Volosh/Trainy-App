@@ -18,3 +18,5 @@ class UserModel(Base):
     # None until the user changes something; missing keys mean the defaults.
     settings: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     profile: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    # Added by alembic_exp: whatever the first version of the app does not know.
+    coach: Mapped[dict[str, Any] | None] = mapped_column(JSONB)

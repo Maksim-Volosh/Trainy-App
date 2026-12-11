@@ -37,7 +37,8 @@ services:
 
   migrate:
     <<: *backend
-    command: ["alembic", "upgrade", "head"]
+    # Two histories: see "Migrations" in backend/CLAUDE.md.
+    command: ["sh", "-c", "alembic upgrade head && alembic -c alembic_exp.ini upgrade head"]
     depends_on:
       db:
         condition: service_healthy

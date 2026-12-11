@@ -72,6 +72,8 @@ Inherit directly from `Exception`, keep `message` as a class attribute, raise wi
 
 **Migrations.** Every model change ships with an Alembic revision in the same commit. Autogenerate output is a draft: review it by hand (it emits no `CREATE EXTENSION` and does not drop enum types in `downgrade()`). Every revision has a working `downgrade()`. Never edit a revision that has been applied: fix it with a new one. A new model must be exported from `infrastructure/models/__init__.py`, otherwise autogenerate skips it. Reference data (the exercise library) may be seeded in revisions. No credentials in `alembic.ini`: the URL comes from settings.
 
+**Two histories (branch `experimental`).** The database must stay usable by `main`, so `alembic/versions/` is not touched. New revisions go to `alembic_exp/` (`x001`, `x002`, ...; own version table `alembic_version_exp`, `alembic -c alembic_exp.ini ...`) and only add: new tables, or new columns that are nullable or have a server default. Old columns, and the keys of `users.settings` and `users.profile`, only ever get values `main` knows; new per-user settings go to `users.coach`. After a new revision run `scripts/rollback_check.sh`.
+
 **Docker.** The image runs as a non-root user; `.dockerignore` keeps `.env`, `.git`, `.venv` and tests out; settings come from the environment at run time, never baked in. Tests use a separate database configured in `.env.test`.
 
 ## Code style

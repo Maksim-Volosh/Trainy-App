@@ -13,8 +13,15 @@ if context.config.config_file_name:
     fileConfig(context.config.config_file_name)
 
 
+def include_name(name: str | None, type_: str, parent_names: object) -> bool:
+    # The version table of the second history (alembic_exp) is not a model.
+    return not (type_ == "table" and name == "alembic_version_exp")
+
+
 def run_migrations(connection: Connection) -> None:
-    context.configure(connection=connection, target_metadata=Base.metadata)
+    context.configure(
+        connection=connection, target_metadata=Base.metadata, include_name=include_name
+    )
     with context.begin_transaction():
         context.run_migrations()
 
