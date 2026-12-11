@@ -6,15 +6,11 @@ import { useLoad } from '../useLoad';
 import { ImportScreen } from './ImportScreen';
 import { ProfileForm, type ProfileField } from './ProfileForm';
 
-const QUESTIONS: { title: TranslationKey; fields: ProfileField[]; hint?: TranslationKey }[] = [
-  { title: 'profile.experience', fields: ['experience'] },
-  { title: 'profile.goal', fields: ['goal'] },
+const QUESTIONS: { title: TranslationKey; fields: ProfileField[] }[] = [
+  { title: 'onboarding.qExperience', fields: ['experience'] },
+  { title: 'onboarding.qGoal', fields: ['goal'] },
   { title: 'onboarding.mode', fields: ['days_per_week', 'minutes'] },
-  {
-    title: 'onboarding.about',
-    fields: ['sex', 'birth_year', 'height_cm', 'body_weight'],
-    hint: 'onboarding.aboutHint',
-  },
+  { title: 'onboarding.about', fields: ['sex', 'birth_year', 'height_cm', 'body_weight'] },
 ];
 // Welcome, the questions, history, program, the end.
 const HISTORY = QUESTIONS.length + 1;
@@ -42,6 +38,9 @@ export function Onboarding({ profile, onDone }: Props) {
 
   return (
     <main className="screen onboarding" key={step}>
+      {step > 0 && (
+        <p className="hint">{t('onboarding.step', { number: `${step}`, count: `${END}` })}</p>
+      )}
       {step === 0 && (
         <>
           <h1>Trainy</h1>
@@ -57,10 +56,11 @@ export function Onboarding({ profile, onDone }: Props) {
       {question && (
         <>
           <h1>{t(question.title)}</h1>
-          {question.hint && <p className="hint">{t(question.hint)}</p>}
+          <p className="hint">{t('profile.noEffect')}</p>
           <ProfileForm
             profile={answers}
             fields={question.fields}
+            bare={question.fields.length === 1}
             onChange={(change) => setAnswers((current) => ({ ...current, ...change }))}
           />
           <button type="button" onClick={next}>

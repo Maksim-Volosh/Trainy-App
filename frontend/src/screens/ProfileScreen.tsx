@@ -159,6 +159,7 @@ function Questionnaire({ initial }: { initial: Profile }) {
   return (
     <details className="card">
       <summary>{t('profile.form')}</summary>
+      <p className="hint">{t('profile.noEffect')}</p>
       <ProfileForm
         profile={profile}
         fields={FIELDS}

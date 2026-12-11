@@ -60,7 +60,8 @@ test('walks a new user through the questionnaire, any step of which can be skipp
   const fetch = respond(200, { first_name: 'Макс' }, false);
   render(<App />);
   fireEvent.click(await screen.findByText('Начать'));
-  fireEvent.change(screen.getByLabelText('Опыт'), { target: { value: 'one_to_three' } });
+  // The experience slider: its third step.
+  fireEvent.change(screen.getByLabelText('Опыт'), { target: { value: '2' } });
   fireEvent.click(screen.getByText('Дальше'));
   for (let step = 0; step < 3; step += 1) fireEvent.click(screen.getByText('Пропустить'));
   fireEvent.click(screen.getByText('Нет, начну с нуля'));

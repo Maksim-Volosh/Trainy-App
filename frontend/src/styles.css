@@ -162,6 +162,11 @@ h2 {
   margin-left: calc(-1 * var(--inset));
 }
 
+/* The caption of a group of buttons on the page. */
+.screen .field:not(:is(.card, .day, .sheet, .coach) *) > span {
+  padding-left: var(--inset);
+}
+
 /* A day of a program is a box of cards: its title follows the text of those cards. */
 .screen .day > :is(h2, label:not(.check)) {
   padding-left: var(--inset);
@@ -661,7 +666,24 @@ button.bar-row {
 
 .onboarding {
   min-height: 100vh;
-  justify-content: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.slider strong {
+  font-size: 20px;
+}
+
+.slider input[type='range'] {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--accent);
 }
 
 .card,

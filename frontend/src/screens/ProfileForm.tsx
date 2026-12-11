@@ -1,4 +1,7 @@
+import { useState, type ReactNode } from 'react';
+
 import type { ProfileData } from '../api/client';
+import { Chips } from '../components';
 import { parseNumber } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 
@@ -12,85 +15,131 @@ interface Props {
   profile: ProfileData;
   fields: readonly ProfileField[];
   onChange: (change: Partial<ProfileData>) => void;
+  /** The question is already the heading above: no caption over the answer. */
+  bare?: boolean;
 }
 
 const NUMBERS: Partial<Record<ProfileField, TranslationKey>> = {
-  minutes: 'profile.minutes',
   birth_year: 'profile.birthYear',
   height_cm: 'profile.height',
   body_weight: 'profile.weight',
 };
-const DAYS = [2, 3, 4, 5, 6];
+const DAYS = { min: 1, max: 7 };
+const MINUTES = [30, 45, 60, 90, 120];
 
-function Choice(props: {
-  label: string;
-  value: string | number | null | undefined;
-  options: { value: string; label: string }[];
-  onChange: (value: string) => void;
+/** A few ordered steps: one finger slides over them. Unanswered until moved. */
+function Slider(props: {
+  name: string;
+  label: string | null;
+  steps: number;
+  value: number | null;
+  text: (step: number) => string;
+  onChange: (step: number) => void;
 }) {
+  const [moved, setMoved] = useState(props.value !== null);
+  const middle = Math.floor((props.steps - 1) / 2);
+  const step = props.value ?? middle;
   return (
-    <label>
+    <label className="slider">
       {props.label}
-      <select value={props.value ?? ''} onChange={(event) => props.onChange(event.target.value)}>
-        <option value="">{t('profile.none')}</option>
-        {props.options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <strong className={moved ? undefined : 'hint'}>
+        {moved ? props.text(step) : t('profile.slide')}
+      </strong>
+      <input
+        type="range"
+        min={0}
+        max={props.steps - 1}
+        step={1}
+        value={step}
+        aria-label={props.name}
+        aria-valuetext={moved ? props.text(step) : t('profile.none')}
+        onChange={(event) => {
+          setMoved(true);
+          props.onChange(Number(event.target.value));
+        }}
+      />
     </label>
   );
 }
 
+function Field(props: { label: string | null; children: ReactNode }) {
+  return (
+    <div className="field">
+      {props.label && <span>{props.label}</span>}
+      {props.children}
+    </div>
+  );
+}
+
 /** The questions of the questionnaire, in the profile and in the first run. */
-export function ProfileForm({ profile, fields, onChange }: Props) {
+export function ProfileForm({ profile, fields, onChange, bare }: Props) {
+  const caption = (key: TranslationKey) => (bare ? null : t(key));
   return fields.map((field) => {
     if (field === 'experience') {
+      const values = options<Experience>('experience');
+      const index = profile.experience ? values.indexOf(profile.experience) : -1;
       return (
-        <Choice
+        <Slider
           key={field}
-          label={t('profile.experience')}
-          value={profile.experience}
-          options={options<Experience>('experience').map((value) => ({
-            value,
-            label: t(`experience.${value}`),
-          }))}
-          onChange={(value) => onChange({ experience: (value || null) as Experience | null })}
-        />
-      );
-    }
-    if (field === 'goal') {
-      return (
-        <Choice
-          key={field}
-          label={t('profile.goal')}
-          value={profile.goal}
-          options={options<Goal>('goal').map((value) => ({ value, label: t(`goal.${value}`) }))}
-          onChange={(value) => onChange({ goal: (value || null) as Goal | null })}
-        />
-      );
-    }
-    if (field === 'sex') {
-      return (
-        <Choice
-          key={field}
-          label={t('profile.sex')}
-          value={profile.sex}
-          options={options<Sex>('sex').map((value) => ({ value, label: t(`sex.${value}`) }))}
-          onChange={(value) => onChange({ sex: (value || null) as Sex | null })}
+          name={t('profile.experience')}
+          label={caption('profile.experience')}
+          steps={values.length}
+          value={index < 0 ? null : index}
+          text={(step) => t(`experience.${values[step]}`)}
+          onChange={(step) => onChange({ experience: values[step] })}
         />
       );
     }
     if (field === 'days_per_week') {
       return (
-        <Choice
+        <Slider
           key={field}
-          label={t('profile.days')}
-          value={profile.days_per_week}
-          options={DAYS.map((value) => ({ value: `${value}`, label: `${value}` }))}
-          onChange={(value) => onChange({ days_per_week: value ? Number(value) : null })}
+          name={t('profile.days')}
+          label={caption('profile.days')}
+          steps={DAYS.max - DAYS.min + 1}
+          value={profile.days_per_week ? profile.days_per_week - DAYS.min : null}
+          text={(step) => t('profile.daysValue', { count: `${step + DAYS.min}` })}
+          onChange={(step) => onChange({ days_per_week: step + DAYS.min })}
         />
+      );
+    }
+    if (field === 'goal') {
+      return (
+        <Field key={field} label={caption('profile.goal')}>
+          <Chips
+            name={t('profile.goal')}
+            values={options<Goal>('goal')}
+            selected={profile.goal ?? null}
+            label={(value) => t(`goal.${value}`)}
+            onSelect={(goal) => onChange({ goal })}
+          />
+        </Field>
+      );
+    }
+    if (field === 'sex') {
+      return (
+        <Field key={field} label={caption('profile.sex')}>
+          <Chips
+            name={t('profile.sex')}
+            values={options<Sex>('sex')}
+            selected={profile.sex ?? null}
+            label={(value) => t(`sex.${value}`)}
+            onSelect={(sex) => onChange({ sex })}
+          />
+        </Field>
+      );
+    }
+    if (field === 'minutes') {
+      return (
+        <Field key={field} label={caption('profile.minutes')}>
+          <Chips
+            name={t('profile.minutes')}
+            values={MINUTES}
+            selected={profile.minutes ?? null}
+            label={(value) => t('profile.minutesValue', { count: `${value}` })}
+            onSelect={(minutes) => onChange({ minutes })}
+          />
+        </Field>
       );
     }
     const label = NUMBERS[field];
