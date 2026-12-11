@@ -2,13 +2,14 @@
 
 Usage, from backend/: python scripts/history_report.py <export.csv> [<report.md>]
 Needs no database: exercise properties come from the seeded library file.
+Runs on the code of main as well, to compare: what main does not have is left out.
 """
 
 import json
 import sys
 from collections import defaultdict
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, replace
 from datetime import date
 from decimal import Decimal
 from itertools import pairwise
@@ -19,13 +20,16 @@ BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 
 from app.application.services.fitnotes import parse_fitnotes  # noqa: E402
+from app.domain.services import schedule  # noqa: E402
 from app.domain.services.search_text import normalize_search_text  # noqa: E402
+from app.engine import rules  # noqa: E402
 from app.engine.config import EngineConfig  # noqa: E402
 from app.engine.sets import judged_sets, working_weight  # noqa: E402
 from app.engine.suggest import default_target, suggest  # noqa: E402
 from app.engine.types import Facts, Flag, Kind, Session, SetFact  # noqa: E402
 
 LONG_BREAK_DAYS = 14
+FACT_FIELDS = {f.name for f in fields(Facts)}
 
 
 @dataclass(frozen=True)
@@ -40,6 +44,9 @@ class Comparison:
     scheme: str
     after_break: bool
     training_gap: int  # the longest stretch without any workout since the last time
+    false_limit: bool  # "at the limit" although something was left in reserve
+    negative_added: bool
+    day: date
 
 
 def load_sessions(path: Path) -> dict[str, list[Session]]:
@@ -81,6 +88,71 @@ def loading_days(
     return tuple(sorted(days))
 
 
+def personal_before(
+    sessions: dict[str, list[Session]],
+    loaded: dict[str, tuple[date, ...]],
+    day: date,
+    config: EngineConfig,
+) -> object:
+    """The personal correction of breaks as it would have been known on that day."""
+    past = [
+        rules.PastExercise(  # type: ignore[attr-defined]
+            tuple(s for s in history if s.day < day), loaded[name]
+        )
+        for name, history in sessions.items()
+    ]
+    return rules.personal_break_share(past, (), config)
+
+
+def pause_questions(days: list[date], config: EngineConfig) -> int:
+    """In how many workouts the user would have been asked why they were away."""
+    asked = 0
+    for index in range(1, len(days)):
+        if hasattr(schedule, "long_pause"):
+            asked += schedule.long_pause(days[:index], days[index], config)
+        else:
+            away = (days[index] - days[index - 1]).days
+            asked += away >= config.short_break_days  # type: ignore[attr-defined]
+    return asked
+
+
+def count_cycles(rows: list[Comparison]) -> int:
+    """Exercises told B twice after A, each B ending short of the range."""
+    by_exercise = group(rows, lambda r: r.exercise).values()
+    found = 0
+    for items in by_exercise:
+        items = sorted(items, key=lambda r: r.day)
+        for a, b, c, d in zip(items, items[1:], items[2:], items[3:], strict=False):
+            failed = all(r.done == r.suggested and r.first_reps < r.reps_low for r in (b, d))
+            if a.suggested == c.suggested < b.suggested == d.suggested and failed:
+                found += 1
+                break
+    return found
+
+
+def goal_lines(rows: list[Comparison], config: EngineConfig, days: list[date]) -> list[str]:
+    """The metrics of the specification of the experimental branch, section 12.1."""
+    n, same, near, bolder, cautious = totals(rows)
+    after = [r for r in rows if r.days_off >= LONG_BREAK_DAYS and r.done and r.suggested > 0]
+    flagged = share(sum(r.after_break for r in rows), len(rows))
+    return [
+        "| метрика | значение |",
+        "|---|---|",
+        f"| сравнений | {n} |",
+        f"| совпало | {same} |",
+        f"| в пределах шага | {near} |",
+        f"| движок осторожнее | {cautious} |",
+        f"| движок смелее | {bolder} |",
+        f"| возвраты 14+: медиана сделано/совет | "
+        f"{median(float(r.done / r.suggested) for r in after):.2f} |",
+        f"| флаг «после перерыва» | {flagged} |",
+        f"| вопрос о паузе, тренировок из {len(days)} | {pause_questions(days, config)} |",
+        f"| limit_reached при запасе | {sum(r.false_limit for r in rows)} |",
+        f"| отрицательный вес при «доп.» | {sum(r.negative_added for r in rows)} |",
+        f"| упражнений с циклом A-B-A-B | {count_cycles(rows)} |",
+    ]
+
+
 def compare(
     sessions: dict[str, list[Session]],
     config: EngineConfig,
@@ -90,6 +162,11 @@ def compare(
     library = load_library()
     days = training_days(sessions)
     result = []
+    loaded = {
+        name: loading_days(sessions, library, library[normalize_search_text(name)])
+        for name in sessions
+    }
+    known: dict[date, object] = {}
     for name, history in sessions.items():
         exercise = library[normalize_search_text(name)]
         step = Decimal(str(exercise["step"]))
@@ -98,8 +175,14 @@ def compare(
             target = default_target(past, bool(exercise["is_compound"]), config)
             between = [d for d in days if past[-1].day <= d <= now.day]
             training_gap = max((b - a).days for a, b in pairwise(between))
-            muscle_days = loading_days(sessions, library, exercise) if by_muscle else ()
-            facts = Facts(past, target, step, now.day, muscle_days=muscle_days)
+            extra: dict[str, object] = {"muscle_days": loaded[name] if by_muscle else ()}
+            if "weight_type" in FACT_FIELDS:
+                extra["weight_type"] = exercise["weight_type"]
+            if "personal_break" in FACT_FIELDS:
+                if now.day not in known:
+                    known[now.day] = personal_before(sessions, loaded, now.day, config)
+                extra["personal_break"] = known[now.day]
+            facts = Facts(past, target, step, now.day, **extra)  # type: ignore[arg-type]
             suggestion = suggest(facts, config)
             assert suggestion.weight is not None
             result.append(
@@ -114,6 +197,10 @@ def compare(
                     scheme=target.scheme,
                     after_break=Flag.AFTER_BREAK in suggestion.flags,
                     training_gap=training_gap,
+                    false_limit=any(r.code == "limit_reached" for r in suggestion.reasons)
+                    and any(s.reps_in_reserve != 0 for s in judged_sets(past[-1], target.scheme)),
+                    negative_added=exercise["weight_type"] == "added" and suggestion.weight < 0,
+                    day=now.day,
                 )
             )
     return result
@@ -188,6 +275,10 @@ def main() -> None:
         "# Прогон движка по истории",
         "",
         f"Тренировок: {len(days)}, перерывов от {LONG_BREAK_DAYS} дней: {len(breaks)}.",
+        "",
+        "## Метрики 12.1",
+        "",
+        *goal_lines(rows, config, days),
         "",
         "## Варианты диапазонов",
         "",
