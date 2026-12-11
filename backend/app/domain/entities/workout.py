@@ -111,6 +111,22 @@ class RestEntity:
 
 
 @dataclass(frozen=True)
+class RemovedExerciseEntity:
+    """Left out for lack of time; the plan is what the program gives."""
+
+    exercise_id: int
+    plan: PlanEntity
+
+
+@dataclass(frozen=True)
+class TrimEntity:
+    """What was cut from a workout to fit the time."""
+
+    short_warmup: bool
+    removed: tuple[RemovedExerciseEntity, ...]
+
+
+@dataclass(frozen=True)
 class WorkoutEntity:
     id: int
     user_id: int
@@ -126,6 +142,8 @@ class WorkoutEntity:
     break_reason: BreakReason | None
     rest: RestEntity | None
     exercises: tuple[WorkoutExerciseEntity, ...]
+    time_budget: int | None = None  # minutes
+    trim: TrimEntity | None = None
 
     @property
     def is_active(self) -> bool:
@@ -150,6 +168,8 @@ class NewWorkoutEntity:
     day_name: str | None
     break_reason: BreakReason | None
     exercises: tuple[NewWorkoutExerciseEntity, ...]
+    time_budget: int | None = None
+    trim: TrimEntity | None = None
 
 
 @dataclass(frozen=True)

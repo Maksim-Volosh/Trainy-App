@@ -54,3 +54,4 @@ class ProgramExerciseModel(Base):
     rest_seconds: Mapped[int | None]
     progression: Mapped[str] = mapped_column(String(16), server_default="reps")
     custom: Mapped[bool] = mapped_column(server_default=false())
+    priority: Mapped[bool | None]  # the main one, kept when time is short; None: auto

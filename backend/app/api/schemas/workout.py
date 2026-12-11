@@ -33,6 +33,7 @@ class StartWorkoutRequest(BaseModel):
     day_id: int | None = None  # None starts an empty workout
     today: date
     break_reason: BreakReason | None = None
+    minutes: Annotated[int, Field(ge=10, le=300)] | None = None  # the time there is
 
 
 class SetValuesData(BaseModel):
@@ -53,6 +54,10 @@ class WorkoutDetailsRequest(BaseModel):
     felt_easier: FeltEasier | None
     note: Comment | None
     break_reason: BreakReason | None
+
+
+class RestoreExerciseRequest(BaseModel):
+    exercise_id: int
 
 
 class AddExerciseRequest(BaseModel):
@@ -128,6 +133,11 @@ class WorkoutExerciseData(BaseModel):
     adjustment: ReasonData | None
 
 
+class RemovedExerciseData(BaseModel):
+    exercise_id: int
+    name: str
+
+
 class WorkoutResponse(BaseModel):
     id: int
     performed_on: date
@@ -142,6 +152,8 @@ class WorkoutResponse(BaseModel):
     server_time: datetime  # the rest timer counts from the server's clock
     rest: RestData | None
     easier_than_usual: bool
+    shortened: bool  # something was cut to fit the time
+    removed: list[RemovedExerciseData]
     exercises: list[WorkoutExerciseData]
 
 
@@ -246,6 +258,8 @@ def map_view_to_response(view: WorkoutView, image_base_url: str, now: datetime) 
             workout_exercise_id=rest.workout_exercise_id,
         ),
         easier_than_usual=view.easier_than_usual,
+        shortened=workout.trim is not None,
+        removed=[RemovedExerciseData(exercise_id=e.id, name=e.name) for e in view.removed],
         exercises=[_map_exercise(e, image_base_url) for e in view.exercises],
     )
 

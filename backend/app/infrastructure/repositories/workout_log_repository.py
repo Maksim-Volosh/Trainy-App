@@ -1,4 +1,6 @@
+from dataclasses import asdict
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import case, delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,10 +11,12 @@ from app.domain.entities.workout import (
     NewWorkoutEntity,
     NewWorkoutExerciseEntity,
     PlanEntity,
+    RemovedExerciseEntity,
     ReplaceReason,
     RestEntity,
     SetType,
     SetValues,
+    TrimEntity,
     WorkoutDetails,
     WorkoutEntity,
     WorkoutExerciseEntity,
@@ -84,6 +88,41 @@ def map_model_to_workout(
         break_reason=None if model.break_reason is None else BreakReason(model.break_reason),
         rest=rest,
         exercises=tuple(exercises),
+        time_budget=model.time_budget,
+        trim=map_json_to_trim(model.trimmed),
+    )
+
+
+def map_trim_to_json(trim: TrimEntity | None) -> dict[str, Any] | None:
+    if trim is None:
+        return None
+    return {
+        "short_warmup": trim.short_warmup,
+        "removed": [
+            {"exercise_id": item.exercise_id, **asdict(item.plan)} for item in trim.removed
+        ],
+    }
+
+
+def map_json_to_trim(data: dict[str, Any] | None) -> TrimEntity | None:
+    if data is None:
+        return None
+    return TrimEntity(
+        short_warmup=bool(data.get("short_warmup")),
+        removed=tuple(
+            RemovedExerciseEntity(
+                item["exercise_id"],
+                PlanEntity(
+                    Scheme(item["scheme"]),
+                    item["sets"],
+                    item["reps_low"],
+                    item["reps_high"],
+                    item.get("rest_seconds"),
+                    Progression(item["progression"]),
+                ),
+            )
+            for item in data.get("removed", [])
+        ),
     )
 
 
@@ -172,6 +211,8 @@ class WorkoutLogRepository(IWorkoutLogRepository):
             program_day_id=workout.program_day_id,
             day_name=workout.day_name,
             break_reason=workout.break_reason,
+            time_budget=workout.time_budget,
+            trimmed=map_trim_to_json(workout.trim),
         )
         self._session.add(model)
         await self._session.flush()
@@ -192,6 +233,13 @@ class WorkoutLogRepository(IWorkoutLogRepository):
                 note=details.note,
                 break_reason=details.break_reason,
             )
+        )
+
+    async def save_trim(self, workout_id: int, trim: TrimEntity) -> None:
+        await self._session.execute(
+            update(WorkoutModel)
+            .where(WorkoutModel.id == workout_id)
+            .values(trimmed=map_trim_to_json(trim))
         )
 
     async def finish(self, workout_id: int, finished_at: datetime) -> None:

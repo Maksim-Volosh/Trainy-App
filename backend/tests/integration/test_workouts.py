@@ -466,3 +466,51 @@ async def test_the_answers_of_the_user_change_the_next_suggestion(
     await client.put("/api/coach-settings", json={**coach, "readiness": False}, headers=auth)
     free = (await client.get(url, headers=auth)).json()
     assert free["exercises"][0]["suggestion"]["weight"] > 60
+
+
+async def test_a_workout_is_cut_to_the_time_and_gives_back_what_was_left_out(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    names = ["жим штанги лёжа", "присед со штангой", "подъём гантелей на бицепс"]
+    ids = [(await exercise_ids(client, auth, name))[0] for name in names]
+    plan = {"scheme": "straight", "sets": 3, "reps_low": 8, "reps_high": 12, "rest_seconds": None}
+    program = await client.post(
+        "/api/programs",
+        json={
+            "name": "Программа",
+            "schedule": "rotation",
+            "days": [
+                {
+                    "id": None,
+                    "name": "Всё",
+                    "weekdays": [],
+                    "exercises": [{"exercise_id": i, **plan} for i in ids],
+                }
+            ],
+        },
+        headers=auth,
+    )
+    day_id = program.json()["days"][0]["id"]
+
+    seen = await client.get(f"/api/today?today={TODAY}&minutes=10", headers=auth)
+    cut = seen.json()["day"]["plan"]
+    assert not cut["fits"] and cut["minutes_estimate"] < seen.json()["day"]["minutes"]
+    assert [c["exercise_id"] for c in cut["changes"] if c["kind"] == "removed"] == [ids[2]]
+
+    started = await client.post(
+        "/api/workouts", json={"today": TODAY, "day_id": day_id, "minutes": 10}, headers=auth
+    )
+    workout = started.json()
+    assert workout["shortened"]
+    assert [e["exercise_id"] for e in workout["exercises"]] == ids[:2]
+    assert [e["plan"]["sets"] for e in workout["exercises"]] == [2, 2]
+    assert [e["rest_seconds"] for e in workout["exercises"]] == [120, 120]
+    assert [r["exercise_id"] for r in workout["removed"]] == [ids[2]]
+
+    url = f"/api/workouts/{workout['id']}/exercises/restore"
+    for _ in range(2):  # a second tap adds nothing
+        restored = (await client.post(url, json={"exercise_id": ids[2]}, headers=auth)).json()
+    assert [e["exercise_id"] for e in restored["exercises"]] == ids
+    assert restored["exercises"][2]["plan"]["sets"] == 3
+    assert restored["removed"] == [] and restored["shortened"]

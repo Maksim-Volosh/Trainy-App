@@ -10,6 +10,7 @@ from app.api.schemas.workout import (
     ReplaceExerciseRequest,
     ReplacementData,
     RestAdjustRequest,
+    RestoreExerciseRequest,
     SetValuesData,
     StartWorkoutRequest,
     WorkoutDetailsRequest,
@@ -49,7 +50,12 @@ async def start_workout(
     container: RequestContainer = Depends(get_container),
 ) -> WorkoutResponse:
     workout_id = await container.start_workout().execute(
-        user.id, request.day_id, request.today, request.break_reason, datetime.now(UTC)
+        user.id,
+        request.day_id,
+        request.today,
+        request.break_reason,
+        datetime.now(UTC),
+        request.minutes,
     )
     return await _respond(container, user.id, workout_id)
 
@@ -259,3 +265,14 @@ async def rest_seen(
     container: RequestContainer = Depends(get_container),
 ) -> None:
     await container.control_rest().seen(user.id)
+
+
+@router.post("/workouts/{workout_id}/exercises/restore", response_model=WorkoutResponse)
+async def restore_exercise(
+    workout_id: int,
+    request: RestoreExerciseRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> WorkoutResponse:
+    await container.change_workout().restore_exercise(user.id, workout_id, request.exercise_id)
+    return await _respond(container, user.id, workout_id)

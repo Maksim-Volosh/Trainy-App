@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from decimal import Decimal
+from typing import Any
 
 from sqlalchemy import (
     BigInteger,
@@ -15,6 +16,7 @@ from sqlalchemy import (
     func,
     text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.infrastructure.db import Base
@@ -59,6 +61,9 @@ class WorkoutModel(Base):
     rest_ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     rest_seconds: Mapped[int | None]
     rest_workout_exercise_id: Mapped[int | None]
+    time_budget: Mapped[int | None] = mapped_column(SmallInteger)
+    # What was cut to fit the budget; SQL NULL when nothing was.
+    trimmed: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
 
 
 class WorkoutExerciseModel(Base):

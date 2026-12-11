@@ -20,6 +20,7 @@ class DayExerciseEntity:
     rest_seconds: int | None  # None: the default of the exercise
     progression: Progression
     custom: bool  # keeps its own target when the program's defaults change
+    priority: bool | None = None  # kept when time is short; None decides by itself
 
 
 @dataclass(frozen=True)

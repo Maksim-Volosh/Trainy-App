@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 from app.application.services.workout_planner import WorkoutPlanner
 from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.workout import (
@@ -89,6 +91,25 @@ class ChangeWorkout:
             await self._log.add_exercise(workout.id, new, position)
         else:
             await self._log.replace_exercise(item.id, new)
+        await self._uow.commit()
+
+    async def restore_exercise(self, user_id: int, workout_id: int, exercise_id: int) -> None:
+        """Bring back an exercise left out for lack of time, at the end."""
+        workout = await self._workout(user_id, workout_id)
+        trim = workout.trim
+        removed = trim.removed if trim else ()
+        found = next((r for r in removed if r.exercise_id == exercise_id), None)
+        # A second tap finds nothing to bring back.
+        if trim is None or found is None:
+            return
+        if all(item.exercise_id != exercise_id for item in workout.exercises):
+            await self._log.add_exercise(
+                workout.id,
+                NewWorkoutExerciseEntity(exercise_id, found.plan),
+                len(workout.exercises),
+            )
+        left = tuple(r for r in trim.removed if r is not found)
+        await self._log.save_trim(workout.id, replace(trim, removed=left))
         await self._uow.commit()
 
     async def remove_exercise(

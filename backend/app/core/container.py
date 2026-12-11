@@ -180,6 +180,7 @@ class RequestContainer:
             SuggestionRepository(self._session),
             self.workout_views(),
             UnitOfWork(self._session),
+            self.get_today(),
         )
 
     def change_workout(self) -> ChangeWorkout:

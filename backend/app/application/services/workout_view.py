@@ -61,6 +61,7 @@ class WorkoutView:
     workout: WorkoutEntity
     exercises: tuple[ExerciseView, ...]
     easier_than_usual: bool  # worth asking the user about
+    removed: tuple[ExerciseEntity, ...]  # left out for lack of time
 
 
 def map_settings_to_addons(settings: UserSettingsEntity) -> Addons:
@@ -126,6 +127,10 @@ class WorkoutViewBuilder:
         coach = await self._preferences.get_coach(user_id)
         # "So-so" or worse on the scale of five.
         readiness_low = coach.readiness and workout.feeling in (1, 2)
+        config = self._config
+        if workout.trim and workout.trim.short_warmup:
+            # The set closest to the working weight is the one that stays.
+            config = replace(config, warmups=config.warmups[-1:])
         views = []
         easier = False
         for position, item in enumerate(workout.exercises):
@@ -149,6 +154,7 @@ class WorkoutViewBuilder:
                 warm,
                 past,
                 readiness_low,
+                config,
             )
             # What was left of a replaced exercise is done by its replacement now.
             if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
@@ -159,7 +165,13 @@ class WorkoutViewBuilder:
                 easier = easier or overachieved(
                     view.suggestion.decision, done, self._config.overachieve_reserve
                 )
-        return WorkoutView(workout, tuple(views), easier)
+        present = {item.exercise_id for item in workout.exercises}
+        removed = tuple(
+            exercises[r.exercise_id]
+            for r in (workout.trim.removed if workout.trim else ())
+            if r.exercise_id not in present and r.exercise_id in exercises
+        )
+        return WorkoutView(workout, tuple(views), easier, removed)
 
     async def _view(
         self,
@@ -174,6 +186,7 @@ class WorkoutViewBuilder:
         warm: bool,
         past: PersonalBreak | None,
         readiness_low: bool,
+        warmup_config: EngineConfig,
     ) -> ExerciseView:
         step = (own and own.step) or exercise.step
         done_before = performances(before, exercise.id)
@@ -230,7 +243,9 @@ class WorkoutViewBuilder:
             session = map_performance_to_session(previous) if previous else None
             planned = remaining_sets(decision, session, done, adjustment)
             if not warm and planned:
-                warmups = warmup_sets(decision.weight, step, done, self._config, scheme=plan.scheme)
+                warmups = warmup_sets(
+                    decision.weight, step, done, warmup_config, scheme=plan.scheme
+                )
                 planned = (*warmups, *planned)
         return ExerciseView(
             item=item,

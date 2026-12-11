@@ -1,12 +1,16 @@
+from dataclasses import replace
 from datetime import date, datetime
 
 from app.application.services.workout_planner import WorkoutPlanner
 from app.application.services.workout_view import WorkoutViewBuilder
 from app.application.use_cases.finish_workout import FinishWorkout
+from app.application.use_cases.get_today import GetToday
 from app.domain.entities.workout import (
     NewWorkoutEntity,
     NewWorkoutExerciseEntity,
     PlanEntity,
+    RemovedExerciseEntity,
+    TrimEntity,
     WorkoutSource,
 )
 from app.domain.exceptions import ProgramNotFoundError
@@ -29,7 +33,9 @@ class StartWorkout:
         journal: ISuggestionRepository,
         views: WorkoutViewBuilder,
         uow: IUnitOfWork,
+        today: GetToday,
     ) -> None:
+        self._today = today
         self._journal = journal
         self._views = views
         self._log = log
@@ -55,6 +61,7 @@ class StartWorkout:
         today: date,
         break_reason: BreakReason | None,
         now: datetime,
+        minutes: int | None = None,
     ) -> int:
         """Return the workout in progress: a new one, or the one already running."""
         await self._finish.close_stale(user_id, now)
@@ -63,28 +70,40 @@ class StartWorkout:
         if running is not None:
             return running.id
         day_name = None
+        cut = None
+        if day_id is not None and minutes is not None:
+            seen = await self._today.execute(user_id, today, day_id, break_reason, now, minutes)
+            if seen.day is not None and seen.day.day.id == day_id:
+                cut = seen.day.cut
+        removed: list[RemovedExerciseEntity] = []
         exercises: list[NewWorkoutExerciseEntity] = []
         if day_id is not None:
             day = await self._programs.get_day(day_id, user_id)
             if day is None:
                 raise ProgramNotFoundError
             day_name = day.name
-            for named in day.exercises:
+            for position, named in enumerate(day.exercises):
                 plan = named.plan
                 rest = await self._planner.rest_for(user_id, plan.exercise_id, plan.rest_seconds)
-                exercises.append(
-                    NewWorkoutExerciseEntity(
-                        plan.exercise_id,
-                        PlanEntity(
-                            plan.scheme,
-                            plan.sets,
-                            plan.reps_low,
-                            plan.reps_high,
-                            rest,
-                            plan.progression,
-                        ),
-                    )
+                target = PlanEntity(
+                    plan.scheme,
+                    plan.sets,
+                    plan.reps_low,
+                    plan.reps_high,
+                    rest,
+                    plan.progression,
                 )
+                if cut and position in cut.removed:
+                    removed.append(RemovedExerciseEntity(plan.exercise_id, target))
+                    continue
+                if cut and position in cut.sets:
+                    target = replace(target, sets=cut.sets[position][1])
+                if cut and position in cut.rest:
+                    target = replace(target, rest_seconds=cut.rest[position][1])
+                exercises.append(NewWorkoutExerciseEntity(plan.exercise_id, target))
+        trim = None
+        if cut and (removed or cut.short_warmup or cut.sets or cut.rest):
+            trim = TrimEntity(cut.short_warmup, tuple(removed))
         workout_id = await self._log.create(
             NewWorkoutEntity(
                 user_id=user_id,
@@ -95,6 +114,8 @@ class StartWorkout:
                 day_name=day_name,
                 break_reason=break_reason,
                 exercises=tuple(exercises),
+                time_budget=None if cut is None else cut.budget,
+                trim=trim,
             )
         )
         await self._record_suggestions(user_id, workout_id)

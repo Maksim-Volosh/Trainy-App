@@ -1,6 +1,6 @@
 from datetime import UTC, date, datetime
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.today import (
@@ -21,11 +21,12 @@ async def get_today(
     today: date,
     day_id: int | None = None,
     break_reason: BreakReason | None = None,
+    minutes: int | None = Query(None, ge=10, le=300),
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
 ) -> TodayResponse:
     result = await container.get_today().execute(
-        user.id, today, day_id, break_reason, datetime.now(UTC)
+        user.id, today, day_id, break_reason, datetime.now(UTC), minutes
     )
     return map_today_to_response(result)
 

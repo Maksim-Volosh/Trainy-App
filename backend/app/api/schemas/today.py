@@ -1,10 +1,11 @@
 from datetime import date, datetime
+from typing import Literal
 
 from pydantic import BaseModel
 
 from app.api.schemas.exercise import SuggestionData, map_suggestion_to_data
 from app.api.schemas.plan import PlannedWorkoutData, map_planned_to_data
-from app.application.use_cases.get_today import Today
+from app.application.use_cases.get_today import Today, TodayDay
 from app.application.use_cases.list_history import HistoryItem
 from app.domain.entities.exercise import Muscle
 from app.domain.entities.workout import WorkoutSource
@@ -29,12 +30,29 @@ class TodayExerciseData(BaseModel):
     plateau: bool
 
 
+class CutChangeData(BaseModel):
+    kind: Literal["warmup", "rest", "sets", "removed"]
+    exercise_id: int | None  # None: about all warm-ups
+    name: str | None
+    before: int | None  # warm-up sets, seconds of rest or sets
+    after: int | None
+
+
+class CutData(BaseModel):
+    budget: int
+    minutes_estimate: int
+    fits: bool
+    changes: list[CutChangeData]
+
+
 class TodayDayData(BaseModel):
     id: int
     name: str
     number: int
     total: int
-    minutes: int
+    minutes: int  # of the whole day
+    usual_minutes: int | None
+    plan: CutData | None  # with ?minutes=
     exercises: list[TodayExerciseData]
     ask_break_reason: bool
     can_report: bool
@@ -76,6 +94,37 @@ class HistoryItemData(BaseModel):
     blue: int
 
 
+def _map_cut(day: TodayDay) -> CutData | None:
+    cut = day.cut
+    if cut is None:
+        return None
+    changes = []
+    if cut.short_warmup:
+        changes.append(CutChangeData(kind="warmup", exercise_id=None, name=None, before=2, after=1))
+
+    def add(
+        kind: Literal["rest", "sets", "removed"], position: int, values: tuple[int, int] | None
+    ) -> None:
+        exercise = day.exercises[position].exercise
+        changes.append(
+            CutChangeData(
+                kind=kind,
+                exercise_id=exercise.id,
+                name=exercise.name,
+                before=values[0] if values else None,
+                after=values[1] if values else None,
+            )
+        )
+
+    for position, rest in cut.rest.items():
+        add("rest", position, rest)
+    for position, sets in cut.sets.items():
+        add("sets", position, sets)
+    for position in cut.removed:
+        add("removed", position, None)
+    return CutData(budget=cut.budget, minutes_estimate=cut.minutes, fits=cut.fits, changes=changes)
+
+
 def map_today_to_response(today: Today) -> TodayResponse:
     day = None
     if today.day is not None:
@@ -86,6 +135,8 @@ def map_today_to_response(today: Today) -> TodayResponse:
             number=found.number,
             total=found.total,
             minutes=found.minutes,
+            usual_minutes=found.usual_minutes,
+            plan=_map_cut(found),
             ask_break_reason=found.ask_break_reason,
             can_report=found.can_report,
             exercises=[

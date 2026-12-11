@@ -35,6 +35,7 @@ class DayExerciseData(TargetData):
     exercise_id: int
     rest_seconds: Annotated[int, Field(ge=0, le=900)] | None
     custom: bool = True  # False: take the program's defaults
+    priority: bool | None = None  # kept when time is short; None decides by itself
 
 
 _USUAL = TargetData(scheme=Scheme.STRAIGHT, sets=3, reps_low=8, reps_high=12)
@@ -134,6 +135,7 @@ def map_program_to_response(program: ProgramEntity) -> ProgramResponse:
                         rest_seconds=item.plan.rest_seconds,
                         progression=item.plan.progression,
                         custom=item.plan.custom,
+                        priority=item.plan.priority,
                     )
                     for item in day.exercises
                 ],

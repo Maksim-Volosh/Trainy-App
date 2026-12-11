@@ -33,6 +33,7 @@ def map_model_to_plan(model: ProgramExerciseModel) -> DayExerciseEntity:
         rest_seconds=model.rest_seconds,
         progression=Progression(model.progression),
         custom=model.custom,
+        priority=model.priority,
     )
 
 
@@ -63,6 +64,7 @@ class ProgramRepository(IProgramRepository):
                 rest_seconds=item.rest_seconds,
                 progression=item.progression,
                 custom=item.custom,
+                priority=item.priority,
             )
             for position, item in enumerate(day.exercises)
         )

@@ -6,6 +6,7 @@ from app.domain.entities.workout import (
     NewWorkoutExerciseEntity,
     RestEntity,
     SetValues,
+    TrimEntity,
     WorkoutDetails,
     WorkoutEntity,
 )
@@ -29,6 +30,9 @@ class IWorkoutLogRepository(ABC):
 
     @abstractmethod
     async def save_details(self, workout_id: int, details: WorkoutDetails) -> None: ...
+
+    @abstractmethod
+    async def save_trim(self, workout_id: int, trim: TrimEntity) -> None: ...
 
     @abstractmethod
     async def finish(self, workout_id: int, finished_at: datetime) -> None: ...

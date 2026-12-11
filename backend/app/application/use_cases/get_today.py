@@ -1,9 +1,9 @@
 """The home screen: the next day of the program with a suggestion per exercise."""
 
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from decimal import Decimal
-from statistics import median
 
 from app.application.services.workout_view import RestRules, map_settings_to_addons
 from app.application.use_cases.finish_workout import FinishWorkout
@@ -19,6 +19,7 @@ from app.domain.interfaces.plan_repository import IPlanRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
+from app.domain.services.duration import personal_factor
 from app.domain.services.journal import (
     felt_easier_last,
     map_performance_to_history,
@@ -32,12 +33,11 @@ from app.domain.services.muscle_volume import MuscleVolume, planned_volume, week
 from app.domain.services.next_day import next_day
 from app.domain.services.schedule import long_pause, missed_workout, planned_workouts
 from app.engine.config import EngineConfig
+from app.engine.day_plan import DayItem, estimate_minutes, shorten
+from app.engine.plan import PlannedSet, warmup_sets
 from app.engine.progress import Status
 from app.engine.types import BreakReason, Flag, Target
 from app.engine.types import WeightType as EngineWeightType
-
-# Time of a set itself, for the length estimate of a day never done yet.
-_SET_SECONDS = 45
 
 
 @dataclass(frozen=True)
@@ -49,14 +49,30 @@ class TodayExercise:
 
 
 @dataclass(frozen=True)
+class TodayCut:
+    """The day fitted into the time; exercises are named by their position in the day."""
+
+    budget: int
+    minutes: int
+    fits: bool
+    short_warmup: bool
+    rest: dict[int, tuple[int, int]]  # seconds before and after
+    sets: dict[int, tuple[int, int]]
+    removed: tuple[int, ...]
+
+
+@dataclass(frozen=True)
 class TodayDay:
     day: DayEntity
     number: int
     total: int
     minutes: int
     exercises: tuple[TodayExercise, ...]
+    items: tuple[DayItem, ...]  # what the length is estimated from
     ask_break_reason: bool
     can_report: bool  # the break add-on is on
+    usual_minutes: int | None  # from the questionnaire
+    cut: TodayCut | None  # None when no time was given
 
 
 @dataclass(frozen=True)
@@ -107,6 +123,7 @@ class GetToday:
         day_id: int | None,
         break_reason: BreakReason | None,
         now: datetime,
+        minutes: int | None = None,
     ) -> Today:
         await self._finish.close_stale(user_id, now)
         workouts = await self._log.list_all(user_id)
@@ -142,6 +159,11 @@ class GetToday:
                 day = await self._day(
                     user_id, program, chosen, done, exercises, settings, today, break_reason
                 )
+                day = replace(day, usual_minutes=profile.minutes)
+                factor = personal_factor(
+                    done, exercises, self._rest_seconds(settings), self._config
+                )
+                day = self._fit(day, minutes, factor)
                 if missed:
                     # The missed workout has its own question.
                     day = replace(day, ask_break_reason=False)
@@ -160,6 +182,35 @@ class GetToday:
             rest_day=rest_day,
             upcoming=upcoming,
         )
+
+    def _rest_seconds(self, settings: UserSettingsEntity) -> Callable[[int | None, bool], int]:
+        return lambda chosen, compound: self._rest_rules.working(chosen, compound, settings)
+
+    def _fit(self, day: TodayDay, budget: int | None, factor: float) -> TodayDay:
+        """Estimate the day and, with a budget, cut it to fit."""
+        if budget is None:
+            return replace(day, minutes=estimate_minutes(day.items, self._config, factor))
+        plan = shorten(day.items, budget, self._config, factor)
+        before = {item.key: item for item in day.items}
+        cut = TodayCut(
+            budget=budget,
+            minutes=plan.minutes,
+            fits=plan.fits,
+            short_warmup=any(i.warmups < before[i.key].warmups for i in plan.items),
+            rest={
+                i.key: (before[i.key].rest_seconds, i.rest_seconds)
+                for i in plan.items
+                if i.rest_seconds < before[i.key].rest_seconds
+            },
+            sets={
+                i.key: (before[i.key].sets, i.sets)
+                for i in plan.items
+                if i.sets < before[i.key].sets
+            },
+            removed=tuple(i.key for i in plan.removed),
+        )
+        full = estimate_minutes(day.items, self._config, factor)
+        return replace(day, minutes=full, cut=cut)
 
     async def _day(
         self,
@@ -181,8 +232,9 @@ class GetToday:
             and long_pause(sorted({w.performed_on for w in workouts}), today, self._config)
         )
         past = personal_break(workouts, exercises, self._config)
-        seconds = 0
-        for named in day.exercises:
+        items: list[DayItem] = []
+        warmed: set[Muscle] = set()
+        for position, named in enumerate(day.exercises):
             plan = named.plan
             exercise = exercises[plan.exercise_id]
             own = await self._exercise_settings.get(user_id, exercise.id)
@@ -226,17 +278,36 @@ class GetToday:
             )
             chosen_rest = (own.rest_seconds if own else None) or plan.rest_seconds
             pause = self._rest_rules.working(chosen_rest, exercise.is_compound, settings)
-            seconds += plan.sets * (pause + _SET_SECONDS)
-        durations = [
-            (w.finished_at - w.started_at).total_seconds()
-            for w in workouts
-            if w.program_day_id == day.id and w.started_at and w.finished_at
-        ][-3:]
+            warmups: tuple[PlannedSet, ...] = ()
+            if not warmed & set(exercise.primary_muscles):
+                warmups = warmup_sets(
+                    weight,
+                    (own and own.step) or exercise.step,
+                    (),
+                    self._config,
+                    scheme=plan.scheme,
+                )
+            warmed |= set(exercise.primary_muscles)
+            items.append(
+                DayItem(
+                    position,
+                    plan.sets,
+                    pause,
+                    len(warmups),
+                    exercise.is_compound,
+                    plan.priority,
+                    tuple(exercise.primary_muscles),
+                    tuple(exercise.secondary_muscles),
+                )
+            )
         return TodayDay(
             day=day,
             number=next(i for i, d in enumerate(program.days, 1) if d.id == day.id),
             total=len(program.days),
-            minutes=round((median(durations) if durations else seconds) / 60),
+            minutes=0,  # estimated with the personal factor
+            usual_minutes=None,
+            cut=None,
+            items=tuple(items),
             exercises=tuple(rows),
             ask_break_reason=ask,
             can_report=settings.breaks,

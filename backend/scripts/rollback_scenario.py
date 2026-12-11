@@ -44,7 +44,16 @@ def experimental(client: httpx.Client) -> Json:
         if program["is_active"]:
             days = call(client, "GET", f"/programs/{program['id']}")["days"]
             day_id = days[0]["id"] if days and days[0]["exercises"] else None
-    workout = call(client, "POST", "/workouts", json={"today": today, "day_id": day_id})
+    # Short of time: the day is cut, and one exercise left out is brought back.
+    start = {"today": today, "day_id": day_id, "minutes": 20}
+    workout = call(client, "POST", "/workouts", json=start)
+    if workout["removed"]:
+        workout = call(
+            client,
+            "POST",
+            f"/workouts/{workout['id']}/exercises/restore",
+            json={"exercise_id": workout["removed"][0]["exercise_id"]},
+        )
     if not workout["exercises"]:
         exercise = call(client, "GET", "/exercises", params={"q": "жим штанги лёжа"})[0]
         workout = call(
@@ -67,7 +76,7 @@ def experimental(client: httpx.Client) -> Json:
                 "rest": False,
             },
         )
-    # Later stages add here: "it hurts", "short of time", a superset.
+    # Later stages add here: "it hurts", a superset.
     call(client, "POST", f"/workouts/{workout['id']}/finish")
     return {"workout_id": workout["id"], "exercise_id": item["exercise_id"], "coach": coach}
 
