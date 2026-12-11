@@ -6,6 +6,7 @@ from decimal import Decimal
 import pytest
 
 from app.engine.config import EngineConfig
+from app.engine.plan import remaining_sets
 from app.engine.suggest import (
     Outcome,
     adjust_during_workout,
@@ -627,3 +628,12 @@ def test_equal_sets_of_a_program_all_have_to_reach_the_top() -> None:
         EngineConfig(),
     )
     assert (made.main, made.weight) == (Code.ADD_REPS, Decimal(60))
+
+
+def test_while_repetitions_grow_the_plan_shows_the_top_of_the_range() -> None:
+    suggestion = run(session(3, work("60", 8), work("60", 9), work("60", 9)))
+    last = session(3, work("60", 8), work("60", 9), work("60", 9))
+
+    assert [p.reps for p in remaining_sets(suggestion, last, (), None)] == [12, 12, 12]
+    done = (SetFact(Kind.WORK, Decimal(60), 9),)
+    assert [p.reps for p in remaining_sets(suggestion, last, done, None)] == [12, 12]

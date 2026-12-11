@@ -65,8 +65,15 @@ def remaining_sets(
     before = counted_sets(previous) if previous else []
     same = [max(s.reps, low) for s in before if s.weight == suggestion.weight]
 
+    # While the repetitions are being brought up to the top, the plan shows that goal.
+    reaching = suggestion.main in (Code.ADD_REPS, Code.OFF_RANGE) and any(
+        r.code == Code.ADD_REPS for r in suggestion.reasons
+    )
+    goal = suggestion.reps_high
+
     def last_time(index: int) -> PlannedSet:
-        return PlannedSet(suggestion.weight, same[min(index, len(same) - 1)] if same else low)
+        reps = same[min(index, len(same) - 1)] if same else low
+        return PlannedSet(suggestion.weight, max(reps, goal) if reaching else reps)
 
     if suggestion.scheme == Scheme.PYRAMID and suggestion.lead_ins:
         plan = [PlannedSet(lead.weight, lead.reps) for lead in suggestion.lead_ins]
@@ -83,7 +90,9 @@ def remaining_sets(
         return tuple(left)
     # The next sets repeat the one just done, with the weight the user chose for it.
     latest = done_sets[-1]
-    next_set = PlannedSet(latest.weight, max(latest.reps, low))
+    same_weight = latest.weight == suggestion.weight
+    reps = max(latest.reps, goal if reaching and same_weight else low)
+    next_set = PlannedSet(latest.weight, reps)
     # In a pyramid only a heavy set says something about the heavy ones.
     heavy_done = suggestion.weight is not None and latest.weight >= suggestion.weight
     if suggestion.scheme == Scheme.STRAIGHT or heavy_done:

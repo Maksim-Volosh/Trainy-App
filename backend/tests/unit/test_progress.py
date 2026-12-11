@@ -112,18 +112,19 @@ def performance(day: int, *facts: SetFact) -> Performance:
     return Performance(day, START + timedelta(day), sets)
 
 
-def test_planned_rows_repeat_last_reps_and_follow_the_chosen_weight() -> None:
+def test_planned_rows_show_the_goal_and_follow_the_chosen_weight() -> None:
     history = (session(0, fact("20", 12), fact("20", 11), fact("20", 10)),)
     suggestion = suggest(Facts(history, STRAIGHT, Decimal("2.5"), START + timedelta(3)), CONFIG)
     rows = remaining_sets(suggestion, history[0], (), None)
-    assert [(r.weight, r.reps) for r in rows] == [(Decimal(20), 12), (Decimal(20), 11), (20, 10)]
+    assert [(r.weight, r.reps) for r in rows] == [(Decimal(20), 12)] * 3
     done = (fact("25", 9, Kind.WARMUP), fact("17.5", 12))
     rows = remaining_sets(suggestion, history[0], done, None)
     # The next sets repeat what was just done, not what was done last time.
     assert [(r.weight, r.reps) for r in rows] == [(Decimal("17.5"), 12)] * 2
     rows = remaining_sets(suggestion, history[0], (fact("20", 12), fact("20", 9)), None)
-    assert [(r.weight, r.reps) for r in rows] == [(Decimal(20), 9)]
-    rows = remaining_sets(suggestion, history[0], (fact("20", 6),), None)
+    # The goal stays while the weight is the suggested one, whatever was just done.
+    assert [(r.weight, r.reps) for r in rows] == [(Decimal(20), 12)]
+    rows = remaining_sets(suggestion, history[0], (fact("17.5", 6),), None)
     assert [r.reps for r in rows] == [8, 8]  # never below the range
 
 
@@ -131,9 +132,9 @@ def test_planned_rows_repeat_last_reps_and_follow_the_chosen_weight() -> None:
     ("sets", "reps"),
     [
         # Reps above the range stay when the weight does.
-        ((fact("20", 14), fact("20", 10), fact("20", 9)), [14, 10, 9]),
-        # Lighter sets before the working ones do not shift the rows.
-        ((fact("10", 15), fact("20", 11), fact("20", 10)), [11, 10, 10]),
+        ((fact("20", 14), fact("20", 10), fact("20", 9)), [14, 12, 12]),
+        # Repetitions growing towards the top: the rows show the top.
+        ((fact("10", 15), fact("20", 11), fact("20", 10)), [12, 12, 12]),
         ((fact("20", 12), fact("20", 7), fact("20", 6)), [12, 8, 8]),
     ],
 )
