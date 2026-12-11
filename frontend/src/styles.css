@@ -1736,11 +1736,11 @@ button.choice.primary {
 }
 
 .trend {
-  margin-top: var(--s4);
+  margin-top: 0;
 }
 
 .trend h3 {
-  margin: var(--s4) 0 0;
+  margin: 0;
   font-size: 13px;
   font-weight: 600;
   color: var(--hint);

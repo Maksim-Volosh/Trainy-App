@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 
 import { getExercise, getWhy, type Why } from '../api/client';
 import { LoadError, Sheet, Skeleton } from '../components';
-import { formatDate, formatNumber, formatStatus, today } from '../format';
+import { formatDate, formatNumber, formatStatus, formatWeight, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { PlateauOptions } from './Plateau';
@@ -21,7 +21,12 @@ function verdict(why: Why): string {
   }
   if (!then || !now) return '';
   const percent = formatNumber(Math.abs(Math.round((now.level / then.level - 1) * 100)));
-  const values = { percent, date: formatDate(since ?? then.day) };
+  const values = {
+    percent,
+    date: formatDate(since ?? then.day),
+    then: formatWeight(then.level),
+    now: formatWeight(now.level),
+  };
   if (stage_start && (status === 'growing' || status === 'slow')) return t('why.upStage', values);
   if (stage_start && status === 'decline') return t('why.declineStage', values);
   return t(`why.${status}`, values);
