@@ -16,6 +16,7 @@ import { TabIcon } from './components';
 import { Guide, type Topic } from './screens/guide';
 import { ImportScreen } from './screens/ImportScreen';
 import { ProfileScreen, SettingsScreen, type SettingsSection } from './screens/ProfileScreen';
+import { Toasts } from './screens/Toasts';
 import { ProgramEditor } from './screens/ProgramEditor';
 import { ProgramList } from './screens/ProgramList';
 import { ProgramView } from './screens/ProgramView';
@@ -88,13 +89,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
   const unsaved = useRef(false);
 
   const refresh = useCallback(() => setVersion((value) => value + 1), []);
-  // «Сохранено» on the screen the user comes back to.
-  const [notice, setNotice] = useState(false);
-  useEffect(() => {
-    if (!notice) return;
-    const timer = setTimeout(() => setNotice(false), 2200);
-    return () => clearTimeout(timer);
-  }, [notice]);
   const push = useCallback((route: Route) => {
     setStack((current) => {
       scrolls.current[current.length - 1] = window.scrollY;
@@ -158,17 +152,11 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
 
   const saved = (id: number) => {
     refresh();
-    setNotice(true);
     // A new card replaces the form; after editing, the card is already below it.
     setStack((current) => {
       const below = current.slice(0, -1);
       return below.at(-1)?.name === 'card' ? below : [...below, { name: 'card', id }];
     });
-  };
-
-  const leaveSaved = () => {
-    setNotice(true);
-    pop();
   };
 
   const deleted = () => {
@@ -261,7 +249,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
           />
         );
       case 'settings':
-        return <SettingsScreen section={route.section} onSaved={leaveSaved} />;
+        return <SettingsScreen section={route.section} onSaved={pop} />;
       case 'programs':
         return (
           <ProgramList
@@ -287,7 +275,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onChanged={refresh}
             onSaved={() => {
               unsaved.current = false;
-              leaveSaved();
+              pop();
             }}
             onDeleted={deleted}
           />
@@ -320,7 +308,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onEdit={(exercise) => push({ name: 'form', exercise })}
             onDeleted={deleted}
             onHistory={() => openHistory(route.id)}
-            onSaved={leaveSaved}
+            onSaved={pop}
           />
         );
       case 'exerciseHistory':
@@ -353,11 +341,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
           {render(route)}
         </main>
       ))}
-      {notice && (
-        <div className="toast" role="status">
-          <span aria-hidden="true">✓</span> {t('saved')}
-        </div>
-      )}
+      <Toasts />
       {depth === 1 && <TabBar current={stack[0].name as Tab} onSelect={toRoot} />}
     </>
   );

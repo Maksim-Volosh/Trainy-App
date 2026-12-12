@@ -1,3 +1,4 @@
+import { notify, type Notice } from '../notify';
 import type { components } from './schema';
 
 type Schemas = components['schemas'];
@@ -64,7 +65,12 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+async function request<T>(
+  method: string,
+  path: string,
+  body?: unknown,
+  notice?: Notice,
+): Promise<T> {
   const response = await fetch(`/api${path}`, {
     method,
     headers: {
@@ -76,7 +82,9 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   if (!response.ok) {
     throw new ApiError(response.status);
   }
-  return (response.status === 204 ? undefined : await response.json()) as T;
+  const result = (response.status === 204 ? undefined : await response.json()) as T;
+  if (notice) notify(notice);
+  return result;
 }
 
 export const getMe = () => request<User>('GET', '/me');
@@ -102,12 +110,13 @@ export const createExercise = (data: ExerciseRequest) =>
   request<{ id: number }>('POST', '/exercises', data);
 
 export const updateExercise = (id: number, data: ExerciseRequest) =>
-  request<void>('PUT', `/exercises/${id}`, data);
+  request<void>('PUT', `/exercises/${id}`, data, 'saved');
 
-export const deleteExercise = (id: number) => request<void>('DELETE', `/exercises/${id}`);
+export const deleteExercise = (id: number) =>
+  request<void>('DELETE', `/exercises/${id}`, undefined, 'deleted');
 
 export const saveExerciseSettings = (id: number, data: ExerciseSettings) =>
-  request<void>('PUT', `/exercises/${id}/settings`, data);
+  request<void>('PUT', `/exercises/${id}/settings`, data, 'saved');
 
 export const getPendingImport = () => request<ImportPreview | null>('GET', '/imports/pending');
 
@@ -130,11 +139,12 @@ export const getProgram = (id: number) => request<Program>('GET', `/programs/${i
 export const saveProgram = (id: number | null, data: ProgramRequest) =>
   id === null
     ? request<Program>('POST', '/programs', data)
-    : request<Program>('PUT', `/programs/${id}`, data);
+    : request<Program>('PUT', `/programs/${id}`, data, 'saved');
 
 export const activateProgram = (id: number) => request<void>('POST', `/programs/${id}/activate`);
 
-export const deleteProgram = (id: number) => request<void>('DELETE', `/programs/${id}`);
+export const deleteProgram = (id: number) =>
+  request<void>('DELETE', `/programs/${id}`, undefined, 'deleted');
 
 export function getToday(
   today: string,
@@ -176,7 +186,8 @@ export const saveWorkoutDetails = (id: number, data: WorkoutDetails) =>
 export const finishWorkout = (id: number) =>
   request<Workout | null>('POST', `/workouts/${id}/finish`);
 
-export const deleteWorkout = (id: number) => request<void>('DELETE', `/workouts/${id}`);
+export const deleteWorkout = (id: number) =>
+  request<void>('DELETE', `/workouts/${id}`, undefined, 'deleted');
 
 export const addWorkoutExercise = (id: number, exerciseId: number) =>
   request<Workout>('POST', `/workouts/${id}/exercises`, { exercise_id: exerciseId });
@@ -185,7 +196,7 @@ export const reorderWorkout = (id: number, ids: number[]) =>
   request<Workout>('PUT', `/workouts/${id}/order`, { ids });
 
 export const removeWorkoutExercise = (id: number, itemId: number) =>
-  request<Workout>('DELETE', `/workouts/${id}/exercises/${itemId}`);
+  request<Workout>('DELETE', `/workouts/${id}/exercises/${itemId}`, undefined, 'exerciseRemoved');
 
 export const getReplacements = (id: number, itemId: number) =>
   request<Replacement[]>('GET', `/workouts/${id}/exercises/${itemId}/replacements`);
@@ -220,10 +231,10 @@ export async function addSet(id: number, itemId: number, data: NewSet, pauseMs =
 }
 
 export const updateSet = (id: number, setId: number, data: SetValues) =>
-  request<Workout>('PUT', `/workouts/${id}/sets/${setId}`, data);
+  request<Workout>('PUT', `/workouts/${id}/sets/${setId}`, data, 'saved');
 
 export const deleteSet = (id: number, setId: number) =>
-  request<Workout | null>('DELETE', `/workouts/${id}/sets/${setId}`);
+  request<Workout | null>('DELETE', `/workouts/${id}/sets/${setId}`, undefined, 'setDeleted');
 
 export const reorderSets = (id: number, itemId: number, ids: number[]) =>
   request<Workout>('PUT', `/workouts/${id}/exercises/${itemId}/sets/order`, { ids });
@@ -239,16 +250,17 @@ export const restSeen = () => request<void>('POST', '/rest/seen');
 
 export const getSettings = () => request<Settings>('GET', '/settings');
 
-export const saveSettings = (data: SettingsData) => request<void>('PUT', '/settings', data);
+export const saveSettings = (data: SettingsData) =>
+  request<void>('PUT', '/settings', data, 'saved');
 
 export const getCoachSettings = () => request<CoachSettings>('GET', '/coach-settings');
 
 export const saveCoachSettings = (data: CoachSettings) =>
-  request<void>('PUT', '/coach-settings', data);
+  request<void>('PUT', '/coach-settings', data, 'saved');
 
 export const getProfile = () => request<Profile>('GET', '/profile');
 
-export const saveProfile = (data: ProfileData) => request<void>('PUT', '/profile', data);
+export const saveProfile = (data: ProfileData) => request<void>('PUT', '/profile', data, 'saved');
 
 export const exportData = () => request<void>('POST', '/export');
 

@@ -2248,3 +2248,53 @@ button.card {
   font-size: 14px;
   font-weight: 400;
 }
+
+/* A short notice that something was saved or removed, over any screen. */
+.toast {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(84px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom)));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3) var(--s5);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 600;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: toast-in var(--slow) var(--ease);
+}
+
+.toast.good {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.toast.leaving {
+  opacity: 0;
+  transform: translate(-50%, var(--s3));
+  transition:
+    opacity var(--slow) var(--ease),
+    transform var(--slow) var(--ease);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, var(--s3)) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+
+  .toast.leaving {
+    transition: none;
+  }
+}
