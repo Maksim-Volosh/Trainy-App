@@ -21,7 +21,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
 const on = (shown: boolean) => (shown ? 'on' : undefined);
 
 /** "How much to take": last time 12, 12, 11 and the number on the bar moves up. */
-const WEIGHT_TIMES = [900, 1700, 2500, 3800, 5200] as const;
+const WEIGHT_TIMES = [1050, 1450, 1850, 2700, 3600] as const;
 function WeightScene({ stage }: { stage: number }) {
   return (
     <div className="demo-card">
@@ -47,7 +47,7 @@ function WeightScene({ stage }: { stage: number }) {
 }
 
 /** "Remembers breaks": a gap on the chart, a softer return and the way back. */
-const GAP_TIMES = [800, 2400, 3800, 5600] as const;
+const GAP_TIMES = [1000, 2000, 2700, 3900] as const;
 function GapScene({ stage }: { stage: number }) {
   return (
     <div className="demo-card chart">
@@ -85,7 +85,7 @@ function GapScene({ stage }: { stage: number }) {
 }
 
 /** "Notices a plateau": the line goes flat, a chip says since when, advice slides up. */
-const PLATEAU_TIMES = [800, 2600, 4200, 5800] as const;
+const PLATEAU_TIMES = [1000, 2100, 3000, 3900] as const;
 function PlateauScene({ stage }: { stage: number }) {
   return (
     <div className="demo-card chart">
@@ -117,7 +117,7 @@ function PlateauScene({ stage }: { stage: number }) {
 }
 
 /** "Your time": the workout shrinks to the time there is, and what is left is what matters. */
-const TIME_TIMES = [900, 2500, 4000, 5600] as const;
+const TIME_TIMES = [1100, 2000, 3000, 3900] as const;
 const LIFTS: TranslationKey[] = [
   'scene.time.l1',
   'scene.time.l2',
@@ -153,7 +153,7 @@ function TimeScene({ stage }: { stage: number }) {
 }
 
 /** "Not just a diary": the trainer and the four rules it keeps. */
-const RULES_TIMES = [800, 1600, 2400, 3200] as const;
+const RULES_TIMES = [1000, 1450, 1900, 2350] as const;
 const RULES: { icon: IconName; text: TranslationKey }[] = [
   { icon: 'target', text: 'scene.rules.counts' },
   { icon: 'bulb', text: 'scene.rules.explains' },
