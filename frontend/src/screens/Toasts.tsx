@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { t } from '../i18n';
 import { subscribe, type Notice } from '../notify';
+import { Icon } from '../icons';
 
 const SHOWN_MS = 2200;
 const LEAVING_MS = 260;
@@ -39,7 +40,7 @@ export function Toasts() {
       className={`toast ${current.notice === 'saved' ? 'good' : 'plain'}${leaving ? ' leaving' : ''}`}
       role="status"
     >
-      <span aria-hidden="true">✓</span> {t(`toast.${current.notice}`)}
+      <Icon name="check" /> {t(`toast.${current.notice}`)}
     </div>
   );
 }

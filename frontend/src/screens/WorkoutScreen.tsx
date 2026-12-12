@@ -45,6 +45,7 @@ import { RestBar } from './RestBar';
 import { moved, useDragOrder } from './useDragOrder';
 import { useNow } from './useNow';
 import { useWakeLock } from './useWakeLock';
+import { Icon } from '../icons';
 
 export const FEELINGS = ['😫', '😕', '😐', '🙂', '😄'];
 const FEELING_VALUES = [1, 2, 3, 4, 5];
@@ -464,14 +465,14 @@ export function WorkoutScreen(props: Props) {
               disabled={index === 0}
               onClick={() => show(index - 1)}
             >
-              ‹
+              <Icon name="chevronLeft" />
             </button>
             <button type="button" className="pager-list" onClick={() => setListOpen(true)}>
               {t('workout.position', {
                 number: `${index + 1}`,
                 count: `${exercises.length}`,
-              })}{' '}
-              ▾
+              })}
+              <Icon name="chevronDown" />
               <span className="dots">
                 {exercises.map((item, position) => (
                   <i
@@ -494,7 +495,7 @@ export function WorkoutScreen(props: Props) {
               disabled={index === exercises.length - 1}
               onClick={() => show(index + 1)}
             >
-              ›
+              <Icon name="chevronRight" />
             </button>
           </nav>
           {/* All stay mounted, so turning the page keeps what was typed. */}
@@ -541,8 +542,8 @@ export function WorkoutScreen(props: Props) {
                       all: `${item.sets.length + item.planned.length}`,
                     })}
                   </small>
-                  <span className="grip" aria-hidden="true">
-                    ≡
+                  <span className="grip">
+                    <Icon name="grip" />
                   </span>
                 </button>
               </li>

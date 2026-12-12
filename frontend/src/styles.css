@@ -1,12 +1,13 @@
 /* Design tokens: see docs/design.md. One dark look, one accent. */
 :root {
   color-scheme: dark;
-  --bg: #0e1014;
-  --surface: #181b22;
-  --raised: #222732;
-  --line: #323847;
-  --text: #f3f5f8;
-  --hint: #9aa4b5;
+  --bg: #0b0c10;
+  --surface: #14171d;
+  --raised: #1d212a;
+  --line: #272c37;
+  --line-strong: #3a4150;
+  --text: #f5f6f8;
+  --hint: #98a0ae;
   --accent: #ff8a3d;
   --accent-text: #17110c;
   --accent-soft: rgb(255 138 61 / 14%);
@@ -21,21 +22,27 @@
   --danger-soft: rgb(255 107 107 / 14%);
   --info-soft: rgb(90 176 255 / 14%);
 
+  /* Depth: a light edge on top of a surface and a soft shadow under it. */
+  --edge: inset 0 1px 0 rgb(255 255 255 / 5%);
+  --lift: 0 10px 24px -14px rgb(0 0 0 / 80%);
+  --float: 0 18px 48px -12px rgb(0 0 0 / 70%);
+
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
   --s4: 16px;
   --s5: 24px;
   --s6: 32px;
-  --r1: 10px;
-  --r2: 14px;
-  --r3: 20px;
+  --r1: 12px;
+  --r2: 16px;
+  --r3: 22px;
   --fast: 140ms;
   --slow: 260ms;
   --tap: 48px;
   /* The height of the main button at the bottom and the air around it. */
   --dock: calc(60px + var(--s4));
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 * {
@@ -48,9 +55,35 @@ body {
   background: var(--bg);
   color: var(--text);
   font:
-    16px/1.45 system-ui,
+    16px/1.45 var(--font),
     sans-serif;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'cv11', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.ico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
 }
 
 /* Scrolled content goes under Telegram's buttons in full screen, never between them.
@@ -87,6 +120,13 @@ button:active:not(:disabled) {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+  border-color: var(--accent);
 }
 
 @keyframes rise {
@@ -131,12 +171,13 @@ h1 {
   font-size: 28px;
   font-weight: 750;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
 h2 {
   font-size: 22px;
+  letter-spacing: -0.015em;
 }
 
 .screen[hidden] {
@@ -277,6 +318,13 @@ textarea {
   background: var(--surface);
   color: var(--text);
   font: inherit;
+  transition: border-color var(--fast) var(--ease);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--hint);
+  opacity: 0.7;
 }
 
 label {
@@ -331,6 +379,7 @@ legend {
   border: 1px solid var(--line);
   border-radius: var(--r3);
   background: var(--surface);
+  box-shadow: var(--edge), var(--lift);
 }
 
 /* The settings opened under an exercise of a program stand apart from its card. */
@@ -358,6 +407,10 @@ legend {
 }
 
 button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
   min-height: 48px;
   padding: 0 var(--s4);
   border: 0;
@@ -365,7 +418,22 @@ button {
   background: var(--accent);
   color: var(--accent-text);
   font: inherit;
-  font-weight: 600;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+/* The main action: a little light on its top edge and a soft shadow in its own colour. */
+button.log,
+button.bottom,
+.dock button,
+.sheet > button:not(.secondary, .link, .icon, .choice),
+.card > button:not(.secondary, .link, .icon, .choice, .chip),
+.suggestion > button:not(.secondary, .link, .icon, .choice, .chip),
+.screen > button:not(.secondary, .link, .icon, .choice, .chip, .help, .card, .item),
+.coach > .row > button:not(.link) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    0 10px 22px -12px var(--accent);
 }
 
 .skeleton {
@@ -460,6 +528,7 @@ h2 {
   border: 0;
   border-radius: var(--r3);
   background: var(--surface);
+  box-shadow: var(--edge), var(--lift);
   color: var(--text);
 }
 
@@ -1893,6 +1962,7 @@ button.card .done-sets {
   border: 1px solid var(--line);
   border-radius: var(--r3);
   background: var(--surface);
+  box-shadow: var(--edge), var(--lift);
   list-style: none;
 }
 
@@ -2322,4 +2392,499 @@ button.card {
   .toast.leaving {
     transition: none;
   }
+}
+
+/* ===== Look of the second version: graphite, light edges, soft depth ===== */
+
+/* Quiet buttons: a surface of their own with a light top edge. */
+button.secondary,
+button.chip,
+button.icon,
+button.type-pick,
+button.choice,
+.stepper button {
+  box-shadow: var(--edge);
+}
+
+button.secondary:active:not(:disabled),
+button.icon:active:not(:disabled),
+.stepper button:active:not(:disabled) {
+  background: var(--line);
+}
+
+button.chip[aria-pressed='true'] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    0 8px 18px -12px var(--accent);
+}
+
+button.icon .ico,
+.stepper button .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.stepper button .ico {
+  width: 26px;
+  height: 26px;
+}
+
+.stepper button {
+  border-color: var(--line);
+}
+
+.stepper input {
+  background: linear-gradient(var(--raised), var(--surface));
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+/* An arrow of a row and of a status chip: drawn, not typed. */
+.chevron {
+  display: inline-flex;
+}
+
+.chevron .ico {
+  width: 18px;
+  height: 18px;
+  opacity: 0.8;
+}
+
+.status .ico {
+  width: 14px;
+  height: 14px;
+  margin-right: -4px;
+  stroke-width: 2.6;
+}
+
+button.status {
+  gap: var(--s1);
+}
+
+.status {
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+}
+
+.type-pick .ico,
+.pager-list .ico {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+
+.type-pick {
+  gap: var(--s1);
+}
+
+button.pager-list {
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+/* The title of the pager and its arrow stay on one line. */
+button.pager-list > .ico {
+  display: none;
+}
+
+.grip {
+  display: inline-flex;
+}
+
+.grip .ico {
+  width: 20px;
+  height: 20px;
+  opacity: 0.8;
+}
+
+.dots i {
+  height: 5px;
+  border-radius: 3px;
+}
+
+.dots i.now {
+  box-shadow: 0 0 12px -2px var(--accent);
+}
+
+/* Tab bar: frosted, the open tab on a soft plate. */
+.tabbar {
+  border-top: 1px solid var(--line);
+  background: rgb(20 23 29 / 82%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.tabbar button {
+  position: relative;
+  gap: 3px;
+  background: none;
+  font-size: 13px;
+  font-weight: 550;
+  transition: color var(--fast) var(--ease);
+}
+
+.tabbar button::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  background: var(--accent-soft);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity var(--fast) var(--ease),
+    transform var(--slow) var(--ease);
+}
+
+.tabbar button[aria-current='page']::before {
+  opacity: 1;
+  transform: none;
+}
+
+.tabbar svg {
+  position: relative;
+  stroke-width: 2;
+}
+
+.tabbar button > span {
+  position: relative;
+}
+
+.tabbar button[aria-current='page'] svg {
+  fill: var(--accent-soft);
+}
+
+/* A panel from the bottom: a grip to pull, a frosted veil behind. */
+.backdrop {
+  background: rgb(4 5 8 / 62%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.sheet {
+  position: relative;
+  padding-top: var(--s5);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background: var(--surface);
+  box-shadow: var(--edge), var(--float);
+}
+
+.sheet-grip {
+  position: sticky;
+  top: calc(-1 * var(--s3));
+  flex: none;
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  margin: calc(-1 * var(--s3)) 0 calc(-1 * var(--s1));
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+/* Done: a soft ring around the check. */
+.done-mark {
+  box-shadow:
+    inset 0 0 0 1px rgb(61 220 132 / 35%),
+    0 10px 24px -12px var(--good);
+}
+
+.done-mark .ico {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.6;
+}
+
+.done-stats li {
+  border: 1px solid var(--line);
+  box-shadow: var(--edge), var(--lift);
+}
+
+.mark.check .ico {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.8;
+}
+
+.toast {
+  background: rgb(29 33 42 / 92%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--float);
+}
+
+.toast .ico {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.6;
+}
+
+.log .ico,
+.log .ico + * {
+  flex: none;
+}
+
+.log .ico {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.6;
+}
+
+.tools .ico {
+  width: 18px;
+  height: 18px;
+}
+
+/* The rest timer floats over the tabs. */
+.restbar {
+  border: 1px solid var(--line);
+  background: rgb(20 23 29 / 90%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--float);
+}
+
+.restbar-fill {
+  height: 3px;
+  box-shadow: 0 0 10px -1px var(--accent);
+}
+
+.restbar.over {
+  background: var(--accent);
+}
+
+/* The segmented switch: the plate lifts. */
+.seg {
+  box-shadow: var(--edge);
+}
+
+.seg > i {
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  box-shadow: 0 4px 10px -6px rgb(0 0 0 / 70%);
+}
+
+.seg button[aria-pressed='true'] {
+  font-weight: 650;
+}
+
+/* A row pressed: a soft plate rather than a flash. */
+button.cell {
+  transition: background-color var(--fast) var(--ease);
+}
+
+@media (hover: hover) {
+  button.cell:hover:not(:disabled) {
+    background: rgb(255 255 255 / 3%);
+  }
+}
+
+/* Section titles: quieter, with room above. */
+h2.label,
+h3.label {
+  letter-spacing: 0.06em;
+}
+
+/* The suggestion of the day: the weight is the loudest thing on the card. */
+.suggestion strong,
+.today-row strong {
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+/* Set rows that are done. */
+button.set-done {
+  border: 1px solid var(--line);
+  box-shadow: var(--edge);
+}
+
+span.set-type.done,
+button.set-type.done {
+  background: var(--good-soft);
+}
+
+/* Calendar: today's cell and done days. */
+button.date.done {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    0 6px 14px -8px var(--accent);
+}
+
+button.date.now {
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  background: var(--raised);
+}
+
+button.date.done.now {
+  background: var(--accent);
+}
+
+/* Bars of the week. */
+.bar {
+  background: var(--raised);
+  overflow: visible;
+}
+
+.bar span {
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 70%, white));
+}
+
+/* Charts. */
+.trend polyline {
+  stroke-width: 2.5;
+}
+
+/* The program day boxes. */
+.day {
+  border-color: var(--line);
+  border-radius: var(--r2);
+  background: var(--surface);
+}
+
+/* The first run hint: lifted and bordered by the accent. */
+.coach {
+  box-shadow: var(--float);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 20%, var(--raised) 50%, var(--surface) 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* The new screen slides in a little, the old one is gone at once. */
+.screen {
+  animation: rise var(--slow) var(--ease);
+}
+
+/* The list of what was done on the summary: a name and its sets. */
+.summary-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s3) var(--s4);
+}
+
+/* The tab bar must hide what scrolls under it: frosted, but nearly solid. */
+.tabbar {
+  background: rgb(20 23 29 / 94%);
+}
+
+.tabbar button::before {
+  left: 50%;
+  margin-left: -26px;
+}
+
+/* Buttons that are cards or rows of text read from the left, from the top. */
+button.plan-row,
+button.card,
+button.cell.history-row {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+/* Selects: the same box as a field, with a drawn arrow instead of the system one. */
+select {
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a0ae' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 20px;
+  appearance: none;
+}
+
+/* ===== Checks against the web interface and UX guidelines ===== */
+
+/* The edge of a field is the only thing that says "type here": 3:1 against the page. */
+:root {
+  --field-line: #5b6579;
+}
+
+input:not([type='checkbox'], [type='range']),
+select,
+textarea {
+  border-color: var(--field-line);
+}
+
+.stepper input {
+  border-color: transparent;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.stepper input:focus {
+  border-color: var(--accent);
+}
+
+/* Pressed areas of 44 px at least (the drawn size may stay smaller where it is a chip). */
+button.help {
+  width: 44px;
+  min-height: 44px;
+}
+
+button.link:not(.inline) {
+  min-height: 44px;
+}
+
+button.date,
+.row.compact button,
+button.bar-row {
+  min-height: 44px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Hover for a mouse (the app is also opened on a computer): a step brighter than at rest. */
+@media (hover: hover) {
+  button:not(:disabled, .cell, .date, .seg button, .tabbar button):hover {
+    filter: brightness(1.08);
+  }
+
+  button.secondary:not(:disabled):hover,
+  button.icon:not(:disabled):hover,
+  button.chip:not(:disabled):hover {
+    border-color: var(--line-strong);
+  }
+
+  .tabbar button:not([aria-current='page']):hover {
+    color: var(--text);
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* Rows that are buttons start from the left, whatever the width of their text. */
+button.item,
+button.set-done,
+button.left-row,
+button.cell,
+button.type-pick {
+  justify-content: flex-start;
+}
+
+button.type-pick {
+  justify-content: center;
 }

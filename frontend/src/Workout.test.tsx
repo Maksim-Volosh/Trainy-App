@@ -83,7 +83,7 @@ test('a planned warm-up set is recorded as a warm-up', async () => {
     { weight: 40, reps: 10, type: 'work' },
   ];
   await renderScreen();
-  expect(screen.getByText('Разминка ▾')).toBeTruthy();
+  expect(screen.getByText('Разминка')).toBeTruthy();
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
 
   await vi.waitFor(() => expect(posted()).toHaveLength(1));
@@ -95,7 +95,7 @@ test('sends what the user changed, with the type and the reserve', async () => {
   fireEvent.change(screen.getByLabelText('Вес, кг'), { target: { value: '42,5' } });
   fireEvent.click(screen.getByLabelText('Больше: Повторения'));
   fireEvent.click(inReserve('2'));
-  fireEvent.click(screen.getByText('Обычный ▾'));
+  fireEvent.click(screen.getByText('Обычный'));
   fireEvent.click(screen.getByText('Максимум'));
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
 
@@ -115,10 +115,10 @@ test('keeps the reserve chosen before the set is recorded', async () => {
 test('nothing left makes the set a maximum one, and another answer takes it back', async () => {
   await renderScreen();
   fireEvent.click(inReserve('0'));
-  expect(screen.getByText('Максимум ▾')).toBeTruthy();
+  expect(screen.getByText('Максимум')).toBeTruthy();
 
   fireEvent.click(inReserve('2'));
-  expect(screen.getByText('Обычный ▾')).toBeTruthy();
+  expect(screen.getByText('Обычный')).toBeTruthy();
 
   fireEvent.click(inReserve('0'));
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
@@ -361,7 +361,7 @@ test('names the sets that come after the current one', async () => {
 
 test('brings a deleted set back among those to do', async () => {
   await renderScreen();
-  fireEvent.click(screen.getByText('+ Подход'));
+  fireEvent.click(screen.getByText('Подход'));
   workout.exercises[0].sets = [];
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
   expect(await screen.findByText('Осталось подходов: 1')).toBeTruthy();
@@ -396,7 +396,7 @@ test('folds the set being filled in while a recorded one is corrected', async ()
 
 test('adds a set and takes it away again', async () => {
   await renderScreen();
-  fireEvent.click(screen.getByText('+ Подход'));
+  fireEvent.click(screen.getByText('Подход'));
   expect(rowTexts()).toHaveLength(2);
   const seen: string[] = [];
   const stop = subscribe((notice) => seen.push(notice));
@@ -435,7 +435,7 @@ test('a set added after taking the warm-ups away is a working set, not a warm-up
   await renderScreen();
   // The first row is the current one; the next warm-up and the two working sets are below.
   fireEvent.click(screen.getByLabelText('Убрать подход'));
-  fireEvent.click(screen.getByText('+ Подход'));
+  fireEvent.click(screen.getByText('Подход'));
 
   expect(rowTexts()).toEqual(['60 кг × 12', '60 кг × 12', '60 кг × 12']);
   // None of the rows below is marked as a warm-up.
@@ -661,15 +661,15 @@ test('a pair turns the page after a set and back', async () => {
   await vi.waitFor(() => expect(shown('Жим штанги лёжа')).toBe(true));
 });
 
-const menu = () => fireEvent.click(screen.getByRole('button', { name: 'Ещё ⋯' }));
+const menu = () => fireEvent.click(screen.getByRole('button', { name: 'Ещё' }));
 
 test('keeps three actions under the set and the rest behind "more"', async () => {
   await renderScreen();
   const tools = document.querySelector('.tools')!;
   expect([...tools.querySelectorAll('button')].map((b) => b.textContent)).toEqual([
-    '+ Подход',
+    'Подход',
     'Болит',
-    'Ещё ⋯',
+    'Ещё',
   ]);
   expect(screen.queryByText('Убрать упражнение')).toBeNull();
 

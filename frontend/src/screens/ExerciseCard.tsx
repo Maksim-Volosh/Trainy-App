@@ -16,6 +16,7 @@ import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SuggestionBlock } from './SuggestionBlock';
 import { WhySheet } from './Why';
+import { Icon } from '../icons';
 
 interface Props {
   id: number;
@@ -157,7 +158,8 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
           aria-haspopup="dialog"
           onClick={() => setWhy(true)}
         >
-          {formatStatus(exercise.status, exercise.status_since)} · {t('why.open')} ›
+          {formatStatus(exercise.status, exercise.status_since)} · {t('why.open')}
+          <Icon name="chevronRight" />
         </button>
       </p>
       {why && (

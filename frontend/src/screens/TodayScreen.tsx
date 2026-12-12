@@ -32,6 +32,7 @@ import { WhySheet } from './Why';
 import { askToReplace } from './replaceRequest';
 import { ShortTimeSheet, usualBudget } from './ShortTime';
 import { reasonText } from './SuggestionBlock';
+import { Icon } from '../icons';
 
 interface Props {
   name: string;
@@ -114,8 +115,8 @@ function DayList({
                 )}
                 {warning && <small className="error">{reasonText(warning, suggestion)}</small>}
               </span>
-              <span className="chevron" aria-hidden="true">
-                ›
+              <span className="chevron">
+                <Icon name="chevronRight" />
               </span>
             </button>
             {(row.pain || row.record_close || afterBreak || row.stall) && (
@@ -130,7 +131,8 @@ function DayList({
                     aria-haspopup="dialog"
                     onClick={() => onPlateau(row.exercise_id)}
                   >
-                    {formatStatus(row.stall, row.stall_since)} ›
+                    {formatStatus(row.stall, row.stall_since)}
+                    <Icon name="chevronRight" />
                   </button>
                 )}
                 {row.pain && (

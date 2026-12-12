@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { Cup, TabIcon } from '../components';
 import { t, type TranslationKey } from '../i18n';
+import { Icon } from '../icons';
 
 export type Topic = 'tabs' | 'today' | 'sets' | 'types' | 'rest' | 'hints' | 'records' | 'more';
 
@@ -78,7 +79,12 @@ const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> 
             [mark(t('setType.work')), 'guide.sets.number'],
             [mark('50'), 'guide.sets.weight'],
             [mark('10'), 'guide.sets.reps'],
-            [<span className="mark check">✓</span>, 'guide.sets.check'],
+            [
+              <span className="mark check">
+                <Icon name="check" />
+              </span>,
+              'guide.sets.check',
+            ],
           ]}
         />
         <p>{t('guide.sets.edit')}</p>

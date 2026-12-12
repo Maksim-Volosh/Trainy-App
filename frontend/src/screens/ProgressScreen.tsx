@@ -8,6 +8,7 @@ import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { priorText, Reasons } from './Stage';
 import { WhySheet } from './Why';
+import { Icon } from '../icons';
 
 // The bad news first.
 const GROUPS = ['decline', 'stuck', 'slow', 'growing', 'low_data'] as const;
@@ -86,8 +87,10 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
         <input
           type="search"
           value={query}
-          placeholder={t('progress.search')}
+          placeholder={t('progress.searchHint')}
           aria-label={t('progress.search')}
+          autoComplete="off"
+          spellCheck={false}
           onChange={(event) => setQuery(event.target.value)}
         />
       )}
@@ -117,7 +120,8 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
                       aria-haspopup="dialog"
                       onClick={() => setWhy(row.exercise_id)}
                     >
-                      {formatStatus(row.status, row.since)} · {t('why.open')} ›
+                      {formatStatus(row.status, row.since)} · {t('why.open')}
+                      <Icon name="chevronRight" />
                     </button>
                   </div>
                 </li>

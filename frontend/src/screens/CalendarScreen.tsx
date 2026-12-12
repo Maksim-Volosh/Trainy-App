@@ -7,6 +7,7 @@ import { formatDate, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { PlanActions } from './PlanActions';
+import { Icon } from '../icons';
 
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 const monthFormat = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
@@ -108,7 +109,7 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
           aria-label={t('calendar.previous')}
           onClick={() => shift(-1)}
         >
-          ‹
+          <Icon name="chevronLeft" />
         </button>
         <strong>{monthFormat.format(first).replace(/\sг\.$/, '')}</strong>
         <button
@@ -117,7 +118,7 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
           aria-label={t('calendar.next')}
           onClick={() => shift(1)}
         >
-          ›
+          <Icon name="chevronRight" />
         </button>
       </div>
       <div className="month" data-coach="month">

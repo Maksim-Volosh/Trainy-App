@@ -5,6 +5,7 @@ import { Sheet } from '../components';
 import { formatNumber, parseNumber } from '../format';
 import { t } from '../i18n';
 import { GymContext, plateLine } from './plates';
+import { Icon } from '../icons';
 
 export interface Fields {
   type: SetType;
@@ -60,14 +61,14 @@ function Stepper(props: {
           aria-label={t('workout.less', { what: props.label })}
           onClick={() => move(-1)}
         >
-          −
+          <Icon name="minus" />
         </button>
         <button
           type="button"
           aria-label={t('workout.more', { what: props.label })}
           onClick={() => move(1)}
         >
-          +
+          <Icon name="plus" />
         </button>
       </div>
     </div>
@@ -103,7 +104,8 @@ export function SetEntry({ number, fields, item, onChange, onDrop }: Props) {
           aria-haspopup="dialog"
           onClick={() => setChoosing(true)}
         >
-          {t(`setType.${fields.type}`)} ▾
+          {t(`setType.${fields.type}`)}
+          <Icon name="chevronDown" />
         </button>
         {onDrop && (
           <button
@@ -112,7 +114,7 @@ export function SetEntry({ number, fields, item, onChange, onDrop }: Props) {
             aria-label={t('workout.dropRow')}
             onClick={onDrop}
           >
-            ✕
+            <Icon name="close" />
           </button>
         )}
       </div>

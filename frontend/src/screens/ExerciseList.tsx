@@ -49,8 +49,10 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
         type="search"
         value={text}
         onChange={(event) => setText(event.target.value)}
-        placeholder={t('list.search')}
+        placeholder={t('list.searchHint')}
         aria-label={t('list.search')}
+        autoComplete="off"
+        spellCheck={false}
       />
       <div className="row">
         <select

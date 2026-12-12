@@ -29,6 +29,7 @@ import {
 import { ExerciseSettings, TargetFields } from './ProgramFields';
 import { formatItem } from './programFormat';
 import { moved, useDragOrder, type RowProps } from './useDragOrder';
+import { Icon } from '../icons';
 
 interface Props {
   id: number | null;
@@ -83,8 +84,8 @@ function Item(props: {
         <span>
           {item.name} <small>{formatItem(item, props.shared)}</small>
         </span>
-        <span className="grip" aria-hidden="true">
-          ≡
+        <span className="grip">
+          <Icon name="grip" />
         </span>
       </summary>
       <ExerciseSettings
@@ -293,8 +294,8 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
               }}
             >
               {draft.days.length > 1 && (
-                <span className="grip day-grip" aria-hidden="true">
-                  ≡
+                <span className="grip day-grip">
+                  <Icon name="grip" />
                 </span>
               )}
               <label>

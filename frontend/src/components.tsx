@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 import { t } from './i18n';
+import { Icon } from './icons';
 
 export function Skeleton() {
   return (
@@ -105,8 +106,8 @@ export function Cell(props: CellProps) {
         {props.sub && <small>{props.sub}</small>}
       </span>
       {props.value && <span className="cell-value">{props.value}</span>}
-      <span className="chevron" aria-hidden="true">
-        ›
+      <span className="chevron">
+        <Icon name="chevronRight" />
       </span>
     </button>
   );
@@ -114,16 +115,40 @@ export function Cell(props: CellProps) {
 
 /** A panel from the bottom: choices that would otherwise crowd the screen. */
 export function Sheet(props: { title: string; onClose: () => void; children: ReactNode }) {
+  const panel = useRef<HTMLDivElement>(null);
+  const close = useRef(props.onClose);
+  useEffect(() => {
+    close.current = props.onClose;
+  });
+  useEffect(() => {
+    // The panel takes the focus and gives it back; Escape closes it.
+    const before = document.activeElement as HTMLElement | null;
+    panel.current?.focus({ preventScroll: true });
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && close.current();
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      before?.focus?.({ preventScroll: true });
+    };
+  }, []);
   return (
     <div
       className="backdrop"
       onClick={(event) => event.target === event.currentTarget && props.onClose()}
     >
-      <div className="sheet" role="dialog" aria-label={props.title}>
+      <div
+        className="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={props.title}
+        ref={panel}
+        tabIndex={-1}
+      >
+        <span className="sheet-grip" aria-hidden="true" />
         <div className="sheet-head">
           <h2>{props.title}</h2>
           <button type="button" className="icon" aria-label={t('close')} onClick={props.onClose}>
-            ✕
+            <Icon name="close" />
           </button>
         </div>
         {props.children}

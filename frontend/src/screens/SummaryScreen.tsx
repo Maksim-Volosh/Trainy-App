@@ -4,6 +4,7 @@ import { getWorkout, saveWorkoutDetails, type Workout } from '../api/client';
 import { Chips, Cup, LoadError, Skeleton } from '../components';
 import { formatSet, formatWeight } from '../format';
 import { t } from '../i18n';
+import { Icon } from '../icons';
 import { useLoad } from '../useLoad';
 import { detailsOf } from './WorkoutScreen';
 
@@ -49,31 +50,56 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
 
   return (
     <>
-      <h1>{t('summary.title')}</h1>
-      <div className="card">
-        {minutes !== null && <p>{t('summary.duration', { count: `${minutes}` })}</p>}
-        <p>{t('summary.totals', { exercises: `${exercises.length}`, sets: `${sets}` })}</p>
+      <div className="done-head">
+        <span className="done-mark" aria-hidden="true">
+          <Icon name="check" />
+        </span>
+        <h1>{t('summary.title')}</h1>
       </div>
-      {allDone && <p>{t('summary.short')}</p>}
+      <ul className="done-stats">
+        {minutes !== null && (
+          <li>
+            <strong>{minutes}</strong>
+            <span>{t('done.minutes')}</span>
+          </li>
+        )}
+        <li>
+          <strong>{exercises.length}</strong>
+          <span>{t('done.exercises')}</span>
+        </li>
+        <li>
+          <strong>{sets}</strong>
+          <span>{t('done.sets')}</span>
+        </li>
+      </ul>
+      {allDone && <p className="hint">{t('summary.short')}</p>}
 
-      {records.length > 0 && <h2>{t('summary.records')}</h2>}
-      {records.map(({ item, set, record }) => (
-        <p key={set.id} className="record-line">
-          <Cup color={record.color} />
-          <span>
-            {item.name}: {formatWeight(set.weight)} × {set.reps}
-            {record.form_returned && <small> · {t('workout.formBack')}</small>}
-          </span>
-        </p>
-      ))}
-
-      {exercises.length > 0 && <h2>{t('summary.exercises')}</h2>}
-      {exercises.map((item) => (
-        <div key={item.id}>
-          <p>{item.name}</p>
-          <p className="hint">{item.sets.map(formatSet).join(', ')}</p>
+      {records.length > 0 && (
+        <div className="card done-records">
+          <h2>{t('summary.records')}</h2>
+          {records.map(({ item, set, record }) => (
+            <p key={set.id} className="record-line">
+              <Cup color={record.color} />
+              <span>
+                {item.name}: {formatWeight(set.weight)} × {set.reps}
+                {record.form_returned && <small> · {t('workout.formBack')}</small>}
+              </span>
+            </p>
+          ))}
         </div>
-      ))}
+      )}
+
+      {exercises.length > 0 && <h2 className="label">{t('summary.exercises')}</h2>}
+      {exercises.length > 0 && (
+        <ul className="group">
+          {exercises.map((item) => (
+            <li key={item.id} className="summary-row">
+              <strong>{item.name}</strong>
+              <small>{item.sets.map(formatSet).join(' · ')}</small>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {workout.easier_than_usual && workout.felt_easier === null && (
         <div className="card">

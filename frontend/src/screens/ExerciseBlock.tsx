@@ -23,6 +23,7 @@ import { PainSheet, painText } from './Pain';
 import { SuggestionBlock } from './SuggestionBlock';
 import { moved, useDragOrder, type RowProps } from './useDragOrder';
 import { useSetQueue, type Edit } from './useSetQueue';
+import { Icon } from '../icons';
 
 const RESERVES = [0, 1, 2, 3, 4];
 const PAIR_RESTS = [90, 120, 150, 180];
@@ -176,7 +177,7 @@ function DoneSet(props: {
         />
         <input
           aria-label={t('workout.setNote')}
-          placeholder={t('workout.setNote')}
+          placeholder={t('workout.setNoteHint')}
           value={note}
           maxLength={500}
           onChange={(event) => setNote(event.target.value)}
@@ -789,6 +790,7 @@ export function ExerciseBlock(props: Props) {
             disabled={!toValues(current.fields)}
             onClick={() => log(current)}
           >
+            <Icon name="check" />
             {t('workout.log')}
           </button>
         </div>
@@ -822,7 +824,7 @@ export function ExerciseBlock(props: Props) {
                       aria-label={t('workout.dropRow')}
                       onClick={() => removeRow(row.id)}
                     >
-                      ✕
+                      <Icon name="close" />
                     </button>
                   )}
                 </li>
@@ -837,6 +839,7 @@ export function ExerciseBlock(props: Props) {
           {props.onNext && (
             <button type="button" className="log" onClick={props.onNext}>
               {t('workout.next')}
+              <Icon name="chevronRight" />
             </button>
           )}
         </>
@@ -845,6 +848,7 @@ export function ExerciseBlock(props: Props) {
       {active && (
         <div className="tools">
           <button type="button" className="secondary" onClick={addSet}>
+            <Icon name="plus" />
             {t('workout.addSet')}
           </button>
           <button type="button" className="secondary" onClick={() => setSheet('pain')}>

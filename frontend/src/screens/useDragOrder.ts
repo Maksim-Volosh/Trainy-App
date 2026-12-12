@@ -1,6 +1,13 @@
 /** Moving rows of a list with a finger: hold a row, then drag it. */
 
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react';
 
 import { haptic } from '../telegram';
 
@@ -102,6 +109,15 @@ export function useDragOrder(onMove: (from: number, to: number) => void) {
       className: drag ? (index === drag.from ? 'dragged' : 'making-way') : undefined,
       onPointerDown: (event: PointerEvent<HTMLElement>) => start(event, index),
       onContextMenu: (event: { preventDefault: () => void }) => event.preventDefault(),
+      // The same move without a finger: Alt with the arrow up or down.
+      onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+        if (!event.altKey || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
+        const to = index + (event.key === 'ArrowUp' ? -1 : 1);
+        const count = event.currentTarget.parentElement?.children.length ?? 0;
+        if (to < 0 || to >= count) return;
+        event.preventDefault();
+        onMove(index, to);
+      },
     };
   };
 

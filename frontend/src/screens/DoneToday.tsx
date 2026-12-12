@@ -6,6 +6,7 @@ import { formatWeight } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { typeMark } from './SetRow';
+import { Icon } from '../icons';
 
 /** What the home screen shows once today's workout is finished: how it went. */
 export function DoneToday({ id }: { id: number }) {
@@ -32,7 +33,7 @@ export function DoneToday({ id }: { id: number }) {
     <section className="done">
       <div className="done-head">
         <span className="done-mark" aria-hidden="true">
-          ✓
+          <Icon name="check" />
         </span>
         <div>
           <p className="hint">{t('done.title')}</p>

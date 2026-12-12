@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 import { ACCENTS, applyAccent } from './accent';
 
 const TEXT_ON_ACCENT = '#17110c';
-const BACKGROUNDS = ['#0e1014', '#181b22', '#222732'];
+const BACKGROUNDS = ['#0b0c10', '#14171d', '#1d212a'];
 
 function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((at) => {
