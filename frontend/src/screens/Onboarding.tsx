@@ -60,7 +60,14 @@ export function Onboarding({ profile, onDone }: Props) {
   // The first minute: who we are, then the scenes; after them the questions begin.
   const [intro, setIntro] = useState<'welcome' | 'tour' | null>('welcome');
   const [step, setStep] = useState(1);
-  const [answers, setAnswers] = useState<ProfileData>(profile);
+  // The questions start clean, whatever was answered before a reset.
+  const [answers, setAnswers] = useState<ProfileData>({
+    ...profile,
+    experience: null,
+    goal: null,
+    days_per_week: null,
+    minutes: null,
+  });
   const [cautions, setCautions] = useState<Area[] | null>(null);
   const [coach, setCoach] = useState<CoachSettings | null>(null);
   // How step six ended: the first day of the taken program, or an own one to make.
