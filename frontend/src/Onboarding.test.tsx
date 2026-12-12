@@ -23,7 +23,7 @@ afterEach(() => {
 
 test('the welcome has one button and no way to skip', () => {
   render(<Onboarding profile={profile} onDone={() => undefined} />);
-  expect(screen.getByRole('heading', { name: 'Trainy — дневник и тренер' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: /Trainy\s+—\s+дневник и тренер/ })).toBeTruthy();
   expect(screen.getByText('Начать')).toBeTruthy();
   expect(screen.queryByText(/Пропустить/)).toBeNull();
 });

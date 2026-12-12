@@ -11,10 +11,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
   return (
     <main className="screen welcome">
       <TrainerMark size={132} spin />
-      <h1 aria-label={t('onboarding.title')}>
-        <span>{t('onboarding.titleName')}</span>
-        <span>{t('onboarding.titleRole')}</span>
-      </h1>
+      <h1>{t('onboarding.title')}</h1>
       <p>{t('onboarding.welcome')}</p>
       <button type="button" onClick={onStart}>
         {t('onboarding.start')}

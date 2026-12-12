@@ -748,9 +748,7 @@ export const ru = {
   'sex.male': 'Мужской',
   'sex.female': 'Женский',
 
-  'onboarding.title': 'Trainy — дневник и тренер',
-  'onboarding.titleName': 'Trainy',
-  'onboarding.titleRole': 'дневник и тренер',
+  'onboarding.title': 'Trainy —\nдневник и тренер',
   'onboarding.welcome':
     'Записывай подходы, а тренер посчитает вес, объяснит каждый совет и поведёт тебя к цели.',
   'onboarding.start': 'Начать',

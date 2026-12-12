@@ -3339,11 +3339,11 @@ body:has(.tabbar)::after {
 
 /* The welcome: centred, nothing but the name, one line and the button. */
 .screen.welcome {
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   min-height: 100dvh;
   gap: var(--s5);
-  text-align: center;
+  text-align: left;
 }
 
 .screen.welcome.welcome :is(h1, p) {
@@ -3367,21 +3367,9 @@ body:has(.tabbar)::after {
 }
 
 .welcome h1 {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-inline: auto;
-  text-align: center;
+  font-size: 46px;
   line-height: 0.95;
-}
-
-.welcome h1 span:first-child {
-  font-size: 72px;
-}
-
-.welcome h1 span:last-child {
-  font-size: 34px;
-  white-space: nowrap;
+  white-space: pre-line;
 }
 
 .welcome p {
