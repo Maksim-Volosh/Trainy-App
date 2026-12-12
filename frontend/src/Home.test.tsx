@@ -144,7 +144,9 @@ test('opens a card and saves personal settings', async () => {
   fireEvent.change(screen.getByLabelText('Шаг веса, кг'), { target: { value: '1,25' } });
   fireEvent.click(screen.getByText('Сохранить'));
 
-  // The card is left once the settings are stored.
+  // The card is left once the settings are stored, and the screen says so.
+  expect(await screen.findByRole('status')).toBeTruthy();
+  expect(screen.getByRole('status').textContent).toContain('Сохранено');
   await vi.waitFor(() => expect(screen.queryByText('Опускай гантели к верху груди')).toBeNull());
   expect(requests.find((r) => r.method === 'PUT')).toEqual({
     method: 'PUT',
