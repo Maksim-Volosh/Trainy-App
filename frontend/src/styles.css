@@ -3390,10 +3390,8 @@ body:has(.tabbar)::after {
 .scene {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  min-height: 300px;
-  margin-block: var(--s3);
 }
 
 .scene::before {
@@ -3525,7 +3523,6 @@ body:has(.tabbar)::after {
 
 .demo-card.chart {
   gap: var(--s2);
-  min-height: 290px;
   padding: var(--s3);
 }
 
