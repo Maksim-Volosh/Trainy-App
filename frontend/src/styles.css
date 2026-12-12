@@ -3308,35 +3308,6 @@ body:has(.tabbar)::after {
   }
 }
 
-.mark {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
-  background: var(--accent-soft);
-  box-shadow:
-    0 0 0 6px color-mix(in srgb, var(--accent) 8%, transparent),
-    0 12px 32px -10px var(--accent);
-  color: var(--accent);
-}
-
-.mark .ico {
-  width: 58%;
-  height: 58%;
-  stroke-width: 1.8;
-}
-
-.mark.pulse {
-  animation: mark-pulse 2s ease-in-out infinite;
-}
-
-@keyframes mark-pulse {
-  50% {
-    transform: scale(1.06);
-  }
-}
-
 /* The welcome: centred, nothing but the name, one line and the button. */
 .screen.welcome {
   align-items: flex-start;
@@ -3857,7 +3828,7 @@ body:has(.tabbar)::after {
 }
 
 .trainer-line.reply {
-  padding-left: 52px;
+  padding-left: 0;
 }
 
 .bubble {

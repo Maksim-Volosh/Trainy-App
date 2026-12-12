@@ -4,13 +4,11 @@ import { Icon, type IconName } from '../icons';
 import { t, type TranslationKey } from '../i18n';
 import { haptic } from '../telegram';
 import { useStages } from './scene';
-import { TrainerMark } from './Trainer';
 
 /** The very first screen: who this is, in a few words, and one button. */
 export function Welcome({ onStart }: { onStart: () => void }) {
   return (
     <main className="screen welcome">
-      <TrainerMark size={132} spin />
       <h1>{t('onboarding.title')}</h1>
       <p>{t('onboarding.welcome')}</p>
       <button type="button" onClick={onStart}>
@@ -165,7 +163,6 @@ const RULES: { icon: IconName; text: TranslationKey }[] = [
 function RulesScene({ stage }: { stage: number }) {
   return (
     <div className="demo-rules">
-      <TrainerMark size={64} spin />
       <ul>
         {RULES.map((rule, index) => (
           <li key={rule.text} className={on(stage > index)}>
