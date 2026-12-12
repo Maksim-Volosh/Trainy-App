@@ -66,14 +66,24 @@ export function RestBar({ rest, clockOffsetMs, vibration, onChanged }: Props) {
     >
       {left > 0 ? (
         <>
-          <div
-            className="restbar-fill"
-            style={{ width: `${Math.min(100, (left / rest.seconds) * 100)}%` }}
-          />
+          <div className="rest-dial">
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <circle className="rest-track" cx="36" cy="36" r="31" />
+              <circle
+                className="rest-ring"
+                cx="36"
+                cy="36"
+                r="31"
+                pathLength="100"
+                strokeDasharray="100"
+                strokeDashoffset={100 - Math.min(100, Math.max(0, (left / rest.seconds) * 100))}
+              />
+            </svg>
+            <strong role="timer">{formatClock(left)}</strong>
+          </div>
           <button type="button" onClick={() => change(adjustRest(-15))}>
             {t('rest.minus')}
           </button>
-          <strong role="timer">{formatClock(left)}</strong>
           <button type="button" onClick={() => change(adjustRest(15))}>
             {t('rest.plus')}
           </button>

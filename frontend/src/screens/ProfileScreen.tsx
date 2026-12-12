@@ -20,6 +20,7 @@ import {
 import { ACCENTS, applyAccent } from '../accent';
 import { Cell, LoadError, Skeleton } from '../components';
 import { formatNumber, parseNumber } from '../format';
+import type { IconName } from '../icons';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { ProfileForm, type ProfileField } from './ProfileForm';
@@ -347,6 +348,17 @@ const TITLES = {
 } as const;
 export type SettingsSection = keyof typeof TITLES;
 
+const SECTION_ICONS: Record<SettingsSection, IconName> = {
+  about: 'user',
+  gym: 'dumbbell',
+  care: 'shield',
+  workout: 'sliders',
+  rest: 'timer',
+  coach: 'bulb',
+  accent: 'palette',
+  targets: 'target',
+};
+
 function useData(version: number) {
   const settings = useLoad(
     useCallback(() => {
@@ -539,6 +551,7 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
         {rows.map(([section, value]) => (
           <li key={section}>
             <Cell
+              icon={SECTION_ICONS[section]}
               coach={section === 'coach' ? 'addons' : undefined}
               title={t(TITLES[section])}
               value={value}
@@ -548,6 +561,7 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
         ))}
         <li>
           <Cell
+            icon="palette"
             title={t('profile.accent')}
             value={
               own && (
@@ -563,10 +577,11 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
       </ul>
       <ul className="group">
         <li>
-          <Cell title={t('import.open')} onClick={onImport} />
+          <Cell icon="upload" title={t('import.open')} onClick={onImport} />
         </li>
         <li>
           <Cell
+            icon="download"
             title={t('profile.export')}
             sub={
               exported === 'sent' ? (
@@ -581,7 +596,7 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
         </li>
         {onReplayHints && (
           <li>
-            <Cell title={t('profile.replay')} onClick={onReplayHints} />
+            <Cell icon="replay" title={t('profile.replay')} onClick={onReplayHints} />
           </li>
         )}
       </ul>

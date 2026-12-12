@@ -82,7 +82,7 @@ function DayList({
   onPlateau: (id: number) => void;
 }) {
   return (
-    <ul className="group">
+    <ul className="group numbered">
       {day.exercises.map((row) => {
         const changes = day.plan?.changes.filter((c) => c.exercise_id === row.exercise_id) ?? [];
         if (changes.some((c) => c.kind === 'removed')) return null;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
 import { t } from './i18n';
-import { Icon } from './icons';
+import { Icon, type IconName } from './icons';
 
 export function Skeleton() {
   return (
@@ -89,6 +89,8 @@ interface CellProps {
   onClick: () => void;
   coach?: string;
   disabled?: boolean;
+  /** A small tile with a line icon before the title. */
+  icon?: IconName;
 }
 
 /** A row of a group (`.group`): it opens a screen or a panel. */
@@ -101,6 +103,11 @@ export function Cell(props: CellProps) {
       disabled={props.disabled}
       onClick={props.onClick}
     >
+      {props.icon && (
+        <span className="cell-icon">
+          <Icon name={props.icon} />
+        </span>
+      )}
       <span className="cell-main">
         <span>{props.title}</span>
         {props.sub && <small>{props.sub}</small>}

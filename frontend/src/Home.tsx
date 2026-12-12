@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 
 import {
   getCurrentWorkout,
@@ -53,7 +53,11 @@ const TABS: { tab: Tab; label: TranslationKey }[] = [
 
 function TabBar({ current, onSelect }: { current: Tab; onSelect: (tab: Tab) => void }) {
   return (
-    <nav className="tabbar">
+    <nav
+      className="tabbar"
+      style={{ '--tab': TABS.findIndex((item) => item.tab === current) } as CSSProperties}
+    >
+      <i className="tab-thumb" aria-hidden="true" />
       {TABS.map(({ tab, label }) => (
         <button
           key={tab}
@@ -62,7 +66,7 @@ function TabBar({ current, onSelect }: { current: Tab; onSelect: (tab: Tab) => v
           onClick={() => onSelect(tab)}
         >
           <TabIcon tab={tab} />
-          {t(label)}
+          <span>{t(label)}</span>
         </button>
       ))}
     </nav>
