@@ -101,11 +101,6 @@ export function Onboarding({ profile, onDone }: Props) {
       {step < END && (
         <div className="step">
           <p className="hint">{t('onboarding.step', { number: `${step}`, count: `${PROGRAM}` })}</p>
-          {step < PROGRAM && (
-            <button type="button" className="link" onClick={next}>
-              {t('onboarding.skip')}
-            </button>
-          )}
         </div>
       )}
       {question && (

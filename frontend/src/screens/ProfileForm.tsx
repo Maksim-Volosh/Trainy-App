@@ -56,6 +56,12 @@ function Slider(props: {
           setMoved(true);
           props.onChange(Number(event.target.value));
         }}
+        // The thumb waits at the first step: touching it without moving it answers that step.
+        onClick={(event) => {
+          if (moved) return;
+          setMoved(true);
+          props.onChange(Number(event.currentTarget.value));
+        }}
       />
     </label>
   );
