@@ -3620,6 +3620,8 @@ body:has(.tabbar)::after {
 .demo-chip.done {
   position: static;
   align-self: flex-start;
+  background: var(--good-soft);
+  color: var(--good);
 }
 
 .demo-advice {

@@ -101,9 +101,7 @@ function PlateauScene({ stage }: { stage: number }) {
             d="M10 118 L50 102 L90 86 L130 66 L170 64 L210 65 L250 64 L290 65"
           />
         </svg>
-        <span className={`status plateau demo-chip flat ${on(stage >= 3) ?? ''}`}>
-          {t('scene.plateau.chip')}
-        </span>
+        <span className={`demo-chip flat ${on(stage >= 3) ?? ''}`}>{t('scene.plateau.chip')}</span>
       </div>
       <div className={`demo-advice ${on(stage >= 4) ?? ''}`}>
         <Icon name="bulb" />
@@ -145,9 +143,7 @@ function TimeScene({ stage }: { stage: number }) {
           </li>
         ))}
       </ol>
-      <span className={`status growing demo-chip done ${on(stage >= 4) ?? ''}`}>
-        {t('scene.time.done')}
-      </span>
+      <span className={`demo-chip done ${on(stage >= 4) ?? ''}`}>{t('scene.time.done')}</span>
     </div>
   );
 }

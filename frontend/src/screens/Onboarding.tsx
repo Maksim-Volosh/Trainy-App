@@ -124,7 +124,12 @@ export function Onboarding({ profile, onDone }: Props) {
           <TrainerReply key={effect(question.field, answers)}>
             {t(effect(question.field, answers))}
           </TrainerReply>
-          <button type="button" className="pin" onClick={next}>
+          <button
+            type="button"
+            className="pin"
+            disabled={answers[question.field] == null}
+            onClick={next}
+          >
             {t('onboarding.next')}
           </button>
           {step > 1 && (
@@ -149,7 +154,7 @@ export function Onboarding({ profile, onDone }: Props) {
             {t('news.nothing')}
           </button>
           <TrainerReply>{t('onboarding.eCautions')}</TrainerReply>
-          <button type="button" className="pin" onClick={next}>
+          <button type="button" className="pin" disabled={cautions === null} onClick={next}>
             {t('onboarding.next')}
           </button>
           {step > 1 && (
