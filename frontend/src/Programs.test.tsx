@@ -53,7 +53,7 @@ async function openNewProgram() {
   fireEvent.change(await screen.findByLabelText('Название'), { target: { value: 'Фулбади' } });
 }
 
-test('builds a day with an exercise and saves it twice without duplicating', async () => {
+test('builds a day with an exercise, saves it and leaves the editor', async () => {
   await openNewProgram();
   fireEvent.click(screen.getByText('Добавить день'));
   fireEvent.click(screen.getByText('Добавить упражнение'));
@@ -61,7 +61,8 @@ test('builds a day with an exercise and saves it twice without duplicating', asy
   fireEvent.change(screen.getByLabelText('Схема'), { target: { value: 'pyramid' } });
 
   fireEvent.click(screen.getByText('Сохранить'));
-  expect(await screen.findByText('Сохранено')).toBeTruthy();
+  // The editor is left once the program is stored.
+  await vi.waitFor(() => expect(screen.queryByLabelText('Название')).toBeNull());
   // Saving also refreshes the program list, so look at the last write.
   const written = () => requests.filter((r) => r.method !== 'GET').at(-1);
   expect(written()).toEqual({
@@ -94,13 +95,6 @@ test('builds a day with an exercise and saves it twice without duplicating', asy
       ],
     },
   });
-
-  fireEvent.change(screen.getByLabelText('Название'), { target: { value: 'Фулбади 2' } });
-  fireEvent.click(screen.getByText('Сохранить'));
-  await screen.findByText('Сохранено');
-  const last = written();
-  expect(last).toMatchObject({ method: 'PUT', url: '/api/programs/5' });
-  expect(last?.body).toMatchObject({ days: [{ id: 1 }] });
 });
 
 test('asks before leaving unsaved changes', async () => {

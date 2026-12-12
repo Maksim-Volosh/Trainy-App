@@ -144,8 +144,9 @@ test('opens a card and saves personal settings', async () => {
   fireEvent.change(screen.getByLabelText('Шаг веса, кг'), { target: { value: '1,25' } });
   fireEvent.click(screen.getByText('Сохранить'));
 
-  expect(await screen.findByText('Сохранено')).toBeTruthy();
-  expect(requests.at(-1)).toEqual({
+  // The card is left once the settings are stored.
+  await vi.waitFor(() => expect(screen.queryByText('Опускай гантели к верху груди')).toBeNull());
+  expect(requests.find((r) => r.method === 'PUT')).toEqual({
     method: 'PUT',
     url: '/api/exercises/7/settings',
     body: { step: 1.25, rest_seconds: null, weight_type: null, note: null },

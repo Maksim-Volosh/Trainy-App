@@ -23,13 +23,15 @@ interface Props {
   onEdit: (exercise: Exercise) => void;
   onDeleted: () => void;
   onHistory: () => void;
+  /** The settings are stored: the screen is done. */
+  onSaved: () => void;
 }
 
 function toNumber(value: string): number | null {
   return value.trim() === '' ? null : Number(value.replace(',', '.'));
 }
 
-function Settings({ exercise }: { exercise: Exercise }) {
+function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => void }) {
   const { settings, defaults } = exercise;
   const [step, setStep] = useState(settings.step?.toString() ?? '');
   const [rest, setRest] = useState(settings.rest_seconds?.toString() ?? '');
@@ -48,7 +50,10 @@ function Settings({ exercise }: { exercise: Exercise }) {
       weight_type: weightType === defaults.weight_type ? null : weightType,
       note: note.trim() || null,
     }).then(
-      () => setStatus('saved'),
+      () => {
+        setStatus('saved');
+        onSaved();
+      },
       () => setStatus('failed'),
     );
   };
@@ -199,7 +204,7 @@ function Recent({ history }: { history: History[] }) {
   );
 }
 
-export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory }: Props) {
+export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSaved }: Props) {
   const load = useCallback(() => {
     void version;
     return getExercise(id, today());
@@ -267,7 +272,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory }: Prop
       <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
       {exercise.history.length > 0 && <Progress exercise={exercise} onChanged={reload} />}
       {exercise.history.length > 0 && <Recent history={exercise.history} />}
-      <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} />
+      <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} onSaved={onSaved} />
       {exercise.is_custom && (
         <>
           <div className="row">

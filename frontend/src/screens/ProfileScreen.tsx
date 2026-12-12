@@ -302,7 +302,7 @@ function Targets({ settings, change }: { settings: Settings; change: SaveSetting
   );
 }
 
-function Questionnaire({ initial }: { initial: Profile }) {
+function Questionnaire({ initial, onSaved }: { initial: Profile; onSaved: () => void }) {
   const [profile, setProfile] = useState(initial);
   const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle');
   const update = (change: Partial<Profile>) => {
@@ -312,7 +312,10 @@ function Questionnaire({ initial }: { initial: Profile }) {
 
   const save = () =>
     saveProfile({ ...profile, onboarded: true }).then(
-      () => setStatus('saved'),
+      () => {
+        setStatus('saved');
+        onSaved();
+      },
       () => setStatus('failed'),
     );
 
@@ -367,7 +370,13 @@ function useData(version: number) {
 }
 
 /** One section of the profile, on its own screen. */
-export function SettingsScreen({ section }: { section: SettingsSection }) {
+export function SettingsScreen({
+  section,
+  onSaved,
+}: {
+  section: SettingsSection;
+  onSaved: () => void;
+}) {
   // Loaded once: what is being typed is never replaced.
   const { settings, profile, coach } = useData(0);
   const needsCoach = ['gym', 'care', 'workout', 'accent'].includes(section);
@@ -382,7 +391,7 @@ export function SettingsScreen({ section }: { section: SettingsSection }) {
   const body = () => {
     switch (section) {
       case 'about':
-        return <Questionnaire initial={profile.data!} />;
+        return <Questionnaire initial={profile.data!} onSaved={onSaved} />;
       case 'rest':
         return (
           <SettingsCard initial={app}>

@@ -35,6 +35,8 @@ interface Props {
   onUnsaved: (value: boolean) => void;
   onPick: (picked: (exercise: ExerciseSummary) => void) => void;
   onChanged: () => void;
+  /** The program is stored: the screen is done. */
+  onSaved: () => void;
   onDeleted: () => void;
 }
 
@@ -228,6 +230,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
         setStatus('saved');
         onUnsaved(false);
         props.onChanged();
+        props.onSaved();
       },
       (error: unknown) => {
         const invalid = error instanceof ApiError && error.status === 422;

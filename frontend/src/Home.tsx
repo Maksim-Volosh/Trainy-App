@@ -248,7 +248,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
           />
         );
       case 'settings':
-        return <SettingsScreen section={route.section} />;
+        return <SettingsScreen section={route.section} onSaved={pop} />;
       case 'programs':
         return (
           <ProgramList
@@ -272,6 +272,10 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onUnsaved={(value) => (unsaved.current = value)}
             onPick={pick}
             onChanged={refresh}
+            onSaved={() => {
+              unsaved.current = false;
+              pop();
+            }}
             onDeleted={deleted}
           />
         );
@@ -303,6 +307,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onEdit={(exercise) => push({ name: 'form', exercise })}
             onDeleted={deleted}
             onHistory={() => openHistory(route.id)}
+            onSaved={pop}
           />
         );
       case 'exerciseHistory':
