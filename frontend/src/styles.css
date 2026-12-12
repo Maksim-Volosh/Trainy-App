@@ -1608,18 +1608,43 @@ button.icon {
 
 .left ul {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--s2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* A future set is a row of its own: tap it to take it away, hold it to move it. */
 .left li {
-  padding: var(--s1) var(--s3);
+  position: relative;
+  -webkit-touch-callout: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
   border-radius: var(--r1);
   background: var(--raised);
   font-weight: 600;
+}
+
+button.left-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 48px;
+  padding: var(--s1) var(--s2);
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.left li .icon.drop {
+  flex: none;
+  margin-right: var(--s2);
 }
 
 /* Exercises and recorded sets move under a held finger. */

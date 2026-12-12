@@ -5,7 +5,11 @@ import { useEffect, useState } from 'react';
 import type { Fields } from './SetRow';
 
 /** What the user changed in a row; the rest follows the suggestion. */
-export type Edit = Partial<Fields> & { reserve?: number | null };
+export type Edit = Partial<Fields> & {
+  reserve?: number | null;
+  /** The place of this row in the plan, once the rows have been added, taken away or moved. */
+  slot?: number;
+};
 
 interface Stored {
   /** The rows in the user's order; null while the order of the plan stands. */
@@ -56,7 +60,10 @@ export function useSetQueue(workoutId: number, itemId: number, exerciseId: numbe
       setStored((s) => ({
         ...s,
         edits: Object.fromEntries(
-          Object.entries(s.edits).map(([id, { type, reserve }]) => [id, { type, reserve }]),
+          Object.entries(s.edits).map(([id, { type, reserve, slot }]) => [
+            id,
+            { type, reserve, slot },
+          ]),
         ),
       })),
   };

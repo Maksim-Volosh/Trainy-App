@@ -446,6 +446,8 @@ export function ExerciseBlock(props: Props) {
   // A weight taken from an offer, for the sets still to do.
   const [chosen, setChosen] = useState<number | null>(null);
   const [pending, setPending] = useState<Pending[]>([]);
+  // The future set that was tapped: it can be taken away.
+  const [picked, setPicked] = useState<string | null>(null);
   // The number of sets the longer rest was taken after: the button is for once.
   const [rested, setRested] = useState<number | null>(null);
 
@@ -483,7 +485,12 @@ export function ExerciseBlock(props: Props) {
     const edit: Edit = sets.edits[id] ?? {};
     // A row with its own numbers takes nothing from the plan.
     const own = edit.weight !== undefined && edit.reps !== undefined;
-    const base = repeated ?? planned[own ? fromPlan : fromPlan++] ?? planned.at(-1) ?? fallback;
+    // A row that has been given its place keeps it, whatever is taken away or moved around it.
+    const place = edit.slot ?? fromPlan;
+    const base =
+      edit.slot !== undefined
+        ? (planned[edit.slot] ?? planned.at(-1) ?? fallback)
+        : (repeated ?? planned[own ? fromPlan : fromPlan++] ?? planned.at(-1) ?? fallback);
     // An offered weight replaces the working one, not the light sets before it.
     const offered = chosen !== null && base.weight === (repeated?.weight ?? working ?? base.weight);
     // Reps done with another weight say nothing: a new one starts from the bottom.
@@ -492,6 +499,7 @@ export function ExerciseBlock(props: Props) {
     const capped = eased !== null && filled !== null ? Math.min(filled, eased) : filled;
     return {
       id,
+      place,
       reserve: edit.reserve ?? null,
       fields: {
         // Warm-up sets come planned as such; anything else starts as a working set.
@@ -559,6 +567,10 @@ export function ExerciseBlock(props: Props) {
 
   const addSet = () => {
     const id = crypto.randomUUID();
+    pinPlaces();
+    // A set added is one more like the working ones, not the next warm-up of the plan.
+    const working = planned.map((set) => ('type' in set ? set.type : 'work')).lastIndexOf('work');
+    sets.edit(id, { type: 'work', ...(working >= 0 ? { slot: working } : {}) });
     sets.arrange([...ids, id]);
   };
 
@@ -580,17 +592,25 @@ export function ExerciseBlock(props: Props) {
     actions.reorder(ids);
   });
 
+  /** Every row keeps the place in the plan it has now, before the rows change around it. */
+  const pinPlaces = () => rows.forEach((row) => sets.edit(row.id, { slot: row.place }));
+
   const removeRow = (id: string) => {
     notify('setRemoved');
-    // The rows after it keep their own numbers; the plan is read by place, and they would
-    // otherwise move up it, so that the last one seems to be the one taken away.
-    const at = rows.findIndex((row) => row.id === id);
-    rows.slice(at + 1).forEach((row) => sets.edit(row.id, row.fields));
+    pinPlaces();
+    setPicked(null);
     sets.drop(
       id,
       ids.filter((row) => row !== id),
     );
   };
+
+  // The first row is the one being filled in; the rest can be moved among themselves.
+  const first = correcting ? 0 : 1;
+  const dragLeft = useDragOrder((from, to) => {
+    pinPlaces();
+    sets.arrange(moved(ids, from + first, to + first));
+  });
 
   /** A deleted set is to do again, with what the advice says for it. */
   const deleteDone = async (set: LoggedSet) => {
@@ -776,13 +796,35 @@ export function ExerciseBlock(props: Props) {
       {left.length > 0 && (
         <section className="left">
           <strong>{t('workout.left', { count: `${left.length}` })}</strong>
-          <ul>
-            {left.map((row) => {
+          <ul className="left-list">
+            {left.map((row, index) => {
               const weight = parseNumber(row.fields.weight);
+              const open = picked === row.id;
               return (
-                <li key={row.id}>
-                  {row.fields.type === 'warmup' && <small>{t('setType.warmup')} </small>}
-                  {weight === null ? '?' : formatWeight(weight)} × {row.fields.reps}
+                <li key={row.id} {...(left.length > 1 ? dragLeft(index) : {})}>
+                  <button
+                    type="button"
+                    className="left-row"
+                    aria-expanded={open}
+                    onClick={() => setPicked(open ? null : row.id)}
+                  >
+                    <span className="set-type">
+                      {typeMark(row.fields.type, recorded + first + index + 1)}
+                    </span>
+                    <span>
+                      {weight === null ? '?' : formatWeight(weight)} × {row.fields.reps}
+                    </span>
+                  </button>
+                  {open && (
+                    <button
+                      type="button"
+                      className="icon drop"
+                      aria-label={t('workout.dropRow')}
+                      onClick={() => removeRow(row.id)}
+                    >
+                      ✕
+                    </button>
+                  )}
                 </li>
               );
             })}

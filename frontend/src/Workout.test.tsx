@@ -350,7 +350,8 @@ test('a deleted set leaves the screen at once and gives its number back', async 
   expect(screen.queryByText('40 кг × 10')).toBeNull();
 });
 
-const rowTexts = () => [...document.querySelectorAll('.left li')].map((row) => row.textContent);
+const rowTexts = () =>
+  [...document.querySelectorAll('.left-row > span:last-child')].map((row) => row.textContent);
 
 test('names the sets that come after the current one', async () => {
   await renderScreen();
@@ -420,6 +421,62 @@ test('taking a planned set away keeps the numbers of the others', async () => {
   // The first one is gone; the others did not move up the plan.
   expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('9');
   expect(rowTexts()).toEqual(['40 кг × 10']);
+});
+
+const PLANNED = [
+  { weight: 30, reps: 8, type: 'warmup' },
+  { weight: 45, reps: 4, type: 'warmup' },
+  { weight: 60, reps: 12, type: 'work' },
+  { weight: 60, reps: 12, type: 'work' },
+] as Workout['exercises'][0]['planned'];
+
+test('a set added after taking the warm-ups away is a working set, not a warm-up', async () => {
+  workout.exercises[0].planned = PLANNED;
+  await renderScreen();
+  // The first row is the current one; the next warm-up and the two working sets are below.
+  fireEvent.click(screen.getByLabelText('Убрать подход'));
+  fireEvent.click(screen.getByText('+ Подход'));
+
+  expect(rowTexts()).toEqual(['60 кг × 12', '60 кг × 12', '60 кг × 12']);
+  // None of the rows below is marked as a warm-up.
+  const marks = [...document.querySelectorAll('.left .set-type')].map((mark) => mark.textContent);
+  expect(marks).toEqual(['2', '3', '4']);
+});
+
+test('tapping a future set offers to take it away', async () => {
+  workout.exercises[0].planned = PLANNED;
+  await renderScreen();
+  expect(rowTexts()).toEqual(['45 кг × 4', '60 кг × 12', '60 кг × 12']);
+  const before = document.querySelectorAll('.left-row').length;
+
+  fireEvent.click(document.querySelectorAll('.left-row')[1]);
+  const taken = [...document.querySelectorAll('.left li .drop')];
+  expect(taken).toHaveLength(1);
+  fireEvent.click(taken[0]);
+
+  expect(document.querySelectorAll('.left-row')).toHaveLength(before - 1);
+  expect(rowTexts()).toEqual(['45 кг × 4', '60 кг × 12']);
+});
+
+test('future sets are moved by holding one and dragging it', async () => {
+  workout.exercises[0].planned = PLANNED;
+  await renderScreen();
+  const rows = [...document.querySelectorAll<HTMLElement>('.left-list > li')];
+  rows.forEach((row, index) => {
+    Object.defineProperty(row, 'offsetTop', { value: index * 50 });
+    Object.defineProperty(row, 'offsetHeight', { value: 50 });
+  });
+  vi.useFakeTimers();
+
+  fireEvent.pointerDown(rows[2].querySelector('button')!, { button: 0, clientX: 0, clientY: 125 });
+  act(() => vi.advanceTimersByTime(400));
+  fireEvent.pointerMove(window, { clientX: 0, clientY: 20 });
+  fireEvent.pointerUp(window);
+  act(() => vi.runAllTimers());
+  vi.useRealTimers();
+
+  // The last one is first now; each keeps its own numbers.
+  expect(rowTexts()).toEqual(['60 кг × 12', '45 кг × 4', '60 кг × 12']);
 });
 
 test('moves an exercise that is held and dragged in the list', async () => {
