@@ -24,6 +24,7 @@ import {
 } from '../format';
 import { options, t } from '../i18n';
 import { useLoad } from '../useLoad';
+import { DoneToday } from './DoneToday';
 import { PlanActions } from './PlanActions';
 import { mainReason } from './conclusion';
 import { LimitCard, PainSheet, WhatsNew } from './Pain';
@@ -211,6 +212,8 @@ export function TodayScreen({
     }
   };
   const { active, day } = data;
+  // A finished workout of today is shown as done instead of offering the next one.
+  const done = data.done_today !== null && !active && dayId === null;
   const hurt = (area: Area) =>
     reportPain({ area, exercise_id: null, workout_id: null, today: today() }).then(
       () => {
@@ -274,6 +277,8 @@ export function TodayScreen({
         <button type="button" onClick={() => onWorkout(active.id)}>
           {t('today.continue', { time: formatTime(active.started_at) })}
         </button>
+      ) : done ? (
+        <DoneToday id={data.done_today!} />
       ) : (
         <>
           {resting && day ? (
@@ -504,9 +509,9 @@ export function TodayScreen({
           )}
         </>
       )}
-      {(data.muscles || (!active && day)) && (
+      {(data.muscles || (!active && day && !done)) && (
         <ul className="group">
-          {!active && day && (
+          {!active && day && !done && (
             <li>
               <Cell title={t('today.other')} onClick={() => setOther('menu')} />
             </li>
@@ -518,7 +523,14 @@ export function TodayScreen({
           )}
         </ul>
       )}
-      {!active && day && !resting && (
+      {done && (
+        <div className="dock">
+          <button type="button" data-coach="start" disabled={busy} onClick={() => start(null)}>
+            {t('done.clean')}
+          </button>
+        </div>
+      )}
+      {!active && day && !resting && !done && (
         <div className="dock">
           <button type="button" data-coach="start" disabled={busy} onClick={begin}>
             {t('today.start')}

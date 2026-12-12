@@ -1980,6 +1980,8 @@ export interface components {
       limit_questions: components['schemas']['LimitData'][];
       /** Whats New */
       whats_new: boolean;
+      /** Done Today */
+      done_today: number | null;
       /** Muscles */
       muscles: components['schemas']['MuscleData'][] | null;
     };

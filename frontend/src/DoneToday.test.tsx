@@ -1,0 +1,59 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+
+import { DoneToday } from './screens/DoneToday';
+import { WORKOUT } from './testData';
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+test('shows how the finished workout went', async () => {
+  const exercise = WORKOUT.exercises[0];
+  const finished = {
+    ...WORKOUT,
+    day_name: 'Грудь',
+    started_at: '2026-12-11T17:44:00Z',
+    finished_at: '2026-12-11T19:49:00Z',
+    exercises: [
+      {
+        ...exercise,
+        sets: [
+          {
+            id: 1,
+            type: 'work',
+            weight: 40,
+            reps: 10,
+            reps_in_reserve: null,
+            note: null,
+            record: null,
+          },
+          {
+            id: 2,
+            type: 'work',
+            weight: 42.5,
+            reps: 8,
+            reps_in_reserve: null,
+            note: null,
+            record: { color: 'gold', kinds: ['weight'], form_returned: false },
+          },
+        ],
+      },
+    ],
+  };
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.resolve(new Response(JSON.stringify(finished), { status: 200 }))),
+  );
+
+  render(<DoneToday id={11} />);
+
+  expect(await screen.findByText('Тренировка сегодня сделана')).toBeTruthy();
+  screen.getByRole('heading', { name: 'Грудь' });
+  // The length, the exercises and the sets, each with its number.
+  expect(screen.getByText('125').nextSibling?.textContent).toBe('Минут');
+  expect(screen.getByText('2').nextSibling?.textContent).toBe('Подходов');
+  screen.getByText('Рекорды');
+});

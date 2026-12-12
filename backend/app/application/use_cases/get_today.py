@@ -107,6 +107,8 @@ class Today:
     upcoming: dict[int, PlannedWorkoutEntity]  # by day ID, the next date of each day
     limit_questions: list[LimitEntity]  # time to ask how it is now
     whats_new: bool
+    # The last workout finished today, with something recorded in it.
+    done_today: int | None = None
 
 
 class GetToday:
@@ -217,6 +219,16 @@ class GetToday:
             limit_questions=[limit for limit in limits if limit.ask_on <= today],
             # Only for someone who knew the app before.
             whats_new=bool(done) and not coach.seen_whats_new,
+            done_today=next(
+                (
+                    w.id
+                    for w in reversed(done)
+                    if w.performed_on == today
+                    and w.finished_at is not None
+                    and any(e.sets for e in w.exercises)
+                ),
+                None,
+            ),
         )
 
     def _rest_seconds(self, settings: UserSettingsEntity) -> Callable[[int | None, bool], int]:

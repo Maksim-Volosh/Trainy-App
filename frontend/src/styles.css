@@ -2140,3 +2140,87 @@ button.chip.time {
 button.card {
   text-align: left;
 }
+
+/* The home screen once today's workout is done. */
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.done-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.done-head h1,
+.done-head p {
+  margin: 0;
+}
+
+.done-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--good-soft);
+  color: var(--good);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.done-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.done-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s4) var(--s3);
+  border-radius: var(--r3);
+  background: var(--surface);
+}
+
+.done-stats strong {
+  font-size: 30px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.done-stats span {
+  color: var(--hint);
+  font-size: 14px;
+}
+
+.done-records h2 {
+  margin: 0;
+}
+
+.done-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.done-list li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.done-list li:last-child {
+  border-bottom: 0;
+}

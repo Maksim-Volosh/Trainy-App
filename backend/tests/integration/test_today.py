@@ -98,6 +98,26 @@ async def test_the_next_day_follows_the_last_one(
     assert chest["sets"] == 0  # a new week
 
 
+async def test_a_workout_finished_today_is_shown_as_done(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, _ = await make_program(client, auth)
+    friday = date(2026, 12, 4)
+    before = await client.get("/api/today", params={"today": friday.isoformat()}, headers=auth)
+    assert before.json()["done_today"] is None
+
+    await do_workout(client, auth, days[0], friday)
+    done = await database.fetchval("SELECT max(id) FROM workouts")
+
+    same_day = await client.get("/api/today", params={"today": friday.isoformat()}, headers=auth)
+    assert same_day.json()["done_today"] == done
+    next_day = await client.get(
+        "/api/today", params={"today": (friday + timedelta(days=1)).isoformat()}, headers=auth
+    )
+    assert next_day.json()["done_today"] is None
+
+
 async def test_a_long_break_asks_for_its_reason(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:

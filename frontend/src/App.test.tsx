@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { App } from './App';
-import { TODAY } from './testData';
+import { TODAY, WORKOUT } from './testData';
 
 function respond(status: number, body: object = {}, onboarded = true) {
   const answer = (url: string) => {
@@ -33,6 +33,28 @@ test('greets a user from the whitelist', async () => {
   respond(200, { first_name: 'Макс' });
   render(<App />);
   expect(await screen.findByText('Привет, Макс')).toBeTruthy();
+});
+
+test('shows the result of a workout finished today with a button for a clean one', async () => {
+  const fetch = respond(200, { first_name: 'Макс' });
+  const usual = fetch.getMockImplementation()!;
+  fetch.mockImplementation((url: string, init: RequestInit) => {
+    if (url.startsWith('/api/today')) {
+      return Promise.resolve(
+        new Response(JSON.stringify({ ...TODAY, done_today: 11 }), { status: 200 }),
+      );
+    }
+    if (url === '/api/workouts/11') {
+      const finished = { ...WORKOUT, finished_at: '2026-12-10T11:00:00Z', day_name: 'Грудь' };
+      return Promise.resolve(new Response(JSON.stringify(finished), { status: 200 }));
+    }
+    return usual(url, init);
+  });
+  render(<App />);
+
+  expect(await screen.findByText('Тренировка сегодня сделана')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Начать чистую тренировку' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Начать' })).toBeNull();
 });
 
 test('tells a stranger that the app opens soon', async () => {
