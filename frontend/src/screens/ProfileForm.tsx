@@ -37,8 +37,7 @@ function Slider(props: {
   onChange: (step: number) => void;
 }) {
   const [moved, setMoved] = useState(props.value !== null);
-  const middle = Math.floor((props.steps - 1) / 2);
-  const step = props.value ?? middle;
+  const step = props.value ?? 0;
   return (
     <label className="slider">
       {props.label}
