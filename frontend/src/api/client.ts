@@ -273,7 +273,8 @@ export const saveCoachSettings = (data: CoachSettings) =>
 
 export const getProfile = () => request<Profile>('GET', '/profile');
 
-export const saveProfile = (data: ProfileData) => request<void>('PUT', '/profile', data, 'saved');
+export const saveProfile = (data: ProfileData, quiet = false) =>
+  request<void>('PUT', '/profile', data, quiet ? undefined : 'saved');
 
 export const exportData = () => request<void>('POST', '/export');
 

@@ -75,7 +75,7 @@ export function Onboarding({ profile, onDone }: Props) {
   const next = () => setStep(step + 1);
   const finish = async (open: boolean) => {
     try {
-      await saveProfile({ ...answers, onboarded: true });
+      await saveProfile({ ...answers, onboarded: true }, true);
       // Everything here is new to this user: no card about what has changed.
       const current = await getCoachSettings();
       await saveCoachSettings({ ...current, seen_whats_new: true });
@@ -120,6 +120,11 @@ export function Onboarding({ profile, onDone }: Props) {
           <button type="button" className="pin" onClick={next}>
             {t('onboarding.next')}
           </button>
+          {step > 1 && (
+            <button type="button" className="secondary" onClick={() => setStep(step - 1)}>
+              {t('onboarding.prev')}
+            </button>
+          )}
         </>
       )}
       {step === CAUTIONS && (
@@ -140,6 +145,11 @@ export function Onboarding({ profile, onDone }: Props) {
           <button type="button" className="pin" onClick={next}>
             {t('onboarding.next')}
           </button>
+          {step > 1 && (
+            <button type="button" className="secondary" onClick={() => setStep(step - 1)}>
+              {t('onboarding.prev')}
+            </button>
+          )}
         </>
       )}
       {step === PROGRAM && (
@@ -155,6 +165,7 @@ export function Onboarding({ profile, onDone }: Props) {
             next();
           }}
           onNone={next}
+          onBack={() => setStep(step - 1)}
         />
       )}
       {step === END && (
@@ -192,6 +203,7 @@ function ProgramStep(props: {
   onTaken: (firstDay: string) => void;
   onOwn: () => void;
   onNone: () => void;
+  onBack: () => void;
 }) {
   const { answers, cautions } = props;
   const [all, setAll] = useState(false);
@@ -202,7 +214,7 @@ function ProgramStep(props: {
   // The program is built on the server from the saved answers.
   const { data, error, reload } = useLoad(
     useCallback(async (): Promise<Loaded> => {
-      await saveProfile({ ...answers, onboarded: false });
+      await saveProfile({ ...answers, onboarded: false }, true);
       if (cautions) {
         await saveCoachSettings({ ...(await getCoachSettings()), cautions });
       }
@@ -317,6 +329,9 @@ function ProgramStep(props: {
       </button>
       <button type="button" className="link" onClick={() => setImporting(true)}>
         {t('onboarding.history')}
+      </button>
+      <button type="button" className="link" onClick={props.onBack}>
+        {t('onboarding.prev')}
       </button>
       {status === 'failed' && <p className="error">{t('notSaved')}</p>}
     </>

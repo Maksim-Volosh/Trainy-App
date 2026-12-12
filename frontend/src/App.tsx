@@ -55,10 +55,13 @@ function Start({ user }: { user: User }) {
     // Read again: the answers may have changed a moment ago.
     getProfile()
       .then((data) =>
-        saveProfile({
-          ...data,
-          hints_seen: reset ? hints : [...new Set([...(data.hints_seen ?? []), ...hints])],
-        }),
+        saveProfile(
+          {
+            ...data,
+            hints_seen: reset ? hints : [...new Set([...(data.hints_seen ?? []), ...hints])],
+          },
+          true,
+        ),
       )
       .catch(() => undefined);
   }, []);

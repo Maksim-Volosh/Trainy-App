@@ -754,6 +754,7 @@ export const ru = {
   'onboarding.start': 'Начать',
   'onboarding.next': 'Дальше',
   'onboarding.back': 'Назад к программе',
+  'onboarding.prev': 'Назад',
   'onboarding.skip': 'Пропустить',
   'onboarding.step': 'Шаг {number} из {count}',
   'onboarding.qExperience': 'Поехали! Как давно ты в зале?',
