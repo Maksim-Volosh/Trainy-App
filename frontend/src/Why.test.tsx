@@ -80,7 +80,7 @@ test('says why nothing is to be changed while training is uneven', async () => {
   render(<WhySheet exerciseId={3} onClose={vi.fn()} />);
 
   expect(await screen.findByText('Что делать')).toBeTruthy();
-  expect(screen.getByText('Следующий вес — 62,5 кг.')).toBeTruthy();
+  expect(screen.getByText('Следующий вес: 62,5 кг.')).toBeTruthy();
   expect(screen.getByText(/прибавке мешают пропуски/)).toBeTruthy();
 });
 
@@ -114,7 +114,7 @@ test('after a long pause it shows the stage, what was before it and the reasons'
     ],
   });
 
-  expect(await screen.findByText(/До перерыва: 70 кг × 10 — ещё не вернул/)).toBeTruthy();
+  expect(await screen.findByText(/До перерыва: 70 кг × 10, ещё не вернул/)).toBeTruthy();
   expect(screen.getByText(/Перерыв был с 16 июля 2020 по 3 сентября 2020/)).toBeTruthy();
   expect(screen.getByText(/на мышцу «Грудь»: 4,7/)).toBeTruthy();
 });

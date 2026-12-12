@@ -37,8 +37,7 @@ const END = PROGRAM + 1;
 
 function effect(field: ProfileField, answers: ProfileData): TranslationKey {
   if (field === 'experience') {
-    if (!answers.experience) return 'onboarding.eExperience';
-    return answers.experience === 'beginner' ? 'onboarding.eBeginner' : 'onboarding.eExperienced';
+    return answers.experience ? `onboarding.eExp_${answers.experience}` : 'onboarding.eExperience';
   }
   if (field === 'goal') {
     return answers.goal ? `onboarding.eGoal_${answers.goal}` : 'onboarding.eGoal';

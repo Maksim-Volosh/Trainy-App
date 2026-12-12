@@ -120,7 +120,7 @@ test('walks a beginner from the questions to a ready program', async () => {
   fireEvent.click(await screen.findByText('Показать все дни'));
   expect(screen.getByText('Упражнение День Б')).toBeTruthy();
   fireEvent.click(screen.getByText('Взять эту программу'));
-  expect(await screen.findByText(/Первая тренировка — День А. Начнём с лёгких весов/)).toBeTruthy();
+  expect(await screen.findByText(/Первая тренировка: День А. Начнём с лёгких весов/)).toBeTruthy();
   fireEvent.click(screen.getByText('На главную'));
 
   expect(await screen.findByText('Привет, Макс')).toBeTruthy();

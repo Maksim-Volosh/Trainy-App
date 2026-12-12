@@ -647,7 +647,7 @@ test('a pair turns the page after a set and back', async () => {
   await renderScreen();
   const shown = (name: string) => !screen.getByLabelText(name).closest('[hidden]');
   expect(screen.getByText('Суперсет · 1 из 2')).toBeTruthy();
-  expect(screen.getByText('Дальше: Тяга штанги в наклоне — 40 кг × 10')).toBeTruthy();
+  expect(screen.getByText('Дальше: Тяга штанги в наклоне, 40 кг × 10')).toBeTruthy();
 
   fireEvent.click(
     within(screen.getByLabelText('Жим штанги лёжа')).getByLabelText('Записать подход 1'),
@@ -694,7 +694,7 @@ test('finishing becomes the main action once the plan is done', async () => {
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
   await screen.findByLabelText('Записать подход 2');
   fireEvent.click(screen.getByLabelText('Записать подход 2'));
-  expect(await screen.findByRole('button', { name: 'Готово — завершить' })).toBeTruthy();
+  expect(await screen.findByRole('button', { name: 'Готово, завершить' })).toBeTruthy();
 });
 
 test('folds the feeling into one row where it was asked', async () => {

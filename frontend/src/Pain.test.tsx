@@ -72,7 +72,7 @@ test('a marked exercise says so in one line', async () => {
   workout.exercises[0].caution_note = 'bench';
   await renderWorkout();
 
-  screen.getByText('В прошлый раз здесь было неприятно (плечо). Если больно — замени или убери.');
+  screen.getByText('В прошлый раз здесь было неприятно (плечо). Если больно, замени или убери.');
   expect(screen.queryByText('Плечо: хват не шире обычного, лопатки сведены')).toBeNull();
 });
 
