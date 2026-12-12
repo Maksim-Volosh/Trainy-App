@@ -819,7 +819,6 @@ export const ru = {
   'tour.rules.title': 'Не просто дневник',
   'tour.rules.text':
     'Личный тренер, который помнит всю твою историю и думает за тебя. Решаешь всегда ты.',
-  'scene.example': 'Пример',
   'scene.weight.name': 'Жим штанги лёжа',
   'scene.weight.last': 'Прошлый раз',
   'scene.weight.unit': 'кг × 8–12',

@@ -3372,9 +3372,10 @@ body:has(.tabbar)::after {
   display: flex;
   flex: 0 0 100%;
   flex-direction: column;
+  justify-content: flex-start;
   gap: var(--s3);
   min-width: 0;
-  padding: 0 var(--s4);
+  padding: 56px var(--s4) 0;
 }
 
 .slide h1 {
@@ -3391,10 +3392,8 @@ body:has(.tabbar)::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  height: 392px;
-  padding-top: 30px;
-  margin-bottom: var(--s2);
+  min-height: 300px;
+  margin-block: var(--s3);
 }
 
 .scene::before {
@@ -3407,18 +3406,6 @@ body:has(.tabbar)::after {
     transparent
   );
   pointer-events: none;
-}
-
-.demo-tag {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  right: 0;
-  color: var(--hint);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .demo-card {

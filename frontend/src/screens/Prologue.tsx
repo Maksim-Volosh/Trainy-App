@@ -229,7 +229,6 @@ function Slide(props: { index: number; active: boolean; replay: number }) {
     >
       <h1>{t(slide.title)}</h1>
       <div className="scene" aria-hidden="true">
-        <span className="demo-tag">{t('scene.example')}</span>
         {slide.scene(stage)}
       </div>
       <p>{t(slide.text)}</p>
