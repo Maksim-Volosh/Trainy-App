@@ -117,7 +117,7 @@ export function Onboarding({ profile, onDone }: Props) {
           <TrainerReply key={effect(question.field, answers)}>
             {t(effect(question.field, answers))}
           </TrainerReply>
-          <button type="button" onClick={next}>
+          <button type="button" className="pin" onClick={next}>
             {t('onboarding.next')}
           </button>
         </>
@@ -137,7 +137,7 @@ export function Onboarding({ profile, onDone }: Props) {
             {t('news.nothing')}
           </button>
           <TrainerReply>{t('onboarding.eCautions')}</TrainerReply>
-          <button type="button" onClick={next}>
+          <button type="button" className="pin" onClick={next}>
             {t('onboarding.next')}
           </button>
         </>
@@ -171,7 +171,7 @@ export function Onboarding({ profile, onDone }: Props) {
           ) : (
             <Readiness />
           )}
-          <button type="button" onClick={() => void finish(own)}>
+          <button type="button" className="pin" onClick={() => void finish(own)}>
             {t('onboarding.finish')}
           </button>
         </>
@@ -228,7 +228,7 @@ function ProgramStep(props: {
     return (
       <>
         <ImportScreen onImported={() => setImported(true)} />
-        <button type="button" onClick={() => setImporting(false)}>
+        <button type="button" className="pin" onClick={() => setImporting(false)}>
           {t('onboarding.back')}
         </button>
       </>
@@ -251,7 +251,7 @@ function ProgramStep(props: {
       <>
         <h1>{t('onboarding.program')}</h1>
         <p>{t('onboarding.hasProgram', { name: data.existing ?? '' })}</p>
-        <button type="button" onClick={props.onNone}>
+        <button type="button" className="pin" onClick={props.onNone}>
           {t('onboarding.next')}
         </button>
       </>
@@ -306,7 +306,7 @@ function ProgramStep(props: {
         )}
       </section>
       <p className="hint">{t('onboarding.rotation')}</p>
-      <button type="button" disabled={status === 'taking'} onClick={take}>
+      <button type="button" className="pin" disabled={status === 'taking'} onClick={take}>
         {t('onboarding.take')}
       </button>
       <button type="button" className="secondary" onClick={props.onOwn}>

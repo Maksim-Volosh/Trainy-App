@@ -3455,7 +3455,7 @@ body:has(.tabbar)::after {
 
 .demo-target {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   gap: var(--s3);
   font-family: var(--display);
 }
@@ -3911,4 +3911,21 @@ body:has(.tabbar)::after {
 .found.on {
   opacity: 1;
   transform: none;
+}
+
+.demo-target strong {
+  padding-bottom: 0.18em;
+}
+
+/* The main button of a question sits at the bottom, so it does not move with the text. */
+.screen.onboarding {
+  min-height: 100dvh;
+}
+
+.screen.onboarding .pin {
+  margin-top: auto;
+}
+
+.screen .demo-card p {
+  padding-left: 0;
 }

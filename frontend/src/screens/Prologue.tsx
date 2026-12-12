@@ -139,7 +139,7 @@ function TimeScene({ stage }: { stage: number }) {
       </div>
       <ol className="demo-lifts">
         {LIFTS.map((key, index) => (
-          <li key={key} className={index >= 2 && stage >= 3 ? 'cut' : undefined}>
+          <li key={key} className={index >= 3 && stage >= 3 ? 'cut' : undefined}>
             <span>{String(index + 1).padStart(2, '0')}</span>
             {t(key)}
           </li>
