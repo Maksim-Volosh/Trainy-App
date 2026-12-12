@@ -1,22 +1,18 @@
 import { useEffect, useState, type ReactNode } from 'react';
 
+import { Icon } from '../icons';
 import { prefersReducedMotion } from './scene';
 
-/** The trainer: a plate seen from the front, turning while it thinks. */
-export function PlateRing({ size = 48, spin = false }: { size?: number; spin?: boolean }) {
+/** The trainer's mark: a dumbbell on a glowing tile, pulsing while it thinks. */
+export function TrainerMark({ size = 48, spin = false }: { size?: number; spin?: boolean }) {
   return (
-    <svg
-      className={spin ? 'plate spin' : 'plate'}
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
+    <span
+      className={spin ? 'mark pulse' : 'mark'}
+      style={{ width: size, height: size, borderRadius: size * 0.3 }}
       aria-hidden="true"
     >
-      <circle className="plate-track" cx="50" cy="50" r="42" />
-      <circle className="plate-arc" cx="50" cy="50" r="42" pathLength="100" />
-      <circle className="plate-hub" cx="50" cy="50" r="15" />
-      <circle className="plate-core" cx="50" cy="50" r="4.5" />
-    </svg>
+      <Icon name="dumbbell" />
+    </span>
   );
 }
 
@@ -30,7 +26,7 @@ export function TrainerSays({ children, typing = 650 }: { children: ReactNode; t
   }, [thinking, typing]);
   return (
     <div className="trainer-line">
-      <PlateRing size={44} spin={thinking} />
+      <TrainerMark size={40} spin={thinking} />
       {thinking ? (
         <div className="bubble typing" aria-hidden="true">
           <i />

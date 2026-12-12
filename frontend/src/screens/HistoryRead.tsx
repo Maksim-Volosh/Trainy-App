@@ -5,7 +5,7 @@ import { formatDate, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { useCount, useStages } from './scene';
-import { PlateRing } from './Trainer';
+import { TrainerMark } from './Trainer';
 
 const TIMES = [500, 1700, 2600, 3500] as const;
 
@@ -37,7 +37,7 @@ export function HistoryRead({ onDone }: { onDone: () => void }) {
   return (
     <>
       <div className="reading">
-        <PlateRing size={104} spin={stage < 4} />
+        <TrainerMark size={104} spin={stage < 4} />
         <h1>{t(stage < 4 ? 'reading.title' : 'reading.done')}</h1>
       </div>
       <ul className="done-stats">

@@ -4,14 +4,17 @@ import { Icon, type IconName } from '../icons';
 import { t, type TranslationKey } from '../i18n';
 import { haptic } from '../telegram';
 import { useStages } from './scene';
-import { PlateRing } from './Trainer';
+import { TrainerMark } from './Trainer';
 
 /** The very first screen: who this is, in a few words, and one button. */
 export function Welcome({ onStart }: { onStart: () => void }) {
   return (
     <main className="screen welcome">
-      <PlateRing size={168} spin />
-      <h1>{t('onboarding.title')}</h1>
+      <TrainerMark size={132} spin />
+      <h1 aria-label={t('onboarding.title')}>
+        <span>{t('onboarding.titleName')}</span>
+        <span>{t('onboarding.titleRole')}</span>
+      </h1>
       <p>{t('onboarding.welcome')}</p>
       <button type="button" onClick={onStart}>
         {t('onboarding.start')}
@@ -165,7 +168,7 @@ const RULES: { icon: IconName; text: TranslationKey }[] = [
 function RulesScene({ stage }: { stage: number }) {
   return (
     <div className="demo-rules">
-      <PlateRing size={64} spin />
+      <TrainerMark size={64} spin />
       <ul>
         {RULES.map((rule, index) => (
           <li key={rule.text} className={on(stage > index)}>

@@ -3308,40 +3308,33 @@ body:has(.tabbar)::after {
   }
 }
 
-.plate {
+.mark {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--accent-soft);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--accent) 8%, transparent),
+    0 12px 32px -10px var(--accent);
+  color: var(--accent);
 }
 
-.plate-track,
-.plate-arc {
-  fill: none;
-  stroke-width: 9;
+.mark .ico {
+  width: 58%;
+  height: 58%;
+  stroke-width: 1.8;
 }
 
-.plate-track {
-  stroke: var(--line-strong);
+.mark.pulse {
+  animation: mark-pulse 2s ease-in-out infinite;
 }
 
-.plate-arc {
-  stroke: var(--accent);
-  stroke-dasharray: 62 38;
-  stroke-linecap: round;
-  transform: rotate(-90deg);
-  transform-origin: 50% 50%;
-}
-
-.plate.spin .plate-arc {
-  animation: plate-turn 2.4s linear infinite;
-}
-
-.plate-hub {
-  fill: var(--raised);
-  stroke: var(--line-strong);
-  stroke-width: 2;
-}
-
-.plate-core {
-  fill: var(--accent);
+@keyframes mark-pulse {
+  50% {
+    transform: scale(1.06);
+  }
 }
 
 /* The welcome: centred, nothing but the name, one line and the button. */
@@ -3373,14 +3366,22 @@ body:has(.tabbar)::after {
   animation-delay: 360ms;
 }
 
-.welcome .plate.spin .plate-arc {
-  animation-duration: 7s;
+.welcome h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+  text-align: center;
+  line-height: 0.95;
 }
 
-.welcome h1 {
-  max-width: 9em;
-  font-size: 54px;
-  line-height: 0.95;
+.welcome h1 span:first-child {
+  font-size: 72px;
+}
+
+.welcome h1 span:last-child {
+  font-size: 34px;
+  white-space: nowrap;
 }
 
 .welcome p {
@@ -3863,22 +3864,17 @@ body:has(.tabbar)::after {
 /* The questions: the trainer speaks from the left, the answer is yours, the reaction comes back. */
 .trainer-line {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: var(--s3);
 }
 
 .trainer-line.reply {
-  padding-left: 56px;
+  padding-left: 52px;
 }
 
 .bubble {
-  position: relative;
   min-width: 0;
-  padding: var(--s3) var(--s4);
-  border: 1px solid var(--line);
-  border-radius: 24px 24px 24px 8px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 3.5%), transparent 45%), var(--surface);
-  box-shadow: var(--edge), var(--lift);
+  padding-top: 2px;
   animation: bubble-in 460ms var(--spring) backwards;
 }
 
@@ -3896,7 +3892,7 @@ body:has(.tabbar)::after {
 .bubble.typing {
   display: flex;
   gap: 5px;
-  padding: 18px 20px;
+  padding: 16px 0 0;
 }
 
 .bubble.typing i {
@@ -3917,9 +3913,9 @@ body:has(.tabbar)::after {
 }
 
 .reply .bubble {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
-  border-radius: 8px 24px 24px 24px;
-  background: var(--accent-soft);
+  padding: 2px 0 2px var(--s3);
+  border-left: 3px solid var(--accent);
+  color: var(--hint);
   animation-delay: 200ms;
 }
 
