@@ -17,9 +17,12 @@ import {
 import { LoadError, Skeleton } from '../components';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
+import { HistoryRead } from './HistoryRead';
 import { ImportScreen } from './ImportScreen';
 import { CautionChips } from './Pain';
 import { ProfileForm, type ProfileField } from './ProfileForm';
+import { Tour, Welcome } from './Prologue';
+import { TrainerReply, TrainerSays } from './Trainer';
 
 // One question a screen; under the answers it says what they change.
 const QUESTIONS: { title: TranslationKey; field: ProfileField }[] = [
@@ -55,7 +58,9 @@ interface Props {
 }
 
 export function Onboarding({ profile, onDone }: Props) {
-  const [step, setStep] = useState(0);
+  // The first minute: who we are, then the scenes; after them the questions begin.
+  const [intro, setIntro] = useState<'welcome' | 'tour' | null>('welcome');
+  const [step, setStep] = useState(1);
   const [answers, setAnswers] = useState<ProfileData>(profile);
   const [cautions, setCautions] = useState<Area[] | null>(null);
   const [coach, setCoach] = useState<CoachSettings | null>(null);
@@ -82,9 +87,12 @@ export function Onboarding({ profile, onDone }: Props) {
   };
   const question = QUESTIONS[step - 1];
 
+  if (intro === 'welcome') return <Welcome onStart={() => setIntro('tour')} />;
+  if (intro === 'tour') return <Tour onDone={() => setIntro(null)} />;
+
   return (
     <main className="screen onboarding" key={step}>
-      {step > 0 && step < END && (
+      {step < END && (
         <div className="step">
           <p className="hint">{t('onboarding.step', { number: `${step}`, count: `${PROGRAM}` })}</p>
           {step < PROGRAM && (
@@ -94,28 +102,22 @@ export function Onboarding({ profile, onDone }: Props) {
           )}
         </div>
       )}
-      {step === 0 && (
-        <>
-          <h1>{t('onboarding.title')}</h1>
-          <p>{t('onboarding.welcome')}</p>
-          <button type="button" onClick={next}>
-            {t('onboarding.start')}
-          </button>
-          <button type="button" className="link" onClick={() => void finish(false)}>
-            {t('onboarding.skipAll')}
-          </button>
-        </>
-      )}
       {question && (
         <>
-          <h1>{t(question.title)}</h1>
-          <ProfileForm
-            profile={answers}
-            fields={[question.field]}
-            bare
-            onChange={(change) => setAnswers((current) => ({ ...current, ...change }))}
-          />
-          <p className="hint">{t(effect(question.field, answers))}</p>
+          <TrainerSays>
+            <h1>{t(question.title)}</h1>
+          </TrainerSays>
+          <div className="answers">
+            <ProfileForm
+              profile={answers}
+              fields={[question.field]}
+              bare
+              onChange={(change) => setAnswers((current) => ({ ...current, ...change }))}
+            />
+          </div>
+          <TrainerReply key={effect(question.field, answers)}>
+            {t(effect(question.field, answers))}
+          </TrainerReply>
           <button type="button" onClick={next}>
             {t('onboarding.next')}
           </button>
@@ -123,7 +125,9 @@ export function Onboarding({ profile, onDone }: Props) {
       )}
       {step === CAUTIONS && (
         <>
-          <h1>{t('onboarding.qCautions')}</h1>
+          <TrainerSays>
+            <h1>{t('onboarding.qCautions')}</h1>
+          </TrainerSays>
           <CautionChips selected={cautions ?? []} onChange={setCautions} />
           <button
             type="button"
@@ -133,7 +137,7 @@ export function Onboarding({ profile, onDone }: Props) {
           >
             {t('news.nothing')}
           </button>
-          <p className="hint">{t('onboarding.eCautions')}</p>
+          <TrainerReply>{t('onboarding.eCautions')}</TrainerReply>
           <button type="button" onClick={next}>
             {t('onboarding.next')}
           </button>
@@ -156,7 +160,9 @@ export function Onboarding({ profile, onDone }: Props) {
       )}
       {step === END && (
         <>
-          <h1>{t('onboarding.ready')}</h1>
+          <TrainerSays>
+            <h1>{t('onboarding.ready')}</h1>
+          </TrainerSays>
           {firstDay ? (
             <p>
               {t(helps(answers, coach) ? 'onboarding.firstLight' : 'onboarding.first', {
@@ -191,6 +197,7 @@ function ProgramStep(props: {
   const { answers, cautions } = props;
   const [all, setAll] = useState(false);
   const [importing, setImporting] = useState(false);
+  const [imported, setImported] = useState(false);
   const [status, setStatus] = useState<'idle' | 'taking' | 'failed'>('idle');
 
   // The program is built on the server from the saved answers.
@@ -207,9 +214,21 @@ function ProgramStep(props: {
   );
 
   if (importing) {
+    // After the file is taken in, the trainer reads it aloud; the program is then built again.
+    if (imported) {
+      return (
+        <HistoryRead
+          onDone={() => {
+            setImporting(false);
+            setImported(false);
+            reload();
+          }}
+        />
+      );
+    }
     return (
       <>
-        <ImportScreen onImported={() => undefined} />
+        <ImportScreen onImported={() => setImported(true)} />
         <button type="button" onClick={() => setImporting(false)}>
           {t('onboarding.back')}
         </button>
@@ -253,8 +272,10 @@ function ProgramStep(props: {
 
   return (
     <>
-      <h1>{t('onboarding.program')}</h1>
-      <section className="card">
+      <TrainerSays>
+        <h1>{t('onboarding.program')}</h1>
+      </TrainerSays>
+      <section className="card assembled">
         <h2>{preview.name}</h2>
         <p className="hint">
           {t('onboarding.summary', {
@@ -264,9 +285,20 @@ function ProgramStep(props: {
           })}
         </p>
         {(all ? days : days.slice(0, 1)).map((day) => (
-          <p key={day.name}>
-            <strong>{day.name}.</strong> {day.exercises.map((item) => item.name).join(', ')}
-          </p>
+          <div key={day.name}>
+            <strong>{day.name}</strong>
+            <ol className="build">
+              {day.exercises.map((item, index) => (
+                <li
+                  key={`${item.name}-${index}`}
+                  style={{ animationDelay: `${900 + index * 160}ms` }}
+                >
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {item.name}
+                </li>
+              ))}
+            </ol>
+          </div>
         ))}
         {!all && days.length > 1 && (
           <button type="button" className="link" onClick={() => setAll(true)}>

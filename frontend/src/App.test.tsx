@@ -105,10 +105,13 @@ test('walks a beginner from the questions to a ready program', async () => {
   });
   render(<App />);
   fireEvent.click(await screen.findByText('Начать'));
+  // Five scenes first, then the questions.
+  for (let scene = 0; scene < 4; scene += 1) fireEvent.click(screen.getByText('Дальше'));
+  fireEvent.click(screen.getByText('Познакомимся'));
   expect(screen.getByText('Шаг 1 из 6')).toBeTruthy();
   fireEvent.change(screen.getByLabelText('Опыт'), { target: { value: '0' } });
   // Under the answer: what it changes.
-  expect(screen.getByText(/Начнём с лёгких весов и будем прибавлять/)).toBeTruthy();
+  expect(screen.getByText(/Стартуем с лёгких весов и прибавляем каждую тренировку/)).toBeTruthy();
   fireEvent.click(screen.getByText('Дальше'));
   for (let step = 0; step < 3; step += 1) fireEvent.click(screen.getByText('Пропустить'));
   fireEvent.click(screen.getByText('Плечо'));

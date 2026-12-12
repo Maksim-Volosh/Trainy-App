@@ -105,7 +105,7 @@ function Report({ report }: { report: ImportReport }) {
   );
 }
 
-export function ImportScreen({ onImported }: { onImported: () => void }) {
+export function ImportScreen({ onImported }: { onImported: (report: ImportReport) => void }) {
   const load = useCallback(
     () => Promise.all([getPendingImport(), searchExercises('', '', '')]),
     [],
@@ -158,7 +158,7 @@ export function ImportScreen({ onImported }: { onImported: () => void }) {
               library={library}
               onDone={(result) => {
                 setReport(result);
-                onImported();
+                onImported(result);
               }}
             />
           )}
