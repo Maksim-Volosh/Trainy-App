@@ -3925,3 +3925,16 @@ body:has(.tabbar)::after {
 .screen .demo-card p {
   padding-left: 0;
 }
+
+.untyped {
+  visibility: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

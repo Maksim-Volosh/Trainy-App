@@ -22,6 +22,7 @@ function respond(status: number, body: object = {}, onboarded = true) {
 
 beforeEach(() => {
   window.scrollTo = vi.fn();
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
 });
 
 afterEach(() => {
