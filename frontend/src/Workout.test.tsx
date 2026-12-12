@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { subscribe } from './notify';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
@@ -396,8 +397,13 @@ test('adds a set and takes it away again', async () => {
   await renderScreen();
   fireEvent.click(screen.getByText('+ Подход'));
   expect(rowTexts()).toHaveLength(2);
+  const seen: string[] = [];
+  const stop = subscribe((notice) => seen.push(notice));
   fireEvent.click(screen.getByLabelText('Убрать подход'));
   expect(rowTexts()).toHaveLength(1);
+  // The screen says so, as it does for every removal.
+  expect(seen).toEqual(['setRemoved']);
+  stop();
 });
 
 test('taking a planned set away keeps the numbers of the others', async () => {

@@ -1,6 +1,16 @@
 /** Short messages that something was saved or removed; shown by <Toasts /> wherever the user is. */
 
-export type Notice = 'saved' | 'deleted' | 'setDeleted' | 'exerciseRemoved';
+export type Notice =
+  | 'saved'
+  | 'deleted'
+  | 'setDeleted'
+  | 'setRemoved'
+  | 'exerciseRemoved'
+  | 'exerciseAdded'
+  | 'exerciseReplaced'
+  | 'exerciseRestored'
+  | 'exerciseStopped'
+  | 'programActivated';
 
 type Listener = (notice: Notice) => void;
 

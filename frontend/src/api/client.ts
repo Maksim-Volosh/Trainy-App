@@ -107,7 +107,7 @@ export const getProgress = (today: string, scope: Scope = 'stage') =>
   request<ProgressOverview>('GET', `/progress?today=${today}&scope=${scope}`);
 
 export const createExercise = (data: ExerciseRequest) =>
-  request<{ id: number }>('POST', '/exercises', data);
+  request<{ id: number }>('POST', '/exercises', data, 'saved');
 
 export const updateExercise = (id: number, data: ExerciseRequest) =>
   request<void>('PUT', `/exercises/${id}`, data, 'saved');
@@ -138,10 +138,11 @@ export const getProgram = (id: number) => request<Program>('GET', `/programs/${i
 
 export const saveProgram = (id: number | null, data: ProgramRequest) =>
   id === null
-    ? request<Program>('POST', '/programs', data)
+    ? request<Program>('POST', '/programs', data, 'saved')
     : request<Program>('PUT', `/programs/${id}`, data, 'saved');
 
-export const activateProgram = (id: number) => request<void>('POST', `/programs/${id}/activate`);
+export const activateProgram = (id: number) =>
+  request<void>('POST', `/programs/${id}/activate`, undefined, 'programActivated');
 
 export const deleteProgram = (id: number) =>
   request<void>('DELETE', `/programs/${id}`, undefined, 'deleted');
@@ -176,7 +177,12 @@ export const startWorkout = (
 ) => request<Workout>('POST', '/workouts', { today, day_id: dayId, break_reason: reason, minutes });
 
 export const restoreExercise = (id: number, exerciseId: number) =>
-  request<Workout>('POST', `/workouts/${id}/exercises/restore`, { exercise_id: exerciseId });
+  request<Workout>(
+    'POST',
+    `/workouts/${id}/exercises/restore`,
+    { exercise_id: exerciseId },
+    'exerciseRestored',
+  );
 
 export const getWorkout = (id: number) => request<Workout>('GET', `/workouts/${id}`);
 
@@ -190,7 +196,12 @@ export const deleteWorkout = (id: number) =>
   request<void>('DELETE', `/workouts/${id}`, undefined, 'deleted');
 
 export const addWorkoutExercise = (id: number, exerciseId: number) =>
-  request<Workout>('POST', `/workouts/${id}/exercises`, { exercise_id: exerciseId });
+  request<Workout>(
+    'POST',
+    `/workouts/${id}/exercises`,
+    { exercise_id: exerciseId },
+    'exerciseAdded',
+  );
 
 export const reorderWorkout = (id: number, ids: number[]) =>
   request<Workout>('PUT', `/workouts/${id}/order`, { ids });
@@ -212,10 +223,12 @@ export const replaceWorkoutExercise = (
   exerciseId: number,
   reason: ReplaceReason,
 ) =>
-  request<Workout>('POST', `/workouts/${id}/exercises/${itemId}/replace`, {
-    exercise_id: exerciseId,
-    reason,
-  });
+  request<Workout>(
+    'POST',
+    `/workouts/${id}/exercises/${itemId}/replace`,
+    { exercise_id: exerciseId, reason },
+    'exerciseReplaced',
+  );
 
 /** A bad connection must not lose a set: the same key makes repeating safe. */
 export async function addSet(id: number, itemId: number, data: NewSet, pauseMs = 1000) {
@@ -271,4 +284,9 @@ export const answerLimit = (id: number, answer: 'gone' | 'still', today: string)
   request<void>('POST', `/limits/${id}/answer`, { answer, today });
 
 export const stopExercise = (id: number, itemId: number) =>
-  request<Workout>('POST', `/workouts/${id}/exercises/${itemId}/stop`);
+  request<Workout>(
+    'POST',
+    `/workouts/${id}/exercises/${itemId}/stop`,
+    undefined,
+    'exerciseStopped',
+  );

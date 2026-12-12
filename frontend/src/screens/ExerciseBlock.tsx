@@ -15,6 +15,7 @@ import {
 import { Chips, Cup, Sheet } from '../components';
 import { formatClock, formatNumber, formatWeight, parseNumber, today } from '../format';
 import { options, t } from '../i18n';
+import { notify } from '../notify';
 import { confirm } from '../telegram';
 import { SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
 import { offeredWouldBe } from './conclusion';
@@ -580,6 +581,7 @@ export function ExerciseBlock(props: Props) {
   });
 
   const removeRow = (id: string) => {
+    notify('setRemoved');
     // The rows after it keep their own numbers; the plan is read by place, and they would
     // otherwise move up it, so that the last one seems to be the one taken away.
     const at = rows.findIndex((row) => row.id === id);
