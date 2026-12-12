@@ -2,9 +2,10 @@ import { useCallback } from 'react';
 
 import { getWorkout } from '../api/client';
 import { Cup, Skeleton } from '../components';
-import { formatSet, formatWeight } from '../format';
+import { formatWeight } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
+import { typeMark } from './SetRow';
 
 /** What the home screen shows once today's workout is finished: how it went. */
 export function DoneToday({ id }: { id: number }) {
@@ -59,14 +60,33 @@ export function DoneToday({ id }: { id: number }) {
           ))}
         </div>
       )}
-      <ul className="done-list">
+      <div className="done-list">
         {exercises.map((item) => (
-          <li key={item.id}>
-            <strong>{item.name}</strong>
-            <span className="hint">{item.sets.map(formatSet).join(', ')}</span>
-          </li>
+          <section key={item.id}>
+            <h3>{item.name}</h3>
+            <ul className="done-sets">
+              {item.sets.map((set, index) => {
+                // A maximum set has nothing left by its meaning; a warm-up is not asked about.
+                const left = set.type === 'failure' ? 0 : set.reps_in_reserve;
+                return (
+                  <li key={set.id}>
+                    <span className="set-type done">{typeMark(set.type, index + 1)}</span>
+                    <span>
+                      {formatWeight(set.weight)} × {set.reps}
+                      {left !== null && (
+                        <small>
+                          {t('workout.reserve')} {left === 4 ? '4+' : left}
+                        </small>
+                      )}
+                    </span>
+                    {set.record && <Cup color={set.record.color} />}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
       <p className="hint">{t('done.rest')}</p>
     </section>
   );

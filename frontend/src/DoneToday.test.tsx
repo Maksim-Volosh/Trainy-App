@@ -39,6 +39,15 @@ test('shows how the finished workout went', async () => {
             note: null,
             record: { color: 'gold', kinds: ['weight'], form_returned: false },
           },
+          {
+            id: 3,
+            type: 'failure',
+            weight: 40,
+            reps: 6,
+            reps_in_reserve: null,
+            note: null,
+            record: null,
+          },
         ],
       },
     ],
@@ -54,6 +63,9 @@ test('shows how the finished workout went', async () => {
   screen.getByRole('heading', { name: 'Грудь' });
   // The length, the exercises and the sets, each with its number.
   expect(screen.getByText('125').nextSibling?.textContent).toBe('Минут');
-  expect(screen.getByText('2').nextSibling?.textContent).toBe('Подходов');
+  expect(screen.getByText('Подходов').previousSibling?.textContent).toBe('3');
   screen.getByText('Рекорды');
+  // Every set is a row of its own: its number or letter, then what was done and what was left.
+  const rows = [...document.querySelectorAll('.done-sets li')].map((row) => row.textContent);
+  expect(rows).toEqual(['140 кг × 10', '242,5 кг × 8', 'М40 кг × 6ещё мог 0']);
 });

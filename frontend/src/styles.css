@@ -2205,55 +2205,46 @@ button.card {
   margin: 0;
 }
 
+/* The exercises line up with the texts of the screen, and every set is a row of its own. */
 .done-list {
   display: flex;
   flex-direction: column;
+  gap: var(--s5);
+  padding: 0 var(--inset);
+}
+
+.done-list h3 {
+  margin: 0 0 var(--s2);
+  font-size: 18px;
+}
+
+.done-sets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.done-list li {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s1);
-  padding: var(--s3) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.done-list li:last-child {
-  border-bottom: 0;
-}
-
-/* A short «saved» above the tab bar, on the screen the user comes back to. */
-.toast {
-  position: fixed;
-  z-index: 20;
-  bottom: calc(80px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom)));
-  left: 50%;
+.done-sets li {
   display: flex;
   align-items: center;
-  gap: var(--s2);
-  padding: var(--s3) var(--s5);
-  border: 1px solid var(--good);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--good);
+  gap: var(--s3);
+  font-size: 18px;
   font-weight: 600;
-  pointer-events: none;
-  transform: translateX(-50%);
-  animation: toast-in var(--slow) var(--ease);
 }
 
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, var(--s3));
-  }
+.done-sets li > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .toast {
-    animation: none;
-  }
+.done-sets small {
+  color: var(--hint);
+  font-size: 14px;
+  font-weight: 400;
 }
