@@ -216,16 +216,19 @@ def _judge(
     size = step.size
     points = _points(scored, size, config)
     done = (tuple(points), sessions)
-    old = _typical(run[-2 * size : -size], run[-size - 1].day)
+    old = points[-size - 1]
     level = points[-1].level
-    change = level / old.level - 1
-    if change <= -step.change:
+    # Growth has to beat the best typical result of the run before the latest group, not only
+    # the group right before it: one bad stretch there would make a return to form look like growth.
+    best = max(points[begin + size - 1 : len(points) - size], key=lambda p: (p.level, p.day))
+    if level <= old.level * (1 - step.change):
         peak = max(points[begin:], key=lambda p: (p.level, p.day.toordinal()))
         return Progress(Status.DECLINE, *done, since=peak.day, then=old, window=size)
-    if change >= step.change:
-        return Progress(Status.GROWING, *done, then=old, window=size)
-    if step.slow is not None and change >= step.slow:
-        return Progress(Status.SLOW, *done, then=old, window=size)
+    gain = level / best.level - 1
+    if gain >= step.change:
+        return Progress(Status.GROWING, *done, then=best, window=size)
+    if step.slow is not None and gain >= step.slow:
+        return Progress(Status.SLOW, *done, then=best, window=size)
     # Standing still since the first workout as high as today's in the first window that is.
     index = next(
         i
@@ -239,6 +242,6 @@ def _judge(
         Status.PLATEAU if (scored[-1].day - since).days >= days else Status.HOLDING,
         *done,
         since=since,
-        then=old,
+        then=best,
         window=size,
     )

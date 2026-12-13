@@ -47,14 +47,16 @@ export function TrendChart({
 
   // The two groups the verdict compares: the latest workouts and as many before them.
   const last = points.length - 1;
+  // The "before" group ends at the workout the verdict compares with.
+  const thenLast = then ? points.findIndex((p) => p.date === then.day) : -1;
   const groups =
-    window > 0 && then && now && points.length >= 2 * window
+    window > 0 && then && now && thenLast >= window - 1 && thenLast <= last - window
       ? [
-          { key: 'then', from: last - 2 * window + 1, level: then.level, label: t('trend.then') },
+          { key: 'then', from: thenLast - window + 1, level: then.level, label: t('trend.then') },
           { key: 'now', from: last - window + 1, level: now.level, label: t('trend.now') },
         ]
       : [];
-  const inGroup = (i: number) => groups.length > 0 && i > last - 2 * window;
+  const inGroup = (i: number) => groups.some((g) => i >= g.from && i < g.from + window);
 
   const selected = picked ?? points.length - 1;
   const point = points[selected];

@@ -69,6 +69,16 @@ def test_one_weak_day_does_not_erase_the_growth() -> None:
     assert progress.window == 6
 
 
+def test_a_return_to_form_after_a_bad_stretch_is_no_growth() -> None:
+    weights = ["84", "84", "80", "70", "76", "84", "82", "80", "86"]
+    history = weekly(*(sets((w, 10)) for w in weights))
+
+    progress = judge(history)
+
+    # The group right before looks low (78 against 83), but a month earlier it was 82.
+    assert (progress.status, progress.window) == (Status.HOLDING, 4)
+
+
 def test_a_decline_is_a_lower_typical_result() -> None:
     history = weekly(*(sets(("70" if i < 6 else "60", 8)) for i in range(12)))
 
@@ -114,7 +124,7 @@ def test_two_and_a_half_kilos_in_six_weeks_is_slow_growth() -> None:
 def test_the_window_grows_with_the_workouts_up_to_six(workouts: int, window: int) -> None:
     history = weekly(*[sets(("60", 8))] * workouts)
 
-    # 12 workouts a week apart take 77 days: they fit the 12 weeks.
+    # 12 workouts a week apart take 77 days: they fit the 16 weeks.
     assert judge(history).window == window
 
 
@@ -133,10 +143,10 @@ def test_workouts_too_far_apart_do_not_make_a_window() -> None:
 
     progress = judge(every_other_week)
 
-    # 4 against 4 would take 98 days: 3 against 3 fits.
-    assert progress.window == 3
+    # 5 against 5 would take 126 days, over the 16 weeks: 4 against 4 (98 days) fits.
+    assert progress.window == 4
     every_three_weeks = tuple(
-        Session(START + timedelta(weeks=3 * i), sets(("60", 8))) for i in range(7)
+        Session(START + timedelta(days=27 * i), sets(("60", 8))) for i in range(7)
     )
     assert judge(every_three_weeks).low_data == LowData.FEW
 

@@ -131,7 +131,7 @@ test('the chart shows the two groups that are compared', async () => {
     ...why,
     status: 'growing',
     trend: six,
-    then: { ...point, level: 80 },
+    then: { ...point, day: '2020-11-03', level: 80 },
     now: { ...point, level: 88 },
   });
 

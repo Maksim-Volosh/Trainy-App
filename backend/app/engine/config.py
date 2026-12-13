@@ -117,7 +117,7 @@ class EngineConfig:
         WindowStep(6, Decimal("0.055"), Decimal("0.025")),
     )
     # Both windows together must fit into this many days, else a smaller step is taken.
-    window_days: int = 84
+    window_days: int = 112
     # No status: not done for this long, or fewer workouts than the smallest step needs since
     # a pause of the exercise.
     status_stale_days: int = 42
