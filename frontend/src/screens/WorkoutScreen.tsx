@@ -91,6 +91,8 @@ interface Props {
   onOpenHistory: (id: number) => void;
   onFinished: (workoutId: number | null) => void;
   onDeleted: () => void;
+  /** Leave the workout (the view of a finished one, or a running one to come back to). */
+  onBack?: () => void;
 }
 
 /** A workout this short with this few sets is asked about on finishing. */
@@ -422,7 +424,17 @@ export function WorkoutScreen(props: Props) {
   return (
     <GymContext.Provider value={gym}>
       <header className="workout-head">
-        <div>
+        {props.onBack && (
+          <button
+            type="button"
+            className="icon"
+            aria-label={t('workout.back')}
+            onClick={props.onBack}
+          >
+            <Icon name="chevronLeft" />
+          </button>
+        )}
+        <div className="workout-title">
           <h1>{workout.day_name ?? t('workout.title')}</h1>
           <p className="hint">
             {active && workout.started_at ? (

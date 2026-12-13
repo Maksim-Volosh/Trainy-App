@@ -3949,3 +3949,13 @@ input.search {
   border-radius: var(--r3);
   box-shadow: var(--edge);
 }
+
+/* The day's name and the line about it do not sit tight. */
+.head > h1 + p {
+  margin-top: var(--s2);
+}
+
+.workout-head .workout-title {
+  flex: 1;
+  min-width: 0;
+}

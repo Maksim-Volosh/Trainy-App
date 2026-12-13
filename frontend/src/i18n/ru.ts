@@ -323,6 +323,7 @@ export const ru = {
   'weightType.assisted': 'Помощь тренажёра',
 
   'tab.today': 'Сегодня',
+  'workout.back': 'Назад',
   'tab.progress': 'Прогресс',
   'tab.programs': 'Программы',
   'tab.profile': 'Профиль',

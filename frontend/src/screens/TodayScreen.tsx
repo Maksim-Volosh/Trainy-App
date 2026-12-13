@@ -262,7 +262,8 @@ export function TodayScreen({
 
   return (
     <>
-      <p className="hint">{t('home.greeting', { name })}</p>
+      {/* No greeting on the page; screen readers still hear it. */}
+      <p className="sr-only">{t('home.greeting', { name })}</p>
       {/* One question at a time: the pause and the missed workout come first. */}
       {!active &&
         !(day && !resting && (data.missed || (day.ask_break_reason && !skipped))) &&
@@ -285,7 +286,7 @@ export function TodayScreen({
         <>
           {resting && day ? (
             <>
-              <div>
+              <div className="head">
                 <h1>{t('today.rest')}</h1>
                 {next && (
                   <p className="hint">
@@ -308,7 +309,7 @@ export function TodayScreen({
             </>
           ) : day ? (
             <>
-              <div>
+              <div className="head">
                 <h1>{day.name}</h1>
                 <p className="hint">
                   {[
