@@ -87,7 +87,12 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
           <p className="hint">{t('why.chartHint')}</p>
           {why.window > 0 && (
             <>
-              <p className="hint">{t('why.groupsHint', { count: `${why.window}` })}</p>
+              <p className="hint">
+                {t('why.groupsHint', {
+                  count: `${why.window}`,
+                  workouts: why.window < 5 ? 'тренировки' : 'тренировок',
+                })}
+              </p>
               <p className="hint">{t('why.medianHint')}</p>
             </>
           )}
