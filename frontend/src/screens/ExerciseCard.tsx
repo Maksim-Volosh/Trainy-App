@@ -125,7 +125,7 @@ function Standing({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
     <>
       <button
         type="button"
-        className={`status wide ${exercise.status}`}
+        className={`status ${exercise.status}`}
         aria-haspopup="dialog"
         onClick={() => setWhy(true)}
       >
