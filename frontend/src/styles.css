@@ -3979,11 +3979,8 @@ input.search {
   margin-top: var(--s2);
 }
 
-/* The status under the name of an exercise runs the width of the screen, like the button below it. */
+/* The status under the name of an exercise: the same thin pill, stretched to the right edge. */
 .status.wide {
   align-self: stretch;
-  justify-content: center;
-  min-height: 44px;
-  border-radius: var(--r2);
-  font-size: 15px;
+  box-shadow: none;
 }
