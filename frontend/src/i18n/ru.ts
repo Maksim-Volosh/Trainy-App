@@ -209,7 +209,7 @@ export const ru = {
   'coach.off_range_more': 'И уже пора прибавить: {weight}.',
   'coach.would_be': 'Без этого было бы {would_be}.',
 
-  'hint.title': 'В следующий раз',
+  'hint.title': 'Цель на данный момент',
   'hint.sets': 'подходов: {count}',
   'hint.leadIns': 'Подводящие: {sets}',
   'hint.next': 'Следующий вес: {weight}.',
