@@ -2743,8 +2743,10 @@ button.pager-list {
   background: none;
   box-shadow: none;
   color: var(--hint);
-  font-size: 13px;
+  /* The longest word ("Программы") has to stay inside the sliding thumb on a narrow phone. */
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   transition: color var(--fast) var(--ease);
 }
 
