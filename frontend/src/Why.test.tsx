@@ -16,6 +16,7 @@ const why = {
   low_data: null,
   workouts: 18,
   settled: 0,
+  window: 3,
   last_date: '2020-11-02',
   then: point,
   now: { ...point, day: '2020-11-02', level: 82 },
@@ -40,7 +41,7 @@ function show(body: object) {
 test('a decline says since when, both levels and what ends it', async () => {
   show(why);
 
-  expect(await screen.findByText(/на 10\s% ниже\./)).toBeTruthy();
+  expect(await screen.findByText(/на 10\s% меньше: обычный результат снизился/)).toBeTruthy();
   expect(screen.getByText('спад с 18 апреля 2020')).toBeTruthy();
   expect(screen.getByText(/2 ноября 2020: 70 кг × 8/)).toBeTruthy();
 });
@@ -93,7 +94,7 @@ test('after a pause it says why there is no verdict', async () => {
     then: null,
   });
 
-  expect(await screen.findByText(/вернулся после паузы/)).toBeTruthy();
+  expect(await screen.findByText(/вернулся к упражнению после паузы/)).toBeTruthy();
 });
 
 test('after a long pause it shows the stage, what was before it and the reasons', async () => {
@@ -117,6 +118,26 @@ test('after a long pause it shows the stage, what was before it and the reasons'
   expect(await screen.findByText(/До перерыва: 70 кг × 10, ещё не вернул/)).toBeTruthy();
   expect(screen.getByText(/Перерыв был с 16 июля 2020 по 3 сентября 2020/)).toBeTruthy();
   expect(screen.getByText(/на мышцу «Грудь»: 4,7/)).toBeTruthy();
+});
+
+test('the chart shows the two groups that are compared', async () => {
+  const six = [80, 82, 78, 88, 90, 86].map((e1rm, i) => ({
+    date: `2020-11-0${i + 1}`,
+    e1rm,
+    weight: 70,
+    reps: 8,
+  }));
+  show({
+    ...why,
+    status: 'growing',
+    trend: six,
+    then: { ...point, level: 80 },
+    now: { ...point, level: 88 },
+  });
+
+  expect(await screen.findByText('раньше 80')).toBeTruthy();
+  expect(screen.getByText('сейчас 88')).toBeTruthy();
+  expect(screen.getByText(/Обычный результат: было 80 кг, стало 88 кг/)).toBeTruthy();
 });
 
 test('says so when the results jump about', async () => {

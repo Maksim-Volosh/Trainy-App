@@ -18,6 +18,16 @@ class BreakStep:
 
 
 @dataclass(frozen=True)
+class WindowStep:
+    """Compare this many latest workouts with as many before them; a change of `change` or more
+    is growth (or decline), of `slow` or more is slow growth; None: too noisy to tell."""
+
+    size: int
+    change: Decimal
+    slow: Decimal | None
+
+
+@dataclass(frozen=True)
 class EngineConfig:
     sets: int = 3
     # The light start of a new exercise, in kg; negative is help from the machine.
@@ -93,44 +103,36 @@ class EngineConfig:
     # Records by estimated maximum (Epley) count only sets up to this many reps.
     estimate_max_reps: int = 12
     # The progress status. The strength of a set is Epley with the repetitions capped, sets
-    # shorter than the minimum are left out; the level is the best set of the workout that
-    # ranks this high among the last ones.
+    # shorter than the minimum are left out. The typical result (the median of the best sets)
+    # of the latest workouts is set against the same number of workouts before them; how many,
+    # and how large a change counts, is told by the steps: the more workouts, the surer. A
+    # change counts when it is about one and a half times the usual scatter of such a median
+    # (the best set of a workout differs by 4 to 10 % from one workout to the next).
     status_min_reps: int = 3
     status_reps_cap: int = 15
-    level_workouts: int = 4
-    level_rank: int = 2
-    # No status: not done for this long, too few workouts in all or lately, or not enough of
-    # them yet since a pause of the exercise.
+    window_steps: tuple[WindowStep, ...] = (
+        WindowStep(3, Decimal("0.08"), None),
+        WindowStep(4, Decimal("0.07"), Decimal("0.04")),
+        WindowStep(5, Decimal("0.06"), Decimal("0.03")),
+        WindowStep(6, Decimal("0.055"), Decimal("0.025")),
+    )
+    # Both windows together must fit into this many days, else a smaller step is taken.
+    window_days: int = 84
+    # No status: not done for this long, or fewer workouts than the smallest step needs since
+    # a pause of the exercise.
     status_stale_days: int = 42
-    status_min_workouts: int = 6
-    status_recent_workouts: int = 3
     status_pause_days: int = 28
-    back_workouts: int = 3
-    back_days: int = 21
-    # Decline: this share of the peak or less, and the peak at least this long ago.
-    decline_share: Decimal = Decimal("0.95")
-    decline_days: int = 56
-    # Growing: above the best level of this long ago and earlier by this share.
-    growth_days: int = 84
-    growth_share: Decimal = Decimal("0.05")
-    # Growing slowly: above the best of half a year ago, and not below the last months.
-    slow_days: int = 182
-    slow_share: Decimal = Decimal("0.04")
-    slow_floor: Decimal = Decimal("0.98")
-    # Standing still: since the level was first this close to today's; a plateau after this long.
+    # Standing still: since the typical result was first this close to today's; a plateau after
+    # this long (shorter within the current stage).
     stuck_share: Decimal = Decimal("0.97")
     plateau_days: int = 84
-    # Within the current stage (after the latest pause of all training) horizons are short:
-    # growth is measured over half of it, a decline and standing still show sooner.
-    stage_min_days: int = 42
-    # The first workouts after the pause, at most this many, are not a point to compare with
-    # when they are far below what the next ones show: the user was only getting back into it.
+    stage_plateau_days: int = 42
+    # The first workouts after the pause of all training, at most this many, are not a point
+    # to compare with when they are far below what the next ones show: the user was only
+    # getting back into it.
     settle_workouts: int = 2
     settle_share: Decimal = Decimal("0.85")
     settle_look: int = 3
-    stage_slow_share: Decimal = Decimal("0.02")
-    stage_decline_days: int = 42
-    stage_plateau_days: int = 42
     # A weight is the user's own when one workout had this many sets in the range with it. One
     # among the latest few workouts is taken up again, if no pause longer than the gap lies
     # between them and today; after a pause the lighter weight is secured first.

@@ -2049,6 +2049,8 @@ export interface components {
       workouts: number;
       /** Settled */
       settled: number;
+      /** Window */
+      window: number;
       /** Last Date */
       last_date: string | null;
       then: components['schemas']['LevelData'] | null;

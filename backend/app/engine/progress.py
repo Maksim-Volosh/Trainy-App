@@ -1,16 +1,18 @@
 """Where an exercise is going: growing, creeping, standing still or going down.
 
-The rules are about the level: the second strongest of the best sets of the last four
-workouts, so one good or bad day, lead-ins and heavy singles do not move it. All of the history
-is read.
+The rules compare the typical result (the median of the best sets) of the latest workouts with
+the same number of workouts before them, within the current run of the exercise (after its
+latest pause). The number grows with the history, from 3 against 3 up to 6 against 6, and the
+change that counts grows smaller with it: a few workouts are noisy, so only a big change is
+told about. One good or bad day, lead-ins and heavy singles do not move a median.
 """
 
 from dataclasses import dataclass, replace
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 
-from app.engine.config import EngineConfig
+from app.engine.config import EngineConfig, WindowStep
 from app.engine.types import Kind, Session, SetFact
 
 
@@ -31,9 +33,9 @@ class LowData(StrEnum):
 
 @dataclass(frozen=True)
 class Point:
-    """The level at one workout and the set that stands for it."""
+    """The typical result at one workout and the set that stands for it."""
 
-    day: date  # the workout the level is taken at
+    day: date  # the workout the level is taken at (the latest one of its window)
     level: Decimal
     set_day: date
     weight: Decimal
@@ -47,8 +49,8 @@ class Progress:
     sessions: tuple[Session, ...]  # the same workouts
     since: date | None = None  # when the peak was or the standing still began
     low_data: LowData | None = None
-    then: Point | None = None  # what today's level is compared with; None with too little data
-    needed: Decimal | None = None  # the level that would make the status better
+    then: Point | None = None  # the typical result before the latest; None with too little data
+    window: int = 0  # workouts in each of the two windows; 0 with too little data
     settled: int = 0  # workouts after the pause that were left out as getting back into it
 
     @property
@@ -78,29 +80,71 @@ def _by_day(history: tuple[Session, ...]) -> list[Session]:
     return [days[day] for day in sorted(days)]
 
 
-def _points(
-    history: tuple[Session, ...], body: Decimal, config: EngineConfig
-) -> tuple[list[Session], list[Point]]:
-    sessions: list[Session] = []
-    best: list[tuple[Decimal, date, SetFact]] = []
-    points: list[Point] = []
+def _median(values: list[Decimal]) -> Decimal:
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[middle]
+    return (ordered[middle - 1] + ordered[middle]) / 2
+
+
+@dataclass(frozen=True)
+class _Scored:
+    session: Session
+    fact: SetFact
+    score: Decimal
+
+    @property
+    def day(self) -> date:
+        return self.session.day
+
+
+def _scored(history: tuple[Session, ...], body: Decimal, config: EngineConfig) -> list[_Scored]:
+    found = []
     for session in _by_day(history):
         fact = best_set(session, body, config)
-        if fact is None:
+        if fact is not None:
+            score = strength(fact, body, config)
+            assert score is not None
+            found.append(_Scored(session, fact, score))
+    return found
+
+
+def _typical(window: list[_Scored], day: date) -> Point:
+    """The median of the window, shown by the set that is closest to it."""
+    level = _median([w.score for w in window])
+    near = min(window, key=lambda w: (abs(w.score - level), -w.day.toordinal()))
+    return Point(day, level, near.day, near.fact.weight, near.fact.reps)
+
+
+def _run_start(scored: list[_Scored], config: EngineConfig) -> int:
+    """The first workout after the latest pause of the exercise."""
+    for index in range(len(scored) - 1, 0, -1):
+        if (scored[index].day - scored[index - 1].day).days >= config.status_pause_days:
+            return index
+    return 0
+
+
+def _step(run: list[_Scored], config: EngineConfig) -> WindowStep | None:
+    """The largest step that has the workouts for it and fits the days."""
+    for step in reversed(config.window_steps):
+        if len(run) < 2 * step.size:
             continue
-        score = strength(fact, body, config)
-        assert score is not None
-        sessions.append(session)
-        best.append((score, session.day, fact))
-        window = sorted(best[-config.level_workouts :], key=lambda b: (b[0], b[1]), reverse=True)
-        level, set_day, shown = window[min(config.level_rank, len(window)) - 1]
-        points.append(Point(session.day, level, set_day, shown.weight, shown.reps))
-    return sessions, points
+        if (run[-1].day - run[-2 * step.size].day).days <= config.window_days:
+            return step
+    return None
 
 
-def _peak(points: list[Point], until: date) -> Point | None:
-    """The highest level up to that day, the earliest of equal ones."""
-    return max((p for p in points if p.day <= until), key=lambda p: p.level, default=None)
+def _points(scored: list[_Scored], size: int, config: EngineConfig) -> list[Point]:
+    """The typical result at every workout, over its last `size` ones of the same run."""
+    points: list[Point] = []
+    first = 0
+    for index, item in enumerate(scored):
+        if index and (item.day - scored[index - 1].day).days >= config.status_pause_days:
+            first = index
+        window = scored[max(first, index - size + 1) : index + 1]
+        points.append(_typical(window, item.day))
+    return points
 
 
 def _settling_in(history: tuple[Session, ...], body: Decimal, config: EngineConfig) -> int:
@@ -150,57 +194,51 @@ def _judge(
     *,
     stage: bool,
 ) -> Progress:
-    sessions, points = _points(history, body, config)
-    done = (tuple(points), tuple(sessions))
+    scored = _scored(history, body, config)
+    sessions = tuple(item.session for item in scored)
+    smallest = config.window_steps[0].size
+    points = _points(scored, smallest, config)
+    done = (tuple(points), sessions)
 
     def low(reason: LowData) -> Progress:
         return Progress(Status.LOW_DATA, *done, low_data=reason)
 
-    if not points:
+    if not scored:
         return low(LowData.FEW)
-    last = points[-1].day
-    if (today - last).days > config.status_stale_days:
+    if (today - scored[-1].day).days > config.status_stale_days:
         return low(LowData.AWAY)
-    recent = sum(p.day > last - timedelta(days=config.growth_days) for p in points)
-    span = (last - points[0].day).days
-    horizon = min(config.growth_days, span // 2) if stage else config.growth_days
-    decline_days = config.stage_decline_days if stage else config.decline_days
-    plateau_days = config.stage_plateau_days if stage else config.plateau_days
-    old = _peak(points, last - timedelta(days=horizon))
-    if len(points) < config.status_min_workouts or recent < config.status_recent_workouts:
-        return low(LowData.FEW)
-    if old is None or (stage and span < config.stage_min_days):
-        return low(LowData.FEW)
-    for index in range(len(points) - 1, 0, -1):
-        back = points[index].day
-        if (back - points[index - 1].day).days >= config.status_pause_days:
-            after = len(points) - index
-            if after < config.back_workouts or (last - back).days < config.back_days:
-                return low(LowData.RETURNING)
-            break
+    begin = _run_start(scored, config)
+    run = scored[begin:]
+    step = _step(run, config)
+    if step is None:
+        return low(LowData.RETURNING if begin and len(run) < 2 * smallest else LowData.FEW)
 
+    size = step.size
+    points = _points(scored, size, config)
+    done = (tuple(points), sessions)
+    old = _typical(run[-2 * size : -size], run[-size - 1].day)
     level = points[-1].level
-    peak = _peak(points, last)
-    assert peak is not None
-    if level <= peak.level * config.decline_share and (last - peak.day).days >= decline_days:
-        floor = peak.level * config.decline_share
-        return Progress(Status.DECLINE, *done, since=peak.day, then=peak, needed=floor)
-    growth = old.level * (1 + config.growth_share)
-    if level >= growth:
-        return Progress(Status.GROWING, *done, then=old)
-    older = _peak(points, last - timedelta(days=config.slow_days))
-    slow = None
-    if older is not None:
-        slow = max(older.level * (1 + config.slow_share), old.level * config.slow_floor)
-    elif stage:
-        older, slow = old, old.level * (1 + config.stage_slow_share)
-    if older is not None and slow is not None and level >= slow:
-        return Progress(Status.SLOW, *done, then=older, needed=growth)
-    start = next(p for p in points if p.level >= level * config.stuck_share)
+    change = level / old.level - 1
+    if change <= -step.change:
+        peak = max(points[begin:], key=lambda p: (p.level, p.day.toordinal()))
+        return Progress(Status.DECLINE, *done, since=peak.day, then=old, window=size)
+    if change >= step.change:
+        return Progress(Status.GROWING, *done, then=old, window=size)
+    if step.slow is not None and change >= step.slow:
+        return Progress(Status.SLOW, *done, then=old, window=size)
+    # Standing still since the first workout as high as today's in the first window that is.
+    index = next(
+        i
+        for i in range(begin + size - 1, len(points))
+        if points[i].level >= level * config.stuck_share
+    )
+    window = scored[max(begin, index - size + 1) : index + 1]
+    since = next(w.day for w in window if w.score >= level * config.stuck_share)
+    days = config.stage_plateau_days if stage else config.plateau_days
     return Progress(
-        Status.PLATEAU if (last - start.day).days >= plateau_days else Status.HOLDING,
+        Status.PLATEAU if (scored[-1].day - since).days >= days else Status.HOLDING,
         *done,
-        since=start.day,
-        then=start,
-        needed=growth if slow is None else min(slow, growth),
+        since=since,
+        then=old,
+        window=size,
     )

@@ -44,7 +44,9 @@ def test_only_the_stage_is_judged() -> None:
 
     assert (stage.status, stage.since) == (Status.PLATEAU, D("2026-09-01"))
     assert len(stage.points) == 14
-    assert whole.status == Status.DECLINE
+    # A pause of the exercise ends the run that is judged: the old workouts do not count.
+    assert (whole.status, whole.since) == (Status.PLATEAU, D("2026-09-01"))
+    assert len(whole.points) == len(history)
 
 
 def test_too_short_a_stage_says_how_often_it_was_done() -> None:

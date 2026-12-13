@@ -34,6 +34,7 @@ class WhyResponse(BaseModel):
     low_data: LowData | None
     workouts: int
     settled: int  # the first workouts after the pause, left out of the comparison
+    window: int  # workouts in each of the two compared groups; 0 with too little data
     last_date: date | None
     then: LevelData | None
     now: LevelData | None
@@ -69,6 +70,7 @@ def map_explanation_to_response(found: ProgressExplanation) -> WhyResponse:
         low_data=progress.low_data,
         workouts=len(progress.sessions),
         settled=progress.settled,
+        window=progress.window,
         last_date=found.last_day,
         then=_map_point(progress.then),
         now=_map_point(progress.now),

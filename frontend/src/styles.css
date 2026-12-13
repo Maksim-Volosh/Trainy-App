@@ -1864,6 +1864,34 @@ button.choice.primary {
   stroke-dasharray: 3 3;
 }
 
+.trend .band rect {
+  fill: var(--line);
+  opacity: 0.45;
+}
+
+.trend .band.now rect {
+  fill: var(--accent-soft);
+  opacity: 1;
+}
+
+.trend .band line {
+  stroke: var(--hint);
+  stroke-width: 2;
+}
+
+.trend .band.now line {
+  stroke: var(--accent);
+}
+
+.trend .band.now text {
+  fill: var(--accent);
+  font-weight: 600;
+}
+
+.trend circle.dim {
+  opacity: 0.35;
+}
+
 .trend-point {
   margin-top: var(--s3);
   font-weight: 600;

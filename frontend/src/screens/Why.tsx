@@ -21,16 +21,15 @@ function verdict(why: Why): string {
     return t(`why.${low_data ?? 'few'}`, { date: formatDate(last_date) });
   }
   if (!then || !now) return '';
-  const percent = formatNumber(Math.abs(Math.round((now.level / then.level - 1) * 100)));
+  const change = Math.round((now.level / then.level - 1) * 100);
   const values = {
-    percent,
+    count: `${why.window}`,
+    percent: formatNumber(Math.abs(change)),
     date: formatDate(since ?? then.day),
     then: formatWeight(then.level),
     now: formatWeight(now.level),
   };
-  if (stage_start && (status === 'growing' || status === 'slow')) return t('why.upStage', values);
-  if (stage_start && status === 'decline') return t('why.declineStage', values);
-  return t(`why.${status}`, values);
+  return `${t('why.compare', values)} ${t(`why.${status}`, values)}`;
 }
 
 /** The one advice: the same weight and repetitions as in the workout, and what to change. */
@@ -63,7 +62,15 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
           {t('why.break', { since: formatDate(stage_paused_on), date: formatDate(stage_start) })}
         </p>
       )}
-      {why.trend.length > 0 && <TrendChart points={why.trend} status={why.status} />}
+      {why.trend.length > 0 && (
+        <TrendChart
+          points={why.trend}
+          status={why.status}
+          window={why.window}
+          then={why.then}
+          now={why.now}
+        />
+      )}
       {why.prior && (
         <p>
           {priorText(why.prior)} <small className="meta line">{formatDate(why.prior.day)}</small>
@@ -74,7 +81,7 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
       {why.trend.length > 0 && (
         <details className="card">
           <summary>{t('why.how')}</summary>
-          <p className="hint">{t('why.levelHint')}</p>
+          <p className="hint">{t('why.levelHint', { count: `${why.window || 3}` })}</p>
         </details>
       )}
     </>

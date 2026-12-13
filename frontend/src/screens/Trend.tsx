@@ -8,7 +8,7 @@ const WIDTH = 320;
 const HEIGHT = 130;
 const LEFT = 36;
 const RIGHT = 8;
-const TOP = 10;
+const TOP = 24;
 const BOTTOM = 24;
 // A change below this share of the result is not drawn as a cliff.
 const FLAT_SPAN = 0.1;
@@ -16,7 +16,20 @@ const FLAT_SPAN = 0.1;
 const SCATTER = 0.08;
 
 /** The best set of every workout: numbers on the side, dates below, any day on tap. */
-export function TrendChart({ points, status }: { points: Why['trend']; status: Why['status'] }) {
+export function TrendChart({
+  points,
+  status,
+  window = 0,
+  then = null,
+  now = null,
+}: {
+  points: Why['trend'];
+  status: Why['status'];
+  /** Workouts in each compared group; the two groups are drawn as bands. */
+  window?: number;
+  then?: Why['then'];
+  now?: Why['now'];
+}) {
   const [picked, setPicked] = useState<number>();
   const days = points.map((p) => Date.parse(p.date));
   const values = points.map((p) => p.e1rm);
@@ -29,12 +42,22 @@ export function TrendChart({ points, status }: { points: Why['trend']; status: W
   const y = (value: number) => TOP + (0.5 - (value - mid) / span) * (HEIGHT - TOP - BOTTOM);
 
   // Jumping about explains "no increase" better than a flat line does.
-  const unclear = status === 'holding' || status === 'plateau' || status === 'slow';
+  const unclear = status === 'holding' || status === 'plateau';
   const scattered = unclear && (high - low) / high >= SCATTER;
+
+  // The two groups the verdict compares: the latest workouts and as many before them.
+  const last = points.length - 1;
+  const groups =
+    window > 0 && then && now && points.length >= 2 * window
+      ? [
+          { key: 'then', from: last - 2 * window + 1, level: then.level, label: t('trend.then') },
+          { key: 'now', from: last - window + 1, level: now.level, label: t('trend.now') },
+        ]
+      : [];
+  const inGroup = (i: number) => groups.length > 0 && i > last - 2 * window;
 
   const selected = picked ?? points.length - 1;
   const point = points[selected];
-  const last = points.length - 1;
 
   const pick = (event: MouseEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -61,10 +84,30 @@ export function TrendChart({ points, status }: { points: Why['trend']; status: W
             </text>
           </g>
         ))}
+        {groups.map((group) => {
+          const to = group.key === 'then' ? group.from + window - 1 : last;
+          const left = (x(group.from) + (group.from > 0 ? x(group.from - 1) : x(group.from))) / 2;
+          const right = (x(to) + (to < last ? x(to + 1) : x(to))) / 2;
+          return (
+            <g key={group.key} className={`band ${group.key}`}>
+              <rect x={left} y={TOP - 4} width={right - left} height={HEIGHT - BOTTOM - TOP + 4} />
+              <line x1={left} x2={right} y1={y(group.level)} y2={y(group.level)} />
+              <text x={left + 4} y={TOP - 10}>
+                {group.label} {formatNumber(Math.round(group.level))}
+              </text>
+            </g>
+          );
+        })}
         <line className="pick" x1={x(selected)} x2={x(selected)} y1={TOP} y2={HEIGHT - BOTTOM} />
         <polyline points={points.map((p, i) => `${x(i)},${y(p.e1rm)}`).join(' ')} />
         {points.map((p, i) => (
-          <circle key={p.date} cx={x(i)} cy={y(p.e1rm)} r={i === selected ? 5 : 2.5} />
+          <circle
+            key={p.date}
+            className={groups.length > 0 && !inGroup(i) ? 'dim' : undefined}
+            cx={x(i)}
+            cy={y(p.e1rm)}
+            r={i === selected ? 5 : 2.5}
+          />
         ))}
         <text x={LEFT} y={HEIGHT - 6}>
           {formatDate(points[0].date)}

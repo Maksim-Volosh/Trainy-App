@@ -101,7 +101,7 @@ async def test_a_stuck_exercise_says_since_when(
 
     [row] = (await overview(client, auth))["exercises"]
     assert row["status"] == "plateau"
-    assert row["since"] == (TODAY - timedelta(weeks=12)).isoformat()
+    assert row["since"] == (TODAY - timedelta(weeks=13)).isoformat()
     assert row["before"]["weight"] == 40
     assert row["after"]["weight"] == 40
 
@@ -118,7 +118,7 @@ async def test_the_verdict_explains_itself(
 
     found = (await client.get(url, params=params, headers=auth)).json()
     assert (found["status"], found["workouts"], found["change"]) == ("plateau", 14, "replace")
-    assert found["then"]["day"] == (TODAY - timedelta(weeks=13, days=1)).isoformat()
+    assert found["then"]["day"] == (TODAY - timedelta(weeks=6, days=1)).isoformat()
     assert (found["then"]["level"], found["now"]["level"]) == (76, 76)
 
     # A long pause: nothing is claimed, and nothing is advised.

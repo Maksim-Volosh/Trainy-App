@@ -1,4 +1,4 @@
-"""The honest status: training_report.md, section 5. Histories repeat the owner's records."""
+"""The honest status: the typical result of the latest workouts against the ones before them."""
 
 from datetime import date, timedelta
 from decimal import Decimal
@@ -27,37 +27,6 @@ def weekly(*workouts: tuple[SetFact, ...], start: date = START) -> tuple[Session
 
 def judge(history: tuple[Session, ...], today: date | None = None) -> Progress:
     return judge_progress(history, today or history[-1].day + timedelta(1), CONFIG)
-
-
-BENCH = (
-    on("2025-12-06", ("60", 8)),
-    on("2025-12-20", ("60", 9)),
-    on("2026-01-10", ("65", 8)),
-    on("2026-01-31", ("65", 9)),
-    on("2026-02-28", ("70", 8)),
-    on("2026-03-31", ("70", 8)),
-    on("2026-04-06", ("70", 9)),
-    on("2026-04-18", ("70", 10)),
-    on("2026-04-25", ("70", 8)),
-    on("2026-05-16", ("70", 8)),
-    on("2026-09-01", ("60", 10)),
-    on("2026-09-12", ("70", 7)),
-    on("2026-09-19", ("70", 6)),
-    on("2026-10-05", ("60", 10)),
-    on("2026-10-30", ("60", 8)),
-    on("2026-11-14", ("65", 8)),
-    on("2026-11-20", ("65", 7)),
-    # A heavier set than the days before: the old rules called this growth.
-    on("2026-11-23", ("70", 7), ("60", 9)),
-)
-
-
-def test_the_bench_is_down_since_spring() -> None:
-    progress = judge(BENCH, date(2026, 12, 11))
-
-    assert (progress.status, progress.since) == (Status.DECLINE, date(2026, 4, 18))
-    assert progress.then is not None and progress.now is not None
-    assert progress.then.level > progress.now.level
 
 
 def test_the_rope_pushdown_stands_still_for_a_year() -> None:
@@ -90,25 +59,29 @@ def test_one_good_day_is_no_growth() -> None:
     assert judge(history).status == Status.PLATEAU
 
 
-def test_one_weak_day_does_not_erase_the_growth_of_the_lateral_raise() -> None:
-    history = (
-        *weekly(*[sets(("7.5", 12))] * 17, start=date(2026, 1, 8)),
-        on("2026-05-07", ("7.5", 12), ("6.25", 18)),
-        on("2026-05-14", ("6.25", 18)),
-        on("2026-09-18", ("7.5", 8)),
-        on("2026-09-25", ("7.5", 10)),
-        on("2026-10-09", ("8.75", 10)),
-        on("2026-10-23", ("7.5", 10)),
-        on("2026-11-06", ("7.5", 9)),
-        on("2026-11-20", ("7.5", 14), ("7.5", 14)),
-        on("2026-11-27", ("7.5", 14), ("7.5", 15)),
-        on("2026-12-09", ("7.5", 11), ("7.5", 8)),
-    )
+def test_one_weak_day_does_not_erase_the_growth() -> None:
+    weights = ["60"] * 6 + ["65", "65", "40", "65", "65", "65"]
+    history = weekly(*(sets((w, 10)) for w in weights))
 
-    assert judge(history, date(2026, 12, 11)).status in (Status.SLOW, Status.GROWING)
+    progress = judge(history)
+
+    assert progress.status == Status.GROWING
+    assert progress.window == 6
 
 
-def test_back_after_eighty_days_is_neither_growth_nor_decline() -> None:
+def test_a_decline_is_a_lower_typical_result() -> None:
+    history = weekly(*(sets(("70" if i < 6 else "60", 8)) for i in range(12)))
+
+    progress = judge(history)
+
+    assert progress.status == Status.DECLINE
+    # The typical result was last at the top while the heavy workouts were still in the window.
+    assert progress.since == START + timedelta(weeks=7)
+    assert progress.then is not None and progress.now is not None
+    assert progress.then.level > progress.now.level
+
+
+def test_back_after_a_pause_is_judged_by_the_workouts_after_it() -> None:
     before = weekly(*[sets(("70", 8))] * 14)
     back = before[-1].day + timedelta(80)
     weaker = (Session(back, sets(("60", 8))), Session(back + timedelta(3), sets(("60", 9))))
@@ -117,7 +90,7 @@ def test_back_after_eighty_days_is_neither_growth_nor_decline() -> None:
 
     assert (progress.status, progress.low_data) == (Status.LOW_DATA, LowData.RETURNING)
     still = weekly(*[sets(("62.5", 8))] * 9, start=back + timedelta(6))
-    assert judge((*before, *weaker, *still)).status == Status.DECLINE
+    assert judge((*before, *weaker, *still)).status != Status.DECLINE
 
 
 def test_a_rep_every_other_week_is_growth() -> None:
@@ -126,26 +99,66 @@ def test_a_rep_every_other_week_is_growth() -> None:
     assert judge(history).status == Status.GROWING
 
 
-def test_two_and_a_half_kilos_in_half_a_year_is_slow_growth() -> None:
-    history = weekly(*(sets(("60" if i < 20 else "62.5", 10)) for i in range(30)))
+def test_two_and_a_half_kilos_in_six_weeks_is_slow_growth() -> None:
+    history = weekly(*(sets(("60" if i < 6 else "62.5", 10)) for i in range(12)))
 
-    assert judge(history).status == Status.SLOW
+    progress = judge(history)
+
+    assert (progress.status, progress.window) == (Status.SLOW, 6)
+
+
+@pytest.mark.parametrize(
+    ("workouts", "window"),
+    [(6, 3), (7, 3), (8, 4), (9, 4), (10, 5), (11, 5), (12, 6), (13, 6), (30, 6)],
+)
+def test_the_window_grows_with_the_workouts_up_to_six(workouts: int, window: int) -> None:
+    history = weekly(*[sets(("60", 8))] * workouts)
+
+    # 12 workouts a week apart take 77 days: they fit the 12 weeks.
+    assert judge(history).window == window
+
+
+def test_a_few_workouts_tell_only_a_big_change() -> None:
+    small = weekly(*[sets(("60", 10))] * 3, *[sets(("62.5", 10))] * 3)
+    big = weekly(*[sets(("60", 10))] * 3, *[sets(("67.5", 10))] * 3)
+
+    assert judge(small).status == Status.HOLDING
+    assert judge(big).status == Status.GROWING
+
+
+def test_workouts_too_far_apart_do_not_make_a_window() -> None:
+    every_other_week = tuple(
+        Session(START + timedelta(weeks=2 * i), sets(("60", 8))) for i in range(12)
+    )
+
+    progress = judge(every_other_week)
+
+    # 4 against 4 would take 98 days: 3 against 3 fits.
+    assert progress.window == 3
+    every_three_weeks = tuple(
+        Session(START + timedelta(weeks=3 * i), sets(("60", 8))) for i in range(7)
+    )
+    assert judge(every_three_weeks).low_data == LowData.FEW
+
+
+def test_a_pause_of_the_exercise_starts_the_count_again() -> None:
+    before = weekly(*[sets(("60", 8))] * 12)
+    after = weekly(*[sets(("70", 8))] * 6, start=before[-1].day + timedelta(40))
+
+    progress = judge((*before, *after))
+
+    assert (progress.status, progress.window) == (Status.HOLDING, 3)
 
 
 def test_holding_turns_into_a_plateau_after_twelve_weeks() -> None:
-    history = weekly(*[sets(("60", 8))] * 14)
-
-    assert judge(history).status == Status.PLATEAU
-    # A small step up a while ago: not enough to be growth, too fresh to be a plateau.
-    step = weekly(*[sets(("70", 8))] * 11, *[sets(("72.5", 8))] * 3)
-    assert judge(step).status == Status.HOLDING
+    assert judge(weekly(*[sets(("60", 8))] * 14)).status == Status.PLATEAU
+    assert judge(weekly(*[sets(("60", 8))] * 8)).status == Status.HOLDING
 
 
 @pytest.mark.parametrize(
     ("history", "later", "reason"),
     [
         (weekly(*[sets(("40", 10))] * 5), 1, LowData.FEW),
-        (weekly(*[sets(("40", 10))] * 8), 1, LowData.FEW),  # less than twelve weeks
         (weekly(*[sets(("40", 10))] * 14), 43, LowData.AWAY),
     ],
 )
