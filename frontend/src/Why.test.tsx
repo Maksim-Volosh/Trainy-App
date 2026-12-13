@@ -43,7 +43,7 @@ function show(body: object) {
 test('a decline says since when, both levels and what ends it', async () => {
   show(why);
 
-  expect(await screen.findByText(/на 10\s% меньше: обычный результат снизился/)).toBeTruthy();
+  expect(await screen.findByText(/Разница −10\s% — обычный результат снизился/)).toBeTruthy();
   expect(screen.getByText('спад с 18 апреля 2020')).toBeTruthy();
   expect(screen.getByText(/2 ноября 2020: 70 кг × 8/)).toBeTruthy();
 });
@@ -139,8 +139,8 @@ test('the chart shows the two groups that are compared', async () => {
 
   expect(await screen.findByText('раньше 80')).toBeTruthy();
   expect(screen.getByText('сейчас 88')).toBeTruthy();
-  expect(screen.getByText(/Обычный результат: было 80 кг, стало 88 кг/)).toBeTruthy();
-  expect(screen.getByText(/растёт от \+8\s%, спад от −8\s%/)).toBeTruthy();
+  expect(screen.getByText(/раньше 80 кг, сейчас 88 кг/)).toBeTruthy();
+  expect(screen.getByText(/от \+8\s% — растёт, от −8\s% — спад/)).toBeTruthy();
 });
 
 test('says so when the results jump about', async () => {
@@ -152,7 +152,7 @@ test('says so when the results jump about', async () => {
   }));
   show({ ...why, status: 'plateau', trend: spread });
 
-  expect(await screen.findByText(/Результаты скачут от 60 до 67 кг/)).toBeTruthy();
+  expect(await screen.findByText(/Результаты скачут, старайся делать ровные подходы/)).toBeTruthy();
 });
 
 test('a steady chart does not claim that the results jump about', async () => {

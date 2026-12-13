@@ -9,7 +9,7 @@ import { useLoad } from '../useLoad';
 import { PlateauOptions } from './Plateau';
 import { priorText, Reasons } from './Stage';
 import { SuggestionBlock } from './SuggestionBlock';
-import { TrendChart } from './Trend';
+import { isScattered, TrendChart } from './Trend';
 
 function verdict(why: Why): string {
   const { status, low_data, then, now, since, last_date, stage_start, workouts } = why;
@@ -24,7 +24,7 @@ function verdict(why: Why): string {
   const change = Math.round((now.level / then.level - 1) * 100);
   const values = {
     count: `${why.window}`,
-    percent: formatNumber(Math.abs(change)),
+    percent: `${change > 0 ? '+' : change < 0 ? '−' : ''}${formatNumber(Math.abs(change))}`,
     date: formatDate(since ?? then.day),
     then: formatWeight(then.level),
     now: formatWeight(now.level),
@@ -42,10 +42,18 @@ function Todo(props: Props & { change: Why['change'] }) {
     <>
       <h3 className="label">{t('why.todo')}</h3>
       <SuggestionBlock suggestion={data.suggestion} history={data.history.slice(0, 3)} />
-      {change && <p>{t(`change.${change}`)}</p>}
       {change && change !== 'regular' && <PlateauOptions {...props} change={change} />}
     </>
   );
+}
+
+/** What follows from the numbers, said like a coach: what to change and what to watch. */
+function Conclusion({ why }: { why: Why }) {
+  const parts = [
+    why.change ? t(`change.${why.change}`) : null,
+    why.trend.length > 0 && isScattered(why.trend, why.status) ? t('trend.scatter') : null,
+  ].filter((part) => part !== null);
+  return parts.length > 0 ? <p>{parts.join(' ')}</p> : null;
 }
 
 function Explanation({ why, ...props }: Props & { why: Why }) {
@@ -56,6 +64,7 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
         <span className={`status ${status}`}>{formatStatus(status, why.since)}</span>
       </p>
       <p>{verdict(why)}</p>
+      <Conclusion why={why} />
       {/* Where the break is one of the reasons it is told there, with the same dates. */}
       {stage_start && stage_paused_on && !why.reasons.some((r) => r.code === 'break') && (
         <p className="hint">
@@ -63,13 +72,7 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
         </p>
       )}
       {why.trend.length > 0 && (
-        <TrendChart
-          points={why.trend}
-          status={why.status}
-          window={why.window}
-          then={why.then}
-          now={why.now}
-        />
+        <TrendChart points={why.trend} window={why.window} then={why.then} now={why.now} />
       )}
       {why.prior && (
         <p>
@@ -81,7 +84,13 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
       {why.trend.length > 0 && (
         <details className="card">
           <summary>{t('why.how')}</summary>
-          <p className="hint">{t('why.levelHint', { count: `${why.window || 3}` })}</p>
+          <p className="hint">{t('why.chartHint')}</p>
+          {why.window > 0 && (
+            <>
+              <p className="hint">{t('why.groupsHint', { count: `${why.window}` })}</p>
+              <p className="hint">{t('why.medianHint')}</p>
+            </>
+          )}
           {why.window > 0 && why.grow_percent !== null && (
             <p className="hint">
               {why.slow_percent === null

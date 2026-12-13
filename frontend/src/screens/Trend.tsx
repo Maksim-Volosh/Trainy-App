@@ -15,16 +15,22 @@ const FLAT_SPAN = 0.1;
 // The best sets this far apart (share of the highest) are called scattered.
 const SCATTER = 0.08;
 
+/** Jumping about explains "no increase" better than a flat line does. */
+export function isScattered(points: Why['trend'], status: Why['status']): boolean {
+  if (status !== 'holding' && status !== 'plateau') return false;
+  const values = points.map((p) => p.e1rm);
+  const high = Math.max(...values);
+  return points.length > 0 && (high - Math.min(...values)) / high >= SCATTER;
+}
+
 /** The best set of every workout: numbers on the side, dates below, any day on tap. */
 export function TrendChart({
   points,
-  status,
   window = 0,
   then = null,
   now = null,
 }: {
   points: Why['trend'];
-  status: Why['status'];
   /** Workouts in each compared group; the two groups are drawn as bands. */
   window?: number;
   then?: Why['then'];
@@ -40,10 +46,6 @@ export function TrendChart({
   const x = (i: number) =>
     LEFT + ((days[i] - days[0]) / (days[days.length - 1] - days[0] || 1)) * (WIDTH - LEFT - RIGHT);
   const y = (value: number) => TOP + (0.5 - (value - mid) / span) * (HEIGHT - TOP - BOTTOM);
-
-  // Jumping about explains "no increase" better than a flat line does.
-  const unclear = status === 'holding' || status === 'plateau';
-  const scattered = unclear && (high - low) / high >= SCATTER;
 
   // The two groups the verdict compares: the latest workouts and as many before them.
   const last = points.length - 1;
@@ -125,14 +127,6 @@ export function TrendChart({
         })}
         <small className="meta line">{t('trend.level', { level: formatWeight(point.e1rm) })}</small>
       </p>
-      {scattered && (
-        <p>
-          {t('trend.scatter', {
-            low: formatNumber(Math.round(low)),
-            high: formatNumber(Math.round(high)),
-          })}
-        </p>
-      )}
     </div>
   );
 }
