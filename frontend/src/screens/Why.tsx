@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 
 import { getExercise, getWhy, type Why } from '../api/client';
 import { LoadError, Sheet, Skeleton } from '../components';
-import { formatDate, formatNumber, formatStatus, formatWeight, today } from '../format';
+import { formatDate, formatNumber, formatWeight, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { PlateauOptions } from './Plateau';
@@ -57,12 +57,9 @@ function Conclusion({ why }: { why: Why }) {
 }
 
 function Explanation({ why, ...props }: Props & { why: Why }) {
-  const { status, stage_start, stage_paused_on } = why;
+  const { stage_start, stage_paused_on } = why;
   return (
     <>
-      <p>
-        <span className={`status ${status}`}>{formatStatus(status, why.since)}</span>
-      </p>
       <p>{verdict(why)}</p>
       <Conclusion why={why} />
       {/* Where the break is one of the reasons it is told there, with the same dates. */}
