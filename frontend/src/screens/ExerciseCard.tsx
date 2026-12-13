@@ -118,8 +118,28 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
   );
 }
 
-function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () => void }) {
+/** Where the exercise stands, right under its name; the chip opens the reasons. */
+function Standing({ exercise, onChanged }: { exercise: Exercise; onChanged: () => void }) {
   const [why, setWhy] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className={`status ${exercise.status}`}
+        aria-haspopup="dialog"
+        onClick={() => setWhy(true)}
+      >
+        {formatStatus(exercise.status, exercise.status_since)} · {t('why.open')}
+        <Icon name="chevronRight" />
+      </button>
+      {why && (
+        <WhySheet exerciseId={exercise.id} onClose={() => setWhy(false)} onChanged={onChanged} />
+      )}
+    </>
+  );
+}
+
+function Progress({ exercise }: { exercise: Exercise }) {
   const { working_weight: working, best_weight: best, best_estimate: estimate } = exercise;
   return (
     <section className="card">
@@ -149,21 +169,6 @@ function Progress({ exercise, onChanged }: { exercise: Exercise; onChanged: () =
             </small>
           </span>
         </p>
-      )}
-      <p>
-        {t('card.status')}:{' '}
-        <button
-          type="button"
-          className={`status ${exercise.status}`}
-          aria-haspopup="dialog"
-          onClick={() => setWhy(true)}
-        >
-          {formatStatus(exercise.status, exercise.status_since)} · {t('why.open')}
-          <Icon name="chevronRight" />
-        </button>
-      </p>
-      {why && (
-        <WhySheet exerciseId={exercise.id} onClose={() => setWhy(false)} onChanged={onChanged} />
       )}
     </section>
   );
@@ -238,6 +243,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
           .filter(Boolean)
           .join(' · ')}
       </p>
+      {exercise.history.length > 0 && <Standing exercise={exercise} onChanged={reload} />}
       {exercise.history.length > 0 && (
         <button type="button" className="secondary" onClick={onHistory}>
           {t('card.allHistory', { count: `${exercise.history.length}` })}
@@ -272,7 +278,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
         {exercise.name_en && <p className="hint">{exercise.name_en}</p>}
       </section>
       <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
-      {exercise.history.length > 0 && <Progress exercise={exercise} onChanged={reload} />}
+      {exercise.history.length > 0 && <Progress exercise={exercise} />}
       {exercise.history.length > 0 && <Recent history={exercise.history} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} onSaved={onSaved} />
       {exercise.is_custom && (

@@ -574,7 +574,7 @@ test('a workout without a single set is not finished quietly', async () => {
 
 test('the technique and the history open from under the exercise name', async () => {
   await renderScreen();
-  fireEvent.click(screen.getAllByRole('button', { name: 'Техника' })[0]);
+  fireEvent.click(screen.getAllByRole('button', { name: 'Упражнение' })[0]);
   fireEvent.click(screen.getAllByRole('button', { name: 'История' })[0]);
 
   expect(onOpenExercise).toHaveBeenCalledWith(workout.exercises[0].exercise_id);
