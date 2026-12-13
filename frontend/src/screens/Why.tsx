@@ -82,6 +82,20 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
         <details className="card">
           <summary>{t('why.how')}</summary>
           <p className="hint">{t('why.levelHint', { count: `${why.window || 3}` })}</p>
+          {why.window > 0 && why.grow_percent !== null && (
+            <p className="hint">
+              {why.slow_percent === null
+                ? t('why.limitsFew', {
+                    count: `${why.window}`,
+                    grow: formatNumber(why.grow_percent),
+                  })
+                : t('why.limits', {
+                    count: `${why.window}`,
+                    grow: formatNumber(why.grow_percent),
+                    slow: formatNumber(why.slow_percent),
+                  })}
+            </p>
+          )}
         </details>
       )}
     </>

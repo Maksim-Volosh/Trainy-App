@@ -17,6 +17,8 @@ const why = {
   workouts: 18,
   settled: 0,
   window: 3,
+  grow_percent: 8,
+  slow_percent: null,
   last_date: '2020-11-02',
   then: point,
   now: { ...point, day: '2020-11-02', level: 82 },
@@ -138,6 +140,7 @@ test('the chart shows the two groups that are compared', async () => {
   expect(await screen.findByText('раньше 80')).toBeTruthy();
   expect(screen.getByText('сейчас 88')).toBeTruthy();
   expect(screen.getByText(/Обычный результат: было 80 кг, стало 88 кг/)).toBeTruthy();
+  expect(screen.getByText(/растёт от \+8\s%, спад от −8\s%/)).toBeTruthy();
 });
 
 test('says so when the results jump about', async () => {

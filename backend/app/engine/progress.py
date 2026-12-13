@@ -51,6 +51,7 @@ class Progress:
     low_data: LowData | None = None
     then: Point | None = None  # the typical result before the latest; None with too little data
     window: int = 0  # workouts in each of the two windows; 0 with too little data
+    step: WindowStep | None = None  # the thresholds of that window
     settled: int = 0  # workouts after the pause that were left out as getting back into it
 
     @property
@@ -223,12 +224,12 @@ def _judge(
     best = max(points[begin + size - 1 : len(points) - size], key=lambda p: (p.level, p.day))
     if level <= old.level * (1 - step.change):
         peak = max(points[begin:], key=lambda p: (p.level, p.day.toordinal()))
-        return Progress(Status.DECLINE, *done, since=peak.day, then=old, window=size)
+        return Progress(Status.DECLINE, *done, since=peak.day, then=old, window=size, step=step)
     gain = level / best.level - 1
     if gain >= step.change:
-        return Progress(Status.GROWING, *done, then=best, window=size)
+        return Progress(Status.GROWING, *done, then=best, window=size, step=step)
     if step.slow is not None and gain >= step.slow:
-        return Progress(Status.SLOW, *done, then=best, window=size)
+        return Progress(Status.SLOW, *done, then=best, window=size, step=step)
     # Standing still since the first workout as high as today's in the first window that is.
     index = next(
         i
@@ -244,4 +245,5 @@ def _judge(
         since=since,
         then=best,
         window=size,
+        step=step,
     )

@@ -2051,6 +2051,10 @@ export interface components {
       settled: number;
       /** Window */
       window: number;
+      /** Grow Percent */
+      grow_percent: number | null;
+      /** Slow Percent */
+      slow_percent: number | null;
       /** Last Date */
       last_date: string | null;
       then: components['schemas']['LevelData'] | null;
