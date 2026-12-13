@@ -1842,8 +1842,15 @@ button.choice.primary {
 .trend polyline {
   fill: none;
   stroke: var(--info);
-  stroke-width: 2;
+  stroke-width: 1.5;
   stroke-linejoin: round;
+  opacity: 0.6;
+}
+
+.trend polyline.level {
+  stroke: var(--accent);
+  stroke-width: 3;
+  opacity: 1;
 }
 
 .trend circle {
@@ -3090,10 +3097,6 @@ button.date.done.now {
   background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 70%, white));
 }
 
-.trend polyline {
-  stroke-width: 2.5;
-}
-
 .day {
   border-color: var(--line);
   border-radius: var(--r2);
@@ -3976,5 +3979,10 @@ input.search {
 
 /* The day's name and the line about it do not sit tight. */
 .head > h1 + p {
+  margin-top: var(--s2);
+}
+
+.trend > p.hint,
+.trend > p:not(.trend-point):not(.hint) {
   margin-top: var(--s2);
 }

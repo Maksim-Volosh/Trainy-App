@@ -63,7 +63,7 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
           {t('why.break', { since: formatDate(stage_paused_on), date: formatDate(stage_start) })}
         </p>
       )}
-      {why.trend.length > 0 && <TrendChart points={why.trend} />}
+      {why.trend.length > 0 && <TrendChart points={why.trend} status={why.status} />}
       {why.prior && (
         <p>
           {priorText(why.prior)} <small className="meta line">{formatDate(why.prior.day)}</small>

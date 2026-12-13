@@ -1994,6 +1994,8 @@ export interface components {
       date: string;
       /** E1Rm */
       e1rm: number;
+      /** Level */
+      level: number;
       /** Weight */
       weight: number;
       /** Reps */

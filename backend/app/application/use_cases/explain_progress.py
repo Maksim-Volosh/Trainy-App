@@ -24,6 +24,7 @@ class DayResult:
 
     day: date
     strength: Decimal  # what it makes for a single repetition
+    level: Decimal  # the level at that workout: the second best of the last four
     weight: Decimal
     reps: int
 
@@ -43,11 +44,12 @@ class ProgressExplanation:
 def _trend(progress: Progress, body: Decimal, config: EngineConfig) -> tuple[DayResult, ...]:
     """Empty while there are too few workouts to draw a line."""
     results = []
-    for session in progress.sessions:
+    # The sessions and the points of the level are the same workouts, one to one.
+    for session, point in zip(progress.sessions, progress.points, strict=True):
         fact = best_set(session, body, config)
         score = None if fact is None else strength(fact, body, config)
         if fact is not None and score is not None:
-            results.append(DayResult(session.day, score, fact.weight, fact.reps))
+            results.append(DayResult(session.day, score, point.level, fact.weight, fact.reps))
     return tuple(results) if len(results) >= config.trend_min_workouts else ()
 
 
