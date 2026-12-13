@@ -140,7 +140,7 @@ test('the chart shows the two groups that are compared', async () => {
   expect(await screen.findByText('раньше 80')).toBeTruthy();
   expect(screen.getByText('сейчас 88')).toBeTruthy();
   expect(screen.getByText(/раньше 80 кг, сейчас 88 кг/)).toBeTruthy();
-  expect(screen.getByText(/от \+8\s% — растёт, от −8\s% — спад/)).toBeTruthy();
+  expect(screen.getByText(/от \+8\s% это растёт, от −8\s% это спад/)).toBeTruthy();
 });
 
 test('says so when the results jump about', async () => {
