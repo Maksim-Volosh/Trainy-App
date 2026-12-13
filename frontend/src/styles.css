@@ -3954,8 +3954,3 @@ input.search {
 .head > h1 + p {
   margin-top: var(--s2);
 }
-
-.workout-head .workout-title {
-  flex: 1;
-  min-width: 0;
-}

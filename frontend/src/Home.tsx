@@ -209,7 +209,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onOpenHistory={openHistory}
             onFinished={finished}
             onDeleted={deleted}
-            onBack={back}
           />
         );
       case 'help':

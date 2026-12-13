@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import {
   changePlan,
@@ -180,6 +180,21 @@ export function TodayScreen({
     return getToday(today(), dayId, reason, budget);
   }, [version, dayId, reason, budget]);
   const { data, error, reload } = useLoad<Today>(load);
+
+  // A day picked by hand can be left with Telegram's back button: the plan (or the list of days
+  // on a rest day) comes back.
+  const picked = dayId !== null;
+  useEffect(() => {
+    const button = window.Telegram?.WebApp.BackButton;
+    if (!button || !picked) return;
+    const leave = () => setDayId(null);
+    button.onClick(leave);
+    button.show();
+    return () => {
+      button.offClick(leave);
+      button.hide();
+    };
+  }, [picked]);
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;
