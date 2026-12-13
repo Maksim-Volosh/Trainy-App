@@ -3978,3 +3978,12 @@ input.search {
 .head > h1 + p {
   margin-top: var(--s2);
 }
+
+/* The status under the name of an exercise runs the width of the screen, like the button below it. */
+.status.wide {
+  align-self: stretch;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: var(--r2);
+  font-size: 15px;
+}
