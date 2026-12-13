@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 
 import { getProgress, type ExerciseProgress, type ProgressOverview } from '../api/client';
 import { Cell, LoadError, Skeleton } from '../components';
-import { formatDate, formatSet, formatStatus, today } from '../format';
+import { formatSet, formatStatus, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { priorText, Reasons } from './Stage';
@@ -44,6 +44,7 @@ interface Props {
 
 export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
   const [query, setQuery] = useState('');
+  const [searching, setSearching] = useState(false);
   const [why, setWhy] = useState<number | null>(null);
   const load = useCallback(() => {
     void version;
@@ -68,29 +69,39 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
   }
   if (!data) return <Skeleton />;
 
-  const wanted = query.trim().toLowerCase();
+  const wanted = searching ? query.trim().toLowerCase() : '';
   const found = data.exercises.filter((row) => row.name.toLowerCase().includes(wanted));
 
   return (
     <>
-      {data.stage_start && data.stage_paused_on && (
-        <p className="hint">
-          {t('why.sinceBreak', {
-            date: formatDate(data.stage_start),
-            since: formatDate(data.stage_paused_on),
-          })}
-        </p>
-      )}
-      <p>{conclusion(data.exercises)}</p>
+      <div className="progress-head">
+        <p>{conclusion(data.exercises)}</p>
+        {data.exercises.length > 0 && (
+          <button
+            type="button"
+            className="icon"
+            aria-label={t('progress.searchOpen')}
+            aria-expanded={searching}
+            onClick={() => {
+              if (searching) setQuery('');
+              setSearching(!searching);
+            }}
+          >
+            <Icon name={searching ? 'close' : 'search'} />
+          </button>
+        )}
+      </div>
       <Reasons reasons={data.reasons} />
-      {data.exercises.length > 0 && (
+      {searching && (
         <input
           type="search"
+          className="search"
           value={query}
           placeholder={t('progress.searchHint')}
           aria-label={t('progress.search')}
           autoComplete="off"
           spellCheck={false}
+          autoFocus
           onChange={(event) => setQuery(event.target.value)}
         />
       )}

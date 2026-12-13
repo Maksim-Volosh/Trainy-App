@@ -51,6 +51,7 @@ test('the bad news comes first, with since when, and opens its card', async () =
     'Растут',
   ]);
   expect(screen.getByText('40×8 → 45×8')).toBeTruthy();
+  fireEvent.click(screen.getByLabelText('Искать упражнение'));
   fireEvent.change(screen.getByLabelText('Поиск упражнения'), { target: { value: 'при' } });
   expect(screen.queryByText('Жим')).toBeNull();
   fireEvent.click(screen.getByText('Присед'));

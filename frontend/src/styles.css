@@ -3940,3 +3940,23 @@ body:has(.tabbar)::after {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The sentence of the progress screen and the magnifier on the same line. */
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.progress-head button.icon {
+  border-radius: var(--r2);
+}
+
+input.search {
+  min-height: 52px;
+  padding-inline: var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r3);
+  box-shadow: var(--edge);
+}
