@@ -361,5 +361,3 @@ async def test_the_explanation_draws_a_trend_from_the_fourth_workout(
     assert [point["date"] for point in trend] == [
         (TODAY - timedelta(weeks=weeks)).isoformat() for weeks in (4, 3, 2, 1)
     ]
-    # Every point carries the level of its workout, the line the verdict is made on.
-    assert all(point["level"] > 0 for point in trend)

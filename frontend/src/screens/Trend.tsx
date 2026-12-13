@@ -12,14 +12,9 @@ const TOP = 10;
 const BOTTOM = 24;
 // A change below this share of the result is not drawn as a cliff.
 const FLAT_SPAN = 0.1;
-// The best sets this far apart (share of the level) are called scattered.
-const SCATTER = 0.08;
 
-/**
- * The best set of every workout as dots, and over them the level the verdict is made on.
- * Numbers on the side, dates below, any day on tap.
- */
-export function TrendChart({ points, status }: { points: Why['trend']; status: Why['status'] }) {
+/** The best set of every workout: numbers on the side, dates below, any day on tap. */
+export function TrendChart({ points }: { points: Why['trend'] }) {
   const [picked, setPicked] = useState<number>();
   const days = points.map((p) => Date.parse(p.date));
   const values = points.map((p) => p.e1rm);
@@ -30,10 +25,6 @@ export function TrendChart({ points, status }: { points: Why['trend']; status: W
   const x = (i: number) =>
     LEFT + ((days[i] - days[0]) / (days[days.length - 1] - days[0] || 1)) * (WIDTH - LEFT - RIGHT);
   const y = (value: number) => TOP + (0.5 - (value - mid) / span) * (HEIGHT - TOP - BOTTOM);
-
-  // Jumping about is what stands behind "no increase" more often than a flat line does.
-  const unclear = status === 'holding' || status === 'plateau' || status === 'slow';
-  const scattered = unclear && (high - low) / points[points.length - 1].level >= SCATTER;
 
   const selected = picked ?? points.length - 1;
   const point = points[selected];
@@ -66,10 +57,6 @@ export function TrendChart({ points, status }: { points: Why['trend']; status: W
         ))}
         <line className="pick" x1={x(selected)} x2={x(selected)} y1={TOP} y2={HEIGHT - BOTTOM} />
         <polyline points={points.map((p, i) => `${x(i)},${y(p.e1rm)}`).join(' ')} />
-        <polyline
-          className="level"
-          points={points.map((p, i) => `${x(i)},${y(p.level)}`).join(' ')}
-        />
         {points.map((p, i) => (
           <circle key={p.date} cx={x(i)} cy={y(p.e1rm)} r={i === selected ? 5 : 2.5} />
         ))}
@@ -86,19 +73,7 @@ export function TrendChart({ points, status }: { points: Why['trend']; status: W
           set: `${formatWeight(point.weight)} × ${point.reps}`,
         })}
         <small className="meta line">{t('trend.level', { level: formatWeight(point.e1rm) })}</small>
-        <small className="meta line">
-          {t('trend.levelAt', { level: formatWeight(point.level) })}
-        </small>
       </p>
-      <p className="hint">{t('trend.how')}</p>
-      {scattered && (
-        <p>
-          {t('trend.scatter', {
-            low: formatNumber(Math.round(low)),
-            high: formatNumber(Math.round(high)),
-          })}
-        </p>
-      )}
     </div>
   );
 }

@@ -67,10 +67,9 @@ test('the chart shows the set of the very day it names', () => {
   const points = [100, 100, 90, 100].map((e1rm, i) => ({
     date: `2020-11-0${i + 1}`,
     e1rm,
-    level: e1rm,
     weight: 80 + i,
     reps: 8,
   }));
-  render(<TrendChart points={points} status="growing" />);
+  render(<TrendChart points={points} />);
   expect(screen.getByText(/4 ноября 2020: 83 кг × 8/)).toBeTruthy();
 });

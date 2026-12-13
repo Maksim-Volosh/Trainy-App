@@ -24,7 +24,6 @@ Day = date  # for classes that have a field named `date`
 class TrendPointData(BaseModel):
     date: Day
     e1rm: float
-    level: float  # the level at that workout, the line under the points
     weight: float
     reps: int
 
@@ -84,7 +83,6 @@ def map_explanation_to_response(found: ProgressExplanation) -> WhyResponse:
             TrendPointData(
                 date=r.day,
                 e1rm=_kilograms(r.strength),
-                level=_kilograms(r.level),
                 weight=float(r.weight),
                 reps=r.reps,
             )
