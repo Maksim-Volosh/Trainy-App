@@ -244,7 +244,7 @@ export async function addSet(id: number, itemId: number, data: NewSet, pauseMs =
 }
 
 export const updateSet = (id: number, setId: number, data: SetValues) =>
-  request<Workout>('PUT', `/workouts/${id}/sets/${setId}`, data, 'saved');
+  request<Workout>('PUT', `/workouts/${id}/sets/${setId}`, data);
 
 export const deleteSet = (id: number, setId: number) =>
   request<Workout | null>('DELETE', `/workouts/${id}/sets/${setId}`, undefined, 'setDeleted');
@@ -263,18 +263,16 @@ export const restSeen = () => request<void>('POST', '/rest/seen');
 
 export const getSettings = () => request<Settings>('GET', '/settings');
 
-export const saveSettings = (data: SettingsData) =>
-  request<void>('PUT', '/settings', data, 'saved');
+export const saveSettings = (data: SettingsData) => request<void>('PUT', '/settings', data);
 
 export const getCoachSettings = () => request<CoachSettings>('GET', '/coach-settings');
 
 export const saveCoachSettings = (data: CoachSettings) =>
-  request<void>('PUT', '/coach-settings', data, 'saved');
+  request<void>('PUT', '/coach-settings', data);
 
 export const getProfile = () => request<Profile>('GET', '/profile');
 
-export const saveProfile = (data: ProfileData, quiet = false) =>
-  request<void>('PUT', '/profile', data, quiet ? undefined : 'saved');
+export const saveProfile = (data: ProfileData) => request<void>('PUT', '/profile', data);
 
 export const exportData = () => request<void>('POST', '/export');
 

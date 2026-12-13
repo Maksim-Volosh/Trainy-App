@@ -82,7 +82,7 @@ export function Onboarding({ profile, onDone }: Props) {
   const next = () => setStep(step + 1);
   const finish = async (open: boolean) => {
     try {
-      await saveProfile({ ...answers, onboarded: true }, true);
+      await saveProfile({ ...answers, onboarded: true });
       // Everything here is new to this user: no card about what has changed.
       const current = await getCoachSettings();
       await saveCoachSettings({ ...current, seen_whats_new: true });
@@ -221,7 +221,7 @@ function ProgramStep(props: {
   // The program is built on the server from the saved answers.
   const { data, error, reload } = useLoad(
     useCallback(async (): Promise<Loaded> => {
-      await saveProfile({ ...answers, onboarded: false }, true);
+      await saveProfile({ ...answers, onboarded: false });
       if (cautions) {
         await saveCoachSettings({ ...(await getCoachSettings()), cautions });
       }

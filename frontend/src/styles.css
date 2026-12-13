@@ -197,6 +197,7 @@ h2 {
   :is(h1, h2, p, .technique):not(
     :is(
         .card,
+        .demo-card,
         .suggestion,
         .day,
         .entry,
@@ -890,18 +891,6 @@ button.bar-row {
   display: flex;
   flex-direction: column;
   gap: var(--s2);
-}
-
-.slider strong {
-  font-size: 20px;
-}
-
-.slider input[type='range'] {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  accent-color: var(--accent);
 }
 
 .card,

@@ -679,9 +679,6 @@ export const ru = {
   'profile.birthYear': 'Год рождения',
   'profile.height': 'Рост, см',
   'profile.weight': 'Вес тела, кг',
-  'profile.none': 'не указано',
-  'profile.slide': 'Сдвинь ползунок',
-  'profile.daysValue': '{count} в неделю',
   'profile.minutesValue': '{count} мин',
   'profile.formHint':
     'Ответы меняют программу из шаблона, вес первых подходов и то, как растёт нагрузка.',

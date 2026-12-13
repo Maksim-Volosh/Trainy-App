@@ -110,13 +110,13 @@ test('walks a beginner from the questions to a ready program', async () => {
   for (let scene = 0; scene < 4; scene += 1) fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('Познакомимся'));
   expect(screen.getByText('Шаг 1 из 6')).toBeTruthy();
-  fireEvent.click(screen.getByLabelText('Опыт'));
+  fireEvent.click(screen.getByText('Только начинаю'));
   // Under the answer: what it changes.
   expect(screen.getByText(/Стартуем с лёгких весов и прибавляем каждую тренировку/)).toBeTruthy();
   fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('Держать форму'));
   fireEvent.click(screen.getByText('Дальше'));
-  fireEvent.click(screen.getByLabelText('Тренировок в неделю'));
+  fireEvent.click(screen.getByRole('button', { name: '3' }));
   fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('45 мин'));
   fireEvent.click(screen.getByText('Дальше'));
