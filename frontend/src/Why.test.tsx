@@ -118,3 +118,28 @@ test('after a long pause it shows the stage, what was before it and the reasons'
   expect(screen.getByText(/Перерыв был с 16 июля 2020 по 3 сентября 2020/)).toBeTruthy();
   expect(screen.getByText(/на мышцу «Грудь»: 4,7/)).toBeTruthy();
 });
+
+test('says so when the results jump about', async () => {
+  const spread = [64, 67, 60, 64, 63].map((e1rm, i) => ({
+    date: `2020-11-0${i + 1}`,
+    e1rm,
+    weight: 70,
+    reps: 8,
+  }));
+  show({ ...why, status: 'plateau', trend: spread });
+
+  expect(await screen.findByText(/Результаты скачут от 60 до 67 кг/)).toBeTruthy();
+});
+
+test('a steady chart does not claim that the results jump about', async () => {
+  const steady = [63, 64, 63, 64, 63].map((e1rm, i) => ({
+    date: `2020-11-0${i + 1}`,
+    e1rm,
+    weight: 70,
+    reps: 8,
+  }));
+  show({ ...why, status: 'plateau', trend: steady });
+
+  expect(await screen.findByText(/5 ноября 2020: 70 кг × 8/)).toBeTruthy();
+  expect(screen.queryByText(/Результаты скачут/)).toBeNull();
+});

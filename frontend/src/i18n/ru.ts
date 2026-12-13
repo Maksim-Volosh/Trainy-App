@@ -573,6 +573,8 @@ export const ru = {
   'trend.title': 'Лучший подход каждой тренировки',
   'trend.level': 'это примерно {level} на один раз',
   'trend.point': '{date}: {set}',
+  'trend.scatter':
+    'Результаты скачут от {low} до {high} кг, поэтому прирост пока не виден. Нужны ровные подходы.',
   'prior.not': 'До перерыва: {set}, ещё не вернул.',
   'prior.regained': 'До перерыва: {set}, уже вернул.',
   'progress.times': 'Тренировок после перерыва: {count}.',

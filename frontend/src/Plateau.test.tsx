@@ -70,6 +70,6 @@ test('the chart shows the set of the very day it names', () => {
     weight: 80 + i,
     reps: 8,
   }));
-  render(<TrendChart points={points} />);
+  render(<TrendChart points={points} status="growing" />);
   expect(screen.getByText(/4 ноября 2020: 83 кг × 8/)).toBeTruthy();
 });
