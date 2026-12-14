@@ -1428,6 +1428,8 @@ export interface components {
     };
     /** PainData */
     PainData: {
+      /** Id */
+      id: number;
       area: components['schemas']['Area'];
       /**
        * Since

@@ -11,6 +11,7 @@ CautionNote = Literal["raise", "bench", "overhead", "upright_row"]
 
 
 class PainData(BaseModel):
+    id: int
     area: Area
     since: date
 
@@ -36,7 +37,7 @@ class LimitData(BaseModel):
 
 
 def map_to_pain(limit: LimitEntity | None) -> PainData | None:
-    return None if limit is None else PainData(area=limit.area, since=limit.started_on)
+    return None if limit is None else PainData(id=limit.id, area=limit.area, since=limit.started_on)
 
 
 def map_limit_to_response(limit: LimitEntity, names: dict[int, str]) -> LimitData:

@@ -72,7 +72,7 @@ test('"it hurts" saves nothing until a way to go on is taken', async () => {
 });
 
 test('a marked exercise says so in one line', async () => {
-  workout.exercises[0].pain = { area: 'shoulder', since: '2026-12-01' };
+  workout.exercises[0].pain = { id: 1, area: 'shoulder', since: '2026-12-01' };
   workout.exercises[0].caution_note = 'bench';
   await renderWorkout();
 
@@ -123,5 +123,15 @@ test('what is new asks what to take care of', async () => {
 test('no text promises safety or names a diagnosis', () => {
   expect(Object.values(ru).filter((text) => /безопасн|опасн|диагноз|вредн/i.test(text))).toEqual(
     [],
+  );
+});
+
+test('a marked exercise can be told it no longer bothers', async () => {
+  workout.exercises[0].pain = { id: 7, area: 'shoulder', since: '2026-12-01' };
+  await renderWorkout();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Уже не беспокоит' }));
+  await vi.waitFor(() =>
+    expect(sent('/api/limits/7/answer')!.body).toMatchObject({ answer: 'gone' }),
   );
 });

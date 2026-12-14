@@ -290,6 +290,8 @@ export const exportData = () => request<void>('POST', '/export');
 export const reportPain = (data: Schemas['NewLimitRequest']) =>
   request<void>('POST', '/limits', data);
 
+export const getLimits = () => request<Schemas['LimitData'][]>('GET', '/limits');
+
 export const answerLimit = (id: number, answer: 'gone' | 'still', today: string) =>
   request<void>('POST', `/limits/${id}/answer`, { answer, today });
 

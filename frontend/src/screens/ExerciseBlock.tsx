@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 
 import {
   getExercise,
+  answerLimit,
+  getCoachSettings,
+  getLimits,
   getReplacements,
+  saveCoachSettings,
   type Hardship,
   saveExerciseSettings,
   type Area,
@@ -630,6 +634,23 @@ export function ExerciseBlock(props: Props) {
     if (active && counted && sets.queue !== null) sets.arrange([...ids, crypto.randomUUID()]);
   };
 
+  // "No longer bothers": the limit ends, and the place leaves the list of watched ones.
+  const forget = async (area: Area, limitId?: number) => {
+    try {
+      const limits = limitId === undefined ? await getLimits() : [];
+      const ids =
+        limitId === undefined ? limits.filter((l) => l.area === area).map((l) => l.id) : [limitId];
+      await Promise.all(ids.map((id) => answerLimit(id, 'gone', today())));
+      const coach = await getCoachSettings();
+      if (coach.cautions.includes(area)) {
+        await saveCoachSettings({ ...coach, cautions: coach.cautions.filter((a) => a !== area) });
+      }
+    } catch {
+      // Nothing changed for the user; the note stays and can be tapped again.
+    }
+    actions.reload();
+  };
+
   const removeExercise = async () => {
     // Nothing recorded yet: the reason is asked first, it can be skipped.
     if (!done.length) return props.fromProgram ? setSheet('drop') : actions.removeExercise();
@@ -665,10 +686,24 @@ export function ExerciseBlock(props: Props) {
         </p>
       )}
       {active && item.pain && (
-        <p className="exercise-note pain">{painText(item.pain.area, item.pain_today)}</p>
+        <p className="exercise-note pain">
+          {painText(item.pain.area, item.pain_today)}{' '}
+          <button
+            type="button"
+            className="link quiet"
+            onClick={() => void forget(item.pain!.area, item.pain!.id)}
+          >
+            {t('pain.gone')}
+          </button>
+        </p>
       )}
       {active && !item.pain && item.caution_note && (
-        <p className="exercise-note">{t(`caution.${item.caution_note}`)}</p>
+        <p className="exercise-note">
+          {t(`caution.${item.caution_note}`)}{' '}
+          <button type="button" className="link quiet" onClick={() => void forget('shoulder')}>
+            {t('pain.gone')}
+          </button>
+        </p>
       )}
       {active && item.how_to.length > 0 && (
         <details className="how-to" open={item.how_to_open}>
