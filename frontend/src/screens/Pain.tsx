@@ -38,21 +38,29 @@ export function PainSheet(props: {
 }) {
   const { choices } = props;
   const [area, setArea] = useState<Area | null>(null);
-  const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const select = (value: Area) => {
     setArea(value);
     setFailed(false);
+    if (choices) return;
+    // Without choices the place itself is the answer.
     void props.onArea(value).then((stored) => {
       if (!stored) setFailed(true);
-      else if (choices) setSaved(true);
       else props.onClose();
     });
   };
+  // With choices nothing is stored until one is taken: a tap out of curiosity leaves no trace.
   const choose = (action: () => void) => () => {
-    props.onClose();
-    action();
+    if (area === null) return;
+    void props.onArea(area).then((stored) => {
+      if (!stored) {
+        setFailed(true);
+        return;
+      }
+      props.onClose();
+      action();
+    });
   };
 
   return (
@@ -65,7 +73,7 @@ export function PainSheet(props: {
         onSelect={select}
       />
       {failed && <p className="error">{t('notSaved')}</p>}
-      {saved && choices && (
+      {area !== null && choices && (
         <>
           <h2>{t('pain.whatNow')}</h2>
           <button type="button" className="choice" onClick={choose(choices.replace)}>

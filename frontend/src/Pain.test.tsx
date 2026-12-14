@@ -49,7 +49,7 @@ function renderWorkout() {
   return screen.findByText('Жим штанги лёжа');
 }
 
-test('"it hurts" saves the place and offers no way to go on as it was', async () => {
+test('"it hurts" saves nothing until a way to go on is taken', async () => {
   workout.exercises[0].lighter_weight = 30;
   await renderWorkout();
 
@@ -58,12 +58,16 @@ test('"it hurts" saves the place and offers no way to go on as it was', async ()
   fireEvent.click(screen.getByRole('button', { name: 'Плечо' }));
   await screen.findByText('Что сделаем сейчас?');
 
-  expect(sent('/api/limits')!.body).toMatchObject({ area: 'shoulder', workout_id: 11 });
+  // A tap out of curiosity leaves no trace.
+  expect(sent('/api/limits')).toBeUndefined();
   screen.getByRole('button', { name: /^Заменить Сверху/ });
   screen.getByText('Только если с меньшим весом совсем не больно');
   expect(screen.queryByText(/продолжить/i)).toBeNull();
 
   fireEvent.click(screen.getByRole('button', { name: /^Сделать легче/ }));
+  await vi.waitFor(() =>
+    expect(sent('/api/limits')!.body).toMatchObject({ area: 'shoulder', workout_id: 11 }),
+  );
   expect((screen.getByLabelText('Вес, кг') as HTMLInputElement).value).toBe('30');
 });
 
