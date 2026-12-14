@@ -5,7 +5,7 @@ import { Sheet } from '../components';
 import { formatWeight } from '../format';
 import { t } from '../i18n';
 
-const REASONS: Hardship[] = ['no_energy', 'sick', 'no_time', 'discomfort'];
+const REASONS: Hardship[] = ['no_energy', 'sick', 'no_time'];
 
 export const hardshipName = (reason: Hardship) => t(`hardship.${reason}`);
 
@@ -19,10 +19,12 @@ interface Props {
   plannedSets: number;
   /** The weight is taken for the sets still to do; the reason is stored. */
   onEase: (reason: Hardship, weight: number | null, sets: number | null) => void;
-  /** Dropped anyway, with the reason when it was named. */
+  /** Skipped, with the reason when it was named. */
   onRemove: (reason: Hardship | null) => void;
-  /** Pain or discomfort: the exercise is replaced. */
-  onReplace: () => void;
+  /** Something hurts: the pain questions take over. */
+  onPain: () => void;
+  /** Just a wish for another exercise: the list of replacements. */
+  onWant: () => void;
   onClose: () => void;
 }
 
@@ -53,6 +55,12 @@ export function HardshipSheet(props: Props) {
           ))}
           {mode === 'remove' && (
             <>
+              <button type="button" className="choice" onClick={done(props.onPain)}>
+                <strong>{t('hardship.pain')}</strong>
+              </button>
+              <button type="button" className="choice" onClick={done(props.onWant)}>
+                <strong>{t('hardship.want')}</strong>
+              </button>
               <hr />
               <button
                 type="button"
@@ -66,27 +74,17 @@ export function HardshipSheet(props: Props) {
         </>
       ) : (
         <>
-          {reason === 'discomfort' && <p>{t('hardship.discomfortOffer')}</p>}
-          {reason !== 'no_time' && reason !== 'discomfort' && weight !== null && (
+          {reason !== 'no_time' && weight !== null && (
             <p>
               {t(reason === 'sick' ? 'hardship.sickOffer' : 'hardship.noEnergyOffer', {
                 weight: formatWeight(weight),
               })}
             </p>
           )}
-          {reason !== 'no_time' && reason !== 'discomfort' && weight === null && (
-            <p>{t('hardship.weightNone')}</p>
-          )}
+          {reason !== 'no_time' && weight === null && <p>{t('hardship.weightNone')}</p>}
           {cut && <p>{t('hardship.noTimeOffer', { sets: String(plannedSets - 1) })}</p>}
           {reason === 'sick' && <p className="hint">{t('hardship.sickNote')}</p>}
-          {reason === 'discomfort' && (
-            <>
-              <button type="button" className="choice primary" onClick={done(props.onReplace)}>
-                <strong>{t('pain.replace')}</strong>
-              </button>
-            </>
-          )}
-          {weight !== null && reason !== 'no_time' && reason !== 'discomfort' && (
+          {weight !== null && reason !== 'no_time' && (
             <button
               type="button"
               className="choice primary"

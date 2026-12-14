@@ -736,3 +736,20 @@ test('in a free workout "remove" just removes, without asking why', async () => 
   await vi.waitFor(() => expect(requests.some((r) => r.method === 'DELETE')).toBe(true));
   expect(screen.queryByRole('dialog', { name: 'Почему убираем?' })).toBeNull();
 });
+
+test('"just want another" leads straight to the list, without asking why again', async () => {
+  await renderScreen();
+  menu();
+  fireEvent.click(screen.getByText('Пропустить упражнение'));
+  fireEvent.click(await screen.findByText('Просто хочу другое'));
+  expect(await screen.findByRole('dialog', { name: 'Чем заменим?' })).toBeTruthy();
+  expect(screen.queryByText('Занято')).toBeNull();
+});
+
+test('"something hurts" opens the pain questions', async () => {
+  await renderScreen();
+  menu();
+  fireEvent.click(screen.getByText('Пропустить упражнение'));
+  fireEvent.click(await screen.findByText('Что-то болит'));
+  expect(await screen.findByRole('dialog', { name: 'Что беспокоит?' })).toBeTruthy();
+});

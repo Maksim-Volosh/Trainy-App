@@ -256,15 +256,18 @@ function ReplacePanel(props: {
     value === 'discomfort' ? props.onPain() : setReason(value);
 
   return (
-    <Sheet title={t('replace.title')} onClose={props.onClose}>
-      <Chips
-        name={t('replace.title')}
-        values={options<ReplaceReason>('replaceReason')}
-        selected={reason}
-        label={(value) => t(`replaceReason.${value}`)}
-        onSelect={choose}
-      />
-      {reason === 'discomfort' && <p className="error">{t('replace.pain')}</p>}
+    <Sheet title={t(props.initial ? 'replace.pick' : 'replace.title')} onClose={props.onClose}>
+      {/* The way here may already have said why: then only the list is shown. */}
+      {!props.initial && (
+        <Chips
+          name={t('replace.title')}
+          values={options<ReplaceReason>('replaceReason')}
+          selected={reason}
+          label={(value) => t(`replaceReason.${value}`)}
+          onSelect={choose}
+        />
+      )}
+      {!props.initial && reason === 'discomfort' && <p className="error">{t('replace.pain')}</p>}
       {reason && similar && (
         <>
           {similar.length === 0 && <p className="hint">{t('replace.none')}</p>}
@@ -976,9 +979,9 @@ export function ExerciseBlock(props: Props) {
             }
             actions.ease(reason, newSets ?? undefined);
           }}
-          onReplace={() => {
-            actions.ease('discomfort');
-            setWhy('discomfort');
+          onPain={() => setSheet('pain')}
+          onWant={() => {
+            setWhy('preference');
             setSheet('replace');
           }}
           onRemove={(reason) => {
