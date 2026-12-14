@@ -4173,3 +4173,10 @@ button.link.quiet {
   text-decoration: underline;
   background: none;
 }
+
+/* The note under a set that brought the form back: lined up with the set's own text. */
+.form-back {
+  padding: var(--s1) var(--s3) 0;
+  color: var(--hint);
+  font-size: 14px;
+}
