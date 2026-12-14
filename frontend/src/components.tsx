@@ -25,7 +25,15 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
   );
 }
 
-export function Cup({ color }: { color: 'gold' | 'blue' }) {
+export function Cup({ color }: { color: 'gold' | 'blue' | 'form' }) {
+  if (color === 'form') {
+    // Not a record: the form is back after a break.
+    return (
+      <svg className="cup cup-form" viewBox="0 0 24 24" role="img" aria-label={t('record.form')}>
+        <path d="M9.500 16.200 5.300 12l-1.400 1.400 5.600 5.600L20.100 8.400 18.700 7z" />
+      </svg>
+    );
+  }
   return (
     <svg
       className={`cup cup-${color}`}

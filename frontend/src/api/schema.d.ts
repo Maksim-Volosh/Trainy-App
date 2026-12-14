@@ -1685,7 +1685,7 @@ export interface components {
      * RecordColor
      * @enum {string}
      */
-    RecordColor: 'gold' | 'blue';
+    RecordColor: 'gold' | 'blue' | 'form';
     /** RecordData */
     RecordData: {
       color: components['schemas']['RecordColor'];

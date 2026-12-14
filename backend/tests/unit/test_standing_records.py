@@ -64,3 +64,17 @@ def test_a_heavier_set_with_as_many_repetitions_beats_the_lighter_one() -> None:
 
     assert cups(history)[1] == [None]
     assert cups(history)[2] == [RecordColor.GOLD]
+
+
+def test_matching_the_old_best_after_a_break_is_no_gold_cup() -> None:
+    history = (
+        day(0, ("40", 10)),
+        day(1, ("60", 12)),
+        day(2, ("60", 12)),
+        day(30, ("60", 12), ("60", 12)),
+    )
+    marks = find_records(history, lambda index: index == 3, CONFIG)
+    last = marks[3]
+    assert last[0] is not None
+    assert last[0].color == RecordColor.FORM and last[0].form_returned and not last[0].kinds
+    assert last[1] is None

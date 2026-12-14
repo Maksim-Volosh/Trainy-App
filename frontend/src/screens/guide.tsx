@@ -151,6 +151,7 @@ const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> 
           rows={[
             [<Cup color="gold" />, 'guide.records.gold'],
             [<Cup color="blue" />, 'guide.records.blue'],
+            [<Cup color="form" />, 'guide.records.form'],
           ]}
         />
         <p>{t('guide.records.estimate')}</p>

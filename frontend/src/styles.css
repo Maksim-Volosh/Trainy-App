@@ -743,6 +743,10 @@ button.cell.history-row {
   fill: var(--info);
 }
 
+.cup-form {
+  fill: var(--accent);
+}
+
 .record-line {
   display: flex;
   align-items: flex-start;

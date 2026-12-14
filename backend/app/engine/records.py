@@ -17,6 +17,7 @@ from app.engine.types import Session, SetFact
 class RecordColor(StrEnum):
     GOLD = "gold"
     BLUE = "blue"
+    FORM = "form"  # the form is back after a break: no record, a check mark
 
 
 class RecordKind(StrEnum):
@@ -97,7 +98,10 @@ def _one_gold_of_a_kind(
         if record is not None and record.color == RecordColor.GOLD:
             kinds = tuple(k for k in record.kinds if best[k] == index)
             keep = kinds or record.form_returned
-            record = replace(record, kinds=kinds) if keep else None
+            if keep and not kinds:
+                record = replace(record, color=RecordColor.FORM, kinds=())
+            else:
+                record = replace(record, kinds=kinds) if keep else None
         result.append(record)
     return result
 
@@ -146,7 +150,7 @@ def find_records(
                 since_return.add(fact)
                 if since_return.caught_up(all_time):
                     kinds = record.kinds if record else ()
-                    color = record.color if record else RecordColor.GOLD
+                    color = record.color if record else RecordColor.FORM
                     record = Record(color, kinds, form_returned=True)
                     since_return = None
                     last_blue = None
