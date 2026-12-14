@@ -100,7 +100,7 @@ class StartWorkout:
                 )
                 if cut and position in cut.removed:
                     removed.append(
-                        RemovedExerciseEntity(plan.exercise_id, target, Hardship.NO_TIME)
+                        RemovedExerciseEntity(plan.exercise_id, target, Hardship.TIME_BUDGET)
                     )
                     continue
                 if cut and position in cut.sets:

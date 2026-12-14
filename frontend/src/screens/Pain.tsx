@@ -64,7 +64,6 @@ export function PainSheet(props: {
         label={areaName}
         onSelect={select}
       />
-      <p className="error">{t('pain.warning')}</p>
       {failed && <p className="error">{t('notSaved')}</p>}
       {saved && choices && (
         <>
@@ -85,6 +84,7 @@ export function PainSheet(props: {
           )}
         </>
       )}
+      <p className="error">{t('pain.warning')}</p>
       <p className="hint">{t('pain.profileHint')}</p>
     </Sheet>
   );

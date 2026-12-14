@@ -442,7 +442,7 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
 
 export function ExerciseBlock(props: Props) {
   const { workoutId, item, active, actions, partner } = props;
-  const [sheet, setSheet] = useState<'more' | 'replace' | 'step' | 'pain' | 'hard' | 'drop' | null>(
+  const [sheet, setSheet] = useState<'more' | 'replace' | 'step' | 'pain' | 'drop' | null>(
     props.startReplacing ? 'replace' : null,
   );
   const [why, setWhy] = useState<ReplaceReason | null>(null);
@@ -915,9 +915,6 @@ export function ExerciseBlock(props: Props) {
               <strong>{t(item.superset ? 'superset.split' : 'superset.pair')}</strong>
             </button>
           )}
-          <button type="button" className="choice" onClick={() => setSheet('hard')}>
-            <strong>{t('workout.hard')}</strong>
-          </button>
           <button type="button" className="choice" onClick={() => setSheet('step')}>
             <strong>{t('workout.step', { step: formatNumber(item.step) })}</strong>
           </button>
@@ -966,9 +963,9 @@ export function ExerciseBlock(props: Props) {
           onClose={() => setSheet((now) => (now === 'pain' ? null : now))}
         />
       )}
-      {(sheet === 'hard' || sheet === 'drop') && (
+      {sheet === 'drop' && (
         <HardshipSheet
-          mode={sheet === 'drop' ? 'remove' : 'ease'}
+          mode="remove"
           tiredWeight={item.tired_weight}
           sickWeight={item.lighter_weight}
           plannedSets={item.plan?.sets ?? 0}
@@ -991,7 +988,7 @@ export function ExerciseBlock(props: Props) {
               actions.stop();
             } else actions.removeExercise(reason ?? undefined);
           }}
-          onClose={() => setSheet((now) => (now === 'hard' || now === 'drop' ? null : now))}
+          onClose={() => setSheet((now) => (now === 'drop' ? null : now))}
         />
       )}
       {sheet === 'step' && (

@@ -694,8 +694,8 @@ test('keeps three actions under the set and the rest behind "more"', async () =>
 test('a hard day: the reason, then the program offers, the person confirms', async () => {
   await renderScreen();
   menu();
-  fireEvent.click(screen.getByText('Тяжело сегодня'));
-  expect(await screen.findByRole('dialog', { name: 'Что случилось?' })).toBeTruthy();
+  fireEvent.click(screen.getByText('Пропустить упражнение'));
+  expect(await screen.findByRole('dialog', { name: 'Почему убираем?' })).toBeTruthy();
   fireEvent.click(screen.getByText('Нет времени'));
   fireEvent.click(await screen.findByText('Оставить как есть'));
   await vi.waitFor(() =>
@@ -722,7 +722,7 @@ test('folds the feeling into one row where it was asked', async () => {
 test('leaving the hard-day sheet without choosing changes nothing', async () => {
   await renderScreen();
   menu();
-  fireEvent.click(screen.getByText('Тяжело сегодня'));
+  fireEvent.click(screen.getByText('Пропустить упражнение'));
   fireEvent.click(await screen.findByText('Нет сил'));
   fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
   expect(requests.some((r) => r.method === 'PUT' && r.url.endsWith('/hardship'))).toBe(false);

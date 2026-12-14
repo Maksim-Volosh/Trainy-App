@@ -535,7 +535,7 @@ async def test_a_workout_is_cut_to_the_time_and_gives_back_what_was_left_out(
     assert [e["plan"]["sets"] for e in workout["exercises"]] == [2, 2]
     assert [e["rest_seconds"] for e in workout["exercises"]] == [120, 120]
     assert [r["exercise_id"] for r in workout["removed"]] == [ids[2]]
-    assert [r["reason"] for r in workout["removed"]] == ["no_time"]
+    assert [r["reason"] for r in workout["removed"]] == ["time_budget"]
 
     url = f"/api/workouts/{workout['id']}/exercises/restore"
     for _ in range(2):  # a second tap adds nothing

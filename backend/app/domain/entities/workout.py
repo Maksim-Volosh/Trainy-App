@@ -63,6 +63,7 @@ class Hardship(StrEnum):
     NO_ENERGY = "no_energy"
     SICK = "sick"
     NO_TIME = "no_time"
+    TIME_BUDGET = "time_budget"  # left out by the program to fit the minutes asked
     DISCOMFORT = "discomfort"  # unpleasant, "other"
 
 

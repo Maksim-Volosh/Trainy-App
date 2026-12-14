@@ -19,7 +19,7 @@ type Easier = NonNullable<Workout['felt_easier']>;
 const ANSWERS: Easier[] = ['yes', 'no', 'as_usual'];
 const ANSWER_KEYS = { yes: 'summary.yes', no: 'summary.no', as_usual: 'summary.asUsual' } as const;
 
-const HARDSHIPS: Hardship[] = ['no_energy', 'sick', 'no_time'];
+const HARDSHIPS: Hardship[] = ['no_energy', 'sick', 'no_time', 'discomfort'];
 
 export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void }) {
   const load = useCallback(() => getWorkout(id), [id]);
@@ -41,12 +41,13 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
       ? Math.round((Date.parse(workout.finished_at) - Date.parse(workout.started_at)) / 60000)
       : null;
 
-  // One question: what got in the way of the first exercise left short. Only remembered.
-  const short = exercises.find(
-    (item) =>
-      item.hardship === null &&
-      item.plan !== null &&
-      item.sets.filter((s) => s.type !== 'warmup').length < item.plan.sets,
+  const working = (item: Workout['exercises'][number]) =>
+    item.sets.filter((s) => s.type !== 'warmup').length;
+  // Planned but not even started: shown as skipped, the reason is asked below.
+  const untouched = workout.exercises.filter((item) => item.sets.length === 0);
+  // One question at a time: what got in the way of the first exercise skipped or left short.
+  const short = workout.exercises.find(
+    (item) => item.hardship === null && item.plan !== null && working(item) < item.plan.sets,
   );
 
   const allDone =
@@ -135,7 +136,7 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
         </div>
       )}
 
-      {workout.removed.length > 0 && (
+      {workout.removed.length + untouched.length > 0 && (
         <>
           <h2 className="label">{t('summary.skipped')}</h2>
           <ul className="group">
@@ -145,22 +146,14 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
                 {item.reason && <small>{hardshipName(item.reason)}</small>}
               </li>
             ))}
+            {untouched.map((item) => (
+              <li key={`u${item.id}`} className="summary-row">
+                <strong>{item.name}</strong>
+                {item.hardship && <small>{hardshipName(item.hardship)}</small>}
+              </li>
+            ))}
           </ul>
         </>
-      )}
-
-      {short && (
-        <div className="card">
-          <p>{t('summary.hindered', { name: short.name })}</p>
-          <Chips
-            name={t('summary.hindered', { name: short.name })}
-            values={HARDSHIPS}
-            selected={null}
-            label={hardshipName}
-            onSelect={(value) => void easeWorkoutExercise(id, short.id, value).then(reload)}
-          />
-          <small>{t('summary.hinderedHint')}</small>
-        </div>
       )}
 
       <label>
@@ -174,6 +167,26 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
         />
       </label>
       {failed && <p className="error">{t('notSaved')}</p>}
+      {short && (
+        <div className="card">
+          <p>
+            {t(short.sets.length === 0 ? 'summary.whySkipped' : 'summary.hindered', {
+              name: short.name,
+            })}
+          </p>
+          <Chips
+            name={t(short.sets.length === 0 ? 'summary.whySkipped' : 'summary.hindered', {
+              name: short.name,
+            })}
+            values={HARDSHIPS}
+            selected={null}
+            label={hardshipName}
+            onSelect={(value) => void easeWorkoutExercise(id, short.id, value).then(reload)}
+          />
+          <small>{t('summary.hinderedHint')}</small>
+        </div>
+      )}
+
       <button type="button" className="bottom" onClick={onClose}>
         {t('summary.close')}
       </button>
