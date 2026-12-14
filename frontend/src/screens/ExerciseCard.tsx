@@ -251,21 +251,20 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
           {t('card.allHistory', { count: `${exercise.history.length}` })}
         </button>
       )}
+      <ExerciseAnimation slug={exercise.slug} />
+      {!hasAnimation(exercise.slug) && exercise.images.length > 0 && (
+        <div className="row">
+          {exercise.images.map((url) => (
+            <img key={url} className="photo" src={url} alt="" />
+          ))}
+        </div>
+      )}
+      <Technique
+        steps={exercise.technique}
+        mistakes={exercise.technique_mistakes}
+        tips={exercise.technique_tips}
+      />
       <section className="card">
-        <h2>{t('card.technique')}</h2>
-        <ExerciseAnimation slug={exercise.slug} />
-        {!hasAnimation(exercise.slug) && exercise.images.length > 0 && (
-          <div className="row">
-            {exercise.images.map((url) => (
-              <img key={url} className="photo" src={url} alt="" />
-            ))}
-          </div>
-        )}
-        <Technique
-          steps={exercise.technique}
-          mistakes={exercise.technique_mistakes}
-          tips={exercise.technique_tips}
-        />
         {exercise.primary_muscles.length > 0 && (
           <p>
             {t('card.primary')}: {muscles(exercise.primary_muscles)}

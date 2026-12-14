@@ -173,7 +173,7 @@ test('creates an own exercise and explains a duplicate name', async () => {
 
   createStatus = 201;
   fireEvent.click(screen.getByText('Сохранить'));
-  expect(await screen.findByText('Техника')).toBeTruthy();
+  expect(await screen.findByText('Техника выполнения')).toBeTruthy();
 });
 
 test('shows recent workouts on the card', async () => {

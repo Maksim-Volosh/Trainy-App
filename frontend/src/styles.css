@@ -4007,41 +4007,29 @@ input.search {
   margin-top: var(--s2);
 }
 
-/* Technique: one folding list; inside, steps joined by a line, then two tinted boxes. */
-.technique-fold {
-  border: 1px solid var(--line);
-  border-radius: var(--r3);
-  background: var(--surface);
-}
-
+/* Technique: one folding list; the open part lies on the page, not in a box. */
 .technique-fold summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
+  min-height: 52px;
   padding: 0 var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  background: var(--surface);
   font-weight: 600;
   cursor: pointer;
 }
 
 .technique-fold[open] summary {
-  margin-bottom: var(--s2);
-}
-
-.technique-fold > :not(summary) {
-  margin-left: var(--s4);
-  margin-right: var(--s4);
-}
-
-.technique-fold > :last-child {
-  margin-bottom: var(--s4);
+  margin-bottom: var(--s5);
 }
 
 .tech-steps {
   display: flex;
   flex-direction: column;
-  gap: var(--s5, 20px);
-  margin-top: 0;
+  gap: var(--s5);
+  margin: 0 var(--s2);
   padding: 0;
   list-style: none;
   counter-reset: step;
@@ -4049,7 +4037,7 @@ input.search {
 
 .tech-steps li {
   position: relative;
-  padding-left: 48px;
+  padding-left: 56px;
   counter-increment: step;
 }
 
@@ -4057,32 +4045,33 @@ input.search {
   content: counter(step);
   position: absolute;
   left: 0;
-  top: -2px;
+  top: -4px;
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 2px solid var(--accent);
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--accent);
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
 }
 
+/* The line starts bright under the number and fades before the next one. */
 .tech-steps li:not(:last-child)::after {
   content: '';
   position: absolute;
-  left: 15px;
-  top: 32px;
-  bottom: calc(-1 * var(--s5, 20px) - 2px);
-  width: 2px;
-  background: var(--accent-soft);
+  left: 18.5px;
+  top: 36px;
+  bottom: calc(-1 * var(--s5) - 2px);
+  width: 1.5px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
 }
 
 .tech-box {
-  margin-top: var(--s4);
+  margin-top: var(--s5);
   padding: var(--s4);
   border: 1px solid var(--line);
   border-radius: var(--r3);
