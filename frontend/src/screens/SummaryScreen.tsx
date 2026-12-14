@@ -81,7 +81,7 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
           <h2>{t('summary.records')}</h2>
           {records.map(({ item, set, record }) => (
             <p key={set.id} className="record-line">
-              <RecordMark record={record} />
+              <RecordMark record={record} set={set} />
               <span>
                 {item.name}: {formatWeight(set.weight)} × {set.reps}
                 {record.form_returned && <small> · {t('workout.formBack')}</small>}

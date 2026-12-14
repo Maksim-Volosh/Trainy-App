@@ -1700,12 +1700,18 @@ export interface components {
       form_returned: boolean;
       /** Break Days */
       break_days?: number | null;
-      /** Break From */
-      break_from?: string | null;
+      /** Returned On */
+      returned_on?: string | null;
       /** Best Weight */
       best_weight?: number | null;
       /** Best Reps */
       best_reps?: number | null;
+      /** Before Weight */
+      before_weight?: number | null;
+      /** Before Reps */
+      before_reps?: number | null;
+      /** Before Estimate */
+      before_estimate?: number | null;
     };
     /**
      * RecordKind

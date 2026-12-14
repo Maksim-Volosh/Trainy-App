@@ -3,37 +3,59 @@ import { createPortal } from 'react-dom';
 
 import type { RecordInfo } from './api/client';
 import { Cup, Sheet } from './components';
-import { formatDate, formatWeight } from './format';
+import { formatDate, formatNumber, formatWeight } from './format';
 import { t } from './i18n';
-
-const KIND_TEXT = {
-  weight: 'recordInfo.gold.weight',
-  reps: 'recordInfo.gold.reps',
-  estimate: 'recordInfo.gold.estimate',
-} as const;
 
 const TITLE = { gold: 'record.gold', blue: 'record.blue', form: 'record.form' } as const;
 
-/** What the mark means, and why this very set got it. */
-function Why({ record }: { record: RecordInfo }) {
+interface Result {
+  weight: number;
+  reps: number;
+}
+
+/** What the mark means, and why this very set got it, in numbers of this set. */
+function Why({ record, set }: { record: RecordInfo; set: Result }) {
   const lines: string[] = [];
+  const weight = formatWeight(set.weight);
   if (record.color === 'gold') {
-    for (const kind of record.kinds) lines.push(t(KIND_TEXT[kind]));
+    for (const kind of record.kinds) {
+      if (kind === 'weight' && record.before_weight != null) {
+        lines.push(
+          t('recordInfo.gold.weight', { weight, before: formatWeight(record.before_weight) }),
+        );
+      } else if (kind === 'reps' && record.before_reps != null) {
+        lines.push(
+          t('recordInfo.gold.reps', {
+            weight,
+            reps: `${set.reps}`,
+            before: `${record.before_reps}`,
+          }),
+        );
+      } else if (kind === 'estimate' && record.before_estimate != null) {
+        lines.push(
+          t('recordInfo.gold.estimate', {
+            now: formatNumber(Math.round(set.weight * (1 + set.reps / 30) * 10) / 10),
+            before: formatNumber(record.before_estimate),
+          }),
+        );
+      }
+    }
+    if (record.form_returned) lines.push(t('recordInfo.formToo'));
+  } else if (record.color === 'blue') {
+    lines.push(t('recordInfo.blue', { result: `${weight} × ${set.reps}` }));
   } else {
-    lines.push(t(record.color === 'blue' ? 'recordInfo.blue' : 'recordInfo.form'));
+    const best =
+      record.best_weight != null && record.best_reps != null
+        ? `${formatWeight(record.best_weight)} × ${record.best_reps}`
+        : `${weight} × ${set.reps}`;
+    lines.push(t('recordInfo.form', { result: best }));
   }
-  if (record.break_days != null) {
+  // The break only explains the blue cup and the check mark, not an ordinary record.
+  if (record.color !== 'gold' && record.break_days != null && record.returned_on) {
     lines.push(
       t('recordInfo.break', {
         days: `${record.break_days}`,
-        date: record.break_from ? formatDate(record.break_from) : '',
-      }),
-    );
-  }
-  if (record.color === 'form' && record.best_weight != null && record.best_reps != null) {
-    lines.push(
-      t('recordInfo.matched', {
-        result: `${formatWeight(record.best_weight)} × ${record.best_reps}`,
+        date: formatDate(record.returned_on),
       }),
     );
   }
@@ -47,7 +69,7 @@ function Why({ record }: { record: RecordInfo }) {
 }
 
 /** A cup or a check mark that explains itself when tapped. */
-export function RecordMark({ record }: { record: RecordInfo }) {
+export function RecordMark({ record, set }: { record: RecordInfo; set: Result }) {
   const [open, setOpen] = useState(false);
   const title = t(TITLE[record.color]);
   // It may sit inside a button of a set: a tap must not open the set as well.
@@ -68,7 +90,7 @@ export function RecordMark({ record }: { record: RecordInfo }) {
       {open &&
         createPortal(
           <Sheet title={title} onClose={() => setOpen(false)}>
-            <Why record={record} />
+            <Why record={record} set={set} />
           </Sheet>,
           document.body,
         )}

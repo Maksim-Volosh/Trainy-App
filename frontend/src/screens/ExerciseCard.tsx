@@ -194,7 +194,7 @@ export function HistoryEntry({ entry, caption }: { entry: History; caption?: str
               {formatWeight(set.weight)} × {set.reps}
               {set.type !== 'work' && <small className="meta"> {t(`set.${set.type}`)}</small>}
             </span>
-            {set.record && <RecordMark record={set.record} />}
+            {set.record && <RecordMark record={set.record} set={set} />}
             {set.note && <small className="meta line">{set.note}</small>}
           </li>
         ))}

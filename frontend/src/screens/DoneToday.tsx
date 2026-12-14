@@ -55,7 +55,7 @@ export function DoneToday({ id }: { id: number }) {
           <h2>{t('summary.records')}</h2>
           {records.map(({ item, set, record }) => (
             <p key={set.id} className="record-line">
-              <RecordMark record={record} />
+              <RecordMark record={record} set={set} />
               <span>
                 {item.name}: {formatWeight(set.weight)} × {set.reps}
               </span>
@@ -82,7 +82,7 @@ export function DoneToday({ id }: { id: number }) {
                         </small>
                       )}
                     </span>
-                    {set.record && <RecordMark record={set.record} />}
+                    {set.record && <RecordMark record={set.record} set={set} />}
                   </li>
                 );
               })}

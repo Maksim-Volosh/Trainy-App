@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
 from enum import StrEnum
+from typing import Any
 
 from app.engine.config import EngineConfig
 from app.engine.sets import counted_sets
@@ -33,12 +34,17 @@ class Record:
     kinds: tuple[RecordKind, ...]
     form_returned: bool = False
     # After a break (blue and form): its length in days without load on the muscles,
-    # and the day of the exercise before it.
+    # and the day of the first workout after it.
     break_days: int | None = None
-    break_from: date | None = None
+    returned_on: date | None = None
     # The best result before the break, for the form check.
     best_weight: Decimal | None = None
     best_reps: int | None = None
+    # What the set beat: the best weight, the best repetitions at this weight and the best
+    # estimate before it (since the return, for a blue cup).
+    before_weight: Decimal | None = None
+    before_reps: int | None = None
+    before_estimate: Decimal | None = None
 
 
 def estimate_max(fact: SetFact, config: EngineConfig) -> Decimal | None:
@@ -59,6 +65,13 @@ class _Best:
         self.estimate: Decimal | None = None
         self.reps: dict[Decimal, int] = {}
         self.top: SetFact | None = None
+
+    def before(self, fact: SetFact) -> dict[str, Any]:
+        return {
+            "before_weight": self.weight,
+            "before_reps": self.reps.get(fact.weight),
+            "before_estimate": self.estimate,
+        }
 
     def beaten_by(self, fact: SetFact) -> tuple[RecordKind, ...]:
         kinds = []
@@ -141,7 +154,7 @@ def find_records(
         if index and after_break(index):
             since_return = _Best(config)
             last_blue = None
-            gap = (rest_days(index) if rest_days else None, history[index - 1].day)
+            gap = (rest_days(index) if rest_days else None, session.day)
         counted = counted_sets(session)
         # The first workout ever, or after a break, only sets the starting point.
         marks: list[Record | None] = []
@@ -155,11 +168,17 @@ def find_records(
             if not starting_all:
                 gold = all_time.beaten_by(fact)
                 if gold:
-                    record = Record(RecordColor.GOLD, gold)
+                    record = Record(RecordColor.GOLD, gold, **all_time.before(fact))
                 elif since_return is not None and not starting_return:
                     blue = since_return.beaten_by(fact)
                     if blue:
-                        record = Record(RecordColor.BLUE, blue, False, *gap)
+                        record = Record(
+                            RecordColor.BLUE,
+                            blue,
+                            False,
+                            *gap,
+                            **since_return.before(fact),
+                        )
                         if last_blue is not None:
                             row, column = last_blue
                             (result[row] if row < index else marks)[column] = None

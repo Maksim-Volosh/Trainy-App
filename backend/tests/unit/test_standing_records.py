@@ -89,5 +89,5 @@ def test_a_record_after_a_break_says_how_long_it_was_and_what_was_matched() -> N
     marks = find_records(history, lambda index: index == 2, CONFIG, lambda _: 29)
     form = marks[2][0]
     assert form is not None
-    assert form.break_days == 29 and form.break_from == history[1].day
+    assert form.break_days == 29 and form.returned_on == history[2].day
     assert (form.best_weight, form.best_reps) == (Decimal("60"), 12)

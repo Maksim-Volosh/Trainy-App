@@ -233,7 +233,7 @@ function DoneSet(props: {
         <span>
           <SetText values={values} />
         </span>
-        {set.record && <RecordMark record={set.record} />}
+        {set.record && <RecordMark record={set.record} set={set} />}
       </button>
       {set.record?.form_returned && <p className="form-back">{t('workout.formBack')}</p>}
     </li>
