@@ -292,9 +292,15 @@ export function TodayScreen({
           data.whats_new && <WhatsNew onDone={reload} />
         ))}
       {active ? (
-        <button type="button" onClick={() => onWorkout(active.id)}>
-          {t('today.continue', { time: formatTime(active.started_at) })}
-        </button>
+        <>
+          <div className="head">
+            <h1>{t('today.running')}</h1>
+            <p className="hint">{t('today.startedAt', { time: formatTime(active.started_at) })}</p>
+          </div>
+          <button type="button" onClick={() => onWorkout(active.id)}>
+            {t('today.continue')}
+          </button>
+        </>
       ) : done ? (
         <DoneToday id={data.done_today!} />
       ) : (
@@ -527,14 +533,14 @@ export function TodayScreen({
           )}
         </>
       )}
-      {(data.muscles || (!active && day && !done)) && (
+      {((!active && data.muscles) || (!active && day && !done)) && (
         <ul className="group">
           {!active && day && !done && (
             <li>
               <Cell title={t('today.other')} onClick={() => setOther('menu')} />
             </li>
           )}
-          {data.muscles && (
+          {!active && data.muscles && (
             <li>
               <Cell title={weekLine(data.muscles)} onClick={onWeek} />
             </li>
