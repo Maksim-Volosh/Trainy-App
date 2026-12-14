@@ -23,7 +23,7 @@ export function isScattered(points: Why['trend'], status: Why['status']): boolea
   return points.length > 0 && (high - Math.min(...values)) / high >= SCATTER;
 }
 
-/** The best set of every workout: numbers on the side, dates below, any day on tap. */
+/** The best set of every workout, evenly spaced: numbers on the side, dates below, any day on tap. */
 export function TrendChart({
   points,
   window = 0,
@@ -37,14 +37,13 @@ export function TrendChart({
   now?: Why['now'];
 }) {
   const [picked, setPicked] = useState<number>();
-  const days = points.map((p) => Date.parse(p.date));
   const values = points.map((p) => p.e1rm);
   const low = Math.min(...values);
   const high = Math.max(...values);
   const span = Math.max(high - low, high * FLAT_SPAN);
   const mid = (high + low) / 2;
-  const x = (i: number) =>
-    LEFT + ((days[i] - days[0]) / (days[days.length - 1] - days[0] || 1)) * (WIDTH - LEFT - RIGHT);
+  // Every workout the same distance from the next: the groups stay as wide as each other.
+  const x = (i: number) => LEFT + (i / (points.length - 1 || 1)) * (WIDTH - LEFT - RIGHT);
   const y = (value: number) => TOP + (0.5 - (value - mid) / span) * (HEIGHT - TOP - BOTTOM);
 
   // The two groups the verdict compares: the latest workouts and as many before them.
@@ -96,8 +95,12 @@ export function TrendChart({
             <g key={group.key} className={`band ${group.key}`}>
               <rect x={left} y={TOP - 4} width={right - left} height={HEIGHT - BOTTOM - TOP + 4} />
               <line x1={left} x2={right} y1={y(group.level)} y2={y(group.level)} />
-              <text x={left + 4} y={TOP - 10}>
-                {group.label} {formatNumber(Math.round(group.level))}
+              <text
+                x={group.key === 'then' ? left + 4 : right - 4}
+                y={TOP - 10}
+                textAnchor={group.key === 'then' ? 'start' : 'end'}
+              >
+                {group.label} {formatNumber(Math.round(group.level * 10) / 10)}
               </text>
             </g>
           );
