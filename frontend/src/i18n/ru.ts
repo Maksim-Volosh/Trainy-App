@@ -364,6 +364,7 @@ export const ru = {
   'today.noDays': 'В активной программе пока нет дней.',
   'today.createProgram': 'Создать программу',
   'today.continue': 'Продолжить тренировку',
+  'today.nowSet': 'Подход {number} из {total}',
   'today.running': 'Тренировка идёт',
   'today.startedAt': 'Начата в {time}',
   'area.shoulder': 'Плечо',

@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   changePlan,
   getToday,
+  getWorkout,
+  type Workout,
   reportPain,
   type Area,
   startWorkout,
@@ -50,6 +52,30 @@ function weekLine(muscles: MuscleVolume[]): string {
   const done = formatNumber(sum((m) => m.sets));
   const plan = sum((m) => m.planned ?? 0);
   return plan ? t('today.week', { done, plan: formatNumber(plan) }) : t('today.weekDone', { done });
+}
+
+/** Where the running workout stands: the exercise, the set and what is advised for it. */
+function RunningNow({ id }: { id: number }) {
+  const load = useCallback(() => getWorkout(id), [id]);
+  const { data } = useLoad<Workout>(load);
+  const item = data?.exercises.find((exercise) => exercise.planned.length > 0);
+  if (!item) return null;
+  const set = item.planned[0];
+  const number = item.sets.length + 1;
+  const total = item.sets.length + item.planned.length;
+  const suggestion = item.suggestion;
+  const main = suggestion ? mainReason(suggestion) : undefined;
+  return (
+    <div className="card">
+      <p className="cell-title">{item.name}</p>
+      <strong>
+        {t('today.nowSet', { number: `${number}`, total: `${total}` })}
+        {set.weight !== null && ` · ${formatWeight(set.weight)} × ${set.reps}`}
+        {set.type === 'warmup' && ` (${t('set.warmup')})`}
+      </strong>
+      {suggestion && main && <small>{reasonText(main, suggestion)}</small>}
+    </div>
+  );
 }
 
 const PAUSE_ANSWERS: BreakReason[] = ['sick', 'injury', 'rest'];
@@ -297,6 +323,7 @@ export function TodayScreen({
             <h1>{t('today.running')}</h1>
             <p className="hint">{t('today.startedAt', { time: formatTime(active.started_at) })}</p>
           </div>
+          <RunningNow id={active.id} />
           <button type="button" onClick={() => onWorkout(active.id)}>
             {t('today.continue')}
           </button>
