@@ -11,6 +11,7 @@ const CURL = {
   primary_muscles: ['biceps'],
   equipment: 'barbell',
   is_custom: false,
+  is_compound: false,
   is_done: true,
   image: null,
 };

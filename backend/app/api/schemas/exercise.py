@@ -33,6 +33,7 @@ class ExerciseSummaryResponse(BaseModel):
     equipment: Equipment
     is_custom: bool
     is_done: bool
+    is_compound: bool
     image: str | None
 
 
@@ -159,6 +160,7 @@ def map_exercise_to_summary(
         equipment=exercise.equipment,
         is_custom=exercise.owner_id is not None,
         is_done=is_done,
+        is_compound=exercise.is_compound,
         image=image_base_url + exercise.images[0] if exercise.images else None,
     )
 

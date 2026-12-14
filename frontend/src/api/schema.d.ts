@@ -1155,6 +1155,8 @@ export interface components {
       is_custom: boolean;
       /** Is Done */
       is_done: boolean;
+      /** Is Compound */
+      is_compound: boolean;
       /** Image */
       image: string | null;
     };

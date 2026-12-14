@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { searchExercises, type Equipment, type ExerciseSummary, type Muscle } from '../api/client';
-import { LoadError, Skeleton } from '../components';
+import { LoadError, Sheet, Skeleton } from '../components';
 import { options, t } from '../i18n';
 import { useLoad } from '../useLoad';
 
@@ -20,6 +20,16 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
   const [query, setQuery] = useState('');
   const [muscle, setMuscle] = useState<Muscle | ''>('');
   const [equipment, setEquipment] = useState<Equipment | ''>('');
+  const [kind, setKind] = useState<'' | 'compound' | 'isolation'>('');
+  const [mine, setMine] = useState<'' | 'done' | 'new' | 'custom'>('');
+  const [filters, setFilters] = useState(false);
+  const active = [equipment, kind, mine].filter(Boolean).length;
+  const reset = () => {
+    setMuscle('');
+    setEquipment('');
+    setKind('');
+    setMine('');
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => setQuery(text.trim()), SEARCH_DELAY_MS);
@@ -32,14 +42,22 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
   }, [query, muscle, equipment, version]);
   const { data, error, reload } = useLoad(load);
 
+  const shown = (data ?? []).filter(
+    (exercise) =>
+      (kind === '' || exercise.is_compound === (kind === 'compound')) &&
+      (mine === '' ||
+        (mine === 'done' && exercise.is_done) ||
+        (mine === 'new' && !exercise.is_done) ||
+        (mine === 'custom' && exercise.is_custom)),
+  );
   // Without a query the server puts the done exercises first.
-  const hasDone = !query && data?.some((exercise) => exercise.is_done);
+  const hasDone = !query && !mine && shown.some((exercise) => exercise.is_done);
   const sections: { title?: string; items: ExerciseSummary[] }[] = hasDone
     ? [
-        { title: t('list.done'), items: data!.filter((exercise) => exercise.is_done) },
-        { title: t('list.other'), items: data!.filter((exercise) => !exercise.is_done) },
+        { title: t('list.done'), items: shown.filter((exercise) => exercise.is_done) },
+        { title: t('list.other'), items: shown.filter((exercise) => !exercise.is_done) },
       ]
-    : [{ items: data ?? [] }];
+    : [{ items: shown }];
 
   return (
     <>
@@ -54,36 +72,83 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
         autoComplete="off"
         spellCheck={false}
       />
-      <div className="row">
-        <select
-          value={muscle}
-          onChange={(event) => setMuscle(event.target.value as Muscle | '')}
-          aria-label={t('list.muscle')}
-        >
-          <option value="">{t('list.allMuscles')}</option>
-          {options<Muscle>('muscle').map((value) => (
-            <option key={value} value={value}>
-              {t(`muscle.${value}`)}
-            </option>
-          ))}
-        </select>
-        <select
-          value={equipment}
-          onChange={(event) => setEquipment(event.target.value as Equipment | '')}
-          aria-label={t('list.equipment')}
-        >
-          <option value="">{t('list.allEquipment')}</option>
-          {options<Equipment>('equipment').map((value) => (
-            <option key={value} value={value}>
-              {t(`equipment.${value}`)}
-            </option>
-          ))}
-        </select>
+      <div className="chips scroll" role="group" aria-label={t('list.muscle')}>
+        {['' as const, ...options<Muscle>('muscle')].map((value) => (
+          <button
+            key={value || 'all'}
+            type="button"
+            className="chip"
+            aria-pressed={muscle === value}
+            onClick={() => setMuscle(value)}
+          >
+            {value ? t(`muscle.${value}`) : t('list.allMuscles')}
+          </button>
+        ))}
       </div>
+      <div className="row filter-bar">
+        <button type="button" className="secondary" onClick={() => setFilters(true)}>
+          {t('list.filters')}
+          {active > 0 && <span className="count">{active}</span>}
+        </button>
+        {(active > 0 || muscle) && (
+          <button type="button" className="link" onClick={reset}>
+            {t('list.reset')}
+          </button>
+        )}
+      </div>
+      {filters && (
+        <Sheet title={t('list.filters')} onClose={() => setFilters(false)}>
+          <h2>{t('list.equipment')}</h2>
+          <div className="chips">
+            {['' as const, ...options<Equipment>('equipment')].map((value) => (
+              <button
+                key={value || 'any'}
+                type="button"
+                className="chip"
+                aria-pressed={equipment === value}
+                onClick={() => setEquipment(value)}
+              >
+                {value ? t(`equipment.${value}`) : t('list.allEquipment')}
+              </button>
+            ))}
+          </div>
+          <h2>{t('list.kind')}</h2>
+          <div className="chips">
+            {(['', 'compound', 'isolation'] as const).map((value) => (
+              <button
+                key={value || 'any'}
+                type="button"
+                className="chip"
+                aria-pressed={kind === value}
+                onClick={() => setKind(value)}
+              >
+                {t(`list.kind.${value || 'any'}`)}
+              </button>
+            ))}
+          </div>
+          <h2>{t('list.mine')}</h2>
+          <div className="chips">
+            {(['', 'done', 'new', 'custom'] as const).map((value) => (
+              <button
+                key={value || 'any'}
+                type="button"
+                className="chip"
+                aria-pressed={mine === value}
+                onClick={() => setMine(value)}
+              >
+                {t(`list.mine.${value || 'any'}`)}
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={() => setFilters(false)}>
+            {t('list.show', { count: `${shown.length}` })}
+          </button>
+        </Sheet>
+      )}
 
       {error !== undefined && <LoadError onRetry={reload} />}
       {error === undefined && data === undefined && <Skeleton />}
-      {data?.length === 0 && <p className="hint">{t('list.empty')}</p>}
+      {data !== undefined && shown.length === 0 && <p className="hint">{t('list.empty')}</p>}
       {sections.map(({ title, items }) => (
         <section key={title ?? 'all'}>
           {title && items.length > 0 && <h2>{title}</h2>}

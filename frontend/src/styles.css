@@ -4195,3 +4195,38 @@ button.link.quiet {
   align-items: center;
   cursor: pointer;
 }
+
+/* Library filters: muscles scroll sideways, the rest lives in a sheet. */
+.chips.scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--s4));
+  padding: 0 var(--s4);
+}
+
+.chips.scroll button.chip {
+  flex: none;
+}
+
+.filter-bar {
+  align-items: center;
+}
+
+.filter-bar > button.secondary {
+  flex: none;
+}
+
+.filter-bar > button.link {
+  flex: none;
+  margin-left: auto;
+}
+
+.filter-bar .count {
+  margin-left: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 13px;
+}

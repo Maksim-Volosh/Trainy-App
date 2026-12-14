@@ -12,6 +12,7 @@ const SUMMARY = {
   primary_muscles: ['chest'],
   equipment: 'dumbbell',
   is_custom: false,
+  is_compound: false,
   is_done: false,
   image: null,
 };
@@ -166,7 +167,10 @@ test('creates an own exercise and explains a duplicate name', async () => {
   expect(screen.getByText('Нужны название и хотя бы одна основная мышца.')).toBeTruthy();
 
   fireEvent.change(screen.getByLabelText('Название'), { target: { value: 'Моя тяга' } });
-  fireEvent.click(screen.getAllByText('Широчайшие', { selector: 'button' })[0]);
+  const chip = screen
+    .getAllByText('Широчайшие', { selector: 'button' })
+    .find((button) => !button.closest('.scroll'))!;
+  fireEvent.click(chip);
   createStatus = 409;
   fireEvent.click(screen.getByText('Сохранить'));
   expect(await screen.findByText('Упражнение с таким названием уже есть.')).toBeTruthy();
@@ -479,4 +483,15 @@ test('opens a section of the profile and saves a field left by the back button',
   expect(sent).toEqual([['/api/coach-settings', { ...COACH, bar_weight: 15 }]]);
   expect(await screen.findByText('Что беречь')).toBeTruthy();
   delete (window as { Telegram?: unknown }).Telegram;
+});
+
+test('filters the library by kind and by what was done', async () => {
+  await openList();
+  fireEvent.click(screen.getByText('Фильтры'));
+  fireEvent.click(screen.getByText('Базовое'));
+  expect(screen.getByText('Показать: 0')).toBeTruthy();
+  fireEvent.click(screen.getByText('Показать: 0'));
+  expect(screen.getByText(/Ничего не нашлось/)).toBeTruthy();
+  fireEvent.click(screen.getByText('Сбросить'));
+  expect(screen.getByText('Жим гантелей на наклонной скамье')).toBeTruthy();
 });
