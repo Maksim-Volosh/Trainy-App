@@ -48,15 +48,35 @@ def counted_sets(session: Session) -> list[SetFact]:
     return [s for s in sets if s.weight >= heaviest * IMPORT_WARMUP_SHARE]
 
 
-def working_weight(session: Session, scheme: Scheme, reps_low: int) -> Decimal:
-    """The heaviest weight of a pyramid; otherwise the heaviest one a set reached the range with.
+def _lowered_after(sets: list[SetFact], index: int, reps_low: int, reps_high: int | None) -> bool:
+    """A set to failure after which the weight was lowered and a lighter set reached the range:
+    the heavier weight was more than could be repeated, so it is not the one worked with.
+    A failure at the top of the range is no sign of that."""
+    fact = sets[index]
+    if reps_high is not None and fact.reps >= reps_high:
+        return False
+    return fact.kind == Kind.FAILURE and any(
+        later.weight < fact.weight and later.reps >= reps_low for later in sets[index + 1 :]
+    )
+
+
+def working_weight(
+    session: Session, scheme: Scheme, reps_low: int, reps_high: int | None = None
+) -> Decimal:
+    """The heaviest weight of a pyramid; otherwise the heaviest one a set reached the range with,
+    not counting a weight at which a set went to failure and was then lowered from.
 
     When no set did, the most used one.
     """
     weights = [s.weight for s in counted_sets(session)]
     if scheme == Scheme.PYRAMID:
         return max(weights)
-    in_range = [s.weight for s in counted_sets(session) if s.reps >= reps_low]
+    sets = counted_sets(session)
+    in_range = [
+        s.weight
+        for index, s in enumerate(sets)
+        if s.reps >= reps_low and not _lowered_after(sets, index, reps_low, reps_high)
+    ]
     # One set with a weight is a peak, not the weight the user works with.
     counts = Counter(in_range)
     own = [weight for weight, count in counts.items() if count >= _OWN_SETS]
@@ -77,9 +97,11 @@ def observed_step(history: tuple[Session, ...], step: Decimal) -> Decimal:
     return step
 
 
-def judged_sets(session: Session, scheme: Scheme, reps_low: int) -> list[SetFact]:
+def judged_sets(
+    session: Session, scheme: Scheme, reps_low: int, reps_high: int | None = None
+) -> list[SetFact]:
     """The sets the progression rules look at."""
-    weight = working_weight(session, scheme, reps_low)
+    weight = working_weight(session, scheme, reps_low, reps_high)
     return [s for s in counted_sets(session) if s.weight == weight]
 
 

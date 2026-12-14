@@ -143,7 +143,7 @@ class GetExercise:
             suggestion,
             progress=progress,
             working_weight=(
-                working_weight(last, detect_scheme(last), plan.reps_low)
+                working_weight(last, detect_scheme(last), plan.reps_low, plan.reps_high)
                 if last and counted_sets(last)
                 else None
             ),

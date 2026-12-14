@@ -166,7 +166,7 @@ class SuggestExercise:
         step = self.step_for(exercise, own_step, weight_type, history)
         return ExerciseSuggestion(
             made,
-            working_weight(done[-1], target.scheme, target.reps_low),
+            working_weight(done[-1], target.scheme, target.reps_low, target.reps_high),
             next_weight=made.weight + step if made.main in _LEADS_ON else None,
             entry=self._entry(user_id, exercise.id, facts, made, own_step is not None),
         )

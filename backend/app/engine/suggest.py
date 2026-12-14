@@ -113,10 +113,10 @@ def _choose(
     """
     target = facts.target
     last = facts.history[-1]
-    last_weight = working_weight(last, target.scheme, target.reps_low)
+    last_weight = working_weight(last, target.scheme, target.reps_low, target.reps_high)
     if draft.weight <= last_weight:
         return draft, target.reps_high, ()
-    sets = judged_sets(last, target.scheme, target.reps_low)
+    sets = judged_sets(last, target.scheme, target.reps_low, target.reps_high)
 
     top = target.reps_high
     if target.progression == Progression.REPS:
@@ -162,14 +162,14 @@ def _find_off_range(facts: Facts) -> _OffRange | None:
 
     One step above with a repetition short is an ordinary miss and is not meant.
     """
-    low = facts.target.reps_low
-    heavy = judged_sets(facts.history[-1], facts.target.scheme, low)
+    low, high = facts.target.reps_low, facts.target.reps_high
+    heavy = judged_sets(facts.history[-1], facts.target.scheme, low, high)
     weight = heavy[0].weight
     if weight <= 0 or any(s.reps >= low for s in heavy):
         return None
     # The same weight falling short twice running is for the failure rule.
     if len(facts.history) > 1:
-        before = judged_sets(facts.history[-2], facts.target.scheme, low)
+        before = judged_sets(facts.history[-2], facts.target.scheme, low, high)
         if before[0].weight == weight and any(s.reps < low for s in before):
             return None
     for session in reversed(facts.history):
@@ -208,11 +208,11 @@ def _skip_light_day(facts: Facts, config: EngineConfig) -> Facts:
     if len(facts.history) < 2 or facts.pain or facts.break_reason in _UNWELL:
         return facts
     before, last = facts.history[-2:]
-    scheme, low = facts.target.scheme, facts.target.reps_low
-    weight = working_weight(last, scheme, low)
+    scheme, low, high = facts.target.scheme, facts.target.reps_low, facts.target.reps_high
+    weight = working_weight(last, scheme, low, high)
     if (
         weight <= 0
-        or weight > working_weight(before, scheme, low) * config.light_day_share
+        or weight > working_weight(before, scheme, low, high) * config.light_day_share
         or missed(before, facts)
         or any(before.day < day <= facts.today for day in facts.unwell_days)
         or (last.day - before.day).days > config.familiar_days
@@ -237,8 +237,8 @@ def _find_proven(facts: Facts, config: EngineConfig) -> _Proven | None:
     careful = facts.pain or facts.break_reason in _UNWELL
     if target.scheme != Scheme.STRAIGHT or careful or len(facts.history) < 2:
         return None
-    low = target.reps_low
-    current = working_weight(facts.history[-1], target.scheme, low)
+    low, high = target.reps_low, target.reps_high
+    current = working_weight(facts.history[-1], target.scheme, low, high)
     recent = facts.history[-config.proven_lookback :]
     found: tuple[Decimal, int] | None = None
     for index, session in enumerate(recent):
@@ -250,7 +250,7 @@ def _find_proven(facts: Facts, config: EngineConfig) -> _Proven | None:
         return None
     # Two light workouts running are a step down taken on purpose.
     light = found[0] * config.light_day_share
-    if all(working_weight(x, target.scheme, low) <= light for x in recent[-2:]):
+    if all(working_weight(x, target.scheme, low, high) <= light for x in recent[-2:]):
         return None
     weight, index = found
     # Falling short with it since then takes the proof back.
@@ -292,7 +292,9 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
     judged = facts if off is None else _as_last(facts, off.usual)
     if proven is not None and proven.lately:
         judged = _as_last(facts, proven.sets)
-    draft = Draft(weight=working_weight(judged.history[-1], target.scheme, target.reps_low))
+    draft = Draft(
+        weight=working_weight(judged.history[-1], target.scheme, target.reps_low, target.reps_high)
+    )
     for rule in BASE:
         draft = rule(draft, judged, config)
     draft, reps_high, options = _choose(draft, judged, config)

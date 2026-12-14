@@ -106,20 +106,37 @@ def test_otherwise_adds_repetitions() -> None:
     assert (suggestion.weight, codes(suggestion)) == (Decimal(20), [Code.ADD_REPS])
 
 
-def test_a_weight_reached_after_a_failure_says_so() -> None:
+def test_a_weight_lowered_from_after_a_failure_is_not_the_working_weight() -> None:
     sets = (
         work("120", 7, kind=Kind.FAILURE),
         work("115", 8, kind=Kind.FAILURE),
-        work("110", 10),
+        work("110", 10, 1),
     )
 
     suggestion = run(session(3, *sets))
 
-    assert (suggestion.weight, suggestion.main) == (Decimal(115), Code.ADD_REPS)
+    # 115 was reached only with nothing left and the weight was lowered after it.
+    assert (suggestion.weight, suggestion.main) == (Decimal(110), Code.ADD_REPS)
     reason = suggestion.reasons[-1]
-    assert (reason.params["after"], reason.params["done"]) == ("120", "8")
-    steady = run(session(3, work("20", 12), work("20", 11), work("20", 10)))
-    assert "after" not in steady.reasons[-1].params
+    assert (reason.params["after"], reason.params["done"]) == ("120", "10")
+
+
+def test_failures_that_were_not_lowered_from_keep_their_weight() -> None:
+    held = run(session(3, *[work("100", 8, kind=Kind.FAILURE)] * 3))
+    last = run(session(3, work("100", 10), work("100", 9), work("100", 8, kind=Kind.FAILURE)))
+    ladder = run(
+        session(3, work("80", 12), work("100", 10), work("120", 8, kind=Kind.FAILURE)),
+        target=Target(Scheme.PYRAMID, 3, 6, 10),
+    )
+
+    assert (held.weight, last.weight, ladder.weight) == (Decimal(100), Decimal(100), Decimal(120))
+    assert "after" not in held.reasons[-1].params
+
+
+def test_a_failure_at_the_top_of_the_range_is_still_a_weight_that_can_be_worked_with() -> None:
+    suggestion = run(session(3, work("120", 12, kind=Kind.FAILURE), work("110", 12)))
+
+    assert suggestion.weight == Decimal(120)
 
 
 def test_drop_sets_and_lighter_sets_do_not_count() -> None:

@@ -49,13 +49,13 @@ class Draft:
 
 
 def missed(session: Session, facts: Facts) -> bool:
-    sets = judged_sets(session, facts.target.scheme, facts.target.reps_low)
+    sets = judged_sets(session, facts.target.scheme, facts.target.reps_low, facts.target.reps_high)
     return any(s.reps < facts.target.reps_low for s in sets)
 
 
 def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     last = facts.history[-1]
-    sets = judged_sets(last, facts.target.scheme, facts.target.reps_low)
+    sets = judged_sets(last, facts.target.scheme, facts.target.reps_low, facts.target.reps_high)
     if facts.target.progression == Progression.EVERY:
         if missed(last, facts):
             return draft  # the failure rule explains what happens next
@@ -126,7 +126,7 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
 def _at_the_limit(session: Session, facts: Facts) -> bool:
     """Every set done with nothing left, and not past the top of the range."""
     target = facts.target
-    sets = judged_sets(session, target.scheme, target.reps_low)
+    sets = judged_sets(session, target.scheme, target.reps_low, target.reps_high)
     enough = target.reps_high if target.progression == Progression.REPS else target.reps_low
     return (
         all(reserve_of(s) == 0 for s in sets)
@@ -140,17 +140,18 @@ def apply_reserve(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         return draft
     target = facts.target
     last = facts.history[-1]
-    sets = judged_sets(last, target.scheme, target.reps_low)
+    sets = judged_sets(last, target.scheme, target.reps_low, target.reps_high)
     # Not every set has to be marked, but the last one has to be.
     if reserve_of(sets[-1]) is None:
         return draft
-    last_weight = working_weight(last, target.scheme, target.reps_low)
+    last_weight = working_weight(last, target.scheme, target.reps_low, target.reps_high)
     if _at_the_limit(last, facts):
         previous = facts.history[-2] if len(facts.history) > 1 else None
         # The limit holds a weight once.
         if (
             previous is not None
-            and working_weight(previous, target.scheme, target.reps_low) == last_weight
+            and working_weight(previous, target.scheme, target.reps_low, target.reps_high)
+            == last_weight
             and _at_the_limit(previous, facts)
         ):
             return draft
@@ -169,12 +170,13 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not missed(last, facts):
         return draft
     scheme = facts.target.scheme
-    weight = working_weight(last, scheme, facts.target.reps_low)
+    weight = working_weight(last, scheme, facts.target.reps_low, facts.target.reps_high)
     low = facts.target.reps_low
     previous = facts.history[-2] if len(facts.history) > 1 else None
     twice = (
         previous is not None
-        and working_weight(previous, scheme, facts.target.reps_low) == weight
+        and working_weight(previous, scheme, facts.target.reps_low, facts.target.reps_high)
+        == weight
         and missed(previous, facts)
     )
     if not twice:
@@ -182,7 +184,7 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     lighter = [
         w
         for s in reversed(facts.history)
-        if (w := working_weight(s, scheme, facts.target.reps_low)) < weight
+        if (w := working_weight(s, scheme, facts.target.reps_low, facts.target.reps_high)) < weight
     ]
     back = lighter[0] if lighter else weight - facts.step
     return draft.explain(Rule.FAILURE, Code.MISSED_TWICE, back, low=low)
@@ -253,7 +255,9 @@ def _weight_in_range(history: tuple[Session, ...], facts: Facts) -> Decimal | No
     """The latest working weight every set of which stayed within the range."""
     for session in reversed(history):
         if not missed(session, facts):
-            return working_weight(session, facts.target.scheme, facts.target.reps_low)
+            return working_weight(
+                session, facts.target.scheme, facts.target.reps_low, facts.target.reps_high
+            )
     return None
 
 
@@ -276,7 +280,7 @@ def _apply_return(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         or any(max(f.weight for f in counted_sets(s)) >= before or missed(s, facts) for s in since)
     ):
         return draft
-    weight = working_weight(since[-1], scheme, facts.target.reps_low)
+    weight = working_weight(since[-1], scheme, facts.target.reps_low, facts.target.reps_high)
     back = _way_back(weight, before, facts.step)
     return draft.explain(Rule.BREAK, Code.RETURNING, back, before=before, step=back - weight)
 
@@ -289,7 +293,10 @@ def _warn_injury(draft: Draft) -> Draft:
 def _hold_unwell(draft: Draft, facts: Facts, pause: int) -> Draft:
     """No adding after sickness or with an injury."""
     weight = min(
-        draft.weight, working_weight(facts.history[-1], facts.target.scheme, facts.target.reps_low)
+        draft.weight,
+        working_weight(
+            facts.history[-1], facts.target.scheme, facts.target.reps_low, facts.target.reps_high
+        ),
     )
     if facts.break_reason == BreakReason.SICK:
         return draft.explain(Rule.BREAK, Code.SHORT_SICK, weight, days=pause)
@@ -308,7 +315,7 @@ def _after_long_gap(draft: Draft, facts: Facts, config: EngineConfig, days: int)
     with it were not far above the top of the range.
     """
     last = facts.history[-1]
-    usual = working_weight(last, facts.target.scheme, facts.target.reps_low)
+    usual = working_weight(last, facts.target.scheme, facts.target.reps_low, facts.target.reps_high)
     step = facts.step
     code = Code.LONG_GAP_HOLD
     weight = usual
@@ -322,7 +329,9 @@ def _after_long_gap(draft: Draft, facts: Facts, config: EngineConfig, days: int)
             weight = max(weight, floor)
     if draft.weight < weight:
         return draft  # another rule already goes lower
-    last_weight = working_weight(last, facts.target.scheme, facts.target.reps_low)
+    last_weight = working_weight(
+        last, facts.target.scheme, facts.target.reps_low, facts.target.reps_high
+    )
     if weight < last_weight:
         draft = replace(draft, flags=(*draft.flags, Flag.AFTER_BREAK))
     return draft.explain(Rule.BREAK, code, weight, days=days, weeks=days // 7, usual=usual)
@@ -332,7 +341,9 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.addons.breaks:
         return draft
     last = facts.history[-1]
-    last_weight = working_weight(last, facts.target.scheme, facts.target.reps_low)
+    last_weight = working_weight(
+        last, facts.target.scheme, facts.target.reps_low, facts.target.reps_high
+    )
     pause = _recent_rest(facts, config)
     reason = facts.break_reason
     level = max((b for b in config.breaks if pause >= b.days), key=lambda b: b.days, default=None)
@@ -403,13 +414,18 @@ def apply_pain(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.pain:
         return draft
     weight = min(
-        draft.weight, working_weight(facts.history[-1], facts.target.scheme, facts.target.reps_low)
+        draft.weight,
+        working_weight(
+            facts.history[-1], facts.target.scheme, facts.target.reps_low, facts.target.reps_high
+        ),
     )
     return draft.explain(Rule.PAIN, Code.PAIN_HOLD, weight)
 
 
 def apply_readiness(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
-    last_weight = working_weight(facts.history[-1], facts.target.scheme, facts.target.reps_low)
+    last_weight = working_weight(
+        facts.history[-1], facts.target.scheme, facts.target.reps_low, facts.target.reps_high
+    )
     if not facts.readiness_low or draft.weight <= last_weight:
         return draft
     return draft.explain(Rule.READINESS, Code.READINESS_HOLD, last_weight)
@@ -417,7 +433,9 @@ def apply_readiness(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
 
 def apply_bounds(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     """The weight stays what its type can mean; a rule never moves it past what was done."""
-    last_weight = working_weight(facts.history[-1], facts.target.scheme, facts.target.reps_low)
+    last_weight = working_weight(
+        facts.history[-1], facts.target.scheme, facts.target.reps_low, facts.target.reps_high
+    )
     if facts.weight_type == WeightType.ASSISTED:
         most = max(Decimal(0), last_weight)
         if draft.weight > most:
