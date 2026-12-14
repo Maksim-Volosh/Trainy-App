@@ -12,6 +12,8 @@ export const hardshipName = (reason: Hardship) => t(`hardship.${reason}`);
 interface Props {
   /** "ease": a hard day; "remove": the exercise is about to be dropped. */
   mode: 'ease' | 'remove';
+  /** A free workout says "remove", a program day says "skip". */
+  fromProgram?: boolean;
   /** A tenth and a fifth lighter than the working weight; null when nothing is lighter. */
   tiredWeight: number | null;
   sickWeight: number | null;
@@ -41,7 +43,13 @@ export function HardshipSheet(props: Props) {
 
   return (
     <Sheet
-      title={t(mode === 'remove' ? 'hardship.removeTitle' : 'hardship.title')}
+      title={t(
+        mode === 'remove'
+          ? props.fromProgram === false
+            ? 'hardship.removeFreeTitle'
+            : 'hardship.removeTitle'
+          : 'hardship.title',
+      )}
       onClose={props.onClose}
     >
       {reason === null ? (
@@ -109,7 +117,9 @@ export function HardshipSheet(props: Props) {
             className="choice danger"
             onClick={done(() => props.onRemove(reason))}
           >
-            <strong>{t('workout.skipExercise')}</strong>
+            <strong>
+              {t(props.fromProgram === false ? 'workout.removeExercise' : 'workout.skipExercise')}
+            </strong>
           </button>
         </>
       )}

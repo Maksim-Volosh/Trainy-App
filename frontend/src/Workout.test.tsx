@@ -728,13 +728,14 @@ test('leaving the hard-day sheet without choosing changes nothing', async () => 
   expect(requests.some((r) => r.method === 'PUT' && r.url.endsWith('/hardship'))).toBe(false);
 });
 
-test('in a free workout "remove" just removes, without asking why', async () => {
+test('a free workout asks why too, and "no reason" removes it', async () => {
   workout.source = 'empty';
   await renderScreen();
   menu();
   fireEvent.click(screen.getByText('Убрать упражнение'));
+  expect(await screen.findByRole('dialog', { name: 'Почему убираем?' })).toBeTruthy();
+  fireEvent.click(screen.getByText('Без причины'));
   await vi.waitFor(() => expect(requests.some((r) => r.method === 'DELETE')).toBe(true));
-  expect(screen.queryByRole('dialog', { name: 'Почему пропускаем?' })).toBeNull();
 });
 
 test('"something hurts" opens the pain questions', async () => {

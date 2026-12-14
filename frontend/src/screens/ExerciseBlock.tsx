@@ -653,7 +653,7 @@ export function ExerciseBlock(props: Props) {
 
   const removeExercise = async () => {
     // Nothing recorded yet: the reason is asked first, it can be skipped.
-    if (!done.length) return props.fromProgram ? setSheet('drop') : actions.removeExercise();
+    if (!done.length) return setSheet('drop');
     if (await confirm(t('workout.removeConfirm'))) actions.removeExercise();
   };
 
@@ -1001,6 +1001,7 @@ export function ExerciseBlock(props: Props) {
       {sheet === 'drop' && (
         <HardshipSheet
           mode="remove"
+          fromProgram={props.fromProgram}
           tiredWeight={item.tired_weight}
           sickWeight={item.lighter_weight}
           plannedSets={item.plan?.sets ?? 0}

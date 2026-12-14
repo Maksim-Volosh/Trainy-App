@@ -69,3 +69,21 @@ test('shows how the finished workout went', async () => {
   const rows = [...document.querySelectorAll('.done-sets li')].map((row) => row.textContent);
   expect(rows).toEqual(['140 кг × 10', '242,5 кг × 8', 'М40 кг × 6ещё мог 0']);
 });
+
+test('names what was skipped and asks why', async () => {
+  const finished = {
+    ...WORKOUT,
+    exercises: [],
+    removed: [{ exercise_id: 9, name: 'Подъём штанги на бицепс', reason: null }],
+  };
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.resolve(new Response(JSON.stringify(finished), { status: 200 }))),
+  );
+
+  render(<DoneToday id={11} />);
+
+  expect(await screen.findByText('Пропущено')).toBeTruthy();
+  screen.getByText('Почему пропустил «Подъём штанги на бицепс»?');
+  screen.getByRole('button', { name: 'Болею' });
+});

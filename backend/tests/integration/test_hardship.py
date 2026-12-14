@@ -44,7 +44,7 @@ async def test_a_reason_alone_leaves_the_sets(
     assert first["plan"]["sets"] == planned
 
 
-async def test_a_free_workout_just_removes(
+async def test_a_free_workout_keeps_a_named_reason_but_not_a_silent_removal(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:
     auth = headers(make_init_data)
@@ -52,7 +52,11 @@ async def test_a_free_workout_just_removes(
     response = await client.delete(f"{url(workout, 1)}?reason=no_energy", headers=auth)
     body = response.json()
     assert len(body["exercises"]) == 1
-    assert body["removed"] == []
+    assert [r["reason"] for r in body["removed"]] == ["no_energy"]
+
+    silent = await client.delete(url(body, 0), headers=auth)
+    assert silent.json()["exercises"] == []
+    assert len(silent.json()["removed"]) == 1
 
 
 async def test_a_skipped_exercise_of_a_program_is_named_with_its_reason(
@@ -87,3 +91,21 @@ async def test_an_unknown_reason_is_refused(
         f"{url(workout, 0)}/hardship", json={"reason": "bored"}, headers=auth
     )
     assert response.status_code == 422
+
+
+async def test_the_reason_of_a_skipped_exercise_can_be_told_afterwards(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    workout = (
+        await client.post("/api/workouts", json={"today": TODAY, "day_id": days[0]}, headers=auth)
+    ).json()
+    item = workout["exercises"][0]["id"]
+    base = f"/api/workouts/{workout['id']}"
+    await client.delete(f"{base}/exercises/{item}", headers=auth)
+
+    named = await client.put(
+        f"{base}/removed/{exercise}/reason", json={"reason": "sick"}, headers=auth
+    )
+    assert [r["reason"] for r in named.json()["removed"]] == ["sick"]

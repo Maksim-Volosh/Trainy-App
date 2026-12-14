@@ -489,6 +489,7 @@ export const ru = {
   'workout.removeExercise': 'Убрать упражнение',
   'workout.skipExercise': 'Пропустить упражнение',
   'hardship.title': 'Что случилось?',
+  'hardship.removeFreeTitle': 'Почему убираем?',
   'hardship.removeTitle': 'Почему пропускаем?',
   'hardship.no_energy': 'Нет сил',
   'hardship.sick': 'Болею',

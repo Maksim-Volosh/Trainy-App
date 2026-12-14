@@ -8,6 +8,7 @@ from app.api.schemas.workout import (
     HardshipRequest,
     NewSetRequest,
     OrderRequest,
+    ReasonRequest,
     ReplaceExerciseRequest,
     ReplacementData,
     RestAdjustRequest,
@@ -153,6 +154,21 @@ async def remove_workout_exercise(
     await container.change_workout().remove_exercise(
         user.id, workout_id, workout_exercise_id, reason
     )
+    return await _respond(container, user.id, workout_id)
+
+
+@router.put(
+    "/workouts/{workout_id}/removed/{exercise_id}/reason",
+    response_model=WorkoutResponse,
+)
+async def name_removed_exercise(
+    workout_id: int,
+    exercise_id: int,
+    request: ReasonRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> WorkoutResponse:
+    await container.change_workout().name_removed(user.id, workout_id, exercise_id, request.reason)
     return await _respond(container, user.id, workout_id)
 
 

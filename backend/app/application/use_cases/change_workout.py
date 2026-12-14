@@ -176,7 +176,8 @@ class ChangeWorkout:
     ) -> None:
         workout = await self._workout(user_id, workout_id)
         item = find_item(workout, workout_exercise_id)
-        if workout.source == WorkoutSource.PROGRAM and item.plan is not None and not item.sets:
+        named = reason is not None or workout.source == WorkoutSource.PROGRAM
+        if named and item.plan is not None and not item.sets:
             # Kept in the trim, so it can be brought back and the summary names it.
             trim = workout.trim or TrimEntity(False, ())
             left = (*trim.removed, RemovedExerciseEntity(item.exercise_id, item.plan, reason))
@@ -185,6 +186,20 @@ class ChangeWorkout:
         if workout.rest and workout.rest.workout_exercise_id == item.id:
             await self._log.set_rest(workout.id, None)
             await self._messages.clear(user_id)
+        await self._uow.commit()
+
+    async def name_removed(
+        self, user_id: int, workout_id: int, exercise_id: int, reason: Hardship
+    ) -> None:
+        """The reason of an exercise that was skipped, told afterwards."""
+        workout = await self._workout(user_id, workout_id)
+        trim = workout.trim
+        if trim is None or all(r.exercise_id != exercise_id for r in trim.removed):
+            return
+        named = tuple(
+            replace(r, reason=reason) if r.exercise_id == exercise_id else r for r in trim.removed
+        )
+        await self._log.save_trim(workout.id, replace(trim, removed=named))
         await self._uow.commit()
 
     async def stop_exercise(self, user_id: int, workout_id: int, workout_exercise_id: int) -> None:

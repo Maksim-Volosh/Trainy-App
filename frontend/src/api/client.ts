@@ -216,6 +216,10 @@ export const removeWorkoutExercise = (id: number, itemId: number, reason?: Hards
     'exerciseRemoved',
   );
 
+/** The reason of an exercise that was skipped, told afterwards. */
+export const nameRemovedReason = (id: number, exerciseId: number, reason: Hardship) =>
+  request<Workout>('PUT', `/workouts/${id}/removed/${exerciseId}/reason`, { reason });
+
 /** Remembers why today is hard; `sets` is the new number of working sets. */
 export const easeWorkoutExercise = (id: number, itemId: number, reason: Hardship, sets?: number) =>
   request<Workout>('PUT', `/workouts/${id}/exercises/${itemId}/hardship`, { reason, sets });

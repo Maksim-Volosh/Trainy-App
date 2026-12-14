@@ -5,13 +5,14 @@ import { Cup, Skeleton } from '../components';
 import { formatWeight } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
+import { SkippedList, WhySkipped } from './Skipped';
 import { typeMark } from './SetRow';
 import { Icon } from '../icons';
 
 /** What the home screen shows once today's workout is finished: how it went. */
 export function DoneToday({ id }: { id: number }) {
   const load = useCallback(() => getWorkout(id), [id]);
-  const { data: workout } = useLoad(load);
+  const { data: workout, reload } = useLoad(load);
   if (!workout) return <Skeleton />;
 
   const exercises = workout.exercises.filter((item) => item.sets.length > 0);
@@ -88,6 +89,8 @@ export function DoneToday({ id }: { id: number }) {
           </section>
         ))}
       </div>
+      <SkippedList workout={workout} />
+      <WhySkipped id={id} workout={workout} onAnswered={reload} />
       <p className="hint">{t('done.rest')}</p>
     </section>
   );

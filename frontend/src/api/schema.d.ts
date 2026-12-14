@@ -388,6 +388,23 @@ export interface paths {
     patch: operations['change_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__patch'];
     trace?: never;
   };
+  '/api/workouts/{workout_id}/removed/{exercise_id}/reason': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Name Removed Exercise */
+    put: operations['name_removed_exercise_api_workouts__workout_id__removed__exercise_id__reason_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/workouts/{workout_id}/exercises/{workout_exercise_id}/hardship': {
     parameters: {
       query?: never;
@@ -1644,6 +1661,10 @@ export interface components {
       params: {
         [key: string]: string;
       };
+    };
+    /** ReasonRequest */
+    ReasonRequest: {
+      reason: components['schemas']['Hardship'];
     };
     /** ReasonResponse */
     ReasonResponse: {
@@ -3293,6 +3314,44 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['SupersetRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['WorkoutResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  name_removed_exercise_api_workouts__workout_id__removed__exercise_id__reason_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        workout_id: number;
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReasonRequest'];
       };
     };
     responses: {

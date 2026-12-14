@@ -66,6 +66,10 @@ class SupersetRequest(BaseModel):
     superset_with_next: bool  # False splits the pair
 
 
+class ReasonRequest(BaseModel):
+    reason: Hardship
+
+
 class HardshipRequest(BaseModel):
     reason: Hardship
     sets: int | None = Field(default=None, ge=1, le=20)  # the new number of working sets
