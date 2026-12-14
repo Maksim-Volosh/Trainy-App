@@ -863,6 +863,11 @@ export interface components {
       smallest_plate: number;
       /** @default orange */
       accent: components['schemas']['Accent'];
+      /**
+       * Blue Cups
+       * @default true
+       */
+      blue_cups: boolean;
     };
     /**
      * Code
@@ -1693,6 +1698,14 @@ export interface components {
       kinds: components['schemas']['RecordKind'][];
       /** Form Returned */
       form_returned: boolean;
+      /** Break Days */
+      break_days?: number | null;
+      /** Break From */
+      break_from?: string | null;
+      /** Best Weight */
+      best_weight?: number | null;
+      /** Best Reps */
+      best_reps?: number | null;
     };
     /**
      * RecordKind
@@ -1799,7 +1812,7 @@ export interface components {
       reps_in_reserve: number | null;
       /** Note */
       note: string | null;
-      record?: components['schemas']['RecordColor'] | null;
+      record?: components['schemas']['RecordData'] | null;
     };
     /**
      * SetType

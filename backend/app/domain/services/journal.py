@@ -149,11 +149,13 @@ def records_by_set(
     sessions = tuple(map_performance_to_session(p) for p in done)
     loaded = tuple(days)
 
-    def after_break(index: int) -> bool:
-        rest = rest_of_muscles(loaded, sessions[index - 1].day, sessions[index].day)
-        return rest >= config.record_break_days
+    def rest(index: int) -> int:
+        return rest_of_muscles(loaded, sessions[index - 1].day, sessions[index].day)
 
-    marks = find_records(sessions, after_break, config)
+    def after_break(index: int) -> bool:
+        return rest(index) >= config.record_break_days
+
+    marks = find_records(sessions, after_break, config, rest)
     if standing:
         marks = standing_records(sessions, marks)
     return {

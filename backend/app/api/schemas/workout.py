@@ -13,6 +13,7 @@ from app.api.schemas.exercise import (
     map_suggestion_to_data,
 )
 from app.api.schemas.limit import CautionNote, PainData, map_to_pain
+from app.api.schemas.record import RecordData, map_record
 from app.application.services.workout_view import ExerciseView, WorkoutView
 from app.domain.entities.exercise import Equipment, ExerciseEntity, WeightType
 from app.domain.entities.workout import (
@@ -25,7 +26,7 @@ from app.domain.entities.workout import (
     WorkoutDetails,
     WorkoutSource,
 )
-from app.engine.records import Record, RecordColor, RecordKind
+from app.engine.records import Record
 from app.engine.types import BreakReason, Scheme
 
 Comment = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
@@ -90,12 +91,6 @@ class OrderRequest(BaseModel):
 
 class RestAdjustRequest(BaseModel):
     delta: Annotated[int, Field(ge=-300, le=300)]
-
-
-class RecordData(BaseModel):
-    color: RecordColor
-    kinds: list[RecordKind]
-    form_returned: bool
 
 
 class LoggedSetData(BaseModel):
@@ -216,14 +211,6 @@ def map_data_to_details(data: WorkoutDetailsRequest) -> WorkoutDetails:
     return WorkoutDetails(data.feeling, data.felt_easier, data.note or None, data.break_reason)
 
 
-def _map_record(record: Record | None) -> RecordData | None:
-    if record is None:
-        return None
-    return RecordData(
-        color=record.color, kinds=list(record.kinds), form_returned=record.form_returned
-    )
-
-
 def _map_set(item: LoggedSetEntity, record: Record | None) -> LoggedSetData:
     values = item.values
     return LoggedSetData(
@@ -234,7 +221,7 @@ def _map_set(item: LoggedSetEntity, record: Record | None) -> LoggedSetData:
         reps=values.reps,
         reps_in_reserve=values.reps_in_reserve,
         note=values.note,
-        record=_map_record(record),
+        record=map_record(record),
     )
 
 

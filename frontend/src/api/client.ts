@@ -32,6 +32,7 @@ export type Today = Schemas['TodayResponse'];
 export type TodayDay = Schemas['TodayDayData'];
 export type MuscleVolume = Schemas['MuscleData'];
 export type Workout = Schemas['WorkoutResponse'];
+export type RecordInfo = Schemas['RecordData'];
 export type WorkoutExercise = Schemas['WorkoutExerciseData'];
 export type LoggedSet = Schemas['LoggedSetData'];
 export type SetValues = Schemas['SetValuesData'];

@@ -6,6 +6,7 @@ until the all-time best is matched again; only the latest blue stays, on the bes
 
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 
@@ -31,6 +32,13 @@ class Record:
     color: RecordColor
     kinds: tuple[RecordKind, ...]
     form_returned: bool = False
+    # After a break (blue and form): its length in days without load on the muscles,
+    # and the day of the exercise before it.
+    break_days: int | None = None
+    break_from: date | None = None
+    # The best result before the break, for the form check.
+    best_weight: Decimal | None = None
+    best_reps: int | None = None
 
 
 def estimate_max(fact: SetFact, config: EngineConfig) -> Decimal | None:
@@ -40,12 +48,17 @@ def estimate_max(fact: SetFact, config: EngineConfig) -> Decimal | None:
     return fact.weight * (1 + Decimal(fact.reps) / 30)
 
 
+def _rank(fact: SetFact, config: EngineConfig) -> tuple[Decimal, Decimal, int]:
+    return estimate_max(fact, config) or Decimal(0), fact.weight, fact.reps
+
+
 class _Best:
     def __init__(self, config: EngineConfig) -> None:
         self._config = config
         self.weight: Decimal | None = None
         self.estimate: Decimal | None = None
         self.reps: dict[Decimal, int] = {}
+        self.top: SetFact | None = None
 
     def beaten_by(self, fact: SetFact) -> tuple[RecordKind, ...]:
         kinds = []
@@ -59,6 +72,8 @@ class _Best:
         return tuple(kinds)
 
     def add(self, fact: SetFact) -> None:
+        if self.top is None or _rank(fact, self._config) > _rank(self.top, self._config):
+            self.top = fact
         self.weight = fact.weight if self.weight is None else max(self.weight, fact.weight)
         self.reps[fact.weight] = max(fact.reps, self.reps.get(fact.weight, 0))
         estimate = estimate_max(fact, self._config)
@@ -110,6 +125,7 @@ def find_records(
     history: tuple[Session, ...],
     after_break: Callable[[int], bool],
     config: EngineConfig,
+    rest_days: Callable[[int], int] | None = None,
 ) -> list[list[Record | None]]:
     """A record or None for every set of every session; history is oldest first.
 
@@ -120,10 +136,12 @@ def find_records(
     result: list[list[Record | None]] = []
     # Where the latest blue cup of this return is: a newer one takes it away.
     last_blue: tuple[int, int] | None = None
+    gap: tuple[int | None, date | None] = (None, None)
     for index, session in enumerate(history):
         if index and after_break(index):
             since_return = _Best(config)
             last_blue = None
+            gap = (rest_days(index) if rest_days else None, history[index - 1].day)
         counted = counted_sets(session)
         # The first workout ever, or after a break, only sets the starting point.
         marks: list[Record | None] = []
@@ -141,7 +159,7 @@ def find_records(
                 elif since_return is not None and not starting_return:
                     blue = since_return.beaten_by(fact)
                     if blue:
-                        record = Record(RecordColor.BLUE, blue)
+                        record = Record(RecordColor.BLUE, blue, False, *gap)
                         if last_blue is not None:
                             row, column = last_blue
                             (result[row] if row < index else marks)[column] = None
@@ -151,7 +169,15 @@ def find_records(
                 if since_return.caught_up(all_time):
                     kinds = record.kinds if record else ()
                     color = record.color if record else RecordColor.FORM
-                    record = Record(color, kinds, form_returned=True)
+                    top = all_time.top
+                    record = Record(
+                        color,
+                        kinds,
+                        True,
+                        *gap,
+                        None if top is None else top.weight,
+                        None if top is None else top.reps,
+                    )
                     since_return = None
                     last_blue = None
             marks.append(record)

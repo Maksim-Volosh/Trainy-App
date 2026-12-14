@@ -78,3 +78,16 @@ def test_matching_the_old_best_after_a_break_is_no_gold_cup() -> None:
     assert last[0] is not None
     assert last[0].color == RecordColor.FORM and last[0].form_returned and not last[0].kinds
     assert last[1] is None
+
+
+def test_a_record_after_a_break_says_how_long_it_was_and_what_was_matched() -> None:
+    history = (
+        day(0, ("40", 10)),
+        day(1, ("60", 12)),
+        day(30, ("60", 12)),
+    )
+    marks = find_records(history, lambda index: index == 2, CONFIG, lambda _: 29)
+    form = marks[2][0]
+    assert form is not None
+    assert form.break_days == 29 and form.break_from == history[1].day
+    assert (form.best_weight, form.best_reps) == (Decimal("60"), 12)

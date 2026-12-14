@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
 
 import { getWorkout, saveWorkoutDetails, type Workout } from '../api/client';
-import { Chips, Cup, LoadError, Skeleton } from '../components';
+import { Chips, LoadError, Skeleton } from '../components';
+import { RecordMark } from '../RecordMark';
 import { formatSet, formatWeight } from '../format';
 import { t } from '../i18n';
 import { Icon } from '../icons';
@@ -80,7 +81,7 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
           <h2>{t('summary.records')}</h2>
           {records.map(({ item, set, record }) => (
             <p key={set.id} className="record-line">
-              <Cup color={record.color} />
+              <RecordMark record={record} />
               <span>
                 {item.name}: {formatWeight(set.weight)} × {set.reps}
                 {record.form_returned && <small> · {t('workout.formBack')}</small>}

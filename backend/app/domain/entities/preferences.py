@@ -61,6 +61,7 @@ class CoachSettingsEntity:
     keep_awake: bool = True
     first_weight_help: bool | None = None  # None decides by experience
     readiness: bool = True
+    blue_cups: bool = True  # show the cups for the best since a break
     seen_whats_new: bool = False
     pair_rest_seconds: int = 120  # after both exercises of a superset
     bar_weight: Decimal = Decimal("20")

@@ -1,7 +1,8 @@
 import { useCallback } from 'react';
 
 import { getWorkout } from '../api/client';
-import { Cup, Skeleton } from '../components';
+import { Skeleton } from '../components';
+import { RecordMark } from '../RecordMark';
 import { formatWeight } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
@@ -54,7 +55,7 @@ export function DoneToday({ id }: { id: number }) {
           <h2>{t('summary.records')}</h2>
           {records.map(({ item, set, record }) => (
             <p key={set.id} className="record-line">
-              <Cup color={record.color} />
+              <RecordMark record={record} />
               <span>
                 {item.name}: {formatWeight(set.weight)} × {set.reps}
               </span>
@@ -81,7 +82,7 @@ export function DoneToday({ id }: { id: number }) {
                         </small>
                       )}
                     </span>
-                    {set.record && <Cup color={set.record.color} />}
+                    {set.record && <RecordMark record={set.record} />}
                   </li>
                 );
               })}

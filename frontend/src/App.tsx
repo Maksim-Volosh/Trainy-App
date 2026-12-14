@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { Coach } from './Coach';
-import { applyAccent } from './accent';
+import { applyAccent, applyBlueCups } from './accent';
 import {
   ApiError,
   getCoachSettings,
@@ -38,7 +38,10 @@ function Start({ user }: { user: User }) {
   useEffect(() => {
     // The default colour is already in place, so a failure here changes nothing.
     getCoachSettings().then(
-      (coach) => applyAccent(coach.accent),
+      (coach) => {
+        applyAccent(coach.accent);
+        applyBlueCups(coach.blue_cups);
+      },
       () => undefined,
     );
     getProfile().then(

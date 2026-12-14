@@ -10,6 +10,11 @@ export const ACCENTS: Record<Accent, string> = {
   pink: '#ff8fc7',
 };
 
+/** The cups for the best since a break can be switched off: CSS hides them. */
+export function applyBlueCups(show: boolean | undefined): void {
+  document.documentElement.dataset.blueCups = show === false ? 'off' : 'on';
+}
+
 export function applyAccent(accent: Accent | undefined): void {
   const { style } = document.documentElement;
   if (!accent || accent === 'blue') {

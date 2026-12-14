@@ -10,6 +10,7 @@ import {
   type WeightType,
 } from '../api/client';
 import { Cup, LoadError, Skeleton } from '../components';
+import { RecordMark } from '../RecordMark';
 import { confirm } from '../telegram';
 import { formatDate, formatWeight, today, formatStatus } from '../format';
 import { options, t, type TranslationKey } from '../i18n';
@@ -193,7 +194,7 @@ export function HistoryEntry({ entry, caption }: { entry: History; caption?: str
               {formatWeight(set.weight)} × {set.reps}
               {set.type !== 'work' && <small className="meta"> {t(`set.${set.type}`)}</small>}
             </span>
-            {set.record && <Cup color={set.record} />}
+            {set.record && <RecordMark record={set.record} />}
             {set.note && <small className="meta line">{set.note}</small>}
           </li>
         ))}

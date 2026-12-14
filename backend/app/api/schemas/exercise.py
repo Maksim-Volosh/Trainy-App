@@ -4,6 +4,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints
 
+from app.api.schemas.record import RecordData, map_record
 from app.application.use_cases.get_exercise import Best, ExerciseCard
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion
 from app.domain.entities.exercise import (
@@ -18,7 +19,7 @@ from app.domain.entities.exercise import (
 from app.domain.entities.workout import HistoryEntry, SetEntity, SetType
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.engine.progress import Status
-from app.engine.records import Record, RecordColor
+from app.engine.records import Record
 from app.engine.types import Choice, Code, Flag, Reason, Rule, Scheme
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
@@ -56,7 +57,7 @@ class SetData(BaseModel):
     reps: int
     reps_in_reserve: int | None
     note: str | None
-    record: RecordColor | None = None
+    record: RecordData | None = None
 
 
 class HistoryData(BaseModel):
@@ -164,7 +165,7 @@ def map_exercise_to_summary(
 
 def _with_records(data: HistoryData, marks: list[Record | None]) -> HistoryData:
     for item, mark in zip(data.sets, marks, strict=True):
-        item.record = mark.color if mark else None
+        item.record = map_record(mark)
     return data
 
 

@@ -17,7 +17,7 @@ import {
   type Settings,
   type SettingsData,
 } from '../api/client';
-import { ACCENTS, applyAccent } from '../accent';
+import { ACCENTS, applyAccent, applyBlueCups } from '../accent';
 import { Cell, LoadError, Skeleton } from '../components';
 import { formatNumber, parseNumber } from '../format';
 import type { IconName } from '../icons';
@@ -218,6 +218,15 @@ function Workout(props: {
         label="profile.readiness"
         checked={coach.readiness}
         onChange={(readiness) => change({ readiness })}
+      />
+      <Check
+        label="profile.blueCups"
+        hint="profile.blueCupsHint"
+        checked={coach.blue_cups}
+        onChange={(blue_cups) => {
+          applyBlueCups(blue_cups);
+          change({ blue_cups });
+        }}
       />
     </>
   );

@@ -17,7 +17,8 @@ import {
   type SetValues,
   type WorkoutExercise,
 } from '../api/client';
-import { Chips, Cup, Sheet } from '../components';
+import { Chips, Sheet } from '../components';
+import { RecordMark } from '../RecordMark';
 import { formatClock, formatNumber, formatWeight, parseNumber, today } from '../format';
 import { options, t } from '../i18n';
 import { notify } from '../notify';
@@ -232,7 +233,7 @@ function DoneSet(props: {
         <span>
           <SetText values={values} />
         </span>
-        {set.record && <Cup color={set.record.color} />}
+        {set.record && <RecordMark record={set.record} />}
       </button>
       {set.record?.form_returned && <p className="form-back">{t('workout.formBack')}</p>}
     </li>

@@ -61,6 +61,7 @@ COACH = {
     "bar_weight": 15.0,
     "smallest_plate": 2.5,
     "accent": "violet",
+    "blue_cups": False,
 }
 
 

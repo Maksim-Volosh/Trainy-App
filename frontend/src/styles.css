@@ -4184,3 +4184,14 @@ button.link.quiet {
   color: var(--hint);
   font-size: 14px;
 }
+
+/* Switched off in the profile. */
+:root[data-blue-cups='off'] .cup-blue {
+  display: none;
+}
+
+.record-mark {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}

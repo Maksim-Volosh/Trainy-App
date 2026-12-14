@@ -51,6 +51,7 @@ class CoachSettingsData(BaseModel):
     bar_weight: Annotated[float, Field(ge=0, le=50)]
     smallest_plate: Annotated[float, Field(gt=0, le=25)]
     accent: Accent = Accent.ORANGE
+    blue_cups: bool = True
 
 
 class ProfileData(BaseModel):
@@ -131,6 +132,7 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         bar_weight=float(coach.bar_weight),
         smallest_plate=float(coach.smallest_plate),
         accent=coach.accent,
+        blue_cups=coach.blue_cups,
     )
 
 
