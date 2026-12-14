@@ -1,4 +1,5 @@
 import { t } from '../i18n';
+import { Icon } from '../icons';
 
 interface Props {
   steps: string[];
@@ -6,35 +7,49 @@ interface Props {
   tips: string[];
 }
 
-function Part(props: {
-  kind: 'steps' | 'mistakes' | 'tips';
-  title: string;
-  lines: string[];
-  open?: boolean;
-}) {
-  if (props.lines.length === 0) return null;
-  const List = props.kind === 'steps' ? 'ol' : 'ul';
-  return (
-    <details className={`tech tech-${props.kind}`} open={props.open}>
-      <summary>
-        <span>{props.title}</span>
-      </summary>
-      <List>
-        {props.lines.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </List>
-    </details>
-  );
-}
-
-/** The technique of an exercise: steps first, then common mistakes and tips, each can be folded. */
+/** One folding list: steps with a line between the numbers, then the mistakes and the tips. */
 export function Technique({ steps, mistakes, tips }: Props) {
+  if (steps.length + mistakes.length + tips.length === 0) return null;
   return (
-    <div className="technique-parts">
-      <Part kind="steps" title={t('technique.steps')} lines={steps} open />
-      <Part kind="mistakes" title={t('technique.mistakes')} lines={mistakes} />
-      <Part kind="tips" title={t('technique.tips')} lines={tips} />
-    </div>
+    <details className="technique-fold">
+      <summary>{t('technique.title')}</summary>
+      {steps.length > 0 && (
+        <ol className="tech-steps">
+          {steps.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ol>
+      )}
+      {mistakes.length > 0 && (
+        <section className="tech-box mistakes">
+          <h3>
+            <span className="tech-mark">
+              <Icon name="close" />
+            </span>
+            {t('technique.mistakes')}
+          </h3>
+          <ul>
+            {mistakes.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {tips.length > 0 && (
+        <section className="tech-box tips">
+          <h3>
+            <span className="tech-mark">
+              <Icon name="check" />
+            </span>
+            {t('technique.tips')}
+          </h3>
+          <ul>
+            {tips.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </details>
   );
 }

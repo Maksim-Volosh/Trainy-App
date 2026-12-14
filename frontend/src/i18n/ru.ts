@@ -29,7 +29,7 @@ export const ru = {
     'Все тренировки с этим упражнением. Нажми, чтобы открыть тренировку и поправить подходы.',
   'exerciseHistory.empty': 'Этого упражнения ещё не было.',
   'card.technique': 'Техника',
-  'technique.steps': 'Как делать',
+  'technique.title': 'Техника выполнения',
   'technique.mistakes': 'Частые ошибки',
   'technique.tips': 'Советы',
   'card.restDefault': 'Отдых: {count} с, по умолчанию.',
