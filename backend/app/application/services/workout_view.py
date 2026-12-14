@@ -263,7 +263,6 @@ class WorkoutViewBuilder:
         previous = done_before[-1] if done_before else None
         records = records_by_set(
             performances([*before, workout], exercise.id),
-            muscle_days([*before, workout], exercises, exercise.primary_muscles),
             self._config,
         )
         ids = {s.id for s in item.sets}

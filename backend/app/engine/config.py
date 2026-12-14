@@ -159,8 +159,8 @@ class EngineConfig:
     unknown_body_weight: Decimal = Decimal(70)
     # The line of the level in the exercise card needs this many workouts.
     trend_min_workouts: int = 4
-    # Blue records count from the first workout after a pause of the muscles this long.
-    record_break_days: int = 14
+    # Blue records count from the first workout after this many days without the exercise.
+    record_break_days: int = 28
     # A single workout at no more than this share of the weight before it was a light day.
     light_day_share: Decimal = Decimal("0.85")
     # During a workout: a set at the first working weight with this share of its reps or

@@ -1702,6 +1702,8 @@ export interface components {
       break_days?: number | null;
       /** Returned On */
       returned_on?: string | null;
+      /** Last Before */
+      last_before?: string | null;
       /** Best Weight */
       best_weight?: number | null;
       /** Best Reps */

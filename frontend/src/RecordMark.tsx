@@ -51,11 +51,11 @@ function Why({ record, set }: { record: RecordInfo; set: Result }) {
     lines.push(t('recordInfo.form', { result: best }));
   }
   // The break only explains the blue cup and the check mark, not an ordinary record.
-  if (record.color !== 'gold' && record.break_days != null && record.returned_on) {
+  if (record.color !== 'gold' && record.break_days != null && record.last_before) {
     lines.push(
       t('recordInfo.break', {
         days: `${record.break_days}`,
-        date: formatDate(record.returned_on),
+        date: formatDate(record.last_before),
       }),
     );
   }

@@ -12,6 +12,7 @@ class RecordData(BaseModel):
     # After a break (blue cup, check mark): why it counts as one.
     break_days: int | None = None
     returned_on: date | None = None
+    last_before: date | None = None
     # The best result before the break, for the check mark.
     best_weight: float | None = None
     best_reps: int | None = None
@@ -30,6 +31,7 @@ def map_record(record: Record | None) -> RecordData | None:
         form_returned=record.form_returned,
         break_days=record.break_days,
         returned_on=record.returned_on,
+        last_before=record.last_before,
         best_weight=None if record.best_weight is None else float(record.best_weight),
         best_reps=record.best_reps,
         before_weight=None if record.before_weight is None else float(record.before_weight),

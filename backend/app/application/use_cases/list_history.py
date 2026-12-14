@@ -5,7 +5,7 @@ from app.application.use_cases.finish_workout import FinishWorkout
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
-from app.domain.services.journal import muscle_days, performances, records_by_set
+from app.domain.services.journal import performances, records_by_set
 from app.engine.config import EngineConfig
 from app.engine.records import Record, RecordColor
 
@@ -39,12 +39,7 @@ class ListHistory:
         exercises = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         records: dict[int, Record] = {}
         for exercise_id in {i.exercise_id for w in workouts for i in w.exercises}:
-            muscles = exercises[exercise_id].primary_muscles
-            records |= records_by_set(
-                performances(workouts, exercise_id),
-                muscle_days(workouts, exercises, muscles),
-                self._config,
-            )
+            records |= records_by_set(performances(workouts, exercise_id), self._config)
         result = []
         for workout in reversed(workouts):
             if workout.is_active:

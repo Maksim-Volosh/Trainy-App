@@ -14,8 +14,9 @@ test('the check mark says why it was given, with the numbers of its own set', ()
         color: 'form',
         kinds: [],
         form_returned: true,
-        break_days: 17,
-        returned_on: '2026-10-26',
+        break_days: 35,
+        returned_on: '2026-12-14',
+        last_before: '2026-11-09',
         best_weight: 60,
         best_reps: 12,
       }}
@@ -23,7 +24,7 @@ test('the check mark says why it was given, with the numbers of its own set', ()
   );
   fireEvent.click(screen.getByRole('button', { name: 'Форма вернулась' }));
   screen.getByText(/Ты снова на своём прежнем лучшем уровне: 60 кг × 12\./);
-  screen.getByText(/Возвращаться ты начал 26 октября: .* 17 дн\./);
+  screen.getByText(/Перед этим ты 35 дн\. не делал это упражнение: последний раз 9 ноября\./);
 });
 
 test('a gold cup names what was beaten, with numbers, and says nothing about breaks', () => {
@@ -44,7 +45,7 @@ test('a gold cup names what was beaten, with numbers, and says nothing about bre
   fireEvent.click(screen.getByRole('button', { name: 'Рекорд за всё время' }));
   screen.getByText(/Ты поднял 60 кг: тяжелее любого прежнего подхода\. Раньше .* 57,5 кг\./);
   screen.getByText(/на одно повторение ты мог бы поднять 84 кг\. Раньше .* 80 кг\./);
-  if (screen.queryByText(/Возвращаться/)) throw new Error('a break is no part of a record');
+  if (screen.queryByText(/Перед этим ты/)) throw new Error('a break is no part of a record');
 });
 
 test('a blue cup names the result and why it is not gold', () => {

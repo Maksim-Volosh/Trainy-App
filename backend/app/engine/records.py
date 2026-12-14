@@ -33,10 +33,11 @@ class Record:
     color: RecordColor
     kinds: tuple[RecordKind, ...]
     form_returned: bool = False
-    # After a break (blue and form): its length in days without load on the muscles,
-    # and the day of the first workout after it.
+    # After a break (blue and form): its length in days without the exercise, the day of
+    # the first workout after it and of the last one before it.
     break_days: int | None = None
     returned_on: date | None = None
+    last_before: date | None = None
     # The best result before the break, for the form check.
     best_weight: Decimal | None = None
     best_reps: int | None = None
@@ -149,12 +150,12 @@ def find_records(
     result: list[list[Record | None]] = []
     # Where the latest blue cup of this return is: a newer one takes it away.
     last_blue: tuple[int, int] | None = None
-    gap: tuple[int | None, date | None] = (None, None)
+    gap: tuple[int | None, date | None, date | None] = (None, None, None)
     for index, session in enumerate(history):
         if index and after_break(index):
             since_return = _Best(config)
             last_blue = None
-            gap = (rest_days(index) if rest_days else None, session.day)
+            gap = (rest_days(index) if rest_days else None, session.day, history[index - 1].day)
         counted = counted_sets(session)
         # The first workout ever, or after a break, only sets the starting point.
         marks: list[Record | None] = []
