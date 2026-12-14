@@ -43,6 +43,7 @@ class EngineConfig:
     probe_found_reserve: int = 3
     # "Make it easier" after pain: the share taken off the working weight.
     pain_lighter: Decimal = Decimal("0.2")
+    tired_lighter: Decimal = Decimal("0.1")  # "no energy" today: a tenth less
     compound_reps: tuple[int, int] = (8, 12)
     isolation_reps: tuple[int, int] = (8, 12)
     heavy_reps: tuple[int, int] = (6, 10)  # the heavy set of a pyramid

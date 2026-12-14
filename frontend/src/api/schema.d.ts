@@ -388,6 +388,23 @@ export interface paths {
     patch: operations['change_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__patch'];
     trace?: never;
   };
+  '/api/workouts/{workout_id}/exercises/{workout_exercise_id}/hardship': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Ease Workout Exercise */
+    put: operations['ease_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__hardship_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/workouts/{workout_id}/exercises/{workout_exercise_id}/replacements': {
     parameters: {
       query?: never;
@@ -1143,6 +1160,18 @@ export interface components {
     HTTPValidationError: {
       /** Detail */
       detail?: components['schemas']['ValidationError'][];
+    };
+    /**
+     * Hardship
+     * @description Why a day was hard, or why an exercise was cut short.
+     * @enum {string}
+     */
+    Hardship: 'no_energy' | 'sick' | 'no_time';
+    /** HardshipRequest */
+    HardshipRequest: {
+      reason: components['schemas']['Hardship'];
+      /** Sets */
+      sets?: number | null;
     };
     /** HistoryData */
     HistoryData: {
@@ -2122,6 +2151,9 @@ export interface components {
       caution_note: ('raise' | 'bench' | 'overhead' | 'upright_row') | null;
       /** Lighter Weight */
       lighter_weight: number | null;
+      /** Tired Weight */
+      tired_weight: number | null;
+      hardship: components['schemas']['Hardship'] | null;
       /** Probing */
       probing: boolean;
       /** How To */
@@ -3209,7 +3241,9 @@ export interface operations {
   };
   remove_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__delete: {
     parameters: {
-      query?: never;
+      query?: {
+        reason?: components['schemas']['Hardship'] | null;
+      };
       header?: {
         'x-init-data'?: string;
       };
@@ -3256,6 +3290,44 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['SupersetRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['WorkoutResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  ease_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__hardship_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        workout_id: number;
+        workout_exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['HardshipRequest'];
       };
     };
     responses: {

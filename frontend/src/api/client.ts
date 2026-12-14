@@ -206,8 +206,19 @@ export const addWorkoutExercise = (id: number, exerciseId: number) =>
 export const reorderWorkout = (id: number, ids: number[]) =>
   request<Workout>('PUT', `/workouts/${id}/order`, { ids });
 
-export const removeWorkoutExercise = (id: number, itemId: number) =>
-  request<Workout>('DELETE', `/workouts/${id}/exercises/${itemId}`, undefined, 'exerciseRemoved');
+export type Hardship = Schemas['Hardship'];
+
+export const removeWorkoutExercise = (id: number, itemId: number, reason?: Hardship) =>
+  request<Workout>(
+    'DELETE',
+    `/workouts/${id}/exercises/${itemId}${reason ? `?reason=${reason}` : ''}`,
+    undefined,
+    'exerciseRemoved',
+  );
+
+/** Remembers why today is hard; `sets` is the new number of working sets. */
+export const easeWorkoutExercise = (id: number, itemId: number, reason: Hardship, sets?: number) =>
+  request<Workout>('PUT', `/workouts/${id}/exercises/${itemId}/hardship`, { reason, sets });
 
 export const getReplacements = (id: number, itemId: number) =>
   request<Replacement[]>('GET', `/workouts/${id}/exercises/${itemId}/replacements`);

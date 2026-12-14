@@ -51,3 +51,12 @@ def test_a_lighter_weight_is_a_fifth_less_rounded_up_to_the_step() -> None:
     assert lighter("2.5", "2.5") is None
     # More help is easier.
     assert lighter("-20", "5", WeightType.ASSISTED.value) == Decimal("-25")
+
+
+def test_no_energy_takes_a_tenth_off() -> None:
+    config = EngineConfig()
+    share = config.tired_lighter
+    kind = EngineWeightType("total")
+    assert lighter_weight(Decimal(60), Decimal("2.5"), kind, config, share) == Decimal("55")
+    # Less than a step still gives one step.
+    assert lighter_weight(Decimal(10), Decimal(5), kind, config, share) == Decimal(5)

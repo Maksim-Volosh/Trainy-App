@@ -57,6 +57,14 @@ class ReplaceReason(StrEnum):
     PREFERENCE = "preference"
 
 
+class Hardship(StrEnum):
+    """Why a day was hard, or why an exercise was cut short."""
+
+    NO_ENERGY = "no_energy"
+    SICK = "sick"
+    NO_TIME = "no_time"
+
+
 class FeltEasier(StrEnum):
     YES = "yes"
     NO = "no"
@@ -102,6 +110,7 @@ class WorkoutExerciseEntity:
     sets: tuple[LoggedSetEntity, ...]
     pain_area: Area | None = None  # marked in this workout
     superset_group: int | None = None
+    hardship: Hardship | None = None
 
 
 @dataclass(frozen=True)
@@ -119,6 +128,7 @@ class RemovedExerciseEntity:
 
     exercise_id: int
     plan: PlanEntity
+    reason: Hardship | None = None  # set when the user cut it, not the time budget
 
 
 @dataclass(frozen=True)

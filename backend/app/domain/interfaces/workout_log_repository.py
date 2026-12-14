@@ -3,6 +3,7 @@ from datetime import datetime
 
 from app.domain.entities.preferences import Area
 from app.domain.entities.workout import (
+    Hardship,
     NewWorkoutEntity,
     NewWorkoutExerciseEntity,
     RestEntity,
@@ -83,6 +84,9 @@ class IWorkoutLogRepository(ABC):
 
     @abstractmethod
     async def set_superset(self, workout_exercise_ids: list[int], group: int | None) -> None: ...
+
+    @abstractmethod
+    async def set_hardship(self, workout_exercise_id: int, reason: Hardship) -> None: ...
 
     @abstractmethod
     async def set_planned_sets(self, workout_exercise_id: int, sets: int) -> None:

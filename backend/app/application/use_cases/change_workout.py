@@ -3,8 +3,11 @@ from dataclasses import replace
 from app.application.services.workout_planner import WorkoutPlanner
 from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.workout import (
+    Hardship,
     NewWorkoutExerciseEntity,
+    RemovedExerciseEntity,
     ReplaceReason,
+    TrimEntity,
     WorkoutDetails,
     WorkoutEntity,
     WorkoutExerciseEntity,
@@ -143,11 +146,40 @@ class ChangeWorkout:
         await self._log.save_trim(workout.id, replace(trim, removed=left))
         await self._uow.commit()
 
+    async def ease_exercise(
+        self,
+        user_id: int,
+        workout_id: int,
+        workout_exercise_id: int,
+        reason: Hardship,
+        sets: int | None,
+    ) -> None:
+        """Remember why today is hard; fewer sets when the time is short.
+
+        The lighter weight is picked on the screen and logged with the sets.
+        """
+        workout = await self._workout(user_id, workout_id)
+        item = find_item(workout, workout_exercise_id)
+        await self._log.set_hardship(item.id, reason)
+        if sets is not None and item.plan is not None:
+            done = len(counted(tuple(map_set_to_fact(s) for s in item.sets)))
+            await self._log.set_planned_sets(item.id, max(sets, done, 1))
+        await self._uow.commit()
+
     async def remove_exercise(
-        self, user_id: int, workout_id: int, workout_exercise_id: int
+        self,
+        user_id: int,
+        workout_id: int,
+        workout_exercise_id: int,
+        reason: Hardship | None = None,
     ) -> None:
         workout = await self._workout(user_id, workout_id)
         item = find_item(workout, workout_exercise_id)
+        if reason is not None and item.plan is not None and not item.sets:
+            # Kept in the trim, so it can be brought back and the reason is not lost.
+            trim = workout.trim or TrimEntity(False, ())
+            left = (*trim.removed, RemovedExerciseEntity(item.exercise_id, item.plan, reason))
+            await self._log.save_trim(workout.id, replace(trim, removed=left))
         await self._log.remove_exercise(item.id)
         if workout.rest and workout.rest.workout_exercise_id == item.id:
             await self._log.set_rest(workout.id, None)

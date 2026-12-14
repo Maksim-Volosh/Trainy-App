@@ -685,7 +685,22 @@ test('keeps three actions under the set and the rest behind "more"', async () =>
 
   menu();
   fireEvent.click(screen.getByText('Убрать упражнение'));
+  // The reason is asked first and can be skipped.
+  expect(await screen.findByRole('dialog', { name: 'Почему убираем?' })).toBeTruthy();
+  fireEvent.click(screen.getByText('Без причины'));
   await vi.waitFor(() => expect(requests.some((r) => r.method === 'DELETE')).toBe(true));
+});
+
+test('a hard day: the reason, then the program offers, the person confirms', async () => {
+  await renderScreen();
+  menu();
+  fireEvent.click(screen.getByText('Тяжело сегодня'));
+  expect(await screen.findByRole('dialog', { name: 'Что случилось?' })).toBeTruthy();
+  fireEvent.click(screen.getByText('Нет времени'));
+  fireEvent.click(await screen.findByText('Оставить как есть'));
+  await vi.waitFor(() =>
+    expect(requests.some((r) => r.method === 'PUT' && r.url.endsWith('/hardship'))).toBe(true),
+  );
 });
 
 test('finishing becomes the main action once the plan is done', async () => {

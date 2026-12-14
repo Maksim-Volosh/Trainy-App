@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, status
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.workout import (
     AddExerciseRequest,
+    HardshipRequest,
     NewSetRequest,
     OrderRequest,
     ReplaceExerciseRequest,
@@ -23,6 +24,7 @@ from app.api.schemas.workout import (
 )
 from app.core.container import RequestContainer
 from app.domain.entities.user import UserEntity
+from app.domain.entities.workout import Hardship
 
 router = APIRouter(tags=["workouts"])
 
@@ -144,10 +146,30 @@ async def change_workout_exercise(
 async def remove_workout_exercise(
     workout_id: int,
     workout_exercise_id: int,
+    reason: Hardship | None = None,
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
 ) -> WorkoutResponse:
-    await container.change_workout().remove_exercise(user.id, workout_id, workout_exercise_id)
+    await container.change_workout().remove_exercise(
+        user.id, workout_id, workout_exercise_id, reason
+    )
+    return await _respond(container, user.id, workout_id)
+
+
+@router.put(
+    "/workouts/{workout_id}/exercises/{workout_exercise_id}/hardship",
+    response_model=WorkoutResponse,
+)
+async def ease_workout_exercise(
+    workout_id: int,
+    workout_exercise_id: int,
+    request: HardshipRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> WorkoutResponse:
+    await container.change_workout().ease_exercise(
+        user.id, workout_id, workout_exercise_id, request.reason, request.sets
+    )
     return await _respond(container, user.id, workout_id)
 
 

@@ -13,6 +13,7 @@ import {
   getSettings,
   getWorkout,
   listPrograms,
+  easeWorkoutExercise,
   removeWorkoutExercise,
   reportPain,
   stopExercise,
@@ -246,10 +247,11 @@ export function WorkoutScreen(props: Props) {
       if (!item.sets.length) setChosen(null);
       void run(() => stopExercise(id, item.id));
     },
-    removeExercise: () => {
+    removeExercise: (reason) => {
       setChosen(null);
-      void run(() => removeWorkoutExercise(id, item.id));
+      void run(() => removeWorkoutExercise(id, item.id, reason));
     },
+    ease: (reason, newSets) => void run(() => easeWorkoutExercise(id, item.id, reason, newSets)),
     replace: (exerciseId, reason) =>
       void run(() => replaceWorkoutExercise(id, item.id, exerciseId, reason)),
     pickReplacement: (reason) =>

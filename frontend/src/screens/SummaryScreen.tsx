@@ -1,16 +1,25 @@
 import { useCallback, useState } from 'react';
 
-import { getWorkout, saveWorkoutDetails, type Workout } from '../api/client';
+import {
+  easeWorkoutExercise,
+  getWorkout,
+  saveWorkoutDetails,
+  type Hardship,
+  type Workout,
+} from '../api/client';
 import { Chips, Cup, LoadError, Skeleton } from '../components';
 import { formatSet, formatWeight } from '../format';
 import { t } from '../i18n';
 import { Icon } from '../icons';
 import { useLoad } from '../useLoad';
+import { hardshipName } from './Hardship';
 import { detailsOf } from './WorkoutScreen';
 
 type Easier = NonNullable<Workout['felt_easier']>;
 const ANSWERS: Easier[] = ['yes', 'no', 'as_usual'];
 const ANSWER_KEYS = { yes: 'summary.yes', no: 'summary.no', as_usual: 'summary.asUsual' } as const;
+
+const HARDSHIPS: Hardship[] = ['no_energy', 'sick', 'no_time'];
 
 export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void }) {
   const load = useCallback(() => getWorkout(id), [id]);
@@ -31,6 +40,14 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
     workout.started_at && workout.finished_at
       ? Math.round((Date.parse(workout.finished_at) - Date.parse(workout.started_at)) / 60000)
       : null;
+
+  // One question: what got in the way of the first exercise left short. Only remembered.
+  const short = exercises.find(
+    (item) =>
+      item.hardship === null &&
+      item.plan !== null &&
+      item.sets.filter((s) => s.type !== 'warmup').length < item.plan.sets,
+  );
 
   const allDone =
     workout.shortened &&
@@ -115,6 +132,20 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
             }}
           />
           <small>{t('summary.easierHint')}</small>
+        </div>
+      )}
+
+      {short && (
+        <div className="card">
+          <p>{t('summary.hindered', { name: short.name })}</p>
+          <Chips
+            name={t('summary.hindered', { name: short.name })}
+            values={HARDSHIPS}
+            selected={null}
+            label={hardshipName}
+            onSelect={(value) => void easeWorkoutExercise(id, short.id, value).then(reload)}
+          />
+          <small>{t('summary.hinderedHint')}</small>
         </div>
       )}
 

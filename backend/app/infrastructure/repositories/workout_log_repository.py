@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.domain.entities.preferences import Area
 from app.domain.entities.workout import (
     FeltEasier,
+    Hardship,
     LoggedSetEntity,
     NewWorkoutEntity,
     NewWorkoutExerciseEntity,
@@ -67,6 +68,7 @@ def map_model_to_workout_exercise(
         sets=tuple(sets),
         pain_area=None if model.pain_area is None else Area(model.pain_area),
         superset_group=model.superset_group,
+        hardship=None if model.hardship is None else Hardship(model.hardship),
     )
 
 
@@ -102,7 +104,8 @@ def map_trim_to_json(trim: TrimEntity | None) -> dict[str, Any] | None:
     return {
         "short_warmup": trim.short_warmup,
         "removed": [
-            {"exercise_id": item.exercise_id, **asdict(item.plan)} for item in trim.removed
+            {"exercise_id": item.exercise_id, "reason": item.reason, **asdict(item.plan)}
+            for item in trim.removed
         ],
     }
 
@@ -123,6 +126,7 @@ def map_json_to_trim(data: dict[str, Any] | None) -> TrimEntity | None:
                     item.get("rest_seconds"),
                     Progression(item["progression"]),
                 ),
+                None if item.get("reason") is None else Hardship(item["reason"]),
             )
             for item in data.get("removed", [])
         ),
@@ -251,6 +255,13 @@ class WorkoutLogRepository(IWorkoutLogRepository):
             update(WorkoutExerciseModel)
             .where(WorkoutExerciseModel.id.in_(workout_exercise_ids))
             .values(superset_group=group)
+        )
+
+    async def set_hardship(self, workout_exercise_id: int, reason: Hardship) -> None:
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(WorkoutExerciseModel.id == workout_exercise_id)
+            .values(hardship=reason)
         )
 
     async def set_planned_sets(self, workout_exercise_id: int, sets: int) -> None:

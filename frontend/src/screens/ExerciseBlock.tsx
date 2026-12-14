@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   getExercise,
   getReplacements,
+  type Hardship,
   saveExerciseSettings,
   type Area,
   type LoggedSet,
@@ -19,6 +20,7 @@ import { notify } from '../notify';
 import { confirm } from '../telegram';
 import { SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
 import { offeredWouldBe } from './conclusion';
+import { HardshipSheet, hardshipName } from './Hardship';
 import { PainSheet, painText } from './Pain';
 import { SuggestionBlock } from './SuggestionBlock';
 import { moved, useDragOrder, type RowProps } from './useDragOrder';
@@ -43,7 +45,8 @@ export interface ExerciseActions {
   update: (setId: number, values: SetValues) => void;
   remove: (setId: number) => Promise<boolean>;
   reorder: (setIds: number[]) => void;
-  removeExercise: () => void;
+  removeExercise: (reason?: Hardship) => void;
+  ease: (reason: Hardship, sets?: number) => void;
   replace: (exerciseId: number, reason: ReplaceReason) => void;
   pickReplacement: (reason: ReplaceReason) => void;
   skipRest: () => void;
@@ -435,7 +438,7 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
 
 export function ExerciseBlock(props: Props) {
   const { workoutId, item, active, actions, partner } = props;
-  const [sheet, setSheet] = useState<'more' | 'replace' | 'step' | 'pain' | null>(
+  const [sheet, setSheet] = useState<'more' | 'replace' | 'step' | 'pain' | 'hard' | 'drop' | null>(
     props.startReplacing ? 'replace' : null,
   );
   const [why, setWhy] = useState<ReplaceReason | null>(null);
@@ -624,8 +627,9 @@ export function ExerciseBlock(props: Props) {
   };
 
   const removeExercise = async () => {
-    if (done.length && !(await confirm(t('workout.removeConfirm')))) return;
-    actions.removeExercise();
+    // Nothing recorded yet: the reason is asked first, it can be skipped.
+    if (!done.length) return setSheet('drop');
+    if (await confirm(t('workout.removeConfirm'))) actions.removeExercise();
   };
 
   const next = partner?.planned[0];
@@ -651,6 +655,11 @@ export function ExerciseBlock(props: Props) {
         </button>
       </div>
 
+      {item.hardship && (
+        <p className="exercise-note">
+          {t('hardship.mark', { reason: hardshipName(item.hardship).toLowerCase() })}
+        </p>
+      )}
       {active && item.pain && (
         <p className="exercise-note pain">{painText(item.pain.area, item.pain_today)}</p>
       )}
@@ -902,6 +911,9 @@ export function ExerciseBlock(props: Props) {
               <strong>{t(item.superset ? 'superset.split' : 'superset.pair')}</strong>
             </button>
           )}
+          <button type="button" className="choice" onClick={() => setSheet('hard')}>
+            <strong>{t('workout.hard')}</strong>
+          </button>
           <button type="button" className="choice" onClick={() => setSheet('step')}>
             <strong>{t('workout.step', { step: formatNumber(item.step) })}</strong>
           </button>
@@ -946,6 +958,23 @@ export function ExerciseBlock(props: Props) {
                   },
           }}
           onClose={() => setSheet((now) => (now === 'pain' ? null : now))}
+        />
+      )}
+      {(sheet === 'hard' || sheet === 'drop') && (
+        <HardshipSheet
+          mode={sheet === 'drop' ? 'remove' : 'ease'}
+          tiredWeight={item.tired_weight}
+          sickWeight={item.lighter_weight}
+          plannedSets={item.plan?.sets ?? 0}
+          onEase={(reason, weight, newSets) => {
+            if (weight !== null) {
+              setEased(weight);
+              sets.forgetValues();
+            }
+            actions.ease(reason, newSets ?? undefined);
+          }}
+          onRemove={(reason) => actions.removeExercise(reason ?? undefined)}
+          onClose={() => setSheet((now) => (now === 'hard' || now === 'drop' ? null : now))}
         />
       )}
       {sheet === 'step' && (

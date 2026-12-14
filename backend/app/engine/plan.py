@@ -111,13 +111,17 @@ def remaining_sets(
 
 
 def lighter_weight(
-    weight: Decimal, step: Decimal, weight_type: WeightType, config: EngineConfig
+    weight: Decimal,
+    step: Decimal,
+    weight_type: WeightType,
+    config: EngineConfig,
+    share: Decimal | None = None,
 ) -> Decimal | None:
     """A share lighter, rounded up to the step; None when there is nothing lighter.
 
     A negative weight is help from a machine: more of it is easier.
     """
-    eased = weight - abs(weight) * config.pain_lighter
+    eased = weight - abs(weight) * (config.pain_lighter if share is None else share)
     new = (eased / step).to_integral_value(ROUND_CEILING) * step
     if new >= weight:
         new = weight - step

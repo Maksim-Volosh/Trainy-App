@@ -17,6 +17,7 @@ from app.application.services.workout_view import ExerciseView, WorkoutView
 from app.domain.entities.exercise import Equipment, ExerciseEntity, WeightType
 from app.domain.entities.workout import (
     FeltEasier,
+    Hardship,
     LoggedSetEntity,
     ReplaceReason,
     SetType,
@@ -63,6 +64,11 @@ class RestoreExerciseRequest(BaseModel):
 
 class SupersetRequest(BaseModel):
     superset_with_next: bool  # False splits the pair
+
+
+class HardshipRequest(BaseModel):
+    reason: Hardship
+    sets: int | None = Field(default=None, ge=1, le=20)  # the new number of working sets
 
 
 class AddExerciseRequest(BaseModel):
@@ -146,6 +152,8 @@ class WorkoutExerciseData(BaseModel):
     pain_today: bool  # marked in this very workout
     caution_note: CautionNote | None
     lighter_weight: float | None
+    tired_weight: float | None  # a tenth less, for "no energy"
+    hardship: Hardship | None
     probing: bool
     how_to: list[str]
     how_to_open: bool
@@ -255,6 +263,8 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         pain_today=item.pain_area is not None,
         caution_note=view.caution_note,
         lighter_weight=None if view.lighter_weight is None else float(view.lighter_weight),
+        tired_weight=None if view.tired_weight is None else float(view.tired_weight),
+        hardship=item.hardship,
         probing=view.probing,
         how_to=list(view.how_to),
         how_to_open=view.how_to_open,

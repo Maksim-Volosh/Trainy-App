@@ -84,6 +84,7 @@ class ExerciseView:
     pain: LimitEntity | None
     caution_note: str | None
     lighter_weight: Decimal | None  # what "make it easier" would take
+    tired_weight: Decimal | None  # the same for "no energy": less is taken
     probing: bool  # a new exercise: the working weight is being looked for
     how_to: tuple[str, ...]  # technique, shown to a beginner
     how_to_open: bool
@@ -251,6 +252,7 @@ class WorkoutViewBuilder:
         pain = pain_of(limits, exercise)
         weight_type = (own and own.weight_type) or exercise.weight_type
         lighter = None
+        tired = None
         done_before = performances(before, exercise.id)
         history = [map_performance_to_history(p) for p in reversed(done_before)]
         own_step = own.step if own else None
@@ -340,6 +342,13 @@ class WorkoutViewBuilder:
             base = done_counted[-1].weight if done_counted else decision.weight
             if base is not None:
                 lighter = lighter_weight(base, step, EngineWeightType(weight_type), self._config)
+                tired = lighter_weight(
+                    base,
+                    step,
+                    EngineWeightType(weight_type),
+                    self._config,
+                    self._config.tired_lighter,
+                )
             session = map_performance_to_session(previous) if previous else None
             planned = remaining_sets(decision, session, done, adjustment)
             if search is not None and search.planned is not None:
@@ -374,6 +383,7 @@ class WorkoutViewBuilder:
             pain=pain,
             caution_note=note_for(exercise, coach.cautions, limits),
             lighter_weight=lighter,
+            tired_weight=tired,
             probing=probing,
             how_to=exercise.technique if experience == Experience.BEGINNER else (),
             # Open for the first two workouts with the exercise.
