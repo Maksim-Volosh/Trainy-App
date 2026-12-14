@@ -4037,6 +4037,7 @@ input.search {
 
 .tech-steps li {
   position: relative;
+  min-height: 34px;
   padding-left: 56px;
   counter-increment: step;
 }
@@ -4064,8 +4065,8 @@ input.search {
   content: '';
   position: absolute;
   left: 18.5px;
-  top: 36px;
-  bottom: calc(-1 * var(--s5) - 2px);
+  top: 34px;
+  bottom: calc(4px - var(--s5));
   width: 1.5px;
   background: linear-gradient(to bottom, var(--accent), transparent);
 }
