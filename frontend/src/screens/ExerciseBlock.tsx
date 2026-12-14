@@ -257,7 +257,6 @@ function ReplacePanel(props: {
 
   return (
     <Sheet title={t('replace.title')} onClose={props.onClose}>
-      <small>{t('replace.stored')}</small>
       <Chips
         name={t('replace.title')}
         values={options<ReplaceReason>('replaceReason')}
