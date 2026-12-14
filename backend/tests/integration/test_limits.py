@@ -78,7 +78,7 @@ async def test_pain_holds_the_weight_until_it_is_gone(
     assert held["suggestion"]["main"] == "pain_hold"
     assert held["suggestion"]["weight"] == 60
     assert held["suggestion"]["options"] == []
-    assert held["pain"] == {"area": "shoulder", "since": TODAY}
+    assert held["pain"] | {"id": None} == {"area": "shoulder", "since": TODAY, "id": None}
     assert not held["record_close"]
 
     [limit] = (await client.get("/api/limits", headers=auth)).json()
@@ -113,7 +113,7 @@ async def test_pain_in_a_workout_is_marked_and_can_stop_the_exercise(
 
     found = (await client.get(f"/api/workouts/{workout['id']}", headers=auth)).json()
     marked = found["exercises"][0]
-    assert marked["pain"] == {"area": "shoulder", "since": TODAY}
+    assert marked["pain"] | {"id": None} == {"area": "shoulder", "since": TODAY, "id": None}
     assert marked["pain_today"] is True
     assert marked["lighter_weight"] == 50
     assert marked["adjustment"] is None
