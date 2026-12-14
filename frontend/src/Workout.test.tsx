@@ -718,3 +718,18 @@ test('folds the feeling into one row where it was asked', async () => {
   fireEvent.click(screen.getByRole('button', { name: '😕' }));
   expect(await screen.findByText(/Самочувствие: 😕 · Понял. Сегодня держим веса/)).toBeTruthy();
 });
+
+test('leaving the hard-day sheet after naming a reason still keeps the reason', async () => {
+  await renderScreen();
+  menu();
+  fireEvent.click(screen.getByText('Тяжело сегодня'));
+  fireEvent.click(await screen.findByText('Нет сил'));
+  fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+  await vi.waitFor(() =>
+    expect(
+      requests.find((r) => r.method === 'PUT' && r.url.endsWith('/hardship'))?.body,
+    ).toMatchObject({
+      reason: 'no_energy',
+    }),
+  );
+});

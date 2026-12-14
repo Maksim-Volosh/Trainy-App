@@ -63,6 +63,7 @@ class Hardship(StrEnum):
     NO_ENERGY = "no_energy"
     SICK = "sick"
     NO_TIME = "no_time"
+    DISCOMFORT = "discomfort"  # unpleasant, "other"
 
 
 class FeltEasier(StrEnum):

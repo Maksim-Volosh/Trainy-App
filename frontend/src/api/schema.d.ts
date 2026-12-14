@@ -1166,7 +1166,7 @@ export interface components {
      * @description Why a day was hard, or why an exercise was cut short.
      * @enum {string}
      */
-    Hardship: 'no_energy' | 'sick' | 'no_time';
+    Hardship: 'no_energy' | 'sick' | 'no_time' | 'discomfort';
     /** HardshipRequest */
     HardshipRequest: {
       reason: components['schemas']['Hardship'];

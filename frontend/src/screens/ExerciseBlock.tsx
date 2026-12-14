@@ -920,6 +920,16 @@ export function ExerciseBlock(props: Props) {
           <hr />
           <button
             type="button"
+            className="choice"
+            onClick={() => {
+              setSheet(null);
+              actions.stop();
+            }}
+          >
+            <strong>{t('workout.skip')}</strong>
+          </button>
+          <button
+            type="button"
             className="choice danger"
             onClick={() => {
               setSheet(null);
@@ -973,6 +983,12 @@ export function ExerciseBlock(props: Props) {
             }
             actions.ease(reason, newSets ?? undefined);
           }}
+          onReplace={() => {
+            actions.ease('discomfort');
+            setWhy('discomfort');
+            setSheet('replace');
+          }}
+          onSkip={actions.stop}
           onRemove={(reason) => actions.removeExercise(reason ?? undefined)}
           onClose={() => setSheet((now) => (now === 'hard' || now === 'drop' ? null : now))}
         />
