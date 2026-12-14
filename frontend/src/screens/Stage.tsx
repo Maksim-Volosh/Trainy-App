@@ -3,7 +3,7 @@ import type { Reason } from '../api/client';
 import { formatDate, formatNumber, formatWeight } from '../format';
 import { t } from '../i18n';
 
-function reasonText({ code, count, total, value, muscle, day, since }: Reason): string {
+export function reasonText({ code, count, total, value, muscle, day, since }: Reason): string {
   const values = {
     count: `${count ?? ''}`,
     total: `${total ?? ''}`,

@@ -7,7 +7,7 @@ import { formatDate, formatNumber, formatWeight, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { PlateauOptions } from './Plateau';
-import { priorText, Reasons } from './Stage';
+import { reasonText } from './Stage';
 import { SuggestionBlock } from './SuggestionBlock';
 import { isScattered, TrendChart } from './Trend';
 
@@ -47,36 +47,42 @@ function Todo(props: Props & { change: Why['change'] }) {
   );
 }
 
-/** What follows from the numbers, said like a coach: what to change and what to watch. */
+// What the advice and the scatter already say, so they are not told twice.
+const SAID = new Set(['irregular', 'jumps', 'break']);
+// So that the conclusion stays short, the reasons beyond these are left out.
+const REASONS_SHOWN = 2;
+
+/** What follows from the numbers, said like a coach: what to change, what stood in the way. */
 function Conclusion({ why }: { why: Why }) {
+  const { stage_start, stage_paused_on, prior } = why;
+  const pause =
+    stage_start && stage_paused_on
+      ? t('why.break', { since: formatDate(stage_paused_on), date: formatDate(stage_start) })
+      : null;
+  const before = prior
+    ? t(prior.regained ? 'why.priorRegained' : 'why.priorNot', {
+        set: `${formatWeight(prior.weight)} × ${prior.reps}`,
+      })
+    : null;
+  const others = why.reasons.filter((r) => !SAID.has(r.code)).slice(0, REASONS_SHOWN);
   const parts = [
     why.change ? t(`change.${why.change}`) : null,
+    pause,
+    pause ? before : null,
+    ...others.map(reasonText),
     why.trend.length > 0 && isScattered(why.trend, why.status) ? t('trend.scatter') : null,
   ].filter((part) => part !== null);
   return parts.length > 0 ? <p>{parts.join(' ')}</p> : null;
 }
 
 function Explanation({ why, ...props }: Props & { why: Why }) {
-  const { stage_start, stage_paused_on } = why;
   return (
     <>
       <p>{verdict(why)}</p>
       <Conclusion why={why} />
-      {/* Where the break is one of the reasons it is told there, with the same dates. */}
-      {stage_start && stage_paused_on && !why.reasons.some((r) => r.code === 'break') && (
-        <p className="hint">
-          {t('why.break', { since: formatDate(stage_paused_on), date: formatDate(stage_start) })}
-        </p>
-      )}
       {why.trend.length > 0 && (
         <TrendChart points={why.trend} window={why.window} then={why.then} now={why.now} />
       )}
-      {why.prior && (
-        <p>
-          {priorText(why.prior)} <small className="meta line">{formatDate(why.prior.day)}</small>
-        </p>
-      )}
-      <Reasons reasons={why.reasons} />
       <Todo {...props} change={why.change} />
       {why.trend.length > 0 && (
         <details className="card">
@@ -107,6 +113,7 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
                   })}
             </p>
           )}
+          <p className="hint">{t('reason.unseen')}</p>
         </details>
       )}
     </>

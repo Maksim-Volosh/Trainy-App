@@ -116,8 +116,12 @@ test('after a long pause it shows the stage, what was before it and the reasons'
     ],
   });
 
-  expect(await screen.findByText(/До перерыва: 70 кг × 10, ещё не вернул/)).toBeTruthy();
-  expect(screen.getByText(/Перерыв был с 16 июля 2020 по 3 сентября 2020/)).toBeTruthy();
+  expect(
+    await screen.findByText(/До него ты делал 70 кг × 10, этот результат пока не вернул/),
+  ).toBeTruthy();
+  expect(
+    screen.getByText(/Был перерыв: с 16 июля 2020 по 3 сентября 2020 тренировок не было/),
+  ).toBeTruthy();
   expect(screen.getByText(/на мышцу «Грудь»: 4,7/)).toBeTruthy();
 });
 
@@ -140,6 +144,21 @@ test('the chart shows the two groups that are compared', async () => {
   expect(screen.getByText('сейчас 88')).toBeTruthy();
   expect(screen.getByText(/раньше 80 кг, сейчас 88 кг/)).toBeTruthy();
   expect(screen.getByText(/от \+8\s% это растёт, от −8\s% это спад/)).toBeTruthy();
+});
+
+test('the reasons are told in the conclusion, once and without a list of their own', async () => {
+  show({
+    ...why,
+    status: 'plateau',
+    reasons: [
+      { code: 'irregular', count: null, total: null, value: 1.2, muscle: null, day: null },
+      { code: 'rare', count: 5, total: 12, value: null, muscle: null, day: null },
+    ],
+  });
+
+  expect(await screen.findByText(/делаешь редко: тренировок с ним 5/)).toBeTruthy();
+  expect(screen.queryByText('Вероятные причины')).toBeNull();
+  expect(screen.queryByText(/Ходишь неровно/)).toBeNull();
 });
 
 test('says so when the results jump about', async () => {
