@@ -106,6 +106,22 @@ def test_otherwise_adds_repetitions() -> None:
     assert (suggestion.weight, codes(suggestion)) == (Decimal(20), [Code.ADD_REPS])
 
 
+def test_a_weight_reached_after_a_failure_says_so() -> None:
+    sets = (
+        work("120", 7, kind=Kind.FAILURE),
+        work("115", 8, kind=Kind.FAILURE),
+        work("110", 10),
+    )
+
+    suggestion = run(session(3, *sets))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(115), Code.ADD_REPS)
+    reason = suggestion.reasons[-1]
+    assert (reason.params["after"], reason.params["done"]) == ("120", "8")
+    steady = run(session(3, work("20", 12), work("20", 11), work("20", 10)))
+    assert "after" not in steady.reasons[-1].params
+
+
 def test_drop_sets_and_lighter_sets_do_not_count() -> None:
     suggestion = run(
         session(

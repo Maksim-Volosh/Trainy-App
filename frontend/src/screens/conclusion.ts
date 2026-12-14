@@ -26,6 +26,7 @@ export function mainReason(suggestion: Suggestion): Reason {
 function textKey(reason: Reason): TranslationKey {
   if (reason.code === 'break_reduce' && !reason.params.before) return 'coach.break_reduce_short';
   if (reason.code === 'more_reps' && !reason.params.percent) return 'coach.more_reps_zero';
+  if (reason.code === 'add_reps' && reason.params.after) return 'coach.add_reps_after_failure';
   return `coach.${reason.code}`;
 }
 

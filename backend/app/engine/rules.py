@@ -23,6 +23,7 @@ from app.engine.types import (
     Code,
     Facts,
     Flag,
+    Kind,
     PastExercise,
     PersonalBreak,
     Progression,
@@ -103,6 +104,21 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
             top=high,
             done=len(sets),
             sets=facts.target.sets,
+        )
+    # The weight was reached only after a set to failure with a heavier one: told as it was.
+    heavier = [
+        s.weight
+        for s in counted_sets(last)
+        if s.kind == Kind.FAILURE and sets and s.weight > sets[0].weight
+    ]
+    if heavier:
+        return draft.explain(
+            Rule.DOUBLE_PROGRESSION,
+            Code.ADD_REPS,
+            draft.weight,
+            top=high,
+            done=max(s.reps for s in sets),
+            after=max(heavier),
         )
     return draft.explain(Rule.DOUBLE_PROGRESSION, Code.ADD_REPS, draft.weight, top=high)
 
