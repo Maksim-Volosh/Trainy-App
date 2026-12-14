@@ -91,3 +91,15 @@ def test_a_record_after_a_break_says_how_long_it_was_and_what_was_matched() -> N
     assert form is not None
     assert form.break_days == 29 and form.returned_on == history[2].day
     assert (form.best_weight, form.best_reps) == (Decimal("60"), 12)
+
+
+def test_the_first_workout_after_a_break_only_sets_the_starting_point() -> None:
+    history = (
+        day(0, ("100", 10)),
+        day(10, ("80", 10)),
+        day(11, ("85", 6)),
+    )
+    marks = find_records(history, lambda index: index == 1, CONFIG)
+    assert marks[1] == [None]
+    blue = marks[2][0]
+    assert blue is not None and blue.color == RecordColor.BLUE
