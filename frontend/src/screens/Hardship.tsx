@@ -23,8 +23,6 @@ interface Props {
   onRemove: (reason: Hardship | null) => void;
   /** Something hurts: the pain questions take over. */
   onPain: () => void;
-  /** Just a wish for another exercise: the list of replacements. */
-  onWant: () => void;
   onClose: () => void;
 }
 
@@ -57,9 +55,6 @@ export function HardshipSheet(props: Props) {
             <>
               <button type="button" className="choice" onClick={done(props.onPain)}>
                 <strong>{t('hardship.pain')}</strong>
-              </button>
-              <button type="button" className="choice" onClick={done(props.onWant)}>
-                <strong>{t('hardship.want')}</strong>
               </button>
               <hr />
               <button

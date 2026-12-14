@@ -686,7 +686,7 @@ test('keeps three actions under the set and the rest behind "more"', async () =>
   menu();
   fireEvent.click(screen.getByText('Пропустить упражнение'));
   // The reason is asked first and can be skipped.
-  expect(await screen.findByRole('dialog', { name: 'Почему убираем?' })).toBeTruthy();
+  expect(await screen.findByRole('dialog', { name: 'Почему пропускаем?' })).toBeTruthy();
   fireEvent.click(screen.getByText('Без причины'));
   await vi.waitFor(() => expect(requests.some((r) => r.method === 'DELETE')).toBe(true));
 });
@@ -695,7 +695,7 @@ test('a hard day: the reason, then the program offers, the person confirms', asy
   await renderScreen();
   menu();
   fireEvent.click(screen.getByText('Пропустить упражнение'));
-  expect(await screen.findByRole('dialog', { name: 'Почему убираем?' })).toBeTruthy();
+  expect(await screen.findByRole('dialog', { name: 'Почему пропускаем?' })).toBeTruthy();
   fireEvent.click(screen.getByText('Нет времени'));
   fireEvent.click(await screen.findByText('Оставить как есть'));
   await vi.waitFor(() =>
@@ -734,16 +734,7 @@ test('in a free workout "remove" just removes, without asking why', async () => 
   menu();
   fireEvent.click(screen.getByText('Убрать упражнение'));
   await vi.waitFor(() => expect(requests.some((r) => r.method === 'DELETE')).toBe(true));
-  expect(screen.queryByRole('dialog', { name: 'Почему убираем?' })).toBeNull();
-});
-
-test('"just want another" leads straight to the list, without asking why again', async () => {
-  await renderScreen();
-  menu();
-  fireEvent.click(screen.getByText('Пропустить упражнение'));
-  fireEvent.click(await screen.findByText('Просто хочу другое'));
-  expect(await screen.findByRole('dialog', { name: 'Чем заменим?' })).toBeTruthy();
-  expect(screen.queryByText('Занято')).toBeNull();
+  expect(screen.queryByRole('dialog', { name: 'Почему пропускаем?' })).toBeNull();
 });
 
 test('"something hurts" opens the pain questions', async () => {

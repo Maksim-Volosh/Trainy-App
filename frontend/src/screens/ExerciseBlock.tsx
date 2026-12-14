@@ -977,10 +977,6 @@ export function ExerciseBlock(props: Props) {
             actions.ease(reason, newSets ?? undefined);
           }}
           onPain={() => setSheet('pain')}
-          onWant={() => {
-            setWhy('preference');
-            setSheet('replace');
-          }}
           onRemove={(reason) => {
             // Recorded sets stay: the exercise is only closed for today.
             if (done.length) {
