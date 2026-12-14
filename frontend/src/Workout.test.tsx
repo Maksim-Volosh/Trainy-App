@@ -18,7 +18,7 @@ const onOpenHistory = vi.fn();
 
 beforeEach(() => {
   requests.length = 0;
-  workout = structuredClone(WORKOUT);
+  workout = { ...structuredClone(WORKOUT), source: 'program' };
   localStorage.clear();
   coach = COACH;
   experience = null;
@@ -671,7 +671,7 @@ test('keeps three actions under the set and the rest behind "more"', async () =>
     'Болит',
     'Ещё',
   ]);
-  expect(screen.queryByText('Убрать упражнение')).toBeNull();
+  expect(screen.queryByText('Пропустить упражнение')).toBeNull();
 
   menu();
   fireEvent.click(screen.getByText('Шаг: 2,5 кг'));
@@ -684,7 +684,7 @@ test('keeps three actions under the set and the rest behind "more"', async () =>
   fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
 
   menu();
-  fireEvent.click(screen.getByText('Убрать упражнение'));
+  fireEvent.click(screen.getByText('Пропустить упражнение'));
   // The reason is asked first and can be skipped.
   expect(await screen.findByRole('dialog', { name: 'Почему убираем?' })).toBeTruthy();
   fireEvent.click(screen.getByText('Без причины'));
@@ -719,17 +719,20 @@ test('folds the feeling into one row where it was asked', async () => {
   expect(await screen.findByText(/Самочувствие: 😕 · Понял. Сегодня держим веса/)).toBeTruthy();
 });
 
-test('leaving the hard-day sheet after naming a reason still keeps the reason', async () => {
+test('leaving the hard-day sheet without choosing changes nothing', async () => {
   await renderScreen();
   menu();
   fireEvent.click(screen.getByText('Тяжело сегодня'));
   fireEvent.click(await screen.findByText('Нет сил'));
   fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
-  await vi.waitFor(() =>
-    expect(
-      requests.find((r) => r.method === 'PUT' && r.url.endsWith('/hardship'))?.body,
-    ).toMatchObject({
-      reason: 'no_energy',
-    }),
-  );
+  expect(requests.some((r) => r.method === 'PUT' && r.url.endsWith('/hardship'))).toBe(false);
+});
+
+test('in a free workout "remove" just removes, without asking why', async () => {
+  workout.source = 'empty';
+  await renderScreen();
+  menu();
+  fireEvent.click(screen.getByText('Убрать упражнение'));
+  await vi.waitFor(() => expect(requests.some((r) => r.method === 'DELETE')).toBe(true));
+  expect(screen.queryByRole('dialog', { name: 'Почему убираем?' })).toBeNull();
 });

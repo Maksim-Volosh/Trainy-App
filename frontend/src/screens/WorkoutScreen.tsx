@@ -336,6 +336,7 @@ export function WorkoutScreen(props: Props) {
       item={item}
       partner={partnerOf(item)}
       hasNext={position < exercises.length - 1}
+      fromProgram={workout.source === 'program'}
       pairRest={coach?.pair_rest_seconds ?? null}
       onPairRest={(seconds) => {
         if (!coach) return;

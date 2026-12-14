@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 import type { Hardship } from '../api/client';
 import { Sheet } from '../components';
@@ -23,8 +23,6 @@ interface Props {
   onRemove: (reason: Hardship | null) => void;
   /** Pain or discomfort: the exercise is replaced. */
   onReplace: () => void;
-  /** The exercise is skipped for today. */
-  onSkip: () => void;
   onClose: () => void;
 }
 
@@ -35,20 +33,17 @@ export function HardshipSheet(props: Props) {
 
   const weight = reason === 'no_energy' ? props.tiredWeight : props.sickWeight;
   const cut = reason === 'no_time' && plannedSets > 1;
-  // Leaving with a reason chosen and nothing decided still keeps the reason.
-  const settled = useRef(false);
+  // Closing without choosing changes nothing.
   const done = (action: () => void) => () => {
-    settled.current = true;
     props.onClose();
     action();
   };
-  const close = () => {
-    if (reason !== null && !settled.current) props.onEase(reason, null, null);
-    props.onClose();
-  };
 
   return (
-    <Sheet title={t(mode === 'remove' ? 'hardship.removeTitle' : 'hardship.title')} onClose={close}>
+    <Sheet
+      title={t(mode === 'remove' ? 'hardship.removeTitle' : 'hardship.title')}
+      onClose={props.onClose}
+    >
       {reason === null ? (
         <>
           {REASONS.map((value) => (
@@ -89,16 +84,6 @@ export function HardshipSheet(props: Props) {
               <button type="button" className="choice primary" onClick={done(props.onReplace)}>
                 <strong>{t('pain.replace')}</strong>
               </button>
-              <button
-                type="button"
-                className="choice"
-                onClick={done(() => {
-                  props.onEase(reason, null, null);
-                  props.onSkip();
-                })}
-              >
-                <strong>{t('pain.stop')}</strong>
-              </button>
             </>
           )}
           {weight !== null && reason !== 'no_time' && reason !== 'discomfort' && (
@@ -126,15 +111,13 @@ export function HardshipSheet(props: Props) {
           >
             <strong>{t('hardship.keep')}</strong>
           </button>
-          {mode === 'remove' && (
-            <button
-              type="button"
-              className="choice danger"
-              onClick={done(() => props.onRemove(reason))}
-            >
-              <strong>{t('hardship.anyway')}</strong>
-            </button>
-          )}
+          <button
+            type="button"
+            className="choice danger"
+            onClick={done(() => props.onRemove(reason))}
+          >
+            <strong>{t('workout.skipExercise')}</strong>
+          </button>
         </>
       )}
     </Sheet>

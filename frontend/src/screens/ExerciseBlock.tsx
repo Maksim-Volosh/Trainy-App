@@ -67,6 +67,8 @@ interface Props {
   partner?: WorkoutExercise;
   /** There is an exercise after this one to pair with. */
   hasNext: boolean;
+  /** Left out of a program day it is a skip; in a free workout it is just removed. */
+  fromProgram: boolean;
   pairRest: number | null;
   onPairRest: (seconds: number) => void;
   item: WorkoutExercise;
@@ -628,7 +630,7 @@ export function ExerciseBlock(props: Props) {
 
   const removeExercise = async () => {
     // Nothing recorded yet: the reason is asked first, it can be skipped.
-    if (!done.length) return setSheet('drop');
+    if (!done.length) return props.fromProgram ? setSheet('drop') : actions.removeExercise();
     if (await confirm(t('workout.removeConfirm'))) actions.removeExercise();
   };
 
@@ -920,23 +922,15 @@ export function ExerciseBlock(props: Props) {
           <hr />
           <button
             type="button"
-            className="choice"
-            onClick={() => {
-              setSheet(null);
-              actions.stop();
-            }}
-          >
-            <strong>{t('workout.skip')}</strong>
-          </button>
-          <button
-            type="button"
             className="choice danger"
             onClick={() => {
               setSheet(null);
               void removeExercise();
             }}
           >
-            <strong>{t('workout.removeExercise')}</strong>
+            <strong>
+              {t(props.fromProgram ? 'workout.skipExercise' : 'workout.removeExercise')}
+            </strong>
           </button>
         </Sheet>
       )}
@@ -988,8 +982,13 @@ export function ExerciseBlock(props: Props) {
             setWhy('discomfort');
             setSheet('replace');
           }}
-          onSkip={actions.stop}
-          onRemove={(reason) => actions.removeExercise(reason ?? undefined)}
+          onRemove={(reason) => {
+            // Recorded sets stay: the exercise is only closed for today.
+            if (done.length) {
+              if (reason) actions.ease(reason);
+              actions.stop();
+            } else actions.removeExercise(reason ?? undefined);
+          }}
           onClose={() => setSheet((now) => (now === 'hard' || now === 'drop' ? null : now))}
         />
       )}
