@@ -32,28 +32,13 @@ function verdict(why: Why): string {
   return `${t('why.compare', values)} ${t(`why.${status}`, values)}`;
 }
 
-/** The one advice: the same weight and repetitions as in the workout, and what to change. */
-function Todo(props: Props & { change: Why['change'] }) {
-  const { exerciseId, change } = props;
-  const load = useCallback(() => getExercise(exerciseId, today()), [exerciseId]);
-  const { data } = useLoad(load);
-  if (!data?.suggestion) return null;
-  return (
-    <>
-      <h3 className="label">{t('why.todo')}</h3>
-      <SuggestionBlock suggestion={data.suggestion} history={data.history.slice(0, 3)} />
-      {change && change !== 'regular' && <PlateauOptions {...props} change={change} />}
-    </>
-  );
-}
-
 // What the advice and the scatter already say, so they are not told twice.
 const SAID = new Set(['irregular', 'jumps', 'break']);
 // So that the conclusion stays short, the reasons beyond these are left out.
 const REASONS_SHOWN = 2;
 
 /** What follows from the numbers, said like a coach: what to change, what stood in the way. */
-function Conclusion({ why }: { why: Why }) {
+function conclusionOf(why: Why): string | null {
   const { stage_start, stage_paused_on, prior } = why;
   const pause =
     stage_start && stage_paused_on
@@ -72,18 +57,38 @@ function Conclusion({ why }: { why: Why }) {
     ...others.map(reasonText),
     why.trend.length > 0 && isScattered(why.trend, why.status) ? t('trend.scatter') : null,
   ].filter((part) => part !== null);
-  return parts.length > 0 ? <p>{parts.join(' ')}</p> : null;
+  return parts.length > 0 ? parts.join(' ') : null;
+}
+
+/** What to do: the conclusion, then the same weight and repetitions as in the workout. */
+function Todo(props: Props & { why: Why }) {
+  const { exerciseId, why } = props;
+  const load = useCallback(() => getExercise(exerciseId, today()), [exerciseId]);
+  const { data } = useLoad(load);
+  const conclusion = conclusionOf(why);
+  const suggestion = data?.suggestion;
+  if (!conclusion && !suggestion) return null;
+  const { change } = why;
+  return (
+    <>
+      <h3 className="label">{t('why.todo')}</h3>
+      {conclusion && <p>{conclusion}</p>}
+      {suggestion && <SuggestionBlock suggestion={suggestion} history={data.history.slice(0, 3)} />}
+      {suggestion && change && change !== 'regular' && (
+        <PlateauOptions {...props} change={change} />
+      )}
+    </>
+  );
 }
 
 function Explanation({ why, ...props }: Props & { why: Why }) {
   return (
     <>
       <p>{verdict(why)}</p>
-      <Conclusion why={why} />
       {why.trend.length > 0 && (
         <TrendChart points={why.trend} window={why.window} then={why.then} now={why.now} />
       )}
-      <Todo {...props} change={why.change} />
+      <Todo {...props} why={why} />
       {why.trend.length > 0 && (
         <details className="card">
           <summary>{t('why.how')}</summary>
