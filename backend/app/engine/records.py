@@ -155,3 +155,30 @@ def find_records(
             all_time.add(fact)
         result.append(_one_gold_of_a_kind(session, marks, config))
     return result
+
+
+def standing_records(
+    history: tuple[Session, ...], marks: list[list[Record | None]]
+) -> list[list[Record | None]]:
+    """The gold cups that still stand: none stays on a set that a later one beat, that is one
+    with at least the weight and at least the repetitions and more of either. Blue ones stay."""
+    later: list[SetFact] = []
+    result: list[list[Record | None]] = []
+    for session, per_set in zip(reversed(history), reversed(marks), strict=True):
+        counted = counted_sets(session)
+        kept: list[Record | None] = [None] * len(per_set)
+        for index in range(len(per_set) - 1, -1, -1):
+            fact, record = session.sets[index], per_set[index]
+            if fact not in counted:
+                continue
+            beaten = any(
+                other.weight >= fact.weight
+                and other.reps >= fact.reps
+                and (other.weight > fact.weight or other.reps > fact.reps)
+                for other in later
+            )
+            kept[index] = None if beaten and record and record.color == RecordColor.GOLD else record
+            later.append(fact)
+        result.append(kept)
+    result.reverse()
+    return result

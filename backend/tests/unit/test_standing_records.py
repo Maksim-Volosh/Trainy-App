@@ -1,0 +1,66 @@
+"""The cups of the exercise history: only those not beaten by a later set."""
+
+from datetime import date, timedelta
+from decimal import Decimal
+
+from app.engine.config import EngineConfig
+from app.engine.records import RecordColor, find_records, standing_records
+from app.engine.types import Kind, Session, SetFact
+
+CONFIG = EngineConfig()
+START = date(2026, 1, 5)
+
+
+def day(index: int, *sets: tuple[str, int]) -> Session:
+    return Session(
+        START + timedelta(days=index * 3),
+        tuple(SetFact(Kind.WORK, Decimal(w), r) for w, r in sets),
+    )
+
+
+def cups(history: tuple[Session, ...]) -> list[list[RecordColor | None]]:
+    marks = standing_records(history, find_records(history, lambda _: False, CONFIG))
+    return [[m.color if m else None for m in per_set] for per_set in marks]
+
+
+def test_a_cup_stays_only_on_the_best_at_its_weight() -> None:
+    history = (
+        day(0, ("20", 12)),
+        day(1, ("22.5", 10)),
+        day(2, ("22.5", 12), ("22.5", 8)),
+        day(3, ("22.5", 13)),
+    )
+
+    marks = find_records(history, lambda _: False, CONFIG)
+    assert marks[2][0] is not None  # at the time it was a record
+
+    assert cups(history) == [[None], [None], [None, None], [RecordColor.GOLD]]
+
+
+def test_a_best_at_another_weight_keeps_its_cup() -> None:
+    history = (
+        day(0, ("17.5", 14)),
+        day(1, ("20", 12)),
+        day(2, ("20", 16)),
+        day(3, ("22.5", 12)),
+        day(4, ("22.5", 13)),
+        day(5, ("17.5", 16)),
+    )
+
+    gold = [[c for c in marks] for marks in cups(history)]
+
+    assert [marks == [RecordColor.GOLD] for marks in gold] == [
+        False,
+        False,
+        True,
+        False,
+        True,
+        True,
+    ]
+
+
+def test_a_heavier_set_with_as_many_repetitions_beats_the_lighter_one() -> None:
+    history = (day(0, ("15", 12)), day(1, ("15", 14)), day(2, ("17.5", 14)))
+
+    assert cups(history)[1] == [None]
+    assert cups(history)[2] == [RecordColor.GOLD]

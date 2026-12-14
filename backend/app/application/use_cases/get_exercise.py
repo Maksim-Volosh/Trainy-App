@@ -117,7 +117,7 @@ class GetExercise:
 
         done = performances(workouts, exercise_id)
         loaded = muscle_days(workouts, visible, exercise.primary_muscles)
-        marks = records_by_set(done, loaded, self._config)
+        marks = records_by_set(done, loaded, self._config, standing=True)
         body_weight = (await self._preferences.get_profile(user_id)).body_weight
         weight_type = (settings and settings.weight_type) or exercise.weight_type
         body = body_of(weight_type, body_weight, self._config)

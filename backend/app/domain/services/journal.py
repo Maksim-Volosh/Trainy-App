@@ -16,7 +16,7 @@ from app.domain.entities.workout import (
 )
 from app.engine.config import EngineConfig
 from app.engine.progress import Progress, judge_progress
-from app.engine.records import Record, find_records
+from app.engine.records import Record, find_records, standing_records
 from app.engine.rules import personal_break_share, rest_of_muscles
 from app.engine.types import (
     BreakReason,
@@ -143,8 +143,9 @@ def personal_break(
 
 
 def records_by_set(
-    done: list[Performance], days: list[date], config: EngineConfig
+    done: list[Performance], days: list[date], config: EngineConfig, standing: bool = False
 ) -> dict[int, Record]:
+    """With `standing`, a gold cup stays only on a set no later set has beaten."""
     sessions = tuple(map_performance_to_session(p) for p in done)
     loaded = tuple(days)
 
@@ -153,6 +154,8 @@ def records_by_set(
         return rest >= config.record_break_days
 
     marks = find_records(sessions, after_break, config)
+    if standing:
+        marks = standing_records(sessions, marks)
     return {
         item.id: mark
         for performance, per_set in zip(done, marks, strict=True)
