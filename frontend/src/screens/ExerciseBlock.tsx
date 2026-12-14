@@ -717,40 +717,6 @@ export function ExerciseBlock(props: Props) {
       )}
       {item.note && <p className="pinned">{item.note}</p>}
       {active && advice && <SuggestionBlock suggestion={advice} history={item.recent} compact />}
-      {active && item.adjustment && (
-        <p className="adjust">
-          {t(
-            item.adjustment.code === 'offer_more' && item.adjustment.params.big
-              ? 'reason.offer_more_big'
-              : item.adjustment.code === 'goal_kept' && item.adjustment.params.reserve
-                ? 'reason.goal_kept_reserve'
-                : `reason.${item.adjustment.code}`,
-            {
-              ...item.adjustment.params,
-              low: `${item.plan?.reps_low}`,
-              high: `${item.plan?.reps_high}`,
-              step: formatNumber(item.step),
-              keep: formatWeight(
-                (item.adjustment.weight ?? 0) - Number(item.adjustment.params.step ?? 0),
-              ),
-              weight: item.adjustment.weight === null ? '' : formatWeight(item.adjustment.weight),
-            },
-          )}
-        </p>
-      )}
-      {active && item.adjustment?.code === 'rest_more' && rested !== item.sets.length && (
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => {
-            setRested(item.sets.length);
-            actions.restMore();
-          }}
-        >
-          {t('workout.restMore', { extra: item.adjustment.params.extra })}
-        </button>
-      )}
-
       <ul className="list sets">
         {sorted.map((set, position) => (
           <DoneSet
@@ -786,6 +752,40 @@ export function ExerciseBlock(props: Props) {
         ))}
       </ul>
       {waiting.some((p) => p.failed) && <p className="error">{t('workout.notSent')}</p>}
+
+      {active && item.adjustment && (
+        <p className="adjust">
+          {t(
+            item.adjustment.code === 'offer_more' && item.adjustment.params.big
+              ? 'reason.offer_more_big'
+              : item.adjustment.code === 'goal_kept' && item.adjustment.params.reserve
+                ? 'reason.goal_kept_reserve'
+                : `reason.${item.adjustment.code}`,
+            {
+              ...item.adjustment.params,
+              low: `${item.plan?.reps_low}`,
+              high: `${item.plan?.reps_high}`,
+              step: formatNumber(item.step),
+              keep: formatWeight(
+                (item.adjustment.weight ?? 0) - Number(item.adjustment.params.step ?? 0),
+              ),
+              weight: item.adjustment.weight === null ? '' : formatWeight(item.adjustment.weight),
+            },
+          )}
+        </p>
+      )}
+      {active && item.adjustment?.code === 'rest_more' && rested !== item.sets.length && (
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => {
+            setRested(item.sets.length);
+            actions.restMore();
+          }}
+        >
+          {t('workout.restMore', { extra: item.adjustment.params.extra })}
+        </button>
+      )}
 
       {active && partner && next && (
         <p className="hint">
