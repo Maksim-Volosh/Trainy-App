@@ -109,3 +109,17 @@ async def test_the_reason_of_a_skipped_exercise_can_be_told_afterwards(
         f"{base}/removed/{exercise}/reason", json={"reason": "sick"}, headers=auth
     )
     assert [r["reason"] for r in named.json()["removed"]] == ["sick"]
+
+
+async def test_a_program_day_keeps_a_trace_even_without_a_reason(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    workout = (
+        await client.post("/api/workouts", json={"today": TODAY, "day_id": days[0]}, headers=auth)
+    ).json()
+    skipped = await client.delete(url(workout, 0), headers=auth)
+    assert [(r["exercise_id"], r["reason"]) for r in skipped.json()["removed"]] == [
+        (exercise, None)
+    ]
