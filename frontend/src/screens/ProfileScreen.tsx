@@ -451,7 +451,7 @@ export function SettingsScreen({
                       key={accent}
                       type="button"
                       className="secondary"
-                      aria-pressed={(value.accent ?? 'orange') === accent}
+                      aria-pressed={(value.accent ?? 'blue') === accent}
                       onClick={() => {
                         applyAccent(accent);
                         change({ accent });
@@ -566,8 +566,8 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
             value={
               own && (
                 <span className="dot">
-                  <i style={{ background: ACCENTS[own.accent ?? 'orange'] }} />
-                  {t(`accent.${own.accent ?? 'orange'}`).toLowerCase()}
+                  <i style={{ background: ACCENTS[own.accent ?? 'blue'] }} />
+                  {t(`accent.${own.accent ?? 'blue'}`).toLowerCase()}
                 </span>
               )
             }

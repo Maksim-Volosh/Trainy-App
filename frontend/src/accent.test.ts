@@ -29,8 +29,8 @@ test('every colour is readable with the text on it and as text on the page', () 
 
 test('the default colour is left to the stylesheet', () => {
   const style = document.documentElement.style;
-  applyAccent('blue');
-  expect(style.getPropertyValue('--accent')).toBe(ACCENTS.blue);
   applyAccent('orange');
+  expect(style.getPropertyValue('--accent')).toBe(ACCENTS.orange);
+  applyAccent('blue');
   expect(style.getPropertyValue('--accent')).toBe('');
 });
