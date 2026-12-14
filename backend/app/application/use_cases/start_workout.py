@@ -6,6 +6,7 @@ from app.application.services.workout_view import WorkoutViewBuilder
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_today import GetToday
 from app.domain.entities.workout import (
+    Hardship,
     NewWorkoutEntity,
     NewWorkoutExerciseEntity,
     PlanEntity,
@@ -98,7 +99,9 @@ class StartWorkout:
                     plan.progression,
                 )
                 if cut and position in cut.removed:
-                    removed.append(RemovedExerciseEntity(plan.exercise_id, target))
+                    removed.append(
+                        RemovedExerciseEntity(plan.exercise_id, target, Hardship.NO_TIME)
+                    )
                     continue
                 if cut and position in cut.sets:
                     target = replace(target, sets=cut.sets[position][1])
