@@ -9,9 +9,10 @@ interface Props {
   version: number;
   /** null creates a new program. */
   onOpen: (id: number | null) => void;
+  onLibrary: () => void;
 }
 
-export function ProgramList({ version, onOpen }: Props) {
+export function ProgramList({ version, onOpen, onLibrary }: Props) {
   const load = useCallback(() => {
     void version;
     return listPrograms();
@@ -21,6 +22,11 @@ export function ProgramList({ version, onOpen }: Props) {
   return (
     <>
       <h1>{t('programs.title')}</h1>
+      <ul className="group">
+        <li>
+          <Cell title={t('library.open')} sub={t('library.sub')} onClick={onLibrary} />
+        </li>
+      </ul>
       {error !== undefined && <LoadError onRetry={reload} />}
       {error === undefined && data === undefined && <Skeleton />}
       {data?.length === 0 && <p className="hint">{t('programs.empty')}</p>}

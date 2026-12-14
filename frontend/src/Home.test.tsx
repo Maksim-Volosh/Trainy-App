@@ -130,7 +130,7 @@ afterEach(() => {
 async function openList() {
   render(<Home user={{ first_name: 'Макс' }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Прогресс' }));
-  fireEvent.click(await screen.findByText('Все упражнения и свои'));
+  fireEvent.click(await screen.findByText('Библиотека упражнений'));
   return screen.findByText(SUMMARY.name);
 }
 
@@ -397,7 +397,7 @@ test('has four tabs, and the week line of today opens the week of the progress',
   expect(await screen.findByText('эта неделя')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Неделя' }).getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(screen.getByRole('button', { name: 'Упражнения' }));
-  expect(await screen.findByText('Все упражнения и свои')).toBeTruthy();
+  expect(await screen.findByText('Библиотека упражнений')).toBeTruthy();
 });
 
 test('keeps the other ways to train in one panel', async () => {

@@ -50,7 +50,7 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
   const library = (
     <ul className="group">
       <li>
-        <Cell title={t('progress.all')} onClick={onLibrary} />
+        <Cell title={t('library.open')} sub={t('library.sub')} onClick={onLibrary} />
       </li>
     </ul>
   );
@@ -69,6 +69,7 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
 
   return (
     <>
+      {library}
       <div className="progress-head">
         <p>{conclusion(data.exercises)}</p>
         {data.exercises.length > 0 && (
@@ -132,7 +133,6 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
           </section>
         );
       })}
-      {library}
       {why !== null && (
         <WhySheet exerciseId={why} onClose={() => setWhy(null)} onChanged={reload} />
       )}

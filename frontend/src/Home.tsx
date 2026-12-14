@@ -259,6 +259,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
           <ProgramList
             version={version}
             onOpen={(id) => push(id === null ? { name: 'program', id } : { name: 'view', id })}
+            onLibrary={() => push({ name: 'list' })}
           />
         );
       case 'view':

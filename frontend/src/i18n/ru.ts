@@ -701,6 +701,8 @@ export const ru = {
   'progress.segExercises': 'Упражнения',
   'progress.segWeek': 'Неделя',
   'progress.segCalendar': 'Календарь',
+  'library.open': 'Библиотека упражнений',
+  'library.sub': 'Все упражнения и свои, поиск по названию',
   'progress.all': 'Все упражнения и свои',
   'progress.search': 'Поиск упражнения',
   'progress.searchOpen': 'Искать упражнение',
