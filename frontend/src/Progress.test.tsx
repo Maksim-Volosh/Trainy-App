@@ -50,7 +50,7 @@ test('the bad news comes first, with since when, and opens its card', async () =
     'Стоят на месте',
     'Растут',
   ]);
-  expect(screen.getByText('40×8 → 45×8')).toBeTruthy();
+  expect(screen.queryByText('40×8 → 45×8')).toBeNull();
   fireEvent.click(screen.getByLabelText('Искать упражнение'));
   fireEvent.change(screen.getByLabelText('Поиск упражнения'), { target: { value: 'при' } });
   expect(screen.queryByText('Жим')).toBeNull();
@@ -65,5 +65,5 @@ test('a newcomer is told when the answer will appear', async () => {
   render(<ProgressScreen version={0} onOpen={vi.fn()} onLibrary={vi.fn()} />);
 
   expect(await screen.findByText(/6 тренировок за 6 недель/)).toBeTruthy();
-  expect(screen.getByText('40×8')).toBeTruthy();
+  expect(screen.queryByText('40×8')).toBeNull();
 });

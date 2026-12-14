@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 
 import { getProgress, type ExerciseProgress, type ProgressOverview } from '../api/client';
 import { Cell, LoadError, Skeleton } from '../components';
-import { formatSet, formatStatus, today } from '../format';
+import { formatStatus, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { priorText, Reasons } from './Stage';
@@ -28,11 +28,6 @@ function conclusion(exercises: ExerciseProgress[]): string {
     count: `${down + stuck}`,
     total: `${total}`,
   });
-}
-
-function change({ before, after }: ExerciseProgress): string {
-  const set = (result: ExerciseProgress['after']) => formatSet({ type: 'work', ...result });
-  return before ? `${set(before)} → ${set(after)}` : set(after);
 }
 
 interface Props {
@@ -115,11 +110,7 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
             <ul className="group">
               {rows.map((row) => (
                 <li key={row.exercise_id}>
-                  <Cell
-                    title={row.name}
-                    value={change(row)}
-                    onClick={() => onOpen(row.exercise_id)}
-                  />
+                  <Cell title={row.name} onClick={() => onOpen(row.exercise_id)} />
                   {row.status === 'low_data' && data.stage_start && (
                     <p className="hint">{t('progress.times', { count: `${row.workouts}` })}</p>
                   )}
