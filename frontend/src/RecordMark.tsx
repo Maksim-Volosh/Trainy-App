@@ -1,4 +1,5 @@
 import { useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { createPortal } from 'react-dom';
 
 import type { RecordInfo } from './api/client';
 import { Cup, Sheet } from './components';
@@ -63,11 +64,14 @@ export function RecordMark({ record }: { record: RecordInfo }) {
       >
         <Cup color={record.color} />
       </span>
-      {open && (
-        <Sheet title={title} onClose={() => setOpen(false)}>
-          <Why record={record} />
-        </Sheet>
-      )}
+      {/* Out of the row: inside a button that opens a workout, a tap would leave the screen. */}
+      {open &&
+        createPortal(
+          <Sheet title={title} onClose={() => setOpen(false)}>
+            <Why record={record} />
+          </Sheet>,
+          document.body,
+        )}
     </span>
   );
 }

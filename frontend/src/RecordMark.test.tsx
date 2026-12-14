@@ -30,3 +30,17 @@ test('a gold cup names what was beaten', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Рекорд за всё время' }));
   screen.getByText('Больше повторений, чем ты делал с этим весом раньше.');
 });
+
+test('inside a row that opens a workout, a tap shows the note and closes it without opening', () => {
+  let opened = 0;
+  render(
+    <button type="button" onClick={() => (opened += 1)}>
+      <RecordMark record={{ color: 'gold', kinds: ['weight'], form_returned: false }} />
+    </button>,
+  );
+  fireEvent.click(document.querySelector('.record-mark')!);
+  screen.getByText('Вес больше любого прежнего.');
+  fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+  if (screen.queryByText('Вес больше любого прежнего.')) throw new Error('still open');
+  if (opened !== 0) throw new Error('the row was opened');
+});
