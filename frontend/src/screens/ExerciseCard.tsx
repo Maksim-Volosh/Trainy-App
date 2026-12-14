@@ -16,6 +16,8 @@ import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SuggestionBlock } from './SuggestionBlock';
 import { WhySheet } from './Why';
+import { Technique } from './Technique';
+import { ExerciseAnimation, hasAnimation } from '../animations/ExerciseAnimation';
 import { Icon } from '../icons';
 
 interface Props {
@@ -251,20 +253,19 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
       )}
       <section className="card">
         <h2>{t('card.technique')}</h2>
-        {exercise.images.length > 0 && (
+        <ExerciseAnimation slug={exercise.slug} />
+        {!hasAnimation(exercise.slug) && exercise.images.length > 0 && (
           <div className="row">
             {exercise.images.map((url) => (
               <img key={url} className="photo" src={url} alt="" />
             ))}
           </div>
         )}
-        {exercise.technique.length > 0 && (
-          <ul className="technique">
-            {exercise.technique.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        )}
+        <Technique
+          steps={exercise.technique}
+          mistakes={exercise.technique_mistakes}
+          tips={exercise.technique_tips}
+        />
         {exercise.primary_muscles.length > 0 && (
           <p>
             {t('card.primary')}: {muscles(exercise.primary_muscles)}

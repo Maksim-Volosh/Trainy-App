@@ -4006,3 +4006,101 @@ input.search {
 .head > h1 + p {
   margin-top: var(--s2);
 }
+
+/* Technique: folding parts, steps numbered, mistakes and tips as lists. */
+.technique-parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.tech {
+  border: 1px solid var(--line);
+  border-radius: var(--r2, 14px);
+  background: var(--surface);
+}
+
+.tech summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.tech summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech ol,
+.tech ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0 var(--s4) var(--s4);
+  list-style: none;
+  color: var(--text);
+}
+
+.tech ol {
+  counter-reset: step;
+}
+
+.tech li {
+  position: relative;
+  padding-left: 36px;
+}
+
+.tech-steps li {
+  counter-increment: step;
+}
+
+.tech-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tech-mistakes li::before,
+.tech-tips li::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.tech-tips li::before {
+  background: var(--accent);
+}
+
+.animation-frame {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  background: #0b0d12;
+}
+
+.exercise-animation {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}

@@ -155,3 +155,17 @@ async def test_invalid_exercise(
 
 async def test_requires_auth(client: AsyncClient) -> None:
     assert (await client.get("/api/exercises")).status_code == 401
+
+
+async def test_every_library_exercise_has_steps_mistakes_and_tips(
+    client: AsyncClient, me: dict[str, str]
+) -> None:
+    library = [item for item in await search(client, me, limit="200") if not item["is_custom"]]
+    assert library
+
+    for item in library:
+        response = await client.get(f"/api/exercises/{item['id']}", headers=me)
+        card = response.json()
+        assert card["technique"], item["name"]
+        assert card["technique_mistakes"], item["name"]
+        assert card["technique_tips"], item["name"]

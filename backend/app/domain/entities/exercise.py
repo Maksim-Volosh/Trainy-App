@@ -85,6 +85,8 @@ class ExerciseEntity:
     step: Decimal
     images: tuple[str, ...]
     technique: tuple[str, ...]
+    technique_mistakes: tuple[str, ...] = ()
+    technique_tips: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

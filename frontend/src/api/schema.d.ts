@@ -1069,6 +1069,12 @@ export interface components {
       images: string[];
       /** Technique */
       technique: string[];
+      /** Technique Mistakes */
+      technique_mistakes: string[];
+      /** Technique Tips */
+      technique_tips: string[];
+      /** Slug */
+      slug: string | null;
       defaults: components['schemas']['ExerciseDefaultsData'];
       settings: components['schemas']['ExerciseSettingsData'];
       /** History */

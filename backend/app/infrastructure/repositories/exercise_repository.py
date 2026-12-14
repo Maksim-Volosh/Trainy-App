@@ -40,6 +40,8 @@ def map_model_to_entity(model: ExerciseModel) -> ExerciseEntity:
         step=model.step,
         images=tuple(model.images),
         technique=tuple(model.technique),
+        technique_mistakes=tuple(model.technique_mistakes),
+        technique_tips=tuple(model.technique_tips),
     )
 
 

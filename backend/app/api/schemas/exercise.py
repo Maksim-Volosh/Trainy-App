@@ -119,6 +119,9 @@ class ExerciseResponse(BaseModel):
     is_custom: bool
     images: list[str]
     technique: list[str]
+    technique_mistakes: list[str]
+    technique_tips: list[str]
+    slug: str | None
     defaults: ExerciseDefaultsData
     settings: ExerciseSettingsData
     history: list[HistoryData]
@@ -193,6 +196,9 @@ def map_card_to_response(
         is_custom=exercise.owner_id is not None,
         images=[image_base_url + image for image in exercise.images],
         technique=list(exercise.technique),
+        technique_mistakes=list(exercise.technique_mistakes),
+        technique_tips=list(exercise.technique_tips),
+        slug=exercise.slug,
         defaults=ExerciseDefaultsData(
             step=float(exercise.step),
             rest_seconds=defaults.rest_seconds(exercise.is_compound),

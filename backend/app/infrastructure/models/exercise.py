@@ -29,6 +29,8 @@ class ExerciseModel(Base):
     step: Mapped[Decimal] = mapped_column(Numeric(5, 2))
     images: Mapped[list[str]] = mapped_column(ARRAY(Text))
     technique: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    technique_mistakes: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
+    technique_tips: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
 
 
 class ExerciseSettingsModel(Base):
