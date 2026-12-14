@@ -15,3 +15,6 @@ reports/
 
 # third-party skills, installed locally
 .claude/skills/
+
+# Texts collected from other sites stay on this computer only
+tools/exercises/

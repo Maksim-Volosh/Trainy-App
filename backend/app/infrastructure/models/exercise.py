@@ -31,6 +31,7 @@ class ExerciseModel(Base):
     technique: Mapped[list[str]] = mapped_column(ARRAY(Text))
     technique_mistakes: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
     technique_tips: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
+    hidden: Mapped[bool] = mapped_column(server_default="false")
 
 
 class ExerciseSettingsModel(Base):

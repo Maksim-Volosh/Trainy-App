@@ -94,7 +94,9 @@ class ExerciseRepository(IExerciseRepository):
     async def search(
         self, user_id: int, query: str, muscle: Muscle | None, equipment: Equipment | None
     ) -> list[ExerciseEntity]:
-        statement = select(ExerciseModel).where(_visible_to(user_id))
+        statement = select(ExerciseModel).where(
+            _visible_to(user_id), ExerciseModel.hidden.is_(False)
+        )
         if muscle is not None:
             statement = statement.where(ExerciseModel.primary_muscles.contains([muscle]))
         if equipment is not None:
