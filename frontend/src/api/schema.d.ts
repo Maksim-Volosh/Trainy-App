@@ -1682,6 +1682,7 @@ export interface components {
       exercise_id: number;
       /** Name */
       name: string;
+      reason: components['schemas']['Hardship'] | null;
     };
     /** ReplaceExerciseRequest */
     ReplaceExerciseRequest: {

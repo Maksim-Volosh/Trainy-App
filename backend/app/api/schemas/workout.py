@@ -160,9 +160,16 @@ class WorkoutExerciseData(BaseModel):
     superset: SupersetData | None
 
 
+def _removed_reason(view: WorkoutView, exercise_id: int) -> Hardship | None:
+    trim = view.workout.trim
+    found = next((r for r in (trim.removed if trim else ()) if r.exercise_id == exercise_id), None)
+    return None if found is None else found.reason
+
+
 class RemovedExerciseData(BaseModel):
     exercise_id: int
     name: str
+    reason: Hardship | None  # None: no reason named, or left out for the time budget
 
 
 class WorkoutResponse(BaseModel):
@@ -302,7 +309,10 @@ def map_view_to_response(view: WorkoutView, image_base_url: str, now: datetime) 
         ),
         easier_than_usual=view.easier_than_usual,
         shortened=workout.trim is not None,
-        removed=[RemovedExerciseData(exercise_id=e.id, name=e.name) for e in view.removed],
+        removed=[
+            RemovedExerciseData(exercise_id=e.id, name=e.name, reason=_removed_reason(view, e.id))
+            for e in view.removed
+        ],
         exercises=[_map_exercise(e, image_base_url) for e in view.exercises],
     )
 

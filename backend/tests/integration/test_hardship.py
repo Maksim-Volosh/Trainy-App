@@ -3,7 +3,8 @@ from httpx import AsyncClient
 
 from tests.integration.conftest import InitDataFactory
 from tests.integration.test_supersets import start_pair
-from tests.integration.test_workouts import Json, headers
+from tests.integration.test_today import make_program
+from tests.integration.test_workouts import TODAY, Json, headers
 
 
 def url(workout: Json, position: int) -> str:
@@ -43,24 +44,38 @@ async def test_a_reason_alone_leaves_the_sets(
     assert first["plan"]["sets"] == planned
 
 
-async def test_a_removed_exercise_keeps_its_reason_and_can_come_back(
+async def test_a_free_workout_just_removes(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:
     auth = headers(make_init_data)
     workout = await start_pair(client, auth)
-    gone = workout["exercises"][1]
     response = await client.delete(f"{url(workout, 1)}?reason=no_energy", headers=auth)
-    assert response.status_code == 200
     body = response.json()
     assert len(body["exercises"]) == 1
-    assert [r["exercise_id"] for r in body["removed"]] == [gone["exercise_id"]]
+    assert body["removed"] == []
+
+
+async def test_a_skipped_exercise_of_a_program_is_named_with_its_reason(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    workout = (
+        await client.post("/api/workouts", json={"today": TODAY, "day_id": days[0]}, headers=auth)
+    ).json()
+    item = workout["exercises"][0]["id"]
+    base = f"/api/workouts/{workout['id']}/exercises/{item}"
+    skipped = (await client.delete(f"{base}?reason=no_time", headers=auth)).json()
+    assert skipped["exercises"] == []
+    assert [(r["exercise_id"], r["reason"]) for r in skipped["removed"]] == [(exercise, "no_time")]
 
     back = await client.post(
         f"/api/workouts/{workout['id']}/exercises/restore",
-        json={"exercise_id": gone["exercise_id"]},
+        json={"exercise_id": exercise},
         headers=auth,
     )
-    assert len(back.json()["exercises"]) == 2
+    assert len(back.json()["exercises"]) == 1
+    assert back.json()["removed"] == []
 
 
 async def test_an_unknown_reason_is_refused(

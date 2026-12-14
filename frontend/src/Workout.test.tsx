@@ -671,7 +671,7 @@ test('keeps three actions under the set and the rest behind "more"', async () =>
     'Болит',
     'Ещё',
   ]);
-  expect(screen.queryByText('Пропустить упражнение')).toBeNull();
+  expect(screen.queryByText('Убрать упражнение')).toBeNull();
 
   menu();
   fireEvent.click(screen.getByText('Шаг: 2,5 кг'));
@@ -684,7 +684,7 @@ test('keeps three actions under the set and the rest behind "more"', async () =>
   fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
 
   menu();
-  fireEvent.click(screen.getByText('Пропустить упражнение'));
+  fireEvent.click(screen.getByText('Убрать упражнение'));
   // The reason is asked first and can be skipped.
   expect(await screen.findByRole('dialog', { name: 'Почему убираем?' })).toBeTruthy();
   fireEvent.click(screen.getByText('Без причины'));
@@ -740,7 +740,7 @@ test('in a free workout "remove" just removes, without asking why', async () => 
 test('"just want another" leads straight to the list, without asking why again', async () => {
   await renderScreen();
   menu();
-  fireEvent.click(screen.getByText('Пропустить упражнение'));
+  fireEvent.click(screen.getByText('Убрать упражнение'));
   fireEvent.click(await screen.findByText('Просто хочу другое'));
   expect(await screen.findByRole('dialog', { name: 'Чем заменим?' })).toBeTruthy();
   expect(screen.queryByText('Занято')).toBeNull();
@@ -749,7 +749,7 @@ test('"just want another" leads straight to the list, without asking why again',
 test('"something hurts" opens the pain questions', async () => {
   await renderScreen();
   menu();
-  fireEvent.click(screen.getByText('Пропустить упражнение'));
+  fireEvent.click(screen.getByText('Убрать упражнение'));
   fireEvent.click(await screen.findByText('Что-то болит'));
   expect(await screen.findByRole('dialog', { name: 'Что беспокоит?' })).toBeTruthy();
 });

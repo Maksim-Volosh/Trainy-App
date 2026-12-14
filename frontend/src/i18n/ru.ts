@@ -494,6 +494,7 @@ export const ru = {
   'hardship.sick': 'Болею',
   'hardship.no_time': 'Нет времени',
   'hardship.discomfort': 'Неприятно',
+  'summary.skipped': 'Пропущено',
   'hardship.pain': 'Что-то болит',
   'hardship.want': 'Просто хочу другое',
   'hardship.skip': 'Без причины',

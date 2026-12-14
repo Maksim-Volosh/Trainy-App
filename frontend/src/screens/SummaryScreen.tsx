@@ -135,6 +135,20 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
         </div>
       )}
 
+      {workout.removed.length > 0 && (
+        <>
+          <h2 className="label">{t('summary.skipped')}</h2>
+          <ul className="group">
+            {workout.removed.map((item) => (
+              <li key={item.exercise_id} className="summary-row">
+                <strong>{item.name}</strong>
+                {item.reason && <small>{hardshipName(item.reason)}</small>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
       {short && (
         <div className="card">
           <p>{t('summary.hindered', { name: short.name })}</p>

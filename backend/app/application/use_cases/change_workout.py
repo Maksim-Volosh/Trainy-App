@@ -11,6 +11,7 @@ from app.domain.entities.workout import (
     WorkoutDetails,
     WorkoutEntity,
     WorkoutExerciseEntity,
+    WorkoutSource,
 )
 from app.domain.exceptions import ExerciseNotFoundError, WorkoutNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
@@ -175,8 +176,8 @@ class ChangeWorkout:
     ) -> None:
         workout = await self._workout(user_id, workout_id)
         item = find_item(workout, workout_exercise_id)
-        if reason is not None and item.plan is not None and not item.sets:
-            # Kept in the trim, so it can be brought back and the reason is not lost.
+        if workout.source == WorkoutSource.PROGRAM and item.plan is not None and not item.sets:
+            # Kept in the trim, so it can be brought back and the summary names it.
             trim = workout.trim or TrimEntity(False, ())
             left = (*trim.removed, RemovedExerciseEntity(item.exercise_id, item.plan, reason))
             await self._log.save_trim(workout.id, replace(trim, removed=left))
