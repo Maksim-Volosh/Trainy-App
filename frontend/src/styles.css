@@ -4054,7 +4054,7 @@ input.search {
   height: 38px;
   border: 1.5px solid var(--accent);
   border-radius: 50%;
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
   color: var(--text);
   font-size: 15px;
   font-weight: 600;
@@ -4065,8 +4065,8 @@ input.search {
   content: '';
   position: absolute;
   left: 18.5px;
-  top: 34px;
-  bottom: calc(4px - var(--s5));
+  top: 40px;
+  bottom: calc(10px - var(--s5));
   width: 1.5px;
   background: linear-gradient(to bottom, var(--accent), transparent);
 }
