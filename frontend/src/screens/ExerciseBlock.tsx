@@ -930,7 +930,9 @@ export function ExerciseBlock(props: Props) {
               void removeExercise();
             }}
           >
-            <strong>{t('workout.removeExercise')}</strong>
+            <strong>
+              {t(props.fromProgram ? 'workout.skipExercise' : 'workout.removeExercise')}
+            </strong>
           </button>
         </Sheet>
       )}
