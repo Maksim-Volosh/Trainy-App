@@ -687,7 +687,7 @@ export function ExerciseBlock(props: Props) {
       )}
       {active && item.pain && (
         <p className="exercise-note pain">
-          {painText(item.pain.area, item.pain_today)}{' '}
+          {painText(item.pain.area, item.pain_today)}
           <button
             type="button"
             className="link quiet"
@@ -699,7 +699,7 @@ export function ExerciseBlock(props: Props) {
       )}
       {active && !item.pain && item.caution_note && (
         <p className="exercise-note">
-          {t(`caution.${item.caution_note}`)}{' '}
+          {t(`caution.${item.caution_note}`)}
           <button type="button" className="link quiet" onClick={() => void forget('shoulder')}>
             {t('pain.gone')}
           </button>
