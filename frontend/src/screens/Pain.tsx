@@ -68,7 +68,7 @@ export function PainSheet(props: {
       {saved && choices && (
         <>
           <h2>{t('pain.whatNow')}</h2>
-          <button type="button" className="choice primary" onClick={choose(choices.replace)}>
+          <button type="button" className="choice" onClick={choose(choices.replace)}>
             <strong>{t('pain.replace')}</strong>
             <small>{t('pain.replaceHint')}</small>
           </button>
