@@ -4608,3 +4608,31 @@ details.card.movable > summary .plan-text small {
 .sheet > h3 {
   margin: var(--s2) 0 0;
 }
+
+/* The file is chosen on a large button, not on the browser's own control. */
+.dropzone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--s1);
+  padding: var(--s5) var(--s4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r3);
+  background: var(--surface);
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone:focus-within {
+  border-color: var(--accent);
+}
+
+.dropzone-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}

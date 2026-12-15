@@ -57,7 +57,7 @@ test('the doubtful exercises come first and the sure ones are folded away', asyn
   render(<ImportScreen onImported={vi.fn()} />);
   expect(await screen.findByText('Проверь упражнения: 2')).toBeTruthy();
   expect(screen.getByText(/Behind Back Finger Curl/)).toBeTruthy();
-  expect(screen.getByText('Узнал точно: 1')).toBeTruthy();
+  expect(screen.getByText('Узнал точно: 1 из 3')).toBeTruthy();
   expect(screen.queryByRole('combobox')).toBeNull();
 });
 

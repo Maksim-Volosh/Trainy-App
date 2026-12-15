@@ -131,6 +131,8 @@ function Mapping(props: {
           first: formatDate(preview.first_day),
           last: formatDate(preview.last_day),
         })}
+        {' · '}
+        {spanText(preview.first_day, preview.last_day)}
       </p>
       {preview.skipped_lines > 0 && (
         <p className="hint">{t('import.skipped', { count: `${preview.skipped_lines}` })}</p>
@@ -144,7 +146,12 @@ function Mapping(props: {
       )}
       {sure.length > 0 && (
         <details className="card">
-          <summary>{t('import.sure', { count: `${sure.length}` })}</summary>
+          <summary>
+            {t('import.sure', {
+              count: `${sure.length}`,
+              total: `${sure.length + doubtful.length}`,
+            })}
+          </summary>
           <ul className="list stack">{sure.map(row)}</ul>
         </details>
       )}
@@ -182,6 +189,14 @@ function Report({ report }: { report: ImportReport }) {
       ))}
     </>
   );
+}
+
+/** How long the history is, in the largest whole unit: "≈ 13 мес.", "≈ 5 нед.", "9 дн.". */
+function spanText(first: string, last: string): string {
+  const days = Math.max(1, Math.round((Date.parse(last) - Date.parse(first)) / 86_400_000) + 1);
+  if (days >= 60) return t('import.spanMonths', { count: `${Math.round(days / 30.4)}` });
+  if (days >= 14) return t('import.spanWeeks', { count: `${Math.round(days / 7)}` });
+  return t('import.spanDays', { count: `${days}` });
 }
 
 export function ImportScreen({ onImported }: { onImported: (report: ImportReport) => void }) {
@@ -224,9 +239,18 @@ export function ImportScreen({ onImported }: { onImported: (report: ImportReport
       ) : (
         <>
           <p className="hint">{t('import.intro')}</p>
-          <label>
-            {t('import.choose')}
-            <input type="file" accept=".csv,text/*" onChange={(event) => void choose(event)} />
+          <label className="dropzone">
+            <span className="dropzone-icon">
+              <Icon name="upload" />
+            </span>
+            <strong>{t('import.choose')}</strong>
+            <small>{t('import.chooseHint')}</small>
+            <input
+              type="file"
+              className="sr-only"
+              accept=".csv,text/*"
+              onChange={(event) => void choose(event)}
+            />
           </label>
           {upload === 'reading' && <p className="hint">{t('import.reading')}</p>}
           {upload !== 'idle' && upload !== 'reading' && <p className="error">{t(upload)}</p>}
