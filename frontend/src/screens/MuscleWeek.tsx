@@ -197,7 +197,12 @@ export function MuscleWeek({
           >
             {t('mus.whatIsVolume')}
           </button>
-          {help && <p className="hint">{t('mus.volumeHelp')}</p>}
+          {help && (
+            <>
+              <p className="hint">{t('mus.volumeHelp')}</p>
+              <p className="hint">{t('mus.normsHelp')}</p>
+            </>
+          )}
         </>
       )}
       {idle.length > 0 && worked.length > 0 && (
