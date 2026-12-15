@@ -28,7 +28,6 @@ export const ru = {
   'list.mine.custom': 'Свои',
   'list.quick': 'Быстрый выбор',
   'list.quick.cardio': 'Кардио',
-  'list.quick.bodyweight': 'Свой вес',
   'list.quick.chest': 'Грудь',
   'list.quick.back': 'Спина',
   'list.quick.shoulders': 'Плечи',

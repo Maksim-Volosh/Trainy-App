@@ -17,12 +17,11 @@ interface Props {
 }
 
 type Group = 'chest' | 'back' | 'shoulders' | 'arms' | 'legs' | 'glutes' | 'abs';
-type Quick = '' | 'cardio' | 'bodyweight' | Group;
+type Quick = '' | 'cardio' | Group;
 
 const QUICK: Quick[] = [
   '',
   'cardio',
-  'bodyweight',
   'chest',
   'back',
   'shoulders',
@@ -46,8 +45,6 @@ const GROUP_MUSCLES: Record<Group, Muscle[]> = {
 function matchesQuick(exercise: ExerciseSummary, quick: Quick): boolean {
   if (quick === '') return true;
   if (quick === 'cardio') return exercise.record_type === 'cardio';
-  if (quick === 'bodyweight')
-    return exercise.equipment === 'bodyweight' && exercise.record_type !== 'cardio';
   return exercise.primary_muscles.some((muscle) => GROUP_MUSCLES[quick].includes(muscle));
 }
 
