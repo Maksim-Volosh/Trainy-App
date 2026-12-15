@@ -4142,3 +4142,151 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Разгибания на трицепс одной рукой с канатом в кроссовере|T|At the bottom of the range, it helps to turn the hand slightly outward for maximum contraction of the lateral head of the triceps.
 Разгибания на трицепс одной рукой с канатом в кроссовере|T|Place your free hand on your waist or against the machine post to stabilize the torso.
 Разгибания на трицепс одной рукой с канатом в кроссовере|T|Return the cable to the start under control, resisting the weight for at least two seconds.
+Разгибания на трицепс с канатом в наклоне в кроссовере|S|Stand facing the cable machine with the rope handle on the low pulley.
+Разгибания на трицепс с канатом в наклоне в кроссовере|S|Hinge at the hips and bend your knees slightly, keeping your back straight.
+Разгибания на трицепс с канатом в наклоне в кроссовере|S|Take the rope in both hands and position your upper arms close to your sides with your elbows bent.
+Разгибания на трицепс с канатом в наклоне в кроссовере|S|Fully extend your elbows, moving the rope back behind you.
+Разгибания на трицепс с канатом в наклоне в кроссовере|S|Return to the starting position under control.
+Разгибания на трицепс с канатом в наклоне в кроссовере|M|Dropping the elbows down during the extension reduces mechanical tension in the triceps and moves the load to the shoulders.
+Разгибания на трицепс с канатом в наклоне в кроссовере|M|Swinging the torso with momentum takes isolated load off the arms and overloads the lower back.
+Разгибания на трицепс с канатом в наклоне в кроссовере|M|Rounding the back in the bent-over position creates dangerous strain in the lumbar spine.
+Разгибания на трицепс с канатом в наклоне в кроссовере|M|Not fully straightening the arms at the end point deprives the exercise of its main advantage, which is maximum peak contraction.
+Разгибания на трицепс с канатом в наклоне в кроссовере|T|Lock your upper arms firmly along the torso and keep them still through the whole set.
+Разгибания на трицепс с канатом в наклоне в кроссовере|T|Spreading the ends of the rope outward at full arm extension gives maximum muscle contraction.
+Разгибания на трицепс с канатом в наклоне в кроссовере|T|For more stability, keep a slight bend in the knees and brace your core muscles hard.
+Разгибания одной руки на блоке|S|Stand facing the cable machine with a single handle.
+Разгибания одной руки на блоке|S|Take the handle in one hand with your elbow at your side.
+Разгибания одной руки на блоке|S|Keep your shoulder still and your core tight.
+Разгибания одной руки на блоке|S|Push the handle down, straightening your forearm until your arm is fully extended.
+Разгибания одной руки на блоке|S|Slowly return to the starting position, then repeat with the other arm.
+Разгибания одной руки на блоке|M|Moving the elbow forward or back takes load off the triceps and moves it to the shoulder joint.
+Разгибания одной руки на блоке|M|Swinging the torso to push the weight down reduces the effectiveness of isolation and raises the risk of injury.
+Разгибания одной руки на блоке|M|Not fully extending the arm at the bottom keeps the triceps from reaching peak contraction.
+Разгибания одной руки на блоке|T|Fix the elbow of the working arm against the torso through the whole set.
+Разгибания одной руки на блоке|T|At the point of maximum contraction, a one-second pause before slowly returning the weight is useful.
+Разгибания одной руки на блоке|T|Set the pulley height at about shoulder or upper chest level for the best pushing path.
+Разгибания рук на блоке обратным хватом|S|Stand facing the cable machine with a straight bar at chest level.
+Разгибания рук на блоке обратным хватом|S|Grip the bar with an underhand grip, hands shoulder-width apart.
+Разгибания рук на блоке обратным хватом|S|Keep your elbows close to your torso and your core tight.
+Разгибания рук на блоке обратным хватом|S|Push the bar down, straightening your forearms until your arms are fully extended.
+Разгибания рук на блоке обратным хватом|S|Return to the starting position slowly and under control.
+Разгибания рук на блоке обратным хватом|M|Flaring the elbows out to the sides or moving them forward shifts the load from the triceps to the chest muscles and front delts.
+Разгибания рук на блоке обратным хватом|M|Using too heavy a working weight leads to bent wrists and overload of the wrist joints.
+Разгибания рук на блоке обратным хватом|M|Leaning the torso forward and falling onto the handle turns the isolating extension into a press using your own body weight.
+Разгибания рук на блоке обратным хватом|T|Keep the wrists neutral, not letting them extend under the weight of the stack.
+Разгибания рук на блоке обратным хватом|T|Lock the elbows firmly at the sides of the torso through the whole range of motion.
+Разгибания рук на блоке обратным хватом|T|At the bottom, hold a one-second pause with the elbow joint fully locked for peak muscle contraction.
+Выпады со штангой с поворотом|S|Stand with your feet hip-width apart, holding a barbell across your upper back and shoulders.
+Выпады со штангой с поворотом|S|Step forward with one leg into a lunge, lowering your body until both knees are bent at about 90 degrees.
+Выпады со штангой с поворотом|S|Your front knee should be above your ankle and your back knee should almost touch the floor.
+Выпады со штангой с поворотом|S|Keep your torso upright and your abs tight.
+Выпады со штангой с поворотом|S|As you lower into the lunge, rotate your torso toward the front leg, twisting at the waist.
+Выпады со штангой с поворотом|S|Keep the bar stable on your shoulders during the twist.
+Выпады со штангой с поворотом|S|Return to center, pushing off the heel of the front foot to return to the starting position.
+Выпады со штангой с поворотом|S|Repeat the lunge with a twist on the opposite side.
+Выпады со штангой с поворотом|M|Twisting the torso too sharply or quickly leads to a loss of balance and extra load on the lumbar spine.
+Выпады со штангой с поворотом|M|Letting the front knee cave inward during the twist overloads the ligaments of the knee joint.
+Выпады со штангой с поворотом|M|Using too heavy a working weight reduces lunge depth and breaks control of the bar path.
+Выпады со штангой с поворотом|M|Leaning the torso forward during the rotation takes the stabilizing load off the core muscles and overloads the back.
+Выпады со штангой с поворотом|T|Start rotating the torso only after locking the bottom of the lunge, when the foot position is as stable as possible.
+Выпады со штангой с поворотом|T|Keep the shoulder blades pulled together and the bar pressed firmly against the traps through the whole path.
+Выпады со штангой с поворотом|T|Return to the starting position with a powerful, controlled push through the heel of the front leg.
+Ягодичный мостик на одной ноге со штангой|S|Sit on the floor with your upper back against a bench and a barbell across your hips.
+Ягодичный мостик на одной ноге со штангой|S|Extend one leg straight out in front of you.
+Ягодичный мостик на одной ноге со штангой|S|Plant the other foot fully on the floor.
+Ягодичный мостик на одной ноге со штангой|S|Push through your heel, raising your hips until your body forms a straight line.
+Ягодичный мостик на одной ноге со штангой|S|Lower back down under control.
+Ягодичный мостик на одной ноге со штангой|S|Do all the reps on one side, then switch.
+Ягодичный мостик на одной ноге со штангой|M|Overextending the lower back at the top shifts the load from the target muscles to the spine and raises the risk of injury.
+Ягодичный мостик на одной ноге со штангой|M|Tilting the pelvis or the bar toward the supporting leg upsets balance and leads to uneven weight distribution.
+Ягодичный мостик на одной ноге со штангой|M|Placing the foot too far or too close overloads the hamstrings or the knee joint instead of the glutes.
+Ягодичный мостик на одной ноге со штангой|M|Having no soft pad on the bar causes painful pressure on the pelvic bones and takes your focus away from correct technique.
+Ягодичный мостик на одной ноге со штангой|T|Use a thick bar pad and keep holding the bar with both hands for balance.
+Ягодичный мостик на одной ноге со штангой|T|At the top, the shin of the supporting leg should be perpendicular to the floor and the gaze directed straight ahead to protect the neck and lower back.
+Ягодичный мостик на одной ноге со штангой|T|A pause of one to two seconds at the top helps achieve maximum peak contraction of the glutes.
+Ягодичный мостик со штангой на полу|S|Lie on your back on the floor with your knees bent and your feet flat on the ground, hip-width apart.
+Ягодичный мостик со штангой на полу|S|Put a pad on the barbell and place it across your hips.
+Ягодичный мостик со штангой на полу|S|Hold the barbell with both hands so it stays in place.
+Ягодичный мостик со штангой на полу|S|Inhale and brace your abs. As you exhale, push through your heels, raising your hips off the floor.
+Ягодичный мостик со штангой на полу|S|Raise your hips until your body forms a straight line from your shoulders to your knees.
+Ягодичный мостик со штангой на полу|S|Squeeze your glutes at the top of the movement.
+Ягодичный мостик со штангой на полу|S|Keep the movement controlled and avoid arching your back too much.
+Ягодичный мостик со штангой на полу|S|Slowly lower your hips back to the floor under control.
+Ягодичный мостик со штангой на полу|M|Overextending the lower back at the top shifts the mechanical load from the glutes to the spine and raises the risk of injury.
+Ягодичный мостик со штангой на полу|M|Lifting the heels off the floor shifts the emphasis to the front of the thigh and reduces the effectiveness of working the target group.
+Ягодичный мостик со штангой на полу|M|Using a heavy bar without a cushioning pad injures the iliac crests and provokes distorted technique.
+Ягодичный мостик со штангой на полу|M|Dropping the hips too fast takes the eccentric phase load away from the muscles and reduces the growth stimulus.
+Ягодичный мостик со штангой на полу|T|At the top of the movement, hold a distinct pause of one to two seconds to reach peak muscle contraction.
+Ягодичный мостик со штангой на полу|T|Place the feet at a distance where the shins stay strictly perpendicular to the floor in the top position.
+Ягодичный мостик со штангой на полу|T|Look forward at your knees rather than at the ceiling to keep the ribs down and protect the lower back.
+Ягодичный мостик с гантелью на скамье|S|Position yourself perpendicular to a flat bench, resting your upper back on its edge.
+Ягодичный мостик с гантелью на скамье|S|Place a dumbbell on your hips to increase the load.
+Ягодичный мостик с гантелью на скамье|S|Keep your feet flat on the floor, shoulder-width apart and close to your glutes.
+Ягодичный мостик с гантелью на скамье|S|Hold the dumbbell in place with your hands.
+Ягодичный мостик с гантелью на скамье|S|Inhale and brace your abs. As you exhale, push through your heels, raising your hips and driving the dumbbell up.
+Ягодичный мостик с гантелью на скамье|S|Raise your hips until your body forms a straight line from your shoulders to your knees, squeezing your glutes at the top.
+Ягодичный мостик с гантелью на скамье|S|Control the movement and avoid arching your back too much.
+Ягодичный мостик с гантелью на скамье|S|Slowly lower your hips back to the starting position under control.
+Ягодичный мостик с гантелью на скамье|M|Overextending the lower back at the top shifts the mechanical load from the glutes to the lumbar spine.
+Ягодичный мостик с гантелью на скамье|M|Placing the feet too close or too far moves the working focus to the quads or hamstrings instead of the target muscle.
+Ягодичный мостик с гантелью на скамье|M|Throwing the head back breaks the neutral spine position and gets in the way of a full pelvic tilt.
+Ягодичный мостик с гантелью на скамье|T|To protect the hip bones from the hard pressure of the dumbbell, put a folded towel or a soft mat under the weight.
+Ягодичный мостик с гантелью на скамье|T|Look forward in front of you through the whole range, keeping your chin slightly tucked.
+Ягодичный мостик с гантелью на скамье|T|At the top, hold a one-second pause, consciously squeezing the glutes before starting to lower the hips.
+Ягодичный мостик с гантелями|S|Lie on your back on the floor with your knees bent and your feet flat on the ground, hip-width apart.
+Ягодичный мостик с гантелями|S|Place a dumbbell horizontally across your hips, holding it with both hands for stability.
+Ягодичный мостик с гантелями|S|Inhale and brace your abs. As you exhale, push through your heels, raising your hips off the floor.
+Ягодичный мостик с гантелями|S|Raise your hips until your body forms a straight line from your shoulders to your knees, squeezing your glutes at the top.
+Ягодичный мостик с гантелями|S|Keep the movement controlled and avoid arching your back too much.
+Ягодичный мостик с гантелями|S|Hold the top position for a moment, then slowly lower your hips back to the starting position.
+Ягодичный мостик с гантелями|M|Overextending the lower back at the top shifts the mechanical load from the glutes to the lumbar spine.
+Ягодичный мостик с гантелями|M|Lifting the heels off the floor shifts the emphasis to the front of the thigh and reduces glute activation.
+Ягодичный мостик с гантелями|M|Holding the dumbbell unsteadily with your hands tilts the weight and causes asymmetric work of the pelvis.
+Ягодичный мостик с гантелями|T|Place a folded towel or mat under the dumbbell to avoid painful pressure of the weight on the pelvic bones.
+Ягодичный мостик с гантелями|T|Push through the floor mainly with the heels, keeping the knees shoulder-width apart through the whole rep.
+Ягодичный мостик с гантелями|T|Hold the top point for one to two seconds, squeezing the glutes as hard as you can before a controlled lowering.
+Разгибание бедра в тренажере|S|Position yourself in the hip extension machine with your hips on the support and your feet secured under the pads.
+Разгибание бедра в тренажере|S|Cross your arms over your chest.
+Разгибание бедра в тренажере|S|Lower your upper body, bending at the waist.
+Разгибание бедра в тренажере|S|Raise your torso back up, tensing your glutes and hamstrings until your body forms a straight line.
+Разгибание бедра в тренажере|M|Excessive overextension of the lower back at the top overloads the intervertebral discs and takes working tension off the glutes.
+Разгибание бедра в тренажере|M|Setting the support pad too high, above the line of the pelvis, blocks the hip joint and forces you to flex the spine.
+Разгибание бедра в тренажере|M|Doing the lift with a jerk using momentum reduces the stimulus for the target muscles and raises the risk of lower back injury.
+Разгибание бедра в тренажере|T|Set the machine's support pad slightly below the hip bones, allowing free bending at the hip joints.
+Разгибание бедра в тренажере|T|At the top, it is enough to bring the torso into one straight line with the thighs, holding the peak glute contraction for one second.
+Разгибание бедра в тренажере|T|A slight tuck of the chin toward the chest and keeping the spine neutral help rule out unwanted arching of the lower back.
+Разгибание бедра стоя в тренажере|S|Stand facing the cable machine with an ankle cuff attached to the low pulley.
+Разгибание бедра стоя в тренажере|S|Fasten the cuff around your ankle and hold on to the machine for support.
+Разгибание бедра стоя в тренажере|S|Keep your supporting leg slightly bent and your core tight.
+Разгибание бедра стоя в тренажере|S|Slowly move the attached leg back, focusing on squeezing the glutes.
+Разгибание бедра стоя в тренажере|S|Hold at the end point of the movement, then return to the starting position.
+Разгибание бедра стоя в тренажере|M|Arching the lower back while moving the leg back shifts the working load from the glutes to the lumbar spine.
+Разгибание бедра стоя в тренажере|M|Swinging the leg with momentum reduces muscle tension and worsens control of the eccentric phase.
+Разгибание бедра стоя в тренажере|M|Rotating the pelvis breaks the path of the movement and shifts the load to the outer thigh.
+Разгибание бедра стоя в тренажере|T|Keep the core muscles tight, holding the pelvis and torso neutral throughout the set.
+Разгибание бедра стоя в тренажере|T|At the point of peak contraction, hold a pause of one second, consciously tensing the working glute.
+Разгибание бедра стоя в тренажере|T|Keep the supporting leg slightly bent at the knee to increase stability and reduce joint load.
+Ягодичный мостик в тренажере|S|Sit with your upper back against a bench, your feet on the floor and your knees bent.
+Ягодичный мостик в тренажере|S|Place a barbell or weight on your hips, holding it in place.
+Ягодичный мостик в тренажере|S|Tense your glutes and raise your hips up, creating a straight line from your knees to your shoulders.
+Ягодичный мостик в тренажере|S|Hold at the top and squeeze your glutes.
+Ягодичный мостик в тренажере|S|Slowly lower your hips back to the starting position.
+Ягодичный мостик в тренажере|M|Excessive arching of the lower back at the top of the movement overloads the spine and shifts the load away from the target muscles.
+Ягодичный мостик в тренажере|M|Placing the feet too close or too far reduces glute activation and overloads the quads or hamstrings.
+Ягодичный мостик в тренажере|M|Not holding the top position and dropping the platform abruptly deprives the muscles of useful time under load.
+Ягодичный мостик в тренажере|T|At the top of the path, the angle at the knee joints should be about 90 degrees for optimal glute engagement.
+Ягодичный мостик в тренажере|T|Look forward, keeping your chin slightly tucked toward your chest through the whole range.
+Ягодичный мостик в тренажере|T|Holding the pelvis for 1–2 seconds at peak contraction helps engage the glute fibers fully before a controlled lowering.
+Диагональные махи ногой в блочном тренажере|S|Attach an ankle strap to the low pulley of the machine and put it on your ankle.
+Диагональные махи ногой в блочном тренажере|S|Stand facing the machine with your feet hip-width apart, holding on to the machine for balance.
+Диагональные махи ногой в блочном тренажере|S|Lean forward slightly, keeping your back straight and your core tight.
+Диагональные махи ногой в блочном тренажере|S|Raise the leg attached to the pulley diagonally back, directing it toward the opposite shoulder, while keeping the knee straight.
+Диагональные махи ногой в блочном тренажере|S|Squeeze your glutes at the top of the movement and slowly lower the leg back.
+Диагональные махи ногой в блочном тренажере|S|Do the required number of reps, then switch legs.
+Диагональные махи ногой в блочном тренажере|M|Arching the lower back while raising the leg overloads the lumbar spine and reduces the load on the glutes.
+Диагональные махи ногой в блочном тренажере|M|Using momentum and swinging the torso reduce muscle tension and worsen control of the movement path.
+Диагональные махи ногой в блочном тренажере|M|Bending the knee of the working leg during the swing shifts part of the load to the hamstrings.
+Диагональные махи ногой в блочном тренажере|M|Too heavy a weight leads to a loss of balance and breaks the neutral position of the pelvis.
+Диагональные махи ногой в блочном тренажере|T|Keep the core muscles tight through the whole set to stabilize the torso.
+Диагональные махи ногой в блочном тренажере|T|At the top of the movement, a one-second pause is useful for maximum peak contraction of the glute.
+Диагональные махи ногой в блочном тренажере|T|Return the leg to the starting position under control, resisting the pull of the machine's cable.
