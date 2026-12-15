@@ -51,6 +51,7 @@ export type Settings = Schemas['SettingsResponse'];
 export type SettingsData = Schemas['SettingsData'];
 export type Profile = Schemas['ProfileResponse'];
 export type CoachSettings = Schemas['CoachSettingsData'];
+export type MuscleGroup = Schemas['MuscleGroup'];
 export type ProgressOverview = Schemas['ProgressResponse'];
 export type MuscleProgress = Schemas['MuscleProgressResponse'];
 export type HistoryInsights = Schemas['HistoryInsightsResponse'];

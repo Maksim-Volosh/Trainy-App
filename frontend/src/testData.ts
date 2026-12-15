@@ -44,6 +44,7 @@ export const COACH = {
   pair_rest_seconds: 120,
   bar_weight: 20,
   smallest_plate: 1.25,
+  accents: [],
 };
 
 export const WORKOUT: Workout = {

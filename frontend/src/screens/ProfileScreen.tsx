@@ -24,6 +24,7 @@ import type { IconName } from '../icons';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { ProfileForm, type ProfileField } from './ProfileForm';
+import { AccentChips, groupName } from './Accents';
 import { areaName, CautionChips } from './Pain';
 
 export const APP_VERSION = '1.0';
@@ -386,6 +387,7 @@ const TITLES = {
   about: 'profile.sectionAbout',
   gym: 'profile.sectionGym',
   care: 'profile.sectionCare',
+  accents: 'accents.title',
   workout: 'profile.sectionWorkout',
   rest: 'profile.sectionRest',
   coach: 'profile.addons',
@@ -398,6 +400,7 @@ const SECTION_ICONS: Record<SettingsSection, IconName> = {
   about: 'user',
   gym: 'dumbbell',
   care: 'shield',
+  accents: 'target',
   workout: 'sliders',
   rest: 'timer',
   coach: 'bulb',
@@ -437,7 +440,7 @@ export function SettingsScreen({
 }) {
   // Loaded once: what is being typed is never replaced.
   const { settings, profile, coach } = useData(0);
-  const needsCoach = ['gym', 'care', 'workout', 'accent'].includes(section);
+  const needsCoach = ['gym', 'care', 'accents', 'workout', 'accent'].includes(section);
   const failed = [settings, profile, ...(needsCoach ? [coach] : [])].find(
     (load) => load.error !== undefined,
   );
@@ -476,6 +479,18 @@ export function SettingsScreen({
               if (section === 'workout') {
                 return (
                   <Workout coach={value} change={change} settings={app} experience={experience} />
+                );
+              }
+              if (section === 'accents') {
+                return (
+                  <>
+                    <p>{t('accents.question')}</p>
+                    <AccentChips
+                      value={value.accents}
+                      onChange={(accents) => change({ accents })}
+                    />
+                    <p className="hint">{t('accents.hint')}</p>
+                  </>
                 );
               }
               if (section === 'care') {
@@ -574,6 +589,12 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
       own &&
         (cautions.map((area) => areaName(area).toLowerCase()).join(', ') ||
           t('news.nothing').toLowerCase()),
+    ],
+    [
+      'accents',
+      own &&
+        (own.accents.map((group) => groupName(group).toLowerCase()).join(', ') ||
+          t('accents.none')),
     ],
     ['workout', mode && t('profile.workoutValue', { mode: t(mode).toLowerCase() })],
     [

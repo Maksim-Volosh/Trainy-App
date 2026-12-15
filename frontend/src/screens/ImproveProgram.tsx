@@ -1,11 +1,19 @@
 /** What the program gives in a week and what could be better: a verdict in words and a few cards. */
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-import { getProgramAnalysis, type Finding } from '../api/client';
+import {
+  getCoachSettings,
+  getProgramAnalysis,
+  saveCoachSettings,
+  type CoachSettings,
+  type Finding,
+  type MuscleGroup,
+} from '../api/client';
 import { LoadError, Skeleton } from '../components';
 import { formatNumber } from '../format';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
+import { AccentChips } from './Accents';
 
 // The most important first.
 const ORDER = [
@@ -39,6 +47,26 @@ export function describe(finding: Finding): { title: string; sub: string } {
 export function ImproveProgram({ id }: { id: number }) {
   const load = useCallback(() => getProgramAnalysis(id), [id]);
   const { data, error, reload } = useLoad(load);
+  const [coach, setCoach] = useState<CoachSettings | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    getCoachSettings().then(setCoach, () => setCoach(null));
+  }, []);
+
+  // A different priority changes the norms of its muscles, so the analysis is read again.
+  const choose = (accents: MuscleGroup[]) => {
+    if (!coach) return;
+    const next = { ...coach, accents };
+    setCoach(next);
+    saveCoachSettings(next).then(
+      () => {
+        setFailed(false);
+        reload();
+      },
+      () => setFailed(true),
+    );
+  };
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;
@@ -67,6 +95,14 @@ export function ImproveProgram({ id }: { id: number }) {
             );
           })}
         </ul>
+      )}
+      {coach && (
+        <section className="card">
+          <h2>{t('accents.question')}</h2>
+          <AccentChips value={coach.accents} onChange={choose} />
+          <p className="hint">{t('accents.hint')}</p>
+          {failed && <p className="error">{t('notSaved')}</p>}
+        </section>
       )}
       <p className="hint">{t('mus.normsHelp')}</p>
     </>

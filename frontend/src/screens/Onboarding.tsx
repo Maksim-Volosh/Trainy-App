@@ -9,6 +9,7 @@ import {
   saveCoachSettings,
   saveProfile,
   type Area,
+  type MuscleGroup,
   type CoachSettings,
   type Profile,
   type ProfileData,
@@ -22,6 +23,7 @@ import { Catalog } from './Catalog';
 import { ExerciseCard } from './ExerciseCard';
 import { HistoryRead } from './HistoryRead';
 import { ImportScreen } from './ImportScreen';
+import { AccentChips } from './Accents';
 import { Adjustments } from './Adjustments';
 import { CautionChips } from './Pain';
 import { ProfileForm, type ProfileField } from './ProfileForm';
@@ -37,7 +39,8 @@ const QUESTIONS: { title: TranslationKey; field: ProfileField }[] = [
 ];
 const CAUTIONS = QUESTIONS.length + 1;
 const BAR = CAUTIONS + 1;
-const PROGRAM = BAR + 1;
+const ACCENTS = BAR + 1;
+const PROGRAM = ACCENTS + 1;
 // The empty bar of a gym: the first weight of a barbell exercise is never below it.
 const BARS = [20, 15, 10];
 const END = PROGRAM + 1;
@@ -67,6 +70,7 @@ interface Saved {
   answers: Partial<ProfileData>;
   cautions: Area[] | null;
   excluded?: Area[];
+  accents?: MuscleGroup[];
   bar: number;
   sub: { noApps: boolean; fromHistory: boolean };
 }
@@ -101,6 +105,7 @@ export function Onboarding({ profile, onDone }: Props) {
   const [cautions, setCautions] = useState<Area[] | null>(saved?.cautions ?? null);
   const [excluded, setExcluded] = useState<Area[]>(saved?.excluded ?? []);
   const [bar, setBar] = useState(saved?.bar ?? 20);
+  const [accents, setAccents] = useState<MuscleGroup[]>(saved?.accents ?? []);
   const [sub, setSub] = useState(saved?.sub ?? { noApps: false, fromHistory: false });
   // The step stays built under the card, so the open program and the scroll are still there.
   const [cardId, setCardId] = useState<number | null>(null);
@@ -112,9 +117,18 @@ export function Onboarding({ profile, onDone }: Props) {
   useEffect(() => {
     localStorage.setItem(
       SAVED_KEY,
-      JSON.stringify({ intro, step, answers, cautions, excluded, bar, sub } satisfies Saved),
+      JSON.stringify({
+        intro,
+        step,
+        answers,
+        cautions,
+        excluded,
+        accents,
+        bar,
+        sub,
+      } satisfies Saved),
     );
-  }, [intro, step, answers, cautions, excluded, bar, sub]);
+  }, [intro, step, answers, cautions, excluded, accents, bar, sub]);
 
   // Telegram's back button goes one stage back: the card, a program step, a question, the scenes.
   // On the program step the step itself decides (it has stages of its own).
@@ -248,9 +262,25 @@ export function Onboarding({ profile, onDone }: Props) {
           </button>
         </>
       )}
+      {step === ACCENTS && (
+        <>
+          <TrainerSays>
+            <h1>{t('onboarding.qAccents')}</h1>
+          </TrainerSays>
+          <AccentChips value={accents} onChange={setAccents} />
+          <TrainerReply>{t('onboarding.eAccents')}</TrainerReply>
+          <button type="button" className="pin" onClick={next}>
+            {t('onboarding.next')}
+          </button>
+          <button type="button" className="secondary" onClick={() => setStep(step - 1)}>
+            {t('onboarding.prev')}
+          </button>
+        </>
+      )}
       {step === PROGRAM && (
         <ProgramStep
           bar={bar}
+          accents={accents}
           sub={sub}
           onSub={setSub}
           cardOpen={cardId !== null}
@@ -317,6 +347,7 @@ function ProgramStep(props: {
   answers: ProfileData;
   cautions: Area[] | null;
   excluded: Area[];
+  accents: MuscleGroup[];
   bar: number;
   /** Which question of the step was reached: kept for the user who closes the app. */
   sub: { noApps: boolean; fromHistory: boolean };
@@ -331,7 +362,7 @@ function ProgramStep(props: {
   onExperience: (experience: NonNullable<ProfileData['experience']>) => void;
   onBack: () => void;
 }) {
-  const { answers, cautions, excluded, bar } = props;
+  const { answers, cautions, excluded, accents, bar } = props;
   const [all, setAll] = useState(false);
   const [others, setOthers] = useState(false);
   const [importing, setImporting] = useState(false);
@@ -350,12 +381,13 @@ function ProgramStep(props: {
       await saveCoachSettings({
         ...coach,
         bar_weight: bar,
+        accents,
         ...(cautions ? { cautions, excluded } : {}),
       });
       const existing = (await listPrograms()).find((program) => program.is_active);
       if (existing) return { existing: existing.name, preview: null };
       return { existing: null, preview: await getTemplatePreview() };
-    }, [answers, cautions, excluded, bar]),
+    }, [answers, cautions, excluded, accents, bar]),
   );
 
   const goBack = props.cardOpen

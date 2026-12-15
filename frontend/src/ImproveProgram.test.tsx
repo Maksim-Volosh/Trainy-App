@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { ImproveProgram } from './screens/ImproveProgram';
@@ -10,7 +10,11 @@ afterEach(() => {
 });
 
 function server(body: unknown) {
-  vi.stubGlobal('fetch', () => Promise.resolve(new Response(JSON.stringify(body))));
+  vi.stubGlobal('fetch', (url: string) =>
+    Promise.resolve(
+      new Response(JSON.stringify(url.includes('coach-settings') ? { accents: [] } : body)),
+    ),
+  );
 }
 
 const base = { muscles: [], days: [], budget_minutes: 60 };
@@ -46,4 +50,13 @@ test('the lesser side of push and pull is named', async () => {
   });
   render(<ImproveProgram id={1} />);
   expect(await screen.findByText('Тяги меньше, чем жимов')).toBeTruthy();
+});
+
+test('at most two groups can be picked as a priority', async () => {
+  server({ ...base, verdict: 'good', findings: [] });
+  render(<ImproveProgram id={1} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Грудь' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Плечи' }));
+  expect((screen.getByRole('button', { name: 'Ноги' }) as HTMLButtonElement).disabled).toBe(true);
+  expect(screen.getByText(/Выбрано две группы/)).toBeTruthy();
 });
