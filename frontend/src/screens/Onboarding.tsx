@@ -312,6 +312,7 @@ export function Onboarding({ profile, onDone }: Props) {
           ) : (
             <Readiness />
           )}
+          {firstDay && accents.length > 0 && <p className="hint">{t('onboarding.accentsNext')}</p>}
           <button type="button" className="pin" onClick={() => void finish(false)}>
             {t('onboarding.finish')}
           </button>
