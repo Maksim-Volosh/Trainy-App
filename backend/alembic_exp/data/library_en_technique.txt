@@ -5142,3 +5142,142 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Скручивания с касанием колена|T|Press the lower back to the floor through the whole range of motion.
 Скручивания с касанием колена|T|At the top, a one-second pause with a conscious contraction of the abdominal muscles is useful.
 Скручивания с касанием колена|T|Look diagonally upward to keep the neck neutral.
+Скручивания с поворотом|S|Lie on your back with your knees bent and your hands behind your head.
+Скручивания с поворотом|S|Keep your feet on the floor and your core tight.
+Скручивания с поворотом|S|Do a crunch while rotating your torso to the side.
+Скручивания с поворотом|S|Bring your elbow toward the opposite knee.
+Скручивания с поворотом|S|Return to the starting position and alternate sides.
+Скручивания с поворотом|M|Pulling the head forward with your hands overloads the cervical spine and reduces engagement of the abs.
+Скручивания с поворотом|M|Bringing the shoulders inward just to touch the knee with the elbow replaces a full rotation of the rib cage and steals load from the obliques.
+Скручивания с поворотом|M|Lifting the lower back off the floor during the lift creates dangerous compressive pressure on the lumbar region.
+Скручивания с поворотом|M|Doing the reps by momentum at a fast pace reduces the muscles' time under load and raises the risk of injury.
+Скручивания с поворотом|T|Keep the elbows wide apart, directing the shoulder, not the elbow joint, toward the opposite knee.
+Скручивания с поворотом|T|Accompany the upward movement with an emphasized exhale, squeezing the abdominal muscles at the top.
+Скручивания с поворотом|T|Press the lower back firmly into the floor through the whole range of motion.
+Скручивания с прямыми руками|S|Lie on your back with your arms extended straight toward the ceiling.
+Скручивания с прямыми руками|S|Keep your knees bent and your feet on the floor.
+Скручивания с прямыми руками|S|Tense your core and keep your arms straight.
+Скручивания с прямыми руками|S|Do a crunch, lifting your shoulders off the floor.
+Скручивания с прямыми руками|S|Slowly return to the starting position, keeping your arm position.
+Скручивания с прямыми руками|M|Bending the arms at the elbows shortens the load lever and reduces tension in the abdominal muscles.
+Скручивания с прямыми руками|M|Swinging the arms forward creates momentum, taking the working load off the abs.
+Скручивания с прямыми руками|M|Lifting the lower back off the floor moves tension to the hip flexors and increases axial pressure on the spine.
+Скручивания с прямыми руками|M|Pulling the chin toward the chest overloads the cervical spine instead of focusing on the contraction of the abs.
+Скручивания с прямыми руками|T|Look up at the ceiling to keep the cervical spine neutral.
+Скручивания с прямыми руками|T|At the top of the movement, a one-second pause with a full exhale is useful for maximum peak contraction.
+Скручивания с прямыми руками|T|Lowering the torso should take twice as long as the lift to keep constant control.
+Скручивания с руками над головой|S|Lie on your back with your arms extended overhead, holding a weight or a medicine ball.
+Скручивания с руками над головой|S|Keep your knees bent and your feet on the floor.
+Скручивания с руками над головой|S|Tense your core and lift your shoulders slightly off the floor.
+Скручивания с руками над головой|S|Bring the weight toward your knees, doing an ab crunch.
+Скручивания с руками над головой|S|Slowly return to the starting position, keeping tension in your core.
+Скручивания с руками над головой|M|Swinging the arms forward as the torso lifts reduces the load on the abs by using momentum.
+Скручивания с руками над головой|M|Lifting the lower back off the floor moves tension to the lumbar spine instead of the target muscles.
+Скручивания с руками над головой|M|Pressing the chin toward the collarbones creates excess stress in the cervical spine.
+Скручивания с руками над головой|M|Quickly dropping onto the back in the negative phase deprives the muscles of effective eccentric load.
+Скручивания с руками над головой|T|Keep the arms straight and in line with the ears through the whole rep.
+Скручивания с руками над головой|T|Press the lower back firmly into the floor even before the shoulder blades lift.
+Скручивания с руками над головой|T|At the top of the lift, a one-second pause is useful for maximum peak contraction of the abs.
+Скручивающие подъемы ног|S|Lie on your back with your hands under your glutes for support.
+Скручивающие подъемы ног|S|Raise your legs straight up toward the ceiling.
+Скручивающие подъемы ног|S|Lower your legs to one side under control, keeping them together.
+Скручивающие подъемы ног|S|Raise them back to center, then lower to the opposite side.
+Скручивающие подъемы ног|S|Keep your shoulders on the floor throughout the movement.
+Скручивающие подъемы ног|M|Lifting the shoulder blades and shoulders off the floor reduces the load on the abdominal muscles and creates instability in the upper spine.
+Скручивающие подъемы ног|M|Letting the legs drop sharply to the sides by momentum deprives the muscles of eccentric load and overloads the lower back.
+Скручивающие подъемы ног|M|Spreading the feet or bending the knees distorts the movement path and makes the work easier for the target muscles.
+Скручивающие подъемы ног|T|Press the lower back firmly into the floor in the upper phase of the lift and keep constant tension in the abs.
+Скручивающие подъемы ног|T|Adjust the range of lowering the legs to the sides based on your ability to keep control and hold the shoulders still.
+Скручивающие подъемы ног|T|Match your breathing to the movement: exhale as the legs rise to center and inhale on the controlled lowering to the side.
+Удержание лодочки|S|Lie on your back with your arms extended overhead.
+Удержание лодочки|S|Press your lower back into the floor and tense your abs.
+Удержание лодочки|S|Raise your shoulders and legs off the floor, creating a hollow body position.
+Удержание лодочки|S|Hold this position, keeping tension in your abs and your lower back pressed down.
+Удержание лодочки|M|Lifting the lower back off the floor shifts the load from the abs to the lumbar spine, raising the risk of injury.
+Удержание лодочки|M|Lowering the legs too low with weak pelvic control leads to extension in the lower back and loss of target tension.
+Удержание лодочки|M|Pressing the chin too hard to the chest overloads the neck muscles instead of keeping the natural curve of the cervical spine.
+Удержание лодочки|M|Holding your breath during the hold provokes a spike in intra-abdominal pressure and gets in the way of keeping stable abdominal tone.
+Удержание лодочки|T|Before lifting the limbs, tilt the pelvis back and press the lower back into the floor as firmly as you can.
+Удержание лодочки|T|To reduce the load, bend the knees or lower the arms along your body.
+Удержание лодочки|T|Keep your breathing calm and even, without relaxing the abdominal muscles.
+Дворники прямыми ногами в висе|S|Hang from a bar with your arms fully extended.
+Дворники прямыми ногами в висе|S|Raise your legs to parallel with the floor.
+Дворники прямыми ногами в висе|S|Keep your legs straight and your core tight.
+Дворники прямыми ногами в висе|S|Rotate your legs from side to side like windshield wipers.
+Дворники прямыми ногами в висе|S|Keep control and avoid excessive swinging.
+Дворники прямыми ногами в висе|M|Bending the knees during the rotation shortens the lever and noticeably reduces the load on the target abdominal muscles.
+Дворники прямыми ногами в висе|M|Using body swing and momentum turns a strength hold into uncontrolled swings and overloads the shoulders.
+Дворники прямыми ногами в висе|M|Fully relaxing the shoulder girdle at the bottom takes stability away from the torso and creates excess tension in the shoulder ligaments.
+Дворники прямыми ногами в висе|M|Lowering the legs too far to the sides without pelvic control leads to unwanted overextension in the lumbar spine.
+Дворники прямыми ногами в висе|T|Actively keep the shoulder blades down and the lats tight through the whole set.
+Дворники прямыми ногами в висе|T|Press the feet firmly together so the legs move as one rigid lever.
+Дворники прямыми ногами в висе|T|Make a short, emphasized exhale at the end point of each rotation for maximum peak contraction of the abs.
+Подъемы коленей к локтям в висе|S|Hang from a bar with your arms fully extended.
+Подъемы коленей к локтям в висе|S|Keep your core tight and avoid excessive swinging.
+Подъемы коленей к локтям в висе|S|Pull your knees up and to the side, working the obliques.
+Подъемы коленей к локтям в висе|S|Slowly lower your legs to the starting position.
+Подъемы коленей к локтям в висе|S|Alternate sides or do all the reps on one side.
+Подъемы коленей к локтям в висе|M|Swinging the torso by momentum reduces the load on the target muscles and creates excess tension in the shoulder joints.
+Подъемы коленей к локтям в висе|M|Lifting the knees using only the hip flexors without tilting the pelvis up rules out a full contraction of the abs.
+Подъемы коленей к локтям в висе|M|A passive hang with relaxed shoulder blades overloads the shoulder ligaments.
+Подъемы коленей к локтям в висе|T|Before starting the movement, set an active hang by lowering the shoulder blades slightly.
+Подъемы коленей к локтям в висе|T|At the top of the lift, a one-second pause is recommended for maximum contraction of the obliques.
+Подъемы коленей к локтям в висе|T|Lower the legs slowly and under control, avoiding the torso dropping back to the start.
+Боковые подъемы бедра на брусьях|S|Position yourself sideways on the parallel bars, supporting yourself on one forearm.
+Боковые подъемы бедра на брусьях|S|Stack your feet on top of each other.
+Боковые подъемы бедра на брусьях|S|Keep your body in a straight line.
+Боковые подъемы бедра на брусьях|S|Lower your hips toward the floor, bending at the waist.
+Боковые подъемы бедра на брусьях|S|Raise your hips back up, tensing the obliques.
+Боковые подъемы бедра на брусьях|S|Do all the reps on one side, then switch.
+Боковые подъемы бедра на брусьях|M|Sagging in the supporting shoulder overloads the shoulder joint and ligaments instead of engaging the core muscles.
+Боковые подъемы бедра на брусьях|M|Twisting the torso forward or back shifts the load from the obliques to the hip flexors and lower back.
+Боковые подъемы бедра на брусьях|M|Dropping the pelvis sharply at the bottom deprives the muscles of time under load and injures the ligaments.
+Боковые подъемы бедра на брусьях|M|An incomplete range of the lift reduces peak contraction of the target muscle fibers.
+Боковые подъемы бедра на брусьях|T|Actively push away from the bar with your forearm through the whole set, keeping the neck neutral.
+Боковые подъемы бедра на брусьях|T|At the top of the path, hold a one-second pause for maximum squeeze of the obliques.
+Боковые подъемы бедра на брусьях|T|To reduce the load on the elbow joint, you can use a soft pad or a folded towel under the forearm.
+Подъемы туловища на фитболе|S|Sit on a stability ball with your feet on the floor shoulder-width apart.
+Подъемы туловища на фитболе|S|Slowly walk your feet forward, leaning back until the ball supports your lower back.
+Подъемы туловища на фитболе|S|Cross your arms over your chest or put them behind your head.
+Подъемы туловища на фитболе|S|Tense your core and slowly curl up, lifting your shoulder blades off the ball.
+Подъемы туловища на фитболе|S|Hold at the top, then slowly return to the starting position.
+Подъемы туловища на фитболе|M|Pulling on the neck with your hands overloads the cervical spine and steals load from the abdominal muscles.
+Подъемы туловища на фитболе|M|Using momentum and rocking on the ball rule out a controlled muscle contraction.
+Подъемы туловища на фитболе|M|Lowering the hips too far shifts the ball out from under the lower back and moves the main effort to the hip flexors.
+Подъемы туловища на фитболе|M|Excessive, uncontrolled arching back at the bottom creates dangerous overstrain in the lumbar region.
+Подъемы туловища на фитболе|T|For better stability, place the feet wider than shoulder-width or brace them against a baseboard.
+Подъемы туловища на фитболе|T|At the top of the lift, hold a one-second pause, additionally squeezing the rectus abdominis.
+Подъемы туловища на фитболе|T|Lower the torso smoothly, following the natural curve of the ball and keeping constant tension in the abs.
+Скручивания на фитболе|S|Lie with your lower back on a stability ball and your feet on the floor.
+Скручивания на фитболе|S|Put your hands behind your head or cross them over your chest.
+Скручивания на фитболе|S|Keep your core tight and hold your balance on the ball.
+Скручивания на фитболе|S|Do a crunch, contracting your abs and lifting your shoulders.
+Скручивания на фитболе|S|Slowly return to the starting position, keeping control.
+Скручивания на фитболе|M|Pulling on the head with your hands overloads the cervical spine and steals load from the target muscles.
+Скручивания на фитболе|M|Swaying the pelvis and shifting the ball back create momentum, taking tension off the rectus abdominis.
+Скручивания на фитболе|M|Excessive arching of the lower back at the bottom overloads the spine and upsets balance.
+Скручивания на фитболе|T|Place the feet shoulder-width apart and press them firmly into the floor for reliable stability.
+Скручивания на фитболе|T|At the top, a one-second pause with maximum contraction of the abs is useful.
+Скручивания на фитболе|T|Lower back under control, slightly stretching the abs over the surface of the ball without fully relaxing.
+Скручивания на BOSU-платформе|S|Lie with your lower back on the curved side of the BOSU.
+Скручивания на BOSU-платформе|S|Put your feet on the floor for stability.
+Скручивания на BOSU-платформе|S|Put your hands behind your head or cross them over your chest.
+Скручивания на BOSU-платформе|S|Do a crunch, contracting your abs.
+Скручивания на BOSU-платформе|S|Slowly return to the starting position, using the instability of the platform to activate your core.
+Скручивания на BOSU-платформе|M|Pulling on the neck or the back of the head with your hands overloads the cervical spine and takes load off the target muscles.
+Скручивания на BOSU-платформе|M|Excessive and sharp arching of the lower back at the bottom creates compressive load on the intervertebral discs.
+Скручивания на BOSU-платформе|M|Doing the crunches quickly by momentum reduces the effectiveness of the exercise and cancels the benefit of working on an unstable surface.
+Скручивания на BOSU-платформе|T|Position the lower back on the dome of the platform so the pelvis sits slightly below the top, keeping stable contact with the surface.
+Скручивания на BOSU-платформе|T|Make a short pause with a powerful exhale at the top of the range for maximum peak contraction of the abs.
+Скручивания на BOSU-платформе|T|Keep a gap between the chin and chest about the size of a tennis ball through the whole rep.
+Скручивания с медицинским мячом|S|Lie on your back holding a medicine ball with both hands.
+Скручивания с медицинским мячом|S|Keep your knees bent and your feet on the floor.
+Скручивания с медицинским мячом|S|Hold the ball at your chest or extend it overhead.
+Скручивания с медицинским мячом|S|Do a crunch, contracting your abs.
+Скручивания с медицинским мячом|S|Slowly return to the starting position, keeping tension in your core.
+Скручивания с медицинским мячом|M|Jerking the head and pulling the chin to the chest overload the cervical spine and reduce tension in the abs.
+Скручивания с медицинским мячом|M|Using momentum and throwing the ball forward rule out the work of the abdominal muscles at the start of the lift.
+Скручивания с медицинским мячом|M|A full sit-up with the lower back coming off the floor overloads the hip flexors and puts extra pressure on the lower back.
+Скручивания с медицинским мячом|T|Through the whole rep, keep the lower back pressed firmly to the floor, lifting only the shoulder blades.
+Скручивания с медицинским мячом|T|At the top of the movement, make an emphasized exhale for maximum peak contraction of the abdominal muscles.
+Скручивания с медицинским мячом|T|To increase the difficulty, hold the ball on straight arms overhead, which lengthens the load lever.
