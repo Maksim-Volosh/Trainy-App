@@ -1455,3 +1455,152 @@
 Разведение рук лежа в кроссовере|T|Set a small elbow bend angle and keep it constant through the whole range.
 Разведение рук лежа в кроссовере|T|At the top, think not just of bringing the hands together but of bringing the biceps toward each other for peak chest contraction.
 Разведение рук лежа в кроссовере|T|Lower the weight slowly and under control, avoiding momentum and jerks at the bottom of the stretch.
+Разведение рук сидя в кроссовере|S|Sit on a bench positioned between two pulleys at chest height.
+Разведение рук сидя в кроссовере|S|Take the pulley handles and bring them together in front of your chest with your elbows slightly bent.
+Разведение рук сидя в кроссовере|S|Squeeze your chest muscles in the center.
+Разведение рук сидя в кроссовере|S|Open your arms back out to the sides in an arc until you feel a stretch in your chest.
+Разведение рук сидя в кроссовере|S|Bring the handles back together.
+Разведение рук сидя в кроссовере|M|Fully straightening the arms at the elbows overloads the elbow joints and tendons instead of the chest.
+Разведение рук сидя в кроссовере|M|Turning the fly into a press by bending the arms reduces the isolating load on the target fibers.
+Разведение рук сидя в кроссовере|M|Rounding the shoulders and lifting the shoulder blades off the bench back moves the emphasis to the front delts.
+Разведение рук сидя в кроссовере|M|Taking the handles back too far behind the line of the back dangerously overstretches the shoulder joints.
+Разведение рук сидя в кроссовере|T|Keep a fixed small bend in the elbows through the whole range.
+Разведение рук сидя в кроссовере|T|At the point of peak contraction think about bringing the elbows toward each other instead of clapping the hands.
+Разведение рук сидя в кроссовере|T|Do the opening phase slowly and under control, keeping tension on the cables.
+Сведение рук в среднем кроссовере|S|Set the crossover pulleys at chest height.
+Сведение рук в среднем кроссовере|S|Take both handles and step forward into a split stance.
+Сведение рук в среднем кроссовере|S|Start with your arms out to the sides, a slight bend in the elbows.
+Сведение рук в среднем кроссовере|S|Bring your hands together in front of your chest in an arc, as if hugging a tree.
+Сведение рук в среднем кроссовере|S|Squeeze your chest at the peak contraction.
+Сведение рук в среднем кроссовере|S|Slowly return to the starting position under control.
+Сведение рук в среднем кроссовере|M|Bending and straightening the arms too much at the elbows turns the isolating fly into a press and reduces the load on the chest.
+Сведение рук в среднем кроссовере|M|Swaying the torso and using momentum shifts tension to the front delts and lower back.
+Сведение рук в среднем кроссовере|M|Taking the elbows too far behind you at the start overloads the shoulder joints and can cause injury.
+Сведение рук в среднем кроссовере|T|Keep the elbows in a fixed, slightly bent position through the whole rep.
+Сведение рук в среднем кроссовере|T|Lower and squeeze the shoulder blades together, keeping the chest lifted for a stable shoulder girdle.
+Сведение рук в среднем кроссовере|T|At the point of maximal closing hold a one-second pause for peak chest contraction.
+Сведения рук в верхнем блоке|S|Stand in the center of the cable crossover station with the pulleys set high.
+Сведения рук в верхнем блоке|S|Take a handle in each hand with your palms facing down, arms extended.
+Сведения рук в верхнем блоке|S|Step forward to create tension on the cables.
+Сведения рук в верхнем блоке|S|Feet shoulder-width apart, knees slightly bent.
+Сведения рук в верхнем блоке|S|Inhale and brace your abs. As you exhale, bring your hands down together in front of your lower abdomen, keeping your arms straight.
+Сведения рук в верхнем блоке|S|Focus on using your chest muscles and the lower chest to do the crossover.
+Сведения рук в верхнем блоке|S|Slowly return your arms to the starting position, controlling the movement and keeping your arms straight through the whole exercise.
+Сведения рук в верхнем блоке|M|Bending the arms too much at the elbows turns the fly into a press and reduces the isolating load on the chest.
+Сведения рук в верхнем блоке|M|Swaying the torso with momentum overloads the lower back and takes constant mechanical tension off the chest.
+Сведения рук в верхнем блоке|M|Taking the handles too far back behind the line of the shoulders creates excess stress in the shoulder joints.
+Сведения рук в верхнем блоке|M|Shrugging the shoulders to the ears moves the load vector from the lower chest to the upper traps and neck.
+Сведения рук в верхнем блоке|T|Set a small bend in the elbows and keep that angle unchanged through the whole path.
+Сведения рук в верхнем блоке|T|At the bottom point in front of the abdomen pause for a second to reach peak chest contraction.
+Сведения рук в верхнем блоке|T|For stability, use a split stance and keep the torso at a steady slight forward lean.
+Сведения рук в нижнем блоке|S|Stand in the middle of the cable crossover with both pulleys set low.
+Сведения рук в нижнем блоке|S|Attach one handle to each pulley and take hold of them.
+Сведения рук в нижнем блоке|S|Take a small step forward and stand with your feet shoulder-width apart. Bend your elbows slightly and keep your body upright.
+Сведения рук в нижнем блоке|S|Inhale and brace your abs. As you exhale, bring your hands together in front of you at chest level.
+Сведения рук в нижнем блоке|S|Keep a slight bend in the elbows through the whole movement and focus on squeezing the chest.
+Сведения рук в нижнем блоке|S|Slowly return your arms to the starting position, controlling the movement and feeling a stretch in the chest.
+Сведения рук в нижнем блоке|M|Bending the elbows too much turns the movement into a curl and takes the load off the chest.
+Сведения рук в нижнем блоке|M|Swaying the torso and using momentum steal the load from the target muscles and put compressive pressure on the lower back.
+Сведения рук в нижнем блоке|M|Taking the arms too far back at the bottom overloads the shoulder joint and ligaments.
+Сведения рук в нижнем блоке|T|At the top of the path pause for a second for maximal peak chest contraction.
+Сведения рук в нижнем блоке|T|For better torso stability, put one foot forward in a small split stance.
+Сведения рук в нижнем блоке|T|Through the whole path the elbows should keep a constant, slightly bent angle.
+Сведения рук лежа в блочном тренажере|S|Lie on a flat bench positioned between the pulleys of the cable crossover.
+Сведения рук лежа в блочном тренажере|S|Attach one handle to each pulley and take hold of them.
+Сведения рук лежа в блочном тренажере|S|Lie on your back with your arms extended toward the pulleys and a slight bend in the elbows.
+Сведения рук лежа в блочном тренажере|S|Plant your feet firmly on the floor, back pressed against the bench.
+Сведения рук лежа в блочном тренажере|S|Inhale and brace your abs. As you exhale, bring your hands together over your chest, keeping a slight bend in the elbows.
+Сведения рук лежа в блочном тренажере|S|Focus on using your chest muscles to do the movement.
+Сведения рук лежа в блочном тренажере|S|Slowly return your arms to the starting position in a wide arc, controlling the weight and feeling a stretch in the chest.
+Сведения рук лежа в блочном тренажере|M|Bending the elbows too much turns the fly into a press and reduces the load on the chest.
+Сведения рук лежа в блочном тренажере|M|Lowering the arms too far below bench level overloads the shoulder joints.
+Сведения рук лежа в блочном тренажере|M|Lifting the hips or lower back off the bench leads to cheating and reduces the isolating effect.
+Сведения рук лежа в блочном тренажере|M|Sharply returning the arms to the start takes the useful eccentric load off the muscles.
+Сведения рук лежа в блочном тренажере|T|Adjust the pulley height so the line of the cable lines up with the path of the chest fibers.
+Сведения рук лежа в блочном тренажере|T|The elbow bend angle should stay unchanged through the whole path.
+Сведения рук лежа в блочном тренажере|T|At the top it is useful to pause for a second for an emphasized muscle contraction.
+Сведения рук стоя в блочном тренажере|S|Stand in the middle of the cable crossover with both pulleys set at chest height.
+Сведения рук стоя в блочном тренажере|S|Attach one handle to each pulley and take hold of them.
+Сведения рук стоя в блочном тренажере|S|Stand with your feet shoulder-width apart, knees slightly bent and body leaning slightly forward.
+Сведения рук стоя в блочном тренажере|S|Start with your arms extended out to the sides at chest level, palms down, with a slight bend in the elbows.
+Сведения рук стоя в блочном тренажере|S|Inhale and brace your abs. As you exhale, lower and bring your hands together in front of your thighs in a sweeping motion.
+Сведения рук стоя в блочном тренажере|S|Keep your arms extended and elbows slightly bent through the whole movement.
+Сведения рук стоя в блочном тренажере|S|Focus on using your chest muscles to pull the handles down and in.
+Сведения рук стоя в блочном тренажере|S|Control the movement, slowly returning your arms to the starting position and keeping constant tension on the cables.
+Сведения рук стоя в блочном тренажере|M|Bending and straightening the arms at the elbows turns the fly into a pressing movement and reduces the load on the chest.
+Сведения рук стоя в блочном тренажере|M|Swaying the torso with momentum takes tension off the target muscles and overloads the lower back.
+Сведения рук стоя в блочном тренажере|M|Taking the arms too far back at the start creates a dangerous overstretch in the shoulder joints.
+Сведения рук стоя в блочном тренажере|M|Shrugging the shoulders to the ears brings in the upper traps and worsens the chest contraction.
+Сведения рук стоя в блочном тренажере|T|Keep a fixed soft angle in the elbow joints through the whole path.
+Сведения рук стоя в блочном тренажере|T|Pause for a second at the point of closing in front of you for maximal peak muscle contraction.
+Сведения рук стоя в блочном тренажере|T|Keep the abs under constant tension to stabilize the torso position.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|S|Set a decline bench under the Smith machine so the bar is over your lower chest.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|S|Lie on the decline bench and hook your feet at the end of the bench.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|S|Grip the bar wider than shoulder width, palms facing forward.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|S|Unrack the bar and lower it to your lower chest, keeping your elbows at about 45 degrees to the body.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|S|Inhale and brace your abs. As you exhale, press the bar up, fully straightening your arms.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|S|Focus on using your lower chest muscles to lift the weight.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|S|Control the movement both lowering and lifting the bar, avoiding a bounce off the chest.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|M|Flaring the elbows straight out at 90 degrees to the torso creates excessive rotational stress in the shoulder joints.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|M|Lifting the hips or lower back off the bench distorts the incline angle and overloads the spine.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|M|Bouncing the bar off the chest at the bottom cancels muscle tension and raises the risk of a sternum injury.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|M|Wrongly adjusting the bench position relative to the rails makes the bar lower too high toward the neck or too low toward the stomach.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|T|Before the set, set the machine's safety stops just below the level where the bar touches your chest.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|T|Keep the shoulder blades squeezed together and pressed into the bench through the whole range of motion.
+Жим лежа на наклонной скамье в машине Смита (головой вниз)|T|To take stress off the wrists, hold the bar with a closed grip directly above the forearms.
+Берпи с прыжками в стороны|S|Start standing with your feet shoulder-width apart.
+Берпи с прыжками в стороны|S|Squat down and place your hands on the floor.
+Берпи с прыжками в стороны|S|Jump your feet back into a plank.
+Берпи с прыжками в стороны|S|Do a push-up, then jump your feet back into a squat.
+Берпи с прыжками в стороны|S|Stand up and do 2-3 jumping jacks before repeating.
+Берпи с прыжками в стороны|M|Arching the lower back in the plank and push-up phase overloads the intervertebral discs.
+Берпи с прыжками в стороны|M|Landing on straight legs during the jumps creates a damaging impact load on the knee joints.
+Берпи с прыжками в стороны|M|Holding your breath while changing body positions causes a sharp spike in heart rate and early fatigue.
+Берпи с прыжками в стороны|T|Cushion every landing by softly dropping onto the toes and slightly bending the knees.
+Берпи с прыжками в стороны|T|Keep the abs and glutes tight through the whole cycle of movement to stabilize the spine.
+Берпи с прыжками в стороны|T|Sync your breathing with the phases of the exercise, exhaling on the effort of the push-up and the jumps.
+Отжимания на коленях|S|Get on all fours with your hands slightly wider than your shoulders and your knees on the floor.
+Отжимания на коленях|S|Walk your hands forward so your body forms a straight line from head to knees.
+Отжимания на коленях|S|Keep your torso tight and do not let your hips sag.
+Отжимания на коленях|S|Lower your chest toward the floor by bending your elbows.
+Отжимания на коленях|S|Return to the starting position.
+Отжимания на коленях|M|Sagging hips or an excessive arch in the lower back overloads the spine and switches the abs off.
+Отжимания на коленях|M|Flaring the elbows perpendicular to the torso creates damaging pinching in the shoulder joints.
+Отжимания на коленях|M|Leaving the hips bent at ninety degrees turns the exercise into an incline press and takes the target load off the chest.
+Отжимания на коленях|M|A partial range of arm bending does not let the chest muscles stretch enough and reduces the effectiveness of the movement.
+Отжимания на коленях|T|To reduce point pressure on the kneecaps, put a soft exercise mat under them.
+Отжимания на коленях|T|Point the elbows back at about 45 degrees to the torso.
+Отжимания на коленях|T|During each rep keep constant tension in the glutes and abs to hold a straight line from the knees to the top of the head.
+Отжимания на наклонной скамье (вниз головой)|S|Put your feet on an elevated surface (a bench or platform) and your hands on the floor slightly wider than your shoulders.
+Отжимания на наклонной скамье (вниз головой)|S|Keep your body in a straight line from head to heels.
+Отжимания на наклонной скамье (вниз головой)|S|Lower your chest toward the floor, bending your elbows to about 45 degrees to the body.
+Отжимания на наклонной скамье (вниз головой)|S|Return to the starting position, fully straightening your arms.
+Отжимания на наклонной скамье (вниз головой)|M|Sagging hips and arching the lower back, which overloads the spine and switches off the core.
+Отжимания на наклонной скамье (вниз головой)|M|Flaring the elbows to the sides at a right angle, which creates a damaging load on the shoulder joints.
+Отжимания на наклонной скамье (вниз головой)|M|A partial range where only the head goes down instead of the whole chest moving to the floor, which reduces the effect for the chest.
+Отжимания на наклонной скамье (вниз головой)|M|Too high a support for the feet, which turns the exercise into a shoulder press instead of an upper-chest emphasis.
+Отжимания на наклонной скамье (вниз головой)|T|Tensing the glutes and abs through the whole set helps hold the body in one rigid line.
+Отжимания на наклонной скамье (вниз головой)|T|Keep the elbows at about 45 degrees to the torso to protect the shoulder joints.
+Отжимания на наклонной скамье (вниз головой)|T|Lower the body smoothly and under control, taking about two seconds before a strong push up.
+Отжимания с наклоном вниз|S|Put your feet on an elevated surface (a bench or box) and your hands on the floor shoulder-width apart.
+Отжимания с наклоном вниз|S|Keep your body in a straight line from head to heels.
+Отжимания с наклоном вниз|S|Lower your chest toward the floor, bending your elbows.
+Отжимания с наклоном вниз|S|Push back up to the starting position, fully straightening your arms.
+Отжимания с наклоном вниз|M|Arching the lower back, which overloads the spine and reduces torso stability.
+Отжимания с наклоном вниз|M|Flaring the elbows perpendicular to the torso, which puts excess pressure on the shoulder joints.
+Отжимания с наклоном вниз|M|Too high a support for the feet, which shifts the target load from the chest to the delts.
+Отжимания с наклоном вниз|M|Shortening the range by not lowering the body enough, which reduces the stretch of the chest fibers.
+Отжимания с наклоном вниз|T|Point the elbows back diagonally at about 45 degrees to the body.
+Отжимания с наклоном вниз|T|Constant tension in the abs and glutes helps keep the torso in a straight line from head to heels.
+Отжимания с наклоном вниз|T|A support height of 30 to 45 centimeters from the floor is considered optimal.
+Отжимания узким хватом|S|Get into a push-up position with your hands close together directly under your chest, forming a diamond or triangle with your thumbs and index fingers.
+Отжимания узким хватом|S|Keep your body in a straight line from head to heels.
+Отжимания узким хватом|S|Lower yourself by bending your elbows and keeping them close to your sides.
+Отжимания узким хватом|S|Push back up to the starting position.
+Отжимания узким хватом|M|Flaring the elbows wide to the sides shifts the emphasis away from the triceps and overloads the shoulder joints.
+Отжимания узким хватом|M|Sagging hips or an excessive arch in the lower back reduces core engagement and puts unwanted pressure on the spine.
+Отжимания узким хватом|M|A partial range of motion reduces how well the target muscles are worked at the end points of stretch and contraction.
+Отжимания узким хватом|M|Excessive bending of the wrists with the fingers too close together overloads the wrist joints.
+Отжимания узким хватом|T|Tensing the abs and glutes through the whole set helps hold the body in one straight line.
+Отжимания узким хватом|T|Lowering the body under control increases time under tension and protects the elbow joints from sharp impacts.
+Отжимания узким хватом|T|If you lack the strength for correct form from the floor, do the push-ups with your hands on an elevated surface.
