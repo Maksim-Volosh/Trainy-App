@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     share_dir: str = "/tmp/trainy-shares"
     share_ttl_seconds: int = 24 * 60 * 60
 
+    # Pictures of the user's own exercises: a folder that survives restarts.
+    exercise_image_dir: str = "/data/exercise-images"
+    exercise_image_max_bytes: int = 600_000
+
     exercise_image_base_url: str = (
         "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
     )

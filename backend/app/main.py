@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.routers import (
     admin,
+    exercise_images,
     exercises,
     imports,
     limits,
@@ -83,6 +84,7 @@ def create_app() -> FastAPI:
     app.include_router(weights.router, prefix="/api")
     app.include_router(admin.router, prefix="/api")
     app.include_router(exercises.router, prefix="/api")
+    app.include_router(exercise_images.router, prefix="/api")
     app.include_router(imports.router, prefix="/api")
     app.include_router(plan.router, prefix="/api")
     app.include_router(programs.router, prefix="/api")

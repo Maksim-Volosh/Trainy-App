@@ -431,6 +431,10 @@ export const ru = {
   'movement.abs': 'Пресс',
   'movement.other': 'Другое',
 
+  'form.photo': 'Картинка',
+  'form.photoAdd': 'Выбрать фото',
+  'form.photoChange': 'Другое фото',
+  'form.photoRemove': 'Убрать фото',
   'form.hasDistance': 'Записывать километры',
   'form.recordType': 'Как записывать',
   'recordType.weighted': 'Вес и повторы',

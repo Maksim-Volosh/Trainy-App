@@ -12,7 +12,8 @@ COPY alembic_exp.ini .
 COPY alembic_exp alembic_exp
 COPY app app
 
-RUN useradd --system --no-create-home trainy
+RUN useradd --system --no-create-home trainy \
+    && mkdir -p /data/exercise-images && chown trainy /data/exercise-images
 USER trainy
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

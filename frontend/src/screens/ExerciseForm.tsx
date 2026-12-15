@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 
 import {
   ApiError,
   createExercise,
+  setExerciseImage,
   updateExercise,
   type Equipment,
   type Exercise,
@@ -13,6 +14,7 @@ import {
   type WeightType,
 } from '../api/client';
 import { options, t, type TranslationKey } from '../i18n';
+import { compressImage } from '../image';
 
 interface Props {
   /** Absent when a new exercise is created. */
@@ -64,6 +66,43 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
   });
   const [problem, setProblem] = useState<TranslationKey>();
   const [saving, setSaving] = useState(false);
+  // undefined: the picture stays as it is; null: it is removed; a blob: a new one.
+  const [photo, setPhoto] = useState<Blob | null | undefined>(undefined);
+  const [preview, setPreview] = useState<string | undefined>(exercise?.images[0]);
+  const picker = useRef<HTMLInputElement>(null);
+  const created = useRef<number>(undefined);
+
+  const blobUrl = useRef<string>(undefined);
+  const show = (url: string | undefined) => {
+    if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
+    blobUrl.current = url?.startsWith('blob:') ? url : undefined;
+    setPreview(url);
+  };
+  useEffect(
+    () => () => {
+      if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
+    },
+    [],
+  );
+
+  const choose = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const small = await compressImage(file);
+      setPhoto(small);
+      show(URL.createObjectURL(small));
+      setProblem(undefined);
+    } catch {
+      setProblem('notSaved');
+    }
+  };
+
+  const removePhoto = () => {
+    setPhoto(exercise?.images.length ? null : undefined);
+    show(undefined);
+  };
 
   const change = (changes: Partial<ExerciseRequest>) => {
     setData((current) => ({ ...current, ...changes }));
@@ -78,12 +117,12 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
     }
     setSaving(true);
     try {
-      if (exercise) {
-        await updateExercise(exercise.id, data);
-        onSaved(exercise.id);
-      } else {
-        onSaved((await createExercise(data)).id);
-      }
+      // A retry after a failed picture must not create the exercise twice.
+      const id = exercise?.id ?? created.current ?? (await createExercise(data)).id;
+      created.current = id;
+      if (exercise) await updateExercise(id, data);
+      if (photo !== undefined) await setExerciseImage(id, photo);
+      onSaved(id);
     } catch (error) {
       setProblem(error instanceof ApiError && error.status === 409 ? 'form.duplicate' : 'notSaved');
       setSaving(false);
@@ -185,6 +224,27 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
         />
         {t('form.compound')}
       </label>
+      <div className="photo-field">
+        <span>{t('form.photo')}</span>
+        {preview && <img className="photo" src={preview} alt="" />}
+        <div className="row">
+          <button type="button" className="secondary" onClick={() => picker.current?.click()}>
+            {t(preview ? 'form.photoChange' : 'form.photoAdd')}
+          </button>
+          {preview && (
+            <button type="button" className="secondary" onClick={removePhoto}>
+              {t('form.photoRemove')}
+            </button>
+          )}
+        </div>
+        <input
+          ref={picker}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(event) => void choose(event)}
+        />
+      </div>
       {problem && <p className="error">{t(problem)}</p>}
       <button type="submit" disabled={saving}>
         {t('save')}

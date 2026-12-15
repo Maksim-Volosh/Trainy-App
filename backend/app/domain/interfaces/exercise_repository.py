@@ -24,3 +24,10 @@ class IExerciseRepository(ABC):
 
     @abstractmethod
     async def delete(self, exercise_id: int) -> None: ...
+
+    @abstractmethod
+    async def set_images(self, exercise_id: int, images: tuple[str, ...]) -> None: ...
+
+    @abstractmethod
+    async def own_images(self, user_id: int) -> list[str]:
+        """The pictures of every exercise the user made."""

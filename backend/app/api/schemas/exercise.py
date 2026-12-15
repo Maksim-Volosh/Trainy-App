@@ -161,6 +161,11 @@ class ExerciseCreatedResponse(BaseModel):
     id: int
 
 
+def _image_url(image: str, base_url: str) -> str:
+    # Own pictures are kept here and have a full path of the app; library ones are on the CDN.
+    return image if image.startswith("/") else base_url + image
+
+
 def map_exercise_to_summary(
     exercise: ExerciseEntity, is_done: bool, image_base_url: str
 ) -> ExerciseSummaryResponse:
@@ -172,7 +177,7 @@ def map_exercise_to_summary(
         is_custom=exercise.owner_id is not None,
         is_done=is_done,
         is_compound=exercise.is_compound,
-        image=image_base_url + exercise.images[0] if exercise.images else None,
+        image=_image_url(exercise.images[0], image_base_url) if exercise.images else None,
         slug=exercise.slug,
         record_type=exercise.record_type,
         has_distance=exercise.has_distance,
@@ -213,7 +218,7 @@ def map_card_to_response(
         is_custom=exercise.owner_id is not None,
         record_type=exercise.record_type,
         has_distance=exercise.has_distance,
-        images=[image_base_url + image for image in exercise.images],
+        images=[_image_url(image, image_base_url) for image in exercise.images],
         technique=list(exercise.technique),
         technique_mistakes=list(exercise.technique_mistakes),
         technique_tips=list(exercise.technique_tips),

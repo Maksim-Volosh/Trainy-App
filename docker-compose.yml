@@ -46,6 +46,8 @@ services:
   api:
     <<: *backend
     restart: unless-stopped
+    volumes:
+      - userimages:/data/exercise-images
     # Also after a reboot, when the database may come up a moment later.
     depends_on:
       migrate:
@@ -110,3 +112,4 @@ services:
 
 volumes:
   pgdata:
+  userimages:

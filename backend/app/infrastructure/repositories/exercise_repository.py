@@ -153,3 +153,14 @@ class ExerciseRepository(IExerciseRepository):
             .values(replaced_exercise_id=None, replace_reason=None)
         )
         await self._session.execute(delete(ExerciseModel).where(ExerciseModel.id == exercise_id))
+
+    async def set_images(self, exercise_id: int, images: tuple[str, ...]) -> None:
+        await self._session.execute(
+            update(ExerciseModel).where(ExerciseModel.id == exercise_id).values(images=list(images))
+        )
+
+    async def own_images(self, user_id: int) -> list[str]:
+        rows = await self._session.scalars(
+            select(ExerciseModel.images).where(ExerciseModel.owner_id == user_id)
+        )
+        return [image for images in rows for image in images]

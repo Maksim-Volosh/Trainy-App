@@ -22,6 +22,7 @@ from app.application.use_cases.create_exercise import CreateExercise
 from app.application.use_cases.delete_account import DeleteAccount
 from app.application.use_cases.delete_exercise import DeleteExercise
 from app.application.use_cases.deliver_rest_messages import DeliverRestMessages
+from app.application.use_cases.exercise_image import SetExerciseImage
 from app.application.use_cases.explain_progress import ExplainProgress
 from app.application.use_cases.export_data import ExportData
 from app.application.use_cases.finish_workout import FinishWorkout
@@ -55,12 +56,14 @@ from app.application.use_cases.suggest_exercise import SuggestExercise
 from app.application.use_cases.update_exercise import UpdateExercise
 from app.application.use_cases.upload_import import UploadImport
 from app.core.config import Settings
+from app.domain.interfaces.exercise_image_store import IExerciseImageStore
 from app.domain.interfaces.messenger import IMessenger
 from app.domain.interfaces.share_store import IShareStore
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.engine.config import EngineConfig
 from app.infrastructure.bot.messenger import TelegramMessenger
 from app.infrastructure.db import UnitOfWork
+from app.infrastructure.exercise_image_store import FileExerciseImageStore
 from app.infrastructure.repositories.body_weight_repository import BodyWeightRepository
 from app.infrastructure.repositories.exercise_repository import ExerciseRepository
 from app.infrastructure.repositories.exercise_settings_repository import (
@@ -106,6 +109,17 @@ class RequestContainer:
             users=UserRepository(self._session),
             uow=UnitOfWork(self._session),
             allowed_telegram_ids=self._settings.allowed_telegram_ids,
+        )
+
+    def exercise_image_store(self) -> IExerciseImageStore:
+        return FileExerciseImageStore(Path(self._settings.exercise_image_dir))
+
+    def exercise_image_max_bytes(self) -> int:
+        return self._settings.exercise_image_max_bytes
+
+    def set_exercise_image(self) -> SetExerciseImage:
+        return SetExerciseImage(
+            self._exercises(), self.exercise_image_store(), UnitOfWork(self._session)
         )
 
     def share_store(self) -> IShareStore:
@@ -441,7 +455,12 @@ class RequestContainer:
         )
 
     def delete_account(self) -> DeleteAccount:
-        return DeleteAccount(UserRepository(self._session), UnitOfWork(self._session))
+        return DeleteAccount(
+            UserRepository(self._session),
+            self._exercises(),
+            self.exercise_image_store(),
+            UnitOfWork(self._session),
+        )
 
     def send_feedback_to_owner(self) -> SendFeedbackToOwner:
         return SendFeedbackToOwner(
@@ -470,6 +489,7 @@ class RequestContainer:
             self._exercises(),
             WorkoutRepository(self._session),
             ProgramRepository(self._session),
+            self.exercise_image_store(),
             UnitOfWork(self._session),
         )
 

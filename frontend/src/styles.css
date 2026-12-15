@@ -4821,3 +4821,14 @@ details.card.movable > summary .plan-text small {
   flex: none;
   color: var(--hint);
 }
+
+.photo-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.photo-field .photo {
+  max-height: 240px;
+  object-fit: cover;
+}

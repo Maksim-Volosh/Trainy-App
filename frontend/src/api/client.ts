@@ -141,6 +141,18 @@ export const updateExercise = (id: number, data: ExerciseRequest) =>
 export const deleteExercise = (id: number) =>
   request<void>('DELETE', `/exercises/${id}`, undefined, 'deleted');
 
+export async function setExerciseImage(id: number, image: Blob | null) {
+  const response = await fetch(`/api/exercises/${id}/image`, {
+    method: image ? 'PUT' : 'DELETE',
+    headers: {
+      'X-Init-Data': window.Telegram?.WebApp.initData ?? '',
+      ...(image ? { 'Content-Type': 'image/jpeg' } : {}),
+    },
+    body: image ?? undefined,
+  });
+  if (!response.ok) throw new ApiError(response.status);
+}
+
 export const saveExerciseSettings = (id: number, data: ExerciseSettings) =>
   request<void>('PUT', `/exercises/${id}/settings`, data, 'saved');
 
