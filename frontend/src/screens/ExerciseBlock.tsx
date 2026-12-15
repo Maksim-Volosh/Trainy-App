@@ -166,6 +166,7 @@ function DoneSet(props: {
     reps: set.reps,
     reps_in_reserve: set.reps_in_reserve,
     note: set.note,
+    timed: set.timed,
   };
 
   if (props.open && fields) {
@@ -601,6 +602,7 @@ export function ExerciseBlock(props: Props) {
         ...values,
         reps_in_reserve: values.type === 'work' ? reserve : null,
         note: null,
+        timed: false,
       },
       failed: false,
     });

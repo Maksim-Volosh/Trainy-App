@@ -50,10 +50,27 @@ function Stopwatch({ onStop }: { onStop: (seconds: number) => void }) {
 export function TimedBlock({ item, active, actions, onNext }: Props) {
   const cardio = item.record_type === 'cardio';
   const last = item.recent[0]?.sets.at(-1);
+  // Repetitions only never use the clock, time and cardio always, the rest ask.
+  const [mode, setMode] = useState<'reps' | 'seconds'>(
+    item.record_type === 'reps'
+      ? 'reps'
+      : item.record_type === 'flex'
+        ? last?.timed
+          ? 'seconds'
+          : 'reps'
+        : 'seconds',
+  );
+  const byTime = mode === 'seconds';
   // A program made before time goals had reps here: under a minute is no goal for cardio.
   const planned = item.plan?.reps_low;
   const goal = cardio && planned !== undefined && planned < 60 ? undefined : planned;
-  const start = last?.reps ?? goal ?? (cardio ? 20 * 60 : 30);
+  const reps = item.record_type === 'reps' || item.record_type === 'flex';
+  const lastFits = last !== undefined && (!last.timed === !byTime || item.record_type !== 'flex');
+  const start = lastFits
+    ? last.reps
+    : byTime
+      ? (goal ?? (cardio ? 20 * 60 : 30))
+      : (item.plan?.reps_high ?? 10);
   const [amount, setAmount] = useState(cardio ? formatNumber(Math.round(start / 60)) : `${start}`);
   const [distance, setDistance] = useState(
     cardio && last?.distance_km ? formatNumber(last.distance_km) : '',
@@ -64,6 +81,7 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
   const amountValue = parseNumber(amount);
   const km = distance.trim() === '' ? null : parseNumber(distance);
   const seconds = amountValue === null ? null : Math.round(amountValue * (cardio ? 60 : 1));
+  const timed = item.record_type === 'flex' && byTime;
   const valid = seconds !== null && seconds > 0 && (distance.trim() === '' || km !== null);
 
   const log = async () => {
@@ -77,6 +95,7 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
         reps_in_reserve: null,
         note: null,
         distance_km: km,
+        timed,
       },
       false,
       key.current,
@@ -96,8 +115,19 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
     <section className="exercise" aria-label={item.name}>
       <header>
         <h2>{item.name}</h2>
-        {goal !== undefined && goal > 0 && (
+        {!reps && goal !== undefined && goal > 0 && (
           <small>{t('timed.goal', { time: formatDuration(goal) })}</small>
+        )}
+        {reps && item.plan && (
+          <small>
+            {t('timed.goalReps', {
+              sets: `${item.plan.sets}`,
+              reps:
+                item.plan.reps_low === item.plan.reps_high
+                  ? `${item.plan.reps_low}`
+                  : `${item.plan.reps_low}–${item.plan.reps_high}`,
+            })}
+          </small>
         )}
       </header>
       <div className="exercise-links">
@@ -136,12 +166,30 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
           <div className="entry-head">
             <strong>{t('workout.set', { number: `${item.sets.length + 1}` })}</strong>
           </div>
+          {item.record_type === 'flex' && (
+            <div className="chips" role="group" aria-label={t('form.recordType')}>
+              {(['reps', 'seconds'] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  className="chip"
+                  aria-pressed={mode === value}
+                  onClick={() => {
+                    setMode(value);
+                    setAmount(value === 'reps' ? `${item.plan?.reps_high ?? 10}` : `${goal ?? 30}`);
+                  }}
+                >
+                  {t(value === 'reps' ? 'timed.byReps' : 'timed.bySeconds')}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="steppers">
             <Stepper
-              label={t(cardio ? 'timed.minutes' : 'timed.seconds')}
-              caption={t(cardio ? 'timed.minutes' : 'timed.seconds')}
+              label={t(byTime ? (cardio ? 'timed.minutes' : 'timed.seconds') : 'timed.reps')}
+              caption={t(byTime ? (cardio ? 'timed.minutes' : 'timed.seconds') : 'timed.reps')}
               value={amount}
-              step={cardio ? 1 : 5}
+              step={byTime ? (cardio ? 1 : 5) : 1}
               min={0}
               mode="decimal"
               onChange={setAmount}
@@ -158,7 +206,7 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
               />
             )}
           </div>
-          {!cardio && <Stopwatch onStop={(taken) => setAmount(`${taken}`)} />}
+          {byTime && !cardio && <Stopwatch onStop={(taken) => setAmount(`${taken}`)} />}
           <button
             type="button"
             className="log"

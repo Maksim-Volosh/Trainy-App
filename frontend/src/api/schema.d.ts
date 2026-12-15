@@ -1932,6 +1932,11 @@ export interface components {
       note: string | null;
       /** Distance Km */
       distance_km: number | null;
+      /**
+       * Timed
+       * @default false
+       */
+      timed: boolean;
       record: components['schemas']['RecordData'] | null;
     };
     /**
@@ -2069,6 +2074,11 @@ export interface components {
       note?: string | null;
       /** Distance Km */
       distance_km?: number | null;
+      /**
+       * Timed
+       * @default false
+       */
+      timed: boolean;
       /** Client Key */
       client_key: string;
       /**
@@ -2360,10 +2370,11 @@ export interface components {
      * RecordType
      * @description How a set of the exercise is written down.
      *
-     *     For TIME and CARDIO the `reps` of a set hold seconds; the engine gives no advice on them.
+     *     For TIME and CARDIO the `reps` of a set hold seconds, and so they do for a set of a FLEX
+     *     exercise marked `timed`. The engine gives no advice on any of them but WEIGHTED.
      * @enum {string}
      */
-    RecordType: 'weighted' | 'time' | 'cardio';
+    RecordType: 'weighted' | 'time' | 'reps' | 'flex' | 'cardio';
     /** RemovedExerciseData */
     RemovedExerciseData: {
       /** Exercise Id */
@@ -2475,6 +2486,11 @@ export interface components {
       note: string | null;
       /** Distance Km */
       distance_km?: number | null;
+      /**
+       * Timed
+       * @default false
+       */
+      timed: boolean;
       record?: components['schemas']['RecordData'] | null;
     };
     /**
@@ -2495,6 +2511,11 @@ export interface components {
       note?: string | null;
       /** Distance Km */
       distance_km?: number | null;
+      /**
+       * Timed
+       * @default false
+       */
+      timed: boolean;
     };
     /** SettingsData */
     SettingsData: {

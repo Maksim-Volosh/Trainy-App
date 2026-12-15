@@ -19,6 +19,12 @@ describe('time and cardio formats', () => {
     expect(formatTimedSet({ reps: 60, distance_km: null }, 'time')).toBe('1 мин');
   });
 
+  it('shows reps only and reps-or-time sets by what they were', () => {
+    expect(formatTimedSet({ reps: 15 }, 'reps')).toBe('15 повт.');
+    expect(formatTimedSet({ reps: 15, timed: false }, 'flex')).toBe('15 повт.');
+    expect(formatTimedSet({ reps: 45, timed: true }, 'flex')).toBe('45 с');
+  });
+
   it('makes a goal of one set', () => {
     expect(timedGoal(600)).toEqual({
       scheme: 'straight',

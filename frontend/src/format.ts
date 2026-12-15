@@ -88,7 +88,7 @@ export function spanText(first: string, last: string): string {
   return t('import.spanDays', { count: `${days}` });
 }
 
-export type RecordKind = 'weighted' | 'time' | 'cardio';
+export type RecordKind = 'weighted' | 'time' | 'cardio' | 'reps' | 'flex';
 
 /** Seconds as people say them: «45 с», «20 мин», «1 ч 5 мин». */
 export function formatDuration(seconds: number): string {
@@ -109,9 +109,11 @@ export function formatPace(seconds: number, km: number | null | undefined): stri
 
 /** A set of a time or cardio exercise: «20 мин · 3,5 км · 5:43 /км». */
 export function formatTimedSet(
-  set: { reps: number; distance_km?: number | null },
+  set: { reps: number; distance_km?: number | null; timed?: boolean },
   kind: RecordKind,
 ): string {
+  // Repetitions only, or a set of a "repetitions or time" exercise done by count.
+  if (kind === 'reps' || (kind === 'flex' && !set.timed)) return `${set.reps} повт.`;
   const parts = [formatDuration(set.reps)];
   if (kind === 'cardio' && set.distance_km) {
     parts.push(`${formatNumber(set.distance_km)} км`);

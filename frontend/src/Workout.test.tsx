@@ -143,7 +143,14 @@ test('repeats a failed send with the same key', async () => {
     if (keys.length < 3) return Promise.reject(new TypeError('offline'));
     return Promise.resolve(new Response(JSON.stringify(WORKOUT)));
   });
-  const set = { client_key: 'abcdefgh', type: 'work', weight: 40, reps: 10, rest: true } as const;
+  const set = {
+    client_key: 'abcdefgh',
+    type: 'work',
+    weight: 40,
+    reps: 10,
+    rest: true,
+    timed: false,
+  } as const;
 
   await addSet(11, 21, set, 0);
 
@@ -547,6 +554,7 @@ test('a short workout with a set or two asks whether to keep it', async () => {
       weight: 40,
       reps: 10,
       distance_km: null,
+      timed: false,
       reps_in_reserve: null,
       note: null,
       record: null,
