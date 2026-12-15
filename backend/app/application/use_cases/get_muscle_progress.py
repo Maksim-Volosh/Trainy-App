@@ -3,8 +3,10 @@ from datetime import date
 from decimal import Decimal
 
 from app.domain.interfaces.exercise_repository import IExerciseRepository
+from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.muscle_trend import SHOWN, MuscleTrend, muscle_trends, week_starts
+from app.domain.services.muscle_volume import HALF
 
 
 @dataclass(frozen=True)
@@ -15,13 +17,21 @@ class MuscleProgress:
 
 
 class GetMuscleProgress:
-    def __init__(self, exercises: IExerciseRepository, log: IWorkoutLogRepository) -> None:
+    def __init__(
+        self,
+        exercises: IExerciseRepository,
+        log: IWorkoutLogRepository,
+        preferences: IPreferencesRepository,
+    ) -> None:
         self._exercises = exercises
         self._log = log
+        self._preferences = preferences
 
     async def execute(self, user_id: int, today: date) -> MuscleProgress:
         exercises = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
-        trends = muscle_trends(await self._log.list_all(user_id), exercises, today)
+        coach = await self._preferences.get_coach(user_id)
+        secondary = HALF if coach.secondary_muscles else Decimal(0)
+        trends = muscle_trends(await self._log.list_all(user_id), exercises, today, secondary)
         names = {
             exercise_id: exercises[exercise_id].name
             for trend in trends

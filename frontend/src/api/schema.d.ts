@@ -1022,6 +1022,11 @@ export interface components {
        */
       blue_cups: boolean;
       /**
+       * Secondary Muscles
+       * @default false
+       */
+      secondary_muscles: boolean;
+      /**
        * Reminder
        * @default false
        */

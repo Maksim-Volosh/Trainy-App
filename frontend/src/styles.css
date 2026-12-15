@@ -4314,6 +4314,13 @@ button.link.quiet {
   width: 100%;
   justify-content: space-between;
   align-items: baseline;
+  gap: var(--s3);
+}
+
+/* A long name wraps; the count of sets stays whole on the right. */
+.mus-name span {
+  flex: none;
+  white-space: nowrap;
 }
 
 .mus-name strong {

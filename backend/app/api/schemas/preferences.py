@@ -54,6 +54,7 @@ class CoachSettingsData(BaseModel):
     smallest_plate: Annotated[float, Field(gt=0, le=25)]
     accent: Accent = Accent.BLUE
     blue_cups: bool = True
+    secondary_muscles: bool = False
     reminder: bool = False
     reminder_hour: Annotated[int, Field(ge=0, le=23)] = 18
     timezone: Annotated[str, StringConstraints(max_length=64)] | None = None
@@ -148,6 +149,7 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         smallest_plate=float(coach.smallest_plate),
         accent=coach.accent,
         blue_cups=coach.blue_cups,
+        secondary_muscles=coach.secondary_muscles,
         reminder=coach.reminder,
         reminder_hour=coach.reminder_hour,
         timezone=coach.timezone,

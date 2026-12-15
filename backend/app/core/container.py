@@ -320,7 +320,11 @@ class RequestContainer:
         return GetHistoryInsights(self._exercises(), WorkoutLogRepository(self._session))
 
     def get_muscle_progress(self) -> GetMuscleProgress:
-        return GetMuscleProgress(self._exercises(), WorkoutLogRepository(self._session))
+        return GetMuscleProgress(
+            self._exercises(),
+            WorkoutLogRepository(self._session),
+            PreferencesRepository(self._session),
+        )
 
     def get_progress(self) -> GetProgress:
         return GetProgress(

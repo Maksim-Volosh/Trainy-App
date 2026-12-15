@@ -64,6 +64,7 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
         first_weight_help=data.get("first_weight_help"),
         readiness=data.get("readiness", default.readiness),
         blue_cups=data.get("blue_cups", default.blue_cups),
+        secondary_muscles=bool(data.get("secondary_muscles", default.secondary_muscles)),
         seen_whats_new=data.get("seen_whats_new", default.seen_whats_new),
         pair_rest_seconds=data.get("pair_rest_seconds", default.pair_rest_seconds),
         bar_weight=Decimal(data.get("bar_weight", default.bar_weight)),

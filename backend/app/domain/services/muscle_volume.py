@@ -15,9 +15,12 @@ from app.domain.entities.workout import (
 )
 from app.engine.config import IMPORT_WARMUP_SHARE
 
+HALF = Decimal("0.5")
 
-def shares(exercise: ExerciseEntity) -> dict[Muscle, Decimal]:
-    shares = {m: Decimal("0.5") for m in exercise.secondary_muscles}
+
+def shares(exercise: ExerciseEntity, secondary: Decimal = HALF) -> dict[Muscle, Decimal]:
+    """How much of a set goes to each muscle; `secondary` is the share of a helping muscle."""
+    shares = {m: secondary for m in exercise.secondary_muscles} if secondary > 0 else {}
     return shares | {m: Decimal(1) for m in exercise.primary_muscles}
 
 
@@ -43,7 +46,10 @@ def set_count(workout: WorkoutEntity, item: WorkoutExerciseEntity) -> int:
 
 
 def weekly_volume(
-    workouts: list[WorkoutEntity], exercises: dict[int, ExerciseEntity], today: date
+    workouts: list[WorkoutEntity],
+    exercises: dict[int, ExerciseEntity],
+    today: date,
+    secondary: Decimal,
 ) -> list[MuscleVolume]:
     """Every muscle, in the fixed order; warm-ups do not count."""
     first = today - timedelta(days=today.weekday())
@@ -56,7 +62,7 @@ def weekly_volume(
             sets = set_count(workout, item)
             if exercise is None or not sets:
                 continue
-            for muscle, share in shares(exercise).items():
+            for muscle, share in shares(exercise, secondary).items():
                 own = totals[muscle]
                 own[exercise.id] = own.get(exercise.id, Decimal(0)) + share * sets
     return [
@@ -65,7 +71,10 @@ def weekly_volume(
 
 
 def planned_volume(
-    program: ProgramEntity, exercises: dict[int, ExerciseEntity], days_per_week: int | None
+    program: ProgramEntity,
+    exercises: dict[int, ExerciseEntity],
+    days_per_week: int | None,
+    secondary: Decimal,
 ) -> dict[Muscle, Decimal]:
     """Sets per muscle the program gives in a week.
 
@@ -82,6 +91,6 @@ def planned_volume(
             exercise = exercises.get(row.plan.exercise_id)
             if exercise is None:
                 continue
-            for muscle, share in shares(exercise).items():
+            for muscle, share in shares(exercise, secondary).items():
                 totals[muscle] = totals.get(muscle, Decimal(0)) + share * row.plan.sets * times
     return totals

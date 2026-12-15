@@ -65,6 +65,7 @@ class CoachSettingsEntity:
     first_weight_help: bool | None = None  # None decides by experience
     readiness: bool = True
     blue_cups: bool = True  # show the cups for the best since a break
+    secondary_muscles: bool = False  # the muscle counter takes a helping muscle as half a set
     seen_whats_new: bool = False
     pair_rest_seconds: int = 120  # after both exercises of a superset
     bar_weight: Decimal = Decimal("20")

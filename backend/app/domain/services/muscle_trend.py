@@ -49,7 +49,10 @@ def week_starts(today: date) -> list[date]:
 
 
 def muscle_trends(
-    workouts: list[WorkoutEntity], exercises: dict[int, ExerciseEntity], today: date
+    workouts: list[WorkoutEntity],
+    exercises: dict[int, ExerciseEntity],
+    today: date,
+    secondary: Decimal,
 ) -> list[MuscleTrend]:
     starts = week_starts(today)
     sets = {m: [Decimal(0)] * FETCHED for m in Muscle}
@@ -65,7 +68,7 @@ def muscle_trends(
             if exercise is None or not done:
                 continue
             kilos = sum((_kilos(exercise, s.weight, s.reps) for s in done), Decimal(0))
-            for muscle, share in shares(exercise).items():
+            for muscle, share in shares(exercise, secondary).items():
                 sets[muscle][week] += share * len(done)
                 load[muscle][week] += share * kilos
                 if week > 0:

@@ -38,7 +38,7 @@ from app.domain.services.journal import (
     progress_of,
     unwell_days,
 )
-from app.domain.services.muscle_volume import MuscleVolume, planned_volume, weekly_volume
+from app.domain.services.muscle_volume import HALF, MuscleVolume, planned_volume, weekly_volume
 from app.domain.services.next_day import next_day
 from app.domain.services.schedule import long_pause, missed_workout, planned_workouts
 from app.domain.services.stage import training_days
@@ -155,6 +155,7 @@ class GetToday:
         settings = await self._preferences.get_settings(user_id)
         profile = await self._preferences.get_profile(user_id)
         coach = await self._preferences.get_coach(user_id)
+        secondary = HALF if coach.secondary_muscles else Decimal(0)
         limits = await self._limits.list_active(user_id)
         program = None
         for summary in await self._programs.list_summaries(user_id):
@@ -212,9 +213,15 @@ class GetToday:
             program=program,
             day=day,
             last_workout=done[-1].performed_on if done else None,
-            volume=weekly_volume(workouts, exercises, today) if settings.muscle_counter else None,
+            volume=(
+                weekly_volume(workouts, exercises, today, secondary)
+                if settings.muscle_counter
+                else None
+            ),
             planned_volume=(
-                planned_volume(program, exercises, profile.days_per_week) if program else {}
+                planned_volume(program, exercises, profile.days_per_week, secondary)
+                if program
+                else {}
             ),
             exercise_names={k: e.name for k, e in exercises.items()},
             settings=settings,

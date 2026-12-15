@@ -232,6 +232,12 @@ function Workout(props: {
         }}
       />
       <Check
+        label="profile.secondaryMuscles"
+        hint="profile.secondaryMusclesHint"
+        checked={coach.secondary_muscles}
+        onChange={(secondary_muscles) => change({ secondary_muscles })}
+      />
+      <Check
         label="profile.reminder"
         hint="profile.reminderHint"
         checked={coach.reminder}
