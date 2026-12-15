@@ -5421,3 +5421,139 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Обратные сгибания запястий с гантелями|T|Choose a moderate dumbbell weight, going by smoothness of movement and peak contraction at the top.
 Обратные сгибания запястий с гантелями|T|To reduce the load on the fingers and fix the grip better, you can use a grip with the fingers over the handle.
 Обратные сгибания запястий с гантелями|T|Controlling the tempo with a one-second pause at the top noticeably increases the payoff of each rep.
+Обратные сгибания запястий с гантелями стоя|S|Stand upright holding dumbbells with an overhand grip at your sides.
+Обратные сгибания запястий с гантелями стоя|S|Keep your forearms close to your body and your elbows still.
+Обратные сгибания запястий с гантелями стоя|S|Start with your wrists in a neutral position.
+Обратные сгибания запястий с гантелями стоя|S|Raise the dumbbells by extending your wrists up as high as you can.
+Обратные сгибания запястий с гантелями стоя|S|Slowly lower the weights to the starting position.
+Обратные сгибания запястий с гантелями стоя|M|Using torso momentum reduces the target load on the forearms and creates extra tension in the lower back.
+Обратные сгибания запястий с гантелями стоя|M|Bending the arms at the elbow joints moves the emphasis to the biceps and brachioradialis instead of the wrist extensors.
+Обратные сгибания запястий с гантелями стоя|M|Dropping the weight abruptly at the bottom overloads the ligaments and deprives the muscles of eccentric load.
+Обратные сгибания запястий с гантелями стоя|M|Choosing too heavy dumbbells limits the range of motion and provokes pain in the wrists.
+Обратные сгибания запястий с гантелями стоя|T|Press the elbows firmly into your sides to isolate the work of the hands.
+Обратные сгибания запястий с гантелями стоя|T|At the top, hold a one-second pause for maximum peak contraction of the muscles.
+Обратные сгибания запястий с гантелями стоя|T|For deep work of the extensors, lowering the weight should take at least two to three seconds.
+Обратные сгибания запястий с гантелями через скамью|S|Kneel behind a bench and rest your forearms on it so your wrists hang off the edge.
+Обратные сгибания запястий с гантелями через скамью|S|Take a dumbbell in each hand with an overhand grip.
+Обратные сгибания запястий с гантелями через скамью|S|Keep your forearms pressed to the bench.
+Обратные сгибания запястий с гантелями через скамью|S|Raise the weights by extending your wrists up as high as you can.
+Обратные сгибания запястий с гантелями через скамью|S|Slowly lower the weights to the starting position.
+Обратные сгибания запястий с гантелями через скамью|M|Lifting the forearms off the bench surface moves the load to the shoulder girdle and reduces isolation of the target muscles.
+Обратные сгибания запястий с гантелями через скамью|M|Using too heavy a working weight shortens the range of motion and creates a dangerous load on the wrist joints.
+Обратные сгибания запястий с гантелями через скамью|M|Lowering the dumbbells too fast deprives the muscles of eccentric load and raises the risk of tendon overstrain.
+Обратные сгибания запястий с гантелями через скамью|T|Place the hands slightly past the edge of the bench to allow free movement along the whole natural path.
+Обратные сгибания запястий с гантелями через скамью|T|Make a short pause at the top point of maximum extension for peak muscle contraction.
+Обратные сгибания запястий с гантелями через скамью|T|Choose a moderate weight, prioritizing clean technique and a controlled tempo.
+Сгибания запястий с гантелями за спиной|S|Stand upright holding a dumbbell behind your back with both hands.
+Сгибания запястий с гантелями за спиной|S|Keep your arms straight with the weight at your glutes.
+Сгибания запястий с гантелями за спиной|S|Keep good posture with a tight core.
+Сгибания запястий с гантелями за спиной|S|Raise the weight by curling your wrists as high as you can.
+Сгибания запястий с гантелями за спиной|S|Slowly lower the weight to the starting position.
+Сгибания запястий с гантелями за спиной|M|Bending the arms at the elbow joints shifts the working load from the forearms to the biceps.
+Сгибания запястий с гантелями за спиной|M|Swaying the torso and working by momentum reduce muscle tension and overload the wrist ligaments.
+Сгибания запястий с гантелями за спиной|M|Using too much weight cuts the range of motion and does not let you reach peak contraction at the top.
+Сгибания запястий с гантелями за спиной|T|At the top of the range, hold a one-second pause for an emphasized muscle contraction.
+Сгибания запястий с гантелями за спиной|T|To increase the range, you can lower the weight slightly onto your fingers in the bottom phase of the movement before starting the curl.
+Сгибания запястий с гантелями за спиной|T|Keep the shoulders pulled back and the core muscles in constant tension for torso stability.
+Сгибания запястий с гантелями сидя нейтральным хватом|S|Sit on a bench with a dumbbell in each hand and your forearms on your thighs.
+Сгибания запястий с гантелями сидя нейтральным хватом|S|Hold the dumbbells with a neutral grip, with your wrists hanging past your knees.
+Сгибания запястий с гантелями сидя нейтральным хватом|S|Keep your forearms pressed still against your thighs.
+Сгибания запястий с гантелями сидя нейтральным хватом|S|Raise the weights by curling your wrists.
+Сгибания запястий с гантелями сидя нейтральным хватом|S|Slowly and under control, return to the starting position.
+Сгибания запястий с гантелями сидя нейтральным хватом|M|Lifting the forearms off the thighs reduces the isolated load on the forearms and moves it to the biceps.
+Сгибания запястий с гантелями сидя нейтральным хватом|M|Using too heavy a weight cuts the range of motion and creates unwanted overstrain in the small ligaments of the wrist joint.
+Сгибания запястий с гантелями сидя нейтральным хватом|M|Dropping the dumbbells abruptly in the negative phase deprives the muscles of time under load and raises the risk of injury.
+Сгибания запястий с гантелями сидя нейтральным хватом|T|Move the hands slightly past the edge of the knees so the weight can move freely through the full available path.
+Сгибания запястий с гантелями сидя нейтральным хватом|T|Keep a firm grip through the whole set for stable fixation of the weight.
+Сгибания запястий с гантелями сидя нейтральным хватом|T|A one-second pause at the top of the contraction, ruling out momentum, is useful.
+Сгибания запястий с гантелями через скамью|S|Kneel behind a bench and rest your forearms on it so your wrists hang off the edge.
+Сгибания запястий с гантелями через скамью|S|Take a dumbbell in each hand with an underhand grip.
+Сгибания запястий с гантелями через скамью|S|Keep your forearms pressed to the bench.
+Сгибания запястий с гантелями через скамью|S|Raise the weights by curling your wrists as high as you can.
+Сгибания запястий с гантелями через скамью|S|Slowly lower the weights to the starting position.
+Сгибания запястий с гантелями через скамью|M|Lifting the forearms off the bench during the lift brings in the upper arm muscles and takes load off the wrists.
+Сгибания запястий с гантелями через скамью|M|Using too much weight leads to jerking and a risk of overloading the wrist joints.
+Сгибания запястий с гантелями через скамью|M|An incomplete range of motion deprives the forearm muscles of full stretch and peak contraction.
+Сгибания запястий с гантелями через скамью|T|At the bottom, you can let the dumbbells roll slightly toward your fingertips for a deeper muscle stretch.
+Сгибания запястий с гантелями через скамью|T|At the top of the range, a one-second pause is useful for maximum tension of the flexors.
+Сгибания запястий с гантелями через скамью|T|Keep the forearms pressed firmly into the bench pad through the whole set.
+Сгибания запястий сидя ладонями вверх|S|Sit on a bench holding dumbbells in your hands, palms up.
+Сгибания запястий сидя ладонями вверх|S|Rest your forearms on your thighs so your hands hang past your knees.
+Сгибания запястий сидя ладонями вверх|S|With your palms facing up, let the dumbbells roll slightly toward your fingers.
+Сгибания запястий сидя ладонями вверх|S|Raise your hands up, tensing your forearm muscles and bringing the dumbbells back into your palms.
+Сгибания запястий сидя ладонями вверх|S|Slowly lower the dumbbells to the starting position.
+Сгибания запястий сидя ладонями вверх|S|Repeat the required number of times.
+Сгибания запястий сидя ладонями вверх|M|Lifting the forearms off the thighs during the lift brings in the upper arm muscles and reduces the load on the forearms.
+Сгибания запястий сидя ладонями вверх|M|Using too much weight leads to jerking and a risk of overloading the wrist joints.
+Сгибания запястий сидя ладонями вверх|M|Shortening the range by not lowering the dumbbell onto your fingers reduces the stretch of the target muscles.
+Сгибания запястий сидя ладонями вверх|M|Dropping the weight too fast at the bottom without controlling the negative phase of the movement.
+Сгибания запястий сидя ладонями вверх|T|Slowly roll the dumbbells down to your fingertips at the bottom for maximum stretch of the flexors.
+Сгибания запястий сидя ладонями вверх|T|Hold the contraction at the top for one second, emphasizing peak tension in the forearms.
+Сгибания запястий сидя ладонями вверх|T|Keep your forearms parallel to each other and pressed firmly against your thighs through the whole set.
+Вращение запястий стоя в кроссовере|S|Stand facing the cable machine with a straight bar at waist level.
+Вращение запястий стоя в кроссовере|S|Take hold of the bar with both hands, palms down.
+Вращение запястий стоя в кроссовере|S|Keep your arms extended in front of you.
+Вращение запястий стоя в кроссовере|S|Curl your wrists up, bending them toward your forearms.
+Вращение запястий стоя в кроссовере|S|Return to the starting position.
+Вращение запястий стоя в кроссовере|S|Keep tension in the pulley throughout the movement.
+Вращение запястий стоя в кроссовере|M|Bending the arms at the elbows shifts the load from the forearms to the biceps and brachialis.
+Вращение запястий стоя в кроссовере|M|Using too much weight leads to torso jerks and overload of the wrist joints.
+Вращение запястий стоя в кроссовере|M|An incomplete range of motion reduces the degree of stretch and contraction of the target muscles.
+Вращение запястий стоя в кроссовере|T|Keep your arms straight in front of you at waist level, locking the shoulder girdle.
+Вращение запястий стоя в кроссовере|T|Move the wrists slowly and under control, avoiding momentum from the cable.
+Вращение запястий стоя в кроссовере|T|For balanced forearm development, you can alternate between an overhand and an underhand grip.
+Обратные сгибания запястий стоя в кроссовере|S|Stand facing the cable machine with a straight bar at waist level.
+Обратные сгибания запястий стоя в кроссовере|S|Take hold of the bar with an overhand grip, palms down.
+Обратные сгибания запястий стоя в кроссовере|S|Keep your forearms on your thighs or extended in front of you.
+Обратные сгибания запястий стоя в кроссовере|S|Extend your wrists upward, raising the bar toward your forearms.
+Обратные сгибания запястий стоя в кроссовере|S|Lower back down under control.
+Обратные сгибания запястий стоя в кроссовере|M|Bringing the shoulders and biceps into the movement blurs the load on the target forearm extensors.
+Обратные сгибания запястий стоя в кроссовере|M|Dropping the weight sharply at the bottom creates an injury-prone load on the wrist ligaments.
+Обратные сгибания запястий стоя в кроссовере|M|Too heavy a working weight cuts the range of motion to a minimum and provokes cheating with the torso.
+Обратные сгибания запястий стоя в кроссовере|M|An unstable elbow position scatters the constant tension of the machine's cable.
+Обратные сгибания запястий стоя в кроссовере|T|Pressing the forearms against the thighs helps lock the arms reliably and isolate the work of the hands.
+Обратные сгибания запястий стоя в кроссовере|T|A short pause at the point of maximum contraction strengthens the mechanical tension in the extensors.
+Обратные сгибания запястий стоя в кроссовере|T|Using a straight or short straight bar helps keep the hands neutral relative to the cable.
+Сгибания запястий стоя в кроссовере|S|Stand facing the cable machine with a straight bar at waist level.
+Сгибания запястий стоя в кроссовере|S|Take hold of the bar with an underhand grip, palms up.
+Сгибания запястий стоя в кроссовере|S|Keep your forearms on your thighs or extended in front of you.
+Сгибания запястий стоя в кроссовере|S|Curl your wrists up, raising the bar toward your forearms.
+Сгибания запястий стоя в кроссовере|S|Lower back down under control.
+Сгибания запястий стоя в кроссовере|M|Bending the arms at the elbows instead of isolating the wrists moves the load to the biceps and reduces the stimulus for the forearms.
+Сгибания запястий стоя в кроссовере|M|Using too much weight provokes torso jerks and creates a dangerous load on the wrist ligaments.
+Сгибания запястий стоя в кроссовере|M|Dropping the handle sharply at the bottom deprives the muscles of useful load in the stretch phase.
+Сгибания запястий стоя в кроссовере|T|To lock the elbows reliably, you can press the forearms lightly against the thighs.
+Сгибания запястий стоя в кроссовере|T|At the point of maximum contraction, hold a one-second pause for an emphasized tension of the flexors.
+Сгибания запястий стоя в кроссовере|T|Lower the handle under full control, keeping cable tension through the whole rep.
+Ролик для запястий|S|Hold the wrist roller with both hands, arms extended in front of you at shoulder level.
+Ролик для запястий|S|Roll the weight up, alternating wrist curls and winding the rope onto the roller.
+Ролик для запястий|S|Once the weight reaches the top, unwind it back down under control.
+Ролик для запястий|S|Keep your arms extended throughout the movement.
+Ролик для запястий|M|Bending the elbows and pulling the roller toward your chest shifts the load from the forearms to the biceps and front delts.
+Ролик для запястий|M|Using too much weight leads to swaying of the torso and jerky movements instead of controlled rotation with the hands.
+Ролик для запястий|M|Letting the weight drop uncontrolled on the way down removes the important eccentric phase of muscle work.
+Ролик для запястий|T|To relieve shoulder fatigue, you can rest the roller on the pegs of a power rack at chest level.
+Ролик для запястий|T|Alternate rolling the roller toward you and away from you to work the wrist flexors and extensors evenly.
+Ролик для запястий|T|Keep the tempo even and continuous through the whole raising and lowering of the weight.
+Подъем на носки стоя с собственным весом|S|Stand upright with your feet hip-width apart.
+Подъем на носки стоя с собственным весом|S|Place the balls of your feet on a raised surface with your heels hanging off.
+Подъем на носки стоя с собственным весом|S|Rise onto your toes as high as you can, tensing your calves.
+Подъем на носки стоя с собственным весом|S|Hold briefly at the top.
+Подъем на носки стоя с собственным весом|S|Lower your heels below the platform level for a full stretch.
+Подъем на носки стоя с собственным весом|M|Bouncing movements at the bottom use the elasticity of the Achilles tendon instead of active muscle contraction.
+Подъем на носки стоя с собственным весом|M|Working in a shortened range deprives the calves of a full stretch at the bottom and peak contraction at the top.
+Подъем на носки стоя с собственным весом|M|Rolling the feet outward during the lift reduces the load on the medial head and overloads the ankle ligaments.
+Подъем на носки стоя с собственным весом|T|Hold a one-second pause at the top and bottom of each rep to rule out momentum.
+Подъем на носки стоя с собственным весом|T|Lightly touch a wall or post with your fingers for balance so a lack of stability does not limit the muscles' effort.
+Подъем на носки стоя с собственным весом|T|Direct the main pressure of the push toward the base of the big toe.
+Подъемы на носки на степ-платформе|S|Stand on a step platform or a raised surface with your toes on the edge.
+Подъемы на носки на степ-платформе|S|Let your heels hang off the back of the platform.
+Подъемы на носки на степ-платформе|S|If needed, hold on to a wall or railing for balance.
+Подъемы на носки на степ-платформе|S|Slowly rise onto your toes as high as you can.
+Подъемы на носки на степ-платформе|S|Hold at the top, then slowly lower your heels below the platform level.
+Подъемы на носки на степ-платформе|M|Doing the movement by momentum and bouncing at the bottom reduce muscle load and overload the Achilles tendon.
+Подъемы на носки на степ-платформе|M|Bending the knees during the lift shifts the focus from the calf muscle to the quadriceps.
+Подъемы на носки на степ-платформе|M|An incomplete range without lowering the heel below the platform level deprives the muscles of the key stretch phase.
+Подъемы на носки на степ-платформе|T|At the top, hold a one-second pause, contracting the calves as hard as you can.
+Подъемы на носки на степ-платформе|T|Lower down slowly and under control, feeling the stretch in the back of the lower leg.
+Подъемы на носки на степ-платформе|T|For stability, it is fine to lightly hold a wall or support with a hand, without helping yourself with the torso.
