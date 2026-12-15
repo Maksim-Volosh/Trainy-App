@@ -2630,3 +2630,145 @@
 Обратная гиперэкстензия в машине Смита|T|Put a soft pad on the bar to avoid painful pressure of the metal on the Achilles tendons.
 Обратная гиперэкстензия в машине Смита|T|At the top of the range it is useful to hold a pause of one to two seconds for peak glute contraction.
 Обратная гиперэкстензия в машине Смита|T|Set the bench so the line of the hip crease falls exactly on its edge for the full range of motion.
+Становая тяга сумо в машине Смита|S|Stand in the Smith machine with your feet wider than shoulder width and toes turned out at 45 degrees.
+Становая тяга сумо в машине Смита|S|Position the bar at mid-shin level.
+Становая тяга сумо в машине Смита|S|Hinge at the hips and knees to grip the bar with your hands inside your legs.
+Становая тяга сумо в машине Смита|S|Keep your chest up and your back straight.
+Становая тяга сумо в машине Смита|S|Push through your heels and stand up, extending your hips and knees.
+Становая тяга сумо в машине Смита|S|Lower the bar under control.
+Становая тяга сумо в машине Смита|M|Letting the knees cave inward on the way up overloads the knee joints and switches off the adductors.
+Становая тяга сумо в машине Смита|M|Rounding the lumbar spine creates a dangerous compressive load on the intervertebral discs.
+Становая тяга сумо в машине Смита|M|Leaning the torso back too far at the top hyperextends the lower back instead of a full glute contraction.
+Становая тяга сумо в машине Смита|M|A wrong foot position relative to the bar breaks the mechanics of the movement and shifts the center of gravity.
+Становая тяга сумо в машине Смита|T|Turn the feet out at about 45 degrees, pointing the knees strictly along the line of the toes through the whole movement.
+Становая тяга сумо в машине Смита|T|Before the lift lock the shoulder blades and create pre-tension in the glutes and hamstrings.
+Становая тяга сумо в машине Смита|T|The downward movement should start by pushing the hips back, not by bending the knees.
+Обратная планка|S|Sit on the floor with your legs extended in front of you.
+Обратная планка|S|Place your hands on the floor behind you with your fingers pointing toward your feet.
+Обратная планка|S|Push through your hands and heels, lifting your hips off the floor until your body forms a straight line from head to heels.
+Обратная планка|S|Hold this position with your abs tight.
+Обратная планка|M|Sagging hips reduce the load on the glutes and overload the lower back.
+Обратная планка|M|Shrugging the shoulders to the ears blocks shoulder blade stability and overloads the neck.
+Обратная планка|M|Bending the neck back creates injury-prone pressure on the cervical vertebrae.
+Обратная планка|M|Bending the knees shortens the working lever and switches the hamstrings off.
+Обратная планка|T|Actively push the palms into the floor and squeeze the shoulder blades together, keeping the chest open.
+Обратная планка|T|Keep constant tension in the glutes and press the heels firmly into the floor.
+Обратная планка|T|Look forward and up, keeping the head neutral in line with the spine.
+Обратная планка на локтях|S|Sit on the floor with your legs extended in front of you.
+Обратная планка на локтях|S|Place your forearms on the floor behind you with your elbows directly under your shoulders.
+Обратная планка на локтях|S|Push through your forearms and heels, lifting your hips off the floor until your body forms a straight line from head to heels.
+Обратная планка на локтях|S|Hold this position with your abs tight.
+Обратная планка на локтях|M|Letting the hips sag to the floor reduces the load on the glutes and overloads the lumbar spine.
+Обратная планка на локтях|M|Letting the chest collapse between the shoulder blades creates excess pressure on the shoulder joints and prevents proper stabilization of the upper back.
+Обратная планка на локтях|M|Throwing the head back breaks the neutral cervical position and provokes spasm in the trapezius muscles.
+Обратная планка на локтях|M|Bending the knees moves the tension from the back chain to the quads.
+Обратная планка на локтях|T|Actively press the elbows and forearms into the floor, continuously pushing the chest up.
+Обратная планка на локтях|T|Squeeze the glutes hard and press the heels into the floor to keep a single line from the back of the head to the feet.
+Обратная планка на локтях|T|Look forward and slightly up, keeping the chin at a comfortable distance from the sternum.
+Поочередный подъем противоположных рук и ног лежа|S|Lie face down with your arms extended overhead and your legs straight.
+Поочередный подъем противоположных рук и ног лежа|S|Simultaneously raise your right arm and left leg off the floor.
+Поочередный подъем противоположных рук и ног лежа|S|As you lift, pull your right arm back in a rowing motion toward your ribs.
+Поочередный подъем противоположных рук и ног лежа|S|Lower back down and repeat with your left arm and right leg.
+Поочередный подъем противоположных рук и ног лежа|S|Keep alternating sides, tensing your back and glutes with each rep.
+Поочередный подъем противоположных рук и ног лежа|M|A sharp hyperextension of the lower back with swinging momentum, which overloads the intervertebral discs instead of working the muscles.
+Поочередный подъем противоположных рук и ног лежа|M|Throwing the head back, which creates excess tension in the cervical spine.
+Поочередный подъем противоположных рук и ног лежа|M|Taking the elbow far out from the torso during the pull, which reduces lat involvement.
+Поочередный подъем противоположных рук и ног лежа|M|A pace that is too fast without a short hold at the peak, which reduces time under tension for the muscles.
+Поочередный подъем противоположных рук и ног лежа|T|Look straight at the floor in front of you to keep the neck neutral.
+Поочередный подъем противоположных рук и ног лежа|T|Pull the elbow toward the waist, consciously squeezing and lowering the shoulder blade.
+Поочередный подъем противоположных рук и ног лежа|T|Lift the leg by contracting the glute, keeping the hip bones pressed into the floor.
+Румынская тяга стоя с собственным весом|S|Stand upright with your feet hip-width apart and arms at your sides.
+Румынская тяга стоя с собственным весом|S|Keep your legs relatively straight with a slight bend in the knees.
+Румынская тяга стоя с собственным весом|S|Hinge forward at the hips, lowering your torso toward the floor and keeping your back straight.
+Румынская тяга стоя с собственным весом|S|Feel the stretch in the back of your thighs.
+Румынская тяга стоя с собственным весом|S|Return to the starting position, squeezing your glutes and hamstrings.
+Румынская тяга стоя с собственным весом|M|Rounding the back during the hinge overloads the spinal ligaments and switches off the back muscle chain.
+Румынская тяга стоя с собственным весом|M|Bending the knees too much turns the hinge into a half squat, significantly reducing the stretch and load on the glutes and hamstrings.
+Румынская тяга стоя с собственным весом|M|Hyperextending the lower back at the top creates dangerous compression in the intervertebral discs instead of locking the pelvis with the glutes.
+Румынская тяга стоя с собственным весом|T|Start the movement with a controlled push of the hips back, as if you need to touch a wall behind you.
+Румынская тяга стоя с собственным весом|T|Look at the floor a little ahead of you, keeping the neck and upper back neutral through the whole path.
+Румынская тяга стоя с собственным весом|T|At the top it is enough to squeeze the glutes and stand strictly vertical without leaning the torso back.
+Становая тяга с касанием голени|S|Stand with your feet hip-width apart.
+Становая тяга с касанием голени|S|Hinge at the hips and push them back, keeping your back straight.
+Становая тяга с касанием голени|S|Lower your torso until your hands touch your shins.
+Становая тяга с касанием голени|S|Keep a slight bend in the knees and feel the stretch in the back of your thighs.
+Становая тяга с касанием голени|S|Return to standing by driving your hips forward and squeezing your glutes.
+Становая тяга с касанием голени|S|Keep your torso tight.
+Становая тяга с касанием голени|M|Rounding the lower back during the hinge, which moves a damaging load to the intervertebral discs instead of the back chain muscles.
+Становая тяга с касанием голени|M|Bending the knees too much, which turns the deadlift into a squat and reduces tension in the hamstrings.
+Становая тяга с касанием голени|M|Lifting the chin and hyperextending the neck during the hinge, which creates unnecessary tension in the cervical spine.
+Становая тяга с касанием голени|M|Not locking the pelvis at the top of the movement, so the glutes get too little load.
+Становая тяга с касанием голени|T|Start the movement by pushing the hips back, not by lowering the torso down.
+Становая тяга с касанием голени|T|Keep the neck neutral, looking at the floor a couple of steps in front of you at the bottom.
+Становая тяга с касанием голени|T|Keep constant light tension in the abs to stabilize the lumbar spine.
+Супермен|S|Lie face down on the floor with your arms extended overhead and your legs straight.
+Супермен|S|Simultaneously raise your arms, chest and legs off the floor as high as you can.
+Супермен|S|Hold briefly in this position, squeezing your lower back and glutes.
+Супермен|S|Lower back down under control.
+Супермен|M|Throwing the head back creates excess compression in the cervical spine.
+Супермен|M|Lifting the torso and legs with a jerk reduces control and raises the risk of overloading the lower back.
+Супермен|M|Bending the knees during the lift switches the glutes out of a full work and overloads the hamstrings.
+Супермен|M|Holding your breath in the phase of maximal tension provokes a spike in pressure and fast fatigue.
+Супермен|T|Look strictly at the floor, keeping the neck neutral through the whole movement.
+Супермен|T|Before lifting, consciously tense the glutes and abs to stabilize the pelvis.
+Супермен|T|Aim to reach forward with your fingers and back with your feet, lengthening the body instead of just arching up.
+Удержание гиперэкстензии лежа|S|Lie face down on the floor with your arms extended overhead and your legs straight.
+Удержание гиперэкстензии лежа|S|Simultaneously raise your arms, chest and legs off the floor.
+Удержание гиперэкстензии лежа|S|Hold this raised position, keeping tension in the lower back, glutes and hamstrings.
+Удержание гиперэкстензии лежа|S|Keep your gaze down to keep the neck neutral.
+Удержание гиперэкстензии лежа|M|Throwing the head back creates excess tension in the cervical spine.
+Удержание гиперэкстензии лежа|M|Bending the knees takes the load off the glutes and hamstrings.
+Удержание гиперэкстензии лежа|M|Holding your breath during the hold provokes a spike in pressure and fast fatigue.
+Удержание гиперэкстензии лежа|M|Lifting the torso too high with a kink in the lower back can overload the facet joints.
+Удержание гиперэкстензии лежа|T|Look strictly at the floor, keeping the neck in line with the spine.
+Удержание гиперэкстензии лежа|T|Before lifting, consciously squeeze the glutes and draw the belly in to stabilize the pelvis.
+Удержание гиперэкстензии лежа|T|Breathing should stay even and continuous throughout the whole hold.
+Подтягивания параллельным узким хватом с поддержкой|S|Use an assisted pull-up machine with parallel handles (neutral grip).
+Подтягивания параллельным узким хватом с поддержкой|S|Kneel or stand on the assist platform and take the handles with your palms facing each other.
+Подтягивания параллельным узким хватом с поддержкой|S|Pull yourself up until your chin is above the handles, keeping your elbows close to your body.
+Подтягивания параллельным узким хватом с поддержкой|S|Tense your back muscles at the top.
+Подтягивания параллельным узким хватом с поддержкой|S|Lower back down under control until your arms are fully straight.
+Подтягивания параллельным узким хватом с поддержкой|M|Flaring the elbows to the sides moves the load from the lats to the shoulder joints and raises the risk of injury.
+Подтягивания параллельным узким хватом с поддержкой|M|Pushing off the support platform uses momentum instead of muscle strength, reducing the training effect.
+Подтягивания параллельным узким хватом с поддержкой|M|Not fully straightening the arms at the bottom takes the stretch phase under load away from the lats.
+Подтягивания параллельным узким хватом с поддержкой|M|Throwing the head back creates excess tension in the cervical spine.
+Подтягивания параллельным узким хватом с поддержкой|T|Start the movement by lowering the shoulder blades down, keeping the elbows as close to the torso as possible.
+Подтягивания параллельным узким хватом с поддержкой|T|At the top of the path hold for a second for peak back muscle contraction.
+Подтягивания параллельным узким хватом с поддержкой|T|Lower under control, taking two to three seconds for the eccentric phase.
+Подтягивания узким хватом с поддержкой на брусьях|S|Grip parallel bars with your hands close together, palms facing inward.
+Подтягивания узким хватом с поддержкой на брусьях|S|Use a resistance band or an assist machine to support your body weight.
+Подтягивания узким хватом с поддержкой на брусьях|S|Hang with your arms fully straight and your shoulders engaged.
+Подтягивания узким хватом с поддержкой на брусьях|S|Pull yourself up, driving your elbows down and back, until your chin is above the bars.
+Подтягивания узким хватом с поддержкой на брусьях|S|Lower back to the starting position under control.
+Подтягивания узким хватом с поддержкой на брусьях|M|Jerking the torso and swinging on the band reduce the load on the back muscles and move the work to momentum.
+Подтягивания узким хватом с поддержкой на брусьях|M|A partial range at the bottom where the arms do not straighten takes a full stretch under load away from the lats.
+Подтягивания узким хватом с поддержкой на брусьях|M|Pulling up by bending the arms at the elbows instead of squeezing and lowering the shoulder blades switches off the back and overloads the forearms and biceps.
+Подтягивания узким хватом с поддержкой на брусьях|M|Pushing the shoulders forward and hunching at the top raise the risk of shoulder joint injury.
+Подтягивания узким хватом с поддержкой на брусьях|T|Start the movement with shoulder blade depression, smoothly lowering the shoulders down before bending the elbows.
+Подтягивания узким хватом с поддержкой на брусьях|T|During the pull keep the elbows as close to the torso as possible, driving them back and down.
+Подтягивания узким хватом с поддержкой на брусьях|T|At the top hold a one-second pause for peak back muscle contraction.
+Подтягивания широким хватом|S|Walk up to the pull-up bar and grip it with a wide overhand grip, hands wider than shoulders.
+Подтягивания широким хватом|S|Hang from the bar with your legs straight or slightly bent if needed.
+Подтягивания широким хватом|S|Inhale and brace your abs. As you exhale, pull yourself up, trying to get your chin above the bar.
+Подтягивания широким хватом|S|Focus on using the back and shoulder muscles, especially the lats and upper back.
+Подтягивания широким хватом|S|Movements should be controlled; avoid swinging and jerking.
+Подтягивания широким хватом|S|Pull until your chin is over the bar or your chest is close to it.
+Подтягивания широким хватом|S|Slowly lower back to the starting position, fully straightening your arms.
+Подтягивания широким хватом|M|Swaying the torso and kicking the legs steal load from the lats and create dangerous jerking forces in the shoulder joints.
+Подтягивания широким хватом|M|A partial range of motion takes a full stretch at the bottom and peak contraction at the top away from the working muscles.
+Подтягивания широким хватом|M|A grip that is too wide overloads the rotator cuff of the shoulder and needlessly shortens the working path.
+Подтягивания широким хватом|M|Shrugging the shoulders to the ears during the pull moves tension to the upper traps and neck instead of the lats.
+Подтягивания широким хватом|T|Start the movement by lowering and squeezing the shoulder blades, and only then bend the arms at the elbows.
+Подтягивания широким хватом|T|During the lift think about driving the elbows down to the ribs, keeping the chest slightly lifted.
+Подтягивания широким хватом|T|If you lack the strength for a clean set, use an elastic band to offset part of your body weight.
+Отжимания на брусьях с акцентом на лопатки|S|Position yourself on parallel bars with your arms fully extended, supporting your body weight.
+Отжимания на брусьях с акцентом на лопатки|S|Keep your arms straight through the whole movement.
+Отжимания на брусьях с акцентом на лопатки|S|Depress your shoulder blades by pushing down through your hands, lifting your body slightly.
+Отжимания на брусьях с акцентом на лопатки|S|Relax and let your shoulders rise, lowering your body slightly.
+Отжимания на брусьях с акцентом на лопатки|S|Focus on the movement coming from the shoulder blades.
+Отжимания на брусьях с акцентом на лопатки|M|Bending the arms at the elbows moves the load to the triceps and chest, taking away the main purpose of the movement.
+Отжимания на брусьях с акцентом на лопатки|M|Swaying the torso by kicking the legs creates momentum and takes tension off the target shoulder blade stabilizers.
+Отжимания на брусьях с акцентом на лопатки|M|Dropping the body sharply without muscle control overloads the shoulder ligaments and raises the risk of injury.
+Отжимания на брусьях с акцентом на лопатки|T|Keep the elbows fully locked through the whole set, concentrating purely on moving the shoulder blades.
+Отжимания на брусьях с акцентом на лопатки|T|It is useful to hold at the point of maximal shoulder depression for one to two seconds for a good peak muscle contraction.
+Отжимания на брусьях с акцентом на лопатки|T|Keep the spine neutral and the core tight without arching the lower back.
