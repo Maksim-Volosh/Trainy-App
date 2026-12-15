@@ -17,6 +17,8 @@ from app.application.use_cases.explain_progress import ExplainProgress
 from app.application.use_cases.export_data import ExportData
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_exercise import GetExercise
+from app.application.use_cases.get_exercise_graph import GetExerciseGraph
+from app.application.use_cases.get_muscle_progress import GetMuscleProgress
 from app.application.use_cases.get_progress import GetProgress
 from app.application.use_cases.get_today import GetToday
 from app.application.use_cases.list_history import ListHistory
@@ -32,6 +34,7 @@ from app.application.use_cases.register_user import RegisterUser
 from app.application.use_cases.save_exercise_settings import SaveExerciseSettings
 from app.application.use_cases.save_program import SaveProgram
 from app.application.use_cases.search_exercises import SearchExercises
+from app.application.use_cases.send_reminders import SendReminders
 from app.application.use_cases.start_workout import StartWorkout
 from app.application.use_cases.suggest_exercise import SuggestExercise
 from app.application.use_cases.update_exercise import UpdateExercise
@@ -110,6 +113,14 @@ class RequestContainer:
 
     def search_exercises(self) -> SearchExercises:
         return SearchExercises(self._exercises(), WorkoutRepository(self._session))
+
+    def get_exercise_graph(self) -> GetExerciseGraph:
+        return GetExerciseGraph(
+            self._exercises(),
+            ExerciseSettingsRepository(self._session),
+            WorkoutRepository(self._session),
+            self._settings.engine,
+        )
 
     def get_exercise(self) -> GetExercise:
         return GetExercise(
@@ -247,6 +258,16 @@ class RequestContainer:
             self._settings.engine.rest_more_seconds,
         )
 
+    def send_reminders(self) -> SendReminders:
+        return SendReminders(
+            PreferencesRepository(self._session),
+            WorkoutLogRepository(self._session),
+            ProgramRepository(self._session),
+            PlanRepository(self._session),
+            self._messenger,
+            UnitOfWork(self._session),
+        )
+
     def deliver_rest_messages(self) -> DeliverRestMessages:
         return DeliverRestMessages(
             RestMessageRepository(self._session),
@@ -286,6 +307,9 @@ class RequestContainer:
             ProgramRepository(self._session),
             self._settings.engine,
         )
+
+    def get_muscle_progress(self) -> GetMuscleProgress:
+        return GetMuscleProgress(self._exercises(), WorkoutLogRepository(self._session))
 
     def get_progress(self) -> GetProgress:
         return GetProgress(

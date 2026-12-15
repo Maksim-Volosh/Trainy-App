@@ -130,7 +130,7 @@ afterEach(() => {
 
 async function openList() {
   render(<Home user={{ first_name: 'Макс' }} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Прогресс' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Программы' }));
   fireEvent.click(await screen.findByText('Библиотека упражнений'));
   return screen.findByText(SUMMARY.name);
 }
@@ -383,9 +383,11 @@ test('has four tabs, and the week line of today opens the week of the progress',
     const muscle = { muscle: 'chest', sets: 4, planned: 10, target: null, sources: [] };
     const data = url.startsWith('/api/today')
       ? { ...TODAY, muscles: [muscle] }
-      : url.startsWith('/api/progress')
-        ? { weeks: WEEKS, exercises: [], stage_start: null, reasons: [] }
-        : null;
+      : url.startsWith('/api/progress/muscles')
+        ? { weeks: [], muscles: [] }
+        : url.startsWith('/api/progress')
+          ? { weeks: WEEKS, exercises: [], stage_start: null, reasons: [] }
+          : null;
     return Promise.resolve(new Response(JSON.stringify(data)));
   });
   render(<Home user={{ first_name: 'Макс' }} />);
@@ -399,9 +401,12 @@ test('has four tabs, and the week line of today opens the week of the progress',
   fireEvent.click(await screen.findByText('За неделю: 4 из 10 подходов'));
 
   expect(await screen.findByText('эта неделя')).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Неделя' }).getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getByRole('button', { name: 'Мышцы' }).getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(screen.getByRole('button', { name: 'Упражнения' }));
-  expect(await screen.findByText('Библиотека упражнений')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Упражнения' }).getAttribute('aria-pressed')).toBe(
+    'true',
+  );
+  expect(screen.queryByText('Библиотека упражнений')).toBeNull();
 });
 
 test('keeps the other ways to train in one panel', async () => {

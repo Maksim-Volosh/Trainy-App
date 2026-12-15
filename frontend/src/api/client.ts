@@ -49,6 +49,10 @@ export type SettingsData = Schemas['SettingsData'];
 export type Profile = Schemas['ProfileResponse'];
 export type CoachSettings = Schemas['CoachSettingsData'];
 export type ProgressOverview = Schemas['ProgressResponse'];
+export type MuscleProgress = Schemas['MuscleProgressResponse'];
+export type ExerciseGraph = Schemas['GraphResponse'];
+export type GraphPoint = Schemas['GraphPointResponse'];
+export type MuscleTrend = Schemas['MuscleTrendResponse'];
 export type ExerciseProgress = Schemas['ExerciseProgressResponse'];
 export type Why = Schemas['WhyResponse'];
 export type ReserveMode = Schemas['ReserveMode'];
@@ -101,8 +105,14 @@ export function searchExercises(q: string, muscle: Muscle | '', equipment: Equip
 export const getExercise = (id: number, today: string) =>
   request<Exercise>('GET', `/exercises/${id}?today=${today}`);
 
+export const getExerciseGraph = (id: number) =>
+  request<ExerciseGraph>('GET', `/exercises/${id}/graph`);
+
 export const getWhy = (id: number, today: string, scope: Scope = 'stage') =>
   request<Why>('GET', `/exercises/${id}/why?today=${today}&scope=${scope}`);
+
+export const getMuscleProgress = (today: string) =>
+  request<MuscleProgress>('GET', `/progress/muscles?today=${today}`);
 
 export const getProgress = (today: string, scope: Scope = 'stage') =>
   request<ProgressOverview>('GET', `/progress?today=${today}&scope=${scope}`);

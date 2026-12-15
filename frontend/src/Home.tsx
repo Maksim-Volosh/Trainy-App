@@ -233,7 +233,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             initial={route.section}
             onOpenExercise={openExercise}
             onOpenWorkout={openWorkout}
-            onLibrary={() => push({ name: 'list' })}
             onTargets={() => push({ name: 'settings', section: 'targets' })}
           />
         );
@@ -268,6 +267,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             id={route.id}
             version={version}
             onEdit={() => push({ name: 'program', id: route.id })}
+            onOpenExercise={openExercise}
             onChanged={refresh}
           />
         );

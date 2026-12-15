@@ -58,6 +58,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/exercises/{exercise_id}/graph': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Exercise Graph */
+    get: operations['get_exercise_graph_api_exercises__exercise_id__graph_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/exercises/{exercise_id}/why': {
     parameters: {
       query?: never;
@@ -767,6 +784,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/progress/muscles': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Muscle Progress */
+    get: operations['get_muscle_progress_api_progress_muscles_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -868,6 +902,18 @@ export interface components {
        * @default true
        */
       blue_cups: boolean;
+      /**
+       * Reminder
+       * @default false
+       */
+      reminder: boolean;
+      /**
+       * Reminder Hour
+       * @default 18
+       */
+      reminder_hour: number;
+      /** Timezone */
+      timezone?: string | null;
     };
     /**
      * Code
@@ -999,6 +1045,8 @@ export interface components {
       superset_group?: number | null;
       /** Name */
       name: string;
+      /** Slug */
+      slug?: string | null;
     };
     /** DayRequest */
     DayRequest: {
@@ -1159,6 +1207,8 @@ export interface components {
       is_compound: boolean;
       /** Image */
       image: string | null;
+      /** Slug */
+      slug?: string | null;
     };
     /**
      * Experience
@@ -1180,6 +1230,41 @@ export interface components {
      * @enum {string}
      */
     Goal: 'muscle' | 'strength' | 'fitness';
+    /** GraphPointResponse */
+    GraphPointResponse: {
+      /** Workout Id */
+      workout_id: number | null;
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Estimate */
+      estimate: number | null;
+      /** Weight */
+      weight: number;
+      /** Volume */
+      volume: number;
+      /** Reps */
+      reps: number;
+      /** Best By Reps */
+      best_by_reps: components['schemas']['RepsBestResponse'][];
+      /** Sets */
+      sets: components['schemas']['GraphSetResponse'][];
+      estimate_from: components['schemas']['GraphSetResponse'] | null;
+    };
+    /** GraphResponse */
+    GraphResponse: {
+      /** Points */
+      points: components['schemas']['GraphPointResponse'][];
+    };
+    /** GraphSetResponse */
+    GraphSetResponse: {
+      /** Weight */
+      weight: number;
+      /** Reps */
+      reps: number;
+    };
     /** HTTPValidationError */
     HTTPValidationError: {
       /** Detail */
@@ -1404,6 +1489,36 @@ export interface components {
       planned: number | null;
       /** Sources */
       sources: components['schemas']['VolumeSourceData'][];
+    };
+    /** MuscleProgressResponse */
+    MuscleProgressResponse: {
+      /** Weeks */
+      weeks: string[];
+      /** Muscles */
+      muscles: components['schemas']['MuscleTrendResponse'][];
+    };
+    /** MuscleTopResponse */
+    MuscleTopResponse: {
+      /** Exercise Id */
+      exercise_id: number;
+      /** Name */
+      name: string;
+      /** Sets */
+      sets: number;
+    };
+    /** MuscleTrendResponse */
+    MuscleTrendResponse: {
+      muscle: components['schemas']['Muscle'];
+      /** Sets */
+      sets: number[];
+      /** Load */
+      load: number[];
+      /** Sets Change */
+      sets_change: number | null;
+      /** Load Change */
+      load_change: number | null;
+      /** Top */
+      top: components['schemas']['MuscleTopResponse'][];
     };
     /** NewLimitRequest */
     NewLimitRequest: {
@@ -1751,6 +1866,15 @@ export interface components {
       is_done: boolean;
       /** Image */
       image: string | null;
+      /** Slug */
+      slug?: string | null;
+    };
+    /** RepsBestResponse */
+    RepsBestResponse: {
+      /** Reps */
+      reps: number;
+      /** Weight */
+      weight: number;
     };
     /** RepsRange */
     RepsRange: {
@@ -2468,6 +2592,39 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_exercise_graph_api_exercises__exercise_id__graph_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['GraphResponse'];
+        };
       };
       /** @description Validation Error */
       422: {
@@ -4260,6 +4417,39 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ProgressResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_muscle_progress_api_progress_muscles_get: {
+    parameters: {
+      query?: {
+        today?: string | null;
+      };
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MuscleProgressResponse'];
         };
       };
       /** @description Validation Error */
