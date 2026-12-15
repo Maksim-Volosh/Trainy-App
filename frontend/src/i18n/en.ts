@@ -1,0 +1,6 @@
+import type { TranslationKey } from './index';
+import { enPart1 } from './en.part1';
+import { enPart2 } from './en.part2';
+
+/** The English texts. A key that is missing here shows in Russian until it is translated. */
+export const en: Partial<Record<TranslationKey, string>> = { ...enPart1, ...enPart2 };

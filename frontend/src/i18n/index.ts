@@ -1,9 +1,42 @@
+import { en } from './en';
 import { ru } from './ru';
+import { getUnit } from '../units';
 
 export type TranslationKey = keyof typeof ru;
+export type Language = 'ru' | 'en';
+
+const STORAGE_KEY = 'trainy.language';
+
+function initialLanguage(): Language {
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  if (saved === 'ru' || saved === 'en') return saved;
+  // First start: the language of Telegram; Russian when it is not known.
+  const code = window.Telegram?.WebApp.initDataUnsafe?.user?.language_code;
+  if (!code) return 'ru';
+  return /^(ru|uk|be|kk)/.test(code) ? 'ru' : 'en';
+}
+
+let language: Language = initialLanguage();
+
+export const getLanguage = (): Language => language;
+
+/** Texts are read when a screen is drawn, so the app starts over with the new language. */
+export function setLanguage(next: Language): void {
+  window.localStorage.setItem(STORAGE_KEY, next);
+  language = next;
+  window.location.reload();
+}
+
+/** «кг» or «lb», in the language of the app. */
+export function unitLabel(): string {
+  if (getUnit() === 'kg') return language === 'en' ? 'kg' : 'кг';
+  return 'lb';
+}
 
 export function t(key: TranslationKey, params: Record<string, string> = {}): string {
-  return ru[key].replace(/\{(\w+)\}/g, (match, name: string) => params[name] ?? match);
+  const text = (language === 'en' ? en[key] : undefined) ?? ru[key];
+  const all: Record<string, string> = { unit: unitLabel(), ...params };
+  return text.replace(/\{(\w+)\}/g, (match, name: string) => all[name] ?? match);
 }
 
 type Prefix =
