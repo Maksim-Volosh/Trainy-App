@@ -3,8 +3,20 @@ import { t } from '../i18n';
 export type LegalDoc = 'privacy' | 'terms';
 
 const SECTIONS = {
-  privacy: ['collect', 'use', 'health', 'share', 'keep', 'rights', 'changes'],
-  terms: ['what', 'health', 'rules', 'work', 'data', 'contact'],
+  privacy: [
+    'who',
+    'collect',
+    'basis',
+    'health',
+    'share',
+    'keep',
+    'rights',
+    'auto',
+    'age',
+    'safe',
+    'changes',
+  ],
+  terms: ['what', 'who', 'health', 'age', 'rules', 'work', 'data', 'changes', 'law', 'contact'],
 } as const;
 
 /** The privacy policy and the terms: plain headings and paragraphs. */

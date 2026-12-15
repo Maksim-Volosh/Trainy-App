@@ -81,7 +81,7 @@ test('the welcome screen opens the terms and the policy', () => {
 
 test('the consent screen opens only after every item is ticked, then sends them with the version', async () => {
   const onDone = vi.fn();
-  render(<Consent version="2026-12-17" onDone={onDone} />);
+  render(<Consent version="2026-12-16" onDone={onDone} />);
   const go = screen.getByRole('button', { name: 'Продолжить' }) as HTMLButtonElement;
   const boxes = screen.getAllByRole('checkbox') as HTMLInputElement[];
 
@@ -100,7 +100,7 @@ test('the consent screen opens only after every item is ticked, then sends them 
     {
       method: 'POST',
       url: '/api/me/consent',
-      body: { version: '2026-12-17', terms: true, privacy: true, health: true, age: true },
+      body: { version: '2026-12-16', terms: true, privacy: true, health: true, age: true },
     },
   ]);
 });
@@ -108,7 +108,7 @@ test('the consent screen opens only after every item is ticked, then sends them 
 test('a failed consent says so and stays on the screen', async () => {
   status = 500;
   const onDone = vi.fn();
-  render(<Consent version="2026-12-17" onDone={onDone} />);
+  render(<Consent version="2026-12-16" onDone={onDone} />);
   for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box);
   fireEvent.click(screen.getByRole('button', { name: 'Продолжить' }));
 
@@ -117,7 +117,7 @@ test('a failed consent says so and stays on the screen', async () => {
 });
 
 test('the documents can be read from the consent screen and the ticks stay', () => {
-  render(<Consent version="2026-12-17" onDone={vi.fn()} />);
+  render(<Consent version="2026-12-16" onDone={vi.fn()} />);
   fireEvent.click(screen.getAllByRole('checkbox')[0]);
   fireEvent.click(screen.getAllByRole('button', { name: 'Политика конфиденциальности' })[0]);
   expect(screen.getByRole('heading', { name: 'Политика конфиденциальности' })).toBeTruthy();

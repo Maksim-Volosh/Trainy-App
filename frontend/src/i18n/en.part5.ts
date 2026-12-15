@@ -44,44 +44,69 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'consent.submit': 'Continue',
   'consent.back': 'Back',
   'consent.error': 'Could not save. Check your connection and try again.',
-  'legal.updated': 'Edition of 17 December 2026',
+  'legal.updated': 'Edition of 16 December 2026',
   'privacy.title': 'Privacy policy',
+  'privacy.who.h': 'Who is responsible for the data',
+  'privacy.who.p':
+    'The developer of the Trainy app. The operator\'s name, address and e-mail will be shown here before the app opens to everyone. Until then, write through "Report a problem" in the profile.',
   'privacy.collect.h': 'What we store',
   'privacy.collect.p':
-    'The name and number of your Telegram account. Everything you enter yourself: answers at the first start (goal, experience, workouts per week, body weight, spots to protect), workouts, sets, weights, notes, programs, your own exercises, settings. Messages you send through "Report a problem". The time you last opened the app.',
-  'privacy.use.h': 'Why',
-  'privacy.use.p':
-    'Only so that the app works: to calculate weight hints, show progress, send reminders and weekly summaries (you can turn them off in the profile) and answer your messages. Hints are calculated by an algorithm from your history. There is no advertising, the data is not sold.',
+    'Your Telegram account name and number. Everything you enter yourself: the answers at first launch (goal, experience, sessions per week, body weight, areas to protect), workouts, sets, weights, notes, pain and how you felt after exercises, body weight by date, programs, your own exercises and their pictures, settings. Messages from "Report a problem". The time you last opened the app. A record of your consents: the version of the documents, the time and the items ticked.',
+  'privacy.basis.h': 'Why and on what basis',
+  'privacy.basis.p':
+    'To make the app work: calculate suggestions, show progress, send reminders and weekly summaries (you can turn them off). This is needed to perform the terms of use (GDPR Art. 6(1)(b)). We process health data only with your explicit consent (Art. 9(2)(a)). Answering messages, keeping the service running and stopping abuse is our legitimate interest (Art. 6(1)(f)). There are no ads and your data is not sold.',
   'privacy.health.h': 'Health',
   'privacy.health.p':
-    'Answers about pain, how you feel and body weight relate to health. We use them only for your hints and do not pass them to anyone. The app does not assess your health and does not replace a doctor.',
-  'privacy.share.h': 'Who we pass it to',
+    'Pain, how you feel and body weight are health data. You enter them yourself, and only if you want to. Only the algorithm uses them, to work out your suggestions. The app does not assess your health and does not replace a doctor. You can withdraw consent at any time: delete your data in the profile and it disappears. Everything before withdrawal was processed lawfully.',
+  'privacy.share.h': 'Who receives it',
   'privacy.share.p':
-    'No one. The app works inside Telegram, so Telegram sees what it always sees: that you open the bot and the app. The "Share workout" picture is made when you tap the button and goes only where you send it.',
+    'Telegram: a separate operator that sees you open the bot and the app. The connection provider that makes the app reachable from Telegram (a tunnel service): traffic passes through it. No one else. The "Share workout" picture is made when you tap the button and goes only where you send it. Which services run and in which country will be shown before the app opens to everyone.',
   'privacy.keep.h': 'How long we keep it',
   'privacy.keep.p':
-    'While you use the app. As soon as you delete the data, everything disappears from the server at once. Database backups are kept for up to 14 days and then overwritten.',
+    'While you use the app. As soon as you delete your data, everything disappears from the server immediately. Database backups are kept for 14 days and then overwritten. Problem reports are deleted with your account.',
   'privacy.rights.h': 'Your rights',
   'privacy.rights.p':
-    'You can download all your workouts as a file and delete all your data in "Profile" at any time. If you need something else, write through "Report a problem".',
+    'You may get a copy of your data (you can download all workouts as a file in the profile), correct it, delete it, restrict processing, object to it, move it and withdraw consent. Deleting and downloading are in the profile. For the rest, write through "Report a problem". If you think we break the law, you can complain to the State Data Protection Inspectorate of Lithuania (vdai.lrv.lt) or to the authority of your own country.',
+  'privacy.auto.h': 'Algorithm decisions',
+  'privacy.auto.p':
+    'Weight and rep suggestions are calculated by an algorithm from your history. It is advice, not a decision with legal effect on you: you decide. People do not look at your data, unless you write to us through "Report a problem".',
+  'privacy.age.h': 'Age',
+  'privacy.age.p':
+    "You can use the app from age 16. If you are younger, a parent's consent is needed.",
+  'privacy.safe.h': 'Data protection',
+  'privacy.safe.p':
+    "Data is available only after Telegram's signature is verified, the connection is encrypted, and database backups are made every day. If a breach happens, we will tell you and the inspectorate within the time the law requires.",
   'privacy.changes.h': 'Changes',
   'privacy.changes.p':
-    'If the rules change, we will show it in the app. By continuing to use it after that you accept the new rules.',
+    'If the policy changes significantly, we will show it in the app and ask for your consent again. Without it the app will not open.',
   'terms.title': 'Terms of use',
-  'terms.what.h': 'What it is',
+  'terms.what.h': 'What this is',
   'terms.what.p':
     'Trainy keeps a log of your strength workouts and suggests what weight and how many reps to take next time. You make the decisions.',
-  'terms.health.h': 'This is not a doctor',
+  'terms.who.h': 'Who provides it',
+  'terms.who.p':
+    'The developer of the Trainy app. The name, address and e-mail will be shown here before the app opens to everyone; until then, write through "Report a problem".',
+  'terms.health.h': 'Not a doctor',
   'terms.health.p':
-    'The hints of the app are general and do not take everything about your health into account. They do not replace a doctor or a trainer. If something hurts, stop the exercise and see a specialist. By training with the hints you take responsibility for your actions.',
+    "The app's suggestions are general and do not take everything about your health into account. We do not treat or assess health, and the app does not replace a doctor or a coach. If something hurts, stop the exercise and see a specialist. This does not remove liability that cannot be excluded by law, including for harm to life or health caused by our fault.",
+  'terms.age.h': 'Age and consent',
+  'terms.age.p':
+    "You can use the app from age 16 (younger only with a parent's consent). When you sign in you tick separately: the terms, the policy, consent to health data and your age. When the documents change, we ask again.",
   'terms.rules.h': 'Rules',
   'terms.rules.p':
-    "Do not try to get other people's data or break the app. Do not put other people's personal data into messages. We may close access for anyone who breaks these rules.",
+    "Do not try to get other people's data or disrupt the app. Do not put other people's personal data in messages. We may close access for a breach.",
   'terms.work.h': 'How the service works',
   'terms.work.p':
-    'The app is being tested now and may change, sometimes not work or lose part of the data. We try to avoid it and make backups, but we cannot guarantee uninterrupted work. The app is free; if that changes, we will say so in advance.',
+    'The app is free and still developing: features may change and there may be failures. Data copies are made every day and kept for 14 days, but we cannot guarantee uninterrupted operation. If the app becomes paid, we will say so beforehand and will not change what you paid for without your consent.',
   'terms.data.h': 'Data',
-  'terms.data.p': 'Your workouts stay yours. How we handle them is written in the privacy policy.',
+  'terms.data.p':
+    'Your workouts remain yours. How we handle them is described in the privacy policy. You can download and delete your data in the profile.',
+  'terms.changes.h': 'Changes to the terms',
+  'terms.changes.p':
+    'If the terms change significantly, we will show it beforehand and ask for your consent again. Merely continuing to use the app does not accept new terms.',
+  'terms.law.h': 'Law and disputes',
+  'terms.law.p':
+    'The law of Lithuania applies; the mandatory consumer rights under the law of your country remain. Write to us first and we will answer within a reasonable time. You may turn to the consumer protection authority of your country or to a court.',
   'terms.contact.h': 'Contact',
   'terms.contact.p': 'Write questions and complaints through "Report a problem" in the profile.',
   'admin.row': 'For the owner',
