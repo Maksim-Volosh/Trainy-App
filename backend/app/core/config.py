@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     allowed_telegram_ids: Annotated[frozenset[int], NoDecode] = frozenset()
     init_data_ttl_seconds: int = 24 * 60 * 60
 
+    # Pictures for stories are kept this long, in this folder.
+    share_dir: str = "/tmp/trainy-shares"
+    share_ttl_seconds: int = 24 * 60 * 60
+
     exercise_image_base_url: str = (
         "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
     )

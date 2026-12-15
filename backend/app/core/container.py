@@ -1,5 +1,6 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
@@ -41,6 +42,7 @@ from app.application.use_cases.update_exercise import UpdateExercise
 from app.application.use_cases.upload_import import UploadImport
 from app.core.config import Settings
 from app.domain.interfaces.messenger import IMessenger
+from app.domain.interfaces.share_store import IShareStore
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.engine.config import EngineConfig
 from app.infrastructure.bot.messenger import TelegramMessenger
@@ -59,6 +61,7 @@ from app.infrastructure.repositories.suggestion_repository import SuggestionRepo
 from app.infrastructure.repositories.user_repository import UserRepository
 from app.infrastructure.repositories.workout_log_repository import WorkoutLogRepository
 from app.infrastructure.repositories.workout_repository import WorkoutRepository
+from app.infrastructure.share_store import FileShareStore
 
 
 class RequestContainer:
@@ -84,6 +87,9 @@ class RequestContainer:
             uow=UnitOfWork(self._session),
             allowed_telegram_ids=self._settings.allowed_telegram_ids,
         )
+
+    def share_store(self) -> IShareStore:
+        return FileShareStore(Path(self._settings.share_dir), self._settings.share_ttl_seconds)
 
     def preview_import(self) -> PreviewImport:
         return PreviewImport(ImportRepository(self._session), self._exercises())

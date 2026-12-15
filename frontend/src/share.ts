@@ -1,0 +1,189 @@
+/** A picture for a Telegram story, drawn on a canvas in the look of the app. */
+import { createShare } from './api/client';
+import { formatDate, formatNumber } from './format';
+import { t } from './i18n';
+
+const W = 1080;
+const H = 1920;
+// Telegram covers the top and the bottom of a story with its own buttons.
+const SAFE_TOP = 300;
+const SAFE_BOTTOM = 1620;
+const SIDE = 96;
+const BOT = '@app_trainy_bot';
+
+export type Card =
+  | { kind: 'record'; exercise: string; weight: number; reps: number; day: string }
+  | {
+      kind: 'workout';
+      day: string;
+      minutes: number | null;
+      exercises: number;
+      sets: number;
+      volume: number;
+      records: { name: string; result: string }[];
+    };
+
+const token = (name: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const DISPLAY = "'Sofia Sans Condensed Variable', 'Inter Variable', sans-serif";
+const TEXT = "'Inter Variable', system-ui, sans-serif";
+
+function lines(c: CanvasRenderingContext2D, text: string, width: number, max: number): string[] {
+  const out: string[] = [];
+  let line = '';
+  for (const word of text.split(' ')) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && c.measureText(next).width > width) {
+      out.push(line);
+      line = word;
+    } else line = next;
+  }
+  out.push(line);
+  if (out.length > max) {
+    out.length = max;
+    out[max - 1] = `${out[max - 1].replace(/\s*\S*$/, '')}…`;
+  }
+  return out;
+}
+
+function pill(
+  c: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  fill: string,
+  ink: string,
+) {
+  c.font = `700 40px ${TEXT}`;
+  const width = c.measureText(text).width + 64;
+  c.fillStyle = fill;
+  c.beginPath();
+  c.roundRect(x, y, width, 84, 42);
+  c.fill();
+  c.fillStyle = ink;
+  c.textBaseline = 'middle';
+  c.fillText(text, x + 32, y + 44);
+  c.textBaseline = 'alphabetic';
+}
+
+export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
+  await Promise.all([
+    document.fonts.load(`700 120px ${DISPLAY}`),
+    document.fonts.load(`600 40px ${TEXT}`),
+    document.fonts.load(`400 40px ${TEXT}`),
+  ]);
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const c = canvas.getContext('2d')!;
+  const accent = token('--accent') || '#ff8f3f';
+  const ink = token('--accent-text') || '#1a0f06';
+  const text = token('--text') || '#f6f1e8';
+  const hint = token('--hint') || '#a39b8e';
+  const line = token('--line-strong') || '#443e37';
+
+  c.fillStyle = token('--bg') || '#0d0c0b';
+  c.fillRect(0, 0, W, H);
+  const glow = c.createRadialGradient(W / 2, 760, 40, W / 2, 760, 900);
+  glow.addColorStop(0, `${accent}40`);
+  glow.addColorStop(1, `${accent}00`);
+  c.fillStyle = glow;
+  c.fillRect(0, 0, W, H);
+
+  c.fillStyle = text;
+  c.font = `800 64px ${DISPLAY}`;
+  c.letterSpacing = '14px';
+  c.fillText('TRAINY', SIDE, SAFE_TOP);
+  c.letterSpacing = '0px';
+
+  if (card.kind === 'record') {
+    pill(c, t('share.record'), SIDE, SAFE_TOP + 90, accent, ink);
+    c.fillStyle = text;
+    c.font = `800 112px ${DISPLAY}`;
+    const name = lines(c, card.exercise.toUpperCase(), W - SIDE * 2, 3);
+    name.forEach((row, i) => c.fillText(row, SIDE, SAFE_TOP + 330 + i * 120));
+    const y = SAFE_TOP + 330 + name.length * 120 + 170;
+    c.fillStyle = accent;
+    c.font = `800 330px ${DISPLAY}`;
+    c.fillText(formatNumber(card.weight), SIDE, y);
+    const figure = c.measureText(formatNumber(card.weight)).width;
+    c.fillStyle = text;
+    c.font = `700 96px ${DISPLAY}`;
+    c.fillText(t('share.kg'), SIDE + figure + 28, y);
+    c.fillStyle = hint;
+    c.font = `600 64px ${TEXT}`;
+    c.fillText(t('share.reps', { count: `${card.reps}` }), SIDE, y + 110);
+    c.font = `400 44px ${TEXT}`;
+    c.fillText(formatDate(card.day), SIDE, y + 190);
+  } else {
+    pill(c, t('share.workout'), SIDE, SAFE_TOP + 90, accent, ink);
+    c.fillStyle = text;
+    c.font = `800 112px ${DISPLAY}`;
+    c.fillText(formatDate(card.day).toUpperCase(), SIDE, SAFE_TOP + 330);
+    const stats: [string, string][] = [
+      ...(card.minutes === null
+        ? []
+        : [[`${card.minutes}`, t('done.minutes')] as [string, string]]),
+      [`${card.exercises}`, t('done.exercises')],
+      [`${card.sets}`, t('done.sets')],
+      [formatNumber(Math.round(card.volume)), t('share.volumeKg')],
+    ];
+    const col = (W - SIDE * 2) / 2;
+    stats.forEach(([figure, label], i) => {
+      const x = SIDE + (i % 2) * col;
+      const y = SAFE_TOP + 540 + Math.floor(i / 2) * 300;
+      c.fillStyle = accent;
+      let size = 190;
+      c.font = `800 ${size}px ${DISPLAY}`;
+      // A long figure shrinks to its own column instead of running into the next one.
+      while (c.measureText(figure).width > col - 32 && size > 100) {
+        size -= 10;
+        c.font = `800 ${size}px ${DISPLAY}`;
+      }
+      c.fillText(figure, x, y);
+      c.fillStyle = hint;
+      c.font = `600 44px ${TEXT}`;
+      c.fillText(label, x, y + 64);
+    });
+    c.strokeStyle = line;
+    c.lineWidth = 2;
+    const top = SAFE_TOP + 540 + Math.ceil(stats.length / 2) * 300 - 60;
+    if (card.records.length > 0 && top + 130 < SAFE_BOTTOM) {
+      c.beginPath();
+      c.moveTo(SIDE, top);
+      c.lineTo(W - SIDE, top);
+      c.stroke();
+      card.records.slice(0, 3).forEach((record, i) => {
+        const y = top + 100 + i * 92;
+        if (y > SAFE_BOTTOM - 40) return;
+        c.fillStyle = text;
+        c.font = `600 40px ${TEXT}`;
+        const result = c.measureText(record.result).width;
+        const room = W - SIDE * 2 - result - 40;
+        let name = record.name;
+        while (name.length > 1 && c.measureText(name).width > room) name = `${name.slice(0, -2)}…`;
+        c.fillText(name, SIDE, y);
+        c.fillStyle = accent;
+        c.textAlign = 'right';
+        c.fillText(record.result, W - SIDE, y);
+        c.textAlign = 'left';
+      });
+    }
+  }
+
+  c.fillStyle = hint;
+  c.font = `600 48px ${TEXT}`;
+  c.fillText(BOT, SIDE, SAFE_BOTTOM + 60);
+  return canvas;
+}
+
+/** Opens the story editor of Telegram with the card; false when this Telegram cannot. */
+export async function shareCard(card: Card): Promise<boolean> {
+  const app = window.Telegram?.WebApp;
+  if (!app?.initData || !app.isVersionAtLeast('7.8')) return false;
+  const canvas = await drawCard(card);
+  const image = canvas.toDataURL('image/png').split(',')[1];
+  const { path } = await createShare(image);
+  app.shareToStory(`${window.location.origin}${path}`, { text: t('share.caption') });
+  return true;
+}

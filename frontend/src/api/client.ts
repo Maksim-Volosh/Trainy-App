@@ -92,6 +92,9 @@ async function request<T>(
   return result;
 }
 
+export const createShare = (image: string) =>
+  request<{ path: string }>('POST', '/shares', { image });
+
 export const getMe = () => request<User>('GET', '/me');
 
 export function searchExercises(q: string, muscle: Muscle | '', equipment: Equipment | '') {

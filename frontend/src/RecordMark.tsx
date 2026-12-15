@@ -5,6 +5,7 @@ import type { RecordInfo } from './api/client';
 import { Cup, Sheet } from './components';
 import { formatDate, formatNumber, formatWeight } from './format';
 import { t } from './i18n';
+import { ShareButton } from './ShareButton';
 
 const TITLE = { gold: 'record.gold', blue: 'record.blue', form: 'record.form' } as const;
 
@@ -75,7 +76,16 @@ function Why({ record, set }: { record: RecordInfo; set: Result }) {
 }
 
 /** A cup or a check mark that explains itself when tapped. */
-export function RecordMark({ record, set }: { record: RecordInfo; set: Result }) {
+export function RecordMark({
+  record,
+  set,
+  share,
+}: {
+  record: RecordInfo;
+  set: Result;
+  /** Where the set belongs: with it the sheet offers to share the record to a story. */
+  share?: { exercise: string; day: string };
+}) {
   const [open, setOpen] = useState(false);
   const title = t(TITLE[record.color]);
   // It may sit inside a button of a set: a tap must not open the set as well.
@@ -97,6 +107,11 @@ export function RecordMark({ record, set }: { record: RecordInfo; set: Result })
         createPortal(
           <Sheet title={title} onClose={() => setOpen(false)}>
             <Why record={record} set={set} />
+            {share && (
+              <ShareButton
+                card={{ kind: 'record', ...share, weight: set.weight, reps: set.reps }}
+              />
+            )}
           </Sheet>,
           document.body,
         )}
