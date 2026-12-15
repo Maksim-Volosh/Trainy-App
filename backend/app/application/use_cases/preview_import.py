@@ -1,6 +1,6 @@
 from collections import Counter
 
-from app.application.services.fitnotes import parse_fitnotes
+from app.application.services.import_files import parse_import_file
 from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.imports import (
     ExerciseMatch,
@@ -10,7 +10,7 @@ from app.domain.entities.imports import (
 )
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.import_repository import IImportRepository
-from app.domain.services.exercise_matching import find_exact_match
+from app.domain.services.exercise_matching import find_exact_match, find_similar_by_words
 
 
 class PreviewImport:
@@ -32,10 +32,12 @@ class PreviewImport:
             return ExerciseMatch(name, sets, exact.id, MatchConfidence.EXACT)
         if similar := await self._exercises.search(user_id, name, None, None):
             return ExerciseMatch(name, sets, similar[0].id, MatchConfidence.GUESS)
+        if guess := find_similar_by_words(name, library):
+            return ExerciseMatch(name, sets, guess.id, MatchConfidence.GUESS)
         return ExerciseMatch(name, sets, None, MatchConfidence.NONE)
 
     async def execute(self, stored: ImportEntity) -> ImportPreview:
-        parsed = parse_fitnotes(stored.content)
+        parsed = parse_import_file(stored.content)
         library = await self._exercises.search(stored.user_id, "", None, None)
         remembered = await self._imports.get_applied_mappings(stored.user_id)
         counts = Counter(line.exercise_name for line in parsed.sets)

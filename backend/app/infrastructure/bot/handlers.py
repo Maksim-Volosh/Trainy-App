@@ -13,9 +13,9 @@ COMING_SOON = "Trainy скоро откроется."
 NOT_CONFIGURED = "Адрес приложения ещё не настроен."
 FILE_RECEIVED = (
     "Файл получен: тренировок {workouts}, подходов {sets}.\n"
-    "Открой Trainy → «Импорт из FitNotes», чтобы проверить упражнения и загрузить."
+    "Открой Trainy → «Импорт из другого приложения», чтобы проверить упражнения и загрузить."
 )
-BAD_FILE = "Это не похоже на экспорт FitNotes. Нужен CSV из FitNotes."
+BAD_FILE = "Это не похоже на экспорт FitNotes, Hevy или Lifta. Нужен CSV из одного из них."
 # Matches the limit of the upload through the app.
 MAX_FILE_BYTES = 5_000_000
 

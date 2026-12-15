@@ -2,7 +2,7 @@ from collections import Counter
 from datetime import date
 from decimal import Decimal
 
-from app.application.services.fitnotes import parse_fitnotes
+from app.application.services.import_files import parse_import_file
 from app.domain.entities.exercise import (
     Equipment,
     ExerciseEntity,
@@ -117,7 +117,7 @@ class ApplyImport:
         stored = await self._imports.get(import_id, user_id)
         if stored is None:
             raise ImportNotFoundError
-        lines = parse_fitnotes(stored.content).sets
+        lines = parse_import_file(stored.content).sets
         categories = {line.exercise_name: line.category for line in lines}
         if not categories.keys() <= choices.keys():
             raise IncompleteMappingError

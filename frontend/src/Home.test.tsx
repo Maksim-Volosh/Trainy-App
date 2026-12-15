@@ -189,7 +189,7 @@ test('shows recent workouts on the card', async () => {
 test('imports the pending file with the confirmed choices', async () => {
   render(<Home user={{ first_name: 'Макс' }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Профиль' }));
-  fireEvent.click(await screen.findByText('Импорт из FitNotes'));
+  fireEvent.click(await screen.findByText('Импорт из другого приложения'));
 
   fireEvent.click(await screen.findByText('Загрузить'));
 
