@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
+<radialGradient id="bg" cx="512" cy="512" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6cc4ff" stop-opacity=".30"/><stop offset=".6" stop-color="#6cc4ff" stop-opacity=".05"/><stop offset="1" stop-color="#6cc4ff" stop-opacity="0"/></radialGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="gs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34302b"/><stop offset="1" stop-color="#171513"/></linearGradient>
+<clipPath id="ca"><polygon points="0,0 1024,0 0,1024"/></clipPath><clipPath id="cb"><polygon points="1024,0 1024,1024 0,1024"/></clipPath><g id="p"><circle cx="512" cy="512" r="372" fill="url(#pg)" stroke="#3a342e" stroke-width="6"/>
+<circle cx="512" cy="512" r="300" fill="none" stroke="#2b2723" stroke-width="14"/><circle cx="512" cy="512" r="236" fill="none" stroke="#2b2723" stroke-width="6"/>
+<circle cx="512" cy="512" r="72" fill="#0d0c0b" stroke="#3a342e" stroke-width="8"/></g></defs>
+<rect width="1024" height="1024" fill="#0d0c0b"/><rect width="1024" height="1024" fill="url(#bg)"/><g transform="rotate(-45 512 512)"><rect x="-200" y="462" width="1424" height="100" fill="#6cc4ff" filter="url(#gl)"/><rect x="-200" y="494" width="1424" height="36" fill="#6cc4ff" filter="url(#gs)"/><rect x="-200" y="504" width="1424" height="16" fill="#e8f6ff"/></g>
+<g transform="translate(-26,-26)"><g clip-path="url(#ca)"><use href="#p"/></g></g><g transform="translate(26,26)"><g clip-path="url(#cb)"><use href="#p"/></g></g></svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
+<radialGradient id="bg" cx="512" cy="420" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6cc4ff" stop-opacity=".30"/><stop offset=".6" stop-color="#6cc4ff" stop-opacity=".05"/><stop offset="1" stop-color="#6cc4ff" stop-opacity="0"/></radialGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="gs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<rect width="1024" height="1024" fill="#0d0c0b"/><rect width="1024" height="1024" fill="url(#bg)"/><rect x="150" y="318" width="724" height="44" rx="22" fill="#8d857a"/>
+<rect x="472" y="362" width="80" height="470" rx="0" fill="#f6f1e8"/><rect x="472" y="318" width="80" height="44" fill="#f6f1e8"/>
+<rect x="268" y="186" width="76" height="316" rx="24" fill="#6cc4ff"/><rect x="680" y="186" width="76" height="316" rx="24" fill="#6cc4ff"/>
+<rect x="206" y="236" width="52" height="216" rx="18" fill="#6cc4ff" fill-opacity=".55"/><rect x="766" y="236" width="52" height="216" rx="18" fill="#6cc4ff" fill-opacity=".55"/>
+<rect x="150" y="270" width="46" height="148" rx="16" fill="#6cc4ff" fill-opacity=".28"/><rect x="828" y="270" width="46" height="148" rx="16" fill="#6cc4ff" fill-opacity=".28"/></svg>
