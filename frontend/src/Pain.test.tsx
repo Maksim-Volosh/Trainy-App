@@ -166,8 +166,18 @@ test('a made program says what it left out and why', () => {
           excluded: true,
           removed: 'Приседания со штангой',
           added: 'Сгибания ног лёжа в тренажере',
+          reason: 'area',
+          muscle: null,
         },
-        { day: 'День Б', area: 'shoulder', excluded: false, removed: 'Жим стоя', added: null },
+        {
+          day: 'День Б',
+          area: 'shoulder',
+          excluded: false,
+          removed: 'Жим стоя',
+          added: null,
+          reason: 'area',
+          muscle: null,
+        },
       ]}
     />,
   );

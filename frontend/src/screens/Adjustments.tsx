@@ -7,9 +7,31 @@ export function Adjustments({ adjustments }: { adjustments: Adjustment[] }) {
   if (adjustments.length === 0) return null;
   return (
     <details className="adjustments">
-      <summary>{t('adjust.title', { count: `${adjustments.length}` })}</summary>
+      <summary>
+        {t(
+          adjustments.every((item) => item.reason === 'area') ? 'adjust.title' : 'adjust.titleAll',
+          {
+            count: `${adjustments.length}`,
+          },
+        )}
+      </summary>
       <ul>
         {adjustments.map((item) => {
+          if (item.reason === 'added' || item.reason === 'time') {
+            const text =
+              item.reason === 'added'
+                ? t('adjust.added', {
+                    muscle: t(`muscle.${item.muscle ?? 'chest'}`),
+                    added: item.added ?? '',
+                  })
+                : t('adjust.time', { removed: item.removed });
+            return (
+              <li key={`${item.day}-${item.reason}-${item.added ?? item.removed}`}>
+                <span>{text}</span>
+                <small>{item.day}</small>
+              </li>
+            );
+          }
           const reason = t(
             item.excluded
               ? item.added
@@ -18,7 +40,7 @@ export function Adjustments({ adjustments }: { adjustments: Adjustment[] }) {
               : item.added
                 ? 'adjust.spared'
                 : 'adjust.sparedNone',
-            { area: areaName(item.area).toLowerCase() },
+            { area: areaName(item.area ?? 'other').toLowerCase() },
           );
           return (
             <li key={`${item.day}-${item.removed}`}>

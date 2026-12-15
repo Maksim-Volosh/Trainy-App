@@ -83,9 +83,15 @@ class GapData(BaseModel):
     options: list[OptionData]  # the first one is recommended
 
 
+class DayOptionData(BaseModel):
+    id: int
+    name: str
+    minutes: int
+
+
 class ImprovementResponse(BaseModel):
     gaps: list[GapData]
-    days: list[DayMinutesData]
+    days: list[DayOptionData]
     budget_minutes: int | None
 
 
@@ -112,12 +118,12 @@ def map_suggestions_to_response(result: Suggestions) -> ImprovementResponse:
             )
             for g in result.gaps
         ],
-        days=[DayMinutesData(name=n, minutes=m) for n, m in result.minutes.items()],
+        days=[DayOptionData(id=d.id, name=d.name, minutes=d.minutes) for d in result.days],
         budget_minutes=result.budget_minutes,
     )
 
 
-class ChoiceData(BaseModel):
+class ImproveChoiceData(BaseModel):
     muscle: Muscle
     exercise_id: int
     day_id: int
@@ -125,7 +131,7 @@ class ChoiceData(BaseModel):
 
 
 class ImproveRequest(BaseModel):
-    choices: Annotated[list[ChoiceData], Field(max_length=14)]
+    choices: Annotated[list[ImproveChoiceData], Field(max_length=14)]
     time: TimeMode | None = None
 
 

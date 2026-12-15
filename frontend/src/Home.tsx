@@ -280,7 +280,17 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
           />
         );
       case 'improve':
-        return <ImproveProgram id={route.id} />;
+        return (
+          <ImproveProgram
+            id={route.id}
+            version={version}
+            onPick={pick}
+            onCreated={(program) => {
+              refresh();
+              push({ name: 'view', id: program.id });
+            }}
+          />
+        );
       case 'program':
         return (
           <ProgramEditor

@@ -46,9 +46,16 @@ class Choice:
 
 
 @dataclass(frozen=True)
+class DayInfo:
+    id: int
+    name: str
+    minutes: int  # now
+
+
+@dataclass(frozen=True)
 class Suggestions:
     gaps: list[Gap]
-    minutes: dict[str, int]  # of each day now
+    days: list[DayInfo]
     budget_minutes: int | None
 
 
@@ -171,18 +178,22 @@ class ImproveProgram:
             await self._limits.list_active(user_id),
             profile.days_per_week,
         )
-        minutes = {
-            day.name: self._minutes(
-                [
-                    _Row(r.plan, r.name, exercises[r.plan.exercise_id])
-                    for r in day.exercises
-                    if r.plan.exercise_id in exercises
-                ],
-                settings,
+        days = [
+            DayInfo(
+                day.id,
+                day.name,
+                self._minutes(
+                    [
+                        _Row(r.plan, r.name, exercises[r.plan.exercise_id])
+                        for r in day.exercises
+                        if r.plan.exercise_id in exercises
+                    ],
+                    settings,
+                ),
             )
             for day in program.days
-        }
-        return Suggestions(gaps, minutes, profile.minutes)
+        ]
+        return Suggestions(gaps, days, profile.minutes)
 
     async def _build(
         self,

@@ -21,6 +21,9 @@ export type Suggestion = Schemas['SuggestionData'];
 export type Program = Schemas['ProgramResponse'];
 export type ProgramAnalysis = Schemas['AnalysisResponse'];
 export type Finding = Schemas['FindingData'];
+export type Improvement = Schemas['ImprovementResponse'];
+export type ImproveRequest = Schemas['ImproveRequest'];
+export type ImprovePreview = Schemas['ImprovePreviewResponse'];
 export type Adjustment = Schemas['AdjustmentData'];
 export type ProgramRequest = Schemas['ProgramRequest'];
 export type ProgramSummary = Schemas['ProgramSummaryResponse'];
@@ -167,6 +170,15 @@ export const createFromCatalog = (id: string) =>
 export const getProgramDefaults = () => request<ProgramDefaults>('GET', '/programs/defaults');
 
 export const getProgram = (id: number) => request<Program>('GET', `/programs/${id}`);
+
+export const getImprovement = (id: number) =>
+  request<Improvement>('GET', `/programs/${id}/improvement`);
+
+export const previewImprovement = (id: number, body: ImproveRequest) =>
+  request<ImprovePreview>('POST', `/programs/${id}/improvement/preview`, body);
+
+export const applyImprovement = (id: number, body: ImproveRequest) =>
+  request<Program>('POST', `/programs/${id}/improvement`, body, 'saved');
 
 export const getProgramAnalysis = (id: number) =>
   request<ProgramAnalysis>('GET', `/programs/${id}/analysis`);

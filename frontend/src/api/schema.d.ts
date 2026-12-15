@@ -264,6 +264,41 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/programs/{program_id}/improvement': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Improvement */
+    get: operations['get_improvement_api_programs__program_id__improvement_get'];
+    put?: never;
+    /** Apply Improvement */
+    post: operations['apply_improvement_api_programs__program_id__improvement_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/programs/{program_id}/improvement/preview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Preview Improvement */
+    post: operations['preview_improvement_api_programs__program_id__improvement_preview_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/programs/{program_id}': {
     parameters: {
       query?: never;
@@ -918,13 +953,16 @@ export interface components {
     AdjustmentData: {
       /** Day */
       day: string;
-      area: components['schemas']['Area'];
+      area: components['schemas']['Area'] | null;
       /** Excluded */
       excluded: boolean;
       /** Removed */
       removed: string;
       /** Added */
       added: string | null;
+      /** Reason */
+      reason: string;
+      muscle: components['schemas']['Muscle'] | null;
     };
     /** AnalysisResponse */
     AnalysisResponse: {
@@ -1206,8 +1244,30 @@ export interface components {
       /** Slug */
       slug?: string | null;
     };
+    /** DayLengthData */
+    DayLengthData: {
+      /** Name */
+      name: string;
+      /** Before */
+      before: number;
+      /** After */
+      after: number;
+      /** Over */
+      over: boolean;
+      /** Removed */
+      removed: string[];
+    };
     /** DayMinutesData */
     DayMinutesData: {
+      /** Name */
+      name: string;
+      /** Minutes */
+      minutes: number;
+    };
+    /** DayOptionData */
+    DayOptionData: {
+      /** Id */
+      id: number;
       /** Name */
       name: string;
       /** Minutes */
@@ -1403,6 +1463,21 @@ export interface components {
      * @enum {string}
      */
     Flag: 'low_data' | 'after_break' | 'injury';
+    /** GapData */
+    GapData: {
+      muscle: components['schemas']['Muscle'];
+      kind: components['schemas']['Kind'];
+      /** Sets */
+      sets: number;
+      /** Target */
+      target: number;
+      /** Day Id */
+      day_id: number;
+      /** Sets Per Visit */
+      sets_per_visit: number;
+      /** Options */
+      options: components['schemas']['app__api__schemas__analysis__OptionData'][];
+    };
     /**
      * Goal
      * @enum {string}
@@ -1558,6 +1633,36 @@ export interface components {
       filename: string;
       /** Content */
       content: string;
+    };
+    /** ImproveChoiceData */
+    ImproveChoiceData: {
+      muscle: components['schemas']['Muscle'];
+      /** Exercise Id */
+      exercise_id: number;
+      /** Day Id */
+      day_id: number;
+      /** Sets */
+      sets: number;
+    };
+    /** ImprovePreviewResponse */
+    ImprovePreviewResponse: {
+      /** Days */
+      days: components['schemas']['DayLengthData'][];
+    };
+    /** ImproveRequest */
+    ImproveRequest: {
+      /** Choices */
+      choices: components['schemas']['ImproveChoiceData'][];
+      time?: components['schemas']['TimeMode'] | null;
+    };
+    /** ImprovementResponse */
+    ImprovementResponse: {
+      /** Gaps */
+      gaps: components['schemas']['GapData'][];
+      /** Days */
+      days: components['schemas']['DayOptionData'][];
+      /** Budget Minutes */
+      budget_minutes: number | null;
     };
     /**
      * Kind
@@ -1783,14 +1888,6 @@ export interface components {
        * @default true
        */
       rest: boolean;
-    };
-    /** OptionData */
-    OptionData: {
-      choice: components['schemas']['Choice'];
-      /** Weight */
-      weight: number;
-      /** Reps High */
-      reps_high: number | null;
     };
     /** OrderRequest */
     OrderRequest: {
@@ -2314,7 +2411,7 @@ export interface components {
       /** Flags */
       flags: components['schemas']['Flag'][];
       /** Options */
-      options: components['schemas']['OptionData'][];
+      options: components['schemas']['app__api__schemas__exercise__OptionData'][];
       main: components['schemas']['Code'];
       /** Would Be */
       would_be: number | null;
@@ -2377,6 +2474,11 @@ export interface components {
       /** Adjustments */
       adjustments: components['schemas']['AdjustmentData'][];
     };
+    /**
+     * TimeMode
+     * @enum {string}
+     */
+    TimeMode: 'trim' | 'extend';
     /** TodayDayData */
     TodayDayData: {
       /** Id */
@@ -2660,6 +2762,26 @@ export interface components {
      * @enum {string}
      */
     WorkoutSource: 'program' | 'empty' | 'import';
+    /** OptionData */
+    app__api__schemas__analysis__OptionData: {
+      /** Exercise Id */
+      exercise_id: number;
+      /** Name */
+      name: string;
+      /** Slug */
+      slug: string | null;
+      equipment: components['schemas']['Equipment'];
+      /** Is Compound */
+      is_compound: boolean;
+    };
+    /** OptionData */
+    app__api__schemas__exercise__OptionData: {
+      choice: components['schemas']['Choice'];
+      /** Weight */
+      weight: number;
+      /** Reps High */
+      reps_high: number | null;
+    };
   };
   responses: never;
   parameters: never;
@@ -3344,6 +3466,113 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AnalysisResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_improvement_api_programs__program_id__improvement_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        program_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImprovementResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  apply_improvement_api_programs__program_id__improvement_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        program_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ImproveRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  preview_improvement_api_programs__program_id__improvement_preview_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        program_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ImproveRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImprovePreviewResponse'];
         };
       };
       /** @description Validation Error */

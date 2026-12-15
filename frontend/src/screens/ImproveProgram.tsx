@@ -6,14 +6,17 @@ import {
   getProgramAnalysis,
   saveCoachSettings,
   type CoachSettings,
+  type ExerciseSummary,
   type Finding,
   type MuscleGroup,
+  type Program,
 } from '../api/client';
 import { LoadError, Skeleton } from '../components';
 import { formatNumber } from '../format';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { AccentChips } from './Accents';
+import { ImproveGaps } from './ImproveGaps';
 
 // The most important first.
 const ORDER = [
@@ -44,7 +47,17 @@ export function describe(finding: Finding): { title: string; sub: string } {
   return { title, sub: t(`improve.${kind}.sub` as TranslationKey, params) };
 }
 
-export function ImproveProgram({ id }: { id: number }) {
+export function ImproveProgram({
+  id,
+  version,
+  onPick,
+  onCreated,
+}: {
+  id: number;
+  version: number;
+  onPick: (picked: (exercise: ExerciseSummary) => void) => void;
+  onCreated: (program: Program) => void;
+}) {
   const load = useCallback(() => getProgramAnalysis(id), [id]);
   const { data, error, reload } = useLoad(load);
   const [coach, setCoach] = useState<CoachSettings | null>(null);
@@ -96,6 +109,7 @@ export function ImproveProgram({ id }: { id: number }) {
           })}
         </ul>
       )}
+      <ImproveGaps id={id} version={version} onPick={onPick} onCreated={onCreated} />
       {coach && (
         <section className="card">
           <h2>{t('accents.question')}</h2>

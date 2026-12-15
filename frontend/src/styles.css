@@ -4698,3 +4698,43 @@ details.card.movable > summary .plan-text small {
   align-items: center;
   gap: var(--s3);
 }
+
+/* The program analysis: what could be added */
+.improve-gap {
+  gap: var(--s3);
+}
+
+.improve-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.improve-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  border: 2px solid transparent;
+  text-align: left;
+}
+
+.improve-options button[aria-pressed='true'] {
+  border-color: var(--text);
+}
+
+.improve-options small {
+  flex: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.improve-day {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.improve-day select {
+  flex: 1;
+}
