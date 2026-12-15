@@ -1604,3 +1604,150 @@
 Отжимания узким хватом|T|Tensing the abs and glutes through the whole set helps hold the body in one straight line.
 Отжимания узким хватом|T|Lowering the body under control increases time under tension and protects the elbow joints from sharp impacts.
 Отжимания узким хватом|T|If you lack the strength for correct form from the floor, do the push-ups with your hands on an elevated surface.
+Отжимания на брусьях с отягощением|S|Position yourself between parallel bars or at a dip station with a weight belt.
+Отжимания на брусьях с отягощением|S|Grip the bars with your arms straight, supporting your body weight.
+Отжимания на брусьях с отягощением|S|Keep your core tight and lean slightly forward.
+Отжимания на брусьях с отягощением|S|Lower yourself by bending your elbows until you feel a stretch in your triceps.
+Отжимания на брусьях с отягощением|S|Push back up to the starting position.
+Отжимания на брусьях с отягощением|M|Lowering too deep overloads the capsule and ligaments of the shoulder joints.
+Отжимания на брусьях с отягощением|M|Flaring the elbows wide to the sides reduces the load on the triceps and creates a damaging twisting stress in the shoulder.
+Отжимания на брусьях с отягощением|M|Swaying the torso and jerking uses the momentum of the hanging weight instead of muscle effort.
+Отжимания на брусьях с отягощением|T|To emphasize the triceps, keep the torso as vertical as possible and do not let the elbows flare wide.
+Отжимания на брусьях с отягощением|T|Squeeze the hanging plate or dumbbell between your thighs or shins to stop the weight from swinging.
+Отжимания на брусьях с отягощением|T|Lower under control until your elbows form a right angle, avoiding a sudden drop to the bottom.
+Жим Свенда на наклонной скамье|S|Lie on an incline bench holding a weight plate between your palms at chest level, pressing your hands together.
+Жим Свенда на наклонной скамье|S|Keep your elbows bent.
+Жим Свенда на наклонной скамье|S|Press the plate straight up and away from your chest, fully straightening your arms.
+Жим Свенда на наклонной скамье|S|Maintain pressure between your palms through the whole movement.
+Жим Свенда на наклонной скамье|S|Return the plate to your chest under control.
+Жим Свенда на наклонной скамье|M|Easing the pressure of the palms against each other at the top immediately removes isolating tension from the chest.
+Жим Свенда на наклонной скамье|M|Using too much weight breaks the path of the movement and overloads the shoulder joints.
+Жим Свенда на наклонной скамье|M|Flaring the elbows too wide reduces the effectiveness of the squeeze and creates unwanted stress in the shoulders.
+Жим Свенда на наклонной скамье|T|Squeeze the plate with your palms at constant maximum effort through the whole path of the movement.
+Жим Свенда на наклонной скамье|T|Make a one-second pause with full chest tension at the point of maximal arm extension.
+Жим Свенда на наклонной скамье|T|Set the bench angle within 30–45 degrees to focus the load on the upper chest.
+Жим Свенда на скамье|S|Lie on a flat bench holding a weight plate between your palms at chest level, pressing your hands together.
+Жим Свенда на скамье|S|Keep your feet firmly on the floor.
+Жим Свенда на скамье|S|Press the plate straight up, fully straightening your arms.
+Жим Свенда на скамье|S|Maintain pressure between your palms through the whole movement.
+Жим Свенда на скамье|S|Lower the plate back to your chest under control.
+Жим Свенда на скамье|M|Easing the palm pressure on the plate during the lift, which loses constant tension in the chest muscles.
+Жим Свенда на скамье|M|Using too much weight, which breaks the technique of bringing the arms together and creates a risk of dropping the plate.
+Жим Свенда на скамье|M|Lifting the shoulder blades off the bench at the top, which overloads the front delt and destabilizes the shoulder joint.
+Жим Свенда на скамье|M|A pace that is too fast, which reduces the effectiveness of the isometric load on the target fibers.
+Жим Свенда на скамье|T|Squeeze the plate continuously with your palms at maximum effort through the whole range of motion.
+Жим Свенда на скамье|T|Keep the shoulder blades squeezed together and pressed into the bench for maximal chest isolation.
+Жим Свенда на скамье|T|It is better to keep a slow pace and make a one-second pause at the top to strengthen the peak contraction.
+Жим Свенда с отягощением|S|Hold a weight plate between your palms at chest level, pressing your hands together.
+Жим Свенда с отягощением|S|Keep your elbows bent and close to your body.
+Жим Свенда с отягощением|S|Press the plate straight out in front of you, fully straightening your arms.
+Жим Свенда с отягощением|S|Maintain pressure between your palms through the whole movement.
+Жим Свенда с отягощением|S|Return the plate to your chest under control.
+Жим Свенда с отягощением|M|Easing the palm pressure on the plate during the movement, which removes isometric tension from the chest muscles.
+Жим Свенда с отягощением|M|Shrugging the shoulders to the ears while straightening the arms, which overloads the traps and breaks control of the shoulder blades.
+Жим Свенда с отягощением|M|Using too heavy a weight, which leans the torso back and risks straining the lower back.
+Жим Свенда с отягощением|M|Not fully extending the arms in front of the chest, which shortens the range and reduces peak muscle contraction.
+Жим Свенда с отягощением|T|Squeeze the weight with your palms at maximum effort through the whole range of motion.
+Жим Свенда с отягощением|T|Keep the shoulder blades squeezed together and down, keeping the torso vertical without swaying.
+Жим Свенда с отягощением|T|Make a distinct one to two second pause at the point of full arm extension before bringing the plate back to your chest.
+Взятие штанги на грудь и жим|S|Stand upright with your feet shoulder-width apart. Place the barbell in front of you.
+Взятие штанги на грудь и жим|S|Squat down with a straight back and grip the bar with an overhand grip.
+Взятие штанги на грудь и жим|S|Inhale, brace your abs and stand up, keeping the bar close to your body.
+Взятие штанги на грудь и жим|S|When the bar reaches your thighs, pull it quickly up to your shoulders (the clean). Keep your wrists straight and your elbows pointing forward.
+Взятие штанги на грудь и жим|S|As you exhale, press the bar overhead, fully straightening your arms (the press).
+Взятие штанги на грудь и жим|S|Lower the bar back to your shoulders, then back to the starting position, controlling the movement.
+Взятие штанги на грудь и жим|M|Letting the bar drift away from the torso during the pull increases the load on the lower back and reduces control of the bar path.
+Взятие штанги на грудь и жим|M|Trying to drag the bar to the shoulders with the arms instead of a powerful hip extension takes explosive power out of the movement and overloads the elbow joints.
+Взятие штанги на грудь и жим|M|Excessive arching of the lower back during the overhead press takes the load off the delts and dangerously compresses the intervertebral discs.
+Взятие штанги на грудь и жим|M|Failing to lock the torso and reset the breath before the press breaks overall stability and leads to a loss of balance.
+Взятие штанги на грудь и жим|T|Drive the main impulse with a powerful push of the legs into the floor and a sharp extension of the hips.
+Взятие штанги на грудь и жим|T|When catching the bar on the chest, quickly bring the elbows forward and up, forming a stable rack from the front delts and collarbones.
+Взятие штанги на грудь и жим|T|Before the press, brace the abs hard and squeeze the glutes to create a rigid vertical axis for the bar.
+Гуд морнинг сидя со штангой|S|Sit on a bench with a barbell on your upper back.
+Гуд морнинг сидя со штангой|S|Keep your feet on the floor shoulder-width apart.
+Гуд морнинг сидя со штангой|S|Keep your back straight and your torso tight.
+Гуд морнинг сидя со штангой|S|Hinge forward at the hips, lowering your torso toward parallel with the floor.
+Гуд морнинг сидя со штангой|S|Feel the stretch in the back of your thighs.
+Гуд морнинг сидя со штангой|S|Return to the upright position, squeezing your glutes and hamstrings.
+Гуд морнинг сидя со штангой|M|Rounding the lower or upper back, which puts a critical load on the intervertebral discs.
+Гуд морнинг сидя со штангой|M|Lifting the feet or the hips off the bench during the bend, which takes away the body's stable support.
+Гуд морнинг сидя со штангой|M|Using too much weight, which leads to an out-of-control drop at the bottom instead of smooth control.
+Гуд морнинг сидя со штангой|T|Adjust the bench so the thighs are parallel to the floor and the whole foot presses into the surface.
+Гуд морнинг сидя со штангой|T|Press the bar firmly into the traps and squeeze the shoulder blades together to build a rigid muscle frame.
+Гуд морнинг сидя со штангой|T|Do the bend purely by hinging at the hips, going only as far as the back stays perfectly straight.
+Наклоны сидя со штангой (гуд морнинг)|S|Sit on a bench with your feet flat on the floor.
+Наклоны сидя со штангой (гуд морнинг)|S|Place the barbell on your upper back and shoulders.
+Наклоны сидя со штангой (гуд морнинг)|S|Keep your back straight and your abs tight.
+Наклоны сидя со штангой (гуд морнинг)|S|Hinge forward at the hips, lowering your torso to parallel with the floor.
+Наклоны сидя со штангой (гуд морнинг)|S|Keep your head neutral and your chest lifted.
+Наклоны сидя со штангой (гуд морнинг)|S|Return to the upright position, tensing your lower back and glutes.
+Наклоны сидя со штангой (гуд морнинг)|M|Rounding the lumbar spine increases shear load on the intervertebral discs and injures the back.
+Наклоны сидя со штангой (гуд морнинг)|M|Too heavy a bar leads to a loss of control over the path and jerky momentum.
+Наклоны сидя со штангой (гуд морнинг)|M|Lifting the feet or hips off the bench breaks torso stability and reduces the isolating effect of the exercise.
+Наклоны сидя со штангой (гуд морнинг)|T|Press the feet hard into the floor, keeping the knee angle at about 90 degrees for maximum stability.
+Наклоны сидя со штангой (гуд морнинг)|T|Do the movement slowly and under control, pausing for one second at the bottom of the bend.
+Наклоны сидя со штангой (гуд морнинг)|T|Place the bar on the traps below the base of the neck, holding it firmly against your back with your hands.
+Румынская становая тяга сумо со штангой|S|Stand with your feet wider than shoulder width and your toes turned slightly out.
+Румынская становая тяга сумо со штангой|S|Hold the barbell with an overhand grip, hands inside your legs.
+Румынская становая тяга сумо со штангой|S|Keep your chest up, shoulders pulled back and knees slightly bent.
+Румынская становая тяга сумо со штангой|S|Hinge at the hips and lower the bar, pushing your hips back.
+Румынская становая тяга сумо со штангой|S|Feel the stretch in the back of your thighs, then drive your hips forward to return to standing.
+Румынская становая тяга сумо со штангой|M|Rounding the lumbar spine during the hinge overloads the ligaments and raises the risk of a back injury.
+Румынская становая тяга сумо со штангой|M|Bending the knees too much turns the movement into a squat and takes the target tension off the glutes and hamstrings.
+Румынская становая тяга сумо со штангой|M|Letting the knees cave inward while lowering the bar reduces hip joint stability and overloads the knee ligaments.
+Румынская становая тяга сумо со штангой|M|Letting the bar drift away from the shins and thighs increases the lever on the lower back.
+Румынская становая тяга сумо со штангой|T|Guide the bar as close to the legs as possible through the whole path of the movement.
+Румынская становая тяга сумо со штангой|T|Throughout the rep the knees should point strictly along the line of the toes.
+Румынская становая тяга сумо со штангой|T|Start the hinge by pushing the hips back, keeping the spine and neck neutral.
+Тяга одной рукой в наклоне на мине|S|Set a barbell in a landmine attachment or in a corner.
+Тяга одной рукой в наклоне на мине|S|Stand beside the bar and hinge at the hips and knees, keeping your back straight.
+Тяга одной рукой в наклоне на мине|S|Take the end of the bar with one hand.
+Тяга одной рукой в наклоне на мине|S|Pull the bar toward your hip, driving your elbow back.
+Тяга одной рукой в наклоне на мине|S|Squeeze your back muscles at the top.
+Тяга одной рукой в наклоне на мине|S|Lower under control.
+Тяга одной рукой в наклоне на мине|S|Do all the reps on one side, then switch.
+Тяга одной рукой в наклоне на мине|M|Strongly rotating the torso at the top reduces the load on the lats and creates a dangerous twist in the spine.
+Тяга одной рукой в наклоне на мине|M|Pulling the weight toward the chest instead of the elbow toward the hip overloads the biceps and the shoulder joint.
+Тяга одной рукой в наклоне на мине|M|Rounding the lumbar spine during the hinge puts a damaging load on the intervertebral discs.
+Тяга одной рукой в наклоне на мине|T|Before starting, plant the feet firmly into the floor and lock a neutral back with core tension.
+Тяга одной рукой в наклоне на мине|T|For maximal contraction of the target muscles, think about driving the elbow back rather than bending the arm at the elbow.
+Тяга одной рукой в наклоне на мине|T|Smaller diameter plates let you use more of the useful range and keep the plate from hitting your body.
+Тяга штанги в наклоне на скамье|S|Lie face down on an incline bench set at 30-45 degrees.
+Тяга штанги в наклоне на скамье|S|Hold the barbell with an overhand grip, arms hanging straight down.
+Тяга штанги в наклоне на скамье|S|Pull the bar toward the bottom of the bench, squeezing your shoulder blades together.
+Тяга штанги в наклоне на скамье|S|Keep your elbows close to your body.
+Тяга штанги в наклоне на скамье|S|Hold at the top, then lower the bar under control.
+Тяга штанги в наклоне на скамье|M|Lifting the chest off the bench back during the pull brings in momentum and takes the target load off the back.
+Тяга штанги в наклоне на скамье|M|Shrugging the shoulders to the ears overloads the upper traps and switches off the lats.
+Тяга штанги в наклоне на скамье|M|Dropping the bar sharply at the bottom creates a damaging strain in the ligaments of the shoulder and elbow joints.
+Тяга штанги в наклоне на скамье|M|Flaring the elbows straight out to the sides moves the emphasis from the back muscles to the rear delts and overloads the rotator cuff.
+Тяга штанги в наклоне на скамье|T|Start the movement by squeezing the shoulder blades together, then drive the elbows back and up along the torso.
+Тяга штанги в наклоне на скамье|T|For optimal range and to keep the bar from touching the floor, use smaller diameter plates or put blocks under the bench legs.
+Тяга штанги в наклоне на скамье|T|At the top of the path make a one-second pause with an emphasis on peak back contraction.
+Тяга штанги в наклоне обратным хватом|S|Stand with your feet shoulder-width apart, holding the barbell with a reverse (supinated) grip.
+Тяга штанги в наклоне обратным хватом|S|Hinge forward at the hips and slightly bend your knees, keeping your back straight and your torso at about 45 degrees.
+Тяга штанги в наклоне обратным хватом|S|Let the bar hang from your extended arms.
+Тяга штанги в наклоне обратным хватом|S|Pull the bar to your lower abdomen, keeping your elbows close to your body.
+Тяга штанги в наклоне обратным хватом|S|Squeeze your back muscles at the top.
+Тяга штанги в наклоне обратным хватом|S|Lower under control.
+Тяга штанги в наклоне обратным хватом|M|Rounding the lower back under the weight of the bar, which puts a dangerous load on the intervertebral discs.
+Тяга штанги в наклоне обратным хватом|M|Flaring the elbows out to the sides instead of moving them along the torso, which loses the focus on the lats.
+Тяга штанги в наклоне обратным хватом|M|Using momentum and swaying the torso, which reduces muscle tension and raises the risk of a lower-back injury.
+Тяга штанги в наклоне обратным хватом|M|Pulling the bar to the chest rather than the abdomen, which overloads the traps and causes excess bending of the wrists.
+Тяга штанги в наклоне обратным хватом|T|Guide the bar strictly to the lower abdomen, pressing the elbows as close to your sides as possible.
+Тяга штанги в наклоне обратным хватом|T|Keep the neck and spine neutral, looking at the floor a couple of meters in front of you.
+Тяга штанги в наклоне обратным хватом|T|Make a distinct pause at the top for maximal back contraction before smoothly lowering the bar.
+Тяга штанги к подбородку широким хватом|S|Stand with your feet shoulder-width apart and grip the barbell with a wide grip (palms facing you).
+Тяга штанги к подбородку широким хватом|S|Hold the bar in front of you at thigh level with your arms fully straight.
+Тяга штанги к подбородку широким хватом|S|Brace your core and keep your chest lifted through the whole exercise.
+Тяга штанги к подбородку широким хватом|S|Pull the bar straight up toward your chin, leading with your elbows.
+Тяга штанги к подбородку широким хватом|S|Keep the bar as close to your body as possible, making sure your elbows are higher than your wrists at the top.
+Тяга штанги к подбородку широким хватом|S|Hold for a second at the top, then slowly lower the bar back to the starting position with your arms fully straight.
+Тяга штанги к подбородку широким хватом|S|Repeat for the desired number of reps.
+Тяга штанги к подбородку широким хватом|M|A grip that is too narrow moves the load from the side delts to the traps and increases internal rotation in the shoulder joints.
+Тяга штанги к подбородку широким хватом|M|Lifting the elbows above shoulder level creates dangerous compression and can provoke subacromial impingement.
+Тяга штанги к подбородку широким хватом|M|Swaying the torso and jerking with the hips reduces the load on the target muscles and raises the risk of a lower-back injury.
+Тяга штанги к подбородку широким хватом|M|Letting the bar drift far from the body shifts the center of gravity and overloads the rotator cuff.
+Тяга штанги к подбородку широким хватом|T|Choose the grip width so the elbow angle at the top of the movement is about 90 degrees.
+Тяга штанги к подбородку широким хватом|T|Do the pull strictly with the elbows up and out, keeping the hands relaxed and slightly below the forearms.
+Тяга штанги к подбородку широким хватом|T|Guide the bar close to the torso, stopping the lift at mid-chest level.
