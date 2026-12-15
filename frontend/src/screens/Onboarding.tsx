@@ -15,6 +15,7 @@ import {
   type TemplatePreview,
 } from '../api/client';
 import { Chips, LoadError, Skeleton } from '../components';
+import { useBackButton } from '../useBackButton';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { Catalog } from './Catalog';
@@ -56,6 +57,26 @@ function helps(answers: ProfileData, coach: CoachSettings | null): boolean {
   return coach?.first_weight_help ?? byExperience;
 }
 
+// Where the user stopped: closing the app in the middle of the first minutes brings them back here.
+const SAVED_KEY = 'trainy.onboarding';
+
+interface Saved {
+  intro: 'welcome' | 'tour' | null;
+  step: number;
+  answers: Partial<ProfileData>;
+  cautions: Area[] | null;
+  bar: number;
+  sub: { noApps: boolean; fromHistory: boolean };
+}
+
+function readSaved(): Saved | null {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KEY) ?? 'null') as Saved | null;
+  } catch {
+    return null;
+  }
+}
+
 interface Props {
   profile: Profile;
   onDone: (createProgram: boolean) => void;
@@ -63,8 +84,9 @@ interface Props {
 
 export function Onboarding({ profile, onDone }: Props) {
   // The first minute: who we are, then the scenes; after them the questions begin.
-  const [intro, setIntro] = useState<'welcome' | 'tour' | null>('welcome');
-  const [step, setStep] = useState(1);
+  const [saved] = useState(readSaved);
+  const [intro, setIntro] = useState<'welcome' | 'tour' | null>(saved ? saved.intro : 'welcome');
+  const [step, setStep] = useState(saved?.step ?? 1);
   // The questions start clean, whatever was answered before a reset.
   const [answers, setAnswers] = useState<ProfileData>({
     ...profile,
@@ -72,9 +94,11 @@ export function Onboarding({ profile, onDone }: Props) {
     goal: null,
     days_per_week: null,
     minutes: null,
+    ...saved?.answers,
   });
-  const [cautions, setCautions] = useState<Area[] | null>(null);
-  const [bar, setBar] = useState(20);
+  const [cautions, setCautions] = useState<Area[] | null>(saved?.cautions ?? null);
+  const [bar, setBar] = useState(saved?.bar ?? 20);
+  const [sub, setSub] = useState(saved?.sub ?? { noApps: false, fromHistory: false });
   // The step stays built under the card, so the open program and the scroll are still there.
   const [cardId, setCardId] = useState<number | null>(null);
   const [coach, setCoach] = useState<CoachSettings | null>(null);
@@ -83,16 +107,27 @@ export function Onboarding({ profile, onDone }: Props) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const button = window.Telegram?.WebApp.BackButton;
-    if (!button || cardId === null) return;
-    const close = () => setCardId(null);
-    button.onClick(close);
-    button.show();
-    return () => {
-      button.offClick(close);
-      button.hide();
-    };
-  }, [cardId]);
+    localStorage.setItem(
+      SAVED_KEY,
+      JSON.stringify({ intro, step, answers, cautions, bar, sub } satisfies Saved),
+    );
+  }, [intro, step, answers, cautions, bar, sub]);
+
+  // Telegram's back button goes one stage back: the card, a program step, a question, the scenes.
+  // On the program step the step itself decides (it has stages of its own).
+  const back =
+    cardId !== null
+      ? () => setCardId(null)
+      : intro === 'welcome'
+        ? null
+        : intro === 'tour'
+          ? () => setIntro('welcome')
+          : step === 1
+            ? () => setIntro('tour')
+            : step < PROGRAM
+              ? () => setStep(step - 1)
+              : null;
+  useBackButton(back);
 
   useEffect(() => {
     getCoachSettings().then(setCoach, () => setCoach(null));
@@ -105,6 +140,7 @@ export function Onboarding({ profile, onDone }: Props) {
       // Everything here is new to this user: no card about what has changed.
       const current = await getCoachSettings();
       await saveCoachSettings({ ...current, seen_whats_new: true });
+      localStorage.removeItem(SAVED_KEY);
       onDone(open);
     } catch {
       setFailed(true);
@@ -202,6 +238,9 @@ export function Onboarding({ profile, onDone }: Props) {
       {step === PROGRAM && (
         <ProgramStep
           bar={bar}
+          sub={sub}
+          onSub={setSub}
+          cardOpen={cardId !== null}
           onCard={setCardId}
           answers={answers}
           cautions={cautions}
@@ -263,6 +302,10 @@ function ProgramStep(props: {
   answers: ProfileData;
   cautions: Area[] | null;
   bar: number;
+  /** Which question of the step was reached: kept for the user who closes the app. */
+  sub: { noApps: boolean; fromHistory: boolean };
+  onSub: (sub: { noApps: boolean; fromHistory: boolean }) => void;
+  cardOpen: boolean;
   /** An exercise of a program was tapped: its card opens over the step. */
   onCard: (id: number) => void;
   onTaken: (firstDay: string) => void;
@@ -277,8 +320,9 @@ function ProgramStep(props: {
   const [importing, setImporting] = useState(false);
   const [imported, setImported] = useState(false);
   // Someone who trained before is asked about other apps once; the history changes the offer.
-  const [noApps, setNoApps] = useState(false);
-  const [fromHistory, setFromHistory] = useState(false);
+  const { noApps, fromHistory } = props.sub;
+  const setNoApps = (value: boolean) => props.onSub({ ...props.sub, noApps: value });
+  const setFromHistory = (value: boolean) => props.onSub({ ...props.sub, fromHistory: value });
   const [status, setStatus] = useState<'idle' | 'taking' | 'failed'>('idle');
 
   // The program is built on the server from the saved answers.
@@ -292,6 +336,20 @@ function ProgramStep(props: {
       return { existing: null, preview: await getTemplatePreview() };
     }, [answers, cautions, bar]),
   );
+
+  const goBack = props.cardOpen
+    ? null
+    : importing
+      ? () => {
+          setImporting(false);
+          setImported(false);
+        }
+      : fromHistory
+        ? () => setFromHistory(false)
+        : noApps
+          ? () => setNoApps(false)
+          : props.onBack;
+  useBackButton(goBack);
 
   if (importing) {
     // After the file is taken in, the trainer reads it aloud; the program is then built again.
