@@ -39,6 +39,7 @@ def map_model_to_set(model: SetModel) -> LoggedSetEntity:
             reps_in_reserve=model.reps_in_reserve,
             note=model.note,
             distance_km=model.distance_km,
+            timed=model.timed,
         ),
         done_at=model.done_at,
         client_key=model.client_key,
@@ -362,6 +363,7 @@ class WorkoutLogRepository(IWorkoutLogRepository):
                 reps_in_reserve=values.reps_in_reserve,
                 note=values.note,
                 distance_km=values.distance_km,
+                timed=values.timed,
                 client_key=client_key,
                 done_at=done_at,
             )
@@ -379,6 +381,7 @@ class WorkoutLogRepository(IWorkoutLogRepository):
                 reps_in_reserve=values.reps_in_reserve,
                 note=values.note,
                 distance_km=values.distance_km,
+                timed=values.timed,
             )
         )
 

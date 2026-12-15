@@ -109,6 +109,7 @@ class SetModel(Base):
     reps_in_reserve: Mapped[int | None]
     note: Mapped[str | None] = mapped_column(Text)
     distance_km: Mapped[Decimal | None] = mapped_column(Numeric(6, 2))
+    timed: Mapped[bool] = mapped_column(server_default="false")
     done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     import_key: Mapped[str | None] = mapped_column(Text, unique=True)
     # Chosen by the app, so a repeated request does not add the set twice.

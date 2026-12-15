@@ -63,6 +63,7 @@ class SetData(BaseModel):
     reps_in_reserve: int | None
     note: str | None
     distance_km: float | None = None
+    timed: bool = False
     record: RecordData | None = None
 
 
@@ -262,6 +263,7 @@ def map_history_to_data(entry: HistoryEntry) -> HistoryData:
                 reps_in_reserve=s.reps_in_reserve,
                 note=s.note,
                 distance_km=None if s.distance_km is None else float(s.distance_km),
+                timed=s.timed,
             )
             for s in entry.sets
         ],

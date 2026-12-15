@@ -68,11 +68,14 @@ class WeightType(StrEnum):
 class RecordType(StrEnum):
     """How a set of the exercise is written down.
 
-    For TIME and CARDIO the `reps` of a set hold seconds; the engine gives no advice on them.
+    For TIME and CARDIO the `reps` of a set hold seconds, and so they do for a set of a FLEX
+    exercise marked `timed`. The engine gives no advice on any of them but WEIGHTED.
     """
 
     WEIGHTED = "weighted"  # weight and repetitions
     TIME = "time"  # a plank, a hang: seconds
+    REPS = "reps"  # repetitions only: no weight at all
+    FLEX = "flex"  # a set is by repetitions or by seconds, as the person chooses
     CARDIO = "cardio"  # a run, a bike: seconds and, when known, the distance
 
 

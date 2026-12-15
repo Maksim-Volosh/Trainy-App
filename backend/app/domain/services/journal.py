@@ -54,7 +54,7 @@ def map_performance_to_history(performance: Performance) -> HistoryEntry:
         performance.workout_id,
         performance.day,
         tuple(
-            SetEntity(v.type, v.weight, v.reps, v.reps_in_reserve, v.note, v.distance_km)
+            SetEntity(v.type, v.weight, v.reps, v.reps_in_reserve, v.note, v.distance_km, v.timed)
             for v in (s.values for s in performance.sets)
         ),
         performance.imported,

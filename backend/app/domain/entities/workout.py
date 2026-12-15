@@ -38,6 +38,7 @@ class SetEntity:
     reps_in_reserve: int | None
     note: str | None
     distance_km: Decimal | None = None
+    timed: bool = False  # the reps of the set are seconds (an exercise done by reps or by time)
 
 
 @dataclass(frozen=True)
@@ -94,6 +95,7 @@ class SetValues:
     reps_in_reserve: int | None
     note: str | None
     distance_km: Decimal | None = None
+    timed: bool = False  # the reps of the set are seconds (an exercise done by reps or by time)
 
 
 @dataclass(frozen=True)

@@ -57,3 +57,36 @@ async def test_a_cardio_workout_is_written_down_and_nothing_is_advised(
         await client.get("/api/today", params={"today": today}, headers=auth)
     ).status_code == 200
     assert (await client.get("/api/history", headers=auth)).status_code == 200
+
+
+async def test_reps_only_and_reps_or_time_exercises_keep_what_a_set_was(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    today = date.today().isoformat()
+    workout = (await client.post("/api/workouts", json={"today": today}, headers=auth)).json()
+
+    for index, kind in enumerate(["reps", "flex"]):
+        body = {**RUN, "name": f"Мой пресс {kind}", "record_type": kind, "weight_type": "added"}
+        created = await client.post("/api/exercises", json=body, headers=auth)
+        assert created.status_code == 201
+        added = await client.post(
+            f"/api/workouts/{workout['id']}/exercises",
+            json={"exercise_id": created.json()["id"]},
+            headers=auth,
+        )
+        item = added.json()["exercises"][index]
+        assert item["record_type"] == kind
+        assert item["suggestion"] is None and item["planned"] == []
+
+        url = f"/api/workouts/{workout['id']}/exercises/{item['id']}/sets"
+        by_reps = await client.post(url, json=new_set(0, 15), headers=auth)
+        by_time = await client.post(url, json=new_set(0, 45, timed=True), headers=auth)
+        assert by_reps.status_code == 200 and by_time.status_code == 200
+        sets = by_time.json()["exercises"][index]["sets"]
+        assert [(s["reps"], s["timed"]) for s in sets] == [(15, False), (45, True)]
+
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+    for path in ("/api/history", "/api/today", "/api/progress"):
+        response = await client.get(path, params={"today": today}, headers=auth)
+        assert response.status_code == 200

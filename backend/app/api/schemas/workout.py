@@ -47,6 +47,7 @@ class SetValuesData(BaseModel):
     reps_in_reserve: Annotated[int, Field(ge=0, le=10)] | None = None
     note: Comment | None = None
     distance_km: Annotated[float, Field(ge=0, le=1000)] | None = None
+    timed: bool = False
 
 
 class NewSetRequest(SetValuesData):
@@ -104,6 +105,7 @@ class LoggedSetData(BaseModel):
     reps_in_reserve: int | None
     note: str | None
     distance_km: float | None
+    timed: bool = False
     record: RecordData | None
 
 
@@ -209,6 +211,7 @@ def map_data_to_values(data: SetValuesData) -> SetValues:
         reps=data.reps,
         reps_in_reserve=data.reps_in_reserve,
         note=data.note or None,
+        timed=data.timed,
         distance_km=(
             None
             if data.distance_km is None
@@ -232,6 +235,7 @@ def _map_set(item: LoggedSetEntity, record: Record | None) -> LoggedSetData:
         reps_in_reserve=values.reps_in_reserve,
         note=values.note,
         distance_km=None if values.distance_km is None else float(values.distance_km),
+        timed=values.timed,
         record=map_record(record),
     )
 
