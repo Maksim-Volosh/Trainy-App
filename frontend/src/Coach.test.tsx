@@ -57,3 +57,27 @@ test('does not run the page to a target that is far away', () => {
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(window.scrollTo).not.toHaveBeenCalled();
 });
+
+test('a far hint is waited for in its turn: the later hints do not jump the queue', () => {
+  render(
+    <>
+      <button data-coach="add-exercise" data-top="9000" />
+      <button data-coach="save-program" data-top="300" />
+      <Coach seen={['program-name', 'add-day']} onSeen={vi.fn()} />
+    </>,
+  );
+  look();
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+test('a floating button is explained where it stands, without moving the page', () => {
+  render(
+    <>
+      <button data-coach="save-program" data-top="700" style={{ position: 'sticky' }} />
+      <Coach seen={[]} onSeen={vi.fn()} />
+    </>,
+  );
+  look();
+  expect(screen.getByRole('dialog').style.position).toBe('fixed');
+  expect(window.scrollTo).not.toHaveBeenCalled();
+});

@@ -55,6 +55,9 @@ interface Found {
   hint: Hint;
   element: Element;
   box: Box;
+  /** The target sticks to the screen (a floating button): its box is in screen coordinates and
+   * the page is never scrolled for it. */
+  pinned: boolean;
 }
 
 /** The first unseen hint whose element is on screen. */
@@ -68,21 +71,26 @@ function find(seen: readonly string[]): Found | null {
   }
   for (const hint of HINTS) {
     if (seen.includes(hint)) continue;
+    let far = false;
     for (const element of root.querySelectorAll(`[data-coach="${hint}"]`)) {
       // Screens lower in the stack stay mounted but hidden: they have no boxes.
-      if (element.getClientRects().length) {
-        const { top, left, width, height } = element.getBoundingClientRect();
-        // A target more than a screen away is not scrolled to by itself (a long program would
-        // run the page down for seconds): the hint comes when the user gets near it.
-        const far = top > window.innerHeight * 1.2 || top + height < -window.innerHeight;
-        if (far) continue;
-        return {
-          hint,
-          element,
-          box: { top: top + window.scrollY, left: left + window.scrollX, width, height },
-        };
+      if (!element.getClientRects().length) continue;
+      const { top, left, width, height } = element.getBoundingClientRect();
+      const position = getComputedStyle(element).position;
+      const pinned = position === 'fixed' || position === 'sticky';
+      // A target more than a screen away is not scrolled to by itself (a long program would
+      // run the page down for seconds): the hint waits, in its turn, until the user gets near.
+      if (!pinned && (top > window.innerHeight * 1.2 || top + height < -window.innerHeight)) {
+        far = true;
+        continue;
       }
+      const offset = pinned
+        ? { top, left }
+        : { top: top + window.scrollY, left: left + window.scrollX };
+      return { hint, element, pinned, box: { ...offset, width, height } };
     }
+    // The next hints do not jump the queue while this one is waiting down the page.
+    if (far) return null;
   }
   return null;
 }
@@ -98,7 +106,12 @@ function topInset(): number {
 }
 
 /** Where the card goes (page coordinates) and where the page should scroll to show both. */
-function place(box: Box, card: number): { top: number; scroll: number } {
+function place(box: Box, card: number, pinned: boolean): { top: number; scroll: number } {
+  if (pinned) {
+    // Screen coordinates, over the target, the page stands where it is.
+    const least = topInset() + EDGE;
+    return { top: Math.max(least, box.top - GAP - card), scroll: window.scrollY };
+  }
   const screen = window.innerHeight;
   const room = screen - topInset() - 2 * EDGE;
   const below = box.top + box.height + GAP;
@@ -203,7 +216,11 @@ export function Coach({ seen, onSeen }: { seen: string[]; onSeen: (hints: string
   // The card goes under its target or over it; the page scrolls once, smoothly, to show both.
   useLayoutEffect(() => {
     if (!found) return;
-    const { top: cardTop, scroll } = place(found.box, card.current?.offsetHeight ?? 0);
+    const { top: cardTop, scroll } = place(
+      found.box,
+      card.current?.offsetHeight ?? 0,
+      found.pinned,
+    );
     setTop(cardTop);
     if (Math.abs(scroll - window.scrollY) > 1) window.scrollTo({ top: scroll, behavior: 'smooth' });
   }, [found]);
@@ -217,6 +234,7 @@ export function Coach({ seen, onSeen }: { seen: string[]; onSeen: (hints: string
         key={`ring-${found.hint}`}
         className="coach-ring"
         style={{
+          position: found.pinned ? 'fixed' : undefined,
           top: box.top - 4,
           left: box.left - 4,
           width: box.width + 8,
@@ -230,7 +248,11 @@ export function Coach({ seen, onSeen }: { seen: string[]; onSeen: (hints: string
         role="dialog"
         aria-modal="true"
         aria-label={t('coach.title')}
-        style={{ top, visibility: top === undefined ? 'hidden' : undefined }}
+        style={{
+          position: found.pinned ? 'fixed' : undefined,
+          top,
+          visibility: top === undefined ? 'hidden' : undefined,
+        }}
       >
         <h2>{t(`coachTitle.${found.hint}`)}</h2>
         <p>{t(`coach.${found.hint}`)}</p>
