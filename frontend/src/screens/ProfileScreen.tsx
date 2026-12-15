@@ -22,6 +22,7 @@ import { Cell, LoadError, Skeleton } from '../components';
 import { formatNumber, parseNumber } from '../format';
 import type { IconName } from '../icons';
 import { options, t, type TranslationKey } from '../i18n';
+import { addToHome, canAddToHome } from '../telegram';
 import { useLoad } from '../useLoad';
 import { ProfileForm, type ProfileField } from './ProfileForm';
 import { areaName, CautionChips } from './Pain';
@@ -573,6 +574,10 @@ interface Props {
 export function ProfileScreen({ version, onSection, onImport, onReplayHints }: Props) {
   const { settings, profile, coach } = useData(version);
   const [exported, setExported] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [homeOffer, setHomeOffer] = useState(false);
+  useEffect(() => {
+    void canAddToHome().then(setHomeOffer);
+  }, []);
 
   // The summary comes at the user's own hour, so the bot has to know their time zone.
   const known = coach.data;
@@ -690,6 +695,19 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
             onClick={send}
           />
         </li>
+        {homeOffer && (
+          <li>
+            <Cell
+              icon="home"
+              title={t('profile.home')}
+              sub={t('profile.homeSub')}
+              onClick={() => {
+                addToHome();
+                setHomeOffer(false);
+              }}
+            />
+          </li>
+        )}
         {onReplayHints && (
           <li>
             <Cell icon="replay" title={t('profile.replay')} onClick={onReplayHints} />

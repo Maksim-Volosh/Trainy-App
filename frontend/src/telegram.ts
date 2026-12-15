@@ -47,3 +47,20 @@ export function haptic(kind: 'tap' | 'success'): void {
   if (kind === 'success') app.HapticFeedback.notificationOccurred('success');
   else app.HapticFeedback.impactOccurred('light');
 }
+
+/** Whether the app can be put on the phone's home screen from here: not yet there, and Telegram can do it. */
+export function canAddToHome(): Promise<boolean> {
+  const app = window.Telegram?.WebApp;
+  if (!(app?.initData && app.isVersionAtLeast('8.0'))) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    try {
+      app.checkHomeScreenStatus((status) => resolve(status === 'missed' || status === 'unknown'));
+    } catch {
+      resolve(false);
+    }
+  });
+}
+
+export function addToHome(): void {
+  window.Telegram?.WebApp.addToHomeScreen();
+}
