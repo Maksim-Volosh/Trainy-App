@@ -3517,3 +3517,162 @@
 Ходьба на степпере|T|Put the foot on the step fully, emphasizing pressure through the heel for maximal glute activation.
 Ходьба на степпере|T|Use the handrails only with a light touch of the fingers, purely for balance control.
 Ходьба на степпере|T|Hold the torso straight with natural spinal alignment and the abdominal muscles pulled in.
+Ходьба на эллиптическом тренажере|S|Stand on the elliptical and take hold of the handles.
+Ходьба на эллиптическом тренажере|S|Place your feet on the pedals and start at a slow pace.
+Ходьба на эллиптическом тренажере|S|Keep your core tight and your posture upright.
+Ходьба на эллиптическом тренажере|S|Move your arms and legs smoothly and in coordination.
+Ходьба на эллиптическом тренажере|S|Gradually increase the intensity as you warm up.
+Ходьба на эллиптическом тренажере|M|Lifting the heels off the pedals overloads the calves and the front of the foot.
+Ходьба на эллиптическом тренажере|M|Leaning the torso too far forward and putting your full weight on the handrails reduces the load on the target leg muscles.
+Ходьба на эллиптическом тренажере|M|Too low a resistance leads to uncontrolled spinning by momentum and loss of balance.
+Ходьба на эллиптическом тренажере|M|Letting the knees collapse inward during the movement creates an injury-prone load on the knee joints.
+Ходьба на эллиптическом тренажере|T|Spread your weight across the whole foot, keeping the heel in contact with the platform.
+Ходьба на эллиптическом тренажере|T|Actively working the moving handles brings the back and arm muscles into play and increases energy expenditure.
+Ходьба на эллиптическом тренажере|T|For an emphasis on the hamstrings and glutes, periodically switch to pedaling backward.
+Эллиптический тренажер|S|Step onto the elliptical pedals with your feet fully on the platforms and hold the handles for balance.
+Эллиптический тренажер|S|Start moving by pushing one leg forward and the other back, creating a smooth gliding motion.
+Эллиптический тренажер|S|Use the handles to involve the upper body, pushing and pulling in sync with your legs.
+Эллиптический тренажер|S|Keep an upright posture and tense your core muscles for stability.
+Эллиптический тренажер|S|If needed, change the resistance and incline level to increase the intensity of the workout.
+Эллиптический тренажер|S|Continue for the desired time or until you reach the set distance.
+Эллиптический тренажер|M|Lifting the heels off the platforms overloads the knee joints and calf muscles.
+Эллиптический тренажер|M|Leaning your full weight on the fixed handrails reduces muscle tension in the legs and lowers the overall load.
+Эллиптический тренажер|M|Excessive forward lean of the torso overloads the lumbar spine and switches off the core stabilizers.
+Эллиптический тренажер|T|Keep the foot pressed to the pedal through the whole range of motion, distributing the pressure evenly.
+Эллиптический тренажер|T|Work the moving handles actively to bring in the shoulder girdle and back muscles.
+Эллиптический тренажер|T|Varying the resistance and switching the pedaling direction lets you shift the load between the quadriceps and the back of the thigh.
+Армейский жим стоя|S|Stand with your feet shoulder-width apart and hold the barbell at chest level with a grip slightly wider than your shoulders.
+Армейский жим стоя|S|Position the bar in front of your shoulders with your palms facing forward.
+Армейский жим стоя|S|Keep your back straight and your abs tight.
+Армейский жим стоя|S|Inhale and brace your abs. As you exhale, press the bar overhead until your arms are fully extended.
+Армейский жим стоя|S|Keep your body straight and avoid leaning back excessively.
+Армейский жим стоя|S|Pause briefly at the top of the movement.
+Армейский жим стоя|S|Slowly lower the bar back to chest level under control.
+Армейский жим стоя|M|Excessive arching of the lower back overloads the spine and shifts the load from the shoulders to the upper chest.
+Армейский жим стоя|M|Driving the bar up with the legs turns a strict press into a push press, reducing the isolated load on the target muscles.
+Армейский жим стоя|M|A forward arcing bar path upsets the balance of the bar and creates an injury-prone lever on the shoulder joints.
+Армейский жим стоя|M|Flaring the elbows too far out to the sides at the bottom creates extra strain on the rotator cuff.
+Армейский жим стоя|T|Firmly squeezing the glutes and abs before each rep helps keep the spine in a neutral position.
+Армейский жим стоя|T|At the start of the movement tilt the head slightly back, and return it to neutral once the bar has passed the face.
+Армейский жим стоя|T|At the bottom, point the elbows slightly forward and keep the forearms strictly vertical under the bar.
+Жим лэндмайна|S|Set the barbell in a landmine holder or secure one end firmly in a corner.
+Жим лэндмайна|S|Stand with your feet shoulder-width apart, facing the end of the bar.
+Жим лэндмайна|S|Grip the end of the bar with both hands at chest level.
+Жим лэндмайна|S|Keep your elbows close to your body and your back straight.
+Жим лэндмайна|S|Inhale and brace your abs. As you exhale, press the bar up and slightly forward until your arms are fully extended.
+Жим лэндмайна|S|Keep the movement controlled, focusing on using your shoulders and chest.
+Жим лэндмайна|S|Pause at the top once your arms are fully extended.
+Жим лэндмайна|S|Slowly lower the bar back to chest level under control.
+Жим лэндмайна|M|Excessive arching of the lower back while pressing the weight overloads the spine and takes tension off the target shoulder muscles.
+Жим лэндмайна|M|Flaring the elbows wide to the sides creates an unnatural angle in the shoulder joint and can lead to rotator cuff injuries.
+Жим лэндмайна|M|Leaning the torso back at the top distorts the path of the bar and upsets balance.
+Жим лэндмайна|M|Dropping the bar to the chest abruptly without muscle control increases the risk of strains and reduces the effectiveness of the eccentric phase.
+Жим лэндмайна|T|Keep your core and glutes tight throughout the set to hold a stable torso position.
+Жим лэндмайна|T|At the top, let the torso lean slightly forward after the bar for the natural movement of the shoulder blade.
+Жим лэндмайна|T|Keep the elbows closer to the body while lowering the bar so the movement stays biomechanically safe.
+Жим лэндмайна одной рукой|S|Secure one end of the barbell firmly in a landmine holder or corner.
+Жим лэндмайна одной рукой|S|Stand facing the bar with your feet shoulder-width apart.
+Жим лэндмайна одной рукой|S|Grip the end of the bar with one hand, holding it at shoulder level with the elbow bent.
+Жим лэндмайна одной рукой|S|Place your other hand on your hip or extend it out for balance.
+Жим лэндмайна одной рукой|S|Inhale and brace your abs. As you exhale, press the bar up and slightly forward with one arm until it is fully extended.
+Жим лэндмайна одной рукой|S|Keep your torso stable and avoid leaning to the side.
+Жим лэндмайна одной рукой|S|Focus on using the shoulder and chest muscles on the pressing side.
+Жим лэндмайна одной рукой|S|Pause briefly at the top with your arm fully extended.
+Жим лэндмайна одной рукой|S|Slowly lower the bar back to shoulder level under control.
+Жим лэндмайна одной рукой|M|Leaning the torso back or to the side to compensate for a lack of shoulder strength overloads the lumbar spine.
+Жим лэндмайна одной рукой|M|Flaring the elbow too far out twists the shoulder joint into an unfavorable position and increases the risk of impingement.
+Жим лэндмайна одной рукой|M|Lowering the bar quickly and without control removes the eccentric load from the muscles and upsets balance.
+Жим лэндмайна одной рукой|T|Use a split stance with the leg opposite the working arm forward for maximum stability.
+Жим лэндмайна одной рукой|T|At the top, press the shoulder slightly forward and up, emphasizing the serratus anterior.
+Жим лэндмайна одной рукой|T|Keep your abs and glutes tight to prevent arching the lower back while pushing the weight.
+Жим штанги на плечи на наклонной скамье|S|Sit on an incline bench set at about 45-60 degrees, holding the barbell.
+Жим штанги на плечи на наклонной скамье|S|Hold the bar at chest level with an overhand grip, hands slightly wider than your shoulders.
+Жим штанги на плечи на наклонной скамье|S|Plant your feet on the floor for stability.
+Жим штанги на плечи на наклонной скамье|S|Inhale and brace your abs. As you exhale, press the bar up until your arms are fully extended overhead.
+Жим штанги на плечи на наклонной скамье|S|Keep your back pressed against the bench and avoid arching your lower back.
+Жим штанги на плечи на наклонной скамье|S|Focus on using your shoulder muscles to lift the bar.
+Жим штанги на плечи на наклонной скамье|S|Pause briefly at the top with your arms fully extended.
+Жим штанги на плечи на наклонной скамье|S|Slowly lower the bar back to chest level under control.
+Жим штанги на плечи на наклонной скамье|M|Excessive arching of the lower back with the hips coming off the bench shifts the load to the middle chest and raises the risk of lower back injury.
+Жим штанги на плечи на наклонной скамье|M|Flaring the elbows straight out to the sides at 90 degrees to the torso puts excess pressure on the shoulder joints and can provoke impingement.
+Жим штанги на плечи на наклонной скамье|M|Setting the bench too low (under 45 degrees) turns the movement into a regular incline chest press, reducing the target load on the delts.
+Жим штанги на плечи на наклонной скамье|T|Keep the elbows at about 60–75 degrees relative to the torso for safe shoulder biomechanics.
+Жим штанги на плечи на наклонной скамье|T|At the top of the movement, leave the elbows slightly bent to maintain continuous tension in the deltoids.
+Жим штанги на плечи на наклонной скамье|T|For safe unracking and returning of a heavy bar, use a rack with safety stops or get a spotter.
+Жим штанги сидя из-за головы|S|Sit on a bench and hold the barbell with an overhand grip, hands wider than your shoulders.
+Жим штанги сидя из-за головы|S|Position the bar behind your head at the base of your neck.
+Жим штанги сидя из-за головы|S|Keep your back straight, feet firmly on the floor and abs tight.
+Жим штанги сидя из-за головы|S|Inhale and press the bar up overhead until your arms are fully extended.
+Жим штанги сидя из-за головы|S|Keep your head and neck in a neutral position and avoid excessive arching of the back.
+Жим штанги сидя из-за головы|S|As you exhale, slowly lower the bar back to the starting position behind your head.
+Жим штанги сидя из-за головы|M|Lowering the bar too far overloads the shoulder joint capsule and rotator cuff when mobility is insufficient.
+Жим штанги сидя из-за головы|M|Pushing the head forward creates dangerous compression on the cervical spine.
+Жим штанги сидя из-за головы|M|Excessive arching of the lower back compensates for poor shoulder mobility and puts unwanted load on the spine.
+Жим штанги сидя из-за головы|M|Using momentum and jerking causes a loss of control over the bar path and sharply raises the risk of injury.
+Жим штанги сидя из-за головы|T|Lower the bar only to about ear or back-of-the-head level, without trying to bring it down to the traps at any cost.
+Жим штанги сидя из-за головы|T|Warm up the shoulder joints and chest muscles thoroughly before the exercise.
+Жим штанги сидя из-за головы|T|To stabilize the torso, press the feet firmly into the floor and keep your core tight at all times.
+Подъем штанги перед собой|S|Stand with your feet shoulder-width apart, holding the barbell in front of your thighs with an overhand grip, hands slightly narrower than your shoulders.
+Подъем штанги перед собой|S|Keep your back straight and your knees slightly bent.
+Подъем штанги перед собой|S|Inhale and brace your abs. As you exhale, raise the bar straight in front of you with straight arms to shoulder level.
+Подъем штанги перед собой|S|Make sure your wrists stay straight and your body stays stable during the lift.
+Подъем штанги перед собой|S|As you inhale, slowly lower the bar back to the starting position under control.
+Подъем штанги перед собой|M|Swinging the torso and using momentum reduce the load on the front delt and overload the lower back.
+Подъем штанги перед собой|M|Raising the bar above shoulder or eye level shifts the emphasis from the delts to the traps and raises the risk of shoulder tendon impingement.
+Подъем штанги перед собой|M|Too heavy a weight leads to bending the arms at the elbows and breaks the biomechanics of the movement.
+Подъем штанги перед собой|M|Fully relaxing the muscles and dropping the weight at the bottom deprives the shoulders of the necessary negative phase.
+Подъем штанги перед собой|T|To reduce joint load and isolate the delts better, keep the elbows slightly bent and fixed for the entire set.
+Подъем штанги перед собой|T|Grip width can be adjusted: a narrow grip puts the emphasis strictly on the front head, while a shoulder-width grip brings in the side head and the clavicular part of the chest.
+Подъем штанги перед собой|T|At the top, it helps to hold a one-second static pause before a slow, controlled lowering.
+Тяга штанги к подбородку для задних дельт|S|Stand with your feet shoulder-width apart, holding the barbell with an overhand grip, hands wider than your shoulders.
+Тяга штанги к подбородку для задних дельт|S|Hinge at the hips and knees, leaning forward until your torso is almost parallel to the floor.
+Тяга штанги к подбородку для задних дельт|S|Keep your back straight and your abs tight.
+Тяга штанги к подбородку для задних дельт|S|Inhale and pull the bar toward your lower back, keeping your elbows out and squeezing your shoulder blades together.
+Тяга штанги к подбородку для задних дельт|S|Focus on using the rear deltoids to lift the weight.
+Тяга штанги к подбородку для задних дельт|S|As you exhale, straighten your arms and return the bar to the starting position under control.
+Тяга штанги к подбородку для задних дельт|M|Pulling the elbows in close to the body shifts the load from the rear delts to the lats.
+Тяга штанги к подбородку для задних дельт|M|Lifting the torso and jerking with momentum reduce tension in the target muscles and overload the lower back.
+Тяга штанги к подбородку для задних дельт|M|Rounding the back during the bend creates a dangerous load on the spine.
+Тяга штанги к подбородку для задних дельт|M|Using too heavy a working weight shortens the range of motion and keeps you from squeezing the shoulder blades together.
+Тяга штанги к подбородку для задних дельт|T|Point the elbows out to the sides at 70–90 degrees relative to the torso to isolate the rear delts.
+Тяга штанги к подбородку для задних дельт|T|Keep the torso angle unchanged throughout the set.
+Тяга штанги к подбородку для задних дельт|T|At the top, a one-second pause is useful to emphasize peak contraction of the upper back muscles.
+Тяга штанги к подбородку узким хватом|S|Stand upright, holding the barbell with an overhand grip at shoulder width.
+Тяга штанги к подбородку узким хватом|S|Let the bar hang on straight arms in front of your thighs.
+Тяга штанги к подбородку узким хватом|S|Pull the bar straight up along your body toward your chin, leading with your elbows.
+Тяга штанги к подбородку узким хватом|S|Raise your elbows as high as possible.
+Тяга штанги к подбородку узким хватом|S|Hold at the top, then slowly lower the bar back down.
+Тяга штанги к подбородку узким хватом|M|Setting the hands too close together overloads the wrist joints and provokes impingement of the structures in the shoulder joint.
+Тяга штанги к подбородку узким хватом|M|Lifting the bar by extending the lower back and rocking the torso takes load off the target muscles and creates a dangerous shear in the spine.
+Тяга штанги к подбородку узким хватом|M|Letting the hands rise above the elbows turns off the deltoids and overloads the forearms.
+Тяга штанги к подбородку узким хватом|M|Lifting the bar too high toward the neck forces internal rotation of the shoulder under load, raising the risk of impingement syndrome.
+Тяга штанги к подбородку узким хватом|T|At the top of the movement, the elbows should always stay above the forearms and point out to the sides.
+Тяга штанги к подбородку узким хватом|T|Keep the bar as close to the body as possible along the whole path.
+Тяга штанги к подбородку узким хватом|T|Using a curved EZ-bar reduces the injury-prone pressure on the wrists.
+Жим гантелей на плечи|S|Sit on a bench with back support, holding a dumbbell in each hand at shoulder level.
+Жим гантелей на плечи|S|Your palms should face forward and your elbows should point out to the sides.
+Жим гантелей на плечи|S|Plant your feet firmly on the floor with your back flat against the bench.
+Жим гантелей на плечи|S|Inhale and brace your abs. As you exhale, press the dumbbells up until your arms are fully extended.
+Жим гантелей на плечи|S|Keep the movement controlled, with the dumbbells directly above your head at the top.
+Жим гантелей на плечи|S|Try not to lock your elbows in the fully extended position.
+Жим гантелей на плечи|S|Slowly lower the dumbbells back to shoulder level.
+Жим гантелей на плечи|M|Excessive arching of the lower back overloads the spine and shifts the working load from the shoulders to the upper chest.
+Жим гантелей на плечи|M|Flaring the elbows straight out to the sides in the plane of the body raises the risk of impingement of the rotator cuff tendons.
+Жим гантелей на плечи|M|Fully locking the elbows at the top takes tension off the muscles and stresses the ligaments.
+Жим гантелей на плечи|M|Clanking the dumbbells together overhead scatters the useful load and destabilizes the path of the weights.
+Жим гантелей на плечи|T|For safe shoulder biomechanics, bring the elbows slightly forward to about 60–75 degrees relative to the torso.
+Жим гантелей на плечи|T|Feet pressed firmly into the floor and constant static tension in the core muscles give rigid stabilization on the bench.
+Жим гантелей на плечи|T|Lower the dumbbells under control over two to three seconds, without dropping them at the bottom.
+Жим гантелей над головой стоя|S|Stand upright with your feet shoulder-width apart. Hold a dumbbell in each hand at shoulder level with your palms facing forward.
+Жим гантелей над головой стоя|S|Keep your back flat and your abs tight.
+Жим гантелей над головой стоя|S|Inhale and brace your abs. As you exhale, press the dumbbells overhead until your arms are fully extended.
+Жим гантелей над головой стоя|S|Move in a controlled manner and make sure the dumbbells end up directly above your head at the top.
+Жим гантелей над головой стоя|S|Try not to arch your back or sway, keeping a stable stance.
+Жим гантелей над головой стоя|S|Slowly lower the dumbbells back to shoulder level.
+Жим гантелей над головой стоя|M|Excessive arching of the lower back reduces the load on the target muscles and overloads the lumbar spine.
+Жим гантелей над головой стоя|M|Driving the weight up with a leg push turns a strict press into a push press, stealing load from the deltoids.
+Жим гантелей над головой стоя|M|Flaring the elbows straight to the sides creates excess pressure on the shoulder joint capsule and rotator cuff.
+Жим гантелей над головой стоя|M|An incomplete range of motion reduces the stretch and contraction of muscle fibers, lowering the effectiveness of the exercise.
+Жим гантелей над головой стоя|T|Before each rep, firmly brace your abs and glutes to hold the spine in a neutral position.
+Жим гантелей над головой стоя|T|Keep the elbows about 30 degrees forward of the torso line, in the anatomically safe scapular plane.
+Жим гантелей над головой стоя|T|Lowering the weight should be controlled and take twice as long as the lift.
