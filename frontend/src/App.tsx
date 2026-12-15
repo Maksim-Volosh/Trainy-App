@@ -13,6 +13,7 @@ import {
 } from './api/client';
 import { Home } from './Home';
 import { t } from './i18n';
+import { Consent } from './screens/Consent';
 import { Onboarding } from './screens/Onboarding';
 
 type State =
@@ -111,7 +112,11 @@ export function App() {
         </main>
       );
     case 'ready':
-      return <Start user={state.user} />;
+      return state.user.consent_required ? (
+        <Consent version={state.user.consent_version} onDone={retry} />
+      ) : (
+        <Start user={state.user} />
+      );
     case 'soon':
       return (
         <main className="screen">

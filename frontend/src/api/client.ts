@@ -111,6 +111,10 @@ export const getHistoryInsights = () => request<HistoryInsights | null>('GET', '
 
 export const getMe = () => request<User>('GET', '/me');
 
+export type Consent = Schemas['ConsentData'];
+
+export const acceptConsent = (consent: Consent) => request<void>('POST', '/me/consent', consent);
+
 export function searchExercises(q: string, muscle: Muscle | '', equipment: Equipment | '') {
   const params = new URLSearchParams();
   if (q) params.set('q', q);

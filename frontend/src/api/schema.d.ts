@@ -2815,6 +2815,23 @@ export interface components {
       first_name: string;
       /** Is Admin */
       is_admin: boolean;
+      /** Consent Required */
+      consent_required: boolean;
+      /** Consent Version */
+      consent_version: string;
+    };
+    /** ConsentData */
+    ConsentData: {
+      /** Version */
+      version: string;
+      /** Terms */
+      terms: boolean;
+      /** Privacy */
+      privacy: boolean;
+      /** Health */
+      health: boolean;
+      /** Age */
+      age: boolean;
     };
     /** ValidationError */
     ValidationError: {

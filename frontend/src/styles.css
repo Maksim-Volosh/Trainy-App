@@ -4832,3 +4832,44 @@ details.card.movable > summary .plan-text small {
   max-height: 240px;
   object-fit: cover;
 }
+
+/* The consent screen: four boxes that start empty, each with its own document link. */
+.consent-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.consent-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.consent-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.consent-list label.check {
+  align-items: flex-start;
+  gap: var(--s2);
+}
+
+.consent-list label.check input {
+  margin-top: 2px;
+}
+
+.consent-list button.link {
+  min-height: 44px;
+  margin-left: calc(26px + var(--s2));
+  font-size: 15px;
+}
+
+.consent-screen > button:last-child {
+  width: 100%;
+}
