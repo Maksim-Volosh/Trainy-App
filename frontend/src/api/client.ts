@@ -252,8 +252,11 @@ export const nameRemovedReason = (id: number, exerciseId: number, reason: Hardsh
 export const easeWorkoutExercise = (id: number, itemId: number, reason: Hardship, sets?: number) =>
   request<Workout>('PUT', `/workouts/${id}/exercises/${itemId}/hardship`, { reason, sets });
 
-export const getReplacements = (id: number, itemId: number) =>
-  request<Replacement[]>('GET', `/workouts/${id}/exercises/${itemId}/replacements`);
+export const getReplacements = (id: number, itemId: number, equipment?: string) =>
+  request<Replacement[]>(
+    'GET',
+    `/workouts/${id}/exercises/${itemId}/replacements${equipment ? `?equipment=${equipment}` : ''}`,
+  );
 
 export const setSuperset = (id: number, itemId: number, withNext: boolean) =>
   request<Workout>('PATCH', `/workouts/${id}/exercises/${itemId}`, {

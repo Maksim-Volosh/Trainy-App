@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Query, status
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.workout import (
@@ -196,10 +196,13 @@ async def ease_workout_exercise(
 async def get_replacements(
     workout_id: int,
     workout_exercise_id: int,
+    equipment: str | None = Query(None),
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
 ) -> list[ReplacementData]:
-    found = await container.change_workout().replacements(user.id, workout_id, workout_exercise_id)
+    found = await container.change_workout().replacements(
+        user.id, workout_id, workout_exercise_id, equipment
+    )
     base_url = container.exercise_image_base_url()
     return [map_to_replacement(exercise, done, base_url) for exercise, done in found]
 

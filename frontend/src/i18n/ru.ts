@@ -477,7 +477,6 @@ export const ru = {
   'pain.now': 'Было неприятно ({area}). Если больно, замени или убери.',
   'badge.pain': 'было неприятно',
   'today.replaceToday': 'Заменить сегодня',
-  'today.heavyBar': 'Даже гриф тяжёл? Заменить на гантели',
   'limit.ask': '{area}: как сейчас?',
   'limit.gone': 'Прошло',
   'limit.still': 'Ещё беспокоит',
@@ -645,6 +644,11 @@ export const ru = {
   'workout.deleteConfirm': 'Удалить эту тренировку насовсем?',
 
   'replace.title': 'Почему меняем?',
+  'dumbbells.link': 'Даже гриф тяжёл? Взять гантели',
+  'dumbbells.title': 'Гантели вместо штанги',
+  'dumbbells.text':
+    'Гантели можно взять легче грифа. Выбери упражнение на те же мышцы: вес подберём заново.',
+  'dumbbells.none': 'Гантельных вариантов не нашлось, поищи в библиотеке.',
   'replace.pick': 'Чем заменим?',
   'replace.library': 'Найти в библиотеке',
   'replace.done': 'делал',

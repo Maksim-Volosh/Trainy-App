@@ -235,9 +235,12 @@ class ChangeWorkout:
         await self._uow.commit()
 
     async def replacements(
-        self, user_id: int, workout_id: int, workout_exercise_id: int
+        self, user_id: int, workout_id: int, workout_exercise_id: int, equipment: str | None = None
     ) -> list[tuple[ExerciseEntity, bool]]:
         """Up to five alike exercises: done before first, then the same equipment.
+
+        With `equipment` only the exercises on that equipment are offered (dumbbells for a bar
+        that is too heavy).
 
         For a sore area the ones loading it less come first.
         """
@@ -252,7 +255,9 @@ class ChangeWorkout:
         candidates = [
             e
             for e in await self._exercises.search(user_id, "", None, None)
-            if e.id not in taken and muscles & {*e.primary_muscles, *e.secondary_muscles}
+            if e.id not in taken
+            and muscles & {*e.primary_muscles, *e.secondary_muscles}
+            and (equipment is None or e.equipment == equipment)
         ]
         coach = await self._preferences.get_coach(user_id)
         found = order_replacements(

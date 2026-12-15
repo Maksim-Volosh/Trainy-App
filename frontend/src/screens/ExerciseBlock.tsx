@@ -241,6 +241,51 @@ function DoneSet(props: {
   );
 }
 
+/** A bar that is too heavy: only the dumbbell lifts for the same muscles are offered. */
+function DumbbellSheet(props: {
+  workoutId: number;
+  itemId: number;
+  actions: ExerciseActions;
+  onClose: () => void;
+}) {
+  const [similar, setSimilar] = useState<Replacement[]>();
+  const { workoutId, itemId } = props;
+  useEffect(() => {
+    getReplacements(workoutId, itemId, 'dumbbell').then(setSimilar, () => setSimilar([]));
+  }, [workoutId, itemId]);
+
+  return (
+    <Sheet title={t('dumbbells.title')} onClose={props.onClose}>
+      <p>{t('dumbbells.text')}</p>
+      {similar?.length === 0 && <p className="hint">{t('dumbbells.none')}</p>}
+      {similar?.map((exercise) => (
+        <button
+          key={exercise.id}
+          type="button"
+          className="item"
+          onClick={() => {
+            props.actions.replace(exercise.id, 'preference');
+            props.onClose();
+          }}
+        >
+          <Thumb slug={exercise.slug ?? null} image={exercise.image} />
+          <span>{exercise.name}</span>
+        </button>
+      ))}
+      <button
+        type="button"
+        className="secondary"
+        onClick={() => {
+          props.actions.pickReplacement('preference');
+          props.onClose();
+        }}
+      >
+        {t('replace.library')}
+      </button>
+    </Sheet>
+  );
+}
+
 function ReplacePanel(props: {
   workoutId: number;
   itemId: number;
@@ -444,9 +489,9 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
 
 export function ExerciseBlock(props: Props) {
   const { workoutId, item, active, actions, partner } = props;
-  const [sheet, setSheet] = useState<'more' | 'replace' | 'step' | 'pain' | 'drop' | null>(
-    props.startReplacing ? 'replace' : null,
-  );
+  const [sheet, setSheet] = useState<
+    'more' | 'replace' | 'dumbbells' | 'step' | 'pain' | 'drop' | null
+  >(props.startReplacing ? 'replace' : null);
   const [why, setWhy] = useState<ReplaceReason | null>(null);
   // The most to lift after "make it easier".
   const [eased, setEased] = useState<number | null>(null);
@@ -715,6 +760,14 @@ export function ExerciseBlock(props: Props) {
       )}
       {item.note && <p className="pinned">{item.note}</p>}
       {active && advice && <SuggestionBlock suggestion={advice} history={item.recent} compact />}
+      {active &&
+        item.equipment === 'barbell' &&
+        done.length === 0 &&
+        advice?.reasons.some((r) => r.code === 'first_time_light') && (
+          <button type="button" className="link" onClick={() => setSheet('dumbbells')}>
+            {t('dumbbells.link')}
+          </button>
+        )}
       <ul className="list sets">
         {sorted.map((set, position) => (
           <DoneSet
@@ -965,6 +1018,14 @@ export function ExerciseBlock(props: Props) {
             </strong>
           </button>
         </Sheet>
+      )}
+      {sheet === 'dumbbells' && (
+        <DumbbellSheet
+          workoutId={workoutId}
+          itemId={item.id}
+          actions={actions}
+          onClose={() => setSheet(null)}
+        />
       )}
       {sheet === 'replace' && (
         <ReplacePanel

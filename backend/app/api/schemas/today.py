@@ -33,7 +33,6 @@ class DayChoiceData(BaseModel):
 class TodayExerciseData(BaseModel):
     exercise_id: int
     name: str
-    equipment: str
     suggestion: SuggestionData
     record_close: bool
     stall: Status | None
@@ -164,7 +163,6 @@ def map_today_to_response(today: Today) -> TodayResponse:
                 TodayExerciseData(
                     exercise_id=row.exercise.id,
                     name=row.exercise.name,
-                    equipment=row.exercise.equipment,
                     suggestion=map_suggestion_to_data(row.suggestion),
                     record_close=row.record_close,
                     stall=row.stall,

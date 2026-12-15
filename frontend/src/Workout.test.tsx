@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { subscribe } from './notify';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { addSet, type Workout } from './api/client';
@@ -744,4 +744,46 @@ test('"something hurts" opens the pain questions', async () => {
   fireEvent.click(screen.getByText('Пропустить упражнение'));
   fireEvent.click(await screen.findByText('Что-то болит'));
   expect(await screen.findByRole('dialog', { name: 'Что беспокоит?' })).toBeTruthy();
+});
+
+test('a heavy empty bar offers only dumbbell lifts, and replaces the exercise with the chosen one', async () => {
+  workout.exercises[0].suggestion = {
+    weight: 20,
+    previous_weight: null,
+    next_weight: null,
+    reps_low: 8,
+    reps_high: 12,
+    sets: 3,
+    scheme: 'straight',
+    lead_ins: [],
+    reasons: [{ rule: 'adjust', code: 'first_time_light', weight: 20, params: {} }],
+    flags: [],
+    options: [],
+    main: 'first_time_light',
+    would_be: null,
+    limit: null,
+  };
+  const fetchBefore = globalThis.fetch;
+  vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    if (url.includes('/replacements')) {
+      requests.push({ method: 'GET', url, body: {} });
+      return Promise.resolve(
+        new Response(
+          JSON.stringify([{ id: 9, name: 'Жим гантелей лёжа', is_done: false, image: null }]),
+        ),
+      );
+    }
+    return fetchBefore(url, init);
+  });
+  await renderScreen();
+
+  fireEvent.click(await screen.findByText('Даже гриф тяжёл? Взять гантели'));
+  fireEvent.click(await screen.findByText('Жим гантелей лёжа'));
+
+  expect(requests.some((r) => r.url.endsWith('/replacements?equipment=dumbbell'))).toBe(true);
+  await waitFor(() =>
+    expect(posted().find((r) => r.url.endsWith('/replace'))?.body).toMatchObject({
+      exercise_id: 9,
+    }),
+  );
 });

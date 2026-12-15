@@ -145,6 +145,23 @@ async def test_replacements_for_a_sore_shoulder(
     assert not {"ohp", "upright-row", "db-lateral-raise"} & set(slugs[:3])
 
 
+async def test_replacements_can_be_limited_to_dumbbells(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    day, _ = await make_program(client, auth, "жим штанги лёжа")
+    workout = (
+        await client.post("/api/workouts", json={"today": TODAY, "day_id": day}, headers=auth)
+    ).json()
+    item = workout["exercises"][0]
+    url = f"/api/workouts/{workout['id']}/exercises/{item['id']}/replacements"
+
+    offered = (await client.get(url, params={"equipment": "dumbbell"}, headers=auth)).json()
+    equipment = "SELECT equipment FROM exercises WHERE id = $1"
+    assert offered
+    assert {await database.fetchval(equipment, e["id"]) for e in offered} == {"dumbbell"}
+
+
 async def test_an_area_from_the_pause_question_holds_only_its_exercises(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:

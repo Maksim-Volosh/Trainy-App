@@ -2293,8 +2293,6 @@ export interface components {
       exercise_id: number;
       /** Name */
       name: string;
-      /** Equipment */
-      equipment: string;
       suggestion: components['schemas']['SuggestionData'];
       /** Record Close */
       record_close: boolean;
@@ -3799,7 +3797,9 @@ export interface operations {
   };
   get_replacements_api_workouts__workout_id__exercises__workout_exercise_id__replacements_get: {
     parameters: {
-      query?: never;
+      query?: {
+        equipment?: string | null;
+      };
       header?: {
         'x-init-data'?: string;
       };
