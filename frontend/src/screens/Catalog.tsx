@@ -8,6 +8,10 @@ import { useLoad } from '../useLoad';
 interface Props {
   /** Stands in for the number of days of the profile, for example by the history. */
   days?: number;
+  /** The best fit is shown as a program to take at once, the others under it. */
+  featured?: boolean;
+  title?: string;
+  sub?: string;
   onTaken: (program: Program) => void;
 }
 
@@ -29,7 +33,7 @@ function target(low: number, high: number, sets: number): string {
 }
 
 /** The ready programs of the catalogue, the best fit first; one is opened and taken. */
-export function Catalog({ days, onTaken }: Props) {
+export function Catalog({ days, featured, title, sub, onTaken }: Props) {
   const { data, error, reload } = useLoad(useCallback(() => getCatalog(days), [days]));
   const [open, setOpen] = useState<CatalogProgram | null>(null);
   const [status, setStatus] = useState<'idle' | 'taking' | 'failed'>('idle');
@@ -48,13 +52,39 @@ export function Catalog({ days, onTaken }: Props) {
 
   return (
     <section>
-      <h2>{t('catalog.title')}</h2>
-      <p className="hint">{t('catalog.sub')}</p>
+      <h2>{title ?? t('catalog.title')}</h2>
+      <p className="hint">{sub ?? t('catalog.sub')}</p>
       {error !== undefined && <LoadError onRetry={reload} />}
       {error === undefined && data === undefined && <Skeleton />}
+      {data && featured && data[0] && (
+        <div className="card assembled">
+          <h2>{data[0].name}</h2>
+          <p className="hint">{data[0].tagline}</p>
+          <div className="chips tags">
+            {data[0].reasons.map((reason) => (
+              <span key={reason} className="status growing">
+                {t(`catalog.reason.${reason}` as TranslationKey)}
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="pin"
+            disabled={status === 'taking'}
+            onClick={() => take(data[0])}
+          >
+            {t('catalog.take')}
+          </button>
+          <button type="button" className="link" onClick={() => setOpen(data[0])}>
+            {t('catalog.more')}
+          </button>
+          {status === 'failed' && !open && <p className="error">{t('catalog.failed')}</p>}
+        </div>
+      )}
+      {data && featured && <h3>{t('catalog.others')}</h3>}
       {data && (
         <ul className="group">
-          {data.map((program, index) => (
+          {(featured ? data.slice(1) : data).map((program, index) => (
             <li key={program.id}>
               <Cell
                 title={<span className="cell-title">{program.name}</span>}
@@ -62,7 +92,10 @@ export function Catalog({ days, onTaken }: Props) {
                   'catalog.minutes',
                   { count: `${average(program.days.map((day) => day.minutes))}` },
                 )}`}
-                value={index === 0 && <span className="status growing">{t('catalog.best')}</span>}
+                value={
+                  index === 0 &&
+                  !featured && <span className="status growing">{t('catalog.best')}</span>
+                }
                 onClick={() => {
                   setStatus('idle');
                   setOpen(program);

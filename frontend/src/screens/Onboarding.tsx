@@ -17,6 +17,7 @@ import {
 import { LoadError, Skeleton } from '../components';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
+import { Catalog } from './Catalog';
 import { HistoryRead } from './HistoryRead';
 import { ImportScreen } from './ImportScreen';
 import { CautionChips } from './Pain';
@@ -219,6 +220,9 @@ function ProgramStep(props: {
   const [all, setAll] = useState(false);
   const [importing, setImporting] = useState(false);
   const [imported, setImported] = useState(false);
+  // Someone who trained before is asked about other apps once; the history changes the offer.
+  const [noApps, setNoApps] = useState(false);
+  const [fromHistory, setFromHistory] = useState(false);
   const [status, setStatus] = useState<'idle' | 'taking' | 'failed'>('idle');
 
   // The program is built on the server from the saved answers.
@@ -244,6 +248,7 @@ function ProgramStep(props: {
           onDone={() => {
             setImporting(false);
             setImported(false);
+            setFromHistory(true);
             reload();
           }}
         />
@@ -277,6 +282,46 @@ function ProgramStep(props: {
         <p>{t('onboarding.hasProgram', { name: data.existing ?? '' })}</p>
         <button type="button" className="pin" onClick={props.onNone}>
           {t('onboarding.next')}
+        </button>
+      </>
+    );
+  }
+
+  const beginner = answers.experience === 'beginner';
+  if (!beginner && !noApps && !fromHistory) {
+    return (
+      <>
+        <TrainerSays>
+          <h1>{t('onboarding.qApps')}</h1>
+        </TrainerSays>
+        <TrainerReply>{t('onboarding.eApps')}</TrainerReply>
+        <button type="button" className="pin" onClick={() => setImporting(true)}>
+          {t('onboarding.appsYes')}
+        </button>
+        <button type="button" className="secondary" onClick={() => setNoApps(true)}>
+          {t('onboarding.appsNo')}
+        </button>
+        <button type="button" className="link" onClick={props.onBack}>
+          {t('onboarding.prev')}
+        </button>
+      </>
+    );
+  }
+  if (fromHistory) {
+    return (
+      <>
+        <Catalog
+          featured
+          days={answers.days_per_week ?? undefined}
+          title={t('onboarding.fromHistory')}
+          sub={t('onboarding.fromHistorySub')}
+          onTaken={(program) => props.onTaken(program.days[0]?.name ?? '')}
+        />
+        <button type="button" className="secondary" onClick={props.onOwn}>
+          {t('onboarding.createProgram')}
+        </button>
+        <button type="button" className="secondary" onClick={props.onNone}>
+          {t('onboarding.noProgram')}
         </button>
       </>
     );
@@ -339,9 +384,11 @@ function ProgramStep(props: {
       <button type="button" className="secondary" onClick={props.onNone}>
         {t('onboarding.noProgram')}
       </button>
-      <button type="button" className="link" onClick={() => setImporting(true)}>
-        {t('onboarding.history')}
-      </button>
+      {beginner && (
+        <button type="button" className="link" onClick={() => setImporting(true)}>
+          {t('onboarding.history')}
+        </button>
+      )}
       <button type="button" className="link" onClick={props.onBack}>
         {t('onboarding.prev')}
       </button>

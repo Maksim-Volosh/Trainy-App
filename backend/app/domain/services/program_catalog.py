@@ -15,6 +15,7 @@ from app.domain.services.program_templates import (
     TemplateExercise,
     adapt_day,
 )
+from app.domain.services.training_style import Style
 from app.engine.types import Progression
 
 _LEVELS = (
@@ -29,6 +30,8 @@ _LEVEL_POINTS = 30
 _GOAL_POINTS = 20
 _TIME_POINTS = 10
 _EXTRA_DAY_PENALTY = 10
+_STYLE_POINTS = 25
+_BEST = _DAYS_POINTS[0] + _LEVEL_POINTS + _GOAL_POINTS + _TIME_POINTS + _STYLE_POINTS
 _SPARE_MINUTES = 10
 _UNUSED_MINUTES = 20
 
@@ -49,6 +52,7 @@ class CatalogProgram:
     reps_high: int
     days: tuple[tuple[str, str], ...]
     minutes: int  # a typical day, to tell the quick programs from the long ones
+    style: Style
 
 
 @dataclass(frozen=True)
@@ -88,6 +92,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
         12,
         (("День А", _FULL_A), ("День Б", _FULL_B)),
         55,
+        Style.FULL_BODY,
     ),
     CatalogProgram(
         "full3",
@@ -107,6 +112,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
         12,
         (("День А", _FULL_A), ("День Б", _FULL_B), ("День В", _FULL_C)),
         60,
+        Style.FULL_BODY,
     ),
     CatalogProgram(
         "linear",
@@ -128,6 +134,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
             ("День Б", "squat ohp deadlift@1-5-5"),
         ),
         45,
+        Style.FULL_BODY,
     ),
     CatalogProgram(
         "home",
@@ -156,6 +163,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
             ("День В", "bulgarian-split-squat incline-db-press pull-ups hip-thrust db-fly db-curl"),
         ),
         50,
+        Style.FULL_BODY,
     ),
     CatalogProgram(
         "upper-lower",
@@ -195,6 +203,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
             ),
         ),
         60,
+        Style.UPPER_LOWER,
     ),
     CatalogProgram(
         "power-size",
@@ -232,6 +241,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
             ),
         ),
         65,
+        Style.UPPER_LOWER,
     ),
     CatalogProgram(
         "ppl",
@@ -265,6 +275,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
             ),
         ),
         60,
+        Style.PPL,
     ),
     CatalogProgram(
         "five-day",
@@ -302,6 +313,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
             ),
         ),
         60,
+        Style.PPL,
     ),
     CatalogProgram(
         "bro",
@@ -334,6 +346,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
             ),
         ),
         60,
+        Style.BRO_SPLIT,
     ),
     CatalogProgram(
         "express",
@@ -356,6 +369,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
             ("День В", "romanian-deadlift incline-db-press pull-ups rope-pushdown"),
         ),
         30,
+        Style.FULL_BODY,
     ),
 )
 
@@ -371,11 +385,20 @@ def _level_index(experience: Experience | None) -> int:
 
 
 def program_fit(
-    program: CatalogProgram, profile: ProfileEntity, days_per_week: int | None = None
+    program: CatalogProgram,
+    profile: ProfileEntity,
+    days_per_week: int | None = None,
+    style: Style | None = None,
 ) -> Fit:
-    """How well a program suits the user; `days_per_week` overrides the answer (by history)."""
+    """How well a program suits the user.
+
+    `days_per_week` overrides the answer and `style` is the split of the history, if any.
+    """
     reasons = []
     score = 0
+    if style is not None and program.style == style:
+        score += _STYLE_POINTS
+        reasons.append("history")
     days = days_per_week or profile.days_per_week
     if days is not None:
         gap = program.days_per_week - days
@@ -409,7 +432,7 @@ def program_fit(
             reasons.append("time")
         else:
             score += _TIME_POINTS // 2
-    return Fit(max(0, min(100, score)), tuple(reasons))
+    return Fit(max(0, round(score * 100 / _BEST)), tuple(reasons))
 
 
 def _parse(token: str, program: CatalogProgram) -> TemplateExercise:

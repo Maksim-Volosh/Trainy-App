@@ -10,6 +10,7 @@ from app.domain.services.program_catalog import (
     get_catalog_program,
     program_fit,
 )
+from app.domain.services.training_style import Style
 
 LIBRARY = {
     e["slug"]
@@ -17,8 +18,10 @@ LIBRARY = {
 }
 
 
-def _ranked(profile: ProfileEntity, days: int | None = None) -> list[str]:
-    scored = sorted(CATALOG, key=lambda p: -program_fit(p, profile, days).score)
+def _ranked(
+    profile: ProfileEntity, days: int | None = None, style: Style | None = None
+) -> list[str]:
+    scored = sorted(CATALOG, key=lambda p: -program_fit(p, profile, days, style).score)
     return [p.id for p in scored]
 
 
@@ -77,3 +80,13 @@ def test_the_own_target_of_an_exercise_marks_it_custom(program) -> None:  # type
                 program.reps_high,
             )
             assert row.custom is not same
+
+
+def test_the_split_of_the_history_brings_the_alike_programs_up() -> None:
+    profile = ProfileEntity(experience=Experience.ONE_TO_THREE, goal=Goal.MUSCLE)
+    assert _ranked(profile, days=6, style=Style.PPL)[0] == "ppl"
+    assert _ranked(profile, days=5, style=Style.BRO_SPLIT)[0] == "bro"
+    ppl = get_catalog_program("ppl")
+    assert ppl is not None
+    assert "history" in program_fit(ppl, profile, 6, Style.PPL).reasons
+    assert "history" not in program_fit(ppl, profile, 6, Style.FULL_BODY).reasons

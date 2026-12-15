@@ -123,6 +123,7 @@ test('walks a beginner from the questions to a ready program', async () => {
   fireEvent.click(screen.getByText('Плечо'));
   fireEvent.click(screen.getByText('Дальше'));
 
+  expect(await screen.findByText(/Есть история в FitNotes/)).toBeTruthy();
   fireEvent.click(await screen.findByText('Показать все дни'));
   expect(screen.getByText('Упражнение День Б')).toBeTruthy();
   fireEvent.click(screen.getByText('Взять эту программу'));
@@ -142,6 +143,48 @@ test('walks a beginner from the questions to a ready program', async () => {
     { cautions: ['shoulder'] },
     { seen_whats_new: true },
   ]);
+});
+
+test('asks only an experienced user about other apps and then offers the questionnaire program', async () => {
+  const coach = { cautions: [], seen_whats_new: false, first_weight_help: null };
+  const preview = {
+    name: 'Full Body, 3 дня',
+    days: [
+      { name: 'День А', minutes: 45, exercises: [{ exercise_id: 1, name: 'Присед', sets: 3 }] },
+    ],
+  };
+  const fetch = respond(200, { first_name: 'Макс' }, false);
+  const usual = fetch.getMockImplementation()!;
+  fetch.mockImplementation((url: string, init: RequestInit) => {
+    const body =
+      url === '/api/coach-settings' && init.method === 'GET'
+        ? coach
+        : url === '/api/templates/preview'
+          ? preview
+          : url === '/api/programs'
+            ? []
+            : null;
+    return body ? Promise.resolve(new Response(JSON.stringify(body))) : usual(url, init);
+  });
+  render(<App />);
+  fireEvent.click(await screen.findByText('Начать'));
+  for (let scene = 0; scene < 4; scene += 1) fireEvent.click(screen.getByText('Дальше'));
+  fireEvent.click(screen.getByText('Познакомимся'));
+  fireEvent.click(screen.getByText('Занимаюсь 1–3 года'));
+  fireEvent.click(screen.getByText('Дальше'));
+  fireEvent.click(screen.getByText('Держать форму'));
+  fireEvent.click(screen.getByText('Дальше'));
+  fireEvent.click(screen.getByRole('button', { name: '3' }));
+  fireEvent.click(screen.getByText('Дальше'));
+  fireEvent.click(screen.getByText('45 мин'));
+  fireEvent.click(screen.getByText('Дальше'));
+  fireEvent.click(screen.getByText('Ничего'));
+  fireEvent.click(screen.getByText('Дальше'));
+
+  expect(await screen.findByText('Раньше записывал тренировки в другом приложении?')).toBeTruthy();
+  fireEvent.click(screen.getByText('Нет, начну с нуля'));
+  expect(await screen.findByText('Full Body, 3 дня')).toBeTruthy();
+  expect(screen.queryByText(/Есть история в FitNotes/)).toBeNull();
 });
 
 test('points at one thing at a time and remembers what was seen', async () => {

@@ -151,6 +151,7 @@ class RequestContainer:
             PreferencesRepository(self._session),
             self._exercises(),
             ProgramRepository(self._session),
+            WorkoutLogRepository(self._session),
             self.save_program(),
             self.rest_rules(),
             self._settings.engine,

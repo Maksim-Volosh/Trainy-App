@@ -12,6 +12,7 @@ from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
+from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.program_catalog import (
     CATALOG,
     CatalogProgram,
@@ -21,6 +22,7 @@ from app.domain.services.program_catalog import (
     program_fit,
 )
 from app.domain.services.program_templates import Template, TemplateExercise, build_program
+from app.domain.services.training_style import detect_style
 from app.engine.config import EngineConfig
 from app.engine.day_plan import DayItem, estimate_minutes
 from app.engine.types import Scheme, Target
@@ -62,6 +64,7 @@ class ProgramFromTemplate:
         preferences: IPreferencesRepository,
         exercises: IExerciseRepository,
         programs: IProgramRepository,
+        log: IWorkoutLogRepository,
         save_program: SaveProgram,
         rest_rules: RestRules,
         config: EngineConfig,
@@ -70,6 +73,7 @@ class ProgramFromTemplate:
         self._preferences = preferences
         self._exercises = exercises
         self._programs = programs
+        self._log = log
         self._save_program = save_program
         self._rest_rules = rest_rules
         self._config = config
@@ -131,10 +135,12 @@ class ProgramFromTemplate:
         coach = await self._preferences.get_coach(user_id)
         settings = await self._preferences.get_settings(user_id)
         by_slug = await self._library(user_id)
+        everything = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
+        style = detect_style(await self._log.list_all(user_id), everything)
         items = [
             CatalogItem(
                 program,
-                program_fit(program, profile, days_per_week),
+                program_fit(program, profile, days_per_week, style),
                 self._preview_of(
                     build_catalog_program(program, profile, coach.cautions),
                     profile,
