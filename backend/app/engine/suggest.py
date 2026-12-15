@@ -1,4 +1,5 @@
 from dataclasses import dataclass, replace
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from itertools import pairwise
@@ -230,6 +231,8 @@ class _Proven:
     sets: tuple[SetFact, ...]  # of the workout that proved it, with that weight
     weight: Decimal
     lately: bool  # among the latest workouts, with no pause after it
+    day: date  # of the workout that proved it
+    current: Decimal  # the working weight of the latest workout, lighter than `weight`
 
 
 def _find_proven(facts: Facts, config: EngineConfig) -> _Proven | None:
@@ -265,7 +268,7 @@ def _find_proven(facts: Facts, config: EngineConfig) -> _Proven | None:
         (b - a).days <= config.proven_gap_days for a, b in pairwise(days)
     )
     sets = tuple(s for s in counted_sets(recent[index]) if s.weight == weight)
-    return _Proven(sets, weight, lately)
+    return _Proven(sets, weight, lately, recent[index].day, current)
 
 
 def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
@@ -302,7 +305,12 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
         held = draft.reasons[-1].code in (Code.ADD_REPS, Code.SETS_SHORT)
         if proven.lately and held:
             draft = draft.explain(
-                Rule.DOUBLE_PROGRESSION, Code.PROVEN, draft.weight, usual=proven.weight
+                Rule.DOUBLE_PROGRESSION,
+                Code.PROVEN,
+                draft.weight,
+                usual=proven.weight,
+                last=proven.current,
+                days=(facts.today - proven.day).days,
             )
         elif not proven.lately and held:
             draft = draft.explain(
