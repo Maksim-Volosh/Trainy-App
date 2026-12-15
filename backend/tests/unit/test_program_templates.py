@@ -82,4 +82,4 @@ def test_goal_sets_the_targets_and_experience_the_progression() -> None:
     assert first.slug == "leg-press"
     assert (first.sets, first.reps_low, first.reps_high, first.progression) == (2, 10, 15, "every")
     assert [d.name for d in beginner.days] == ["День А", "День Б", "День В"]
-    assert beginner.name == "Всё тело, 3 дня"
+    assert beginner.name == "Full Body, 3 дня"

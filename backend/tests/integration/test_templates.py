@@ -17,7 +17,7 @@ async def test_the_answers_lead_to_a_program_taken_in_one_tap(
     assert put.status_code == 204, put.text
 
     preview = (await client.get("/api/templates/preview", headers=auth)).json()
-    assert preview["name"] == "Всё тело, 3 дня"
+    assert preview["name"] == "Full Body, 3 дня"
     assert [d["name"] for d in preview["days"]] == ["День А", "День Б", "День В"]
     assert all(30 <= d["minutes"] <= 70 for d in preview["days"])
     names = [e["name"] for d in preview["days"] for e in d["exercises"]]
@@ -87,7 +87,7 @@ async def test_the_catalogue_is_sorted_by_fit_and_a_program_is_taken(
     assert created.status_code == 201, created.text
     program = created.json()
     assert program["is_active"]
-    assert program["name"] == "Линейная сила 3×5"
+    assert program["name"] == "Линейная прогрессия 3×5"
     assert [d["name"] for d in program["days"]] == ["День А", "День Б"]
     squat = program["days"][0]["exercises"][0]
     assert (squat["progression"], squat["sets"], squat["reps_low"]) == ("every", 3, 5)

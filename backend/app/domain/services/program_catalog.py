@@ -74,7 +74,7 @@ _FULL_C = (
 CATALOG: tuple[CatalogProgram, ...] = (
     CatalogProgram(
         "full2",
-        "Всё тело, 2 дня",
+        "Full Body, 2 дня",
         "Два занятия в неделю — мало времени, но каждая мышца работает",
         "Минимум, который реально двигает вперёд: по исследованиям, даже два занятия в "
         "неделю с работой около отказа дают рост. Удобно, если дни нельзя планировать.",
@@ -91,8 +91,8 @@ CATALOG: tuple[CatalogProgram, ...] = (
     ),
     CatalogProgram(
         "full3",
-        "Всё тело, 3 дня",
-        "Три занятия на всё тело через день — самый понятный старт",
+        "Full Body, 3 дня",
+        "Три занятия на всё тело через день — самый понятный старт (Full Body 3×/нед)",
         "Каждая мышца работает три раза в неделю. Метаанализы показывают: при равном объёме "
         "«всё тело» и сплиты дают похожий рост, так что выбирай по расписанию. "
         "Для новичка это самый простой вариант.",
@@ -109,9 +109,9 @@ CATALOG: tuple[CatalogProgram, ...] = (
     ),
     CatalogProgram(
         "linear",
-        "Линейная сила 3×5",
-        "Три базовых движения за день и прибавка веса каждое занятие",
-        "Классика силовых программ (как Starting Strength и StrongLifts): приседание, жимы и "
+        "Линейная прогрессия 3×5",
+        "Как StrongLifts и Starting Strength: база и прибавка веса каждое занятие",
+        "Классика силовых программ (Starting Strength, StrongLifts 5×5): приседание, жимы и "
         "тяги с прибавкой на каждой тренировке. Быстрее всего растёт сила у новичка. "
         "Когда прибавки встанут, программу пора менять.",
         3,
@@ -130,7 +130,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
     ),
     CatalogProgram(
         "home",
-        "Гантели и свой вес",
+        "Home: гантели и свой вес",
         "Для дома или зала без станков: гантели, отжимания, подтягивания",
         "Всё делается с гантелями и своим весом. Вес прибавляется маленькими шагами, а когда "
         "гантелей не хватает — добавляй повторения. Рост мышц от лёгкого веса такой же, "
@@ -158,8 +158,8 @@ CATALOG: tuple[CatalogProgram, ...] = (
     ),
     CatalogProgram(
         "upper-lower",
-        "Верх и низ, 4 дня",
-        "Два дня на верх, два на низ — каждая мышца дважды в неделю",
+        "Upper/Lower, 4 дня",
+        "Верх и низ: два дня на верх, два на низ, каждая мышца дважды в неделю",
         "Исследования Шенфельда: мышцам лучше работать минимум два раза в неделю. Верх и низ "
         "даёт это при четырёх занятиях и оставляет время на отдых. Хорошо подходит тем, "
         "кто уже освоил базу.",
@@ -173,22 +173,22 @@ CATALOG: tuple[CatalogProgram, ...] = (
         12,
         (
             (
-                "Верх 1",
+                "Upper 1",
                 "bench-press barbell-row lat-pulldown db-shoulder-press cable-lateral-raise "
                 "rope-pushdown db-curl",
             ),
             (
-                "Низ 1",
+                "Lower 1",
                 "squat romanian-deadlift leg-press lying-leg-curl standing-calf-raise "
                 "cable-crunch leg-extension",
             ),
             (
-                "Верх 2",
+                "Upper 2",
                 "incline-db-press pull-ups cable-row db-lateral-raise face-pull "
                 "overhead-rope-extension hammer-curl",
             ),
             (
-                "Низ 2",
+                "Lower 2",
                 "hack-squat hip-thrust bulgarian-split-squat seated-leg-curl seated-calf-raise "
                 "hanging-leg-raise leg-extension",
             ),
@@ -197,8 +197,8 @@ CATALOG: tuple[CatalogProgram, ...] = (
     ),
     CatalogProgram(
         "power-size",
-        "Сила и объём, 4 дня",
-        "Два тяжёлых дня на силу и два на объём — по схеме PHUL",
+        "PHUL, 4 дня",
+        "Power Hypertrophy Upper Lower: два тяжёлых дня на силу и два на объём",
         "Тяжёлые базовые подходы по 3–5 повторений растят силу, а лёгкие по 8–12 — размер. "
         "Каждая мышца работает дважды в неделю и в двух разных режимах. "
         "Нужна уверенная техника базовых упражнений.",
@@ -212,20 +212,20 @@ CATALOG: tuple[CatalogProgram, ...] = (
         12,
         (
             (
-                "Верх, сила",
+                "Upper Power",
                 "bench-press@4-3-5 barbell-row@4-3-5 ohp@3-5-8 lat-pulldown db-curl rope-pushdown",
             ),
             (
-                "Низ, сила",
+                "Lower Power",
                 "squat@4-3-5 deadlift@3-3-5 leg-press lying-leg-curl standing-calf-raise",
             ),
             (
-                "Верх, объём",
+                "Upper Hypertrophy",
                 "incline-db-press cable-row db-fly pull-ups db-lateral-raise hammer-curl "
                 "overhead-rope-extension",
             ),
             (
-                "Низ, объём",
+                "Lower Hypertrophy",
                 "hack-squat romanian-deadlift leg-extension seated-leg-curl hip-thrust "
                 "seated-calf-raise",
             ),
@@ -234,11 +234,11 @@ CATALOG: tuple[CatalogProgram, ...] = (
     ),
     CatalogProgram(
         "ppl",
-        "Жим, тяга, ноги — 6 дней",
-        "Три разных дня, которые повторяются дважды за неделю",
+        "PPL, 6 дней",
+        "Push/Pull/Legs: жим, тяга и ноги, два круга за неделю",
         "Популярная схема опытных: толкающие, тянущие и ноги по очереди, и так два круга. "
         "Каждая мышца дважды в неделю, а объём большой — подходит, если есть время и силы "
-        "восстанавливаться. Если не успеваешь отдыхать, возьми «Верх и низ».",
+        "восстанавливаться. Если не успеваешь отдыхать, возьми Upper/Lower.",
         6,
         2,
         3,
@@ -249,16 +249,16 @@ CATALOG: tuple[CatalogProgram, ...] = (
         12,
         (
             (
-                "Жим",
+                "Push",
                 "bench-press db-shoulder-press incline-db-press cable-lateral-raise rope-pushdown "
                 "overhead-rope-extension",
             ),
             (
-                "Тяга",
+                "Pull",
                 "barbell-row lat-pulldown cable-row face-pull db-curl hammer-curl",
             ),
             (
-                "Ноги",
+                "Legs",
                 "squat romanian-deadlift leg-press "
                 "lying-leg-curl leg-extension standing-calf-raise",
             ),
@@ -267,8 +267,8 @@ CATALOG: tuple[CatalogProgram, ...] = (
     ),
     CatalogProgram(
         "five-day",
-        "Верх, низ и жим-тяга-ноги, 5 дней",
-        "Пять дней: верх, низ, а затем жим, тяга, ноги",
+        "Upper/Lower + PPL, 5 дней",
+        "Верх, низ, а затем Push, Pull, Legs — пять дней",
         "Гибрид, который любят опытные: два тяжёлых дня на силу и три на объём. Каждая мышца "
         "работает дважды, а один день в неделю свободен.",
         5,
@@ -281,21 +281,21 @@ CATALOG: tuple[CatalogProgram, ...] = (
         12,
         (
             (
-                "Верх",
+                "Upper",
                 "bench-press@4-4-6 barbell-row@4-4-6 ohp@3-5-8 lat-pulldown db-curl rope-pushdown",
             ),
             (
-                "Низ",
+                "Lower",
                 "squat@4-4-6 romanian-deadlift@3-5-8 leg-press lying-leg-curl standing-calf-raise",
             ),
             (
-                "Жим",
+                "Push",
                 "incline-db-press db-shoulder-press cable-crossover cable-lateral-raise "
                 "overhead-rope-extension",
             ),
-            ("Тяга", "pull-ups cable-row db-row face-pull rear-db-raise hammer-curl"),
+            ("Pull", "pull-ups cable-row db-row face-pull rear-db-raise hammer-curl"),
             (
-                "Ноги",
+                "Legs",
                 "hack-squat bulgarian-split-squat hip-thrust "
                 "leg-extension seated-leg-curl seated-calf-raise",
             ),
@@ -304,11 +304,11 @@ CATALOG: tuple[CatalogProgram, ...] = (
     ),
     CatalogProgram(
         "bro",
-        "Сплит по мышцам, 5 дней",
-        "Грудь, спина, ноги, плечи, руки — по одному дню на группу",
+        "Bro Split, 5 дней",
+        "Классический сплит: грудь, спина, ноги, плечи, руки — по дню на группу",
         "Классика залов: одна группа за день. Минус по исследованиям — каждая мышца "
         "работает раз в неделю, а лучше два. Если любишь такой формат, объём в этом "
-        "дне держи высоким; иначе возьми «Верх и низ».",
+        "дне держи высоким; иначе возьми Upper/Lower.",
         5,
         2,
         3,
@@ -318,16 +318,16 @@ CATALOG: tuple[CatalogProgram, ...] = (
         8,
         12,
         (
-            ("Грудь", "bench-press incline-db-press machine-chest-press db-fly dips-chest"),
-            ("Спина", "barbell-row lat-pulldown cable-row db-row straight-arm-pulldown"),
+            ("Chest", "bench-press incline-db-press machine-chest-press db-fly dips-chest"),
+            ("Back", "barbell-row lat-pulldown cable-row db-row straight-arm-pulldown"),
             (
-                "Ноги",
+                "Legs",
                 "squat leg-press romanian-deadlift "
                 "leg-extension lying-leg-curl standing-calf-raise",
             ),
-            ("Плечи", "db-shoulder-press cable-lateral-raise rear-db-raise face-pull db-shrug"),
+            ("Shoulders", "db-shoulder-press cable-lateral-raise rear-db-raise face-pull db-shrug"),
             (
-                "Руки",
+                "Arms",
                 "barbell-curl skull-crusher hammer-curl "
                 "rope-pushdown preacher-curl overhead-rope-extension",
             ),
@@ -336,7 +336,7 @@ CATALOG: tuple[CatalogProgram, ...] = (
     ),
     CatalogProgram(
         "express",
-        "Экспресс, 30 минут",
+        "Минимум: Full Body за 30 минут",
         "Три коротких дня: четыре упражнения по два подхода",
         "Когда времени мало: по данным обзоров 2024 года, даже по одному-двум рабочим подходам "
         "на группу в неделю дают заметный результат, если идти близко к отказу. "
