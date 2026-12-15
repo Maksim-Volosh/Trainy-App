@@ -7,6 +7,7 @@ from app.application.use_cases.suggest_exercise import ExerciseSuggestion, Sugge
 from app.domain.entities.exercise import (
     ExerciseEntity,
     ExerciseSettingsEntity,
+    RecordType,
     WeightType,
 )
 from app.domain.entities.limit import LimitEntity
@@ -261,15 +262,18 @@ class WorkoutViewBuilder:
         )
         loaded = muscle_days(before, exercises, exercise.primary_muscles)
         previous = done_before[-1] if done_before else None
-        records = records_by_set(
-            performances([*before, workout], exercise.id),
-            self._config,
+        weighted = exercise.record_type == RecordType.WEIGHTED
+        # Time and cardio are only written down: no cups, no advice.
+        records = (
+            records_by_set(performances([*before, workout], exercise.id), self._config)
+            if weighted
+            else {}
         )
         ids = {s.id for s in item.sets}
         suggestion, adjustment = None, None
         planned: tuple[PlannedSet, ...] = ()
         probing = False
-        if item.plan is not None:
+        if item.plan is not None and weighted:
             plan = item.plan
             target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
             suggestion = self._suggest_exercise.execute(

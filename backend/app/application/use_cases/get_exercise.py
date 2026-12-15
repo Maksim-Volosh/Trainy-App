@@ -5,7 +5,7 @@ from decimal import Decimal
 from app.application.services.workout_planner import WorkoutPlanner
 from app.application.services.workout_view import map_settings_to_addons
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
-from app.domain.entities.exercise import ExerciseEntity, ExerciseSettingsEntity
+from app.domain.entities.exercise import ExerciseEntity, ExerciseSettingsEntity, RecordType
 from app.domain.entities.workout import HistoryEntry, SetType
 from app.domain.exceptions import ExerciseNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
@@ -115,7 +115,8 @@ class GetExercise:
         )
 
         done = performances(workouts, exercise_id)
-        marks = records_by_set(done, self._config, standing=True)
+        weighted = exercise.record_type == RecordType.WEIGHTED
+        marks = records_by_set(done, self._config, standing=True) if weighted else {}
         body_weight = (await self._preferences.get_profile(user_id)).body_weight
         weight_type = (settings and settings.weight_type) or exercise.weight_type
         body = body_of(weight_type, body_weight, self._config)
@@ -131,7 +132,7 @@ class GetExercise:
             )
             for p in done
             for s in p.sets
-            if s.values.type in (SetType.WORK, SetType.FAILURE)
+            if weighted and s.values.type in (SetType.WORK, SetType.FAILURE)
         ]
         last = map_performance_to_session(done[-1]) if done else None
         return ExerciseCard(
@@ -142,7 +143,7 @@ class GetExercise:
             progress=progress,
             working_weight=(
                 working_weight(last, detect_scheme(last), plan.reps_low, plan.reps_high)
-                if last and counted_sets(last)
+                if weighted and last and counted_sets(last)
                 else None
             ),
             best_weight=max(lifted, key=lambda b: (b.weight, b.reps), default=None),

@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from app.application.use_cases.finish_workout import FinishWorkout
+from app.domain.entities.exercise import RecordType
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
@@ -39,6 +40,9 @@ class ListHistory:
         exercises = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         records: dict[int, Record] = {}
         for exercise_id in {i.exercise_id for w in workouts for i in w.exercises}:
+            known = exercises.get(exercise_id)
+            if known is not None and known.record_type != RecordType.WEIGHTED:
+                continue
             records |= records_by_set(performances(workouts, exercise_id), self._config)
         result = []
         for workout in reversed(workouts):

@@ -14,6 +14,7 @@ from app.domain.entities.exercise import (
     MovementType,
     Muscle,
     NewExerciseEntity,
+    RecordType,
     WeightType,
 )
 from app.domain.entities.workout import HistoryEntry, SetEntity, SetType
@@ -37,6 +38,7 @@ class ExerciseSummaryResponse(BaseModel):
     is_compound: bool
     image: str | None
     slug: str | None = None
+    record_type: RecordType = RecordType.WEIGHTED
 
 
 class ExerciseSettingsData(BaseModel):
@@ -60,6 +62,7 @@ class SetData(BaseModel):
     reps: int
     reps_in_reserve: int | None
     note: str | None
+    distance_km: float | None = None
     record: RecordData | None = None
 
 
@@ -121,6 +124,7 @@ class ExerciseResponse(BaseModel):
     movement_type: MovementType
     is_compound: bool
     is_custom: bool
+    record_type: RecordType
     images: list[str]
     technique: list[str]
     technique_mistakes: list[str]
@@ -146,6 +150,7 @@ class ExerciseRequest(BaseModel):
     movement_type: MovementType
     is_compound: bool
     weight_type: WeightType
+    record_type: RecordType = RecordType.WEIGHTED
 
 
 class ExerciseCreatedResponse(BaseModel):
@@ -165,6 +170,7 @@ def map_exercise_to_summary(
         is_compound=exercise.is_compound,
         image=image_base_url + exercise.images[0] if exercise.images else None,
         slug=exercise.slug,
+        record_type=exercise.record_type,
     )
 
 
@@ -200,6 +206,7 @@ def map_card_to_response(
         movement_type=exercise.movement_type,
         is_compound=exercise.is_compound,
         is_custom=exercise.owner_id is not None,
+        record_type=exercise.record_type,
         images=[image_base_url + image for image in exercise.images],
         technique=list(exercise.technique),
         technique_mistakes=list(exercise.technique_mistakes),
@@ -254,6 +261,7 @@ def map_history_to_data(entry: HistoryEntry) -> HistoryData:
                 reps=s.reps,
                 reps_in_reserve=s.reps_in_reserve,
                 note=s.note,
+                distance_km=None if s.distance_km is None else float(s.distance_km),
             )
             for s in entry.sets
         ],
@@ -309,6 +317,7 @@ def map_request_to_entity(
         is_compound=request.is_compound,
         weight_type=request.weight_type,
         step=defaults.step(request.equipment),
+        record_type=request.record_type,
     )
 
 

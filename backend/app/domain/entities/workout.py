@@ -37,6 +37,7 @@ class SetEntity:
     reps: int
     reps_in_reserve: int | None
     note: str | None
+    distance_km: Decimal | None = None
 
 
 @dataclass(frozen=True)
@@ -92,6 +93,7 @@ class SetValues:
     reps: int
     reps_in_reserve: int | None
     note: str | None
+    distance_km: Decimal | None = None
 
 
 @dataclass(frozen=True)

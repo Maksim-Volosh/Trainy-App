@@ -3,6 +3,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import Literal
 
+from app.domain.entities.exercise import RecordType
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
@@ -128,7 +129,8 @@ class GetProgress:
         for exercise_id in {item.exercise_id for w in workouts for item in w.exercises}:
             exercise = visible.get(exercise_id)
             done = performances(workouts, exercise_id)
-            if exercise is None or not done or max(p.day for p in done) < first:
+            weighted = exercise is not None and exercise.record_type == RecordType.WEIGHTED
+            if exercise is None or not weighted or not done or max(p.day for p in done) < first:
                 continue
             own = await self._settings.get(user_id, exercise_id)
             weight_type = (own and own.weight_type) or exercise.weight_type

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 
-from app.domain.entities.exercise import ExerciseEntity, Muscle
+from app.domain.entities.exercise import ExerciseEntity, Muscle, RecordType
 from app.domain.entities.program import ProgramEntity, Schedule
 from app.domain.entities.workout import (
     SetType,
@@ -60,7 +60,7 @@ def weekly_volume(
         for item in workout.exercises:
             exercise = exercises.get(item.exercise_id)
             sets = set_count(workout, item)
-            if exercise is None or not sets:
+            if exercise is None or not sets or exercise.record_type == RecordType.CARDIO:
                 continue
             for muscle, share in shares(exercise, secondary).items():
                 own = totals[muscle]

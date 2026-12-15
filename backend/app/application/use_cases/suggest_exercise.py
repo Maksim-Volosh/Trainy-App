@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass
 from datetime import date
 from decimal import Decimal
 
-from app.domain.entities.exercise import Equipment, ExerciseEntity
+from app.domain.entities.exercise import Equipment, ExerciseEntity, RecordType
 from app.domain.entities.suggestion import NewSuggestionEntity
 from app.domain.entities.workout import HistoryEntry
 from app.engine.config import ENGINE_VERSION, EngineConfig
@@ -142,6 +142,12 @@ class SuggestExercise:
         pain: bool = False,
         light_start: Decimal | None = None,
     ) -> ExerciseSuggestion:
+        if exercise.record_type != RecordType.WEIGHTED:
+            # Time and cardio are only written down: the plan is shown, nothing is advised.
+            made = Suggestion(
+                None, target.reps_low, target.reps_high, target.sets, target.scheme, (), (), ()
+            )
+            return ExerciseSuggestion(made, None)
         sessions = map_history_to_sessions(history)
         facts = Facts(
             sessions,

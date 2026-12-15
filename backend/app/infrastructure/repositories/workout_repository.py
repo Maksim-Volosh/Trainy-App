@@ -153,6 +153,7 @@ class WorkoutRepository(IWorkoutRepository):
                         reps=model.reps,
                         reps_in_reserve=model.reps_in_reserve,
                         note=model.note,
+                        distance_km=model.distance_km,
                     )
                     for *_, model in group
                 ),

@@ -65,6 +65,17 @@ class WeightType(StrEnum):
     ASSISTED = "assisted"
 
 
+class RecordType(StrEnum):
+    """How a set of the exercise is written down.
+
+    For TIME and CARDIO the `reps` of a set hold seconds; the engine gives no advice on them.
+    """
+
+    WEIGHTED = "weighted"  # weight and repetitions
+    TIME = "time"  # a plank, a hang: seconds
+    CARDIO = "cardio"  # a run, a bike: seconds and, when known, the distance
+
+
 @dataclass(frozen=True)
 class NewExerciseEntity:
     """An exercise a user creates; library exercises are seeded by migrations."""
@@ -78,6 +89,7 @@ class NewExerciseEntity:
     is_compound: bool
     weight_type: WeightType
     step: Decimal
+    record_type: RecordType = RecordType.WEIGHTED
 
 
 @dataclass(frozen=True)
@@ -99,6 +111,7 @@ class ExerciseEntity:
     technique: tuple[str, ...]
     technique_mistakes: tuple[str, ...] = ()
     technique_tips: tuple[str, ...] = ()
+    record_type: RecordType = RecordType.WEIGHTED
 
 
 @dataclass(frozen=True)

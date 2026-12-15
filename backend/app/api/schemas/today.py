@@ -14,7 +14,7 @@ from app.api.schemas.limit import (
 from app.api.schemas.plan import PlannedWorkoutData, map_planned_to_data
 from app.application.use_cases.get_today import Today, TodayDay
 from app.application.use_cases.list_history import HistoryItem
-from app.domain.entities.exercise import Muscle
+from app.domain.entities.exercise import Muscle, RecordType
 from app.domain.entities.workout import WorkoutSource
 from app.engine.progress import Status
 
@@ -33,6 +33,7 @@ class DayChoiceData(BaseModel):
 class TodayExerciseData(BaseModel):
     exercise_id: int
     name: str
+    record_type: RecordType
     suggestion: SuggestionData
     record_close: bool
     stall: Status | None
@@ -164,6 +165,7 @@ def map_today_to_response(today: Today) -> TodayResponse:
                 TodayExerciseData(
                     exercise_id=row.exercise.id,
                     name=row.exercise.name,
+                    record_type=row.exercise.record_type,
                     suggestion=map_suggestion_to_data(row.suggestion),
                     record_close=row.record_close,
                     stall=row.stall,

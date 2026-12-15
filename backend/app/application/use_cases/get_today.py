@@ -8,7 +8,7 @@ from decimal import Decimal
 from app.application.services.workout_view import RestRules, map_settings_to_addons
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
-from app.domain.entities.exercise import ExerciseEntity, Muscle
+from app.domain.entities.exercise import ExerciseEntity, Muscle, RecordType
 from app.domain.entities.limit import LimitEntity
 from app.domain.entities.plan import PlannedWorkoutEntity
 from app.domain.entities.preferences import (
@@ -352,8 +352,10 @@ class GetToday:
             best = max((s.values.weight for p in done for s in p.sets), default=None)
             body = body_of(weight_type, body_weight, self._config)
             progress = progress_of(done, today, self._config, body, since)
+            weighted = exercise.record_type == RecordType.WEIGHTED
             stalled = (
                 settings.plateau
+                and weighted
                 and pain is None
                 and progress.status in (Status.DECLINE, Status.PLATEAU)
             )
@@ -381,7 +383,7 @@ class GetToday:
             second = plan.superset_group is not None and any(
                 o.plan.superset_group == plan.superset_group for o in day.exercises[:position]
             )
-            if done and not second and not warmed & set(exercise.primary_muscles):
+            if weighted and done and not second and not warmed & set(exercise.primary_muscles):
                 warmups = warmup_sets(
                     weight,
                     step,

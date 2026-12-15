@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 
-from app.domain.entities.exercise import ExerciseEntity, Muscle, WeightType
+from app.domain.entities.exercise import ExerciseEntity, Muscle, RecordType, WeightType
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.services.muscle_volume import counted_sets, shares
 
@@ -65,7 +65,7 @@ def muscle_trends(
         for item in workout.exercises:
             exercise = exercises.get(item.exercise_id)
             done = counted_sets(workout, item)
-            if exercise is None or not done:
+            if exercise is None or not done or exercise.record_type == RecordType.CARDIO:
                 continue
             kilos = sum((_kilos(exercise, s.weight, s.reps) for s in done), Decimal(0))
             for muscle, share in shares(exercise, secondary).items():

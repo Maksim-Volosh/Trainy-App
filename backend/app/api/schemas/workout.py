@@ -15,7 +15,7 @@ from app.api.schemas.exercise import (
 from app.api.schemas.limit import CautionNote, PainData, map_to_pain
 from app.api.schemas.record import RecordData, map_record
 from app.application.services.workout_view import ExerciseView, WorkoutView
-from app.domain.entities.exercise import Equipment, ExerciseEntity, WeightType
+from app.domain.entities.exercise import Equipment, ExerciseEntity, RecordType, WeightType
 from app.domain.entities.workout import (
     FeltEasier,
     Hardship,
@@ -42,9 +42,11 @@ class StartWorkoutRequest(BaseModel):
 class SetValuesData(BaseModel):
     type: SetType
     weight: Annotated[float, Field(ge=-1000, le=2000)]
-    reps: Annotated[int, Field(ge=0, le=1000)]
+    # Seconds for a time or cardio exercise, so the limit is a day.
+    reps: Annotated[int, Field(ge=0, le=86400)]
     reps_in_reserve: Annotated[int, Field(ge=0, le=10)] | None = None
     note: Comment | None = None
+    distance_km: Annotated[float, Field(ge=0, le=1000)] | None = None
 
 
 class NewSetRequest(SetValuesData):
@@ -101,6 +103,7 @@ class LoggedSetData(BaseModel):
     reps: int
     reps_in_reserve: int | None
     note: str | None
+    distance_km: float | None
     record: RecordData | None
 
 
@@ -135,6 +138,7 @@ class WorkoutExerciseData(BaseModel):
     name: str
     image: str | None
     weight_type: WeightType
+    record_type: RecordType
     equipment: Equipment
     step: float
     rest_seconds: int
@@ -205,6 +209,11 @@ def map_data_to_values(data: SetValuesData) -> SetValues:
         reps=data.reps,
         reps_in_reserve=data.reps_in_reserve,
         note=data.note or None,
+        distance_km=(
+            None
+            if data.distance_km is None
+            else Decimal(str(data.distance_km)).quantize(Decimal("0.01"))
+        ),
     )
 
 
@@ -222,6 +231,7 @@ def _map_set(item: LoggedSetEntity, record: Record | None) -> LoggedSetData:
         reps=values.reps,
         reps_in_reserve=values.reps_in_reserve,
         note=values.note,
+        distance_km=None if values.distance_km is None else float(values.distance_km),
         record=map_record(record),
     )
 
@@ -235,6 +245,7 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         name=exercise.name,
         image=image_base_url + exercise.images[0] if exercise.images else None,
         weight_type=view.weight_type,
+        record_type=view.exercise.record_type,
         equipment=exercise.equipment,
         step=float(view.step),
         rest_seconds=view.rest_seconds,
