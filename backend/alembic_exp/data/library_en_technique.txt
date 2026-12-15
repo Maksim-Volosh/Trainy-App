@@ -1285,3 +1285,173 @@
 Разведения гантелей на наклонной скамье (головой вниз)|T|Set the elbow bend angle at the start of the movement and keep it unchanged through the whole range.
 Разведения гантелей на наклонной скамье (головой вниз)|T|At the top make a short pause, consciously squeezing the lower chest.
 Разведения гантелей на наклонной скамье (головой вниз)|T|Lower the dumbbells noticeably slowly, controlling the stretch over two to three seconds.
+Жим в тренажере на грудь|S|Sit at the chest press machine with your back against the pad.
+Жим в тренажере на грудь|S|Adjust the seat and handles to fit your height.
+Жим в тренажере на грудь|S|Grip the handles with your palms facing down.
+Жим в тренажере на грудь|S|As you exhale, push the handles away from you, fully straightening your arms.
+Жим в тренажере на грудь|S|Focus on using your chest muscles to do the press.
+Жим в тренажере на грудь|S|As you inhale, slowly return the handles to the starting position, controlling the movement and feeling a stretch in the chest.
+Жим в тренажере на грудь|M|Setting the seat too high lifts the elbows above shoulder level and creates a dangerous load on the shoulder joints.
+Жим в тренажере на грудь|M|Lifting the shoulder blades and shoulders off the backrest at the top moves the mechanical tension from the chest to the front delts.
+Жим в тренажере на грудь|M|Fully locking out the elbows at the end of the press takes load off the target muscles and overloads the joints.
+Жим в тренажере на грудь|M|Returning the weight sharply without controlling the negative phase reduces muscle tension and raises the risk of tendon micro-injuries.
+Жим в тренажере на грудь|T|Adjust the seat so the machine handles are at mid or lower chest level.
+Жим в тренажере на грудь|T|Keep the shoulder blades squeezed together and pressed firmly against the pad through the whole set.
+Жим в тренажере на грудь|T|At the point of maximal press, pause for a second without locking out the elbow joints.
+Разведение рук на наклонной скамье в тренажере|S|Lie on the incline bench of the lever fly machine.
+Разведение рук на наклонной скамье в тренажере|S|Take the handles with your arms extended and a slight bend in the elbows.
+Разведение рук на наклонной скамье в тренажере|S|Bring the handles together in front of your chest in an arc.
+Разведение рук на наклонной скамье в тренажере|S|Squeeze your upper chest in the center.
+Разведение рук на наклонной скамье в тренажере|S|Return to the starting position under control, feeling a stretch in the chest.
+Разведение рук на наклонной скамье в тренажере|M|Excessively bending and straightening the arms at the elbows turns the fly into a pressing movement and takes the load off the chest muscles.
+Разведение рук на наклонной скамье в тренажере|M|Taking the handles back too deep creates a dangerous overstretch in the shoulder joint.
+Разведение рук на наклонной скамье в тренажере|M|Lifting the shoulder blades and rounding the shoulders forward at the closing point reduces chest involvement and overloads the shoulder girdle.
+Разведение рук на наклонной скамье в тренажере|T|Keep the elbows slightly bent and rigidly fixed through the whole range.
+Разведение рук на наклонной скамье в тренажере|T|Adjust the seat height so the plane of the handles' movement passes exactly at the level of the upper third of the chest.
+Разведение рук на наклонной скамье в тренажере|T|At the point of maximal closing hold a one-second pause for peak contraction of the target fibers.
+Сведения рук в тренажере|S|Sit at the pec fly machine with your back against the pad.
+Сведения рук в тренажере|S|Adjust the seat and pads so your arms are at shoulder level when you hold the handles.
+Сведения рук в тренажере|S|Take the handles with your arms slightly bent at the elbows.
+Сведения рук в тренажере|S|Inhale and brace your abs. As you exhale, bring the handles together in front of you, tensing your chest muscles.
+Сведения рук в тренажере|S|The movement should be controlled; focus on using the chest muscles to bring your arms together.
+Сведения рук в тренажере|S|Avoid using momentum; move the handles smoothly and steadily.
+Сведения рук в тренажере|S|Slowly return the handles to the starting position, controlling the movement and feeling a stretch in the chest.
+Сведения рук в тренажере|M|Taking the elbows back too far at the start creates a dangerous overstretch and overloads the shoulder joints.
+Сведения рук в тренажере|M|Fully straightening the arms at the elbows moves the mechanical tension from the chest to the elbow joints and ligaments.
+Сведения рук в тренажере|M|Lifting the shoulder blades off the backrest and rounding the shoulders shifts the load to the front delts.
+Сведения рук в тренажере|M|Using momentum to bring the handles together reduces the time the muscles are under load and raises the risk of injury.
+Сведения рук в тренажере|T|Adjust the seat height so the machine handles are exactly at mid-chest level.
+Сведения рук в тренажере|T|Keep the elbows slightly bent and fixed at the same angle through the whole rep.
+Сведения рук в тренажере|T|At the point of maximal closing pause for a second for an emphasized contraction of the chest muscles.
+Жим в блочном тренажере на среднюю часть груди|S|Stand in the middle of the cable crossover with both pulleys set at chest height.
+Жим в блочном тренажере на среднюю часть груди|S|Attach one handle to each pulley and take hold of them.
+Жим в блочном тренажере на среднюю часть груди|S|Take a small step forward from the center, feet shoulder-width apart and knees slightly bent.
+Жим в блочном тренажере на среднюю часть груди|S|Start with your arms extended at chest level, elbows slightly bent, palms facing down.
+Жим в блочном тренажере на среднюю часть груди|S|Inhale and brace your abs. As you exhale, bring your hands together in front of you at chest level.
+Жим в блочном тренажере на среднюю часть груди|S|Focus on using your chest muscles to do the squeezing motion.
+Жим в блочном тренажере на среднюю часть груди|S|Slowly return your arms to the starting position, keeping constant tension on the cables.
+Жим в блочном тренажере на среднюю часть груди|M|Taking the elbows back too far at the start point puts excess load on the front capsule of the shoulder joint.
+Жим в блочном тренажере на среднюю часть груди|M|Using momentum and swaying the torso forward reduces chest isolation and overloads the lower back.
+Жим в блочном тренажере на среднюю часть груди|M|Rounding the shoulders and shrugging them to the ears moves the main tension to the front delts and upper traps.
+Жим в блочном тренажере на среднюю часть груди|T|Fix the torso in a stable position with the abs tight and a slight forward lean.
+Жим в блочном тренажере на среднюю часть груди|T|Throughout the path of the movement keep the elbows in line with the forearms and cables.
+Жим в блочном тренажере на среднюю часть груди|T|At the point of maximal press, pause for a second for an emphasized chest contraction.
+Жим в нижнем блоке на грудь|S|Attach the handles to the low pulleys on the cable crossover.
+Жим в нижнем блоке на грудь|S|Stand in the center of the machine with your feet shoulder-width apart.
+Жим в нижнем блоке на грудь|S|Take the handles with your palms facing down, arms extended at chest level.
+Жим в нижнем блоке на грудь|S|Lean slightly forward at the waist, keeping your back straight.
+Жим в нижнем блоке на грудь|S|Inhale and brace your abs. As you exhale, press the handles forward and together, fully straightening your arms.
+Жим в нижнем блоке на грудь|S|Focus on using your chest muscles for the movement and keep your elbows slightly bent.
+Жим в нижнем блоке на грудь|S|Squeeze your chest muscles at the end of the movement.
+Жим в нижнем блоке на грудь|S|Slowly return the handles to the starting position, controlling the movement and keeping tension in the chest.
+Жим в нижнем блоке на грудь|M|Leaning the torso too far forward turns the movement into a horizontal press and takes the load off the upper chest.
+Жим в нижнем блоке на грудь|M|Flaring the elbows too high overloads the shoulder joints and creates a risk of rotator cuff injury.
+Жим в нижнем блоке на грудь|M|Jerking the torso and using momentum reduces tension in the target muscles and raises the risk of ligament strain.
+Жим в нижнем блоке на грудь|M|Fully locking the elbows at the peak point takes tension off the chest muscles and moves it to the joints.
+Жим в нижнем блоке на грудь|T|For better stability, put one foot forward, locking the pelvis and bracing the core.
+Жим в нижнем блоке на грудь|T|At the top of the movement pause for a second, emphasizing the peak contraction of the chest.
+Жим в нижнем блоке на грудь|T|Returning the handles to the start should take at least two to three seconds under full muscle control.
+Жим на наклонной скамье в кроссовере|S|Set up an incline bench in front of the cable machine.
+Жим на наклонной скамье в кроссовере|S|Take the pulley handles and lie back on the bench.
+Жим на наклонной скамье в кроссовере|S|Position your hands at chest level with your elbows bent.
+Жим на наклонной скамье в кроссовере|S|Press the handles up and bring them together, fully straightening your arms.
+Жим на наклонной скамье в кроссовере|S|Lower them back to chest level under control.
+Жим на наклонной скамье в кроссовере|M|Setting the bench at too steep an angle moves the main load from the upper chest to the front delts.
+Жим на наклонной скамье в кроссовере|M|Flaring the elbows too far out to the sides creates a dangerous overload of the shoulder joint capsule.
+Жим на наклонной скамье в кроссовере|M|Lowering the handles too deep at the bottom overstretches the shoulder ligaments under load.
+Жим на наклонной скамье в кроссовере|M|Sharply straightening the arms with the elbow joints locked at the top drops useful tension from the target muscles.
+Жим на наклонной скамье в кроссовере|T|Set the bench angle within 30–45 degrees for maximal activation of the upper chest.
+Жим на наклонной скамье в кроссовере|T|Bring the handles together in a smooth arc at the top of the movement to achieve maximal peak contraction of the chest fibers.
+Жим на наклонной скамье в кроссовере|T|Keep the shoulder blades squeezed together and pressed against the backrest through the whole path of the press.
+Жим на скамье в кроссовере|S|Set a bench between two cable machines at chest height.
+Жим на скамье в кроссовере|S|Lie on the bench and take the pulley handles.
+Жим на скамье в кроссовере|S|Position your hands at chest level with your elbows bent.
+Жим на скамье в кроссовере|S|Press the handles forward and bring them together, fully straightening your arms.
+Жим на скамье в кроссовере|S|Return to the starting position under control.
+Жим на скамье в кроссовере|M|Flaring the elbows too high at shoulder-joint level, which overloads the rotator cuff of the shoulder.
+Жим на скамье в кроссовере|M|Lifting the lower back and shoulder blades off the bench while pressing the weight, which reduces the isolated load on the chest muscles.
+Жим на скамье в кроссовере|M|Sharply returning the handles to the start without controlling the eccentric phase, which raises the risk of shoulder injury.
+Жим на скамье в кроссовере|M|An asymmetric setup of the crossover pulleys or the bench, which leads to an uneven load distribution between the right and left sides.
+Жим на скамье в кроссовере|T|Bring the handles together in an arc forward and inward, focusing on peak contraction of the chest at the top.
+Жим на скамье в кроссовере|T|Set the pulley height exactly at chest level or slightly lower to keep an anatomically safe press path.
+Жим на скамье в кроссовере|T|Keep your feet steady on the floor and your shoulder blades pressed into the bench through the whole set.
+Жим от груди сидя в кроссовере|S|Sit on a bench positioned between two pulleys at chest height.
+Жим от груди сидя в кроссовере|S|Take the pulley handles and position them at chest level with your elbows bent.
+Жим от груди сидя в кроссовере|S|Press the handles forward and bring them together, fully straightening your arms.
+Жим от груди сидя в кроссовере|S|Squeeze your chest muscles in the center.
+Жим от груди сидя в кроссовере|S|Return to the starting position under control.
+Жим от груди сидя в кроссовере|M|Lifting the shoulders and shoulder blades off the bench back while pressing the weight forward, which moves the load from the chest to the front delts.
+Жим от груди сидя в кроссовере|M|Flaring the elbows too far out to the sides at shoulder level or above, which creates a damaging twisting torque in the shoulder joint.
+Жим от груди сидя в кроссовере|M|Sharply returning the handles back without controlling the eccentric phase, which raises the risk of ligament strain.
+Жим от груди сидя в кроссовере|M|Rigidly locking the elbows at the point of full arm extension, which removes muscle tension.
+Жим от груди сидя в кроссовере|T|Keep the shoulder blades squeezed together and pressed firmly against the support through the whole set.
+Жим от груди сидя в кроссовере|T|At the end of the range it is useful to bring the handles slightly closer together for maximal peak contraction of the chest.
+Жим от груди сидя в кроссовере|T|Set the seat and pulley height so the cable travels exactly at mid-chest level.
+Жим от груди стоя в кроссовере|S|Set the crossover pulleys at chest height.
+Жим от груди стоя в кроссовере|S|Take both handles and step forward into a split stance.
+Жим от груди стоя в кроссовере|S|Position your hands at chest level with your elbows bent.
+Жим от груди стоя в кроссовере|S|Press both handles forward until your arms are fully straight, bringing them together.
+Жим от груди стоя в кроссовере|S|Slowly return to the starting position under control.
+Жим от груди стоя в кроссовере|S|Keep your torso tight and do not arch your back.
+Жим от груди стоя в кроссовере|M|Leaning the torso too far forward moves the emphasis from the chest to the front delts and puts excess pressure on the lower back.
+Жим от груди стоя в кроссовере|M|Taking the elbows back too far at the start point overstretches the shoulder joint ligaments and raises the risk of injury.
+Жим от груди стоя в кроссовере|M|A sharp, uncontrolled return of the handles takes the eccentric load off the muscles and overloads the connective tissue.
+Жим от груди стоя в кроссовере|T|Use a stable split stance, putting one foot forward for solid balance against the resistance of the cables.
+Жим от груди стоя в кроссовере|T|Bring the handles slightly together in front of you at the end point of the movement for maximal peak contraction of the chest.
+Жим от груди стоя в кроссовере|T|Keep the abs under constant tension through the whole path to avoid arching the lower back.
+Попеременное разведение в кроссовере|S|Stand between two pulleys set at chest level.
+Попеременное разведение в кроссовере|S|Take the handles with opposite hands (the right hand takes the left handle, the left hand takes the right).
+Попеременное разведение в кроссовере|S|Step forward to create tension.
+Попеременное разведение в кроссовере|S|Press the handles forward and bring them together in front of your chest.
+Попеременное разведение в кроссовере|S|Return to the starting position under control, feeling a stretch in the chest.
+Попеременное разведение в кроссовере|M|Fully straightening the arms at the elbows overloads the elbow joints and takes tension off the target muscles.
+Попеременное разведение в кроссовере|M|Swaying the torso to get the weight past the sticking point reduces the load on the chest and raises the risk of a lower-back injury.
+Попеременное разведение в кроссовере|M|Taking the arms back too far in the negative phase creates a dangerous overstretch of the front of the shoulder joint.
+Попеременное разведение в кроссовере|T|Keep a constant soft angle in the elbows through the whole path of the movement.
+Попеременное разведение в кроссовере|T|Pause for a second at the point of maximal closing in front of the chest to strengthen the muscle contraction.
+Попеременное разведение в кроссовере|T|Use a stable split stance with a slight forward lean of the torso for better balance.
+Разведение рук в кроссовере на наклонной скамье|S|Set an incline bench between the two low pulleys.
+Разведение рук в кроссовере на наклонной скамье|S|Lie on the bench and take the pulley handles.
+Разведение рук в кроссовере на наклонной скамье|S|Start with your arms extended over your chest with a slight bend in the elbows.
+Разведение рук в кроссовере на наклонной скамье|S|Lower the handles out to the sides in an arc.
+Разведение рук в кроссовере на наклонной скамье|S|Bring the handles back together over your chest, tensing your upper chest.
+Разведение рук в кроссовере на наклонной скамье|M|Bending the elbows too much turns the fly into a pressing movement and takes the isolated load off the chest muscles.
+Разведение рук в кроссовере на наклонной скамье|M|Setting the bench at too high an angle shifts the focus from the upper chest to the front heads of the delts.
+Разведение рук в кроссовере на наклонной скамье|M|Lowering the handles excessively deep overstretches the shoulder joint capsule and raises the risk of injury.
+Разведение рук в кроссовере на наклонной скамье|M|Using momentum while bringing the arms together cancels the advantage of the cable machine's constant resistance.
+Разведение рук в кроссовере на наклонной скамье|T|Set the bench angle in the 30–45 degree range for optimal isolation of the clavicular portion of the chest.
+Разведение рук в кроссовере на наклонной скамье|T|Keep the elbow joints fixed in a slightly bent position through the whole range.
+Разведение рук в кроссовере на наклонной скамье|T|At the point of maximal closing hold a one-second pause, additionally tensing the upper chest.
+Разведение рук в кроссовере на наклонной скамье вниз|S|Set a decline bench between the two low pulleys.
+Разведение рук в кроссовере на наклонной скамье вниз|S|Lie on the bench and take the pulley handles.
+Разведение рук в кроссовере на наклонной скамье вниз|S|Start with your arms extended over your chest with a slight bend in the elbows.
+Разведение рук в кроссовере на наклонной скамье вниз|S|Lower the handles out to the sides in an arc, feeling a stretch in your chest.
+Разведение рук в кроссовере на наклонной скамье вниз|S|Bring the handles back together over your chest.
+Разведение рук в кроссовере на наклонной скамье вниз|M|Bending the arms too much at the elbows turns the fly into a pressing movement, taking the isolating load off the chest muscles.
+Разведение рук в кроссовере на наклонной скамье вниз|M|Lowering the handles too far below torso level overloads the shoulder joint capsule and raises the risk of injury.
+Разведение рук в кроссовере на наклонной скамье вниз|M|Jerking the handles together with momentum reduces muscle tension and gets in the way of a quality peak contraction.
+Разведение рук в кроссовере на наклонной скамье вниз|M|Setting the bench at too steep an angle increases the unwanted rush of blood to the head and moves the focus away from the target areas.
+Разведение рук в кроссовере на наклонной скамье вниз|T|Set a small angle in the elbows at the start of the movement and keep it unchanged through the whole path.
+Разведение рук в кроссовере на наклонной скамье вниз|T|At the point of maximal closing it is useful to pause for a second for an emphasized contraction of the lower chest.
+Разведение рук в кроссовере на наклонной скамье вниз|T|Lower the weight noticeably slowly, controlling the stretch over two to three seconds.
+Разведение рук в кроссовере с упором грудью|S|Set an incline or flat bench in front of the cable machine, between the two pulleys.
+Разведение рук в кроссовере с упором грудью|S|Lie with your chest on the bench and take the pulley handles.
+Разведение рук в кроссовере с упором грудью|S|With your elbows slightly bent, bring the handles together in front of your chest in an arc.
+Разведение рук в кроссовере с упором грудью|S|Squeeze your chest muscles in the center.
+Разведение рук в кроссовере с упором грудью|S|Return to the starting position under control.
+Разведение рук в кроссовере с упором грудью|M|Bending the arms too much at the elbows turns the fly into a press and reduces the load on the chest muscles.
+Разведение рук в кроссовере с упором грудью|M|Lifting the chest off the bench back brings in torso momentum and cancels the stabilizing effect of the support.
+Разведение рук в кроссовере с упором грудью|M|Lowering the arms too deep back overloads the front capsule of the shoulder joint and raises the risk of injury.
+Разведение рук в кроссовере с упором грудью|T|Keep a constant small angle in the elbows through the whole range of motion.
+Разведение рук в кроссовере с упором грудью|T|At the point of maximal closing pause for a second for a powerful peak contraction of the chest.
+Разведение рук в кроссовере с упором грудью|T|Set the bench angle and pulley height so the cable travels exactly in the plane of the muscle fibers.
+Разведение рук лежа в кроссовере|S|Lie on a flat bench positioned between two low pulleys.
+Разведение рук лежа в кроссовере|S|Take the pulley handles and extend your arms over your chest with a slight bend in the elbows.
+Разведение рук лежа в кроссовере|S|Lower the handles out to the sides in an arc until you feel a stretch in your chest.
+Разведение рук лежа в кроссовере|S|Bring the handles back together over your chest.
+Разведение рук лежа в кроссовере|M|Bending the arms too much at the elbow joints turns the movement into a press, reducing isolation of the chest muscles.
+Разведение рук лежа в кроссовере|M|Lowering the handles below the plane of the bench creates a dangerous overstretch of the front of the shoulder joint.
+Разведение рук лежа в кроссовере|M|Lifting the shoulder blades off the bench and rounding the shoulders forward moves the load from the chest to the front delts.
+Разведение рук лежа в кроссовере|T|Set a small elbow bend angle and keep it constant through the whole range.
+Разведение рук лежа в кроссовере|T|At the top, think not just of bringing the hands together but of bringing the biceps toward each other for peak chest contraction.
+Разведение рук лежа в кроссовере|T|Lower the weight slowly and under control, avoiding momentum and jerks at the bottom of the stretch.
