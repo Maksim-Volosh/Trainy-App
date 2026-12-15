@@ -33,6 +33,8 @@ class DayItem:
     primary: tuple[str, ...]
     secondary: tuple[str, ...]
     superset_group: int | None = None  # the same number for the two of a pair
+    # Time the exercise takes whatever the sets: a run or a bike is one long set.
+    fixed_seconds: int = 0
 
     @property
     def is_main(self) -> bool:
@@ -70,6 +72,7 @@ def estimate_seconds(items: Sequence[DayItem], config: EngineConfig) -> int:
             i.sets * config.set_seconds
             + (0 if i.key in paired else max(0, i.sets - 1) * i.rest_seconds)
             + i.warmups * config.warmup_set_seconds
+            + i.fixed_seconds
             for i in items
         )
         + sum(max(0, max(a.sets, b.sets) - 1) * config.pair_rest_seconds for a, b in pairs)

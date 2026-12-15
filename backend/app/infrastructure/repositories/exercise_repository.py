@@ -44,6 +44,7 @@ def map_model_to_entity(model: ExerciseModel) -> ExerciseEntity:
         technique_mistakes=tuple(model.technique_mistakes),
         technique_tips=tuple(model.technique_tips),
         record_type=RecordType(model.record_type),
+        has_distance=model.has_distance,
     )
 
 
@@ -60,6 +61,7 @@ def map_entity_to_values(exercise: ExerciseEntity | NewExerciseEntity) -> dict[s
         "is_compound": exercise.is_compound,
         "weight_type": exercise.weight_type,
         "record_type": exercise.record_type,
+        "has_distance": exercise.has_distance,
         "step": exercise.step,
     }
 

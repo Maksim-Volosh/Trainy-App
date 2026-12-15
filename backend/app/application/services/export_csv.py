@@ -11,9 +11,12 @@ oldest first. Columns:
 - type: work, warmup, drop or failure;
 - weight_kg: as recorded; negative means assistance;
 - weight_type: total, per_dumbbell, added or assisted;
-- reps;
+- reps: repetitions, or seconds when `record_type` is time or cardio, or `timed` is 1;
 - reps_in_reserve: 0-4 (4 means four or more), empty if not marked;
-- note.
+- note;
+- record_type: weighted, reps, flex, time or cardio;
+- timed: 1 when the reps of the set are seconds (an exercise done by reps or by time);
+- distance_km: of a cardio set, empty if not marked.
 """
 
 import csv
@@ -35,6 +38,9 @@ COLUMNS = (
     "reps",
     "reps_in_reserve",
     "note",
+    "record_type",
+    "timed",
+    "distance_km",
 )
 # A cell starting with one of these is run as a formula by spreadsheets.
 _FORMULA_STARTS = ("=", "+", "-", "@")
@@ -77,6 +83,9 @@ def workouts_to_csv(
                         values.reps,
                         "" if values.reps_in_reserve is None else values.reps_in_reserve,
                         _text(values.note),
+                        exercise.record_type.value,
+                        1 if values.timed else 0,
+                        "" if values.distance_km is None else f"{values.distance_km.normalize():f}",
                     )
                 )
     return buffer.getvalue().encode("utf-8-sig")

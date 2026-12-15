@@ -38,7 +38,10 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
   const allDone =
     workout.shortened &&
     workout.exercises.every(
-      (item) => item.sets.filter((s) => s.type !== 'warmup').length >= (item.plan?.sets ?? 1),
+      (item) =>
+        item.sets.filter((s) => s.type !== 'warmup').length >=
+        // Without weight there is no plan of sets: one is enough.
+        (item.record_type === 'weighted' ? (item.plan?.sets ?? 1) : 1),
     );
 
   const save = (change: { felt_easier?: Easier; note?: string | null }) =>

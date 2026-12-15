@@ -33,6 +33,7 @@ class ExerciseModel(Base):
     technique_tips: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
     hidden: Mapped[bool] = mapped_column(server_default="false")
     record_type: Mapped[str] = mapped_column(String(16), server_default="weighted")
+    has_distance: Mapped[bool] = mapped_column(server_default="false")
 
 
 class ExerciseSettingsModel(Base):

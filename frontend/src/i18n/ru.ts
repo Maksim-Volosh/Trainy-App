@@ -431,6 +431,7 @@ export const ru = {
   'movement.abs': 'Пресс',
   'movement.other': 'Другое',
 
+  'form.hasDistance': 'Записывать километры',
   'form.recordType': 'Как записывать',
   'recordType.weighted': 'Вес и повторы',
   'recordType.reps': 'Только повторы (без веса)',

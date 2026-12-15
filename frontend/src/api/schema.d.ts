@@ -1509,6 +1509,11 @@ export interface components {
       weight_type: components['schemas']['WeightType'];
       /** @default weighted */
       record_type: components['schemas']['RecordType'];
+      /**
+       * Has Distance
+       * @default false
+       */
+      has_distance: boolean;
     };
     /** ExerciseResponse */
     ExerciseResponse: {
@@ -1529,6 +1534,8 @@ export interface components {
       /** Is Custom */
       is_custom: boolean;
       record_type: components['schemas']['RecordType'];
+      /** Has Distance */
+      has_distance: boolean;
       /** Images */
       images: string[];
       /** Technique */
@@ -1588,6 +1595,11 @@ export interface components {
       slug?: string | null;
       /** @default weighted */
       record_type: components['schemas']['RecordType'];
+      /**
+       * Has Distance
+       * @default false
+       */
+      has_distance: boolean;
     };
     /**
      * Experience
@@ -2896,6 +2908,8 @@ export interface components {
       image: string | null;
       weight_type: components['schemas']['WeightType'];
       record_type: components['schemas']['RecordType'];
+      /** Has Distance */
+      has_distance: boolean;
       equipment: components['schemas']['Equipment'];
       /** Step */
       step: number;

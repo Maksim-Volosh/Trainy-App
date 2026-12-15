@@ -14,6 +14,7 @@ RUN = {
     "is_compound": False,
     "weight_type": "total",
     "record_type": "cardio",
+    "has_distance": True,
 }
 
 

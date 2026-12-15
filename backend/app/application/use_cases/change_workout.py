@@ -1,7 +1,7 @@
 from dataclasses import replace
 
 from app.application.services.workout_planner import WorkoutPlanner
-from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.exercise import ExerciseEntity, alike_record
 from app.domain.entities.workout import (
     Hardship,
     NewWorkoutExerciseEntity,
@@ -256,6 +256,7 @@ class ChangeWorkout:
             e
             for e in await self._exercises.search(user_id, "", None, None)
             if e.id not in taken
+            and alike_record(current, e)
             and muscles & {*e.primary_muscles, *e.secondary_muscles}
             and (equipment is None or e.equipment == equipment)
         ]

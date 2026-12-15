@@ -93,6 +93,7 @@ class NewExerciseEntity:
     weight_type: WeightType
     step: Decimal
     record_type: RecordType = RecordType.WEIGHTED
+    has_distance: bool = False  # a cardio exercise written with kilometres
 
 
 @dataclass(frozen=True)
@@ -115,6 +116,7 @@ class ExerciseEntity:
     technique_mistakes: tuple[str, ...] = ()
     technique_tips: tuple[str, ...] = ()
     record_type: RecordType = RecordType.WEIGHTED
+    has_distance: bool = False
 
 
 @dataclass(frozen=True)
@@ -125,3 +127,16 @@ class ExerciseSettingsEntity:
     rest_seconds: int | None
     weight_type: WeightType | None
     note: str | None
+
+
+_WITHOUT_WEIGHT = {RecordType.REPS, RecordType.FLEX, RecordType.TIME}
+
+
+def alike_record(current: ExerciseEntity, other: ExerciseEntity) -> bool:
+    """Whether one can stand in for the other: a run for a squat never can.
+
+    An exercise with weight is replaced by one with weight, cardio by cardio, and those done
+    by repetitions or by time by each other.
+    """
+    first, second = current.record_type, other.record_type
+    return first == second or {first, second} <= _WITHOUT_WEIGHT

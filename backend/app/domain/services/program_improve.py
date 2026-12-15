@@ -10,7 +10,13 @@ from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
 from decimal import Decimal
 
-from app.domain.entities.exercise import Equipment, ExerciseEntity, Muscle, MuscleGroup
+from app.domain.entities.exercise import (
+    Equipment,
+    ExerciseEntity,
+    Muscle,
+    MuscleGroup,
+    RecordType,
+)
 from app.domain.entities.limit import LimitEntity
 from app.domain.entities.preferences import Area, Experience
 from app.domain.entities.program import ProgramEntity
@@ -101,6 +107,7 @@ def _candidates(
         for e in library
         if e.owner_id is None
         and not (e.slug or "").startswith("g-")
+        and e.record_type == RecordType.WEIGHTED
         and muscle in e.primary_muscles
         and e.id not in used
         and e.id not in marked

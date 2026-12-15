@@ -2,7 +2,7 @@
 
 from collections.abc import Callable
 
-from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.exercise import ExerciseEntity, RecordType
 from app.domain.entities.workout import SetType, WorkoutEntity
 from app.engine.config import EngineConfig
 from app.engine.day_plan import DayItem, estimate_seconds, time_factor
@@ -19,6 +19,13 @@ def personal_factor(
     for workout in workouts:
         done = [s.done_at for e in workout.exercises for s in e.sets if s.done_at]
         if workout.started_at is None or workout.finished_at is None or not done:
+            continue
+        # A run or a bike is not a number of sets: such a workout says nothing of the pace.
+        if any(
+            exercises[e.exercise_id].record_type == RecordType.CARDIO
+            for e in workout.exercises
+            if e.sets
+        ):
             continue
         items = []
         for position, item in enumerate(e for e in workout.exercises if e.sets):

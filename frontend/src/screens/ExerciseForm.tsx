@@ -60,6 +60,7 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
     weight_type: exercise?.defaults.weight_type ?? 'total',
     is_compound: exercise?.is_compound ?? false,
     record_type: exercise?.record_type ?? 'weighted',
+    has_distance: exercise?.has_distance ?? false,
   });
   const [problem, setProblem] = useState<TranslationKey>();
   const [saving, setSaving] = useState(false);
@@ -149,6 +150,16 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
               </option>
             ))}
           </select>
+        </label>
+      )}
+      {data.record_type === 'cardio' && (
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={data.has_distance}
+            onChange={(event) => change({ has_distance: event.target.checked })}
+          />
+          <span>{t('form.hasDistance')}</span>
         </label>
       )}
       {data.record_type === 'weighted' && (

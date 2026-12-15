@@ -37,7 +37,10 @@ function valueOf(entry: History, metric: Metric): number | null {
 }
 
 function metricsOf(kind: Exercise['record_type'], history: History[]): Metric[] {
-  if (kind === 'cardio') return ['minutes', 'km', 'pace'];
+  if (kind === 'cardio') {
+    const far = history.some((entry) => entry.sets.some((set) => set.distance_km));
+    return far ? ['minutes', 'km', 'pace'] : ['minutes'];
+  }
   if (kind === 'time') return ['seconds'];
   if (kind === 'reps') return ['reps'];
   const timed = history.some((entry) => entry.sets.some((set) => set.timed));

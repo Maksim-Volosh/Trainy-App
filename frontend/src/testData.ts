@@ -77,6 +77,7 @@ export const WORKOUT: Workout = {
       image: null,
       weight_type: 'total',
       record_type: 'weighted',
+      has_distance: false,
       equipment: 'barbell',
       step: 2.5,
       rest_seconds: 150,

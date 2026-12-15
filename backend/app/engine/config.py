@@ -177,6 +177,8 @@ class EngineConfig:
     # The time of a set itself, taken off the time between two records to get the rest;
     # also what a set adds to the length of a day.
     set_seconds: int = 45
+    # A usual run or bike when the program gave no goal for it, in seconds.
+    cardio_seconds: int = 1200
     # The estimate of a day: going to the next exercise, a warm-up with its rest, and the
     # whole workout. Product values, made honest for a user by their own factor.
     transition_seconds: int = 90

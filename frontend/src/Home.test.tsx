@@ -14,6 +14,7 @@ const SUMMARY = {
   equipment: 'dumbbell',
   is_custom: false,
   record_type: 'weighted',
+  has_distance: false,
   is_compound: false,
   is_done: false,
   image: null,

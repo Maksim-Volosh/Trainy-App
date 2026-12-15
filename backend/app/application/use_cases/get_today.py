@@ -412,17 +412,22 @@ class GetToday:
                     scheme=plan.scheme,
                 )
             warmed |= set(exercise.primary_muscles)
+            cardio = exercise.record_type == RecordType.CARDIO
             items.append(
                 DayItem(
                     position,
-                    plan.sets,
-                    pause,
+                    1 if cardio else plan.sets,
+                    0 if cardio else pause,
                     len(warmups),
                     exercise.is_compound,
                     plan.priority,
                     tuple(exercise.primary_muscles),
                     tuple(exercise.secondary_muscles),
                     plan.superset_group,
+                    # The goal in minutes when the program has one, else a usual run.
+                    (plan.reps_low if plan.custom else self._config.cardio_seconds)
+                    if cardio
+                    else 0,
                 )
             )
         return TodayDay(

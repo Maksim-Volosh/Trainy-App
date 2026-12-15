@@ -14,6 +14,7 @@ const card = {
   is_compound: false,
   is_custom: false,
   record_type: 'cardio',
+  has_distance: true,
   images: [],
   slug: 'g-38642205ed',
   technique: ['a'],

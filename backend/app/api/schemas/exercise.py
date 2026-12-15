@@ -39,6 +39,7 @@ class ExerciseSummaryResponse(BaseModel):
     image: str | None
     slug: str | None = None
     record_type: RecordType = RecordType.WEIGHTED
+    has_distance: bool = False
 
 
 class ExerciseSettingsData(BaseModel):
@@ -126,6 +127,7 @@ class ExerciseResponse(BaseModel):
     is_compound: bool
     is_custom: bool
     record_type: RecordType
+    has_distance: bool
     images: list[str]
     technique: list[str]
     technique_mistakes: list[str]
@@ -152,6 +154,7 @@ class ExerciseRequest(BaseModel):
     is_compound: bool
     weight_type: WeightType
     record_type: RecordType = RecordType.WEIGHTED
+    has_distance: bool = False
 
 
 class ExerciseCreatedResponse(BaseModel):
@@ -172,6 +175,7 @@ def map_exercise_to_summary(
         image=image_base_url + exercise.images[0] if exercise.images else None,
         slug=exercise.slug,
         record_type=exercise.record_type,
+        has_distance=exercise.has_distance,
     )
 
 
@@ -208,6 +212,7 @@ def map_card_to_response(
         is_compound=exercise.is_compound,
         is_custom=exercise.owner_id is not None,
         record_type=exercise.record_type,
+        has_distance=exercise.has_distance,
         images=[image_base_url + image for image in exercise.images],
         technique=list(exercise.technique),
         technique_mistakes=list(exercise.technique_mistakes),
@@ -320,6 +325,7 @@ def map_request_to_entity(
         weight_type=request.weight_type,
         step=defaults.step(request.equipment),
         record_type=request.record_type,
+        has_distance=request.has_distance and request.record_type == RecordType.CARDIO,
     )
 
 

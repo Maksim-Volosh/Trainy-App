@@ -141,6 +141,7 @@ class WorkoutExerciseData(BaseModel):
     image: str | None
     weight_type: WeightType
     record_type: RecordType
+    has_distance: bool
     equipment: Equipment
     step: float
     rest_seconds: int
@@ -250,6 +251,7 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         image=image_base_url + exercise.images[0] if exercise.images else None,
         weight_type=view.weight_type,
         record_type=view.exercise.record_type,
+        has_distance=view.exercise.has_distance,
         equipment=exercise.equipment,
         step=float(view.step),
         rest_seconds=view.rest_seconds,

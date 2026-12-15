@@ -19,7 +19,12 @@ HALF = Decimal("0.5")
 
 
 def shares(exercise: ExerciseEntity, secondary: Decimal = HALF) -> dict[Muscle, Decimal]:
-    """How much of a set goes to each muscle; `secondary` is the share of a helping muscle."""
+    """How much of a set goes to each muscle; `secondary` is the share of a helping muscle.
+
+    A run or a bike trains no muscle in the sense of the counter and the analysis of a program.
+    """
+    if exercise.record_type == RecordType.CARDIO:
+        return {}
     shares = {m: secondary for m in exercise.secondary_muscles} if secondary > 0 else {}
     return shares | {m: Decimal(1) for m in exercise.primary_muscles}
 

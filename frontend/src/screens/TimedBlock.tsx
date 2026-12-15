@@ -73,13 +73,13 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
       : item.plan?.reps_high || 10;
   const [amount, setAmount] = useState(cardio ? formatNumber(Math.round(start / 60)) : `${start}`);
   const [distance, setDistance] = useState(
-    cardio && last?.distance_km ? formatNumber(last.distance_km) : '',
+    cardio && item.has_distance && last?.distance_km ? formatNumber(last.distance_km) : '',
   );
   const [sending, setSending] = useState(false);
   const key = useRef(crypto.randomUUID());
 
   const amountValue = parseNumber(amount);
-  const km = distance.trim() === '' ? null : parseNumber(distance);
+  const km = !item.has_distance || distance.trim() === '' ? null : parseNumber(distance);
   const seconds = amountValue === null ? null : Math.round(amountValue * (cardio ? 60 : 1));
   const timed = item.record_type === 'flex' && byTime;
   const valid = seconds !== null && seconds > 0 && (distance.trim() === '' || km !== null);
@@ -196,7 +196,7 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
               mode="decimal"
               onChange={setAmount}
             />
-            {cardio && (
+            {cardio && item.has_distance && (
               <Stepper
                 label={t('timed.km')}
                 caption={t('timed.kmOptional')}
