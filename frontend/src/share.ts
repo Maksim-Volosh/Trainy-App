@@ -76,7 +76,7 @@ export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
   canvas.width = W;
   canvas.height = H;
   const c = canvas.getContext('2d')!;
-  const accent = token('--accent') || '#ff8f3f';
+  const accent = token('--accent') || '#6cc4ff';
   const ink = token('--accent-text') || '#1a0f06';
   const text = token('--text') || '#f6f1e8';
   const hint = token('--hint') || '#a39b8e';

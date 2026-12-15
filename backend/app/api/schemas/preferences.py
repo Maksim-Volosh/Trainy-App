@@ -51,7 +51,7 @@ class CoachSettingsData(BaseModel):
     pair_rest_seconds: Annotated[int, Field(ge=30, le=900)] = 120
     bar_weight: Annotated[float, Field(ge=0, le=50)]
     smallest_plate: Annotated[float, Field(gt=0, le=25)]
-    accent: Accent = Accent.ORANGE
+    accent: Accent = Accent.BLUE
     blue_cups: bool = True
     reminder: bool = False
     reminder_hour: Annotated[int, Field(ge=0, le=23)] = 18

@@ -67,7 +67,7 @@ class CoachSettingsEntity:
     pair_rest_seconds: int = 120  # after both exercises of a superset
     bar_weight: Decimal = Decimal("20")
     smallest_plate: Decimal = Decimal("1.25")
-    accent: Accent = Accent.ORANGE
+    accent: Accent = Accent.BLUE
     reminder: bool = False  # the bot reminds about a workout
     reminder_hour: int = 18  # local hour of the day
     timezone: str | None = None  # IANA name; the reminder hour is read in it

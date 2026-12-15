@@ -82,10 +82,10 @@ async def test_the_accent_colour_is_saved(
 ) -> None:
     auth = headers(make_init_data)
     coach = (await client.get("/api/coach-settings", headers=auth)).json()
-    assert coach["accent"] == "orange"
-    saved = await client.put("/api/coach-settings", json=coach | {"accent": "blue"}, headers=auth)
+    assert coach["accent"] == "blue"
+    saved = await client.put("/api/coach-settings", json=coach | {"accent": "orange"}, headers=auth)
     assert saved.status_code == 204
-    assert (await client.get("/api/coach-settings", headers=auth)).json()["accent"] == "blue"
+    assert (await client.get("/api/coach-settings", headers=auth)).json()["accent"] == "orange"
     wrong = await client.put("/api/coach-settings", json=coach | {"accent": "red"}, headers=auth)
     assert wrong.status_code == 422
 
