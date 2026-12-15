@@ -3981,3 +3981,164 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Молотковые сгибания с канатом|T|At the top of the curl, spread the ends of the rope slightly apart to strengthen the peak contraction of the brachialis and forearms.
 Молотковые сгибания с канатом|T|Keep the elbows still and pressed to the torso through the whole path of the movement.
 Молотковые сгибания с канатом|T|Lower the weight under control over two to three seconds, keeping constant cable tension.
+Молотковые сгибания через тело в кроссовере|S|Stand sideways to the cable machine with the pulley set low.
+Молотковые сгибания через тело в кроссовере|S|Grab the handle with the hand farther from the machine, using a neutral (hammer) grip.
+Молотковые сгибания через тело в кроссовере|S|Curl the handle across your body toward the opposite shoulder, keeping your elbow close to your side.
+Молотковые сгибания через тело в кроссовере|S|Squeeze the biceps at the top.
+Молотковые сгибания через тело в кроссовере|S|Lower back down under control.
+Молотковые сгибания через тело в кроссовере|S|Do all the reps on one side, then switch.
+Молотковые сгибания через тело в кроссовере|M|Swinging the torso reduces the load on the target muscles and creates unwanted tension in the lower back.
+Молотковые сгибания через тело в кроссовере|M|Moving the elbow forward or out to the side during the lift shifts the work to the front delt.
+Молотковые сгибания через тело в кроссовере|M|Dropping the weight abruptly without resistance cancels the advantage of constant cable tension in the eccentric phase.
+Молотковые сгибания через тело в кроссовере|T|Keep the elbow pressed against your side through the whole rep.
+Молотковые сгибания через тело в кроссовере|T|A one-second pause at the top helps maximize contraction of the brachialis.
+Молотковые сгибания через тело в кроссовере|T|To stabilize the torso, keep the knees slightly bent and the abs tight.
+Подъем на бицепс в верхнем блоке|S|Stand in the center of the cable crossover machine with the high pulleys on each side.
+Подъем на бицепс в верхнем блоке|S|Grip each pulley handle with an underhand grip (palms up).
+Подъем на бицепс в верхнем блоке|S|Stand with your feet shoulder-width apart and your knees slightly bent.
+Подъем на бицепс в верхнем блоке|S|Inhale and brace your abs. As you exhale, curl your arms toward your shoulders, tensing your biceps.
+Подъем на бицепс в верхнем блоке|S|Keep your upper arms still, focusing on moving only your forearms.
+Подъем на бицепс в верхнем блоке|S|Slowly straighten your arms back to the starting position, controlling the movement.
+Подъем на бицепс в верхнем блоке|M|Moving the elbows forward or down shifts the load from the biceps to the shoulders and lats.
+Подъем на бицепс в верхнем блоке|M|Swinging the torso to overcome the weight reduces isolation and raises the risk of losing balance.
+Подъем на бицепс в верхнем блоке|M|Not fully extending the arms steals range of motion and keeps the biceps from stretching under load.
+Подъем на бицепс в верхнем блоке|T|Keep the elbows still at shoulder level throughout the set.
+Подъем на бицепс в верхнем блоке|T|A one-second pause with maximum biceps tension at the point of peak contraction is useful.
+Подъем на бицепс в верхнем блоке|T|A slight split stance stabilizes the torso more reliably without extra strain on the lower back.
+Разгибания на трицепс в верхнем блоке|S|Stand with your back to the cable machine.
+Разгибания на трицепс в верхнем блоке|S|Attach a rope handle to the pulley and take hold of it with both hands.
+Разгибания на трицепс в верхнем блоке|S|Take a step forward and lean forward slightly, with your feet shoulder-width apart.
+Разгибания на трицепс в верхнем блоке|S|Extend your arms overhead, holding the rope behind your head with your elbows pointing forward.
+Разгибания на трицепс в верхнем блоке|S|Keep your upper arms still and close to your head.
+Разгибания на трицепс в верхнем блоке|S|Inhale and brace your abs. As you exhale, straighten your arms, pushing the rope forward and up until your elbows are fully extended.
+Разгибания на трицепс в верхнем блоке|S|Focus on using your triceps to perform the extension.
+Разгибания на трицепс в верхнем блоке|S|Slowly return to the starting position, controlling the movement and keeping constant tension on the triceps.
+Разгибания на трицепс в верхнем блоке|M|Flaring the elbows too wide to the sides reduces tension in the long head of the triceps and creates a dangerous load on the shoulder joints.
+Разгибания на трицепс в верхнем блоке|M|Moving the humerus forward and back turns the isolation exercise into a press, taking target tension off the triceps.
+Разгибания на трицепс в верхнем блоке|M|Excessive arching of the lower back to hold the weight leads to a loss of torso control and overloads the spine.
+Разгибания на трицепс в верхнем блоке|T|A split stance helps lock the torso in place and avoid shifting under the weight of the stack.
+Разгибания на трицепс в верхнем блоке|T|At full arm extension, spread the ends of the rope slightly apart for maximum peak contraction.
+Разгибания на трицепс в верхнем блоке|T|Lowering the weight behind the head should take two to three seconds to keep constant control and a good stretch of the fibers.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|S|Lie on an incline bench with your feet firmly on the floor.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|S|Hold the EZ-bar above your chest with your arms fully extended, palms facing up.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|S|Keep your elbows still and close together.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|S|Inhale and slowly lower the bar in an arc behind your head, bending your elbows.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|S|Keep the movement controlled and focus on your triceps.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|S|Stop the bar just behind your head to keep tension in the triceps.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|S|As you exhale, straighten your arms, returning the bar to the starting position above your chest.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|M|Flaring the elbows out to the sides reduces the load on the triceps and overloads the shoulder joints.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|M|Moving the humerus forward and back turns the isolation into a pullover and brings in the lats.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|M|Using too much weight provokes jerking and raises the risk of overloading the elbow tendons.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|T|The curved bar of the EZ-bar lets you hold the wrists in a more anatomical position, reducing pressure on the wrist joints.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|T|A bench incline of 30–45 degrees gives optimal stretch of the long head of the triceps.
+Разгибания на трицепс с EZ-штангой на наклонной скамье|T|At the bottom of the range, hold a one-second pause without relaxing the muscles to rule out momentum.
+Разгибания на трицепс сидя с EZ-штангой|S|Sit on a bench, keeping your back straight and your feet firmly on the floor.
+Разгибания на трицепс сидя с EZ-штангой|S|Hold the EZ-bar overhead with your arms fully extended, palms facing up.
+Разгибания на трицепс сидя с EZ-штангой|S|Keep your elbows close to your head and still.
+Разгибания на трицепс сидя с EZ-штангой|S|Inhale and slowly lower the bar behind your head, bending your elbows.
+Разгибания на трицепс сидя с EZ-штангой|S|Keep your upper arms still, focusing on moving only your forearms.
+Разгибания на трицепс сидя с EZ-штангой|S|Lower the bar until your forearms are slightly past a 90-degree angle with your upper arms.
+Разгибания на трицепс сидя с EZ-штангой|S|As you exhale, straighten your arms, raising the bar back to the starting position.
+Разгибания на трицепс сидя с EZ-штангой|M|Flaring the elbows too wide to the sides reduces the load on the triceps and overloads the shoulder joints.
+Разгибания на трицепс сидя с EZ-штангой|M|Excessive arching of the lower back while lowering the bar shifts the load from the target muscle to the spine.
+Разгибания на трицепс сидя с EZ-штангой|M|An incomplete range of motion with no control at the bottom deprives the long head of the triceps of the necessary stretch.
+Разгибания на трицепс сидя с EZ-штангой|M|Using torso momentum to drive the bar up raises the risk of elbow injury and reduces effectiveness.
+Разгибания на трицепс сидя с EZ-штангой|T|Using the EZ-bar lets you take an anatomically neutral grip and remove excess strain from the wrist joints.
+Разгибания на трицепс сидя с EZ-штангой|T|Set the bench back upright or at a slight angle for reliable lower back support.
+Разгибания на трицепс сидя с EZ-штангой|T|Keep the elbows still and pointing forward throughout the set.
+Разгибания на трицепс сидя со штангой над головой|S|Sit on a bench. Hold the barbell with both hands in an overhand grip and raise it overhead with your arms fully extended.
+Разгибания на трицепс сидя со штангой над головой|S|Plant your feet firmly on the floor, keep your back straight and your abs tight.
+Разгибания на трицепс сидя со штангой над головой|S|Inhale and slowly bend your elbows, lowering the bar behind your head. Keep your upper arms still with the elbows pointing up.
+Разгибания на трицепс сидя со штангой над головой|S|Lower the bar until your forearms are just below parallel to the floor.
+Разгибания на трицепс сидя со штангой над головой|S|As you exhale, straighten your elbows, raising the bar back to the starting position overhead.
+Разгибания на трицепс сидя со штангой над головой|M|Flaring the elbows wide to the sides shifts the load from the triceps to the shoulder joints.
+Разгибания на трицепс сидя со штангой над головой|M|Excessive arching of the lower back increases the compressive load on the spine when holding the weight overhead.
+Разгибания на трицепс сидя со штангой над головой|M|An incomplete range of motion without enough elbow bend deprives the long head of the triceps of stretch under load.
+Разгибания на трицепс сидя со штангой над головой|M|Jerking the torso at the bottom steals mechanical tension from the target muscle and overloads the elbow ligaments.
+Разгибания на трицепс сидя со штангой над головой|T|Using an EZ-bar reduces the load on the wrists compared to a standard straight bar.
+Разгибания на трицепс сидя со штангой над головой|T|A bench with a low upright back helps lock the torso in place and protect the lower back.
+Разгибания на трицепс сидя со штангой над головой|T|At the top, straighten the elbows in a controlled way, without letting them snap and lock out.
+Французский жим лежа с EZ-штангой|S|Lie on a flat bench with an EZ-bar.
+Французский жим лежа с EZ-штангой|S|Hold the EZ-bar with an overhand grip, hands closer than shoulder-width.
+Французский жим лежа с EZ-штангой|S|Extend your arms straight up above your chest with the EZ-bar.
+Французский жим лежа с EZ-штангой|S|Keep your elbows still and pointing toward the ceiling.
+Французский жим лежа с EZ-штангой|S|Inhale and brace your abs. As you exhale, slowly lower the EZ-bar toward your forehead, bending your elbows.
+Французский жим лежа с EZ-штангой|S|Lower the bar until it is just above your forehead, controlling the movement.
+Французский жим лежа с EZ-штангой|S|Use your triceps to straighten your arms and raise the EZ-bar back to the starting position.
+Французский жим лежа с EZ-штангой|S|Keep the movement smooth, focusing on isolated triceps work.
+Французский жим лежа с EZ-штангой|M|Flaring the elbows out to the sides reduces triceps isolation and overloads the shoulder joints.
+Французский жим лежа с EZ-штангой|M|Swinging the humerus back and forth brings in the lats and removes constant tension from the target muscle group.
+Французский жим лежа с EZ-штангой|M|Lowering the bar too fast and without control creates dangerous impact load on the elbow tendons.
+Французский жим лежа с EZ-штангой|M|Excessive arching of the lower back with the hips coming off the bench reduces overall stability and overloads the spine.
+Французский жим лежа с EZ-штангой|T|Using the curved EZ-bar reduces load on the wrist joints thanks to the semi-pronated grip.
+Французский жим лежа с EZ-штангой|T|A slight tilt of the shoulders back from vertical helps maintain continuous tension in the long head of the triceps even at the top.
+Французский жим лежа с EZ-штангой|T|In the top position, do not fully lock the elbows to protect the joints and keep the load in the muscles.
+Французский жим на наклонной скамье|S|Lie on an incline bench with your back pressed firmly against it.
+Французский жим на наклонной скамье|S|Hold the bar with an overhand grip, hands shoulder-width apart.
+Французский жим на наклонной скамье|S|Extend your arms straight up above your chest with the bar perpendicular to the floor.
+Французский жим на наклонной скамье|S|Inhale and brace your abs. As you exhale, slowly bend your elbows, lowering the bar toward your forehead.
+Французский жим на наклонной скамье|S|Keep your upper arms still, moving only your forearms.
+Французский жим на наклонной скамье|S|Lower the bar to a point just above your forehead, controlling the movement.
+Французский жим на наклонной скамье|S|Press the bar back to the starting position, straightening your elbows and focusing on your triceps.
+Французский жим на наклонной скамье|M|Flaring the elbows out to the sides shifts the load from the triceps to the shoulder joints and raises the risk of ligament injury.
+Французский жим на наклонной скамье|M|Moving the humerus forward and back turns the extension into a pullover and removes constant tension from the target muscle.
+Французский жим на наклонной скамье|M|Using too heavy a weight leads to jerking at the bottom and dangerous overload of the elbow tendons.
+Французский жим на наклонной скамье|M|Not fully extending the arms at the top deprives the triceps of peak contraction.
+Французский жим на наклонной скамье|T|Keep the elbows fixed and pointing forward along the whole path of the movement.
+Французский жим на наклонной скамье|T|Lower the weight behind the head under control to get a distinct stretch of the triceps.
+Французский жим на наклонной скамье|T|A neutral grip helps reduce the load on the wrists and makes the path more natural.
+Отжимания в тренажере сидя|S|Sit in the seated dip machine and adjust the seat and weight to your liking.
+Отжимания в тренажере сидя|S|Grip the handles on each side, keeping your elbows close to your body.
+Отжимания в тренажере сидя|S|Plant your feet flat on the floor and keep your back straight against the backrest.
+Отжимания в тренажере сидя|S|Inhale and brace your abs. As you exhale, press down on the handles, straightening your arms and lifting your body.
+Отжимания в тренажере сидя|S|Focus on using your triceps to perform the movement.
+Отжимания в тренажере сидя|S|Pause briefly once your arms are fully extended.
+Отжимания в тренажере сидя|S|Slowly return to the starting position, bending your elbows and controlling the movement.
+Отжимания в тренажере сидя|M|Flaring the elbows far to the sides overloads the shoulder joints and reduces the isolating load on the triceps.
+Отжимания в тренажере сидя|M|Shrugging the shoulders toward the ears at the start creates extra tension in the neck and traps and breaks scapular stability.
+Отжимания в тренажере сидя|M|Abruptly locking the elbows at the end of the range moves the working load from the muscles to the joints and ligaments.
+Отжимания в тренажере сидя|M|Leaning the torso too far forward shifts the emphasis from the triceps to the lower chest.
+Отжимания в тренажере сидя|T|Keep the elbows closer to the body through the whole range of motion.
+Отжимания в тренажере сидя|T|Set the seat height so that at the top the handles are around the level of the lower ribs without discomfort in the shoulders.
+Отжимания в тренажере сидя|T|Return to the starting position under control over two to three seconds, keeping constant tension in the muscles.
+Разгибания на трицепс в тренажере|S|Sit in the triceps extension machine and adjust the seat so the handles are at shoulder level.
+Разгибания на трицепс в тренажере|S|Take hold of the handles with an overhand grip.
+Разгибания на трицепс в тренажере|S|Keep your elbows close to your body and your back flat against the seat.
+Разгибания на трицепс в тренажере|S|Inhale and brace your abs. As you exhale, straighten your arms, pushing down on the handles.
+Разгибания на трицепс в тренажере|S|Focus on using your triceps to perform the extension.
+Разгибания на трицепс в тренажере|S|Fully extend your arms at the bottom of the movement.
+Разгибания на трицепс в тренажере|S|Control the movement both during the extension and on the return to the start.
+Разгибания на трицепс в тренажере|M|Flaring the elbows out to the sides or lifting them off the pads overloads the shoulder joints and takes load off the triceps.
+Разгибания на трицепс в тренажере|M|Using torso momentum with a forward lean while pressing the handles reduces the effectiveness of isolation.
+Разгибания на трицепс в тренажере|M|Not fully straightening the arms at the bottom means the triceps do not get a peak contraction.
+Разгибания на трицепс в тренажере|M|Abruptly and uncontrollably returning the weight to the start raises the risk of micro-injuries to the elbow tendons.
+Разгибания на трицепс в тренажере|T|Adjust the seat height so the machine's lever axis lines up with your elbow joints.
+Разгибания на трицепс в тренажере|T|Hold the peak contraction for one second at full arm extension.
+Разгибания на трицепс в тренажере|T|Control the return phase, smoothly lowering the weight over two to three seconds.
+Разгибание одной руки на трицепс в кроссовере с канатом|S|Attach a rope to the high pulley of the cable crossover.
+Разгибание одной руки на трицепс в кроссовере с канатом|S|Stand facing the machine and take one end of the rope in one hand.
+Разгибание одной руки на трицепс в кроссовере с канатом|S|Keep your elbow pressed against your side and your upper arm still.
+Разгибание одной руки на трицепс в кроссовере с канатом|S|Push the rope down, extending the elbow until your arm is fully straight.
+Разгибание одной руки на трицепс в кроссовере с канатом|S|Squeeze the triceps at the bottom.
+Разгибание одной руки на трицепс в кроссовере с канатом|S|Slowly return to the starting position.
+Разгибание одной руки на трицепс в кроссовере с канатом|S|Do all the reps on one side before switching.
+Разгибание одной руки на трицепс в кроссовере с канатом|M|Moving the elbow forward and back during the movement brings in the lats and reduces the isolating load on the triceps.
+Разгибание одной руки на трицепс в кроссовере с канатом|M|Bending the hand at the bottom of the range creates excess tension in the wrist joint instead of working the target muscle.
+Разгибание одной руки на трицепс в кроссовере с канатом|M|Not fully extending the arm at the elbow joint deprives the triceps of the peak contraction phase.
+Разгибание одной руки на трицепс в кроссовере с канатом|M|Using torso momentum with too much weight overloads the elbow ligaments.
+Разгибание одной руки на трицепс в кроссовере с канатом|T|Fix the humerus against the torso and keep the elbow still through the whole set.
+Разгибание одной руки на трицепс в кроссовере с канатом|T|At the bottom, it is recommended to turn the hand slightly out and back to get maximum muscle contraction.
+Разгибание одной руки на трицепс в кроссовере с канатом|T|Perform the lifting phase under control over one and a half to two seconds, without throwing the handle upward.
+Разгибания на трицепс одной рукой с канатом в кроссовере|S|Stand facing the cable machine with the rope handle on the high pulley.
+Разгибания на трицепс одной рукой с канатом в кроссовере|S|Take one end of the rope in one hand.
+Разгибания на трицепс одной рукой с канатом в кроссовере|S|Keep your elbow close to your side and your shoulder still.
+Разгибания на трицепс одной рукой с канатом в кроссовере|S|Fully extend the elbow, lowering the handle down.
+Разгибания на трицепс одной рукой с канатом в кроссовере|S|Return to the starting position under control.
+Разгибания на трицепс одной рукой с канатом в кроссовере|S|Do all the reps on one side, then switch.
+Разгибания на трицепс одной рукой с канатом в кроссовере|M|Moving the elbow forward or back during the movement shifts part of the load from the triceps to the shoulder joint and lats.
+Разгибания на трицепс одной рукой с канатом в кроссовере|M|Swinging the torso to get the weight moving shortens the time the target muscle is under load.
+Разгибания на трицепс одной рукой с канатом в кроссовере|M|Not fully extending the arm at the bottom means the triceps does not reach peak contraction.
+Разгибания на трицепс одной рукой с канатом в кроссовере|M|Bending the wrist at the wrist joint leads to unnecessary strain on the forearm ligaments.
+Разгибания на трицепс одной рукой с канатом в кроссовере|T|At the bottom of the range, it helps to turn the hand slightly outward for maximum contraction of the lateral head of the triceps.
+Разгибания на трицепс одной рукой с канатом в кроссовере|T|Place your free hand on your waist or against the machine post to stabilize the torso.
+Разгибания на трицепс одной рукой с канатом в кроссовере|T|Return the cable to the start under control, resisting the weight for at least two seconds.
