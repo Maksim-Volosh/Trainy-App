@@ -155,3 +155,14 @@ def test_helping_muscles_count_as_half_a_set() -> None:
     result = _run(_program([("bench-press", 4)]))
     assert result.sets[Muscle.CHEST] == Decimal(4)
     assert result.sets[Muscle.TRICEPS] == Decimal(2)
+
+
+def test_too_much_alone_never_makes_the_verdict_severe() -> None:
+    heavy = [
+        ("bench-press", 8),
+        ("db-curl", 8),
+        *[r for r in FULL_BODY if r[0] not in {"bench-press", "db-curl"}],
+    ]
+    result = _run(_program(heavy, heavy), days_per_week=2)
+    assert Kind.HIGH in {f.kind for f in result.findings}
+    assert result.verdict == Verdict.CAN_IMPROVE

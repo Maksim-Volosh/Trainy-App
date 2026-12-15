@@ -161,10 +161,13 @@ def analyze(
                     )
                 )
 
+    # Too much is advice, not a gap: only what is not trained, or trained too little in
+    # several places, makes the verdict the severe one.
     missing = any(f.kind == Kind.MISSING for f in findings)
+    little = sum(f.kind == Kind.LOW for f in findings)
     if not findings:
         verdict = Verdict.GOOD
-    elif missing or len(findings) >= 4:
+    elif missing or little >= 3:
         verdict = Verdict.NEEDS_WORK
     else:
         verdict = Verdict.CAN_IMPROVE
