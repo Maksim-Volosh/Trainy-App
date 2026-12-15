@@ -11,6 +11,11 @@ from app.application.services.workout_view import RestRules, WorkoutViewBuilder
 from app.application.use_cases.analyze_program import AnalyzeProgram
 from app.application.use_cases.apply_import import ApplyImport
 from app.application.use_cases.authenticate_user import AuthenticateUser
+from app.application.use_cases.body_weights import (
+    DeleteBodyWeight,
+    ListBodyWeights,
+    RecordBodyWeight,
+)
 from app.application.use_cases.change_workout import ChangeWorkout
 from app.application.use_cases.control_rest import ControlRest
 from app.application.use_cases.create_exercise import CreateExercise
@@ -56,6 +61,7 @@ from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.engine.config import EngineConfig
 from app.infrastructure.bot.messenger import TelegramMessenger
 from app.infrastructure.db import UnitOfWork
+from app.infrastructure.repositories.body_weight_repository import BodyWeightRepository
 from app.infrastructure.repositories.exercise_repository import ExerciseRepository
 from app.infrastructure.repositories.exercise_settings_repository import (
     ExerciseSettingsRepository,
@@ -343,6 +349,7 @@ class RequestContainer:
             PlanRepository(self._session),
             self._settings.engine,
             LimitRepository(self._session),
+            BodyWeightRepository(self._session),
         )
 
     def manage_plan(self) -> ManagePlan:
@@ -399,6 +406,27 @@ class RequestContainer:
 
     def rest_warmup_default(self) -> int:
         return self._settings.rest_warmup_seconds
+
+    def record_body_weight(self) -> RecordBodyWeight:
+        return RecordBodyWeight(
+            BodyWeightRepository(self._session),
+            PreferencesRepository(self._session),
+            UnitOfWork(self._session),
+        )
+
+    def list_body_weights(self) -> ListBodyWeights:
+        return ListBodyWeights(
+            BodyWeightRepository(self._session),
+            PreferencesRepository(self._session),
+            UnitOfWork(self._session),
+        )
+
+    def delete_body_weight(self) -> DeleteBodyWeight:
+        return DeleteBodyWeight(
+            BodyWeightRepository(self._session),
+            PreferencesRepository(self._session),
+            UnitOfWork(self._session),
+        )
 
     def submit_feedback(self) -> SubmitFeedback:
         return SubmitFeedback(

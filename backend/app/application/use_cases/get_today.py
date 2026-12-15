@@ -18,6 +18,7 @@ from app.domain.entities.preferences import (
 )
 from app.domain.entities.program import DayEntity, ProgramEntity, Schedule
 from app.domain.entities.workout import WorkoutEntity
+from app.domain.interfaces.body_weight_repository import IBodyWeightRepository
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
 from app.domain.interfaces.limit_repository import ILimitRepository
@@ -114,6 +115,8 @@ class Today:
     due_day_name: str | None = None
     # The latest workouts all went with no energy: a soft hint to rest.
     tired_streak: bool = False
+    # Time to suggest a weighing: the last one is a week old, or there is none.
+    weigh_in_due: bool = False
 
 
 class GetToday:
@@ -130,7 +133,9 @@ class GetToday:
         plan: IPlanRepository,
         config: EngineConfig,
         limits: ILimitRepository,
+        body_weights: IBodyWeightRepository,
     ) -> None:
+        self._body_weights = body_weights
         self._limits = limits
         self._log = log
         self._programs = programs
@@ -142,6 +147,14 @@ class GetToday:
         self._rest_rules = rest_rules
         self._plan = plan
         self._config = config
+
+    async def _weigh_in_due(
+        self, user_id: int, today: date, enabled: bool, has_workouts: bool
+    ) -> bool:
+        if not enabled or not has_workouts:
+            return False
+        rows = await self._body_weights.list(user_id)
+        return not rows or (today - rows[-1].weighed_on).days >= 7
 
     async def execute(
         self,
@@ -236,6 +249,7 @@ class GetToday:
             # Only for someone who knew the app before.
             whats_new=bool(done) and not coach.seen_whats_new,
             tired_streak=tired_streak(done, today, self._config),
+            weigh_in_due=await self._weigh_in_due(user_id, today, coach.weigh_reminder, bool(done)),
             done_today=next(
                 (
                     w.id

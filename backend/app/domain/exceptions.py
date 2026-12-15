@@ -94,3 +94,10 @@ class EmptyFeedbackError(Exception):
 
     def __init__(self) -> None:
         super().__init__(self.message)
+
+
+class BodyWeightNotFoundError(Exception):
+    message = "The weighing was not found."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)

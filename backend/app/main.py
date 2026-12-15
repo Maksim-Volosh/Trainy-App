@@ -16,12 +16,14 @@ from app.api.routers import (
     progress,
     shares,
     today,
+    weights,
     workouts,
 )
 from app.core.config import Settings
 from app.core.container import Container
 from app.domain.exceptions import (
     AccessDeniedError,
+    BodyWeightNotFoundError,
     DuplicateExerciseNameError,
     EmptyFeedbackError,
     ExerciseInUseError,
@@ -41,6 +43,7 @@ _ERROR_STATUSES: dict[type[Exception], int] = {
     InvalidInitDataError: 401,
     AccessDeniedError: 403,
     EmptyFeedbackError: 422,
+    BodyWeightNotFoundError: 404,
     FeedbackTooLongError: 422,
     ExerciseNotFoundError: 404,
     DuplicateExerciseNameError: 409,
@@ -77,6 +80,7 @@ def create_app() -> FastAPI:
     for error_type in _ERROR_STATUSES:
         app.add_exception_handler(error_type, _handle_domain_error)
     app.include_router(me.router, prefix="/api")
+    app.include_router(weights.router, prefix="/api")
     app.include_router(admin.router, prefix="/api")
     app.include_router(exercises.router, prefix="/api")
     app.include_router(imports.router, prefix="/api")

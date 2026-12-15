@@ -1,3 +1,4 @@
+from app.infrastructure.models.body_weight import BodyWeightModel
 from app.infrastructure.models.exercise import ExerciseModel, ExerciseSettingsModel
 from app.infrastructure.models.feedback import FeedbackModel
 from app.infrastructure.models.imports import ImportModel
@@ -18,6 +19,7 @@ from app.infrastructure.models.workout import (
 )
 
 __all__ = [
+    "BodyWeightModel",
     "ExerciseModel",
     "ExerciseSettingsModel",
     "FeedbackModel",

@@ -93,6 +93,7 @@ class TodayResponse(BaseModel):
     rest_day: bool
     limit_questions: list[LimitData]
     whats_new: bool
+    weigh_in_due: bool  # a week since the last weighing: a soft suggestion
     tired_streak: bool  # the latest workouts went with no energy: a hint to rest
     done_today: int | None  # the workout finished today, to show its result
     due_day_name: str | None  # the day in turn, when another one was chosen by hand
@@ -223,6 +224,7 @@ def map_today_to_response(today: Today) -> TodayResponse:
         ],
         whats_new=today.whats_new,
         tired_streak=today.tired_streak,
+        weigh_in_due=today.weigh_in_due,
         done_today=today.done_today,
         due_day_name=today.due_day_name,
     )
