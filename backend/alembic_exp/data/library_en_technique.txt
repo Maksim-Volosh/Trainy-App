@@ -4439,3 +4439,149 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Планка с подъемом ноги|T|Focus on contracting the working glute at the top, not on the maximum height of the foot.
 Планка с подъемом ноги|T|Keep the pelvis strictly parallel to the floor by actively pressing both forearms into the floor.
 Планка с подъемом ноги|T|Raise and lower the leg at a slow, controlled tempo without momentum.
+Подъемы ног с подъемом таза|S|Lie on your back with your legs straight and your arms at your sides for support.
+Подъемы ног с подъемом таза|S|Keep your legs together and slowly raise them until they are perpendicular to the floor.
+Подъемы ног с подъемом таза|S|Once your legs are vertical, lift your hips off the floor, driving your legs toward the ceiling.
+Подъемы ног с подъемом таза|S|Slowly lower your hips to the floor, then lower your legs to the starting position.
+Подъемы ног с подъемом таза|S|Keep your core muscles tight throughout the movement.
+Подъемы ног с подъемом таза|M|Using momentum and swinging the legs instead of a controlled contraction of the abs reduces the training stimulus.
+Подъемы ног с подъемом таза|M|Lifting the lower back off the floor at the bottom puts unwanted load on the spine.
+Подъемы ног с подъемом таза|M|Throwing the feet over the head instead of pushing the hips straight up overloads the neck and takes tension off the abs.
+Подъемы ног с подъемом таза|T|At the top of the movement, point the heels strictly at the ceiling, concentrating on lifting the hips with the power of your core muscles.
+Подъемы ног с подъемом таза|T|Lowering the legs should take twice as long as lifting them to keep constant tension.
+Подъемы ног с подъемом таза|T|If the lower back starts to lift off the mat at the bottom, temporarily shorten the range of leg lowering.
+Поочередные махи ногой назад|S|Get on all fours with your hands under your shoulders and your knees under your hips.
+Поочередные махи ногой назад|S|Keeping your knee bent at 90 degrees, raise one leg back until the thigh is parallel to the floor.
+Поочередные махи ногой назад|S|Squeeze your glute at the top.
+Поочередные махи ногой назад|S|Lower back down under control.
+Поочередные махи ногой назад|S|Immediately repeat with the other leg.
+Поочередные махи ногой назад|S|Keep alternating legs at a controlled, rhythmic pace.
+Поочередные махи ногой назад|M|Excessive arching of the lower back at the top shifts the load from the glutes to the lumbar spine.
+Поочередные махи ногой назад|M|Straightening the knee during the lift moves the focus from the glute to the back of the thigh.
+Поочередные махи ногой назад|M|Rotating the pelvis to the side breaks torso stability and reduces isolation of the working muscle.
+Поочередные махи ногой назад|M|Too fast a pace with leg changes by momentum reduces control and the time the muscles are under load.
+Поочередные махи ногой назад|T|Constant static tension in the abs helps keep the pelvis parallel to the floor and protects the lower back.
+Поочередные махи ногой назад|T|Holding the leg at the top for one second strengthens the peak contraction of the glute.
+Поочередные махи ногой назад|T|Look straight at the floor between your hands, keeping the cervical spine neutral.
+Пульсирующий мостик на четвереньках|S|Start on all fours, then raise your hips into a reverse tabletop position with your knees bent at 90 degrees.
+Пульсирующий мостик на четвереньках|S|Your body should form a flat surface like a table, with shoulders over wrists and hips over knees.
+Пульсирующий мостик на четвереньках|S|From this position, do small pulsing movements, slightly lowering and raising your hips.
+Пульсирующий мостик на четвереньках|S|Keep constant tension in your glutes and hamstrings.
+Пульсирующий мостик на четвереньках|S|Maintain the tabletop shape.
+Пульсирующий мостик на четвереньках|M|Excessive arching of the lower back instead of working the hip joints overloads the lumbar spine.
+Пульсирующий мостик на четвереньках|M|Sagging the torso at the shoulder joints reduces stability and overloads the wrist joints.
+Пульсирующий мостик на четвереньках|M|Too large a range of motion turns the short pulse into a regular bridge and takes constant tension off the muscles.
+Пульсирующий мостик на четвереньках|M|Bringing the knees together or apart during the pulses breaks proper biomechanics and load distribution.
+Пульсирующий мостик на четвереньках|T|Put the main emphasis on the heels and spread weight evenly across the whole palm.
+Пульсирующий мостик на четвереньках|T|Keep the neck neutral, looking diagonally forward and up, without throwing the head back.
+Пульсирующий мостик на четвереньках|T|At the top, squeeze the glutes continuously, keeping the body on one horizontal line.
+Толчки одной ногой|S|Lie on your back with one foot on the floor and the knee bent.
+Толчки одной ногой|S|Extend the other leg straight up toward the ceiling.
+Толчки одной ногой|S|Push through the supporting heel to raise your hips up, squeezing your glute at the top.
+Толчки одной ногой|S|Your body should form a straight line from your shoulders to the knee of the supporting leg.
+Толчки одной ногой|S|Lower back down under control.
+Толчки одной ногой|S|Do all the reps on one side before switching.
+Толчки одной ногой|M|Lifting the pelvis by arching the lower back overloads the lower back and takes the glutes out of the work.
+Толчки одной ногой|M|Pushing through the toes instead of the heel of the supporting leg shifts the focus from the glute to the quadriceps.
+Толчки одной ногой|M|Swinging the free leg creates momentum and deprives the target muscles of the needed tension.
+Толчки одной ногой|M|Tilting the pelvis toward the free leg breaks stability and reduces the effectiveness of the movement.
+Толчки одной ногой|T|Hold a pause of one to two seconds at the top, squeezing the glute of the supporting leg as hard as you can.
+Толчки одной ногой|T|For better torso stabilization, place your arms along your body with palms on the floor.
+Толчки одной ногой|T|Place the supporting foot at a distance where the knee angle at the top is about ninety degrees.
+Ягодичный мостик двумя ногами на полу|S|Lie on your back, bend your knees and place your feet on the floor hip-width apart.
+Ягодичный мостик двумя ногами на полу|S|Put your arms at your sides, palms down.
+Ягодичный мостик двумя ногами на полу|S|Push through your heels to raise your hips toward the ceiling.
+Ягодичный мостик двумя ногами на полу|S|Squeeze your glutes at the top, forming a straight line from your shoulders to your knees.
+Ягодичный мостик двумя ногами на полу|S|Hold briefly, then lower back down under control.
+Ягодичный мостик двумя ногами на полу|M|Excessive arching of the lower back at the top shifts the load from the glutes to the lumbar spine.
+Ягодичный мостик двумя ногами на полу|M|Placing the feet too far from the hips moves the main working emphasis to the hamstrings instead of the glutes.
+Ягодичный мостик двумя ногами на полу|M|Letting the knees cave inward during the lift overloads the knee joints and breaks load distribution.
+Ягодичный мостик двумя ногами на полу|M|Lifting the heels off the floor reduces the lever of hip extension and worsens peak contraction of the target muscles.
+Ягодичный мостик двумя ногами на полу|T|At the top of the path, a pause of 1–2 seconds is useful for maximum peak contraction of the glutes.
+Ягодичный мостик двумя ногами на полу|T|Keep the ribs down and the abs lightly tensed, holding the pelvis neutral.
+Ягодичный мостик двумя ногами на полу|T|Keep your support mainly on the heels, pointing the knees strictly along the line of the toes.
+Ягодичный мостик двумя ногами на скамье|S|Lie on your back with both feet on a bench and your knees bent at 90 degrees.
+Ягодичный мостик двумя ногами на скамье|S|Place your arms at your sides on the floor.
+Ягодичный мостик двумя ногами на скамье|S|Push through your heels, raising your hips until your body forms a straight line from your shoulders to your knees.
+Ягодичный мостик двумя ногами на скамье|S|Squeeze your glutes at the top.
+Ягодичный мостик двумя ногами на скамье|S|Lower your hips back down under control.
+Ягодичный мостик двумя ногами на скамье|M|Excessive arching of the lower back at the top shifts the load from the glutes to the lumbar spine.
+Ягодичный мостик двумя ногами на скамье|M|Pushing through the toes instead of the heels reduces glute engagement and overloads the front of the thigh.
+Ягодичный мостик двумя ногами на скамье|M|Lowering the hips too quickly removes control in the eccentric phase and lowers the overall effectiveness of the exercise.
+Ягодичный мостик двумя ногами на скамье|M|Placing the bench too far away or too close changes the knee angle and puts excess load on the hamstrings.
+Ягодичный мостик двумя ногами на скамье|T|At the top of the path, hold a pause of one to two seconds for maximum glute contraction.
+Ягодичный мостик двумя ногами на скамье|T|To stabilize the torso, press your palms and forearms firmly into the floor at the sides of your torso.
+Ягодичный мостик двумя ногами на скамье|T|Keeping a right angle at the knee joints at the top helps direct the main effort into the glutes.
+Ягодичный мостик на одной ноге на скамье|S|Sit on the floor with your upper back against a bench.
+Ягодичный мостик на одной ноге на скамье|S|Extend one leg straight out in front of you.
+Ягодичный мостик на одной ноге на скамье|S|Plant the other foot fully on the floor.
+Ягодичный мостик на одной ноге на скамье|S|Push through your heel, raising your hips until your body forms a straight line from your shoulders to your knee.
+Ягодичный мостик на одной ноге на скамье|S|Squeeze your glutes at the top.
+Ягодичный мостик на одной ноге на скамье|S|Lower back down under control.
+Ягодичный мостик на одной ноге на скамье|S|Do all the reps on one side, then switch.
+Ягодичный мостик на одной ноге на скамье|M|Overextending the lower back at the top shifts the load from the glutes to the lumbar spine.
+Ягодичный мостик на одной ноге на скамье|M|An incomplete range of hip lift keeps the working glute from reaching peak contraction.
+Ягодичный мостик на одной ноге на скамье|M|Lifting the heel off the floor shifts the emphasis from the posterior chain to the quadriceps.
+Ягодичный мостик на одной ноге на скамье|M|Tilting the pelvis toward the free leg breaks technique and reduces the effectiveness of working the target side.
+Ягодичный мостик на одной ноге на скамье|T|Look forward through the whole movement, keeping your chin slightly tucked toward your chest.
+Ягодичный мостик на одной ноге на скамье|T|Place the supporting foot at a distance where the shin is vertical to the floor at the top.
+Ягодичный мостик на одной ноге на скамье|T|At the point of maximum lift, hold a one-second pause with an emphasized glute squeeze.
+Ягодичный мостик на одной ноге с собственным весом|S|Lie on your back with one foot on the floor close to your glutes and the other leg extended straight.
+Ягодичный мостик на одной ноге с собственным весом|S|Push through the supporting heel to raise your hips up, squeezing your glute at the top.
+Ягодичный мостик на одной ноге с собственным весом|S|Lower your hips just a few centimeters, then immediately raise them back up.
+Ягодичный мостик на одной ноге с собственным весом|S|Do short pulsing movements, keeping constant tension.
+Ягодичный мостик на одной ноге с собственным весом|S|Keep the extended leg straight.
+Ягодичный мостик на одной ноге с собственным весом|M|Lowering the hips all the way to the floor takes constant tension off the working glute.
+Ягодичный мостик на одной ноге с собственным весом|M|Excessive arching of the lower back at the top overloads the spine instead of the target muscles.
+Ягодичный мостик на одной ноге с собственным весом|M|Pushing through the toes instead of the heel shifts the load focus to the quadriceps.
+Ягодичный мостик на одной ноге с собственным весом|M|Bending or flailing the free leg breaks the balance of the pelvis.
+Ягодичный мостик на одной ноге с собственным весом|T|Keep the supporting foot at a distance where the shin stays roughly vertical at the top.
+Ягодичный мостик на одной ноге с собственным весом|T|Keep your core muscles tight, holding the pelvis neutral through the whole set.
+Ягодичный мостик на одной ноге с собственным весом|T|A one-second pause with maximum glute squeeze at the top of each rep is useful.
+Ягодичный мостик на полу с вытянутой ногой|S|Lie on your back with one foot on the floor and the other leg extended far forward.
+Ягодичный мостик на полу с вытянутой ногой|S|Push through the heel of the supporting leg to raise your hips up.
+Ягодичный мостик на полу с вытянутой ногой|S|Squeeze your glute at the top, forming a straight line from your shoulders to the knee of the supporting leg.
+Ягодичный мостик на полу с вытянутой ногой|S|The extended leg makes the movement harder.
+Ягодичный мостик на полу с вытянутой ногой|S|Lower back down under control.
+Ягодичный мостик на полу с вытянутой ногой|S|Do all the reps on one side before switching.
+Ягодичный мостик на полу с вытянутой ногой|M|Excessive arching of the lower back at the top overloads the spine and takes the glutes out of the work.
+Ягодичный мостик на полу с вытянутой ногой|M|Pushing through the toes instead of the heel of the supporting leg reduces the load on the target glutes and moves it to the quadriceps.
+Ягодичный мостик на полу с вытянутой ногой|M|Tilting or twisting the pelvis during the lift upsets load distribution and reduces torso stability.
+Ягодичный мостик на полу с вытянутой ногой|M|Doing the movements with momentum and no pause at the top deprives the muscles of maximum time under tension.
+Ягодичный мостик на полу с вытянутой ногой|T|Keep the abdominal muscles tight through the whole movement, holding the pelvis parallel to the floor.
+Ягодичный мостик на полу с вытянутой ногой|T|Keep the extended leg in line with the thigh of the supporting leg and do not lower it to the floor until the end of the set.
+Ягодичный мостик на полу с вытянутой ногой|T|At the top of the lift, a one-second pause helps emphasize peak contraction of the glute.
+Ягодичный мостик на скамье|S|Lie with your upper back on a bench and one foot firmly on the floor.
+Ягодичный мостик на скамье|S|Extend the other leg straight, keeping it raised throughout the movement.
+Ягодичный мостик на скамье|S|Put weight on your hips if you want.
+Ягодичный мостик на скамье|S|Tense your glutes and raise your hips up, using the supporting leg.
+Ягодичный мостик на скамье|S|Hold at the top, then slowly lower to the starting position.
+Ягодичный мостик на скамье|M|Excessive arching of the lower back at the top of the movement overloads the spine instead of the glute.
+Ягодичный мостик на скамье|M|Lifting the heel of the supporting leg off the floor shifts the emphasis of the load from the glutes to the knee joint and quads.
+Ягодичный мостик на скамье|M|Tilting the pelvis and losing a neutral torso position lead to uneven load and reduce the stability of the movement.
+Ягодичный мостик на скамье|T|At the top of the path, the shin of the supporting leg should be roughly perpendicular to the floor for maximum glute engagement.
+Ягодичный мостик на скамье|T|Look forward in front of you, keeping your chin slightly tucked toward your chest to avoid overextension of the lower back.
+Ягодичный мостик на скамье|T|Do the movement with a powerful press of the heel into the floor, holding the contraction at the top for one second.
+Ягодичный мостик с ногой на колене|S|Lie on your back with one foot fully on the floor and the other ankle crossed over the opposite knee.
+Ягодичный мостик с ногой на колене|S|Place your arms at your sides.
+Ягодичный мостик с ногой на колене|S|Push through the supporting heel, raising your hips until your body forms a straight line.
+Ягодичный мостик с ногой на колене|S|Squeeze your glutes at the top.
+Ягодичный мостик с ногой на колене|S|Lower your hips back down under control.
+Ягодичный мостик с ногой на колене|S|Do all the reps on one side, then switch.
+Ягодичный мостик с ногой на колене|M|Overextending the lower back at the top shifts the load from the target muscle to the lumbar spine.
+Ягодичный мостик с ногой на колене|M|Lifting the pelvis by pressing on the toes instead of the heel reduces glute engagement and overloads the quadriceps.
+Ягодичный мостик с ногой на колене|M|Tilting or twisting the pelvis toward the free leg breaks the movement path and reduces torso stability.
+Ягодичный мостик с ногой на колене|T|Place the foot of the supporting leg so that at the top of the lift the shin is almost vertical.
+Ягодичный мостик с ногой на колене|T|Keep the abdominal muscles tight through the whole set to lock the pelvis in a neutral position.
+Ягодичный мостик с ногой на колене|T|At the top of the range, hold a pause of one to two seconds with an emphasized squeeze of the working glute.
+Ягодичный мостик с шагами|S|Lie on your back, bend your knees and put your feet on the floor.
+Ягодичный мостик с шагами|S|Raise your hips into a bridge, squeezing your glutes.
+Ягодичный мостик с шагами|S|Holding the bridge, lift one foot off the floor, bringing the knee toward your chest.
+Ягодичный мостик с шагами|S|Put it back down and lift the other foot.
+Ягодичный мостик с шагами|S|Keep alternating legs, keeping your hips raised and stable.
+Ягодичный мостик с шагами|M|Overextending the lower back at the top overloads the spine and takes the glutes out of the work.
+Ягодичный мостик с шагами|M|Tilting or sagging the pelvis when lifting a foot reduces the stabilizing load on the supporting glute.
+Ягодичный мостик с шагами|M|Too fast a pace of steps leads to using momentum instead of controlled muscle contraction.
+Ягодичный мостик с шагами|T|Lean mainly on the heel of the supporting leg for deeper activation of the gluteus maximus.
+Ягодичный мостик с шагами|T|Keep the abdominal muscles in constant tension to hold the pelvis neutral.
+Ягодичный мостик с шагами|T|Make a one-second pause as you lift the hip, checking that the pelvic bones are level.
