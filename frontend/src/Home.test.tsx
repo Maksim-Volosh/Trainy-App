@@ -545,3 +545,27 @@ test('filters the library by kind and by what was done', async () => {
   fireEvent.click(screen.getByText('Сбросить'));
   expect(screen.getByText('Жим гантелей на наклонной скамье')).toBeTruthy();
 });
+
+test('tells the server the time zone of a user who has none, for the weekly summary', async () => {
+  const sent: unknown[] = [];
+  vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    if (url.startsWith('/api/templates/catalog')) return Promise.resolve(new Response('[]'));
+    if (init.method === 'PUT') sent.push([url, JSON.parse(init.body as string)]);
+    const data =
+      url === '/api/settings'
+        ? SETTINGS
+        : url === '/api/coach-settings'
+          ? { ...COACH, timezone: null }
+          : url === '/api/profile'
+            ? { goal: 'muscle', days_per_week: 3 }
+            : url.startsWith('/api/today')
+              ? TODAY
+              : null;
+    return Promise.resolve(new Response(JSON.stringify(data)));
+  });
+  render(<Home user={{ first_name: 'Макс' }} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Профиль' }));
+  await screen.findByText('набрать мышцы, 3/нед');
+  await vi.waitFor(() => expect(sent).toHaveLength(1));
+  expect(sent[0]).toMatchObject(['/api/coach-settings', { timezone: expect.any(String) }]);
+});

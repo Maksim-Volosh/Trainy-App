@@ -45,6 +45,10 @@ export const COACH = {
   bar_weight: 20,
   smallest_plate: 1.25,
   accents: [],
+  timezone: 'UTC',
+  weekly_summary: true,
+  summary_day: 7,
+  summary_hour: 19,
 };
 
 export const WORKOUT: Workout = {

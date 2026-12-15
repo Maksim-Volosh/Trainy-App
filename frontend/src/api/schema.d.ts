@@ -1110,6 +1110,21 @@ export interface components {
        * @default []
        */
       accents: components['schemas']['MuscleGroup'][];
+      /**
+       * Weekly Summary
+       * @default true
+       */
+      weekly_summary: boolean;
+      /**
+       * Summary Day
+       * @default 7
+       */
+      summary_day: number;
+      /**
+       * Summary Hour
+       * @default 19
+       */
+      summary_hour: number;
     };
     /**
      * Code

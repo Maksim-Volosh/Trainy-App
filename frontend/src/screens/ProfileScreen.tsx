@@ -1,5 +1,5 @@
 /** A short list of sections; each row opens its own screen. */
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 
 import {
   exportData,
@@ -265,6 +265,44 @@ function Workout(props: {
             ))}
           </select>
         </label>
+      )}
+      <Check
+        label="profile.summary"
+        hint="profile.summaryHint"
+        checked={coach.weekly_summary}
+        onChange={(weekly_summary) =>
+          change({ weekly_summary, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone })
+        }
+      />
+      {coach.weekly_summary && (
+        <>
+          <label>
+            {t('profile.summaryDay')}
+            <select
+              value={coach.summary_day}
+              onChange={(event) => change({ summary_day: Number(event.target.value) })}
+            >
+              {([1, 2, 3, 4, 5, 6, 7] as const).map((day) => (
+                <option key={day} value={day}>
+                  {t(`weekday.${day}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t('profile.summaryHour')}
+            <select
+              value={coach.summary_hour}
+              onChange={(event) => change({ summary_hour: Number(event.target.value) })}
+            >
+              {REMINDER_HOURS.map((hour) => (
+                <option key={hour} value={hour}>
+                  {`${hour}:00`}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
       )}
     </>
   );
@@ -550,6 +588,17 @@ interface Props {
 export function ProfileScreen({ version, onSection, onImport, onReplayHints }: Props) {
   const { settings, profile, coach } = useData(version);
   const [exported, setExported] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+
+  // The summary comes at the user's own hour, so the bot has to know their time zone.
+  const known = coach.data;
+  useEffect(() => {
+    if (known && !known.timezone) {
+      void saveCoachSettings({
+        ...known,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      }).catch(() => undefined);
+    }
+  }, [known]);
 
   if (settings.error !== undefined) return <LoadError onRetry={settings.reload} />;
   if (profile.error !== undefined) return <LoadError onRetry={profile.reload} />;
