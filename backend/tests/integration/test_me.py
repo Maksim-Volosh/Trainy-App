@@ -12,7 +12,7 @@ async def test_allowed_user_is_greeted_and_stored(
     response = await client.get("/api/me", headers={"X-Init-Data": make_init_data(ALLOWED_ID)})
 
     assert response.status_code == 200
-    assert response.json() == {"first_name": "Макс"}
+    assert response.json() == {"first_name": "Макс", "is_admin": True}
     assert await database.fetchval("SELECT telegram_id FROM users") == ALLOWED_ID
 
 
@@ -48,4 +48,4 @@ async def test_name_follows_telegram(client: AsyncClient, make_init_data: InitDa
     headers = {"X-Init-Data": make_init_data(ALLOWED_ID, "Максим")}
     response = await client.get("/api/me", headers=headers)
 
-    assert response.json() == {"first_name": "Максим"}
+    assert response.json() == {"first_name": "Максим", "is_admin": True}

@@ -1,5 +1,6 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
@@ -13,11 +14,13 @@ from app.application.use_cases.authenticate_user import AuthenticateUser
 from app.application.use_cases.change_workout import ChangeWorkout
 from app.application.use_cases.control_rest import ControlRest
 from app.application.use_cases.create_exercise import CreateExercise
+from app.application.use_cases.delete_account import DeleteAccount
 from app.application.use_cases.delete_exercise import DeleteExercise
 from app.application.use_cases.deliver_rest_messages import DeliverRestMessages
 from app.application.use_cases.explain_progress import ExplainProgress
 from app.application.use_cases.export_data import ExportData
 from app.application.use_cases.finish_workout import FinishWorkout
+from app.application.use_cases.get_admin_overview import GetAdminOverview
 from app.application.use_cases.get_exercise import GetExercise
 from app.application.use_cases.get_exercise_graph import GetExerciseGraph
 from app.application.use_cases.get_history_insights import GetHistoryInsights
@@ -38,9 +41,11 @@ from app.application.use_cases.register_user import RegisterUser
 from app.application.use_cases.save_exercise_settings import SaveExerciseSettings
 from app.application.use_cases.save_program import SaveProgram
 from app.application.use_cases.search_exercises import SearchExercises
+from app.application.use_cases.send_feedback_to_owner import SendFeedbackToOwner
 from app.application.use_cases.send_reminders import SendReminders
 from app.application.use_cases.send_summaries import SendSummaries
 from app.application.use_cases.start_workout import StartWorkout
+from app.application.use_cases.submit_feedback import SubmitFeedback
 from app.application.use_cases.suggest_exercise import SuggestExercise
 from app.application.use_cases.update_exercise import UpdateExercise
 from app.application.use_cases.upload_import import UploadImport
@@ -55,6 +60,7 @@ from app.infrastructure.repositories.exercise_repository import ExerciseReposito
 from app.infrastructure.repositories.exercise_settings_repository import (
     ExerciseSettingsRepository,
 )
+from app.infrastructure.repositories.feedback_repository import FeedbackRepository
 from app.infrastructure.repositories.import_repository import ImportRepository
 from app.infrastructure.repositories.limit_repository import LimitRepository
 from app.infrastructure.repositories.plan_repository import PlanRepository
@@ -83,6 +89,10 @@ class RequestContainer:
                 ttl_seconds=self._settings.init_data_ttl_seconds,
             ),
             register_user=self.register_user(),
+            users=UserRepository(self._session),
+            uow=UnitOfWork(self._session),
+            clock=lambda: datetime.now(UTC),
+            seen_interval=timedelta(seconds=self._settings.last_seen_interval_seconds),
         )
 
     def register_user(self) -> RegisterUser:
@@ -389,6 +399,29 @@ class RequestContainer:
 
     def rest_warmup_default(self) -> int:
         return self._settings.rest_warmup_seconds
+
+    def submit_feedback(self) -> SubmitFeedback:
+        return SubmitFeedback(
+            FeedbackRepository(self._session),
+            UnitOfWork(self._session),
+            self._settings.feedback_max_length,
+        )
+
+    def get_admin_overview(self) -> GetAdminOverview:
+        return GetAdminOverview(
+            FeedbackRepository(self._session), self._settings.admin_telegram_ids, 50
+        )
+
+    def delete_account(self) -> DeleteAccount:
+        return DeleteAccount(UserRepository(self._session), UnitOfWork(self._session))
+
+    def send_feedback_to_owner(self) -> SendFeedbackToOwner:
+        return SendFeedbackToOwner(
+            FeedbackRepository(self._session),
+            self._messenger,
+            UnitOfWork(self._session),
+            self._settings.admin_telegram_ids,
+        )
 
     def export_data(self) -> ExportData:
         return ExportData(

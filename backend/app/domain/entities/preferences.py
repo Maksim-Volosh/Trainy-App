@@ -78,6 +78,7 @@ class CoachSettingsEntity:
     weekly_summary: bool = True  # the bot sends the week's summary
     summary_day: int = 7  # ISO weekday, 7 is Sunday; read in the user's time zone
     summary_hour: int = 19
+    terms_accepted_at: str | None = None  # when the user accepted the terms (ISO time)
 
 
 class Experience(StrEnum):

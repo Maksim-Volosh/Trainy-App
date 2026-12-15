@@ -1,4 +1,6 @@
-from sqlalchemy import select, update
+from datetime import datetime, timedelta
+
+from sqlalchemy import delete, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -33,3 +35,18 @@ class UserRepository(IUserRepository):
     async def update_first_name(self, user_id: int, first_name: str) -> None:
         query = update(UserModel).where(UserModel.id == user_id).values(first_name=first_name)
         await self._session.execute(query)
+
+    async def touch_last_seen(self, user_id: int, now: datetime, interval: timedelta) -> bool:
+        query = (
+            update(UserModel)
+            .where(
+                UserModel.id == user_id,
+                or_(UserModel.last_seen_at.is_(None), UserModel.last_seen_at < now - interval),
+            )
+            .values(last_seen_at=now)
+            .returning(UserModel.id)
+        )
+        return await self._session.scalar(query) is not None
+
+    async def delete(self, user_id: int) -> None:
+        await self._session.execute(delete(UserModel).where(UserModel.id == user_id))

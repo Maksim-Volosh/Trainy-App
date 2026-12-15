@@ -5,6 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.api.routers import (
+    admin,
     exercises,
     imports,
     limits,
@@ -22,8 +23,10 @@ from app.core.container import Container
 from app.domain.exceptions import (
     AccessDeniedError,
     DuplicateExerciseNameError,
+    EmptyFeedbackError,
     ExerciseInUseError,
     ExerciseNotFoundError,
+    FeedbackTooLongError,
     ImportNotFoundError,
     IncompleteMappingError,
     InvalidImportFileError,
@@ -37,6 +40,8 @@ from app.domain.exceptions import (
 _ERROR_STATUSES: dict[type[Exception], int] = {
     InvalidInitDataError: 401,
     AccessDeniedError: 403,
+    EmptyFeedbackError: 422,
+    FeedbackTooLongError: 422,
     ExerciseNotFoundError: 404,
     DuplicateExerciseNameError: 409,
     ExerciseInUseError: 409,
@@ -72,6 +77,7 @@ def create_app() -> FastAPI:
     for error_type in _ERROR_STATUSES:
         app.add_exception_handler(error_type, _handle_domain_error)
     app.include_router(me.router, prefix="/api")
+    app.include_router(admin.router, prefix="/api")
     app.include_router(exercises.router, prefix="/api")
     app.include_router(imports.router, prefix="/api")
     app.include_router(plan.router, prefix="/api")

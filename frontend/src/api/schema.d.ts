@@ -15,6 +15,41 @@ export interface paths {
     get: operations['get_me_api_me_get'];
     put?: never;
     post?: never;
+    /** Delete Me */
+    delete: operations['delete_me_api_me_delete'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/me/feedback': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Send Feedback */
+    post: operations['send_feedback_api_me_feedback_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/overview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Overview */
+    get: operations['get_overview_api_admin_overview_get'];
+    put?: never;
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -964,6 +999,37 @@ export interface components {
       reason: string;
       muscle: components['schemas']['Muscle'] | null;
     };
+    /** AdminOverviewResponse */
+    AdminOverviewResponse: {
+      /** Users Total */
+      users_total: number;
+      /** Users Week */
+      users_week: number;
+      /** Workouts Total */
+      workouts_total: number;
+      /** Workouts Week */
+      workouts_week: number;
+      /** Users */
+      users: components['schemas']['AdminUserData'][];
+      /** Feedback */
+      feedback: components['schemas']['FeedbackItemData'][];
+    };
+    /** AdminUserData */
+    AdminUserData: {
+      /** First Name */
+      first_name: string;
+      /** Telegram Id */
+      telegram_id: number;
+      /** Workouts */
+      workouts: number;
+      /**
+       * Joined At
+       * Format: date-time
+       */
+      joined_at: string;
+      /** Last Seen At */
+      last_seen_at: string | null;
+    };
     /** AnalysisResponse */
     AnalysisResponse: {
       verdict: components['schemas']['Verdict'];
@@ -1125,6 +1191,8 @@ export interface components {
        * @default 19
        */
       summary_hour: number;
+      /** Terms Accepted At */
+      terms_accepted_at?: string | null;
     };
     /**
      * Code
@@ -1455,6 +1523,36 @@ export interface components {
      * @enum {string}
      */
     Experience: 'beginner' | 'up_to_year' | 'one_to_three' | 'over_three';
+    /** FeedbackData */
+    FeedbackData: {
+      kind: components['schemas']['FeedbackKind'];
+      /** Text */
+      text: string;
+      /** App Version */
+      app_version: string;
+    };
+    /** FeedbackItemData */
+    FeedbackItemData: {
+      /** Id */
+      id: number;
+      /** User Name */
+      user_name: string;
+      kind: components['schemas']['FeedbackKind'];
+      /** Text */
+      text: string;
+      /** App Version */
+      app_version: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+    };
+    /**
+     * FeedbackKind
+     * @enum {string}
+     */
+    FeedbackKind: 'bug' | 'idea' | 'question';
     /**
      * FeltEasier
      * @enum {string}
@@ -2592,6 +2690,8 @@ export interface components {
     UserResponse: {
       /** First Name */
       first_name: string;
+      /** Is Admin */
+      is_admin: boolean;
     };
     /** ValidationError */
     ValidationError: {
@@ -2835,6 +2935,108 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  delete_me_api_me_delete: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  send_feedback_api_me_feedback_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['FeedbackData'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  get_overview_api_admin_overview_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminOverviewResponse'];
         };
       };
       /** @description Forbidden */

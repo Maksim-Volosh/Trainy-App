@@ -35,6 +35,7 @@ def _load_test_env() -> None:
 def settings() -> Iterator[Settings]:
     _load_test_env()
     os.environ["ALLOWED_TELEGRAM_IDS"] = f"{ALLOWED_ID},{OTHER_ID}"
+    os.environ["ADMIN_TELEGRAM_IDS"] = str(ALLOWED_ID)
     settings = Settings()
     if not settings.postgres_db.endswith("_test_db"):
         pytest.exit("Refusing to run tests against a database not ending in _test_db", 1)

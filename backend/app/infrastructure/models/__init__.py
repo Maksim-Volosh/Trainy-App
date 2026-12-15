@@ -1,4 +1,5 @@
 from app.infrastructure.models.exercise import ExerciseModel, ExerciseSettingsModel
+from app.infrastructure.models.feedback import FeedbackModel
 from app.infrastructure.models.imports import ImportModel
 from app.infrastructure.models.limit import LimitModel
 from app.infrastructure.models.plan import PlanChangeModel
@@ -19,6 +20,7 @@ from app.infrastructure.models.workout import (
 __all__ = [
     "ExerciseModel",
     "ExerciseSettingsModel",
+    "FeedbackModel",
     "ImportModel",
     "LimitModel",
     "PlanChangeModel",

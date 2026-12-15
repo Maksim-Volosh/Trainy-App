@@ -80,3 +80,17 @@ class LimitNotFoundError(Exception):
 
     def __init__(self) -> None:
         super().__init__(self.message)
+
+
+class FeedbackTooLongError(Exception):
+    message = "The message is too long."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)
+
+
+class EmptyFeedbackError(Exception):
+    message = "The message is empty."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)

@@ -20,7 +20,12 @@ class Settings(BaseSettings):
     # Set when a free tunnel serves the app: its address replaces webapp_url.
     tunnel_metrics_url: str = ""
     allowed_telegram_ids: Annotated[frozenset[int], NoDecode] = frozenset()
+    # Who sees the admin screen and is told about feedback.
+    admin_telegram_ids: Annotated[frozenset[int], NoDecode] = frozenset()
     init_data_ttl_seconds: int = 24 * 60 * 60
+    # "Last seen" is rewritten at most this often per user.
+    last_seen_interval_seconds: int = 5 * 60
+    feedback_max_length: int = 2000
 
     # Pictures for stories are kept this long, in this folder.
     share_dir: str = "/tmp/trainy-shares"
@@ -49,7 +54,7 @@ class Settings(BaseSettings):
     postgres_password: SecretStr
     postgres_db: str = "trainy"
 
-    @field_validator("allowed_telegram_ids", mode="before")
+    @field_validator("allowed_telegram_ids", "admin_telegram_ids", mode="before")
     @classmethod
     def _split_ids(cls, value: object) -> object:
         if isinstance(value, str):

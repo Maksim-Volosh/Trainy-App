@@ -62,6 +62,7 @@ class CoachSettingsData(BaseModel):
     weekly_summary: bool = True
     summary_day: Annotated[int, Field(ge=1, le=7)] = 7
     summary_hour: Annotated[int, Field(ge=0, le=23)] = 19
+    terms_accepted_at: Annotated[str, StringConstraints(max_length=40)] | None = None
 
     @field_validator("timezone")
     @classmethod
@@ -161,6 +162,7 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         weekly_summary=coach.weekly_summary,
         summary_day=coach.summary_day,
         summary_hour=coach.summary_hour,
+        terms_accepted_at=coach.terms_accepted_at,
     )
 
 

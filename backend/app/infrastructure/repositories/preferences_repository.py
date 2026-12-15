@@ -82,6 +82,7 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
         weekly_summary=bool(data.get("weekly_summary", default.weekly_summary)),
         summary_day=min(7, max(1, int(data.get("summary_day", default.summary_day)))),
         summary_hour=min(23, max(0, int(data.get("summary_hour", default.summary_hour)))),
+        terms_accepted_at=data.get("terms_accepted_at"),
     )
 
 

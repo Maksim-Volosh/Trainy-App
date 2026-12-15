@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from datetime import datetime, timedelta
 
 from app.domain.entities.user import NewUserEntity, UserEntity
 
@@ -13,3 +14,11 @@ class IUserRepository(ABC):
 
     @abstractmethod
     async def update_first_name(self, user_id: int, first_name: str) -> None: ...
+
+    @abstractmethod
+    async def touch_last_seen(self, user_id: int, now: datetime, interval: timedelta) -> bool:
+        """Remember `now` unless it was remembered less than `interval` ago; say if it changed."""
+
+    @abstractmethod
+    async def delete(self, user_id: int) -> None:
+        """Remove the user and everything of theirs."""
