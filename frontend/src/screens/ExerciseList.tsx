@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { searchExercises, type Equipment, type ExerciseSummary, type Muscle } from '../api/client';
+import {
+  searchExercises,
+  type RecordType,
+  type Equipment,
+  type ExerciseSummary,
+  type Muscle,
+} from '../api/client';
 import { LoadError, Sheet, Skeleton } from '../components';
 import { options, t } from '../i18n';
 import { Thumb } from '../animations/ExerciseVideo';
@@ -22,13 +28,15 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
   const [muscle, setMuscle] = useState<Muscle | ''>('');
   const [equipment, setEquipment] = useState<Equipment | ''>('');
   const [kind, setKind] = useState<'' | 'compound' | 'isolation'>('');
+  const [record, setRecord] = useState<'' | RecordType>('');
   const [mine, setMine] = useState<'' | 'done' | 'new' | 'custom'>('');
   const [filters, setFilters] = useState(false);
-  const active = [equipment, kind, mine].filter(Boolean).length;
+  const active = [equipment, kind, record, mine].filter(Boolean).length;
   const reset = () => {
     setMuscle('');
     setEquipment('');
     setKind('');
+    setRecord('');
     setMine('');
   };
 
@@ -46,6 +54,7 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
   const shown = (data ?? []).filter(
     (exercise) =>
       (kind === '' || exercise.is_compound === (kind === 'compound')) &&
+      (record === '' || exercise.record_type === record) &&
       (mine === '' ||
         (mine === 'done' && exercise.is_done) ||
         (mine === 'new' && !exercise.is_done) ||
@@ -124,6 +133,20 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
                 onClick={() => setKind(value)}
               >
                 {t(`list.kind.${value || 'any'}`)}
+              </button>
+            ))}
+          </div>
+          <h2>{t('list.record')}</h2>
+          <div className="chips">
+            {(['', 'weighted', 'time', 'cardio'] as const).map((value) => (
+              <button
+                key={value || 'any'}
+                type="button"
+                className="chip"
+                aria-pressed={record === value}
+                onClick={() => setRecord(value)}
+              >
+                {t(`list.record.${value || 'any'}`)}
               </button>
             ))}
           </div>
