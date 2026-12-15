@@ -7,11 +7,16 @@ export type Language = 'ru' | 'en';
 
 const STORAGE_KEY = 'trainy.language';
 
+function stored(): string | null {
+  return typeof window === 'undefined' ? null : window.localStorage.getItem(STORAGE_KEY);
+}
+
 function initialLanguage(): Language {
-  const saved = window.localStorage.getItem(STORAGE_KEY);
+  const saved = stored();
   if (saved === 'ru' || saved === 'en') return saved;
   // First start: the language of Telegram; Russian when it is not known.
-  const code = window.Telegram?.WebApp.initDataUnsafe?.user?.language_code;
+  const code = (typeof window === 'undefined' ? undefined : window.Telegram)?.WebApp.initDataUnsafe
+    ?.user?.language_code;
   if (!code) return 'ru';
   return /^(ru|uk|be|kk)/.test(code) ? 'ru' : 'en';
 }

@@ -4,11 +4,18 @@ export type WeightUnit = 'kg' | 'lb';
 const STORAGE_KEY = 'trainy.unit';
 const POUNDS_PER_KG = 2.20462262185;
 
+function stored(): string | null {
+  return typeof window === 'undefined' ? null : window.localStorage.getItem(STORAGE_KEY);
+}
+
 function initialUnit(): WeightUnit {
-  const saved = window.localStorage.getItem(STORAGE_KEY);
+  const saved = stored();
   if (saved === 'kg' || saved === 'lb') return saved;
   // The first start: pounds for Telegram in American English, kilograms elsewhere.
-  return window.Telegram?.WebApp.initDataUnsafe?.user?.language_code === 'en-US' ? 'lb' : 'kg';
+  return (typeof window === 'undefined' ? undefined : window.Telegram)?.WebApp.initDataUnsafe?.user
+    ?.language_code === 'en-US'
+    ? 'lb'
+    : 'kg';
 }
 
 let unit: WeightUnit = initialUnit();
