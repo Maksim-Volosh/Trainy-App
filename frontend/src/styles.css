@@ -1466,6 +1466,14 @@ button.log {
   font-weight: 700;
 }
 
+/* The log button floats over the form: when it is not ready it stays solid, so the form does not show through. */
+button.log:disabled {
+  background: var(--raised);
+  box-shadow: 0 0 0 var(--s1) var(--surface);
+  color: var(--hint);
+  opacity: 1;
+}
+
 .step-link {
   align-self: center;
 }
