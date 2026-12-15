@@ -13,7 +13,7 @@ import {
 import { LoadError, Sheet, Skeleton } from '../components';
 import { Thumb } from '../animations/ExerciseVideo';
 import { Icon } from '../icons';
-import { formatDate } from '../format';
+import { formatDate, spanText } from '../format';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 
@@ -189,14 +189,6 @@ function Report({ report }: { report: ImportReport }) {
       ))}
     </>
   );
-}
-
-/** How long the history is, in the largest whole unit: "≈ 13 мес.", "≈ 5 нед.", "9 дн.". */
-function spanText(first: string, last: string): string {
-  const days = Math.max(1, Math.round((Date.parse(last) - Date.parse(first)) / 86_400_000) + 1);
-  if (days >= 60) return t('import.spanMonths', { count: `${Math.round(days / 30.4)}` });
-  if (days >= 14) return t('import.spanWeeks', { count: `${Math.round(days / 7)}` });
-  return t('import.spanDays', { count: `${days}` });
 }
 
 export function ImportScreen({ onImported }: { onImported: (report: ImportReport) => void }) {

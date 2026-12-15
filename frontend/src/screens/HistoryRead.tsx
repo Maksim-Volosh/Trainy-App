@@ -1,10 +1,19 @@
 import { useCallback } from 'react';
 
 import { getHistory, getHistoryInsights, getProfile, getProgress } from '../api/client';
-import { formatDate, formatNumber, today } from '../format';
+import type { ProfileData } from '../api/client';
+import { formatDate, formatNumber, spanText, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { useCount, useStages } from './scene';
+
+const EXPERIENCE = ['up_to_year', 'one_to_three', 'over_three'] as const;
+
+/** The years of training the history shows: the first workout of the file to the last. */
+function experienceOf(first: string, last: string): (typeof EXPERIENCE)[number] {
+  const months = (Date.parse(last) - Date.parse(first)) / 86_400_000 / 30.4;
+  return months < 12 ? 'up_to_year' : months < 36 ? 'one_to_three' : 'over_three';
+}
 
 const TIMES = [500, 1700, 2600, 3500] as const;
 
@@ -14,12 +23,17 @@ const digits = (value: number) => (`${value}`.length >= 5 ? 'long' : '');
 /** After an import: the trainer "reads" the history and says what it found. */
 export function HistoryRead({
   days,
+  experience,
   onDays,
+  onExperience,
   onDone,
 }: {
   /** How many times a week the user said they train, if they did. */
   days: number | null;
   onDays: (days: number) => void;
+  /** What the questionnaire said about the years of training. */
+  experience: ProfileData['experience'];
+  onExperience: (experience: NonNullable<ProfileData['experience']>) => void;
   onDone: () => void;
 }) {
   const load = useCallback(
@@ -74,7 +88,40 @@ export function HistoryRead({
               first: formatDate(insights.first_day),
               last: formatDate(insights.last_day),
             })}
+            {' · '}
+            {spanText(insights.first_day, insights.last_day)}
           </p>
+          <h2>{t('reading.experience')}</h2>
+          <p>
+            {t('reading.byExperience', {
+              span: spanText(insights.first_day, insights.last_day),
+            })}
+          </p>
+          <div className="chips" role="group" aria-label={t('reading.experience')}>
+            {EXPERIENCE.map((value) => (
+              <button
+                key={value}
+                type="button"
+                className="chip"
+                aria-pressed={(experience === 'beginner' ? 'up_to_year' : experience) === value}
+                onClick={() => onExperience(value)}
+              >
+                {t(`experience.${value}`)}
+              </button>
+            ))}
+          </div>
+          {experience &&
+            experience !== 'beginner' &&
+            experience !== experienceOf(insights.first_day, insights.last_day) && (
+              <p className="hint">
+                {t('reading.experienceDiffers', {
+                  said: t(`experience.${experience}`).toLowerCase(),
+                  history: t(
+                    `experience.${experienceOf(insights.first_day, insights.last_day)}`,
+                  ).toLowerCase(),
+                })}
+              </p>
+            )}
           <h2>{t('reading.often')}</h2>
           <p>{t('reading.byHistory', { count: formatNumber(insights.per_week) })}</p>
           <div className="chips" role="group" aria-label={t('reading.often')}>

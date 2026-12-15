@@ -32,10 +32,51 @@ afterEach(() => {
 
 test('says how often the user trains by history and lets them correct it', async () => {
   const onDays = vi.fn();
-  render(<HistoryRead days={3} onDays={onDays} onDone={vi.fn()} />);
+  const onExperience = vi.fn();
+  render(
+    <HistoryRead
+      days={3}
+      experience="up_to_year"
+      onDays={onDays}
+      onExperience={onExperience}
+      onDone={vi.fn()}
+    />,
+  );
   expect(await screen.findByText(/около 3,5 раза в неделю/, {}, { timeout: 4000 })).toBeTruthy();
   expect(screen.getByText(/В анкете было 3, по истории 4/)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: '4' }));
   expect(onDays).toHaveBeenCalledWith(4);
   expect(screen.getByText('Грудь 31%')).toBeTruthy();
+  // The file spans 3 months but the questionnaire said so too: no disagreement. A longer file is told.
+  expect(screen.getByText(/В файле ≈ 3 мес\. тренировок/)).toBeTruthy();
+});
+
+test('tells how long the history is and lets the user correct the years of training', async () => {
+  vi.stubGlobal('fetch', (url: string) => {
+    const respond = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data)));
+    if (url === '/api/history') return respond([]);
+    if (url === '/api/progress/history') {
+      return respond({ ...INSIGHTS, first_day: '2024-11-05', last_day: '2026-12-09' });
+    }
+    if (url === '/api/profile') return respond({ exercises_with_history: 5, onboarded: false });
+    return respond({ exercises: [], stage_start: null, weeks: [] });
+  });
+  const onExperience = vi.fn();
+  render(
+    <HistoryRead
+      days={3}
+      experience="up_to_year"
+      onDays={vi.fn()}
+      onExperience={onExperience}
+      onDone={vi.fn()}
+    />,
+  );
+  expect(
+    await screen.findByText(/В файле ≈ 25 мес\. тренировок/, {}, { timeout: 4000 }),
+  ).toBeTruthy();
+  expect(
+    screen.getByText(/В анкете было «занимаюсь до года», по файлу «занимаюсь 1–3 года»/),
+  ).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Занимаюсь 1–3 года' }));
+  expect(onExperience).toHaveBeenCalledWith('one_to_three');
 });
