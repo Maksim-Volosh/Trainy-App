@@ -4729,3 +4729,142 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Скручивания с поворотом на наклонной скамье|T|Start the movement with curling the rib cage toward the pelvis, adding the shoulder rotation closer to the top of the range.
 Скручивания с поворотом на наклонной скамье|T|Choose the bench incline so you can control the lowering of the body through the whole rep without falling back.
 Скручивания с поворотом на наклонной скамье|T|Exhale on the lift at maximum contraction of the obliques, and inhale on the smooth return to the starting position.
+Скручивающие подъемы туловища на наклонной скамье|S|Lie on an incline bench with your head toward the upper end and your feet secured at the bottom.
+Скручивающие подъемы туловища на наклонной скамье|S|Put your hands behind your head or cross them over your chest.
+Скручивающие подъемы туловища на наклонной скамье|S|Tense your core and sit up while rotating your torso to one side.
+Скручивающие подъемы туловища на наклонной скамье|S|Return to the starting position, then repeat rotating to the other side.
+Скручивающие подъемы туловища на наклонной скамье|S|Alternate sides with each rep.
+Скручивающие подъемы туловища на наклонной скамье|M|Jerking the torso and swinging with momentum reduce the load on the target muscles and raise the risk of strains.
+Скручивающие подъемы туловища на наклонной скамье|M|Pulling on the neck with hands clasped behind the head overloads the cervical spine.
+Скручивающие подъемы туловища на наклонной скамье|M|Excessive rotation only in the lumbar spine creates an unsafe shift in the discs; if pain appears, stop the set immediately and see a specialist.
+Скручивающие подъемы туловища на наклонной скамье|M|Setting the bench too steep shifts the main effort to the iliopsoas instead of the abs.
+Скручивающие подъемы туловища на наклонной скамье|T|Start twisting the shoulder girdle only after the shoulder blades have come off the bench, concentrating on bringing the shoulder toward the opposite hip.
+Скручивающие подъемы туловища на наклонной скамье|T|Exhale during the effort of the lift and rotation, and inhale on the smooth, controlled lowering of the torso back down.
+Скручивающие подъемы туловища на наклонной скамье|T|To reduce neck load, keep your arms crossed over your chest or lightly touch your temples with your fingertips.
+Боковые наклоны в кроссовере|S|Stand sideways to the cable machine with the pulley set low.
+Боковые наклоны в кроссовере|S|Take the handle in the hand closer to the machine.
+Боковые наклоны в кроссовере|S|Put your other hand behind your head.
+Боковые наклоны в кроссовере|S|Bend away from the machine at the waist, feeling a stretch in the obliques.
+Боковые наклоны в кроссовере|S|Return to the starting position, tensing the obliques.
+Боковые наклоны в кроссовере|M|Using too much weight leads to momentum and creates a dangerous load on the lumbar spine.
+Боковые наклоны в кроссовере|M|Twisting the torso forward or back during the bend takes load off the obliques and overloads the intervertebral discs.
+Боковые наклоны в кроссовере|M|Shifting the pelvis sideways during the movement compensates for the work of the core and reduces the range of the target contraction.
+Боковые наклоны в кроссовере|M|Returning to the start abruptly without controlling the cable deprives the muscles of eccentric load and raises the risk of injury.
+Боковые наклоны в кроссовере|T|The movement should happen strictly in the frontal plane, keeping the shoulders and pelvis in the same vertical projection.
+Боковые наклоны в кроссовере|T|At the point of maximum contraction, hold a one-second pause for an emphasized working of the obliques.
+Боковые наклоны в кроссовере|T|Press the feet firmly into the floor shoulder-width apart, keeping the knees slightly soft for stability.
+Повороты корпуса в блочном тренажере|S|Stand sideways to the cable machine with the pulley set at waist level.
+Повороты корпуса в блочном тренажере|S|Attach a handle to the pulley and take hold of it with both hands.
+Повороты корпуса в блочном тренажере|S|Stand with your feet shoulder-width apart, knees slightly bent, your body facing the pulley.
+Повороты корпуса в блочном тренажере|S|Extend your arms in front of you at waist level, keeping them straight.
+Повороты корпуса в блочном тренажере|S|Inhale and brace your abs. As you exhale, rotate your torso away from the machine, keeping your arms extended.
+Повороты корпуса в блочном тренажере|S|Focus on twisting at the waist, using the side abdominal muscles.
+Повороты корпуса в блочном тренажере|S|Keep your hips stable and facing forward.
+Повороты корпуса в блочном тренажере|S|Slowly return to the starting position, controlling the movement and keeping tension in your abs.
+Повороты корпуса в блочном тренажере|S|Repeat the exercise the required number of times, then switch sides.
+Повороты корпуса в блочном тренажере|M|Rotating with the arms and shoulder girdle instead of twisting the torso reduces the load on the target abdominal muscles.
+Повороты корпуса в блочном тренажере|M|Excess pelvis movement following the pulley unloads the core and deprives the lower body of the necessary stability.
+Повороты корпуса в блочном тренажере|M|Using momentum and dropping the weight on the way back overload the lower back and cancel out the eccentric phase.
+Повороты корпуса в блочном тренажере|M|Bending the elbows heavily turns the exercise into a press, shortening the working lever and the tension in the obliques.
+Повороты корпуса в блочном тренажере|T|Slightly bend the knees and press the feet firmly into the floor, keeping the pelvis still through the whole set.
+Повороты корпуса в блочном тренажере|T|Keep your eyes on the pulley handle so the shoulder girdle and rib cage move as one unit.
+Повороты корпуса в блочном тренажере|T|Make a distinct one-second pause at the point of peak contraction before a controlled return to the start.
+Скручивания стоя на блоке с канатом|S|Stand facing the cable machine with the rope handle on the high pulley.
+Скручивания стоя на блоке с канатом|S|Take the rope in both hands, pulling it up to your temples.
+Скручивания стоя на блоке с канатом|S|Keep your hips still and your core tight.
+Скручивания стоя на блоке с канатом|S|Do a crunch by contracting your abs and bringing your elbows toward your knees.
+Скручивания стоя на блоке с канатом|S|Slowly and under control, return to the starting position.
+Скручивания стоя на блоке с канатом|M|Bending at the hip joints instead of the spine moves the mechanical load from the abs to the hip flexors.
+Скручивания стоя на блоке с канатом|M|Pulling the weight down with the strength of the arms and lats takes the abdominal area out of active work.
+Скручивания стоя на блоке с канатом|M|Using too much weight breaks control of the path and provokes excess load on the lumbar spine.
+Скручивания стоя на блоке с канатом|T|Fix the hands with the rope still near the temples through the whole set.
+Скручивания стоя на блоке с канатом|T|At the bottom of the range, take a deep exhale for maximum peak contraction of the abdominal muscles.
+Скручивания стоя на блоке с канатом|T|The return phase should take at least two seconds to keep constant cable tension.
+Атомные скручивания|S|Lie on your back with your arms extended overhead and your legs straight.
+Атомные скручивания|S|At the same time, bring your knees toward your chest while lifting your upper body into a sit-up, reaching your arms toward your feet.
+Атомные скручивания|S|Return to the starting position under control.
+Атомные скручивания|M|Using momentum with a sharp arm swing reduces the target load on the abs and overloads the lower back.
+Атомные скручивания|M|Strong arching of the lower back in the extension phase takes the core muscles out of the work and creates unwanted pressure on the spine.
+Атомные скручивания|M|Dropping the back onto the mat instead of a controlled lowering removes the eccentric phase of the movement and reduces overall effectiveness.
+Атомные скручивания|T|Make a powerful exhale at the top of the movement, emphasizing peak contraction of the abdominal muscles.
+Атомные скручивания|T|Keep the core muscles tight along the whole path, pressing the lower back into the floor in the stretch phase.
+Атомные скручивания|T|To keep constant tension, lightly touch your heels to the floor before the next rep rather than dropping the legs completely.
+Боковые скручивания стоя|S|Stand upright with your feet shoulder-width apart.
+Боковые скручивания стоя|S|Put one hand behind your head and the other on your hip.
+Боковые скручивания стоя|S|Raise the knee on the same side as the raised elbow toward the elbow.
+Боковые скручивания стоя|S|At the same time, twist your torso to the side, lowering the elbow toward the knee.
+Боковые скручивания стоя|S|Tense your obliques at the top.
+Боковые скручивания стоя|S|Return to standing and repeat.
+Боковые скручивания стоя|S|Do all the reps on one side before switching.
+Боковые скручивания стоя|M|Bending the torso forward instead of moving it sideways shifts tension from the obliques to the rectus abdominis.
+Боковые скручивания стоя|M|Pressing your hand on the back of the head or neck creates dangerous compression in the cervical spine.
+Боковые скручивания стоя|M|Swinging the leg abruptly with momentum reduces muscle engagement and gets in the way of a quality core contraction.
+Боковые скручивания стоя|M|Fully locking the knee of the supporting leg worsens balance and increases the load on the joint.
+Боковые скручивания стоя|T|Focus on bringing the lower ribs toward the iliac crest of the pelvis, not on touching the knee with the elbow.
+Боковые скручивания стоя|T|Keep the supporting leg slightly bent to maintain stability and balance.
+Боковые скручивания стоя|T|A powerful exhale at the top of the range helps reach maximum peak contraction of the obliques.
+Касание пяток с отклонением назад|S|Sit on the floor with your knees bent and your feet on the floor.
+Касание пяток с отклонением назад|S|Lean your torso back slightly and lift your feet off the floor.
+Касание пяток с отклонением назад|S|Rotate your legs to one side and tap your heels on the floor.
+Касание пяток с отклонением назад|S|Bring your legs back to center, then rotate to the opposite side and tap.
+Касание пяток с отклонением назад|S|Keep alternating sides.
+Касание пяток с отклонением назад|M|Excessive rounding of the lower back overloads the spine and reduces activation of the target abdominal muscles.
+Касание пяток с отклонением назад|M|Swinging the legs by momentum instead of a controlled pelvic rotation reduces the load on the obliques.
+Касание пяток с отклонением назад|M|Hard slamming of the heels on the floor takes continuous tension off the abdominal muscles.
+Касание пяток с отклонением назад|T|To keep your balance, it is fine to lightly rest your fingertips on the floor behind your hips.
+Касание пяток с отклонением назад|T|Move the legs smoothly, only lightly touching the floor with the heels without shifting weight.
+Касание пяток с отклонением назад|T|Keeping the chest open and the neck neutral helps hold a stable torso angle.
+Касания пяток|S|Lie on your back, bend your knees and put your feet on the floor with your arms at your sides.
+Касания пяток|S|Lift your shoulders slightly off the floor, tensing your core.
+Касания пяток|S|Reach your right hand toward your right heel, doing an oblique crunch.
+Касания пяток|S|Return to center, then reach your left hand toward your left heel.
+Касания пяток|S|Alternate sides with a controlled movement, keeping your core tight.
+Касания пяток|M|Pulling the neck toward the chest instead of bending the torso to the side overloads the cervical spine.
+Касания пяток|M|Fully lowering the shoulder blades to the floor between reps takes constant tension off the abdominal muscles.
+Касания пяток|M|Swaying from side to side by momentum reduces muscle control and the effectiveness of the oblique contraction.
+Касания пяток|M|Placing the feet too close to the pelvis turns the movement into arm swings without proper torso bending.
+Касания пяток|T|Look diagonally up at the ceiling, keeping the cervical spine neutral.
+Касания пяток|T|Place the feet at a distance where touching the heel requires an emphasized side squeeze at the waist.
+Касания пяток|T|At the point of maximum contraction, a short pause with an emphasized exhale is useful.
+Кокон (скручивания с подтягиванием коленей)|S|Lie on your back with your arms extended overhead and your legs straight.
+Кокон (скручивания с подтягиванием коленей)|S|At the same time, bring your knees toward your chest while lifting your upper body and wrapping your arms around your knees, forming a ball.
+Кокон (скручивания с подтягиванием коленей)|S|Return to the starting position under control.
+Кокон (скручивания с подтягиванием коленей)|M|Lifting the lower back off the floor while extending the body creates unwanted compressive load on the spine.
+Кокон (скручивания с подтягиванием коленей)|M|Using momentum through sharp arm swings reduces tension in the abdominal muscles.
+Кокон (скручивания с подтягиванием коленей)|M|Fully relaxing the muscles and touching the heels to the floor at the bottom deprives the core of continuous tension.
+Кокон (скручивания с подтягиванием коленей)|T|Throughout the extension phase, keep the lower back pressed to the floor by constantly tensing the core.
+Кокон (скручивания с подтягиванием коленей)|T|At the peak of the tuck, a one-second pause with a full exhale is useful for maximum contraction of the abdominal muscles.
+Кокон (скручивания с подтягиванием коленей)|T|Return to the starting position under control, spending about two seconds on the eccentric phase.
+Махи согнутой ногой|S|Lie on your back with your hands under your glutes for support.
+Махи согнутой ногой|S|Bend one knee and pull it toward your chest.
+Махи согнутой ногой|S|Sharply extend that leg as if kicking, while pulling the other knee toward your chest.
+Махи согнутой ногой|S|Keep alternating legs with a kicking motion.
+Махи согнутой ногой|M|Lifting the lower back off the floor while extending the leg overloads the lumbar spine and reduces tension in the target muscles.
+Махи согнутой ногой|M|Overly sharp swings by momentum shift the load from the abs to the hip joints.
+Махи согнутой ногой|M|Holding your breath when switching legs leads to early fatigue and spikes in pressure.
+Махи согнутой ногой|T|Press the lower back firmly into the floor or onto the palms under the glutes through the whole set.
+Махи согнутой ногой|T|Move the legs smoothly and rhythmically, with constant conscious tension of the abdominal muscles.
+Махи согнутой ногой|T|If the lower back starts to lift off the floor, aim the leg extension higher, reducing the load lever.
+Мертвый жук|S|Lie on your back with your arms extended toward the ceiling and your knees bent at 90 degrees.
+Мертвый жук|S|Keep your lower back pressed into the floor throughout the exercise.
+Мертвый жук|S|Slowly extend one arm overhead while extending the opposite leg.
+Мертвый жук|S|Return to the starting position, then repeat with the other arm and leg.
+Мертвый жук|S|Keep your core tight and avoid arching your back.
+Мертвый жук|M|Lifting the lower back off the floor as the limbs lower shifts the load from the abs to the lumbar spine.
+Мертвый жук|M|Too fast a pace reduces time under load and deprives the movement of its stabilizing effect.
+Мертвый жук|M|Holding your breath gets in the way of keeping even control over the deep core muscles.
+Мертвый жук|M|Lowering the bent leg down instead of extending it forward shortens the lever and noticeably makes the load easier.
+Мертвый жук|T|Before starting the movement, make an emphasized exhale to bring the ribs down and press the lower back firmly into the floor.
+Мертвый жук|T|Lowering the arm and the opposite leg should be synchronized and take at least two to three seconds.
+Мертвый жук|T|If the lower back starts to lift off the mat, temporarily shorten the range of leg extension.
+Неполные подъемы туловища (3/4)|S|Lie on your back with your knees bent and your feet on the floor.
+Неполные подъемы туловища (3/4)|S|Put your hands behind your head or cross them over your chest.
+Неполные подъемы туловища (3/4)|S|Tense your core and raise your torso about three quarters of the way to your knees.
+Неполные подъемы туловища (3/4)|S|Stop short of a full sit-up to keep tension in the abs.
+Неполные подъемы туловища (3/4)|S|Slowly and under control, lower back to the starting position.
+Неполные подъемы туловища (3/4)|M|Pulling on the head or neck with your hands overloads the cervical spine instead of working the abs.
+Неполные подъемы туловища (3/4)|M|Coming up to a fully vertical position takes the useful load off the abdominals at the top.
+Неполные подъемы туловища (3/4)|M|Doing the movement with a jerk by momentum reduces the effectiveness of the exercise and raises the risk of lower back overload.
+Неполные подъемы туловища (3/4)|T|Look diagonally up, keeping the neck neutral and a gap between your chin and chest.
+Неполные подъемы туловища (3/4)|T|A short one-second pause at the top helps strengthen the peak contraction of the target muscles.
+Неполные подъемы туловища (3/4)|T|Lower the torso under control over two to three seconds, without dropping to the floor.
