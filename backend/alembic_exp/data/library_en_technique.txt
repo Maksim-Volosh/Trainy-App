@@ -4290,3 +4290,152 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Диагональные махи ногой в блочном тренажере|T|Keep the core muscles tight through the whole set to stabilize the torso.
 Диагональные махи ногой в блочном тренажере|T|At the top of the movement, a one-second pause is useful for maximum peak contraction of the glute.
 Диагональные махи ногой в блочном тренажере|T|Return the leg to the starting position under control, resisting the pull of the machine's cable.
+Отведение бедра на коленях в кроссовере|S|Kneel next to the cable machine with an ankle cuff attached to the low pulley.
+Отведение бедра на коленях в кроссовере|S|Fasten the cuff to the outside ankle and position yourself so there is tension in the cable.
+Отведение бедра на коленях в кроссовере|S|Keep your torso upright and your core tight.
+Отведение бедра на коленях в кроссовере|S|Slowly raise your leg out to the side against the resistance.
+Отведение бедра на коленях в кроссовере|S|Hold at the end point of the movement, then slowly return to the starting position.
+Отведение бедра на коленях в кроссовере|M|Leaning the torso strongly toward the supporting leg shifts the load from the glutes to the lower back and obliques.
+Отведение бедра на коленях в кроссовере|M|A jerky swinging leg movement reduces muscle load through momentum and raises the risk of hip joint injury.
+Отведение бедра на коленях в кроссовере|M|Rotating the pelvis back as the leg rises moves the tension to the hip flexors and quads, reducing glute isolation.
+Отведение бедра на коленях в кроссовере|T|To stabilize the torso and pelvis, hold on to the machine post with your free hand.
+Отведение бедра на коленях в кроссовере|T|Keep the working foot neutral or turned slightly toes-in for maximum engagement of the gluteus medius.
+Отведение бедра на коленях в кроссовере|T|At the top of the movement, a one-second pause with an emphasis on peak contraction of the target muscle is useful.
+Отведение бедра назад стоя в блочном тренажере|S|Attach an ankle strap to the low pulley of the machine and to your ankle.
+Отведение бедра назад стоя в блочном тренажере|S|Stand facing the machine, holding on to it for stability.
+Отведение бедра назад стоя в блочном тренажере|S|Bend the leg you are standing on slightly and keep your body upright.
+Отведение бедра назад стоя в блочном тренажере|S|Inhale and brace your abs. As you exhale, move the strapped leg back, focusing on working the glutes.
+Отведение бедра назад стоя в блочном тренажере|S|Control the movement, trying to isolate and tense the glutes.
+Отведение бедра назад стоя в блочном тренажере|S|Keep your spine neutral throughout the exercise, avoiding excessive arching of the lower back.
+Отведение бедра назад стоя в блочном тренажере|S|Slowly return the leg to the starting position under control, feeling the tension in your glutes.
+Отведение бедра назад стоя в блочном тренажере|S|Repeat the exercise the required number of times before switching legs.
+Отведение бедра назад стоя в блочном тренажере|M|Arching the lower back while moving the leg back shifts the load from the glutes to the lumbar spine and raises the risk of injury.
+Отведение бедра назад стоя в блочном тренажере|M|Swinging the torso and using momentum reduce muscle tension in the target area.
+Отведение бедра назад стоя в блочном тренажере|M|Too heavy a working weight shortens the range of motion and provokes compensation from the back muscles.
+Отведение бедра назад стоя в блочном тренажере|M|Fully locking the knee of the supporting leg puts excess pressure on the joint.
+Отведение бедра назад стоя в блочном тренажере|T|Keep a slight forward lean of the torso and control a neutral pelvis position through the whole set.
+Отведение бедра назад стоя в блочном тренажере|T|At the point of maximum leg extension, a one-second pause helps emphasize peak contraction of the glute.
+Отведение бедра назад стоя в блочном тренажере|T|Return the leg to the starting position slowly, resisting the pull of the machine's cable.
+Отведение ноги на ягодицы на коленях в кроссовере|S|Get on all fours with your back to the cable machine and a cuff on one ankle.
+Отведение ноги на ягодицы на коленях в кроссовере|S|Position yourself so there is tension in the pulley.
+Отведение ноги на ягодицы на коленях в кроссовере|S|Keeping your knee bent at 90 degrees, push your foot up and back toward the ceiling, tensing your glute.
+Отведение ноги на ягодицы на коленях в кроссовере|S|Squeeze at the top.
+Отведение ноги на ягодицы на коленях в кроссовере|S|Return to the starting position under control.
+Отведение ноги на ягодицы на коленях в кроссовере|S|Do all the reps on one side, then switch.
+Отведение ноги на ягодицы на коленях в кроссовере|M|Arching the lower back at the top shifts the load from the target muscle to the lumbar spine.
+Отведение ноги на ягодицы на коленях в кроссовере|M|A sudden movement using momentum reduces muscle tension and raises the risk of hip joint ligament injury.
+Отведение ноги на ягодицы на коленях в кроссовере|M|Shifting the pelvis toward the supporting leg breaks the movement path and gets in the way of full contraction of the working glute.
+Отведение ноги на ягодицы на коленях в кроссовере|M|An incomplete range of motion with no pause at the peak point deprives the exercise of its main advantage, which is maximum contraction under cable load.
+Отведение ноги на ягодицы на коленях в кроссовере|T|To stabilize the torso, keep your abdominal muscles tight through the whole set.
+Отведение ноги на ягодицы на коленях в кроссовере|T|At the top, a one-second pause is useful to emphasize the peak contraction of the gluteus maximus.
+Отведение ноги на ягодицы на коленях в кроссовере|T|Put the supporting knee and palms on a soft mat to reduce pressure on the joints.
+Разгибание бедра в блочном тренажере|S|Attach an ankle strap to the low pulley of the cable crossover and fasten it to your ankle.
+Разгибание бедра в блочном тренажере|S|Turn to face the machine and get on all fours, keeping your back flat and your abs tight.
+Разгибание бедра в блочном тренажере|S|Extend the leg without the strap slightly back for balance.
+Разгибание бедра в блочном тренажере|S|Inhale and brace your abs. As you exhale, straighten the strapped leg back and up, focusing on your glutes.
+Разгибание бедра в блочном тренажере|S|Fully extend the leg, keeping your foot flexed and parallel to the floor.
+Разгибание бедра в блочном тренажере|S|Pause briefly at the top of the movement with your leg fully extended.
+Разгибание бедра в блочном тренажере|S|Slowly return the leg to the starting position, controlling the movement and keeping tension in the glutes.
+Разгибание бедра в блочном тренажере|M|Excessive arching of the lower back at the top of the movement moves the load from the glutes to the lumbar spine and raises the risk of injury.
+Разгибание бедра в блочном тренажере|M|Abruptly swinging the leg with momentum reduces muscle tension and loses control over the target muscle group.
+Разгибание бедра в блочном тренажере|M|Rotating the pelvis toward the working leg unloads the gluteus maximus and breaks the biomechanics of the movement.
+Разгибание бедра в блочном тренажере|M|Using too much weight shortens the working range and provokes involvement of the compensating back muscles.
+Разгибание бедра в блочном тренажере|T|Keep the core muscles tight at all times to lock the spine in a neutral position.
+Разгибание бедра в блочном тренажере|T|Hold a one-second pause at the point of maximum extension for a better peak contraction of the glute.
+Разгибание бедра в блочном тренажере|T|Return the leg to the starting position under control, resisting the pulley's pull for two seconds.
+Толчки бедрами стоя в кроссовере|S|Stand with your back to the cable crossover with a handle attached in the low position.
+Толчки бедрами стоя в кроссовере|S|Attach a cuff or hold the cable between your legs.
+Толчки бедрами стоя в кроссовере|S|Take a step forward to create tension.
+Толчки бедрами стоя в кроссовере|S|Push your hips forward, squeezing your glutes hard at full extension.
+Толчки бедрами стоя в кроссовере|S|Return to the starting position under control.
+Толчки бедрами стоя в кроссовере|S|Keep your torso tight.
+Толчки бедрами стоя в кроссовере|M|Overextending the lower back at the top shifts the load from the glutes to the lumbar spine and raises the risk of injury.
+Толчки бедрами стоя в кроссовере|M|Squatting instead of hinging at the hips brings in the quads and reduces the stimulus for the glutes.
+Толчки бедрами стоя в кроссовере|M|Jerking the torso with momentum deprives the muscles of the constant tension created by the weight stack.
+Толчки бедрами стоя в кроссовере|T|At full hip extension, hold a distinct pause of one to two seconds for maximum peak contraction of the glutes.
+Толчки бедрами стоя в кроссовере|T|Keep the spine neutral and the knees slightly bent through the whole path.
+Толчки бедрами стоя в кроссовере|T|Pressure should spread evenly across the whole foot with an emphasis on the heels, giving a stable base.
+Махи ногой назад в тренажере Смита стоя на коленях|S|Get on all fours under the bar of the Smith machine, set at a low height.
+Махи ногой назад в тренажере Смита стоя на коленях|S|Place one foot under the bar.
+Махи ногой назад в тренажере Смита стоя на коленях|S|Push the foot up into the bar, extending the hip and tensing the glute.
+Махи ногой назад в тренажере Смита стоя на коленях|S|Lower back down under control.
+Махи ногой назад в тренажере Смита стоя на коленях|S|Keep your torso tight and your back flat throughout the movement.
+Махи ногой назад в тренажере Смита стоя на коленях|M|Excessive arching of the lower back while pushing the leg up overloads the spine instead of the glute.
+Махи ногой назад в тренажере Смита стоя на коленях|M|Resting the bar on the toes of the foot risks the heavy bar slipping off during the movement.
+Махи ногой назад в тренажере Смита стоя на коленях|M|Jerking the weight up without control in the negative phase reduces the time the muscle is under load.
+Махи ногой назад в тренажере Смита стоя на коленях|T|Rest the bar strictly on the middle of the arch of the foot or the base of the heel for a stable and safe hold with the sole.
+Махи ногой назад в тренажере Смита стоя на коленях|T|Use a soft mat under the supporting knee to reduce the pressure of the hard floor on the joint.
+Махи ногой назад в тренажере Смита стоя на коленях|T|Pause for one second at the top of the range to reach maximum peak contraction of the glute.
+Ягодичный мостик в машине Смита|S|Place a bench horizontally behind the Smith machine.
+Ягодичный мостик в машине Смита|S|Sit on the floor with your back to the bench and place the Smith machine bar across your hips.
+Ягодичный мостик в машине Смита|S|Plant your feet flat on the floor, shoulder-width apart and close to your glutes.
+Ягодичный мостик в машине Смита|S|Unrack the bar by rotating and lifting it.
+Ягодичный мостик в машине Смита|S|Inhale and brace your abs. As you exhale, push through your heels, raising your hips and the bar.
+Ягодичный мостик в машине Смита|S|Raise your hips until your body forms a straight line from your shoulders to your knees, squeezing your glutes at the top.
+Ягодичный мостик в машине Смита|S|Make sure your upper back stays in contact with the bench throughout the movement.
+Ягодичный мостик в машине Смита|S|Slowly lower your hips back to the starting position, controlling the weight.
+Ягодичный мостик в машине Смита|M|Excessive arching of the lower back at the top of the movement overloads the spine and takes the glutes out of the work.
+Ягодичный мостик в машине Смита|M|A wrong distance of the feet from the bench puts the main tension on the quads or hamstrings instead of the target group.
+Ягодичный мостик в машине Смита|M|Dropping the hips abruptly and without control removes the eccentric phase and raises the risk of the bar hitting the stops.
+Ягодичный мостик в машине Смита|T|Use a thick pad on the bar or a firm mat to avoid painful pressure of the metal on the pelvic bones.
+Ягодичный мостик в машине Смита|T|Set the feet so that at the top the shins form a right angle to the floor.
+Ягодичный мостик в машине Смита|T|Keep your chin tucked toward your chest and look forward to keep the spine neutral through the whole set.
+Боковая планка с подъемом таза|S|Start in a side plank position with your forearm on the floor and your body in a straight line.
+Боковая планка с подъемом таза|S|Keep your feet stacked and your core tight.
+Боковая планка с подъемом таза|S|Slowly lower your hip toward the floor without touching it.
+Боковая планка с подъемом таза|S|Raise the hip back up above the starting position.
+Боковая планка с подъемом таза|S|Return to the neutral side plank position and repeat the movement.
+Боковая планка с подъемом таза|M|Twisting the torso forward or back breaks the neutral line of the spine.
+Боковая планка с подъемом таза|M|Moving the supporting elbow out of line with the shoulder joint creates overload in the shoulder.
+Боковая планка с подъемом таза|M|Touching the floor with the hip at the bottom of the movement takes tension off the muscles completely.
+Боковая планка с подъемом таза|M|Throwing the head back creates excess tension in the cervical spine.
+Боковая планка с подъемом таза|T|At the top of the range, hold a one-second pause, additionally contracting the lower-side obliques.
+Боковая планка с подъемом таза|T|To improve balance, you can put the top foot on the floor in front of the bottom one.
+Боковая планка с подъемом таза|T|Lower and raise the hips strictly in one vertical plane without jerking.
+Махи ногой назад от базового до перекрестного|S|Get on all fours with your hands under your shoulders and your knees under your hips.
+Махи ногой назад от базового до перекрестного|S|Keeping your knee bent at 90 degrees, raise one leg back until the thigh is parallel to the floor (basic leg swing).
+Махи ногой назад от базового до перекрестного|S|From there, move that leg across to the opposite side, keeping the knee bent.
+Махи ногой назад от базового до перекрестного|S|Return to center and lower back down.
+Махи ногой назад от базового до перекрестного|S|Do all the reps on one side before switching.
+Махи ногой назад от базового до перекрестного|M|Arching the lower back while raising the leg overloads the lumbar spine and takes the glutes out of the work.
+Махи ногой назад от базового до перекрестного|M|Rotating the pelvis to the side during the cross reduces isolation of the target muscle and upsets the balance of the torso.
+Махи ногой назад от базового до перекрестного|M|Straightening the knee joint shifts the emphasis of the load from the glutes to the back of the thigh.
+Махи ногой назад от базового до перекрестного|T|Keep the abdominal muscles in constant tension, holding the spine neutral through the whole set.
+Махи ногой назад от базового до перекрестного|T|Hold a one-second pause at the top of the basic raise and at the crossing point for maximum peak contraction.
+Махи ногой назад от базового до перекрестного|T|Distribute body weight evenly between both hands, without collapsing toward the supporting side.
+Мостик с поочередным подъемом ног|S|Lie on your back with your knees bent and your feet on the floor.
+Мостик с поочередным подъемом ног|S|Raise your hips into a bridge, squeezing your glutes.
+Мостик с поочередным подъемом ног|S|Holding the bridge, lift one foot off the floor and extend that leg straight.
+Мостик с поочередным подъемом ног|S|Hold briefly, then put it back down.
+Мостик с поочередным подъемом ног|S|Raise the other leg and repeat.
+Мостик с поочередным подъемом ног|S|Keep alternating, keeping your hips raised and stable.
+Мостик с поочередным подъемом ног|M|Tilting or sagging the pelvis when lifting the leg reduces the load on the target muscles and overloads the lower back.
+Мостик с поочередным подъемом ног|M|Excessive extension in the lumbar spine instead of working the hip joints provokes discomfort in the back.
+Мостик с поочередным подъемом ног|M|A fast pace and swinging the legs with momentum deprives the supporting limb of the necessary static-dynamic tension.
+Мостик с поочередным подъемом ног|M|Lifting the heel of the supporting leg shifts the emphasis from the glutes to the front of the thigh.
+Мостик с поочередным подъемом ног|T|Keep the hip bones at the same height, parallel to the floor, through the whole set.
+Мостик с поочередным подъемом ног|T|Keep support through the whole foot with an emphasis on the heel for maximum glute engagement.
+Мостик с поочередным подъемом ног|T|When extending the leg, a one-second pause helps lock in your balance.
+Мостик с шагами|S|Lie on your back with your knees bent and your feet on the floor.
+Мостик с шагами|S|Raise your hips up into a bridge position, forming a straight line from your shoulders to your knees.
+Мостик с шагами|S|Holding this raised position, lift one foot off the floor and bring the knee toward your chest.
+Мостик с шагами|S|Put that foot back on the floor, then lift the other foot.
+Мостик с шагами|S|Keep alternating legs, keeping your hips raised.
+Мостик с шагами|M|Sagging or tilting of the pelvis when lifting a foot reduces the load on the supporting glute and overloads the lower back.
+Мостик с шагами|M|Excessive arching of the lower back instead of extending at the hip joint leads to discomfort in the back.
+Мостик с шагами|M|Too fast a pace of steps replaces static hold with momentum and minimizes the work of the stabilizers.
+Мостик с шагами|T|Tense the abdominal muscles before starting the movement to lock the pelvis parallel to the floor.
+Мостик с шагами|T|Press the heel of the supporting leg into the floor, activating the glute as much as possible at the moment of the step.
+Мостик с шагами|T|Bring the knee up exactly to a right angle with the torso, not letting the lower back round.
+Планка с подъемом ноги|S|Start in a standard plank position with your forearms on the floor and your body in a straight line.
+Планка с подъемом ноги|S|Tense your core muscles and keep correct plank form.
+Планка с подъемом ноги|S|Slowly raise one leg off the floor, keeping it straight and in line with your body.
+Планка с подъемом ноги|S|Hold for a moment, then lower the leg back to the starting position.
+Планка с подъемом ноги|S|Alternate legs, maintaining correct plank form.
+Планка с подъемом ноги|M|Raising the leg too high leads to arching of the lower back and overloads the lower spine instead of the glutes.
+Планка с подъемом ноги|M|Rotating the pelvis to the side upsets balance and reduces the stabilizing load on the abdominal muscles.
+Планка с подъемом ноги|M|Sagging the pelvis toward the floor switches off the deep core muscles and creates unwanted pressure on the lumbar ligaments.
+Планка с подъемом ноги|M|Holding your breath provokes spikes in pressure and gets in the way of keeping even muscle tension.
+Планка с подъемом ноги|T|Focus on contracting the working glute at the top, not on the maximum height of the foot.
+Планка с подъемом ноги|T|Keep the pelvis strictly parallel to the floor by actively pressing both forearms into the floor.
+Планка с подъемом ноги|T|Raise and lower the leg at a slow, controlled tempo without momentum.
