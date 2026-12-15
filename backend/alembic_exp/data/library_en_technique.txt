@@ -3375,3 +3375,145 @@
 Приседания реверанс|T|Keep the torso and pelvis pointing strictly forward through the whole path of the movement.
 Приседания реверанс|T|Do the lift with an emphasized pressure through the heel of the front leg.
 Приседания реверанс|T|Lower to the bottom point under control, avoiding banging the knee of the back leg on the floor.
+Приседания с вытянутыми руками|S|Stand with your feet shoulder-width apart.
+Приседания с вытянутыми руками|S|Extend your arms straight out in front of you at shoulder level.
+Приседания с вытянутыми руками|S|Push your hips back and bend your knees to lower into a squat.
+Приседания с вытянутыми руками|S|Keep your chest up, weight on your heels and arms extended forward for balance.
+Приседания с вытянутыми руками|S|Lower until your thighs are parallel to the floor.
+Приседания с вытянутыми руками|S|Push through your heels to return to standing.
+Приседания с вытянутыми руками|M|Lifting the heels off the floor overloads the knee joints and takes stability from the base.
+Приседания с вытянутыми руками|M|Letting the knees cave inward creates an injury-prone load on the ligaments and switches the glutes off.
+Приседания с вытянутыми руками|M|Dropping the arms removes the counterweight and provokes an excessive forward lean of the torso.
+Приседания с вытянутыми руками|M|Rounding the lumbar spine at the bottom increases the compressive effect on the spine.
+Приседания с вытянутыми руками|T|Hold the arms strictly at shoulder level through the whole rep for balance.
+Приседания с вытянутыми руками|T|The direction of the knees as the legs bend should match the direction of the toes exactly.
+Приседания с вытянутыми руками|T|Start the downward movement by pushing the hips back, spreading pressure across the whole foot with an emphasis on the heels.
+Прыжки «звездочка»|S|Stand upright with your feet together and your arms at your sides.
+Прыжки «звездочка»|S|Jump, spreading your legs shoulder-width apart at the same time.
+Прыжки «звездочка»|S|During the jump raise your arms overhead, almost touching your palms.
+Прыжки «звездочка»|S|Jump again to return to the starting position with your feet together and arms down.
+Прыжки «звездочка»|S|Keep a steady rhythm and land softly on your toes.
+Прыжки «звездочка»|M|Landing on straight legs or the flat foot creates excessive impact load on the knee joints and spine.
+Прыжки «звездочка»|M|Letting the knees cave inward when spreading the legs overloads the knee ligaments.
+Прыжки «звездочка»|M|Swinging the arms uncontrollably without locking the torso reduces shoulder girdle involvement and breaks the overall rhythm.
+Прыжки «звездочка»|T|Land softly on the front of the foot, keeping the knees slightly bent for cushioning.
+Прыжки «звездочка»|T|Keep the torso pulled up to avoid excess arching of the lower back when raising the arms.
+Прыжки «звездочка»|T|Sync your breathing with the rhythm of the jumps, inhaling as the limbs spread and exhaling as you return to the start.
+Пульсирующие приседания с собственным весом|S|Stand with your feet shoulder-width apart and your hands clasped together at chest level.
+Пульсирующие приседания с собственным весом|S|Lower into a squat until your thighs are parallel to the floor.
+Пульсирующие приседания с собственным весом|S|From this bottom position, do small pulsing movements up and down, keeping tension in your legs.
+Пульсирующие приседания с собственным весом|S|After finishing the pulses, return to the starting position.
+Пульсирующие приседания с собственным весом|M|Rising too high from the bottom, which takes constant tension off the target muscles.
+Пульсирующие приседания с собственным весом|M|Letting the knees cave inward during the pulse, which creates an injury-prone load on the knee joints.
+Пульсирующие приседания с собственным весом|M|Rounding the lower back and tipping the torso forward, which moves the load to the spine instead of the legs.
+Пульсирующие приседания с собственным весом|M|Lifting the heels off the floor, which leads to a loss of balance and overload of the knee ligaments.
+Пульсирующие приседания с собственным весом|T|For stability, press the feet firmly into the floor on three points of support: the heel, the base of the big toe and the base of the little toe.
+Пульсирующие приседания с собственным весом|T|Keep the amplitude of the pulses short, within five to ten centimeters around thighs parallel to the floor.
+Пульсирующие приседания с собственным весом|T|Holding the hands in front of the chest helps keep the torso vertical and your balance through the whole set.
+Разведение ног лежа на животе|S|Lie on your stomach with your legs straight and your arms folded under your head.
+Разведение ног лежа на животе|S|Tense your glutes and lift both straight legs slightly off the floor.
+Разведение ног лежа на животе|S|Spread your legs out to the sides as wide as is comfortable.
+Разведение ног лежа на животе|S|Hold for a moment and bring your legs back together without lowering them to the floor.
+Разведение ног лежа на животе|S|Keep your pelvis pressed to the floor and do not arch your lower back much.
+Разведение ног лежа на животе|S|Move smoothly, without jerking.
+Разведение ног лежа на животе|M|Strongly arching the lower back for lift height moves the load from the glutes to the lumbar spine.
+Разведение ног лежа на животе|M|Spreading the legs with a jerk using momentum reduces the load on the target muscles and worsens control of the movement.
+Разведение ног лежа на животе|M|Lowering the legs to the floor between reps gives the glutes a rest and reduces the effect of the set.
+Разведение ног лежа на животе|T|Lift the legs only very slightly: the pelvis stays pressed to the floor and the lower back stays neutral.
+Разведение ног лежа на животе|T|Make a one-second pause in the spread position to reach maximal muscle contraction.
+Разведение ног лежа на животе|T|Tense the abs and rest the forehead on your hands so the neck and torso stay still.
+Прыжки на скакалке|S|Hold the rope handles at hip level.
+Прыжки на скакалке|S|Keep your elbows close to your sides and your core tight.
+Прыжки на скакалке|S|Turn the rope with your wrists, not your arms.
+Прыжки на скакалке|S|Jump on both feet, landing softly on your toes.
+Прыжки на скакалке|S|Keep a steady rhythm and breathe evenly.
+Прыжки на скакалке|M|Jumping too high leads to needless energy expenditure and creates excess impact load on the leg joints.
+Прыжки на скакалке|M|Turning the rope with wide swings of the elbows and shoulders breaks the tempo and tires the arms early.
+Прыжки на скакалке|M|Landing on the heels or the flat foot takes away the calf muscles' cushioning function and overloads the shins and lower back.
+Прыжки на скакалке|T|It is enough to lift the feet off the floor by just a couple of centimeters so the rope passes freely under your feet.
+Прыжки на скакалке|T|To choose the right length, step on the middle of the rope with one foot: the ends of the handles should reach about armpit level.
+Прыжки на скакалке|T|To reduce impact load, train on a rubber mat or a wooden floor in shoes with good forefoot cushioning.
+Бег на беговой дорожке|S|Stand on the side platforms of the treadmill.
+Бег на беговой дорожке|S|Start the treadmill at a slow walk and carefully step onto the moving belt.
+Бег на беговой дорожке|S|Gradually increase the speed to a comfortable running pace.
+Бег на беговой дорожке|S|Keep your posture upright and your arms bent at 90 degrees, moving them naturally.
+Бег на беговой дорожке|S|Try to land on the midfoot and keep an even stride.
+Бег на беговой дорожке|S|To finish, slow down to a walk, step onto the side platforms and turn the treadmill off.
+Бег на беговой дорожке|S|Breathe evenly and calmly through the whole workout.
+Бег на беговой дорожке|M|Holding on to the handrails while running distorts the natural biomechanics of the movement and reduces the stabilizing load on the core muscles.
+Бег на беговой дорожке|M|Hard landing on a straight leg on the heel creates a dangerous impact overload of the knee joints and shins.
+Бег на беговой дорожке|M|Moving the torso right up against the front panel limits the stride length and raises the risk of tripping on the machine's guard.
+Бег на беговой дорожке|M|Dropping the head and constantly looking at the control panel breaks the neutral spine position and causes neck muscle spasm.
+Бег на беговой дорожке|T|Set the belt incline to 1% to create stride mechanics as close as possible to running on the ground.
+Бег на беговой дорожке|T|Keep a cadence in the range of 160–180 steps per minute and land on the midfoot under your center of gravity.
+Бег на беговой дорожке|T|For treadmill workouts, choose running shoes with enough cushioning and secure foot hold.
+Велосипед лежа|S|Sit on the exercise bike with moving handles and take hold of them with your hands.
+Велосипед лежа|S|Put your feet on the pedals and keep an upright posture.
+Велосипед лежа|S|Start pedaling while pushing and pulling the handles at the same time.
+Велосипед лежа|S|Coordinate your arm and leg movements for maximum efficiency.
+Велосипед лежа|S|Keep a steady rhythm and adjust the intensity to your fitness level.
+Велосипед лежа|M|Working only with the legs reduces overall power and does not let the upper body engage.
+Велосипед лежа|M|Rounding the back and leaning the torso forward create excess load on the lower back at a high pedaling speed.
+Велосипед лежа|M|Bringing the knees together or apart too much breaks the biomechanics of the movement and raises the risk of overloading the knee joints.
+Велосипед лежа|T|Adjust the seat height so the knee stays slightly bent at the bottom of the pedal stroke.
+Велосипед лежа|T|An even split of effort between pushing with the arms, pulling and pedaling helps hold the pace longer.
+Велосипед лежа|T|Sync your breathing with the push and pull phases, avoiding holding your breath at peak effort.
+Велотренажер|S|Sit on the exercise bike and adjust the seat height so your knees stay slightly bent at the bottom of the pedal stroke.
+Велотренажер|S|Place your feet securely on the pedals; use the straps to hold them if needed.
+Велотренажер|S|Take the handlebar with a comfortable grip and keep your back straight.
+Велотренажер|S|Start pedaling at a comfortable pace, gradually increasing speed and resistance.
+Велотренажер|S|Focus on smooth, even movements, tensing your core for stability.
+Велотренажер|S|If needed, change the resistance level or choose a program workout with intervals or hills.
+Велотренажер|S|Continue the workout for the set time or until you reach your goal.
+Велотренажер|M|A wrong seat height overloads the knee joints and reduces the overall effectiveness of pedaling.
+Велотренажер|M|Rounding the back and putting your torso weight on the handlebar leads to overstrain of the shoulder girdle and lower back pain.
+Велотренажер|M|Pedaling with minimal resistance at too high a speed provokes a loss of control over the path and raises the risk of knee injury.
+Велотренажер|M|Letting the knees flare outward during pedaling breaks the alignment of the leg joints and distributes the load inefficiently.
+Велотренажер|T|Adjust the seat height so the leg stays slightly bent at the knee at the bottom of the pedal stroke.
+Велотренажер|T|Keep the natural curve of the spine and a loose grip on the handlebar, holding a stable torso position with the abs.
+Велотренажер|T|Press on the pedal with the ball of the foot and aim for smooth circular movements through the whole rotation.
+Горизонтальный велотренажер|S|Sit on the recumbent bike with your back against the backrest.
+Горизонтальный велотренажер|S|Put your feet on the pedals and adjust the seat position.
+Горизонтальный велотренажер|S|Hold the handles lightly with your core tight.
+Горизонтальный велотренажер|S|Pedal at a steady pace, keeping good posture.
+Горизонтальный велотренажер|S|Adjust the resistance to your fitness level.
+Горизонтальный велотренажер|M|Fully straightening the legs with the knee joints locked at the far point of the movement overloads the knee ligaments.
+Горизонтальный велотренажер|M|Lifting the lower back off the seat back creates unwanted tension in the lower back and breaks the biomechanics of pedaling.
+Горизонтальный велотренажер|M|Too low a resistance with overly fast pedaling leads to uncontrolled momentum and reduces muscle activation.
+Горизонтальный велотренажер|M|Squeezing the handles too hard causes static overstrain of the neck and shoulder girdle muscles.
+Горизонтальный велотренажер|T|Adjust the seat so the knee keeps a slight bend of 10–15 degrees at the far point of the pedal stroke.
+Горизонтальный велотренажер|T|Press on the pedals with the midfoot or heel for an even load split between the front and back of the thigh.
+Горизонтальный велотренажер|T|Keep a steady cadence in the range of 70–90 revolutions per minute, adjusting the load by switching resistance levels.
+Степпер|S|Stand on the stair machine's pedals, holding the handles for balance.
+Степпер|S|Start pressing the pedals alternately, imitating the movement of climbing stairs.
+Степпер|S|Keep your back straight, tense your core muscles and control your movements, avoiding extra jumps or jerks.
+Степпер|S|Adjust the machine's resistance or intensity to your fitness level.
+Степпер|M|Leaning your body weight on the handrails reduces the load on the target leg muscles and distorts the biomechanics of the movement.
+Степпер|M|Taking short, quick steps overloads the ankle joints and switches the glutes out of the work.
+Степпер|M|Rounding the back with a forward lean moves excess tension to the lumbar spine.
+Степпер|T|Keep the foot fully pressed to the platform and press mainly through the heel for maximal glute engagement.
+Степпер|T|Use the machine's handles only for balance control with the fingertips.
+Степпер|T|Move with a deep smooth range, not letting the levers bang against the lower stops.
+Ходьба на беговой дорожке|S|Stand on the treadmill and hold the handrails for balance.
+Ходьба на беговой дорожке|S|Start with slow walking to warm up.
+Ходьба на беговой дорожке|S|Keep your core tight and keep a natural arm swing.
+Ходьба на беговой дорожке|S|Look straight ahead and keep good posture.
+Ходьба на беговой дорожке|S|Gradually increase the speed and incline as you wish.
+Ходьба на беговой дорожке|M|Holding the handrails while moving takes part of the load off the target muscles and distorts the natural biomechanics of the stride.
+Ходьба на беговой дорожке|M|Looking down at the belt or control panel leads to slouching and creates excess tension in the cervical spine.
+Ходьба на беговой дорожке|M|Too wide a stride with a straight leg reaching forward increases the impact load on the knee joints.
+Ходьба на беговой дорожке|M|Setting too steep an incline without enough preparation overloads the Achilles tendons and lower back.
+Ходьба на беговой дорожке|T|Keep the torso vertical and let the arms move freely along the body in time with the steps.
+Ходьба на беговой дорожке|T|For an emphasis on the glutes and hamstrings, gradually raise the belt incline while keeping a comfortable pace.
+Ходьба на беговой дорожке|T|Take each step softly, rolling smoothly from heel to toe.
+Ходьба на степпере|S|Stand on the stair machine and lightly hold the handrails for balance.
+Ходьба на степпере|S|Start stepping at a comfortable pace, placing the whole foot on each step.
+Ходьба на степпере|S|Keep an upright posture with your shoulders back and your torso tight.
+Ходьба на степпере|S|Avoid leaning hard on the handrails.
+Ходьба на степпере|S|Keep an even rhythm and breathe naturally.
+Ходьба на степпере|M|Leaning your full weight on the handrails reduces the load on the leg muscles and distorts the natural biomechanics of the stride.
+Ходьба на степпере|M|Stepping only on the toe overloads the Achilles tendon and knee joints instead of engaging the back of the thigh.
+Ходьба на степпере|M|Leaning the torso strongly forward with a rounded back creates excess pressure on the lumbar spine.
+Ходьба на степпере|T|Put the foot on the step fully, emphasizing pressure through the heel for maximal glute activation.
+Ходьба на степпере|T|Use the handrails only with a light touch of the fingers, purely for balance control.
+Ходьба на степпере|T|Hold the torso straight with natural spinal alignment and the abdominal muscles pulled in.
