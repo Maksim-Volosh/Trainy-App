@@ -575,3 +575,196 @@
 Отжимания от пола|T|Consciously tighten the glutes and abs throughout the set to keep a straight line from head to heels.
 Отжимания от пола|T|An angle of about 45 degrees between the torso and the upper arm is best for joint safety and chest activation.
 Отжимания от пола|T|To scale the load when strength is short, do the movement with your hands on an elevated surface.
+Разведения гантелей лежа|M|Lowering the arms too deep overloads the shoulder joints and raises the risk of ligament damage.
+Разведения гантелей лежа|M|Bending the arms too much turns the fly into a press and removes the isolated stretch from the chest.
+Разведения гантелей лежа|M|Fully straightening the elbows puts dangerous stress on the elbow ligaments and can cause inflammation.
+Разведения гантелей лежа|T|Keep a constant slight bend in the elbows throughout the movement.
+Разведения гантелей лежа|T|At the top, focus on bringing the elbows together and squeezing the chest rather than clanging the dumbbells.
+Разведения гантелей лежа|T|Lower the weights deliberately slowly and under control, with no bouncing at the bottom.
+Разведения гантелей на наклонной скамье|M|Fully straightening the elbows overloads the ligaments and the biceps tendons.
+Разведения гантелей на наклонной скамье|M|Lowering the dumbbells too far overstretches the shoulder joint capsule.
+Разведения гантелей на наклонной скамье|M|Bending the elbows while lifting turns the fly into a press and takes the isolated load off the chest.
+Разведения гантелей на наклонной скамье|M|Excessive arching with the hips off the bench reduces stability and changes the direction of the load.
+Разведения гантелей на наклонной скамье|T|Keep the bench at 30–45 degrees so the front delts do not take the load from the chest.
+Разведения гантелей на наклонной скамье|T|Keep the elbows fixed in a slightly bent position throughout the range of motion.
+Разведения гантелей на наклонной скамье|T|Pause briefly at the bottom to feel the stretch in the fibers, and avoid a jerky return.
+Сведение рук в тренажере бабочка|M|A badly adjusted seat height moves the load from the chest to the front delts and the joint ligaments.
+Сведение рук в тренажере бабочка|M|Lifting the shoulder blades and upper back off the pad reduces isolation and raises the injury risk for the shoulder girdle.
+Сведение рук в тренажере бабочка|M|Letting the weight snap back on the opening phase removes the eccentric load and overstretches the shoulder ligaments.
+Сведение рук в тренажере бабочка|T|Adjust the seat so your forearms and elbows are exactly at mid-chest line.
+Сведение рук в тренажере бабочка|T|On the closing phase drive the effort through the elbows and avoid squeezing the handles with your hands.
+Сведение рук в тренажере бабочка|T|Pause clearly for a second at maximum closure for a peak chest contraction.
+Сведение рук в верхнем кроссовере|M|Bending the elbows too much turns the fly into a curl and unloads the chest.
+Сведение рук в верхнем кроссовере|M|Swinging the torso brings in momentum and takes tension off the target muscles.
+Сведение рук в верхнем кроссовере|M|Shrugging the shoulders toward the ears brings in the traps and prevents an isolated upper chest contraction.
+Сведение рук в верхнем кроссовере|T|Keep the elbows slightly bent and firmly fixed throughout the path.
+Сведение рук в верхнем кроссовере|T|Focus on bringing the upper arms in toward the sternum, not just on touching the hands, for a stronger peak contraction.
+Сведение рук в верхнем кроссовере|T|A staggered stance with a slight forward lean helps you keep your balance against the pull of the cables.
+Подтягивания|M|Jerking with the torso and swinging the legs reduces the load on the target back muscles and raises the risk of shoulder injury.
+Подтягивания|M|A partial range, without fully straightening the arms at the bottom or getting the chin above the bar, limits the muscle stimulus.
+Подтягивания|M|Throwing the head back at the top creates dangerous stress on the cervical spine.
+Подтягивания|M|Rolling the shoulders forward at the top overloads the shoulder ligaments and switches the lats off.
+Подтягивания|T|Before bending the arms, pull the shoulder blades down so the back is engaged in the pull from the very start.
+Подтягивания|T|Tightening the abs and glutes keeps the torso still and removes momentum.
+Подтягивания|T|If you lack the strength for clean reps, use resistance bands or do slow negative lowerings.
+Подтягивания обратным хватом|M|Swinging the torso and kicking the legs reduces the load on the target muscles and raises the risk of shoulder injury.
+Подтягивания обратным хватом|M|A partial range, without fully straightening the arms at the bottom, limits the stretch and the growth of the biceps and lats.
+Подтягивания обратным хватом|M|Throwing the head back excessively to clear the bar with the chin creates dangerous compression in the cervical spine.
+Подтягивания обратным хватом|M|Rolling the shoulders forward at the top switches the back muscles off and overloads the shoulder ligaments.
+Подтягивания обратным хватом|T|Start the upward movement by actively squeezing the shoulder blades together and down, then bend the elbows.
+Подтягивания обратным хватом|T|Lower the body under control, taking at least two seconds, for a safe and effective workout.
+Подтягивания обратным хватом|T|If you lack the strength for clean reps, use an elastic band as an assistant.
+Подтягивания с поддержкой|S|Step onto the assisted pull-up machine and place your knees on the pad, or use a resistance band for help if you are using a regular bar.
+Подтягивания с поддержкой|S|Starting position: grip the bar wider than shoulder width, palms facing forward.
+Подтягивания с поддержкой|S|Inhale and lower the body smoothly, keeping the abs tight and the back straight.
+Подтягивания с поддержкой|S|Exhale and pull yourself up by bending the elbows and squeezing the shoulder blades. Try to get your chin above the bar.
+Подтягивания с поддержкой|S|Inhale and lower yourself back down slowly.
+Подтягивания с поддержкой|M|Pushing off the platform or kicking with the legs takes the target load off the back and raises the injury risk for the shoulder joints.
+Подтягивания с поддержкой|M|A partial range, without a pause at the top and a controlled lowering, reduces the growth stimulus for the lats.
+Подтягивания с поддержкой|M|Throwing the head back creates dangerous compression in the cervical spine.
+Подтягивания с поддержкой|M|Arching excessively in the lower back instead of keeping the core tight leads to a loss of torso stability.
+Подтягивания с поддержкой|T|Before bending the arms, pull the shoulder blades down and toward the center of the back.
+Подтягивания с поддержкой|T|Drive the pulling force through the elbows, mentally pressing them into your sides.
+Подтягивания с поддержкой|T|The lowering phase should take at least two to three seconds with full muscle control.
+Тяга верхнего блока|M|Leaning back too far turns the vertical pull into a horizontal one and takes the target load off the lats.
+Тяга верхнего блока|M|Pulling the bar only by bending the arms overloads the biceps and forearms and switches the back off.
+Тяга верхнего блока|M|Pulling the handle too low toward the stomach rolls the shoulders inward and overloads the shoulder joints.
+Тяга верхнего блока|M|Letting the weight snap back to the top without muscle control removes the load in the eccentric phase and raises the risk of strains.
+Тяга верхнего блока|T|Before moving, pull the shoulder blades down and drive the elbows toward the torso instead of pulling with the hands.
+Тяга верхнего блока|T|Press the machine's pad firmly against your thighs to prevent your hips from lifting during the set.
+Тяга верхнего блока|T|Pause for a second at the bottom to emphasize the peak lat contraction.
+Тяга верхнего блока с V-рукояткой|M|Leaning back too far turns the vertical pull into a horizontal one and overloads the lower back.
+Тяга верхнего блока с V-рукояткой|M|Using momentum and jerking the torso reduces mechanical tension in the lats and raises the risk of shoulder girdle ligament injury.
+Тяга верхнего блока с V-рукояткой|M|Pulling mainly with the arms instead of squeezing the shoulder blades prevents the target back muscles from being fully loaded.
+Тяга верхнего блока с V-рукояткой|M|Not fully extending the arms at the top steals the phase of maximum lat stretch under load.
+Тяга верхнего блока с V-рукояткой|T|At the bottom of the range drive the elbows straight down toward the torso and squeeze the shoulder blades together.
+Тяга верхнего блока с V-рукояткой|T|Keep the thighs firmly fixed under the pads so the hips do not leave the seat when working with heavy weight.
+Тяга верхнего блока с V-рукояткой|T|Control the lifting phase over two to three seconds, keeping the torso steady.
+Тяга верхнего блока в тренажере|M|Leaning back too far turns the vertical movement into a horizontal pull and takes the load off the lats.
+Тяга верхнего блока в тренажере|M|Pulling only with the arms without first squeezing the shoulder blades reduces the effectiveness of the back work.
+Тяга верхнего блока в тренажере|M|Letting the handle shoot back up without resisting the weight removes the controlled eccentric phase.
+Тяга верхнего блока в тренажере|M|Pulling the bar too low toward the stomach rolls the shoulders forward and overloads the shoulder joints.
+Тяга верхнего блока в тренажере|T|Begin the movement by pulling the shoulder blades down, then drive the elbows toward the torso.
+Тяга верхнего блока в тренажере|T|Adjust the thigh pads so your thighs are held firmly and your hips do not lift off the seat.
+Тяга верхнего блока в тренажере|T|Pause for a second at the bottom of the range, emphasizing the back muscle contraction.
+Пуловер в блочном тренажере на прямых руках|M|Bending the elbows too much turns the exercise into a triceps pushdown and takes tension off the lats.
+Пуловер в блочном тренажере на прямых руках|M|Swinging the torso and using momentum moves the load to the lower back and makes the back work less effective.
+Пуловер в блочном тренажере на прямых руках|M|Shrugging the shoulders toward the ears in the top phase overloads the upper traps and switches the target muscles off.
+Пуловер в блочном тренажере на прямых руках|T|Keep a small fixed angle in the elbow joints throughout the rep.
+Пуловер в блочном тренажере на прямых руках|T|Start the movement by deliberately pulling the shoulder blades down, not by jerking with the hands.
+Пуловер в блочном тренажере на прямых руках|T|Using a rope handle instead of a rigid bar lets you extend the range of motion slightly at the bottom.
+Пуловер с гантелью|M|Excessive arching of the lower back and lifting the hips off the bench overload the spine and take the stretch off the target muscles.
+Пуловер с гантелью|M|Bending the elbows too much turns the pullover into a triceps extension and switches the lats off.
+Пуловер с гантелью|M|Lowering the weight too deep with limited shoulder mobility overloads the shoulder joint ligaments.
+Пуловер с гантелью|M|Jerking the dumbbell up from the bottom removes the useful eccentric load from the muscles and raises the risk of injury.
+Пуловер с гантелью|T|Set a slight bend in the elbows and keep it unchanged throughout the movement.
+Пуловер с гантелью|T|Keep the abs and glutes constantly tight, keeping the lower back pressed to the bench.
+Пуловер с гантелью|T|Lower the dumbbell deliberately slowly, focusing on the stretch in the lats and the chest.
+Тяга штанги в наклоне|M|Rounding the lower back puts dangerous stress on the spine and switches the target muscles off.
+Тяга штанги в наклоне|M|Heaving the torso up to throw the weight takes tension off the back muscles and raises the risk of injury.
+Тяга штанги в наклоне|M|Flaring the elbows out too wide overloads the shoulder joints and shifts the line of pull.
+Тяга штанги в наклоне|M|Pulling the bar to the upper chest instead of the lower stomach overloads the traps and switches the lats off.
+Тяга штанги в наклоне|T|Start the movement by squeezing the shoulder blades together, driving the elbows back along the torso.
+Тяга штанги в наклоне|T|Keep the torso angle steady from the first rep to the last.
+Тяга штанги в наклоне|T|Pause for a second at the top of the range for a maximal peak contraction.
+Тяга штанги Пендлея|M|A rounded back at the start.
+Тяга штанги Пендлея|M|The torso rises during the pull.
+Тяга штанги Пендлея|M|The bar does not touch the floor between reps.
+Тяга штанги Пендлея|M|Too heavy a weight.
+Тяга штанги Пендлея|T|Start every rep from the floor.
+Тяга штанги Пендлея|T|Keep the torso still, let the back and arms do the work.
+Тяга штанги Пендлея|T|Keep the abs strongly braced.
+Тяга Т-грифа в тренажере|M|Rounding the lower back during the movement raises the risk of spinal injury because of the axial load.
+Тяга Т-грифа в тренажере|M|Jerking the torso to break the weight off reduces the load on the target back muscles and overloads the lower back.
+Тяга Т-грифа в тренажере|M|Flaring the elbows out too wide shifts the emphasis from the lats to the shoulder joints.
+Тяга Т-грифа в тренажере|M|A partial range, without squeezing the shoulder blades at the top, does not fully engage the middle back.
+Тяга Т-грифа в тренажере|T|Press your feet firmly into the platform and keep the spine neutral throughout the set.
+Тяга Т-грифа в тренажере|T|Start the movement by squeezing the shoulder blades, driving the elbows back along the torso.
+Тяга Т-грифа в тренажере|T|At the bottom, stretch the lats under control without letting the shoulder girdle go slack.
+Тяга гантели одной рукой в наклоне|M|Rotating the torso at the top removes the target load from the back and creates a dangerous twist in the lower back.
+Тяга гантели одной рукой в наклоне|M|Pulling the weight with the biceps alone instead of driving the elbow back and squeezing the shoulder blade minimizes the lat work.
+Тяга гантели одной рукой в наклоне|M|Rounding the upper or lower spine while braced on the bench overloads the intervertebral discs.
+Тяга гантели одной рукой в наклоне|M|Dropping the weight at the bottom without controlling the eccentric phase raises the risk of shoulder injury.
+Тяга гантели одной рукой в наклоне|T|Guide the elbow in a small arc toward the hip rather than straight up, for a maximal lat contraction.
+Тяга гантели одной рукой в наклоне|T|Keep the shoulders and hips parallel to the floor throughout the rep, with no torso swaying.
+Тяга гантели одной рукой в наклоне|T|Pause for a second at the top, focusing on the peak tension in the back muscles.
+Тяга гантелей на наклонной скамье|M|Lifting the chest off the bench at the top brings in momentum and overloads the lower back instead of the target back muscles.
+Тяга гантелей на наклонной скамье|M|Pulling the dumbbells vertically to the chest instead of toward the hips shifts the focus to the biceps and upper traps and cranks the shoulder joint.
+Тяга гантелей на наклонной скамье|M|Dropping the weight in the negative phase removes the eccentric load from the muscles and raises the risk of a shoulder capsule strain.
+Тяга гантелей на наклонной скамье|T|At the peak of the movement squeeze the shoulder blades together and pause for one second for a maximal contraction.
+Тяга гантелей на наклонной скамье|T|Drive the elbows back and in an arc toward the hips, keeping the forearms perpendicular to the floor.
+Тяга гантелей на наклонной скамье|T|Keep the neck neutral and look at the floor in front of the bench so you do not strain the cervical spine.
+Тяга в наклоне в Смите|M|Rounding the back.
+Тяга в наклоне в Смите|M|Jerking with the torso.
+Тяга в наклоне в Смите|M|Too heavy a weight.
+Тяга в наклоне в Смите|M|A grip that is too wide, with the elbows flared out.
+Тяга в наклоне в Смите|T|Lean the torso forward at about 45°.
+Тяга в наклоне в Смите|T|Keep the elbows moving along the body.
+Тяга в наклоне в Смите|T|Set the safety stops.
+Тяга нижнего блока сидя|M|Leaning back hard and swaying reduce the load on the target back muscles through momentum and overload the lower back.
+Тяга нижнего блока сидя|M|Rounding the upper and lower spine when returning the handle raises the risk of disc injury.
+Тяга нижнего блока сидя|M|Shrugging the shoulders toward the ears while pulling shifts the load to the upper traps and switches the lats off.
+Тяга нижнего блока сидя|M|Pulling only with the arms without squeezing the shoulder blades overloads the forearm flexors and the biceps.
+Тяга нижнего блока сидя|T|Start the movement by squeezing the shoulder blades and lowering the shoulder girdle, then finish the pull with the elbows.
+Тяга нижнего блока сидя|T|Hold a one-second pause at the point of maximum contraction before smoothly returning the handle forward.
+Тяга нижнего блока сидя|T|Keep the knees slightly bent throughout the set to stabilize the pelvis and reduce hamstring tension.
+Тяга в тренажере сидя|M|Leaning back during the pull moves the load from the target muscles to momentum and the lower back.
+Тяга в тренажере сидя|M|Shrugging toward the ears while moving the handles uses the upper traps instead of the lats and strains the neck.
+Тяга в тренажере сидя|M|Pulling only by bending the elbows overloads the biceps and switches the back muscles off.
+Тяга в тренажере сидя|M|Taking the elbows too far behind the back puts excess pressure on the front of the shoulder joint capsule.
+Тяга в тренажере сидя|T|Adjust the seat height so the machine handles are at the level of the lower chest or upper stomach.
+Тяга в тренажере сидя|T|Start the movement by deliberately squeezing the shoulder blades together, then bring in the elbows.
+Тяга в тренажере сидя|T|Hold a one-second pause at the point of maximum contraction before smoothly returning to the start.
+Горизонтальные подтягивания|M|The hips sag.
+Горизонтальные подтягивания|M|Pulling with the arms only.
+Горизонтальные подтягивания|M|A partial range.
+Горизонтальные подтягивания|M|The head pokes forward.
+Горизонтальные подтягивания|T|The lower the bar and the straighter the legs, the harder it is.
+Горизонтальные подтягивания|T|Keep the body like a plank.
+Горизонтальные подтягивания|T|Squeeze the shoulder blades together at the top.
+Протяжка к лицу с канатом стоя в кроссовере|M|Using too much weight makes the torso swing and moves the load onto the lats.
+Протяжка к лицу с канатом стоя в кроссовере|M|Dropping the elbows below shoulder level turns the movement into an ordinary horizontal row and switches off the shoulder rotators.
+Протяжка к лицу с канатом стоя в кроссовере|M|Pushing the head forward toward the rope overloads the cervical spine and distorts the path.
+Протяжка к лицу с канатом стоя в кроссовере|M|Not pulling the rope ends apart limits the external rotation of the shoulder and reduces the range of contraction.
+Протяжка к лицу с канатом стоя в кроссовере|T|Lead with the elbows wide and slightly up, aiming the center of the rope at eye level or the bridge of the nose.
+Протяжка к лицу с канатом стоя в кроссовере|T|Pause for a second at the point of maximum contraction, deliberately squeezing the shoulder blades together.
+Протяжка к лицу с канатом стоя в кроссовере|T|Use a staggered stance to keep your torso steady and avoid arching the lower back.
+Шраги со штангой|M|Rolling the shoulders at the top overloads the shoulder joints and the rotator cuff without extra benefit for the traps.
+Шраги со штангой|M|Bending the elbows moves the load from the target muscles to the biceps and shortens the working range.
+Шраги со штангой|M|Using too much weight provokes cheating with the torso and dangerous forward poking of the neck.
+Шраги со штангой|T|Pause for one to two seconds at the top of the lift to strengthen the peak contraction.
+Шраги со штангой|T|If your forearms tire quickly, use wrist straps so a weak grip does not limit trap work.
+Шраги со штангой|T|Keep the bar moving strictly along the thighs to avoid shifting the center of gravity and adding leverage on the lower back.
+Шраги с гантелями|M|Rolling the shoulders at the top puts injury-prone load on the shoulder joints and the cervical spine without extra benefit for the muscles.
+Шраги с гантелями|M|Bending the elbows moves a significant part of the load from the traps to the biceps and forearms.
+Шраги с гантелями|M|Using torso momentum and a leg kick takes the focused work off the traps and raises the risk of a lower back injury.
+Шраги с гантелями|M|Tilting the head too far forward overstrains the cervical vertebrae and can cause a muscle spasm.
+Шраги с гантелями|T|At the top make a clear one-second pause for a maximal peak contraction of the traps.
+Шраги с гантелями|T|Wrist straps with heavy dumbbells let you focus on the target muscles instead of worrying about grip strength.
+Шраги с гантелями|T|Lower the dumbbells under control, feeling the fibers stretch at the bottom of the range.
+Жим штанги над головой стоя|M|Excessive arching of the lower back overloads the spine and shifts the target load from the shoulders to the chest.
+Жим штанги над головой стоя|M|Moving the bar in a forward arc instead of a vertical line reduces control of the weight and raises the risk of shoulder injury.
+Жим штанги над головой стоя|M|Flaring the elbows straight out to the sides at the bottom creates excess strain in the rotator cuff.
+Жим штанги над головой стоя|T|Before starting, brace the abs and glutes hard to fix the pelvis and a neutral spine.
+Жим штанги над головой стоя|T|At the bottom keep the elbows slightly in front of the bar and the forearms vertical.
+Жим штанги над головой стоя|T|Once the bar passes forehead level, lean the torso slightly forward to lock the weight over your center of gravity.
+Жим штанги сидя над головой|M|Excessive arching of the lower back moves the load from the shoulders to the chest and puts dangerous pressure on the discs.
+Жим штанги сидя над головой|M|Flaring the elbows straight out increases the risk of impingement in the shoulder joint and rotator cuff injury.
+Жим штанги сидя над головой|M|Bouncing the bar off the chest at the bottom steals muscle load and can injure the collarbones or the sternum.
+Жим штанги сидя над головой|M|Pushing the chin forward as you lift the bar breaks the neutral neck position and overloads the cervical spine.
+Жим штанги сидя над головой|T|Keep the elbows pointing slightly forward, at about 30–45 degrees to the torso, along the whole path.
+Жим штанги сидя над головой|T|Set the bench back at 75–85 degrees so the press path is more natural, without cranking the shoulders.
+Жим штанги сидя над головой|T|At the top lock the bar directly over the crown of the head, not in front of the face.
+Жим гантелей на плечи сидя|M|Excessive arching of the lower back moves the load from the shoulders to the upper chest and overloads the spine.
+Жим гантелей на плечи сидя|M|Flaring the elbows straight out in line with the torso raises the risk of rotator cuff tendon impingement.
+Жим гантелей на плечи сидя|M|Hitting the dumbbells together at the top removes constant muscle tension and loses control of the weights.
+Жим гантелей на плечи сидя|M|A partial range, stopping well before shoulder level, reduces the delt stretch and harms muscle growth.
+Жим гантелей на плечи сидя|T|Set the bench back slightly, at 75–80 degrees, to keep the joints in an anatomically comfortable position.
+Жим гантелей на плечи сидя|T|Aim the elbows slightly forward, at about 30–45 degrees from the torso, in the scapular plane.
+Жим гантелей на плечи сидя|T|At the top keep a slight bend in the elbows to hold continuous tension in the delts and unload the joints.
+Жим Арнольда|M|Excessive arching of the lower back shifts the load to the upper chest and overloads the spine.
+Жим Арнольда|M|Rotating the dumbbells too early or too sharply breaks the natural path and injures the rotator cuff.
+Жим Арнольда|M|Using too much weight forces you to use momentum and shorten the range at the bottom.
+Жим Арнольда|T|Press the back firmly against the support, keeping the spine neutral and the core tight.
+Жим Арнольда|T|Rotate the forearms smoothly and in sync through the whole lift and lowering.
+Жим Арнольда|T|At the top avoid fully locking the elbows so you do not lose constant tension in the delts.
