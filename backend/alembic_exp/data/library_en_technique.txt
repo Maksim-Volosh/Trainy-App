@@ -2920,3 +2920,162 @@
 Приседания со штангой широкой постановкой ног|T|Before starting, turn the feet out at about 30–45 degrees and point the knees strictly along the line of the toes.
 Приседания со штангой широкой постановкой ног|T|Hold a rigid muscular corset and keep the spine neutral through the whole path.
 Приседания со штангой широкой постановкой ног|T|Do the lift with an emphasis on pushing through the heels and the outer edges of the feet.
+Приседания сумо со штангой|S|Stand with your feet wider than shoulder width and your toes turned out.
+Приседания сумо со штангой|S|Hold the barbell in front of you, resting it on your thighs.
+Приседания сумо со штангой|S|Keep your back straight, chest up and shoulders pulled back.
+Приседания сумо со штангой|S|Inhale and brace your abs. Bend your knees and hips to lower your body.
+Приседания сумо со штангой|S|Lower until your thighs are parallel to the floor or as far as is comfortable.
+Приседания сумо со штангой|S|Focus on keeping your knees in line with your toes and pushing through your heels to rise back up.
+Приседания сумо со штангой|S|As you exhale, return to the starting position, straightening your legs and hips.
+Приседания сумо со штангой|M|Letting the knees cave inward on the way up overloads the knee joints and ligaments.
+Приседания сумо со штангой|M|Leaning the torso too far forward moves the load from the legs to the lumbar spine.
+Приседания сумо со штангой|M|A stance that is too wide without proper hip mobility prevents you from lowering to parallel and limits the range.
+Приседания сумо со штангой|T|Throughout the path, the knees should move strictly in the direction of the toes.
+Приседания сумо со штангой|T|For effective glute engagement, do the lift pushing through the heels and the outer edges of the feet.
+Приседания сумо со штангой|T|Before starting, take a breath and lock the core muscles to hold a neutral back.
+Проходка выпадами со штангой|S|Stand with your feet hip-width apart, holding the barbell on your upper back and shoulders.
+Проходка выпадами со штангой|S|Step forward with one leg, lowering your body until both knees are bent at about 90 degrees.
+Проходка выпадами со штангой|S|The front knee should be over the ankle and the back knee almost touching the ground.
+Проходка выпадами со штангой|S|Keep your torso upright and keep your balance through the whole movement.
+Проходка выпадами со штангой|S|Push off the heel of the front foot to rise and step forward with the opposite leg, moving into a lunge on the other leg.
+Проходка выпадами со штангой|S|Keep moving forward, alternating legs with each step.
+Проходка выпадами со штангой|M|Taking too short a step overloads the knee joint of the supporting leg and reduces glute involvement.
+Проходка выпадами со штангой|M|Leaning the torso forward and rounding the upper back creates a dangerous shearing moment in the lower back under the weight of the bar.
+Проходка выпадами со штангой|M|Banging the knee of the back leg on the floor leads to kneecap and ligament injuries.
+Проходка выпадами со штангой|M|Letting the knee of the front leg cave inward shows weak gluteus medius muscles and overloads the cruciate ligaments.
+Проходка выпадами со штангой|T|For better stability, step along two parallel lines hip-width apart rather than a single narrow track.
+Проходка выпадами со штангой|T|Press the supporting foot firmly into the floor, emphasizing the push through the heel and midfoot to engage the glutes.
+Проходка выпадами со штангой|T|Constant core tension helps keep the torso stable and protects the lower back.
+Сплит-приседания со штангой|S|Stand with your feet hip-width apart, holding the barbell on your upper back and shoulders.
+Сплит-приседания со штангой|S|Step forward with one leg, leaving the other in place. Your stance should be long enough to keep balance but not overstretched.
+Сплит-приседания со штангой|S|Lower your body by bending both knees, keeping the front knee in line with the foot and not going past the toes.
+Сплит-приседания со штангой|S|The back knee should almost touch the ground and the front thigh should be parallel to the floor.
+Сплит-приседания со штангой|S|Keep your torso upright, shoulders back and abs tight.
+Сплит-приседания со штангой|S|Push off the heel of the front foot to return to the starting position.
+Сплит-приседания со штангой|S|Do all the reps on one leg before switching to the other.
+Сплит-приседания со штангой|M|A stance that is too narrow takes away the support and provokes a loss of balance while lowering.
+Сплит-приседания со штангой|M|Lifting the heel of the front foot overloads the knee joint and moves the load away from the target muscles.
+Сплит-приседания со штангой|M|Leaning the torso too far forward or arching the lower back creates unwanted pressure on the spine.
+Сплит-приседания со штангой|M|Banging the knee of the back leg on the floor raises the risk of a kneecap injury.
+Сплит-приседания со штангой|T|Keep the feet hip-width apart, as if moving along parallel rails rather than a single line.
+Сплит-приседания со штангой|T|Drive the main pressure on the way up strictly through the center of the foot and the heel of the front leg.
+Сплит-приседания со штангой|T|For extra control of the bar and torso position, keep the elbows pointing down, holding tension in the shoulder blades.
+Фронтальные приседания с лэндмайном|S|Set the barbell in a landmine holder or wedge it securely in a corner.
+Фронтальные приседания с лэндмайном|S|Stand with your feet shoulder-width apart, facing the end of the bar.
+Фронтальные приседания с лэндмайном|S|Hold the end of the bar at chest level with both hands, keeping your elbows high.
+Фронтальные приседания с лэндмайном|S|Your chest should be up and your back straight.
+Фронтальные приседания с лэндмайном|S|Inhale and brace your abs. As you exhale, lower into a squat, bending your knees and pushing your hips back.
+Фронтальные приседания с лэндмайном|S|Keep your weight on your heels and make sure your knees do not go past your toes.
+Фронтальные приседания с лэндмайном|S|Squat until your thighs are parallel to the floor or as low as your flexibility allows.
+Фронтальные приседания с лэндмайном|S|Push through your heels to return to the starting position, straightening your legs and hips.
+Фронтальные приседания с лэндмайном|M|Leaning the torso back too far leads to a loss of balance and reduces the effective load on the quads.
+Фронтальные приседания с лэндмайном|M|Letting the knees cave inward on the way up overloads the ligaments of the knee joints.
+Фронтальные приседания с лэндмайном|M|Dropping the elbows provokes rounding of the upper back and overloads the lower back.
+Фронтальные приседания с лэндмайном|T|In the start position lean your chest lightly on the bar, keeping a controlled forward lean.
+Фронтальные приседания с лэндмайном|T|Keep the elbows pointing forward and slightly up through the whole movement.
+Фронтальные приседания с лэндмайном|T|Press the feet firmly into the floor, emphasizing pressure on the midfoot and heels.
+Болгарские приседания с гантелями с поддержкой|S|Stand 2-3 feet from a bench, holding the dumbbells at your sides.
+Болгарские приседания с гантелями с поддержкой|S|Place the top of one foot on the bench behind you.
+Болгарские приседания с гантелями с поддержкой|S|Keep your torso upright and your core tight.
+Болгарские приседания с гантелями с поддержкой|S|Lower until the front thigh is parallel to the floor.
+Болгарские приседания с гантелями с поддержкой|S|Rise by pushing off the front heel.
+Болгарские приседания с гантелями с поддержкой|M|Pulling yourself up too much with the free hand on the support reduces the mechanical load on the working leg.
+Болгарские приседания с гантелями с поддержкой|M|Lifting the heel of the front foot off the floor shifts the load to the knee joint and takes stability from the movement.
+Болгарские приседания с гантелями с поддержкой|M|Placing the supporting foot too close to the bench creates an acute angle in the knee and puts excess pressure on the joint.
+Болгарские приседания с гантелями с поддержкой|M|Letting the knee of the front leg cave inward breaks the biomechanics of the movement and overloads the ligaments.
+Болгарские приседания с гантелями с поддержкой|T|Use the support only for light balance control with the fingertips, not for lifting the torso.
+Болгарские приседания с гантелями с поддержкой|T|Lowering to the bottom point should be controlled and take two to three seconds for maximal stretch of the glute.
+Болгарские приседания с гантелями с поддержкой|T|A slight forward lean of the torso with the spine kept neutral lets you further shift the emphasis to the glutes.
+Обратные выпады с гантелями|S|Stand with your feet shoulder-width apart, holding a dumbbell in each hand at your sides.
+Обратные выпады с гантелями|S|Step back with one leg, lowering your hips until both knees are bent at about 90 degrees.
+Обратные выпады с гантелями|S|Make sure the knee of the front leg is directly over the ankle and the back knee almost touches the floor.
+Обратные выпады с гантелями|S|Keep your upper body upright, shoulders back and relaxed.
+Обратные выпады с гантелями|S|Push off the heel of the front foot to return to the starting position.
+Обратные выпады с гантелями|S|Alternate legs with each rep.
+Обратные выпады с гантелями|M|Shifting body weight to the toes of the front foot overloads the knee joint and reduces glute involvement.
+Обратные выпады с гантелями|M|Banging the knee of the back leg on the floor creates a risk of kneecap injury.
+Обратные выпады с гантелями|M|Letting the knee of the supporting leg cave inward on the way up creates a dangerous twisting load on the ligaments.
+Обратные выпады с гантелями|M|Rounding the lower back under the weight of the dumbbells overloads the spine instead of the target leg muscles.
+Обратные выпады с гантелями|T|Take the step back at hip width, keeping two parallel lines for stable balance.
+Обратные выпады с гантелями|T|For extra emphasis on the glutes, a slight forward lean of the straight torso from the hip joint is allowed.
+Обратные выпады с гантелями|T|Drive the main effort on the way up through the heel and midfoot of the front foot.
+Плиометрические приседания с гантелями|S|Hold a dumbbell at chest level with both hands.
+Плиометрические приседания с гантелями|S|Stand with your feet shoulder-width apart.
+Плиометрические приседания с гантелями|S|Lower into a squat, keeping your chest up and weight on your heels.
+Плиометрические приседания с гантелями|S|Explode up by pushing through your heels and jump.
+Плиометрические приседания с гантелями|S|Land softly and go straight into the next rep.
+Плиометрические приседания с гантелями|M|Landing on straight legs creates a damaging impact load on the knee joints and the spine.
+Плиометрические приседания с гантелями|M|Using too heavy a dumbbell reduces the jump height and raises the risk of losing balance.
+Плиометрические приседания с гантелями|M|Letting the knees cave inward during the push or the landing overloads the knee ligaments.
+Плиометрические приседания с гантелями|M|Pulling the weight away from the chest during the jump breaks balance and overloads the shoulder girdle.
+Плиометрические приседания с гантелями|T|Land softly, rolling from the toes to the heels, going straight into the next squat.
+Плиометрические приседания с гантелями|T|Hold the dumbbell pressed firmly to the chest through the whole path of the movement.
+Плиометрические приседания с гантелями|T|The main focus should be on the speed of the drive and control of the landing, not on the weight.
+Приседания сумо с гантелью|S|Stand with your feet wider than shoulder width and your toes turned out at 45 degrees.
+Приседания сумо с гантелью|S|Hold the dumbbell vertically with both hands on extended arms.
+Приседания сумо с гантелью|S|Keep your chest up and your torso tight.
+Приседания сумо с гантелью|S|Lower by bending your knees and hips, making sure your knees move in the direction of your toes.
+Приседания сумо с гантелью|S|Lower until your thighs are parallel to the floor.
+Приседания сумо с гантелью|S|Push through your heels to return to standing.
+Приседания сумо с гантелью|M|Letting the knees cave inward on the way up overloads the knee joint ligaments and reduces the engagement of the target muscles.
+Приседания сумо с гантелью|M|Rounding the back under the weight raises the injury risk for the lumbar spine.
+Приседания сумо с гантелью|M|Not squatting deep enough does not let the adductors and glutes stretch and load fully.
+Приседания сумо с гантелью|M|Lifting the heels off the floor shifts the balance to the toes and puts excess pressure on the kneecaps.
+Приседания сумо с гантелью|T|To increase the range of motion without the dumbbell touching the floor, you can stand on two step platforms or sturdy plates.
+Приседания сумо с гантелью|T|Through the whole path the knees should point strictly along the line of the toes.
+Приседания сумо с гантелью|T|At the top of the path keep a soft bend in the knees, avoiding a hard lockout of the joints.
+Реверанс выпады с гантелью у груди|S|Hold a dumbbell vertically at chest level with both hands.
+Реверанс выпады с гантелью у груди|S|Stand with your feet hip-width apart.
+Реверанс выпады с гантелью у груди|S|Step one leg back and diagonally behind the other leg, as in a curtsy.
+Реверанс выпады с гантелью у груди|S|Lower until the front thigh is parallel to the floor.
+Реверанс выпады с гантелью у груди|S|Push off the front heel to return to the starting position.
+Реверанс выпады с гантелью у груди|S|Alternate legs.
+Реверанс выпады с гантелью у груди|M|Taking the back leg too far diagonally leads to a dangerous twisting of the supporting knee and overloading of the joint.
+Реверанс выпады с гантелью у груди|M|Leaning the torso forward and rounding the back shift the load from the glutes to the lumbar spine.
+Реверанс выпады с гантелью у груди|M|Pushing off the toe of the back leg instead of an emphasized lift through the heel of the front leg reduces the training stimulus for the target muscles.
+Реверанс выпады с гантелью у груди|T|The knee of the front leg should point strictly along the line of the toe through the whole rep.
+Реверанс выпады с гантелью у груди|T|Hold the dumbbell close to the sternum, pointing the elbows down to keep a stable neutral torso position.
+Реверанс выпады с гантелью у груди|T|Lower slowly and under control, avoiding banging the knee on the floor surface.
+Сплит-приседания с гантелями|S|Stand with your feet hip-width apart, holding a dumbbell in each hand at your sides.
+Сплит-приседания с гантелями|S|Step forward with one leg, leaving the other in place.
+Сплит-приседания с гантелями|S|Your stance should be long enough that, when squatting, the knee of the front leg is directly over the ankle.
+Сплит-приседания с гантелями|S|Lower your body by bending both knees, keeping the front knee in line with the foot and not going past the toes.
+Сплит-приседания с гантелями|S|Lower until the back knee almost touches the ground and the front thigh is parallel to the floor.
+Сплит-приседания с гантелями|S|Keep your torso upright, shoulders back and abs tight.
+Сплит-приседания с гантелями|S|Push off the heel of the front foot to return to the starting position.
+Сплит-приседания с гантелями|S|Do all the reps on one leg before switching to the other.
+Сплит-приседания с гантелями|M|A stance that is too narrow takes away balance and overloads the knee joint of the front leg.
+Сплит-приседания с гантелями|M|Lifting the heel of the supporting leg off the floor moves the load from the target muscles to the knee ligaments.
+Сплит-приседания с гантелями|M|Leaning the torso too far forward overloads the lumbar spine and reduces control of the movement.
+Сплит-приседания с гантелями|M|Banging the back knee on the floor creates a dangerous traumatic load on the joint.
+Сплит-приседания с гантелями|T|For an emphasis on the glutes, a slight forward lean of the torso with a straight back is fine, and for quad load keep the torso vertical.
+Сплит-приседания с гантелями|T|Drive the main effort on the way up into the heel and midfoot of the front leg.
+Сплит-приседания с гантелями|T|If your grip strength is not enough to hold heavy dumbbells through the whole set, it makes sense to use lifting straps.
+Статические выпады с гантелями|S|Stand with your feet hip-width apart, holding a dumbbell in each hand at your sides.
+Статические выпады с гантелями|S|Step forward with one leg into a lunge position, leaving the back leg in place.
+Статические выпады с гантелями|S|The front foot should be flat on the ground and the back leg balanced on the toes.
+Статические выпады с гантелями|S|Lower your body by bending both knees until the front thigh is parallel to the floor and the back knee almost touches the ground.
+Статические выпады с гантелями|S|Keep your torso upright and your back flat.
+Статические выпады с гантелями|S|Make sure the front knee does not go past the toes.
+Статические выпады с гантелями|S|Hold the lunge position for a moment, then push off the heel of the front foot to return to the starting position.
+Статические выпады с гантелями|S|Repeat all the reps on one leg before switching to the other.
+Статические выпады с гантелями|M|Letting the front knee cave inward, which overloads the ligaments of the joint.
+Статические выпады с гантелями|M|Placing the feet on one line, which breaks balance and reduces control of the path.
+Статические выпады с гантелями|M|Leaning the torso too far forward, which moves the load from the leg muscles to the lower back.
+Статические выпады с гантелями|M|Lifting the heel of the front foot off the floor on the way up, which reduces glute involvement and increases pressure on the knee.
+Статические выпады с гантелями|T|For better stability, keep the feet hip-width apart rather than one in front of the other.
+Статические выпады с гантелями|T|Drive the main effort on the way up through the heel and the middle of the front foot.
+Статические выпады с гантелями|T|Lower strictly vertically by bending both knees at the same time.
+Трастеры с гантелями|S|Stand with your feet shoulder-width apart, with a dumbbell in each hand at shoulder level.
+Трастеры с гантелями|S|Position the dumbbells so your palms face each other and your elbows point forward.
+Трастеры с гантелями|S|Lower into a squat, bending your knees and pushing your hips back, keeping your back straight and chest up.
+Трастеры с гантелями|S|Inhale at the bottom of the squat. As you exhale, push through your heels to stand and use the momentum to press the dumbbells overhead.
+Трастеры с гантелями|S|Fully straighten your arms at the top of the press.
+Трастеры с гантелями|S|Lower the dumbbells back to shoulder level while squatting again at the same time.
+Трастеры с гантелями|S|The movement should be smooth and continuous, combining the squat and overhead press into one fluid motion.
+Трастеры с гантелями|M|Splitting the movement into a separate squat and then a press takes away the leg momentum and overloads the shoulder joints.
+Трастеры с гантелями|M|Letting the knees cave inward when standing up out of the squat reduces stability and creates a dangerous load on the ligaments.
+Трастеры с гантелями|M|Excess arching of the lower back at the top of the press moves the load from the core muscles to the lumbar spine.
+Трастеры с гантелями|T|Keeping the elbows pointing forward through the whole squat helps hold the torso vertical.
+Трастеры с гантелями|T|A powerful push of the heels off the floor at the end of the rise should serve as the impulse driving the dumbbells up until your arms are fully straight.
+Трастеры с гантелями|T|Synchronize lowering the weights to the shoulders with the start of the next descent into the squat to keep a smooth rhythm.
