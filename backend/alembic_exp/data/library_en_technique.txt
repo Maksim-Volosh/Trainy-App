@@ -868,3 +868,96 @@
 Поочередные сгибания на бицепс на наклонной скамье|T|The best bench angle is 45 to 60 degrees, balancing the muscle stretch and shoulder comfort.
 Поочередные сгибания на бицепс на наклонной скамье|T|At the bottom straighten the arm under control, keeping constant muscle tension.
 Поочередные сгибания на бицепс на наклонной скамье|T|Start turning the hand palm up from the middle of the range for maximal peak contraction.
+Молотковые сгибания с гантелями|M|Swinging the torso and throwing the weight up with momentum reduces the load on the target muscles and raises the risk of a lower-back strain.
+Молотковые сгибания с гантелями|M|Bringing the elbows forward at the top of the lift shifts a large part of the tension to the front delts.
+Молотковые сгибания с гантелями|M|Not fully extending the arms at the bottom shortens the working range and keeps the muscles from stretching fully under load.
+Молотковые сгибания с гантелями|T|Pause for a second at the top for maximal peak contraction of the brachialis and forearms.
+Молотковые сгибания с гантелями|T|To stop cheating, do the curls seated on a bench with a vertical backrest or with your back against a wall.
+Молотковые сгибания с гантелями|T|Lowering the dumbbells under control over a count of two to three increases mechanical tension in the eccentric phase.
+Подъем штанги на бицепс на скамье Скотта|M|Abruptly and fully straightening the elbows at the bottom puts excessive strain on the distal biceps tendons and risks injuring them.
+Подъем штанги на бицепс на скамье Скотта|M|Lifting the elbows or shoulders off the bench pad during the curl moves the load to the front delts and reduces biceps isolation.
+Подъем штанги на бицепс на скамье Скотта|M|Leaning the torso back to throw the weight up cancels the biomechanical point of the pad and leads to loss of control of the bar.
+Подъем штанги на бицепс на скамье Скотта|T|At the bottom of the range keep a minimal bend in the elbows to maintain constant tension and protect the ligaments.
+Подъем штанги на бицепс на скамье Скотта|T|A curved EZ bar reduces the twisting torque and discomfort in the wrist joints.
+Подъем штанги на бицепс на скамье Скотта|T|Lowering the bar should take two to three seconds to maximize micro-damage to the fibers in the eccentric phase.
+Подъем гантели на бицепс на скамье Скотта|M|Lifting the elbow or shoulder off the support pad moves the load from the biceps to the front delt.
+Подъем гантели на бицепс на скамье Скотта|M|Dropping the weight sharply at the bottom puts a dangerous strain on the distal biceps tendon.
+Подъем гантели на бицепс на скамье Скотта|M|Bending the wrist back overloads the forearm ligaments and weakens the grip.
+Подъем гантели на бицепс на скамье Скотта|M|Swinging the torso backward removes the isolating effect of the exercise.
+Подъем гантели на бицепс на скамье Скотта|T|In the bottom phase keep a minimal bend in the elbow and do not lock the joint out fully.
+Подъем гантели на бицепс на скамье Скотта|T|Brace your free hand against the edge of the bench to firmly stabilize the torso.
+Подъем гантели на бицепс на скамье Скотта|T|Lower the dumbbell under full control for at least two to three seconds on each rep.
+Концентрированные сгибания с гантелью|M|Lifting the shoulder or elbow off the inside of the thigh, which moves part of the load to the front delt.
+Концентрированные сгибания с гантелью|M|Swaying the torso backward to lift the weight with momentum, which reduces biceps isolation.
+Концентрированные сгибания с гантелью|M|Excessively bending the wrist toward yourself at the top, which overloads the ligaments and forearms.
+Концентрированные сгибания с гантелью|M|Dropping the dumbbell down without control, which removes the load in the eccentric phase.
+Концентрированные сгибания с гантелью|T|Press the back of the upper arm firmly against the inside of the thigh just above the knee.
+Концентрированные сгибания с гантелью|T|At the top of the path make a clear one-second pause with maximal static biceps tension.
+Концентрированные сгибания с гантелью|T|Lowering the weight should take two to three seconds, without slamming the elbow into lockout at the bottom.
+Подъем на бицепс в блочном тренажере|M|Bringing the elbows forward during the curl brings in the front delts and takes the load off the biceps.
+Подъем на бицепс в блочном тренажере|M|Swaying the torso creates momentum and reduces the effectiveness of the target muscles.
+Подъем на бицепс в блочном тренажере|M|Dropping the handle sharply removes the eccentric phase and raises the risk of tendon injury.
+Подъем на бицепс в блочном тренажере|T|Keep the elbows fixed at your sides through the whole rep.
+Подъем на бицепс в блочном тренажере|T|At the top of the range pause for a second with an emphasized biceps contraction.
+Подъем на бицепс в блочном тренажере|T|Lower the handle under control, taking about two to three seconds.
+Сгибания на бицепс в тренажере|M|Lifting the elbows off the support pad moves the load from the biceps to the front delts.
+Сгибания на бицепс в тренажере|M|Using torso momentum at the start of the movement reduces the mechanical tension in the target muscles.
+Сгибания на бицепс в тренажере|M|Not fully extending the arms at the bottom shortens the range and removes the work of the muscle in the stretched position.
+Сгибания на бицепс в тренажере|T|Adjust the seat height so that the pivot of the machine lever lines up with your elbow joints.
+Сгибания на бицепс в тренажере|T|Pause for a second at the top of the path for maximal peak biceps contraction.
+Сгибания на бицепс в тренажере|T|Lowering the handle should be controlled and take about two to three seconds.
+Разгибания на трицепс с канатом|M|Moving the elbows forward and back during the rep reduces triceps isolation and brings in the lats.
+Разгибания на трицепс с канатом|M|Jerking with the torso makes the bottom of the movement easier and steals mechanical tension from the target muscle.
+Разгибания на трицепс с канатом|M|Not spreading the rope ends at the bottom limits the range and prevents maximal peak contraction.
+Разгибания на трицепс с канатом|T|Lock the elbows and upper arms firmly at your sides through the whole set.
+Разгибания на трицепс с канатом|T|At full arm extension pause for a second while slightly spreading the hands apart.
+Разгибания на трицепс с канатом|T|A slight forward lean from the hips helps keep you stable and does not get in the way of the cable.
+Разгибания рук на блоке|M|Moving the elbows forward and back during the rep, which moves part of the load from the triceps to the lats and shoulders.
+Разгибания рук на блоке|M|Using torso momentum with a strong forward lean, which reduces mechanical tension in the target muscle.
+Разгибания рук на блоке|M|Not fully extending the arms at the bottom, so the triceps does not reach peak contraction.
+Разгибания рук на блоке|M|Bending the wrists under the weight of the attachment, which creates excess load on the wrist joints.
+Разгибания рук на блоке|T|Fix the shoulders and elbows at your sides before starting and keep them still.
+Разгибания рук на блоке|T|At the bottom pause for a second, squeezing the triceps harder.
+Разгибания рук на блоке|T|A slight forward lean of the torso will help increase the range of motion without losing control.
+Разгибания на трицепс в верхнем блоке над головой|M|Flaring the elbows too wide to the sides reduces the load on the target heads of the triceps and overloads the shoulder joints.
+Разгибания на трицепс в верхнем блоке над головой|M|Using torso momentum instead of isolated work of the arms removes the constant mechanical tension of the cable machine.
+Разгибания на трицепс в верхнем блоке над головой|M|Excessive arching of the lower back while trying to keep balance shifts the load vector and puts dangerous pressure on the spine.
+Разгибания на трицепс в верхнем блоке над головой|M|Incomplete extension at the elbow joints prevents the long head of the triceps from reaching peak contraction.
+Разгибания на трицепс в верхнем блоке над головой|T|For torso stability and to avoid cheating, take a split stance with one foot forward.
+Разгибания на трицепс в верхнем блоке над головой|T|At the end point of the extension, slightly spread the ends of the rope handle apart for maximal muscle contraction.
+Разгибания на трицепс в верхнем блоке над головой|T|Keep the upper arms fixed through the whole set, moving only the forearms.
+Французский жим лежа со штангой|M|Flaring the elbows out to the sides moves the load from the triceps to the shoulder joints and raises the risk of injury.
+Французский жим лежа со штангой|M|Moving the upper arms forward and back turns the isolation into a pullover or a close-grip press, reducing tension on the target muscle.
+Французский жим лежа со штангой|M|Lowering the bar too fast removes the eccentric load from the muscles and risks hitting your head.
+Французский жим лежа со штангой|M|Excessive arching of the lower back overloads the spine when trying to lift an unreasonably heavy weight.
+Французский жим лежа со штангой|T|Using an EZ bar instead of a straight one significantly reduces the load on the wrist and elbow joints.
+Французский жим лежа со штангой|T|A slight tilt of the upper arms back from vertical at the start keeps constant tension in the triceps in the top phase.
+Французский жим лежа со штангой|T|Lowering the bar toward the top of the head rather than strictly to the forehead increases the stretch of the long head of the triceps.
+Разгибания над головой на наклонной скамье с гантелями|M|Flaring the elbows too wide to the sides reduces the load on the triceps and overloads the shoulder joints.
+Разгибания над головой на наклонной скамье с гантелями|M|Moving the upper arms forward and back turns the isolating extension into something like a pullover.
+Разгибания над головой на наклонной скамье с гантелями|M|Lifting the lower back off the bench backrest creates excess arching and raises the risk of lower spine injury.
+Разгибания над головой на наклонной скамье с гантелями|M|Dropping the weight sharply at the bottom risks losing control of the dumbbell and overloading the elbow tendons.
+Разгибания над головой на наклонной скамье с гантелями|T|A bench angle of about 45–60 degrees gives a deep triceps stretch without extra pressure on the shoulder joints.
+Разгибания над головой на наклонной скамье с гантелями|T|Keep the elbows fixed and pointing forward through the whole range of motion.
+Разгибания над головой на наклонной скамье с гантелями|T|At the bottom pause for a second to remove momentum and fully stretch the working muscle.
+Разгибания рук с гантелью в наклоне|M|Dropping the working elbow down, which removes the isolated load from the triceps and overloads the shoulder.
+Разгибания рук с гантелью в наклоне|M|Using momentum and swaying the torso instead of a pure extension at the elbow joint.
+Разгибания рук с гантелью в наклоне|M|Not fully straightening the arm at the top, which keeps the triceps from reaching maximal contraction.
+Разгибания рук с гантелью в наклоне|M|Rounding the back while holding the position, which creates excess strain in the lower back.
+Разгибания рук с гантелью в наклоне|T|At the point of maximal extension hold a one-second pause for a strong squeeze of the muscle.
+Разгибания рук с гантелью в наклоне|T|The upper arm of the working arm should stay still and parallel to the floor through the whole set.
+Разгибания рук с гантелью в наклоне|T|Use a moderate weight to keep strict control of the path without jerking.
+Отжимания на брусьях (трицепс)|M|Leaning forward, which shifts the load to the chest.
+Отжимания на брусьях (трицепс)|M|Going too deep when your shoulders hurt.
+Отжимания на брусьях (трицепс)|M|Swinging the legs.
+Отжимания на брусьях (трицепс)|M|Shoulders raised up to the ears.
+Отжимания на брусьях (трицепс)|T|Keep the torso vertical to emphasize the triceps.
+Отжимания на брусьях (трицепс)|T|Elbows back and pressed to the body.
+Отжимания на брусьях (трицепс)|T|Move smoothly.
+Брусья в гравитроне|M|Too much assistance.
+Брусья в гравитроне|M|Swinging.
+Брусья в гравитроне|M|An incomplete range of motion.
+Брусья в гравитроне|M|Shoulders raised.
+Брусья в гравитроне|T|Gradually reduce the assistance.
+Брусья в гравитроне|T|Keep the torso vertical to emphasize the triceps.
+Брусья в гравитроне|T|Control the lowering.
