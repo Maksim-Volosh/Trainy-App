@@ -269,6 +269,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
           config={defaults}
           onChange={(changes) => change((c) => ({ ...c, defaults: { ...c.defaults, ...changes } }))}
         />
+        <p className="hint">{t('program.sharedScope')}</p>
       </section>
       <label>
         {t('program.schedule')}

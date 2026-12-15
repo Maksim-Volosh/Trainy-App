@@ -492,6 +492,7 @@ function ProgramStep(props: {
         )}
       </section>
       <p className="hint">{t('onboarding.rotation')}</p>
+      <p className="hint">{t('onboarding.scheme')}</p>
       <button type="button" className="pin" disabled={status === 'taking'} onClick={take}>
         {t('onboarding.take')}
       </button>
