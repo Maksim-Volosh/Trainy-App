@@ -203,6 +203,13 @@ class ProgramRepository(IProgramRepository):
         models = await self._session.scalars(statement)
         return [(model.day_id, map_model_to_plan(model)) for model in models]
 
+    async def get_active_defaults(self, user_id: int) -> Target | None:
+        statement = select(ProgramModel).where(
+            ProgramModel.user_id == user_id, ProgramModel.is_active
+        )
+        model = await self._session.scalar(statement)
+        return None if model is None else map_model_to_defaults(model)
+
     async def get_day(self, day_id: int, user_id: int) -> DayEntity | None:
         statement = (
             select(ProgramModel.id)

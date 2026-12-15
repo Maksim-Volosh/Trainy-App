@@ -51,10 +51,22 @@ class Outcome(StrEnum):
     SKIPPED = "skipped"
 
 
-def default_target(history: tuple[Session, ...], is_compound: bool, config: EngineConfig) -> Target:
-    """The target when no program sets one: the scheme follows the last workout."""
+def default_target(
+    history: tuple[Session, ...],
+    is_compound: bool,
+    program_scheme: Scheme | None,
+    config: EngineConfig,
+) -> Target:
+    """The target of an exercise the program does not have.
+
+    The scheme is the one the active program sets for its exercises; without a program it
+    follows the last workout.
+    """
     sessions = [s for s in history if counted_sets(s)]
-    scheme = detect_scheme(sessions[-1]) if sessions else Scheme.STRAIGHT
+    if program_scheme is not None:
+        scheme = program_scheme
+    else:
+        scheme = detect_scheme(sessions[-1]) if sessions else Scheme.STRAIGHT
     if scheme == Scheme.PYRAMID:
         low, high = config.heavy_reps
     else:

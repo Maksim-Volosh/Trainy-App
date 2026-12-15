@@ -198,7 +198,7 @@ def test_second_miss_returns_the_previous_weight() -> None:
 
 def test_pyramid_of_the_owner() -> None:
     last = session(3, work("40", 12), work("50", 12), work("60", 10), work("65", 7))
-    target = default_target((last,), is_compound=True, config=CONFIG)
+    target = default_target((last,), is_compound=True, program_scheme=None, config=CONFIG)
 
     suggestion = run(last, target=target)
 
@@ -220,7 +220,14 @@ def test_pyramid_of_the_owner() -> None:
     ],
 )
 def test_scheme_detection(sets: list[SetFact], scheme: Scheme) -> None:
-    assert default_target((session(1, *sets),), False, CONFIG).scheme == scheme
+    assert default_target((session(1, *sets),), False, None, CONFIG).scheme == scheme
+
+
+def test_an_exercise_outside_the_program_takes_the_scheme_of_the_program() -> None:
+    ladder = session(1, work("40", 12), work("50", 10), work("60", 8))
+
+    assert default_target((ladder,), False, Scheme.STRAIGHT, CONFIG).scheme == Scheme.STRAIGHT
+    assert default_target((ladder,), False, None, CONFIG).scheme == Scheme.PYRAMID
 
 
 def test_sixteen_days_of_vacation() -> None:

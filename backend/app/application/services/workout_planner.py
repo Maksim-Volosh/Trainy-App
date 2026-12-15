@@ -51,7 +51,13 @@ class WorkoutPlanner:
                 stored.progression,
             )
         sessions = tuple(map_performance_to_session(p) for p in performances(workouts, exercise.id))
-        target = default_target(sessions, exercise.is_compound, self._config)
+        defaults = await self._programs.get_active_defaults(user_id)
+        target = default_target(
+            sessions,
+            exercise.is_compound,
+            None if defaults is None else defaults.scheme,
+            self._config,
+        )
         rest = await self.rest_for(user_id, exercise.id, None)
         return PlanEntity(
             target.scheme,

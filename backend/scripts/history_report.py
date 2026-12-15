@@ -174,7 +174,7 @@ def compare(
         step = Decimal(str(exercise["step"]))
         for index in range(1, len(history)):
             past, now = tuple(history[:index]), history[index]
-            target = default_target(past, bool(exercise["is_compound"]), config)
+            target = default_target(past, bool(exercise["is_compound"]), None, config)
             between = [d for d in days if past[-1].day <= d <= now.day]
             training_gap = max((b - a).days for a, b in pairwise(between))
             extra: dict[str, object] = {"muscle_days": loaded[name] if by_muscle else ()}

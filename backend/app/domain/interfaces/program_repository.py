@@ -7,6 +7,7 @@ from app.domain.entities.program import (
     ProgramEntity,
     ProgramSummaryEntity,
 )
+from app.engine.types import Target
 
 
 class IProgramRepository(ABC):
@@ -35,6 +36,10 @@ class IProgramRepository(ABC):
         self, user_id: int, exercise_id: int
     ) -> list[tuple[int, DayExerciseEntity]]:
         """How each day of the active program wants the exercise done, as (day ID, target)."""
+
+    @abstractmethod
+    async def get_active_defaults(self, user_id: int) -> Target | None:
+        """The target the active program gives its exercises; None without an active program."""
 
     @abstractmethod
     async def get_day(self, day_id: int, user_id: int) -> DayEntity | None: ...
