@@ -12,7 +12,14 @@ import {
 import { Cup, LoadError, Skeleton } from '../components';
 import { RecordMark } from '../RecordMark';
 import { confirm } from '../telegram';
-import { formatDate, formatWeight, today, formatStatus } from '../format';
+import {
+  formatDate,
+  formatStatus,
+  formatTimedSet,
+  formatWeight,
+  today,
+  type RecordKind,
+} from '../format';
 import { options, t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SuggestionBlock } from './SuggestionBlock';
@@ -182,7 +189,15 @@ function Progress({ exercise }: { exercise: Exercise }) {
 }
 
 /** One workout of the exercise: its date, sets, cups and notes. */
-export function HistoryEntry({ entry, caption }: { entry: History; caption?: string }) {
+export function HistoryEntry({
+  entry,
+  caption,
+  kind = 'weighted',
+}: {
+  entry: History;
+  caption?: string;
+  kind?: RecordKind;
+}) {
   return (
     <>
       <p>
@@ -195,7 +210,9 @@ export function HistoryEntry({ entry, caption }: { entry: History; caption?: str
         {entry.sets.map((set, i) => (
           <li key={i}>
             <span>
-              {formatWeight(set.weight)} × {set.reps}
+              {kind === 'weighted'
+                ? `${formatWeight(set.weight)} × ${set.reps}`
+                : formatTimedSet(set, kind)}
               {set.type !== 'work' && <small className="meta"> {t(`set.${set.type}`)}</small>}
             </span>
             {set.record && <RecordMark record={set.record} set={set} />}
@@ -208,11 +225,11 @@ export function HistoryEntry({ entry, caption }: { entry: History; caption?: str
 }
 
 /** The card shows the latest workout; the button for all of them is at the top. */
-function Recent({ history }: { history: History[] }) {
+function Recent({ history, kind }: { history: History[]; kind: RecordKind }) {
   return (
     <>
       <div className="card">
-        <HistoryEntry entry={history[0]} caption={t('card.history')} />
+        <HistoryEntry entry={history[0]} caption={t('card.history')} kind={kind} />
       </div>
     </>
   );
@@ -298,7 +315,9 @@ export function ExerciseCard({
         <>
           <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history} />
           {exercise.history.length > 0 && <Progress exercise={exercise} />}
-          {exercise.history.length > 0 && <Recent history={exercise.history} />}
+          {exercise.history.length > 0 && (
+            <Recent history={exercise.history} kind={exercise.record_type} />
+          )}
           <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} onSaved={onSaved} />
         </>
       )}

@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { getWorkout } from '../api/client';
 import { Skeleton } from '../components';
 import { RecordMark } from '../RecordMark';
-import { formatWeight } from '../format';
+import { formatTimedSet, formatWeight } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SkippedList, WhySkipped } from './Skipped';
@@ -75,7 +75,9 @@ export function DoneToday({ id }: { id: number }) {
                   <li key={set.id}>
                     <span className="set-type done">{typeMark(set.type, index + 1)}</span>
                     <span>
-                      {formatWeight(set.weight)} × {set.reps}
+                      {item.record_type === 'weighted'
+                        ? `${formatWeight(set.weight)} × ${set.reps}`
+                        : formatTimedSet(set, item.record_type)}
                       {left !== null && (
                         <small>
                           {t('workout.reserve')} {left === 4 ? '4+' : left}

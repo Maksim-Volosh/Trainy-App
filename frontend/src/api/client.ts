@@ -16,6 +16,7 @@ export type Muscle = Schemas['Muscle'];
 export type Equipment = Schemas['Equipment'];
 export type MovementType = Schemas['MovementType'];
 export type WeightType = Schemas['WeightType'];
+export type RecordType = Schemas['RecordType'];
 export type History = Schemas['HistoryData'];
 export type Suggestion = Schemas['SuggestionData'];
 export type Program = Schemas['ProgramResponse'];

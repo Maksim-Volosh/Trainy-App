@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { getWorkout, saveWorkoutDetails, type Workout } from '../api/client';
 import { Chips, LoadError, Skeleton } from '../components';
 import { RecordMark } from '../RecordMark';
-import { formatSet, formatWeight } from '../format';
+import { formatSet, formatTimedSet, formatWeight } from '../format';
 import { t } from '../i18n';
 import { Icon } from '../icons';
 import { useLoad } from '../useLoad';
@@ -102,7 +102,15 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
           {exercises.map((item) => (
             <li key={item.id} className="summary-row">
               <strong>{item.name}</strong>
-              <small>{item.sets.map(formatSet).join(' · ')}</small>
+              <small>
+                {item.sets
+                  .map((set) =>
+                    item.record_type === 'weighted'
+                      ? formatSet(set)
+                      : formatTimedSet(set, item.record_type),
+                  )
+                  .join(' · ')}
+              </small>
             </li>
           ))}
         </ul>

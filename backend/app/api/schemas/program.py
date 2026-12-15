@@ -3,7 +3,7 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 
-from app.domain.entities.exercise import Muscle
+from app.domain.entities.exercise import Muscle, RecordType
 from app.domain.entities.preferences import Area
 from app.domain.entities.program import (
     AdjustmentEntity,
@@ -62,6 +62,7 @@ class ProgramRequest(BaseModel):
 class DayExerciseResponse(DayExerciseData):
     name: str
     slug: str | None = None
+    record_type: RecordType = RecordType.WEIGHTED
 
 
 class DayResponse(BaseModel):
@@ -151,6 +152,7 @@ def map_program_to_response(program: ProgramEntity) -> ProgramResponse:
                     DayExerciseResponse(
                         name=item.name,
                         slug=item.slug,
+                        record_type=item.record_type,
                         exercise_id=item.plan.exercise_id,
                         scheme=item.plan.scheme,
                         sets=item.plan.sets,

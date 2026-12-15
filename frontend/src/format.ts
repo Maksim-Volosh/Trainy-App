@@ -87,3 +87,36 @@ export function spanText(first: string, last: string): string {
   if (days >= 14) return t('import.spanWeeks', { count: `${Math.round(days / 7)}` });
   return t('import.spanDays', { count: `${days}` });
 }
+
+export type RecordKind = 'weighted' | 'time' | 'cardio';
+
+/** Seconds as people say them: «45 с», «20 мин», «1 ч 5 мин». */
+export function formatDuration(seconds: number): string {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const rest = seconds % 60;
+  if (hours > 0) return minutes ? `${hours} ч ${minutes} мин` : `${hours} ч`;
+  if (minutes > 0) return rest ? `${minutes} мин ${rest} с` : `${minutes} мин`;
+  return `${rest} с`;
+}
+
+/** The time of one kilometre: «5:43 /км»; nothing without a distance. */
+export function formatPace(seconds: number, km: number | null | undefined): string | null {
+  if (!km || km <= 0 || seconds <= 0) return null;
+  const each = Math.round(seconds / km);
+  return `${Math.floor(each / 60)}:${`${each % 60}`.padStart(2, '0')} /км`;
+}
+
+/** A set of a time or cardio exercise: «20 мин · 3,5 км · 5:43 /км». */
+export function formatTimedSet(
+  set: { reps: number; distance_km?: number | null },
+  kind: RecordKind,
+): string {
+  const parts = [formatDuration(set.reps)];
+  if (kind === 'cardio' && set.distance_km) {
+    parts.push(`${formatNumber(set.distance_km)} км`);
+    const pace = formatPace(set.reps, set.distance_km);
+    if (pace) parts.push(pace);
+  }
+  return parts.join(' · ');
+}

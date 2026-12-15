@@ -546,6 +546,7 @@ test('a short workout with a set or two asks whether to keep it', async () => {
       type: 'work',
       weight: 40,
       reps: 10,
+      distance_km: null,
       reps_in_reserve: null,
       note: null,
       record: null,

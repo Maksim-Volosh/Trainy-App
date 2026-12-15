@@ -9,6 +9,7 @@ import {
   type ExerciseRequest,
   type MovementType,
   type Muscle,
+  type RecordType,
   type WeightType,
 } from '../api/client';
 import { options, t, type TranslationKey } from '../i18n';
@@ -58,6 +59,7 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
     movement_type: exercise?.movement_type ?? 'other',
     weight_type: exercise?.defaults.weight_type ?? 'total',
     is_compound: exercise?.is_compound ?? false,
+    record_type: exercise?.record_type ?? 'weighted',
   });
   const [problem, setProblem] = useState<TranslationKey>();
   const [saving, setSaving] = useState(false);
@@ -134,19 +136,36 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
           ))}
         </select>
       </label>
-      <label>
-        {t('form.weightType')}
-        <select
-          value={data.weight_type}
-          onChange={(event) => change({ weight_type: event.target.value as WeightType })}
-        >
-          {options<WeightType>('weightType').map((value) => (
-            <option key={value} value={value}>
-              {t(`weightType.${value}`)}
-            </option>
-          ))}
-        </select>
-      </label>
+      {!exercise && (
+        <label>
+          {t('form.recordType')}
+          <select
+            value={data.record_type}
+            onChange={(event) => change({ record_type: event.target.value as RecordType })}
+          >
+            {options<RecordType>('recordType').map((value) => (
+              <option key={value} value={value}>
+                {t(`recordType.${value}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {data.record_type === 'weighted' && (
+        <label>
+          {t('form.weightType')}
+          <select
+            value={data.weight_type}
+            onChange={(event) => change({ weight_type: event.target.value as WeightType })}
+          >
+            {options<WeightType>('weightType').map((value) => (
+              <option key={value} value={value}>
+                {t(`weightType.${value}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <label className="check">
         <input
           type="checkbox"

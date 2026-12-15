@@ -2,7 +2,7 @@
 import type { ProgramDefaults, Progression, Scheme } from '../api/client';
 import { formatTarget } from './programFormat';
 import { t } from '../i18n';
-import { repsFor, type ItemDraft, type TargetDraft } from './programDraft';
+import { repsFor, timedGoal, type ItemDraft, type TargetDraft } from './programDraft';
 
 const NUMBER_FIELDS = [
   ['sets', 'program.sets'],
@@ -59,6 +59,25 @@ export function TargetFields(props: {
   );
 }
 
+function TimedGoal(props: { item: ItemDraft; onChange: (changes: Partial<ItemDraft>) => void }) {
+  const cardio = props.item.record_type === 'cardio';
+  const seconds = Number(props.item.reps_low) || 0;
+  const shown = cardio ? `${Math.round(seconds / 60) || ''}` : `${seconds || ''}`;
+  return (
+    <label>
+      {t(cardio ? 'program.goalMinutes' : 'program.goalSeconds')}
+      <input
+        inputMode="numeric"
+        value={shown}
+        onChange={(event) => {
+          const value = Number(event.target.value.replace(/\D/g, '')) || 0;
+          props.onChange({ ...timedGoal(cardio ? value * 60 : value), custom: true });
+        }}
+      />
+    </label>
+  );
+}
+
 export function ExerciseSettings(props: {
   item: ItemDraft;
   shared: TargetDraft;
@@ -66,33 +85,42 @@ export function ExerciseSettings(props: {
   onChange: (changes: Partial<ItemDraft>) => void;
 }) {
   const { item, shared } = props;
+  const timed = item.record_type === 'cardio' || item.record_type === 'time';
   return (
     <>
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={item.custom}
-          // Own settings start from what the exercise had until now.
-          onChange={(event) =>
-            props.onChange(event.target.checked ? { ...shared, custom: true } : { custom: false })
-          }
-        />
-        <span>{t('program.custom')}</span>
-      </label>
-      {item.custom ? (
-        <TargetFields value={item} config={props.config} onChange={props.onChange} />
+      {timed ? (
+        <TimedGoal item={item} onChange={props.onChange} />
       ) : (
-        <p className="hint">{t('program.asShared', { target: formatTarget(shared) })}</p>
+        <>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={item.custom}
+              // Own settings start from what the exercise had until now.
+              onChange={(event) =>
+                props.onChange(
+                  event.target.checked ? { ...shared, custom: true } : { custom: false },
+                )
+              }
+            />
+            <span>{t('program.custom')}</span>
+          </label>
+          {item.custom ? (
+            <TargetFields value={item} config={props.config} onChange={props.onChange} />
+          ) : (
+            <p className="hint">{t('program.asShared', { target: formatTarget(shared) })}</p>
+          )}
+          <label>
+            {t('program.rest')}
+            <input
+              inputMode="numeric"
+              value={item.rest}
+              placeholder={t('program.restAuto')}
+              onChange={(event) => props.onChange({ rest: event.target.value })}
+            />
+          </label>
+        </>
       )}
-      <label>
-        {t('program.rest')}
-        <input
-          inputMode="numeric"
-          value={item.rest}
-          placeholder={t('program.restAuto')}
-          onChange={(event) => props.onChange({ rest: event.target.value })}
-        />
-      </label>
       <label className="check">
         <input
           type="checkbox"

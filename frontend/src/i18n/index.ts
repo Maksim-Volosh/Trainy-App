@@ -11,6 +11,7 @@ type Prefix =
   | 'equipment'
   | 'movement'
   | 'weightType'
+  | 'recordType'
   | 'breakReason'
   | 'replaceReason'
   | 'experience'

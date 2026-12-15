@@ -43,6 +43,7 @@ import { clockOffset } from './rest';
 import { GymContext } from './plates';
 import { takeReplaceRequest } from './replaceRequest';
 import { RestBar } from './RestBar';
+import { TimedBlock } from './TimedBlock';
 import { moved, useDragOrder } from './useDragOrder';
 import { useNow } from './useNow';
 import { useWakeLock } from './useWakeLock';
@@ -328,30 +329,39 @@ export function WorkoutScreen(props: Props) {
         (settings.data?.reserve ?? true) &&
         profile.experience !== 'beginner'));
 
-  const block = (item: WorkoutExercise, position: number) => (
-    <ExerciseBlock
-      // A replaced exercise is a new block: what was typed does not carry over.
-      key={`${item.id}-${item.exercise_id}`}
-      workoutId={id}
-      item={item}
-      partner={partnerOf(item)}
-      hasNext={position < exercises.length - 1}
-      fromProgram={workout.source === 'program'}
-      pairRest={coach?.pair_rest_seconds ?? null}
-      onPairRest={(seconds) => {
-        if (!coach) return;
-        void saveCoachSettings({ ...coach, pair_rest_seconds: seconds }).then(reloadCoach, () =>
-          setFailed(true),
-        );
-      }}
-      active={active}
-      askReserve={askReserve}
-      reserveHint={askReserve && reserveHintFor(id)}
-      actions={actionsFor(item)}
-      startReplacing={active && item.exercise_id === replacing}
-      onNext={position < exercises.length - 1 ? () => show(position + 1) : undefined}
-    />
-  );
+  const block = (item: WorkoutExercise, position: number) =>
+    item.record_type !== 'weighted' ? (
+      <TimedBlock
+        key={`${item.id}-${item.exercise_id}`}
+        item={item}
+        active={active}
+        actions={actionsFor(item)}
+        onNext={position < exercises.length - 1 ? () => show(position + 1) : undefined}
+      />
+    ) : (
+      <ExerciseBlock
+        // A replaced exercise is a new block: what was typed does not carry over.
+        key={`${item.id}-${item.exercise_id}`}
+        workoutId={id}
+        item={item}
+        partner={partnerOf(item)}
+        hasNext={position < exercises.length - 1}
+        fromProgram={workout.source === 'program'}
+        pairRest={coach?.pair_rest_seconds ?? null}
+        onPairRest={(seconds) => {
+          if (!coach) return;
+          void saveCoachSettings({ ...coach, pair_rest_seconds: seconds }).then(reloadCoach, () =>
+            setFailed(true),
+          );
+        }}
+        active={active}
+        askReserve={askReserve}
+        reserveHint={askReserve && reserveHintFor(id)}
+        actions={actionsFor(item)}
+        startReplacing={active && item.exercise_id === replacing}
+        onNext={position < exercises.length - 1 ? () => show(position + 1) : undefined}
+      />
+    );
 
   const note = (
     <label>

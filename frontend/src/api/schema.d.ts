@@ -1326,6 +1326,8 @@ export interface components {
       name: string;
       /** Slug */
       slug?: string | null;
+      /** @default weighted */
+      record_type: components['schemas']['RecordType'];
     };
     /** DayLengthData */
     DayLengthData: {
@@ -1441,6 +1443,8 @@ export interface components {
       /** Is Compound */
       is_compound: boolean;
       weight_type: components['schemas']['WeightType'];
+      /** @default weighted */
+      record_type: components['schemas']['RecordType'];
     };
     /** ExerciseResponse */
     ExerciseResponse: {
@@ -1460,6 +1464,7 @@ export interface components {
       is_compound: boolean;
       /** Is Custom */
       is_custom: boolean;
+      record_type: components['schemas']['RecordType'];
       /** Images */
       images: string[];
       /** Technique */
@@ -1517,6 +1522,8 @@ export interface components {
       image: string | null;
       /** Slug */
       slug?: string | null;
+      /** @default weighted */
+      record_type: components['schemas']['RecordType'];
     };
     /**
      * Experience
@@ -1859,6 +1866,8 @@ export interface components {
       reps_in_reserve: number | null;
       /** Note */
       note: string | null;
+      /** Distance Km */
+      distance_km: number | null;
       record: components['schemas']['RecordData'] | null;
     };
     /**
@@ -1994,6 +2003,8 @@ export interface components {
       reps_in_reserve?: number | null;
       /** Note */
       note?: string | null;
+      /** Distance Km */
+      distance_km?: number | null;
       /** Client Key */
       client_key: string;
       /**
@@ -2281,6 +2292,14 @@ export interface components {
      * @enum {string}
      */
     RecordKind: 'weight' | 'reps' | 'estimate';
+    /**
+     * RecordType
+     * @description How a set of the exercise is written down.
+     *
+     *     For TIME and CARDIO the `reps` of a set hold seconds; the engine gives no advice on them.
+     * @enum {string}
+     */
+    RecordType: 'weighted' | 'time' | 'cardio';
     /** RemovedExerciseData */
     RemovedExerciseData: {
       /** Exercise Id */
@@ -2390,6 +2409,8 @@ export interface components {
       reps_in_reserve: number | null;
       /** Note */
       note: string | null;
+      /** Distance Km */
+      distance_km?: number | null;
       record?: components['schemas']['RecordData'] | null;
     };
     /**
@@ -2408,6 +2429,8 @@ export interface components {
       reps_in_reserve?: number | null;
       /** Note */
       note?: string | null;
+      /** Distance Km */
+      distance_km?: number | null;
     };
     /** SettingsData */
     SettingsData: {
@@ -2620,6 +2643,7 @@ export interface components {
       exercise_id: number;
       /** Name */
       name: string;
+      record_type: components['schemas']['RecordType'];
       suggestion: components['schemas']['SuggestionData'];
       /** Record Close */
       record_close: boolean;
@@ -2784,6 +2808,7 @@ export interface components {
       /** Image */
       image: string | null;
       weight_type: components['schemas']['WeightType'];
+      record_type: components['schemas']['RecordType'];
       equipment: components['schemas']['Equipment'];
       /** Step */
       step: number;

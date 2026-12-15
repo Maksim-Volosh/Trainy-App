@@ -75,6 +75,7 @@ export const WORKOUT: Workout = {
       name: 'Жим штанги лёжа',
       image: null,
       weight_type: 'total',
+      record_type: 'weighted',
       equipment: 'barbell',
       step: 2.5,
       rest_seconds: 150,

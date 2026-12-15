@@ -3,7 +3,7 @@ from dataclasses import asdict
 from sqlalchemy import delete, exists, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.domain.entities.exercise import Muscle
+from app.domain.entities.exercise import Muscle, RecordType
 from app.domain.entities.preferences import Area
 from app.domain.entities.program import (
     AdjustmentEntity,
@@ -100,15 +100,22 @@ class ProgramRepository(IProgramRepository):
             .order_by(ProgramDayModel.position, ProgramDayModel.id)
         )
         items = await self._session.execute(
-            select(ProgramExerciseModel, ExerciseModel.name_ru, ExerciseModel.slug)
+            select(
+                ProgramExerciseModel,
+                ExerciseModel.name_ru,
+                ExerciseModel.slug,
+                ExerciseModel.record_type,
+            )
             .join(ExerciseModel, ExerciseModel.id == ProgramExerciseModel.exercise_id)
             .join(ProgramDayModel, ProgramDayModel.id == ProgramExerciseModel.day_id)
             .where(ProgramDayModel.program_id == program_id)
             .order_by(ProgramExerciseModel.position, ProgramExerciseModel.id)
         )
         by_day: dict[int, list[NamedDayExerciseEntity]] = {}
-        for model, name, slug in items:
-            named = NamedDayExerciseEntity(name, map_model_to_plan(model), slug)
+        for model, name, slug, record_type in items:
+            named = NamedDayExerciseEntity(
+                name, map_model_to_plan(model), slug, RecordType(record_type)
+            )
             by_day.setdefault(model.day_id, []).append(named)
         return ProgramEntity(
             id=program.id,

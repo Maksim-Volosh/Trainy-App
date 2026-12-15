@@ -24,6 +24,7 @@ import {
   type DayDraft,
   type Draft,
   type ItemDraft,
+  timedGoal,
   type TargetDraft,
 } from './programDraft';
 import { ExerciseSettings, TargetFields } from './ProgramFields';
@@ -214,11 +215,15 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
           {
             key: newKey(),
             ...draft.defaults,
+            ...(isTimed(exercise.record_type)
+              ? { ...timedGoal(exercise.record_type === 'cardio' ? 1200 : 30), custom: true }
+              : {}),
+            record_type: exercise.record_type,
             exercise_id: exercise.id,
             name: exercise.name,
             slug: exercise.slug ?? null,
             rest: '',
-            custom: false,
+            custom: isTimed(exercise.record_type),
             priority: null,
             superset: null,
           },
@@ -378,6 +383,8 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
     </>
   );
 }
+
+const isTimed = (kind?: string) => kind === 'cardio' || kind === 'time';
 
 export function ProgramEditor(props: Props) {
   // The ID the screen was opened with: saving a new program must not reload it.

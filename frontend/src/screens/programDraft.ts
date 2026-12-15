@@ -1,6 +1,7 @@
 /** The program being edited: numbers are text so a field can be empty while typing. */
 import type {
   Program,
+  RecordType,
   ProgramDefaults,
   ProgramRequest,
   Progression,
@@ -21,6 +22,7 @@ export interface ItemDraft extends TargetDraft {
   exercise_id: number;
   name: string;
   slug?: string | null; // of a library exercise, for the thumbnail
+  record_type?: RecordType; // time and cardio have a goal in time instead of reps
   rest: string;
   /** Without own settings the program's are used, and the fields here are ignored. */
   custom: boolean;
@@ -53,6 +55,14 @@ export function repsFor(scheme: Scheme, config: ProgramDefaults) {
   const range = scheme === 'pyramid' ? config.heavy_reps : config.reps;
   return { reps_low: `${range.low}`, reps_high: `${range.high}` };
 }
+
+/** The goal of a time or cardio exercise: one set of this many seconds. */
+export const timedGoal = (seconds: number) => ({
+  scheme: 'straight' as const,
+  sets: '1',
+  reps_low: `${seconds}`,
+  reps_high: `${seconds}`,
+});
 
 export const isPairedWithNext = (items: ItemDraft[], index: number) =>
   items[index].superset !== null && items[index + 1]?.superset === items[index].superset;
@@ -112,6 +122,7 @@ export function toDraft(program: Program): Draft {
         exercise_id: item.exercise_id,
         name: item.name,
         slug: item.slug ?? null,
+        record_type: item.record_type ?? 'weighted',
         rest: item.rest_seconds === null ? '' : `${item.rest_seconds}`,
         custom: item.custom,
         priority: item.priority ?? null,

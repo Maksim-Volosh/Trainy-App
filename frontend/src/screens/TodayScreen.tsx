@@ -20,6 +20,7 @@ import {
   formatNumber,
   formatTime,
   formatWeekday,
+  formatDuration,
   formatWeight,
   today,
   formatStatus,
@@ -127,16 +128,24 @@ function DayList({
             >
               <span className="cell-main">
                 <span className="cell-title">{row.name}</span>
-                <strong className={suggestion.weight === null ? 'no-weight' : undefined}>
-                  {suggestion.weight === null
-                    ? t('today.firstTime')
-                    : t('today.target', {
-                        weight: formatWeight(suggestion.weight),
-                        reps: `${suggestion.reps_low}–${suggestion.reps_high}`,
-                        sets: formatNumber(suggestion.sets),
-                      })}
+                <strong
+                  className={
+                    suggestion.weight === null && row.record_type === 'weighted'
+                      ? 'no-weight'
+                      : undefined
+                  }
+                >
+                  {row.record_type !== 'weighted'
+                    ? t('today.goalTime', { time: formatDuration(suggestion.reps_low) })
+                    : suggestion.weight === null
+                      ? t('today.firstTime')
+                      : t('today.target', {
+                          weight: formatWeight(suggestion.weight),
+                          reps: `${suggestion.reps_low}–${suggestion.reps_high}`,
+                          sets: formatNumber(suggestion.sets),
+                        })}
                 </strong>
-                {suggestion.weight !== null && main && (
+                {suggestion.weight !== null && row.record_type === 'weighted' && main && (
                   <small>{reasonText(main, suggestion)}</small>
                 )}
                 {warning && <small className="error">{reasonText(warning, suggestion)}</small>}

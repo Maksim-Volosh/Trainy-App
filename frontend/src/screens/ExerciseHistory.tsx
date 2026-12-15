@@ -54,7 +54,7 @@ export function ExerciseHistory({ id, version, onOpen }: Props) {
                 disabled={entry.workout_id === null}
                 onClick={() => entry.workout_id !== null && onOpen(entry.workout_id)}
               >
-                <HistoryEntry entry={entry} />
+                <HistoryEntry entry={entry} kind={data.record_type} />
               </button>
             </li>
           ))}

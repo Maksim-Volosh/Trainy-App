@@ -32,7 +32,7 @@ export function weightCaption(item: WorkoutExercise): string {
     : t('weightCaption.kg');
 }
 
-function Stepper(props: {
+export function Stepper(props: {
   label: string;
   caption: string;
   value: string;

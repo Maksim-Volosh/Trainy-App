@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
 
-from app.domain.entities.exercise import Muscle
+from app.domain.entities.exercise import Muscle, RecordType
 from app.domain.entities.preferences import Area
 from app.engine.types import Progression, Scheme, Target
 
@@ -33,6 +33,7 @@ class NamedDayExerciseEntity:
     name: str
     plan: DayExerciseEntity
     slug: str | None = None  # of a library exercise
+    record_type: RecordType = RecordType.WEIGHTED
 
 
 @dataclass(frozen=True)
