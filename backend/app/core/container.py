@@ -86,7 +86,14 @@ from app.infrastructure.share_store import FileShareStore
 class RequestContainer:
     """Builds the objects of one request on top of its database session."""
 
-    def __init__(self, settings: Settings, session: AsyncSession, messenger: IMessenger) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        session: AsyncSession,
+        messenger: IMessenger,
+        language: str = "ru",
+    ) -> None:
+        self._language = language
         self._settings = settings
         self._session = session
         self._messenger = messenger
@@ -176,14 +183,16 @@ class RequestContainer:
 
     def save_program(self) -> SaveProgram:
         return SaveProgram(
-            ProgramRepository(self._session), self._exercises(), UnitOfWork(self._session)
+            ProgramRepository(self._session, self._language),
+            self._exercises(),
+            UnitOfWork(self._session),
         )
 
     def program_from_template(self) -> ProgramFromTemplate:
         return ProgramFromTemplate(
             PreferencesRepository(self._session),
             self._exercises(),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             WorkoutLogRepository(self._session),
             self.save_program(),
             self.rest_rules(),
@@ -195,7 +204,7 @@ class RequestContainer:
         return AnalyzeProgram(
             PreferencesRepository(self._session),
             self._exercises(),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             self.rest_rules(),
             self._settings.program_norms,
             self._settings.engine,
@@ -205,7 +214,7 @@ class RequestContainer:
         return ImproveProgram(
             PreferencesRepository(self._session),
             self._exercises(),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             LimitRepository(self._session),
             self.save_program(),
             self.rest_rules(),
@@ -215,7 +224,9 @@ class RequestContainer:
         )
 
     def manage_programs(self) -> ManagePrograms:
-        return ManagePrograms(ProgramRepository(self._session), UnitOfWork(self._session))
+        return ManagePrograms(
+            ProgramRepository(self._session, self._language), UnitOfWork(self._session)
+        )
 
     def engine_config(self) -> EngineConfig:
         return self._settings.engine
@@ -240,7 +251,7 @@ class RequestContainer:
     def workout_planner(self) -> WorkoutPlanner:
         return WorkoutPlanner(
             WorkoutLogRepository(self._session),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             ExerciseSettingsRepository(self._session),
             self._settings.engine,
         )
@@ -265,7 +276,7 @@ class RequestContainer:
         return StartWorkout(
             WorkoutLogRepository(self._session),
             WorkoutRepository(self._session),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             self.workout_planner(),
             self.finish_workout(),
             SuggestionRepository(self._session),
@@ -326,7 +337,7 @@ class RequestContainer:
         return SendReminders(
             PreferencesRepository(self._session),
             WorkoutLogRepository(self._session),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             PlanRepository(self._session),
             self._messenger,
             UnitOfWork(self._session),
@@ -353,7 +364,7 @@ class RequestContainer:
     def get_today(self) -> GetToday:
         return GetToday(
             WorkoutLogRepository(self._session),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             self._exercises(),
             ExerciseSettingsRepository(self._session),
             PreferencesRepository(self._session),
@@ -368,7 +379,7 @@ class RequestContainer:
 
     def manage_plan(self) -> ManagePlan:
         return ManagePlan(
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             PlanRepository(self._session),
             UnitOfWork(self._session),
         )
@@ -379,7 +390,7 @@ class RequestContainer:
             ExerciseSettingsRepository(self._session),
             PreferencesRepository(self._session),
             WorkoutLogRepository(self._session),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             self._settings.engine,
         )
 
@@ -399,7 +410,7 @@ class RequestContainer:
             WorkoutLogRepository(self._session),
             PreferencesRepository(self._session),
             ExerciseSettingsRepository(self._session),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             self._settings.engine,
         )
 
@@ -488,7 +499,7 @@ class RequestContainer:
         return DeleteExercise(
             self._exercises(),
             WorkoutRepository(self._session),
-            ProgramRepository(self._session),
+            ProgramRepository(self._session, self._language),
             self.exercise_image_store(),
             UnitOfWork(self._session),
         )
@@ -501,7 +512,9 @@ class RequestContainer:
         )
 
     def _exercises(self) -> ExerciseRepository:
-        return ExerciseRepository(self._session, self._settings.search_similarity_threshold)
+        return ExerciseRepository(
+            self._session, self._settings.search_similarity_threshold, self._language
+        )
 
 
 class Container:
@@ -513,9 +526,9 @@ class Container:
         self._settings = settings
 
     @asynccontextmanager
-    async def request_scope(self) -> AsyncIterator[RequestContainer]:
+    async def request_scope(self, language: str = "ru") -> AsyncIterator[RequestContainer]:
         async with self._sessions() as session:
-            yield RequestContainer(self._settings, session, self.messenger)
+            yield RequestContainer(self._settings, session, self.messenger, language)
 
     async def close(self) -> None:
         await self.messenger.close()

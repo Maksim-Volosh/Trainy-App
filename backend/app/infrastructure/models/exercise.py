@@ -31,6 +31,10 @@ class ExerciseModel(Base):
     technique: Mapped[list[str]] = mapped_column(ARRAY(Text))
     technique_mistakes: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
     technique_tips: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
+    # English technique; empty until translated, then the Russian one is shown.
+    technique_en: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
+    technique_mistakes_en: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
+    technique_tips_en: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
     hidden: Mapped[bool] = mapped_column(server_default="false")
     record_type: Mapped[str] = mapped_column(String(16), server_default="weighted")
     has_distance: Mapped[bool] = mapped_column(server_default="false")

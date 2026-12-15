@@ -52,8 +52,9 @@ def map_model_to_defaults(model: ProgramModel) -> Target:
 
 
 class ProgramRepository(IProgramRepository):
-    def __init__(self, session: AsyncSession) -> None:
+    def __init__(self, session: AsyncSession, language: str = "ru") -> None:
         self._session = session
+        self._language = language
 
     async def _fill_day(self, day_id: int, day: DayDraft) -> None:
         self._session.add_all(
@@ -102,7 +103,11 @@ class ProgramRepository(IProgramRepository):
         items = await self._session.execute(
             select(
                 ProgramExerciseModel,
-                ExerciseModel.name_ru,
+                (
+                    func.coalesce(ExerciseModel.name_en, ExerciseModel.name_ru)
+                    if self._language == "en"
+                    else ExerciseModel.name_ru
+                ),
                 ExerciseModel.slug,
                 ExerciseModel.record_type,
             )

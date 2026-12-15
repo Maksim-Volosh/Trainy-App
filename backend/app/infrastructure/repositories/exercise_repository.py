@@ -24,12 +24,13 @@ from app.infrastructure.models import ExerciseModel, WorkoutExerciseModel
 _MIN_FUZZY_LENGTH = 4
 
 
-def map_model_to_entity(model: ExerciseModel) -> ExerciseEntity:
+def map_model_to_entity(model: ExerciseModel, language: str = "ru") -> ExerciseEntity:
+    english = language == "en"
     return ExerciseEntity(
         slug=model.slug,
         id=model.id,
         owner_id=model.owner_id,
-        name=model.name_ru,
+        name=model.name_en if english and model.name_en else model.name_ru,
         name_en=model.name_en,
         synonyms=tuple(model.synonyms),
         primary_muscles=tuple(Muscle(value) for value in model.primary_muscles),
@@ -40,9 +41,11 @@ def map_model_to_entity(model: ExerciseModel) -> ExerciseEntity:
         weight_type=WeightType(model.weight_type),
         step=model.step,
         images=tuple(model.images),
-        technique=tuple(model.technique),
-        technique_mistakes=tuple(model.technique_mistakes),
-        technique_tips=tuple(model.technique_tips),
+        technique=tuple((english and model.technique_en) or model.technique),
+        technique_mistakes=tuple(
+            (english and model.technique_mistakes_en) or model.technique_mistakes
+        ),
+        technique_tips=tuple((english and model.technique_tips_en) or model.technique_tips),
         record_type=RecordType(model.record_type),
         has_distance=model.has_distance,
     )
@@ -71,9 +74,12 @@ def _visible_to(user_id: int) -> ColumnElement[bool]:
 
 
 class ExerciseRepository(IExerciseRepository):
-    def __init__(self, session: AsyncSession, similarity_threshold: float) -> None:
+    def __init__(
+        self, session: AsyncSession, similarity_threshold: float, language: str = "ru"
+    ) -> None:
         self._session = session
         self._similarity_threshold = similarity_threshold
+        self._language = language
 
     def _match(self, statement: Select[ExerciseModel], query: str) -> Select[ExerciseModel]:
         """Keep rows where every word occurs, possibly misspelled; best matches first."""
@@ -107,14 +113,14 @@ class ExerciseRepository(IExerciseRepository):
         if equipment is not None:
             statement = statement.where(ExerciseModel.equipment == equipment)
         models = await self._session.scalars(self._match(statement, query))
-        return [map_model_to_entity(model) for model in models]
+        return [map_model_to_entity(model, self._language) for model in models]
 
     async def get_visible(self, exercise_id: int, user_id: int) -> ExerciseEntity | None:
         statement = select(ExerciseModel).where(
             ExerciseModel.id == exercise_id, _visible_to(user_id)
         )
         model = await self._session.scalar(statement)
-        return None if model is None else map_model_to_entity(model)
+        return None if model is None else map_model_to_entity(model, self._language)
 
     async def create_if_absent(self, exercise: NewExerciseEntity) -> ExerciseEntity | None:
         statement = (
@@ -130,7 +136,7 @@ class ExerciseRepository(IExerciseRepository):
             .returning(ExerciseModel)
         )
         model = await self._session.scalar(statement)
-        return None if model is None else map_model_to_entity(model)
+        return None if model is None else map_model_to_entity(model, self._language)
 
     async def update(self, exercise: ExerciseEntity) -> bool:
         statement = (

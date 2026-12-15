@@ -6,9 +6,12 @@ from app.core.container import Container, RequestContainer
 from app.domain.entities.user import UserEntity
 
 
-async def get_container(request: Request) -> AsyncIterator[RequestContainer]:
+async def get_container(
+    request: Request, x_language: str = Header(default="ru")
+) -> AsyncIterator[RequestContainer]:
     container: Container = request.app.state.container
-    async with container.request_scope() as scope:
+    # The language of the interface: the names and the technique of the library follow it.
+    async with container.request_scope("en" if x_language == "en" else "ru") as scope:
         yield scope
 
 
