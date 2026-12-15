@@ -24,6 +24,10 @@ def light_start(
 ) -> Decimal | None:
     if not helps_with_first_weight(coach, experience):
         return None
-    return light_weight(
+    weight = light_weight(
         exercise.equipment, exercise.is_compound, EngineWeightType(weight_type), config
     )
+    # A barbell cannot be lighter than the bar of this gym.
+    if weight is not None and exercise.equipment == "barbell" and coach.bar_weight > 0:
+        return coach.bar_weight
+    return weight

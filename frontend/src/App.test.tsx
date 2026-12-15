@@ -109,7 +109,7 @@ test('walks a beginner from the questions to a ready program', async () => {
   // Five scenes first, then the questions.
   for (let scene = 0; scene < 4; scene += 1) fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('Познакомимся'));
-  expect(screen.getByText('Шаг 1 из 6')).toBeTruthy();
+  expect(screen.getByText('Шаг 1 из 7')).toBeTruthy();
   fireEvent.click(screen.getByText('Только начинаю'));
   // Under the answer: what it changes.
   expect(screen.getByText(/Стартуем с лёгких весов и прибавляем каждую тренировку/)).toBeTruthy();
@@ -121,6 +121,8 @@ test('walks a beginner from the questions to a ready program', async () => {
   fireEvent.click(screen.getByText('45 мин'));
   fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('Плечо'));
+  fireEvent.click(screen.getByText('Дальше'));
+  fireEvent.click(screen.getByText('15 кг'));
   fireEvent.click(screen.getByText('Дальше'));
 
   expect(await screen.findByText(/Есть история в FitNotes/)).toBeTruthy();
@@ -140,7 +142,7 @@ test('walks a beginner from the questions to a ready program', async () => {
     onboarded: true,
   });
   expect(bodies('/api/coach-settings')).toMatchObject([
-    { cautions: ['shoulder'] },
+    { cautions: ['shoulder'], bar_weight: 15 },
     { seen_whats_new: true },
   ]);
 });
@@ -179,6 +181,7 @@ test('asks only an experienced user about other apps and then offers the questio
   fireEvent.click(screen.getByText('45 мин'));
   fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('Ничего'));
+  fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('Дальше'));
 
   expect(await screen.findByText('Раньше записывал тренировки в другом приложении?')).toBeTruthy();

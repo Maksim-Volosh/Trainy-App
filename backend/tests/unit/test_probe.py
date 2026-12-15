@@ -1,9 +1,13 @@
 """Finding the working weight of a new exercise: the examples of the specification."""
 
 from decimal import Decimal
+from unittest.mock import MagicMock
 
 import pytest
 
+from app.domain.entities.exercise import WeightType as ExerciseWeightType
+from app.domain.entities.preferences import CoachSettingsEntity, Experience
+from app.domain.services.first_weight import light_start
 from app.engine.config import EngineConfig
 from app.engine.probe import light_weight, probe
 from app.engine.types import Code, Kind, Scheme, SetFact, Target, WeightType
@@ -89,3 +93,16 @@ def test_the_light_start_depends_on_what_is_lifted() -> None:
     assert light("bodyweight", True, WeightType.ADDED) == 0
     assert light("machine", True, WeightType.ASSISTED) == -40
     assert light("other", True) is None
+
+
+def test_a_barbell_starts_at_the_bar_of_the_gym() -> None:
+    barbell = MagicMock(equipment="barbell", is_compound=True)
+    bar = Decimal("15")
+    start = light_start(
+        barbell,
+        ExerciseWeightType.TOTAL,
+        CoachSettingsEntity(bar_weight=bar),
+        Experience.BEGINNER,
+        CONFIG,
+    )
+    assert start == bar

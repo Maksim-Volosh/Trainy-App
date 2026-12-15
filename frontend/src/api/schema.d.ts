@@ -2293,6 +2293,8 @@ export interface components {
       exercise_id: number;
       /** Name */
       name: string;
+      /** Equipment */
+      equipment: string;
       suggestion: components['schemas']['SuggestionData'];
       /** Record Close */
       record_close: boolean;

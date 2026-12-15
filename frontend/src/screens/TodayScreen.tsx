@@ -117,6 +117,10 @@ function DayList({
         const warning = suggestion.reasons.find((r) => r.code === 'injury_warning');
         const main = mainReason(suggestion);
         const afterBreak = suggestion.flags.includes('after_break');
+        // The empty bar is the lightest a barbell goes: if it is heavy, a dumbbell lift is offered.
+        const heavyBar =
+          row.equipment === 'barbell' &&
+          suggestion.reasons.some((r) => r.code === 'first_time_light');
         return (
           <li key={row.exercise_id}>
             <button
@@ -145,7 +149,7 @@ function DayList({
                 <Icon name="chevronRight" />
               </span>
             </button>
-            {(row.pain || row.record_close || afterBreak || row.stall) && (
+            {(row.pain || row.record_close || afterBreak || row.stall || heavyBar) && (
               <div className="marks">
                 {row.pain && <span className="status pain">{t('badge.pain')}</span>}
                 {row.record_close && <span className="status">{t('badge.record')}</span>}
@@ -159,6 +163,15 @@ function DayList({
                   >
                     {formatStatus(row.stall, row.stall_since)}
                     <Icon name="chevronRight" />
+                  </button>
+                )}
+                {heavyBar && (
+                  <button
+                    type="button"
+                    className="status action"
+                    onClick={() => onReplace(row.exercise_id)}
+                  >
+                    {t('today.heavyBar')}
                   </button>
                 )}
                 {row.pain && (

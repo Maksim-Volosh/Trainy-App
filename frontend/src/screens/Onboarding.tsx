@@ -14,7 +14,7 @@ import {
   type ProfileData,
   type TemplatePreview,
 } from '../api/client';
-import { LoadError, Skeleton } from '../components';
+import { Chips, LoadError, Skeleton } from '../components';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { Catalog } from './Catalog';
@@ -34,7 +34,10 @@ const QUESTIONS: { title: TranslationKey; field: ProfileField }[] = [
   { title: 'onboarding.qMinutes', field: 'minutes' },
 ];
 const CAUTIONS = QUESTIONS.length + 1;
-const PROGRAM = CAUTIONS + 1;
+const BAR = CAUTIONS + 1;
+const PROGRAM = BAR + 1;
+// The empty bar of a gym: the first weight of a barbell exercise is never below it.
+const BARS = [20, 15, 10];
 const END = PROGRAM + 1;
 
 function effect(field: ProfileField, answers: ProfileData): TranslationKey {
@@ -71,6 +74,7 @@ export function Onboarding({ profile, onDone }: Props) {
     minutes: null,
   });
   const [cautions, setCautions] = useState<Area[] | null>(null);
+  const [bar, setBar] = useState(20);
   const [coach, setCoach] = useState<CoachSettings | null>(null);
   // How step six ended: the first day of the taken program, if one was taken.
   const [firstDay, setFirstDay] = useState<string | null>(null);
@@ -160,8 +164,30 @@ export function Onboarding({ profile, onDone }: Props) {
           )}
         </>
       )}
+      {step === BAR && (
+        <>
+          <TrainerSays>
+            <h1>{t('onboarding.qBar')}</h1>
+          </TrainerSays>
+          <Chips
+            name={t('onboarding.qBar')}
+            values={BARS}
+            selected={bar}
+            label={(value) => t('onboarding.barKg', { weight: `${value}` })}
+            onSelect={setBar}
+          />
+          <TrainerReply>{t('onboarding.eBar')}</TrainerReply>
+          <button type="button" className="pin" onClick={next}>
+            {t('onboarding.next')}
+          </button>
+          <button type="button" className="secondary" onClick={() => setStep(step - 1)}>
+            {t('onboarding.prev')}
+          </button>
+        </>
+      )}
       {step === PROGRAM && (
         <ProgramStep
+          bar={bar}
           answers={answers}
           cautions={cautions}
           onTaken={(day) => {
@@ -205,13 +231,14 @@ interface Loaded {
 function ProgramStep(props: {
   answers: ProfileData;
   cautions: Area[] | null;
+  bar: number;
   onTaken: (firstDay: string) => void;
   onNone: () => void;
   /** The user corrected how many times a week they train after reading their history. */
   onDays: (days: number) => void;
   onBack: () => void;
 }) {
-  const { answers, cautions } = props;
+  const { answers, cautions, bar } = props;
   const [all, setAll] = useState(false);
   const [others, setOthers] = useState(false);
   // An exercise tapped in a program opens its full card over the step.
@@ -227,13 +254,12 @@ function ProgramStep(props: {
   const { data, error, reload } = useLoad(
     useCallback(async (): Promise<Loaded> => {
       await saveProfile({ ...answers, onboarded: false });
-      if (cautions) {
-        await saveCoachSettings({ ...(await getCoachSettings()), cautions });
-      }
+      const coach = await getCoachSettings();
+      await saveCoachSettings({ ...coach, bar_weight: bar, ...(cautions ? { cautions } : {}) });
       const existing = (await listPrograms()).find((program) => program.is_active);
       if (existing) return { existing: existing.name, preview: null };
       return { existing: null, preview: await getTemplatePreview() };
-    }, [answers, cautions]),
+    }, [answers, cautions, bar]),
   );
 
   if (cardId !== null) {
