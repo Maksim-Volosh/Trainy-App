@@ -306,7 +306,6 @@ class RequestContainer:
         return SendSummaries(
             PreferencesRepository(self._session),
             WorkoutLogRepository(self._session),
-            self._exercises(),
             self.get_progress(),
             self._messenger,
             self._settings.program_norms,

@@ -274,7 +274,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             id={route.id}
             version={version}
             onEdit={() => push({ name: 'program', id: route.id })}
-            onImprove={() => push({ name: 'improve', id: route.id })}
             onOpenExercise={openExercise}
             onChanged={refresh}
           />

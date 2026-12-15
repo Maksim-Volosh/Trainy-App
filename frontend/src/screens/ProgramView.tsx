@@ -14,7 +14,8 @@ interface Props {
   id: number;
   version: number;
   onEdit: () => void;
-  onImprove: () => void;
+  /** The analysis of the program is switched off for now: no handler, no button. */
+  onImprove?: () => void;
   onOpenExercise: (id: number) => void;
   onChanged: () => void;
 }
@@ -42,9 +43,11 @@ function View(props: Props & { initial: Draft; adjustments: Adjustment[] }) {
       <button type="button" className="secondary" onClick={props.onEdit}>
         {t('program.edit')}
       </button>
-      <button type="button" className="secondary" onClick={props.onImprove}>
-        {t('improve.open')}
-      </button>
+      {props.onImprove && (
+        <button type="button" className="secondary" onClick={props.onImprove}>
+          {t('improve.open')}
+        </button>
+      )}
       {!draft.is_active && (
         <button type="button" className="secondary" onClick={() => void activate()}>
           {t('program.activate')}
