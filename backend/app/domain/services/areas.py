@@ -4,9 +4,9 @@ Nothing is forbidden: the table only orders replacements, shows a note and says
 which exercises a sore area is about.
 """
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 
-from app.domain.entities.exercise import ExerciseEntity, MovementType
+from app.domain.entities.exercise import ExerciseEntity, MovementType, Muscle
 from app.domain.entities.limit import LimitEntity
 from app.domain.entities.preferences import Area
 from app.engine.types import BreakReason
@@ -42,6 +42,55 @@ def in_zone(area: Area, slug: str | None, movement: str, equipment: str) -> bool
 
 def covers(area: Area, exercise: ExerciseEntity) -> bool:
     return in_zone(area, exercise.slug, exercise.movement_type, exercise.equipment)
+
+
+def loads_any(areas: Iterable[Area], exercise: ExerciseEntity) -> bool:
+    return any(covers(area, exercise) for area in areas)
+
+
+_LOWER_BODY = {Muscle.QUADRICEPS, Muscle.HAMSTRINGS, Muscle.GLUTES, Muscle.CALVES}
+_LEGS_LEFT = (Muscle.HAMSTRINGS, Muscle.GLUTES, Muscle.CALVES)
+
+
+def spare_excluded(
+    slugs: list[str], excluded: Iterable[Area], library: Mapping[str, ExerciseEntity]
+) -> list[str]:
+    """Exercises of the day that load an excluded area, swapped for the ones that do not.
+
+    The swap shares the main muscle; when no such exercise is left (no quadriceps work with
+    a bad knee), a muscle of the same half of the body takes its place. Where there is
+    nothing, the exercise just leaves the day.
+    """
+    areas = [area for area in excluded if area != Area.OTHER]
+    if not areas:
+        return slugs
+    taken = set(slugs)
+    curated = [e for slug, e in library.items() if not slug.startswith("g-")]
+    result = []
+    for slug in slugs:
+        current = library.get(slug)
+        if current is None or not loads_any(areas, current):
+            result.append(slug)
+            continue
+        free = [e for e in curated if e.slug not in taken and not loads_any(areas, e)]
+        main = current.primary_muscles[:1]
+        same = [e for e in free if e.primary_muscles[:1] == main]
+        lower = [e for e in free if e.primary_muscles[:1] and e.primary_muscles[0] in _LEGS_LEFT]
+        pool = same or (lower if main and main[0] in _LOWER_BODY else [])
+
+        def closeness(e: ExerciseEntity, current: ExerciseEntity = current) -> tuple[object, ...]:
+            return (
+                e.movement_type != current.movement_type,
+                e.is_compound != current.is_compound,
+                e.equipment not in ("machine", "cable", "dumbbell"),
+                e.slug or "",
+            )
+
+        if pool:
+            best = min(pool, key=closeness)
+            taken.add(best.slug or "")
+            result.append(best.slug or "")
+    return result
 
 
 def pain_of(limits: Iterable[LimitEntity], exercise: ExerciseEntity) -> LimitEntity | None:
@@ -118,6 +167,7 @@ def order_replacements(
     candidates: list[ExerciseEntity],
     done: set[int],
     cautions: Iterable[Area],
+    excluded: Iterable[Area],
     limits: list[LimitEntity],
     count: int,
 ) -> list[ExerciseEntity]:
@@ -130,8 +180,10 @@ def order_replacements(
     own = [limit.area for limit in limits if limit.exercise_id == current.id]
     areas = set(cautions) | {limit.area for limit in limits if limit.exercise_id is None}
     areas |= set(own)
+    areas |= {area for area in excluded if area != Area.OTHER}
     muscles = set(current.primary_muscles)
-    pool = [e for e in candidates if e.id not in marked]
+    out = [area for area in excluded if area != Area.OTHER]
+    pool = [e for e in candidates if e.id not in marked and not loads_any(out, e)]
 
     def usual(e: ExerciseEntity) -> tuple[bool, bool, str]:
         return e.id not in done, e.equipment != current.equipment, e.name

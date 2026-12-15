@@ -148,7 +148,13 @@ async def test_coach_settings_survive_saving_the_old_ones_and_tolerate_unknown_v
     settings = (await client.get("/api/settings", headers=auth)).json()
     await client.put("/api/settings", json=settings, headers=auth)
     saved = (await client.get("/api/coach-settings", headers=auth)).json()
-    assert saved == {**COACH, "reminder": False, "reminder_hour": 18, "timezone": None}
+    assert saved == {
+        **COACH,
+        "excluded": [],
+        "reminder": False,
+        "reminder_hour": 18,
+        "timezone": None,
+    }
 
     unknown = {"cautions": ["knee", "tail"], "reserve_mode": "sometimes", "later": 1}
     await database.execute("UPDATE users SET coach = $1", json.dumps(unknown))

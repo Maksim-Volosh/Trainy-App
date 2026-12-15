@@ -35,6 +35,7 @@ export const SETTINGS = {
 
 export const COACH = {
   cautions: [],
+  excluded: [],
   reserve_mode: 'auto',
   keep_awake: true,
   first_weight_help: null,

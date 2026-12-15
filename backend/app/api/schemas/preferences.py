@@ -43,6 +43,7 @@ class SettingsResponse(SettingsData):
 
 class CoachSettingsData(BaseModel):
     cautions: Annotated[list[Area], Field(max_length=len(Area))]
+    excluded: Annotated[list[Area], Field(max_length=len(Area))] = []
     reserve_mode: ReserveMode
     keep_awake: bool
     first_weight_help: bool | None  # null decides by experience
@@ -136,6 +137,7 @@ def map_data_to_profile(data: ProfileData) -> ProfileEntity:
 def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
     return CoachSettingsData(
         cautions=list(coach.cautions),
+        excluded=list(coach.excluded),
         reserve_mode=coach.reserve_mode,
         keep_awake=coach.keep_awake,
         first_weight_help=coach.first_weight_help,
@@ -156,6 +158,7 @@ def map_data_to_coach(data: CoachSettingsData) -> CoachSettingsEntity:
     values = data.model_dump()
     return CoachSettingsEntity(
         cautions=tuple(dict.fromkeys(values.pop("cautions"))),
+        excluded=tuple(a for a in dict.fromkeys(values.pop("excluded")) if a != Area.OTHER),
         bar_weight=Decimal(str(values.pop("bar_weight"))),
         smallest_plate=Decimal(str(values.pop("smallest_plate"))),
         **values,

@@ -65,6 +65,7 @@ interface Saved {
   step: number;
   answers: Partial<ProfileData>;
   cautions: Area[] | null;
+  excluded?: Area[];
   bar: number;
   sub: { noApps: boolean; fromHistory: boolean };
 }
@@ -97,6 +98,7 @@ export function Onboarding({ profile, onDone }: Props) {
     ...saved?.answers,
   });
   const [cautions, setCautions] = useState<Area[] | null>(saved?.cautions ?? null);
+  const [excluded, setExcluded] = useState<Area[]>(saved?.excluded ?? []);
   const [bar, setBar] = useState(saved?.bar ?? 20);
   const [sub, setSub] = useState(saved?.sub ?? { noApps: false, fromHistory: false });
   // The step stays built under the card, so the open program and the scroll are still there.
@@ -109,9 +111,9 @@ export function Onboarding({ profile, onDone }: Props) {
   useEffect(() => {
     localStorage.setItem(
       SAVED_KEY,
-      JSON.stringify({ intro, step, answers, cautions, bar, sub } satisfies Saved),
+      JSON.stringify({ intro, step, answers, cautions, excluded, bar, sub } satisfies Saved),
     );
-  }, [intro, step, answers, cautions, bar, sub]);
+  }, [intro, step, answers, cautions, excluded, bar, sub]);
 
   // Telegram's back button goes one stage back: the card, a program step, a question, the scenes.
   // On the program step the step itself decides (it has stages of its own).
@@ -194,12 +196,22 @@ export function Onboarding({ profile, onDone }: Props) {
           <TrainerSays>
             <h1>{t('onboarding.qCautions')}</h1>
           </TrainerSays>
-          <CautionChips selected={cautions ?? []} onChange={setCautions} />
+          <CautionChips
+            cautions={cautions ?? []}
+            excluded={excluded}
+            onChange={(care) => {
+              setCautions(care.cautions);
+              setExcluded(care.excluded);
+            }}
+          />
           <button
             type="button"
             className="chip"
             aria-pressed={cautions?.length === 0}
-            onClick={() => setCautions([])}
+            onClick={() => {
+              setCautions([]);
+              setExcluded([]);
+            }}
           >
             {t('news.nothing')}
           </button>
@@ -244,6 +256,7 @@ export function Onboarding({ profile, onDone }: Props) {
           onCard={setCardId}
           answers={answers}
           cautions={cautions}
+          excluded={excluded}
           onTaken={(day) => {
             setFirstDay(day);
             next();
@@ -302,6 +315,7 @@ interface Loaded {
 function ProgramStep(props: {
   answers: ProfileData;
   cautions: Area[] | null;
+  excluded: Area[];
   bar: number;
   /** Which question of the step was reached: kept for the user who closes the app. */
   sub: { noApps: boolean; fromHistory: boolean };
@@ -316,7 +330,7 @@ function ProgramStep(props: {
   onExperience: (experience: NonNullable<ProfileData['experience']>) => void;
   onBack: () => void;
 }) {
-  const { answers, cautions, bar } = props;
+  const { answers, cautions, excluded, bar } = props;
   const [all, setAll] = useState(false);
   const [others, setOthers] = useState(false);
   const [importing, setImporting] = useState(false);
@@ -332,11 +346,15 @@ function ProgramStep(props: {
     useCallback(async (): Promise<Loaded> => {
       await saveProfile({ ...answers, onboarded: false });
       const coach = await getCoachSettings();
-      await saveCoachSettings({ ...coach, bar_weight: bar, ...(cautions ? { cautions } : {}) });
+      await saveCoachSettings({
+        ...coach,
+        bar_weight: bar,
+        ...(cautions ? { cautions, excluded } : {}),
+      });
       const existing = (await listPrograms()).find((program) => program.is_active);
       if (existing) return { existing: existing.name, preview: null };
       return { existing: null, preview: await getTemplatePreview() };
-    }, [answers, cautions, bar]),
+    }, [answers, cautions, excluded, bar]),
   );
 
   const goBack = props.cardOpen

@@ -152,8 +152,9 @@ class ProgramFromTemplate:
         profile = await self._preferences.get_profile(user_id)
         coach = await self._preferences.get_coach(user_id)
         settings = await self._preferences.get_settings(user_id)
-        template = build_program(profile, coach.cautions)
-        return self._preview_of(template, profile, settings, await self._library(user_id))
+        library = await self._library(user_id)
+        template = build_program(profile, coach.cautions, coach.excluded, library)
+        return self._preview_of(template, profile, settings, library)
 
     async def catalog(self, user_id: int, days_per_week: int | None) -> list[CatalogItem]:
         """Every ready program, the best fit first; `days_per_week` stands in for the answer."""
@@ -170,7 +171,10 @@ class ProgramFromTemplate:
         items = []
         for program in CATALOG:
             preview = self._preview_of(
-                build_catalog_program(program, profile, coach.cautions), profile, settings, by_slug
+                build_catalog_program(program, profile, coach.cautions, coach.excluded, by_slug),
+                profile,
+                settings,
+                by_slug,
             )
             items.append(
                 CatalogItem(
@@ -194,8 +198,9 @@ class ProgramFromTemplate:
         profile = await self._preferences.get_profile(user_id)
         coach = await self._preferences.get_coach(user_id)
         settings = await self._preferences.get_settings(user_id)
-        template = build_catalog_program(program, profile, coach.cautions)
-        preview = self._preview_of(template, profile, settings, await self._library(user_id))
+        library = await self._library(user_id)
+        template = build_catalog_program(program, profile, coach.cautions, coach.excluded, library)
+        preview = self._preview_of(template, profile, settings, library)
         return await self._take(user_id, preview)
 
     async def _take(self, user_id: int, preview: ProgramPreview) -> int:

@@ -59,6 +59,7 @@ class CoachSettingsEntity:
     """
 
     cautions: tuple[Area, ...] = ()
+    excluded: tuple[Area, ...] = ()  # no exercise of these areas in made programs or replacements
     reserve_mode: ReserveMode = ReserveMode.AUTO
     keep_awake: bool = True
     first_weight_help: bool | None = None  # None decides by experience

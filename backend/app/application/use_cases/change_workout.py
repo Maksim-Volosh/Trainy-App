@@ -265,6 +265,7 @@ class ChangeWorkout:
             candidates,
             done,
             coach.cautions,
+            coach.excluded,
             await self._limits.list_active(user_id),
             _REPLACEMENTS,
         )

@@ -98,28 +98,61 @@ export function PainSheet(props: {
   );
 }
 
-export function CautionChips(props: { selected: Area[]; onChange: (areas: Area[]) => void }) {
+export interface Care {
+  cautions: Area[];
+  excluded: Area[];
+}
+
+/** The places to watch; for each one chosen: only be careful, or leave its exercises out. */
+export function CautionChips(props: Care & { onChange: (care: Care) => void }) {
+  const { cautions, excluded } = props;
+  const toggle = (area: Area) => {
+    const on = cautions.includes(area);
+    props.onChange({
+      cautions: on ? cautions.filter((a) => a !== area) : [...cautions, area],
+      excluded: excluded.filter((a) => a !== area),
+    });
+  };
+  const exclude = (area: Area, value: boolean) =>
+    props.onChange({
+      cautions,
+      excluded: value ? [...excluded, area] : excluded.filter((a) => a !== area),
+    });
+
   return (
-    <div className="chips" role="group" aria-label={t('cautions.title')}>
-      {CAUTIONS.map((area) => {
-        const on = props.selected.includes(area);
-        return (
+    <>
+      <div className="chips" role="group" aria-label={t('cautions.title')}>
+        {CAUTIONS.map((area) => (
           <button
             key={area}
             type="button"
             className="chip"
-            aria-pressed={on}
-            onClick={() =>
-              props.onChange(
-                on ? props.selected.filter((a) => a !== area) : [...props.selected, area],
-              )
-            }
+            aria-pressed={cautions.includes(area)}
+            onClick={() => toggle(area)}
           >
             {areaName(area)}
           </button>
+        ))}
+      </div>
+      {CAUTIONS.filter((area) => cautions.includes(area)).map((area) => {
+        const out = excluded.includes(area);
+        return (
+          <div key={area} className="care-mode">
+            <span>{areaName(area)}</span>
+            <div className="seg two" role="group" aria-label={areaName(area)}>
+              <i aria-hidden="true" style={{ transform: `translateX(${out ? 100 : 0}%)` }} />
+              <button type="button" aria-pressed={!out} onClick={() => exclude(area, false)}>
+                {t('cautions.careful')}
+              </button>
+              <button type="button" aria-pressed={out} onClick={() => exclude(area, true)}>
+                {t('cautions.leaveOut')}
+              </button>
+            </div>
+          </div>
         );
       })}
-    </div>
+      {excluded.length > 0 && <p className="hint">{t('cautions.leaveOutHint')}</p>}
+    </>
   );
 }
 
@@ -148,7 +181,7 @@ export function LimitCard({ limit, onDone }: { limit: Limit; onDone: () => void 
 
 export function WhatsNew({ onDone }: { onDone: () => void }) {
   // Null until touched: what was chosen in the profile is not erased by "got it".
-  const [cautions, setCautions] = useState<Area[] | null>(null);
+  const [care, setCare] = useState<Care | null>(null);
   const [failed, setFailed] = useState(false);
 
   const save = () => {
@@ -156,7 +189,8 @@ export function WhatsNew({ onDone }: { onDone: () => void }) {
       .then((coach) =>
         saveCoachSettings({
           ...coach,
-          cautions: cautions ?? coach.cautions,
+          cautions: care?.cautions ?? coach.cautions,
+          excluded: care?.excluded ?? coach.excluded,
           seen_whats_new: true,
         }),
       )
@@ -173,12 +207,16 @@ export function WhatsNew({ onDone }: { onDone: () => void }) {
         <li>{t('news.superset')}</li>
       </ul>
       <p>{t('news.cautions')}</p>
-      <CautionChips selected={cautions ?? []} onChange={setCautions} />
+      <CautionChips
+        cautions={care?.cautions ?? []}
+        excluded={care?.excluded ?? []}
+        onChange={setCare}
+      />
       <button
         type="button"
         className="chip"
-        aria-pressed={cautions?.length === 0}
-        onClick={() => setCautions([])}
+        aria-pressed={care?.cautions.length === 0}
+        onClick={() => setCare({ cautions: [], excluded: [] })}
       >
         {t('news.nothing')}
       </button>

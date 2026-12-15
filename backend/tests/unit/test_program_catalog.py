@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from app.domain.entities.preferences import Area, Experience, Goal, ProfileEntity
+from app.domain.services.areas import covers
 from app.domain.services.program_catalog import (
     CATALOG,
     build_catalog_program,
@@ -11,6 +12,7 @@ from app.domain.services.program_catalog import (
     program_fit,
 )
 from app.domain.services.training_style import Style
+from tests.unit.library import ENTITIES
 
 LIBRARY = {
     e["slug"]
@@ -71,7 +73,7 @@ def test_the_days_of_the_history_stand_in_for_the_answer() -> None:
 
 @pytest.mark.parametrize("program", CATALOG, ids=lambda p: p.id)
 def test_the_own_target_of_an_exercise_marks_it_custom(program) -> None:  # type: ignore[no-untyped-def]
-    built = build_catalog_program(program, ProfileEntity(minutes=90), (Area.KNEE,))
+    built = build_catalog_program(program, ProfileEntity(minutes=90), (Area.KNEE,), (), ENTITIES)
     for day in built.days:
         for row in day.exercises:
             same = (row.sets, row.reps_low, row.reps_high) == (
@@ -90,3 +92,11 @@ def test_the_split_of_the_history_brings_the_alike_programs_up() -> None:
     assert ppl is not None
     assert "history" in program_fit(ppl, profile, 6, Style.PPL).reasons
     assert "history" not in program_fit(ppl, profile, 6, Style.FULL_BODY).reasons
+
+
+@pytest.mark.parametrize("program", CATALOG, ids=lambda p: p.id)
+@pytest.mark.parametrize("area", [Area.KNEE, Area.SHOULDER, Area.ELBOW, Area.WRIST, Area.BACK])
+def test_an_excluded_area_has_no_exercise_in_a_ready_program(program, area) -> None:  # type: ignore[no-untyped-def]
+    built = build_catalog_program(program, ProfileEntity(minutes=90), (), (area,), ENTITIES)
+    for day in built.days:
+        assert not any(covers(area, ENTITIES[row.slug]) for row in day.exercises)

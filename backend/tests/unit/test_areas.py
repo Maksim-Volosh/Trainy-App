@@ -2,10 +2,11 @@ from decimal import Decimal
 
 from app.domain.entities.exercise import WeightType
 from app.domain.entities.preferences import Area
-from app.domain.services.areas import caution_note, in_zone
+from app.domain.services.areas import caution_note, in_zone, order_replacements
 from app.engine.config import EngineConfig
 from app.engine.plan import lighter_weight
 from app.engine.types import WeightType as EngineWeightType
+from tests.unit.library import ENTITIES
 
 
 def zone(area: Area, movement: str, slug: str | None = None, equipment: str = "barbell") -> bool:
@@ -75,3 +76,11 @@ def test_no_energy_takes_a_tenth_off() -> None:
     assert lighter_weight(Decimal(60), Decimal("2.5"), kind, config, share) == Decimal("55")
     # Less than a step still gives one step.
     assert lighter_weight(Decimal(10), Decimal(5), kind, config, share) == Decimal(5)
+
+
+def test_replacements_leave_out_what_loads_an_excluded_area() -> None:
+    current = ENTITIES["squat"]
+    candidates = [e for e in ENTITIES.values() if e is not current]
+    found = order_replacements(current, candidates, set(), (), (Area.KNEE,), [], 20)
+    assert found
+    assert not any(zone(Area.KNEE, e.movement_type, e.slug, e.equipment) for e in found)

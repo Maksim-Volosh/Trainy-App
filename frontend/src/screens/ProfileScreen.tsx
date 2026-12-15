@@ -477,8 +477,9 @@ export function SettingsScreen({
                   <>
                     <p>{t('cautions.title')}</p>
                     <CautionChips
-                      selected={value.cautions}
-                      onChange={(cautions) => change({ cautions })}
+                      cautions={value.cautions}
+                      excluded={value.excluded}
+                      onChange={(care) => change(care)}
                     />
                     <p className="hint">{t('cautions.hint')}</p>
                   </>

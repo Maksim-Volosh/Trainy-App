@@ -5,9 +5,10 @@ the exercises of the library. A day is a line of slugs; `slug@sets-low-high` set
 target. The order of the exercises in a day is their priority: compound ones go first.
 """
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
+from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.preferences import Area, Experience, Goal, ProfileEntity
 from app.domain.services.program_templates import (
     Template,
@@ -446,14 +447,18 @@ def _parse(token: str, program: CatalogProgram) -> TemplateExercise:
 
 
 def build_catalog_program(
-    program: CatalogProgram, profile: ProfileEntity, cautions: Iterable[Area]
+    program: CatalogProgram,
+    profile: ProfileEntity,
+    cautions: Iterable[Area],
+    excluded: Iterable[Area],
+    library: Mapping[str, ExerciseEntity],
 ) -> Template:
     """The program with the user's cautions and the time they have taken into account."""
-    areas = set(cautions)
+    areas = set(cautions) | set(excluded)
     days = []
     for name, line in program.days:
         own = {token.partition("@")[0]: token for token in line.split()}
-        slugs = adapt_day(list(own), False, areas, profile.minutes)
+        slugs = adapt_day(list(own), False, areas, excluded, library, profile.minutes)
         days.append(TemplateDay(name, tuple(_parse(own.get(s, s), program) for s in slugs)))
     return Template(
         program.name,

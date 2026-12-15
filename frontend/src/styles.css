@@ -4652,3 +4652,11 @@ details.card.movable > summary .plan-text small {
   font-weight: 600;
   line-height: 1.3;
 }
+
+/* A place to watch: its name and the choice between being careful and leaving it out. */
+.care-mode {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) 2fr;
+  align-items: center;
+  gap: var(--s3);
+}

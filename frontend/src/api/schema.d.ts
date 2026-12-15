@@ -974,6 +974,11 @@ export interface components {
     CoachSettingsData: {
       /** Cautions */
       cautions: components['schemas']['Area'][];
+      /**
+       * Excluded
+       * @default []
+       */
+      excluded: components['schemas']['Area'][];
       reserve_mode: components['schemas']['ReserveMode'];
       /** Keep Awake */
       keep_awake: boolean;

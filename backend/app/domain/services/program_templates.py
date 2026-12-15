@@ -3,10 +3,12 @@
 The order of the exercises in a day is their priority: compound ones go first.
 """
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
+from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.preferences import Area, Experience, Goal, ProfileEntity
+from app.domain.services.areas import spare_excluded
 from app.engine.types import Progression
 
 
@@ -133,7 +135,14 @@ def _count(minutes: int | None) -> int:
     return next((count for limit, count in _BY_MINUTES if minutes <= limit), _MOST)
 
 
-def adapt_day(slugs: list[str], beginner: bool, areas: set[Area], minutes: int | None) -> list[str]:
+def adapt_day(
+    slugs: list[str],
+    beginner: bool,
+    areas: set[Area],
+    excluded: Iterable[Area],
+    library: Mapping[str, ExerciseEntity],
+    minutes: int | None,
+) -> list[str]:
     """The exercises of a day made fit for the level, the cautions and the time there is."""
     if beginner:
         slugs = [_EASIER.get(s, s) for s in slugs]
@@ -143,15 +152,21 @@ def adapt_day(slugs: list[str], beginner: bool, areas: set[Area], minutes: int |
         slugs = _spare_back(slugs)
     if Area.KNEE in areas:
         slugs = ["leg-press" if s == "bulgarian-split-squat" else s for s in slugs]
+    slugs = spare_excluded(slugs, excluded, library)
     return list(dict.fromkeys(slugs))[: _count(minutes)]
 
 
-def build_program(profile: ProfileEntity, cautions: Iterable[Area]) -> Template:
+def build_program(
+    profile: ProfileEntity,
+    cautions: Iterable[Area],
+    excluded: Iterable[Area],
+    library: Mapping[str, ExerciseEntity],
+) -> Template:
     """The program the answers lead to; unanswered questions take the middle road."""
     days_per_week = profile.days_per_week or 3
     name, days = _TWO if days_per_week <= 2 else _THREE if days_per_week == 3 else _SPLIT
     beginner = profile.experience == Experience.BEGINNER
-    areas = set(cautions)
+    areas = set(cautions) | set(excluded)
     goal = profile.goal or Goal.MUSCLE
     progression = Progression.EVERY if beginner else Progression.REPS
     sets, low, high = (2, 10, 15) if goal == Goal.FITNESS else (3, 8, 12)
@@ -163,6 +178,6 @@ def build_program(profile: ProfileEntity, cautions: Iterable[Area]) -> Template:
 
     built = []
     for day_name, line in days:
-        slugs = adapt_day(line.split(), beginner, areas, profile.minutes)
+        slugs = adapt_day(line.split(), beginner, areas, excluded, library, profile.minutes)
         built.append(TemplateDay(day_name, tuple(target(s) for s in slugs)))
     return Template(name, sets, low, high, progression, tuple(built))

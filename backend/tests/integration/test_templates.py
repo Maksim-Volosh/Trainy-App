@@ -118,3 +118,23 @@ async def test_the_taken_program_is_current_until_the_user_changes_it(
     changed = await client.put(f"/api/programs/{created['id']}", json=created, headers=auth)
     assert changed.status_code == 200, changed.text
     assert await current() == []
+
+
+async def test_an_excluded_knee_leaves_the_squats_out_of_the_programs(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    answers = {"experience": "one_to_three", "goal": "muscle", "days_per_week": 3, "minutes": 60}
+    await client.put("/api/profile", json=answers, headers=auth)
+    coach = (await client.get("/api/coach-settings", headers=auth)).json()
+    coach["excluded"] = ["knee"]
+    assert (await client.put("/api/coach-settings", json=coach, headers=auth)).status_code == 204
+
+    preview = (await client.get("/api/templates/preview", headers=auth)).json()
+    catalog = (await client.get("/api/templates/catalog", headers=auth)).json()
+    programs = [preview, *catalog]
+    for program in programs:
+        for day in program["days"]:
+            assert day["exercises"]
+            names = [e["name"] for e in day["exercises"]]
+            assert not [n for n in names if "присед" in n.lower() or "разгибания ног" in n.lower()]

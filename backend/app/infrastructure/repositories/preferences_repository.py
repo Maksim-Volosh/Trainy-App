@@ -56,6 +56,9 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
     accents = {accent.value: accent for accent in Accent}
     return CoachSettingsEntity(
         cautions=tuple(areas[a] for a in data.get("cautions", ()) if a in areas),
+        excluded=tuple(
+            areas[a] for a in data.get("excluded", ()) if a in areas and a != Area.OTHER
+        ),
         reserve_mode=modes.get(data.get("reserve_mode", ""), default.reserve_mode),
         keep_awake=data.get("keep_awake", default.keep_awake),
         first_weight_help=data.get("first_weight_help"),

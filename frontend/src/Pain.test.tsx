@@ -4,7 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { type Workout } from './api/client';
 import { ru } from './i18n/ru';
-import { LimitCard, WhatsNew } from './screens/Pain';
+import { CautionChips, LimitCard, WhatsNew } from './screens/Pain';
 import { WorkoutScreen } from './screens/WorkoutScreen';
 import { COACH, SETTINGS, WORKOUT } from './testData';
 
@@ -142,4 +142,15 @@ test('a marked exercise can be told it no longer bothers', async () => {
   await vi.waitFor(() =>
     expect(sent('/api/limits/7/answer')!.body).toMatchObject({ answer: 'gone' }),
   );
+});
+
+test('a watched place can be left out with its exercises', async () => {
+  const onChange = vi.fn();
+  render(<CautionChips cautions={['knee']} excluded={[]} onChange={onChange} />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Не делать совсем' }));
+  expect(onChange).toHaveBeenCalledWith({ cautions: ['knee'], excluded: ['knee'] });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Колено' }));
+  expect(onChange).toHaveBeenLastCalledWith({ cautions: [], excluded: [] });
 });
