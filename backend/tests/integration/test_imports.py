@@ -230,6 +230,9 @@ async def test_names_from_other_apps_match_exactly(client: AsyncClient, me: dict
         "Lever Total Abdominal Crunch": "machine-crunch",
         "Cable Triceps Pushdown": "bar-pushdown",
         "Weighted Tricep Dips": "dips-triceps",
+        "Lever Narrow Grip Seated Row": "hammer-row",
+        "Straight Back Seated Row": "cable-row",
+        "Pulldown": "lat-pulldown",
     }
     lines = "".join(f"2024-11-05,{name},Other,20.0,kgs,10,,,,\n" for name in slugs)
     preview = await upload(client, me, lines)
