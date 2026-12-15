@@ -13,6 +13,7 @@ const SUMMARY = {
   primary_muscles: ['chest'],
   equipment: 'dumbbell',
   is_custom: false,
+  record_type: 'weighted',
   is_compound: false,
   is_done: false,
   image: null,

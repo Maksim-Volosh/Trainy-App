@@ -313,7 +313,9 @@ export function ExerciseCard({
       </section>
       {!preview && (
         <>
-          <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history} />
+          {exercise.record_type === 'weighted' && (
+            <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history} />
+          )}
           {exercise.history.length > 0 && <Progress exercise={exercise} />}
           {exercise.history.length > 0 && (
             <Recent history={exercise.history} kind={exercise.record_type} />
