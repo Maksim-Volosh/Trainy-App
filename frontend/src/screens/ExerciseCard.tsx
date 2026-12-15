@@ -55,6 +55,8 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
   );
   const [note, setNote] = useState(settings.note ?? '');
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
+  // Without weight there is no step and no kind of weight to choose.
+  const weighted = exercise.record_type === 'weighted';
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -87,15 +89,17 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
         />
       </label>
       <div className="row">
-        <label>
-          {t('card.step')}
-          <input
-            inputMode="decimal"
-            value={step}
-            placeholder={defaults.step.toString()}
-            onChange={(event) => setStep(event.target.value)}
-          />
-        </label>
+        {weighted && (
+          <label>
+            {t('card.step')}
+            <input
+              inputMode="decimal"
+              value={step}
+              placeholder={defaults.step.toString()}
+              onChange={(event) => setStep(event.target.value)}
+            />
+          </label>
+        )}
         <label>
           {t('card.rest')}
           <input
@@ -111,19 +115,21 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
           ? t('card.restDefault', { count: `${defaults.rest_seconds}` })
           : t('card.restOwn', { count: `${settings.rest_seconds}` })}
       </p>
-      <label>
-        {t('form.weightType')}
-        <select
-          value={weightType}
-          onChange={(event) => setWeightType(event.target.value as WeightType)}
-        >
-          {options<WeightType>('weightType').map((value) => (
-            <option key={value} value={value}>
-              {t(`weightType.${value}`)}
-            </option>
-          ))}
-        </select>
-      </label>
+      {weighted && (
+        <label>
+          {t('form.weightType')}
+          <select
+            value={weightType}
+            onChange={(event) => setWeightType(event.target.value as WeightType)}
+          >
+            {options<WeightType>('weightType').map((value) => (
+              <option key={value} value={value}>
+                {t(`weightType.${value}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       {status === 'failed' && <p className="error">{t('notSaved')}</p>}
       <button type="submit" disabled={status === 'saving'}>
         {status === 'saved' ? t('saved') : t('save')}
@@ -276,7 +282,7 @@ export function ExerciseCard({
           .filter(Boolean)
           .join(' · ')}
       </p>
-      {!preview && exercise.history.length > 0 && (
+      {!preview && exercise.record_type === 'weighted' && exercise.history.length > 0 && (
         <Standing exercise={exercise} onChanged={reload} />
       )}
       {!preview && exercise.history.length > 0 && onHistory && (
@@ -316,7 +322,9 @@ export function ExerciseCard({
           {exercise.record_type === 'weighted' && (
             <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history} />
           )}
-          {exercise.history.length > 0 && <Progress exercise={exercise} />}
+          {exercise.record_type === 'weighted' && exercise.history.length > 0 && (
+            <Progress exercise={exercise} />
+          )}
           {exercise.history.length > 0 && (
             <Recent history={exercise.history} kind={exercise.record_type} />
           )}
