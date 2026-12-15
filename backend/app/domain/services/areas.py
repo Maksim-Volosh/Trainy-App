@@ -22,6 +22,12 @@ def in_zone(area: Area, slug: str | None, movement: str, equipment: str) -> bool
             return movement in ("vertical_press", "raise") or slug in _DIPS
         case Area.ELBOW:
             return movement in ("elbow_flexion", "elbow_extension")
+        case Area.WRIST:
+            return (
+                movement in ("horizontal_press", "vertical_press")
+                or (movement in ("elbow_flexion", "elbow_extension") and equipment == "barbell")
+                or slug in _DIPS | {"push-ups", "front-squat"}
+            )
         case Area.KNEE:
             return movement == "squat" or slug == "leg-extension"
         case Area.BACK:
@@ -64,26 +70,47 @@ def break_reason_for(
     return reason if any(covers(area, exercise) for area in areas) else BreakReason.REST
 
 
-def caution_note(slug: str | None, movement: str, equipment: str) -> str | None:
-    """The key of the note about the shoulder under an exercise."""
-    if slug == "upright-row":
-        return "upright_row"
-    if movement == MovementType.RAISE:
-        return "raise"
-    if movement == MovementType.VERTICAL_PRESS or slug in _DIPS:
-        return "overhead"
-    if movement == MovementType.HORIZONTAL_PRESS:
-        return "bench" if equipment in ("barbell", "smith") else "overhead"
+def caution_note(area: Area, slug: str | None, movement: str, equipment: str) -> str | None:
+    """The key of the note about a watched area under an exercise."""
+    if area == Area.SHOULDER:
+        # The shoulder is also about the bench press, which the zone does not hold.
+        if slug == "upright-row":
+            return "upright_row"
+        if movement == MovementType.RAISE:
+            return "raise"
+        if movement == MovementType.VERTICAL_PRESS or slug in _DIPS:
+            return "overhead"
+        if movement == MovementType.HORIZONTAL_PRESS:
+            return "bench" if equipment in ("barbell", "smith") else "overhead"
+        return None
+    if not in_zone(area, slug, movement, equipment) or area == Area.OTHER:
+        return None
+    match area:
+        case Area.ELBOW:
+            return "elbow_curl" if movement == MovementType.ELBOW_FLEXION else "elbow_extension"
+        case Area.WRIST:
+            elbow = movement in (MovementType.ELBOW_FLEXION, MovementType.ELBOW_EXTENSION)
+            return "wrist_curl" if elbow else "wrist_press"
+        case Area.KNEE:
+            return "knee_squat" if movement == MovementType.SQUAT else "knee_extension"
+        case Area.BACK:
+            if movement == MovementType.HIP_HINGE:
+                return "back_hinge"
+            return "back_squat" if movement == MovementType.SQUAT else "back_row"
     return None
 
 
 def note_for(
     exercise: ExerciseEntity, cautions: Iterable[Area], limits: Iterable[LimitEntity]
 ) -> str | None:
+    """The note of the first watched area (in the order of `Area`) the exercise belongs to."""
     watched = set(cautions) | {limit.area for limit in limits}
-    if Area.SHOULDER not in watched:
-        return None
-    return caution_note(exercise.slug, exercise.movement_type, exercise.equipment)
+    for area in Area:
+        if area in watched and (
+            note := caution_note(area, exercise.slug, exercise.movement_type, exercise.equipment)
+        ):
+            return note
+    return None
 
 
 def order_replacements(

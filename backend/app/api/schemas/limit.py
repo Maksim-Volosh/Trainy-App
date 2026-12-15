@@ -7,7 +7,21 @@ from app.domain.entities.limit import LimitEntity
 from app.domain.entities.preferences import Area
 
 # The keys of the notes about the shoulder; the texts live in the frontend.
-CautionNote = Literal["raise", "bench", "overhead", "upright_row"]
+CautionNote = Literal[
+    "raise",
+    "bench",
+    "overhead",
+    "upright_row",
+    "elbow_curl",
+    "elbow_extension",
+    "wrist_press",
+    "wrist_curl",
+    "knee_squat",
+    "knee_extension",
+    "back_hinge",
+    "back_row",
+    "back_squat",
+]
 
 
 class PainData(BaseModel):

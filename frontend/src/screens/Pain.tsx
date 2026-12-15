@@ -11,9 +11,9 @@ import { Chips, Sheet } from '../components';
 import { today } from '../format';
 import { t } from '../i18n';
 
-const AREAS: Area[] = ['shoulder', 'elbow', 'knee', 'back', 'other'];
+const AREAS: Area[] = ['shoulder', 'elbow', 'wrist', 'knee', 'back', 'other'];
 /** What can be watched all the time. */
-export const CAUTIONS: Area[] = ['shoulder', 'knee', 'back'];
+export const CAUTIONS: Area[] = ['shoulder', 'elbow', 'wrist', 'knee', 'back'];
 
 export const areaName = (area: Area) => t(`area.${area}`);
 

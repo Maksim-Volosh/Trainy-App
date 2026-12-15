@@ -87,6 +87,14 @@ test('a watched exercise has a note', async () => {
   screen.getByText('Плечо: хват не шире обычного, лопатки сведены');
 });
 
+test('a knee note has no promise of safety', async () => {
+  workout.exercises[0].caution_note = 'knee_squat';
+  await renderWorkout();
+
+  screen.getByText(/^Колено: опускайся до удобной глубины/);
+  expect(screen.queryByText(/безопасн/i)).toBeNull();
+});
+
 test('the question about a sore place takes both answers', async () => {
   const onDone = vi.fn();
   render(

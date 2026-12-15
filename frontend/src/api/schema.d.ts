@@ -904,7 +904,7 @@ export interface components {
      * @description A part of the body the user wants to take care of.
      * @enum {string}
      */
-    Area: 'shoulder' | 'elbow' | 'knee' | 'back' | 'other';
+    Area: 'shoulder' | 'elbow' | 'wrist' | 'knee' | 'back' | 'other';
     /** BestData */
     BestData: {
       /** Weight */
@@ -2301,7 +2301,23 @@ export interface components {
       stall_since: string | null;
       pain: components['schemas']['PainData'] | null;
       /** Caution Note */
-      caution_note: ('raise' | 'bench' | 'overhead' | 'upright_row') | null;
+      caution_note:
+        | (
+            | 'raise'
+            | 'bench'
+            | 'overhead'
+            | 'upright_row'
+            | 'elbow_curl'
+            | 'elbow_extension'
+            | 'wrist_press'
+            | 'wrist_curl'
+            | 'knee_squat'
+            | 'knee_extension'
+            | 'back_hinge'
+            | 'back_row'
+            | 'back_squat'
+          )
+        | null;
     };
     /** TodayResponse */
     TodayResponse: {
@@ -2455,7 +2471,23 @@ export interface components {
       /** Pain Today */
       pain_today: boolean;
       /** Caution Note */
-      caution_note: ('raise' | 'bench' | 'overhead' | 'upright_row') | null;
+      caution_note:
+        | (
+            | 'raise'
+            | 'bench'
+            | 'overhead'
+            | 'upright_row'
+            | 'elbow_curl'
+            | 'elbow_extension'
+            | 'wrist_press'
+            | 'wrist_curl'
+            | 'knee_squat'
+            | 'knee_extension'
+            | 'back_hinge'
+            | 'back_row'
+            | 'back_squat'
+          )
+        | null;
       /** Lighter Weight */
       lighter_weight: number | null;
       /** Tired Weight */

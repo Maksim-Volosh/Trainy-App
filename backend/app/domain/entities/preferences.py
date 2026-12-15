@@ -28,6 +28,7 @@ class Area(StrEnum):
 
     SHOULDER = "shoulder"
     ELBOW = "elbow"
+    WRIST = "wrist"
     KNEE = "knee"
     BACK = "back"
     OTHER = "other"

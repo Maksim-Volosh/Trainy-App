@@ -677,6 +677,10 @@ export function ExerciseBlock(props: Props) {
     if (active && counted && sets.queue !== null) sets.arrange([...ids, crypto.randomUUID()]);
   };
 
+  const cautionArea = (note: string): Area => {
+    const prefix = note.split('_')[0];
+    return (['elbow', 'wrist', 'knee', 'back'] as Area[]).find((a) => a === prefix) ?? 'shoulder';
+  };
   // "No longer bothers": the limit ends, and the place leaves the list of watched ones.
   const forget = async (area: Area, limitId?: number) => {
     try {
@@ -743,7 +747,11 @@ export function ExerciseBlock(props: Props) {
       {active && !item.pain && item.caution_note && (
         <p className="exercise-note">
           {t(`caution.${item.caution_note}`)}
-          <button type="button" className="link quiet" onClick={() => void forget('shoulder')}>
+          <button
+            type="button"
+            className="link quiet"
+            onClick={() => void forget(cautionArea(item.caution_note!))}
+          >
             {t('pain.gone')}
           </button>
         </p>

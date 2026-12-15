@@ -27,13 +27,28 @@ def test_zones_follow_the_table() -> None:
     assert zone(Area.OTHER, "abs")
 
 
-def test_caution_notes_are_only_about_the_shoulder() -> None:
-    assert caution_note("db-lateral-raise", "raise", "dumbbell") == "raise"
-    assert caution_note("upright-row", "raise", "barbell") == "upright_row"
-    assert caution_note("bench-press", "horizontal_press", "barbell") == "bench"
-    assert caution_note("ohp", "vertical_press", "barbell") == "overhead"
-    assert caution_note("dips-chest", "horizontal_press", "bodyweight") == "overhead"
-    assert caution_note("squat", "squat", "barbell") is None
+def test_caution_notes_follow_the_watched_area() -> None:
+    shoulder = Area.SHOULDER
+    assert caution_note(shoulder, "db-lateral-raise", "raise", "dumbbell") == "raise"
+    assert caution_note(shoulder, "upright-row", "raise", "barbell") == "upright_row"
+    assert caution_note(shoulder, "bench-press", "horizontal_press", "barbell") == "bench"
+    assert caution_note(shoulder, "ohp", "vertical_press", "barbell") == "overhead"
+    assert caution_note(shoulder, "dips-chest", "horizontal_press", "bodyweight") == "overhead"
+    assert caution_note(shoulder, "squat", "squat", "barbell") is None
+    assert caution_note(Area.KNEE, "squat", "squat", "barbell") == "knee_squat"
+    assert caution_note(Area.KNEE, "leg-extension", "leg_isolation", "machine") == "knee_extension"
+    assert caution_note(Area.KNEE, "bench-press", "horizontal_press", "barbell") is None
+    assert caution_note(Area.ELBOW, "barbell-curl", "elbow_flexion", "barbell") == "elbow_curl"
+    assert (
+        caution_note(Area.ELBOW, "rope-pushdown", "elbow_extension", "cable") == "elbow_extension"
+    )
+    assert caution_note(Area.WRIST, "barbell-curl", "elbow_flexion", "barbell") == "wrist_curl"
+    assert caution_note(Area.WRIST, "bench-press", "horizontal_press", "barbell") == "wrist_press"
+    assert caution_note(Area.WRIST, "db-curl", "elbow_flexion", "dumbbell") is None
+    assert caution_note(Area.BACK, "deadlift", "hip_hinge", "barbell") == "back_hinge"
+    assert caution_note(Area.BACK, "barbell-row", "horizontal_pull", "barbell") == "back_row"
+    assert caution_note(Area.BACK, "squat", "squat", "barbell") == "back_squat"
+    assert caution_note(Area.OTHER, "squat", "squat", "barbell") is None
 
 
 def test_a_lighter_weight_is_a_fifth_less_rounded_up_to_the_step() -> None:
