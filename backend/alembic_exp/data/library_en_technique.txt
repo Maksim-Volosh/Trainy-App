@@ -3676,3 +3676,155 @@
 Жим гантелей над головой стоя|T|Before each rep, firmly brace your abs and glutes to hold the spine in a neutral position.
 Жим гантелей над головой стоя|T|Keep the elbows about 30 degrees forward of the torso line, in the anatomically safe scapular plane.
 Жим гантелей над головой стоя|T|Lowering the weight should be controlled and take twice as long as the lift.
+Подъемы гантелей в стороны сидя|S|Sit on a bench with your feet firmly on the floor and your back straight.
+Подъемы гантелей в стороны сидя|S|Hold a dumbbell in each hand at your sides, palms facing in.
+Подъемы гантелей в стороны сидя|S|Inhale and brace your abs. As you exhale, raise the dumbbells out to the sides, keeping your arms straight with a slight bend in the elbows.
+Подъемы гантелей в стороны сидя|S|Lift the weight to shoulder level, focusing on the work of your shoulder muscles.
+Подъемы гантелей в стороны сидя|S|Keep the movement controlled and avoid jerking or swinging.
+Подъемы гантелей в стороны сидя|S|Slowly lower the dumbbells back to the starting position at your sides.
+Подъемы гантелей в стороны сидя|M|Swinging the torso to throw the weight up takes load off the delts and overloads the lower back.
+Подъемы гантелей в стороны сидя|M|Raising the dumbbells well above shoulder level shifts tension to the traps and raises the risk of joint impingement.
+Подъемы гантелей в стороны сидя|M|Fully locking the elbows puts excess pressure on the elbow joints and ligaments.
+Подъемы гантелей в стороны сидя|M|Leading the movement with the hands instead of the elbows reduces middle delt involvement and overloads the forearms.
+Подъемы гантелей в стороны сидя|T|Lead the movement with the elbows and keep them slightly bent at a constant angle throughout the rep.
+Подъемы гантелей в стороны сидя|T|A one-second pause at the top of the path helps emphasize the muscle contraction.
+Подъемы гантелей в стороны сидя|T|Lower the dumbbells slowly and under control, keeping constant muscle tension.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|S|Stand with your feet shoulder-width apart, holding a dumbbell in each hand at your sides.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|S|Keep your arms slightly bent at the elbows, with the dumbbells in front of your body.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|S|Inhale and brace your abs. As you exhale, raise your arms out to the sides, keeping a slight bend in the elbows.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|S|Raise your arms until they are parallel to the floor, activating the shoulder muscles.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|S|Keep your back straight and avoid swinging the dumbbells or using momentum.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|S|Pause briefly at the top with your arms parallel to the floor.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|S|Slowly lower the dumbbells back to the starting position under control.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|M|Swinging the torso and using momentum reduce the load on the target muscles and overload the lower back.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|M|Shrugging the shoulders toward the ears shifts the focus from the middle delts to the traps.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|M|Changing the elbow bend during the movement turns the raise into something like a press and reduces shoulder isolation.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|M|Raising the dumbbells above shoulder level creates unwanted pressure in the shoulder joint.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|T|Lead the movement with the elbows rather than the hands.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|T|A slight forward lean of the torso helps align the middle delt fibers better with the plane of the lift.
+Подъемы гантелей в стороны стоя с небольшим сгибом рук|T|Lower the weights under control, keeping constant muscle tension during the negative phase.
+Швунг с гантелями|S|Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder level.
+Швунг с гантелями|S|Hold the dumbbells with your palms facing each other or forward and your elbows bent.
+Швунг с гантелями|S|Keep your back straight and your abs tight.
+Швунг с гантелями|S|Start with a small bend of the knees, then explosively straighten your legs to create a drive.
+Швунг с гантелями|S|As your legs straighten, use that drive to press the dumbbells overhead until your arms are fully extended.
+Швунг с гантелями|S|Make the movement smooth, using leg power to assist the arms.
+Швунг с гантелями|S|Pause briefly at the top with your arms fully extended.
+Швунг с гантелями|S|Slowly lower the dumbbells back to shoulder level under control.
+Швунг с гантелями|M|Dipping too deep instead of a quick shallow dip drags out the acceleration phase and turns the movement into a slow thruster.
+Швунг с гантелями|M|Excessive arching of the lower back at the top overloads the spine and takes the core muscles out of the work.
+Швунг с гантелями|M|Engaging the arms before the knees and hips are fully extended loses the starting impulse from the legs.
+Швунг с гантелями|M|Flaring the elbows straight out to the sides overloads the rotator cuff and reduces the stability of the weights.
+Швунг с гантелями|T|The dip should be quick and shallow, only 10–15 centimeters, to use the elastic energy of the leg muscles effectively.
+Швунг с гантелями|T|When locking the dumbbells overhead, squeeze the glutes firmly and keep the abs tight to stabilize the torso.
+Швунг с гантелями|T|When returning the dumbbells to the shoulders, absorb the impact slightly with a soft bend of the knees.
+Армейский жим сидя в тренажере|S|Sit in the shoulder press machine and adjust the seat so the handles are at shoulder level.
+Армейский жим сидя в тренажере|S|Grip the handles with your palms facing forward.
+Армейский жим сидя в тренажере|S|Plant your feet firmly on the floor and keep your back straight.
+Армейский жим сидя в тренажере|S|Inhale and brace your abs. As you exhale, press the handles up until your arms are fully extended.
+Армейский жим сидя в тренажере|S|Focus on the work of your shoulder and triceps muscles while pressing.
+Армейский жим сидя в тренажере|S|Keep the movement smooth and controlled.
+Армейский жим сидя в тренажере|S|Slowly lower the handles back to the starting position under control.
+Армейский жим сидя в тренажере|M|Arching the lower back too much and lifting the hips off the seat shifts the load from the delts to the upper chest and overloads the lumbar spine.
+Армейский жим сидя в тренажере|M|Dropping the weight abruptly without control in the negative phase raises the risk of shoulder joint injury and reduces the effectiveness of the movement.
+Армейский жим сидя в тренажере|M|Fully locking the elbows at the top puts excess pressure on the elbow joints and removes constant tension from the shoulders.
+Армейский жим сидя в тренажере|T|Adjust the seat height so that at the bottom the handles are at the level of the top of your shoulders or your chin.
+Армейский жим сидя в тренажере|T|Throughout the set, keep your shoulder blades and tailbone pressed firmly against the backrest while keeping your core tight.
+Армейский жим сидя в тренажере|T|In the upper phase, leave the elbows slightly bent to keep continuous load on the deltoids.
+Обратные разведения в кроссовере|S|Stand in the middle of the cable crossover machine.
+Обратные разведения в кроссовере|S|Take the left cable in your right hand and the right cable in your left hand, crossing them in front of you.
+Обратные разведения в кроссовере|S|Lean forward slightly from the hips, keeping your back straight and your abs tight.
+Обратные разведения в кроссовере|S|Inhale and, with a slight bend in the elbows, spread your arms out to the sides and back, focusing on squeezing the shoulder blades together.
+Обратные разведения в кроссовере|S|Spread your arms until they are parallel to the floor.
+Обратные разведения в кроссовере|S|As you exhale, slowly return to the starting position, controlling the movement and keeping constant tension on the cables.
+Обратные разведения в кроссовере|M|Using too much weight provokes jerking of the torso and moves the load from the rear delt to the lower back.
+Обратные разведения в кроссовере|M|Squeezing the shoulder blades together too early in the path overloads the rhomboids and traps instead of isolating the shoulders.
+Обратные разведения в кроссовере|M|Bending the arms at the elbows during the movement turns the fly into a pull to the chest and shifts the emphasis to the lats and biceps.
+Обратные разведения в кроссовере|T|For better control, you can hold the cables directly by the rubber stoppers without using handles.
+Обратные разведения в кроссовере|T|Set the pulley height at shoulder level or slightly higher, directing the path of the fly strictly into the plane of the rear delts.
+Обратные разведения в кроссовере|T|At the point of maximal spread, a one-second pause helps emphasize contraction of the target fibers.
+Подъем рук в стороны с наклоном в кроссовере|S|Stand sideways to the cable machine with the pulley set low.
+Подъем рук в стороны с наклоном в кроссовере|S|Grab the handle with the hand farther from the machine.
+Подъем рук в стороны с наклоном в кроссовере|S|Lean toward the machine, holding on to it with your free hand for support.
+Подъем рук в стороны с наклоном в кроссовере|S|Raise the working arm out to the side to shoulder level.
+Подъем рук в стороны с наклоном в кроссовере|S|Lower it back down under control.
+Подъем рук в стороны с наклоном в кроссовере|M|Swinging the torso or jerking with the hips at the start of the movement takes load off the delt and overloads the lower back.
+Подъем рук в стороны с наклоном в кроссовере|M|Raising the arm well above shoulder level provokes impingement in the shoulder joint and brings the traps into the work.
+Подъем рук в стороны с наклоном в кроссовере|M|Dropping the weight abruptly at the bottom removes the main advantage of the exercise, which is continuous cable tension.
+Подъем рук в стороны с наклоном в кроссовере|T|Fix the supporting hand firmly on the post and keep a stable torso angle throughout the set.
+Подъем рук в стороны с наклоном в кроссовере|T|Lead the movement with the elbow, keeping a light natural bend in it without bending further during the lift.
+Подъем рук в стороны с наклоном в кроссовере|T|Lower the handle under control, spending about two to three seconds on the eccentric phase.
+Подъемы перед собой в блочном тренажере|S|Attach a rope to the low pulley of the cable crossover machine.
+Подъемы перед собой в блочном тренажере|S|Stand facing away from the machine with your feet shoulder-width apart.
+Подъемы перед собой в блочном тренажере|S|Hold the rope with both hands behind you, palms facing each other, and stand upright.
+Подъемы перед собой в блочном тренажере|S|Inhale and brace your abs. As you exhale, raise your arms straight in front of you to shoulder level, keeping your elbows slightly bent.
+Подъемы перед собой в блочном тренажере|S|Focus on using your shoulder muscles to lift the rope, activating the front delts.
+Подъемы перед собой в блочном тренажере|S|Keep the movement controlled and avoid swinging and momentum.
+Подъемы перед собой в блочном тренажере|S|Pause briefly at the top with your arms parallel to the floor.
+Подъемы перед собой в блочном тренажере|S|Slowly lower your arms back to the starting position behind you, controlling the descent.
+Подъемы перед собой в блочном тренажере|M|Swinging the torso and using momentum reduces the load on the deltoids and creates an injury-prone strain on the lower back.
+Подъемы перед собой в блочном тренажере|M|Raising the handle well above parallel to the floor raises the risk of joint impingement and shifts the load to the traps.
+Подъемы перед собой в блочном тренажере|M|Bending the arms too much at the elbows turns the raise into a pull and shortens the effective lever arm for the front delt.
+Подъемы перед собой в блочном тренажере|T|Keep the elbows slightly bent and fixed throughout the whole path of the movement.
+Подъемы перед собой в блочном тренажере|T|Fix the torso with tight abs, avoiding leaning back as you pass the top point.
+Подъемы перед собой в блочном тренажере|T|Perform the lowering phase under control over two to three seconds to keep constant cable tension.
+Подъемы рук в стороны в блочном тренажере|S|Stand in the middle of the cable crossover machine with both pulleys set low.
+Подъемы рук в стороны в блочном тренажере|S|Attach one handle to each pulley and take hold of them, one in each hand.
+Подъемы рук в стороны в блочном тренажере|S|Stand with your feet shoulder-width apart and your body upright.
+Подъемы рук в стороны в блочном тренажере|S|Inhale and brace your abs. As you exhale, raise both arms out to the sides at the same time, keeping them straight, to a level parallel to the floor.
+Подъемы рук в стороны в блочном тренажере|S|Focus on using your shoulder muscles, especially the side deltoids.
+Подъемы рук в стороны в блочном тренажере|S|Control the movement through the whole exercise and make sure your arms rise and lower at the same time.
+Подъемы рук в стороны в блочном тренажере|S|Slowly lower your arms back to the starting position, controlling the weight.
+Подъемы рук в стороны в блочном тренажере|M|Jerking with the torso takes load off the target muscles and overloads the lumbar spine.
+Подъемы рук в стороны в блочном тренажере|M|Raising the arms well above parallel to the floor moves the main effort to the traps instead of the middle delts.
+Подъемы рук в стороны в блочном тренажере|M|Quickly dropping the weight in the negative phase cancels the machine's main advantage, which is continuous muscle tension.
+Подъемы рук в стороны в блочном тренажере|T|Keep the slight bend in the elbow joints unchanged throughout the rep.
+Подъемы рук в стороны в блочном тренажере|T|To reduce load on the joint capsule, raise the arms slightly forward, in the scapular plane.
+Подъемы рук в стороны в блочном тренажере|T|At the top, a fraction-of-a-second pause helps rule out help from momentum.
+Тяга на заднюю дельту стоя в кроссовере с канатом|S|Attach a rope to the cable machine at upper chest height.
+Тяга на заднюю дельту стоя в кроссовере с канатом|S|Take both ends of the rope and step back.
+Тяга на заднюю дельту стоя в кроссовере с канатом|S|Pull the rope toward your face, spreading the ends apart as you pull back.
+Тяга на заднюю дельту стоя в кроссовере с канатом|S|Keep your elbows high and tense your rear delts and upper back.
+Тяга на заднюю дельту стоя в кроссовере с канатом|S|Slowly return to the starting position under control.
+Тяга на заднюю дельту стоя в кроссовере с канатом|M|Dropping the elbows down moves the main load from the rear delt to the lats.
+Тяга на заднюю дельту стоя в кроссовере с канатом|M|Leaning the torso back and using momentum reduce mechanical tension in the target muscles and overload the lower back.
+Тяга на заднюю дельту стоя в кроссовере с канатом|M|Bending the arms too much at the elbows shifts the focus to the biceps instead of the shoulder girdle.
+Тяга на заднюю дельту стоя в кроссовере с канатом|T|Keep the elbows high, roughly in line with the shoulders, along the whole path.
+Тяга на заднюю дельту стоя в кроссовере с канатом|T|Initiate the pulling movement by spreading the elbows back and out to the sides, not by bending the forearms.
+Тяга на заднюю дельту стоя в кроссовере с канатом|T|At the point of maximal contraction, hold a one-second pause for better work on the rear delt.
+Y-подъемы с канатом стоя в кроссовере|S|Stand facing the cable machine with a rope attachment on the low pulley.
+Y-подъемы с канатом стоя в кроссовере|S|Hold the ends of the rope in your hands.
+Y-подъемы с канатом стоя в кроссовере|S|With relatively straight arms and a slight bend in the elbows, raise the rope up and out to the sides, forming a Y shape with your body.
+Y-подъемы с канатом стоя в кроссовере|S|Squeeze your shoulders and upper back at the top.
+Y-подъемы с канатом стоя в кроссовере|S|Lower back down under control.
+Y-подъемы с канатом стоя в кроссовере|M|Overextending the lower back as you raise the arms takes load off the shoulder girdle and creates injury-prone pressure on the spine.
+Y-подъемы с канатом стоя в кроссовере|M|Bending the elbows too much turns the raise into a pulling movement and shifts the emphasis to the forearm flexors.
+Y-подъемы с канатом стоя в кроссовере|M|Raising the arms straight in front of you instead of spreading them at 30–45 degrees rules out target work for the lower traps.
+Y-подъемы с канатом стоя в кроссовере|M|Dropping the rope abruptly without control in the eccentric phase reduces the effectiveness of the exercise.
+Y-подъемы с канатом стоя в кроссовере|T|At the top, hold for one second for peak contraction of the delts and upper back muscles.
+Y-подъемы с канатом стоя в кроссовере|T|Keep the core and glutes in constant tension, keeping the ribs down.
+Y-подъемы с канатом стоя в кроссовере|T|Choose a minimal working weight, prioritizing a clean path and muscle control.
+Жим из-за головы в машине Смита|S|Go to the Smith machine and set the bar at a height just above shoulder level when seated.
+Жим из-за головы в машине Смита|S|Sit on the bench under the bar, keeping your back straight.
+Жим из-за головы в машине Смита|S|Grasp the bar with a wide grip, palms facing forward.
+Жим из-за головы в машине Смита|S|Unrack the bar and lower it to the base of your neck, keeping your elbows out to the sides.
+Жим из-за головы в машине Смита|S|Inhale and brace your abs. As you exhale, press the bar up until your arms are fully extended.
+Жим из-за головы в машине Смита|S|Keep your back straight and avoid arching it during the press.
+Жим из-за головы в машине Смита|S|Slowly lower the bar back down under control.
+Жим из-за головы в машине Смита|M|Lowering the bar too low toward the base of the neck with insufficient joint mobility overloads the rotator cuff.
+Жим из-за головы в машине Смита|M|Pushing the head forward to avoid touching the bar creates dangerous compression on the cervical spine.
+Жим из-за головы в машине Смита|M|Excessive arching of the lower back and lifting the hips off the bench take load off the delts and raise the risk of back injury.
+Жим из-за головы в машине Смита|T|Set the safety stops on the machine so the bar does not go below earlobe level.
+Жим из-за головы в машине Смита|T|Pressing the shoulder blades and lower back firmly into the bench back gives rigid torso fixation through the whole set.
+Жим из-за головы в машине Смита|T|If you feel pain or discomfort in the shoulder joints, stop the set immediately and consult a specialist.
+Тяга к подбородку в машине Смита|S|Stand upright holding the bar at hip level in the Smith machine.
+Тяга к подбородку в машине Смита|S|Grip the bar with an overhand grip at shoulder width or narrower.
+Тяга к подбородку в машине Смита|S|Pull the bar straight up along your body toward your chin, leading with your elbows.
+Тяга к подбородку в машине Смита|S|Keep the bar close to your body.
+Тяга к подбородку в машине Смита|S|Lower back down under control.
+Тяга к подбородку в машине Смита|M|Too narrow a grip overloads the wrist joints and provokes impingement of the shoulder joint structures.
+Тяга к подбородку в машине Смита|M|Lifting the bar above mid-chest level creates a dangerous internal rotation of the shoulder and overloads the rotator cuff.
+Тяга к подбородку в машине Смита|M|Using torso momentum and leg jerks takes load off the delts and raises the risk of lower back injury.
+Тяга к подбородку в машине Смита|T|Start the movement by spreading and raising the elbows out to the sides, without squeezing the bar too hard.
+Тяга к подбородку в машине Смита|T|Use a grip slightly wider than your shoulders to reduce joint stress.
+Тяга к подбородку в машине Смита|T|At the top of the range, hold a one-second pause to lock in the middle delt contraction.
