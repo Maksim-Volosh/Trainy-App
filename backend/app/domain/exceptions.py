@@ -101,3 +101,10 @@ class BodyWeightNotFoundError(Exception):
 
     def __init__(self) -> None:
         super().__init__(self.message)
+
+
+class ConsentNotCompleteError(Exception):
+    message = "Every item must be agreed to, for the current version of the documents."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)

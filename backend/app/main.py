@@ -25,6 +25,7 @@ from app.core.container import Container
 from app.domain.exceptions import (
     AccessDeniedError,
     BodyWeightNotFoundError,
+    ConsentNotCompleteError,
     DuplicateExerciseNameError,
     EmptyFeedbackError,
     ExerciseInUseError,
@@ -44,6 +45,7 @@ _ERROR_STATUSES: dict[type[Exception], int] = {
     InvalidInitDataError: 401,
     AccessDeniedError: 403,
     EmptyFeedbackError: 422,
+    ConsentNotCompleteError: 422,
     BodyWeightNotFoundError: 404,
     FeedbackTooLongError: 422,
     ExerciseNotFoundError: 404,

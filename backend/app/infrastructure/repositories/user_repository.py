@@ -10,7 +10,13 @@ from app.infrastructure.models import UserModel
 
 
 def map_model_to_entity(model: UserModel) -> UserEntity:
-    return UserEntity(id=model.id, telegram_id=model.telegram_id, first_name=model.first_name)
+    version = (model.consent or {}).get("version")
+    return UserEntity(
+        id=model.id,
+        telegram_id=model.telegram_id,
+        first_name=model.first_name,
+        consent_version=version if isinstance(version, str) else None,
+    )
 
 
 class UserRepository(IUserRepository):
@@ -47,6 +53,23 @@ class UserRepository(IUserRepository):
             .returning(UserModel.id)
         )
         return await self._session.scalar(query) is not None
+
+    async def save_consent(
+        self, user_id: int, version: str, accepted_at: datetime, items: list[str]
+    ) -> None:
+        model = await self._session.get(UserModel, user_id)
+        if model is None:
+            return
+        old = model.consent or {}
+        history = list(old.get("history", []))
+        if old.get("version"):
+            history.append({"version": old["version"], "accepted_at": old.get("accepted_at")})
+        model.consent = {
+            "version": version,
+            "accepted_at": accepted_at.isoformat(),
+            "items": items,
+            "history": history,
+        }
 
     async def delete(self, user_id: int) -> None:
         await self._session.execute(delete(UserModel).where(UserModel.id == user_id))

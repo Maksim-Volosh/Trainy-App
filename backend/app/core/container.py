@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from app.application.services.init_data import InitDataVerifier
 from app.application.services.workout_planner import WorkoutPlanner
 from app.application.services.workout_view import RestRules, WorkoutViewBuilder
+from app.application.use_cases.accept_consent import AcceptConsent
 from app.application.use_cases.analyze_program import AnalyzeProgram
 from app.application.use_cases.apply_import import ApplyImport
 from app.application.use_cases.authenticate_user import AuthenticateUser
@@ -464,6 +465,9 @@ class RequestContainer:
         return GetAdminOverview(
             FeedbackRepository(self._session), self._settings.admin_telegram_ids, 50
         )
+
+    def accept_consent(self) -> AcceptConsent:
+        return AcceptConsent(UserRepository(self._session), UnitOfWork(self._session))
 
     def delete_account(self) -> DeleteAccount:
         return DeleteAccount(

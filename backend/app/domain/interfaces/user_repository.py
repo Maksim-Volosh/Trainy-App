@@ -20,5 +20,11 @@ class IUserRepository(ABC):
         """Remember `now` unless it was remembered less than `interval` ago; say if it changed."""
 
     @abstractmethod
+    async def save_consent(
+        self, user_id: int, version: str, accepted_at: datetime, items: list[str]
+    ) -> None:
+        """Remember what the user agreed to; the earlier agreement goes to the history."""
+
+    @abstractmethod
     async def delete(self, user_id: int) -> None:
         """Remove the user and everything of theirs."""

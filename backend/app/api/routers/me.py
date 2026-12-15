@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, status
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.feedback import FeedbackData
-from app.api.schemas.user import ErrorResponse, UserResponse, map_user_to_response
+from app.api.schemas.user import ConsentData, ErrorResponse, UserResponse, map_user_to_response
 from app.core.container import RequestContainer
 from app.domain.entities.user import UserEntity
 
@@ -20,6 +20,23 @@ async def get_me(
 ) -> UserResponse:
     is_admin = container.get_admin_overview().is_admin(user.telegram_id)
     return map_user_to_response(user, is_admin)
+
+
+@router.post(
+    "/me/consent",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses={422: {"model": ErrorResponse}},
+)
+async def accept_consent(
+    data: ConsentData,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> None:
+    await container.accept_consent().execute(
+        user.id,
+        data.version,
+        {"terms": data.terms, "privacy": data.privacy, "health": data.health, "age": data.age},
+    )
 
 
 @router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)

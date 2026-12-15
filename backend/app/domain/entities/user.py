@@ -12,3 +12,5 @@ class UserEntity:
     id: int
     telegram_id: int
     first_name: str
+    # The version of the documents the user agreed to; None if they have not yet.
+    consent_version: str | None = None

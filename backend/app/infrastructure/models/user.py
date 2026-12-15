@@ -21,3 +21,5 @@ class UserModel(Base):
     # Added by alembic_exp: whatever the first version of the app does not know.
     coach: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # What the user agreed to: {"version", "accepted_at", "items", "history": [...]}.
+    consent: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
