@@ -1,6 +1,9 @@
+from pathlib import Path
+
 from aiogram import Bot, F, Router
+from aiogram.enums import ParseMode
 from aiogram.filters import CommandStart
-from aiogram.types import Message
+from aiogram.types import FSInputFile, Message
 
 from app.core.container import Container
 from app.domain.entities.imports import NewImportEntity
@@ -8,7 +11,16 @@ from app.domain.entities.user import NewUserEntity
 from app.domain.exceptions import InvalidImportFileError
 from app.infrastructure.bot.webapp import WebAppAddress
 
-GREETING = "Trainy записывает тренировки и подсказывает, что делать дальше."
+GREETING = (
+    "<b>Trainy — журнал тренировок, который думает вместе с тобой.</b>\n\n"
+    "⚡ Подход записывается за пару касаний\n"
+    "🎯 На следующую тренировку получишь вес и повторения по своей истории\n"
+    "🧠 К каждому совету есть объяснение, почему именно так. "
+    "Цифры считает алгоритм, а не ИИ\n"
+    "🏆 Рекорды и нагрузка по мышцам всегда перед глазами\n\n"
+    "Решаешь всегда ты. Начнём?"
+)
+WELCOME_PICTURE = Path(__file__).parent / "assets" / "welcome.png"
 COMING_SOON = "Trainy скоро откроется."
 NOT_CONFIGURED = "Адрес приложения ещё не настроен."
 FILE_RECEIVED = (
@@ -31,7 +43,15 @@ def build_router(
             await message.answer(COMING_SOON)
             return
         keyboard = address.keyboard()
-        await message.answer(GREETING if keyboard else NOT_CONFIGURED, reply_markup=keyboard)
+        if keyboard is None:
+            await message.answer(NOT_CONFIGURED)
+            return
+        await message.answer_photo(
+            FSInputFile(WELCOME_PICTURE),
+            caption=GREETING,
+            parse_mode=ParseMode.HTML,
+            reply_markup=keyboard,
+        )
 
     @router.message(F.document)
     async def receive_file(message: Message, bot: Bot) -> None:
