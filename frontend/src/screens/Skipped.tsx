@@ -46,7 +46,12 @@ export function WhySkipped(props: { id: number; workout: Workout; onAnswered: ()
   const gone = workout.removed.find((item) => item.reason === null);
   const untouched = workout.exercises.find((item) => item.sets.length === 0 && !item.hardship);
   const short = workout.exercises.find(
-    (item) => item.hardship === null && item.plan !== null && working(item) < item.plan.sets,
+    (item) =>
+      // Without weight there is no plan of sets to fall short of.
+      item.record_type === 'weighted' &&
+      item.hardship === null &&
+      item.plan !== null &&
+      working(item) < item.plan.sets,
   );
 
   let name: string;

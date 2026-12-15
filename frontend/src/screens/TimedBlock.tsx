@@ -63,7 +63,7 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
   const byTime = mode === 'seconds';
   // A program made before time goals had reps here: under a minute is no goal for cardio.
   const planned = item.plan?.reps_low;
-  const goal = cardio && planned !== undefined && planned < 60 ? undefined : planned;
+  const goal = !planned || (cardio && planned < 60) ? undefined : planned;
   const reps = item.record_type === 'reps' || item.record_type === 'flex';
   const lastFits = last !== undefined && (!last.timed === !byTime || item.record_type !== 'flex');
   const start = lastFits
