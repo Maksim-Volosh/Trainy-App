@@ -961,3 +961,105 @@
 Брусья в гравитроне|T|Gradually reduce the assistance.
 Брусья в гравитроне|T|Keep the torso vertical to emphasize the triceps.
 Брусья в гравитроне|T|Control the lowering.
+Обратные отжимания от скамьи|M|Lowering the hips too deep overloads the front capsule of the shoulder joint and creates a risk of ligament injury.
+Обратные отжимания от скамьи|M|Flaring the elbows out to the sides reduces triceps isolation and creates an unwanted rotational stress at the shoulders.
+Обратные отжимания от скамьи|M|Moving the torso far forward from the edge of the bench breaks the biomechanics of the movement and overloads the shoulder girdle.
+Обратные отжимания от скамьи|M|Shrugging the shoulders to the ears blocks the lats and creates excess tension in the neck and trap area.
+Обратные отжимания от скамьи|T|Move the torso and hips strictly vertically, staying close to the edge of the support through the whole range.
+Обратные отжимания от скамьи|T|To make it easier, bend the knees; to make it harder, straighten the legs fully or put your feet on a second bench.
+Обратные отжимания от скамьи|T|At the top, fully straighten the arms with the triceps, avoiding a sharp snap in the elbow joints.
+Приседания со штангой на спине|M|Letting the knees cave inward on the way up overloads the knee joints and ligaments.
+Приседания со штангой на спине|M|Rounding the lower back at the bottom creates a dangerous compressive load on the spine.
+Приседания со штангой на спине|M|Lifting the heels off the floor shifts the balance forward and costs you a stable base.
+Приседания со штангой на спине|M|Not squatting deep enough significantly reduces glute involvement.
+Приседания со штангой на спине|T|Before each rep take a deep belly breath and brace the core muscles to lock the back rigidly.
+Приседания со штангой на спине|T|Throughout the movement the knees should track strictly in the same direction as the feet.
+Приседания со штангой на спине|T|Press the bar firmly into the traps and squeeze the shoulder blades together to build a solid base.
+Фронтальные приседания со штангой|M|Dropping the elbows during the squat rounds the upper back and makes the bar roll off the shoulders.
+Фронтальные приседания со штангой|M|Lifting the heels off the floor overloads the knee joints and upsets the balance of the whole body.
+Фронтальные приседания со штангой|M|Leaning the torso too far forward moves the load from the quads to the lower back.
+Фронтальные приседания со штангой|M|Not squatting deep enough because of poor ankle mobility reduces how well the thigh muscles are worked.
+Фронтальные приседания со штангой|T|Actively driving the elbows up through the whole rep helps keep the torso strictly upright.
+Фронтальные приседания со штангой|T|Before working sets thoroughly warm up the wrists, shoulders and ankles to build a secure front rack.
+Фронтальные приседания со штангой|T|Pressing through the whole foot with an emphasis on the heel gives a stable and powerful drive out of the bottom.
+Приседания в машине Смита|M|Placing the feet directly under the bar overloads the knees and prevents a natural hip hinge backward.
+Приседания в машине Смита|M|Rounding the lower back at the bottom of the movement increases the compressive load on the spine.
+Приседания в машине Смита|M|A partial range without the thighs reaching parallel reduces mechanical tension in the quads and glutes.
+Приседания в машине Смита|M|Lifting the heels off the floor shifts the balance to the toes and provokes a dangerous shear in the knee joints.
+Приседания в машине Смита|T|Before the set, adjust the machine's safety stops just below the planned squat depth.
+Приседания в машине Смита|T|Placing the feet 15–20 centimeters forward of the bar line shifts the emphasis to the glutes and takes stress off the knees.
+Приседания в машине Смита|T|Throughout the movement press the feet firmly into the floor and keep the core muscles tight.
+Гакк-приседания|M|Lifting the lower back or hips off the back pad at the bottom of the movement overloads the lumbar spine.
+Гакк-приседания|M|Lifting the heels off the platform while bending the legs shifts excess load to the knee joints and patellar ligaments.
+Гакк-приседания|M|Fully locking out the knee joints at the top removes constant tension from the muscles and damages cartilage.
+Гакк-приседания|T|Choose the foot position on the platform so that your hips stay in firm contact with the back pad through the whole range.
+Гакк-приседания|T|Lower the carriage under control over two to three seconds, avoiding a sharp bounce at the bottom.
+Гакк-приседания|T|Push the platform with the whole foot, with an emphasis on the heels and midfoot.
+Жим ногами под углом 45 градусов|M|Lifting the lower back and hips off the backrest at the bottom overloads the lumbar intervertebral discs.
+Жим ногами под углом 45 градусов|M|Rigidly locking out and hyperextending the knees at the top removes tension from the muscles and moves a dangerous load to the knee joints.
+Жим ногами под углом 45 градусов|M|Letting the knees cave inward while pressing the platform overloads the knee ligaments and signals an excessive working weight.
+Жим ногами под углом 45 градусов|M|Lifting the heels off the platform shifts the weight to the toes and provokes excessive pressure on the kneecaps.
+Жим ногами под углом 45 градусов|T|Press your hips firmly into the seat and hold the side handles through the whole path of the movement.
+Жим ногами под углом 45 градусов|T|Placing the feet closer to the top edge of the platform emphasizes the glutes, while a lower placement shifts the focus to the quads.
+Жим ногами под углом 45 градусов|T|Lower the platform smoothly and under control for two to three seconds, without letting it hit the machine's stops.
+Жим ногами сидя в тренажере|M|Fully locking the knees out at the top, which overloads the knee joints and ligaments instead of the muscles.
+Жим ногами сидя в тренажере|M|Lifting the hips and lower back off the seat back at the bottom of the path, which creates a dangerous twisting stress in the lumbar spine.
+Жим ногами сидя в тренажере|M|Letting the knees cave inward during the press, which puts unwanted load on the menisci and ligaments.
+Жим ногами сидя в тренажере|M|Shortening the range of motion to use an excessive weight, which reduces muscle activation.
+Жим ногами сидя в тренажере|T|To shift the emphasis to the glutes and hamstrings, place the feet higher on the platform; for the quads, place them lower.
+Жим ногами сидя в тренажере|T|Hold the side handles firmly through the whole set while pressing your hips into the seat.
+Жим ногами сидя в тренажере|T|Lower the weight under control over 2–3 seconds, with no sharp impacts or bounce at the bottom.
+Приседания с гантелями|S|Stand with your feet shoulder-width apart, holding a dumbbell in each hand at your sides.
+Приседания с гантелями|S|Keep your back straight, chest up and shoulders pulled back.
+Приседания с гантелями|S|Inhale and brace your abs. As you exhale, lower your body by bending the knees and hips as if sitting back into a chair.
+Приседания с гантелями|S|Keep going down until your thighs are parallel to the floor.
+Приседания с гантелями|S|Make sure your knees stay in line with your feet and do not go past your toes.
+Приседания с гантелями|S|Push through your heels to return to the starting position.
+Приседания с гантелями|M|Letting the knees cave inward on the way up overloads the knee ligaments and upsets balance.
+Приседания с гантелями|M|Rounding the lower back under the weight raises the risk of spinal injury.
+Приседания с гантелями|M|Lifting the heels off the floor shifts the load to the knee joints and takes the glutes out of the work.
+Приседания с гантелями|T|Hold the dumbbells loosely at your sides and do not let them swing with momentum.
+Приседания с гантелями|T|Point the knees strictly along the line of the toes throughout the movement.
+Приседания с гантелями|T|Brace your abs before starting the squat to keep the back in a neutral position.
+Выпады с гантелями|M|Letting the front knee cave inward, which creates a dangerous load on the joint's ligaments.
+Выпады с гантелями|M|Taking too short a step, which lifts the front heel and overloads the kneecap.
+Выпады с гантелями|M|Rounding the back or leaning the torso sharply forward, which shifts the tension from the legs to the lower back.
+Выпады с гантелями|M|Banging the back knee into the floor, which can bruise the joint.
+Выпады с гантелями|T|For stability, step at hip width rather than along one narrow line.
+Выпады с гантелями|T|At the bottom of the range the angles in both knee joints should be about 90 degrees.
+Выпады с гантелями|T|Hold the dumbbells loosely at your sides, keeping the shoulders open and the posture upright.
+Болгарские приседания с гантелями|M|Stepping too short or too long from the bench, which overloads the knee of the working leg or overstretches the hip flexors of the back leg.
+Болгарские приседания с гантелями|M|Letting the knee of the working leg cave inward on the way up, which creates a dangerous twisting load on the ligaments.
+Болгарские приседания с гантелями|M|Moving most of the body weight to the back leg, so the target muscles of the front leg do not get enough stimulus.
+Болгарские приседания с гантелями|M|Excessive arching of the lower back while lowering instead of keeping the spine neutral.
+Болгарские приседания с гантелями|T|Keep most of your weight on the midfoot and heel of the front leg through the whole path.
+Болгарские приседания с гантелями|T|A slight natural forward lean of the torso helps shift the load to the glutes and takes tension off the lower back.
+Болгарские приседания с гантелями|T|For stability, fix your gaze on a motionless point in front of you on the floor or wall.
+Зашагивания на платформу с гантелями|M|Pushing off the floor with the toes of the lower foot, which reduces the load on the target muscles of the working leg.
+Зашагивания на платформу с гантелями|M|Letting the knee of the working leg cave inward on the way up, which overloads the knee ligaments.
+Зашагивания на платформу с гантелями|M|Using a box or bench that is too high, which provokes a pelvic tilt and a rounded lower back.
+Зашагивания на платформу с гантелями|M|Dropping down sharply on the way back instead of a smooth controlled lowering.
+Зашагивания на платформу с гантелями|T|Choose the platform height so that the knee angle of the working leg is about 90 degrees when the foot is placed.
+Зашагивания на платформу с гантелями|T|Drive the main effort through the heel and midfoot of the top foot.
+Зашагивания на платформу с гантелями|T|At the top of the movement fully extend the hip joint, locking in the glute contraction.
+Разгибания ног в тренажере|M|Lifting the hips off the seat while raising the pad reduces the load on the quads and overloads the lower back.
+Разгибания ног в тренажере|M|Sharply straightening and snapping the knees at the top creates dangerous stress in the joints and ligaments.
+Разгибания ног в тренажере|M|Lowering the weight quickly and without control removes the effective load from the muscles in the eccentric phase.
+Разгибания ног в тренажере|M|A wrongly adjusted machine, where the lever's pivot does not line up with the knee joint axis, leads to excess pressure on the kneecap.
+Разгибания ног в тренажере|T|A firm grip on the side handles helps press the hips firmly into the seat and stabilize the torso.
+Разгибания ног в тренажере|T|At the top of the range pause for a second for maximal peak muscle contraction.
+Разгибания ног в тренажере|T|Lowering the weight should take about two to three seconds to keep constant muscle tension.
+Становая тяга со штангой|M|Rounding the lumbar spine increases shear load on the intervertebral discs and raises the risk of injury.
+Становая тяга со штангой|M|Letting the bar drift forward from the shins lengthens the lever arm, overloading the lower back and making the lift harder.
+Становая тяга со штангой|M|Lifting the hips too early before the bar leaves the floor takes the leg muscles out of the start phase and puts all the weight on the back.
+Становая тяга со штангой|M|Leaning the torso back too far at the top creates compressive load on the lower back with no extra benefit for the muscles.
+Становая тяга со штангой|T|Before breaking the bar off the floor pull it toward you and tightly brace the lats.
+Становая тяга со штангой|T|Direct the pressure of your feet into the floor through the midfoot and heel, mentally pushing the platform away from you.
+Становая тяга со штангой|T|The bar should travel close to the body, sliding along the shins and the front of the thighs through the whole path.
+Румынская становая тяга|M|Rounding the lumbar spine during the hinge puts a dangerous load on the intervertebral discs and raises the risk of injury.
+Румынская становая тяга|M|Letting the bar drift forward from the thighs and shins increases the lever arm and creates excess tension in the lower back.
+Румынская становая тяга|M|Bending the knees too much turns the hip-dominant movement into a squat, taking the target load off the back of the thigh.
+Румынская становая тяга|M|Tilting the head up overloads the cervical spine and breaks the neutral position of the back.
+Румынская становая тяга|T|Start the movement with a controlled push of the hips back, keeping the knees only slightly bent.
+Румынская становая тяга|T|The bar should slide almost against the front of the thighs and shins through the whole path.
+Румынская становая тяга|T|Lower the weight only to the limit of your hamstring stretch, usually just below the knees, without letting the back round.
