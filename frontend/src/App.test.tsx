@@ -97,7 +97,7 @@ test('walks a beginner from the questions to a ready program', async () => {
         ? coach
         : url === '/api/templates/preview'
           ? preview
-          : url === '/api/programs'
+          : url === '/api/programs' || url === '/api/templates/catalog'
             ? []
             : url === '/api/programs/from-template'
               ? {}
@@ -157,7 +157,7 @@ test('points at one thing at a time and remembers what was seen', async () => {
           ? TODAY
           : url === '/api/workouts/current'
             ? null
-            : url === '/api/programs'
+            : url === '/api/programs' || url === '/api/templates/catalog'
               ? []
               : { first_name: 'Макс' };
     return Promise.resolve(new Response(JSON.stringify(body)));

@@ -63,3 +63,34 @@ async def test_a_beginner_finds_the_working_weight(
     assert [s["type"] for s in press["sets"]] == ["warmup", "warmup", "work"]
     assert [(p["weight"], p["reps"]) for p in press["planned"]] == [(40, 8)] * 3
     assert not press["probing"]
+
+
+async def test_the_catalogue_is_sorted_by_fit_and_a_program_is_taken(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    answers = {"experience": "over_three", "goal": "muscle", "days_per_week": 6, "minutes": 90}
+    await client.put("/api/profile", json=answers, headers=auth)
+
+    catalog = (await client.get("/api/templates/catalog", headers=auth)).json()
+    assert 8 <= len(catalog) <= 10
+    assert catalog[0]["id"] == "ppl"
+    assert [c["fit"] for c in catalog] == sorted((c["fit"] for c in catalog), reverse=True)
+    assert all(d["exercises"] and d["minutes"] > 0 for c in catalog for d in c["days"])
+
+    by_history = (
+        await client.get("/api/templates/catalog", params={"days_per_week": 3}, headers=auth)
+    ).json()
+    assert by_history[0]["days_per_week"] == 3
+
+    created = await client.post("/api/programs/from-catalog/linear", headers=auth)
+    assert created.status_code == 201, created.text
+    program = created.json()
+    assert program["is_active"]
+    assert program["name"] == "Линейная сила 3×5"
+    assert [d["name"] for d in program["days"]] == ["День А", "День Б"]
+    squat = program["days"][0]["exercises"][0]
+    assert (squat["progression"], squat["sets"], squat["reps_low"]) == ("every", 3, 5)
+
+    missing = await client.post("/api/programs/from-catalog/nothing", headers=auth)
+    assert missing.status_code == 404

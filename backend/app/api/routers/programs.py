@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Query, status
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.program import (
@@ -11,7 +11,12 @@ from app.api.schemas.program import (
     map_request_to_draft,
     map_summary_to_response,
 )
-from app.api.schemas.template import TemplatePreviewResponse, map_preview_to_response
+from app.api.schemas.template import (
+    CatalogProgramResponse,
+    TemplatePreviewResponse,
+    map_catalog_item_to_response,
+    map_preview_to_response,
+)
 from app.core.container import RequestContainer
 from app.domain.entities.user import UserEntity
 
@@ -54,6 +59,30 @@ async def preview_template(
     container: RequestContainer = Depends(get_container),
 ) -> TemplatePreviewResponse:
     return map_preview_to_response(await container.program_from_template().preview(user.id))
+
+
+@templates_router.get("/catalog", response_model=list[CatalogProgramResponse])
+async def get_catalog(
+    days_per_week: int | None = Query(default=None, ge=1, le=7),
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> list[CatalogProgramResponse]:
+    items = await container.program_from_template().catalog(user.id, days_per_week)
+    return [map_catalog_item_to_response(item) for item in items]
+
+
+@router.post(
+    "/from-catalog/{catalog_id}",
+    response_model=ProgramResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_from_catalog(
+    catalog_id: str,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> ProgramResponse:
+    program_id = await container.program_from_template().take_catalog(user.id, catalog_id)
+    return map_program_to_response(await container.manage_programs().get(user.id, program_id))
 
 
 @router.post("/from-template", response_model=ProgramResponse, status_code=status.HTTP_201_CREATED)

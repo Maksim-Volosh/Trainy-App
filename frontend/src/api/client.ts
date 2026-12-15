@@ -59,6 +59,7 @@ export type Why = Schemas['WhyResponse'];
 export type ReserveMode = Schemas['ReserveMode'];
 export type Area = Schemas['Area'];
 export type TemplatePreview = Schemas['TemplatePreviewResponse'];
+export type CatalogProgram = Schemas['CatalogProgramResponse'];
 export type Limit = Schemas['LimitData'];
 export type ProfileData = Schemas['ProfileData'];
 
@@ -148,6 +149,16 @@ export const listPrograms = () => request<ProgramSummary[]>('GET', '/programs');
 export const getTemplatePreview = () => request<TemplatePreview>('GET', '/templates/preview');
 
 export const createFromTemplate = () => request<Program>('POST', '/programs/from-template');
+
+/** The ready programs, the best fit first; `days` stands in for the answer of the profile. */
+export const getCatalog = (days?: number) =>
+  request<CatalogProgram[]>(
+    'GET',
+    days ? `/templates/catalog?days_per_week=${days}` : '/templates/catalog',
+  );
+
+export const createFromCatalog = (id: string) =>
+  request<Program>('POST', `/programs/from-catalog/${id}`);
 
 export const getProgramDefaults = () => request<ProgramDefaults>('GET', '/programs/defaults');
 

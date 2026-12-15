@@ -4537,3 +4537,12 @@ details.card.movable > summary .plan-text small {
 .done-stats.three strong.long {
   font-size: 30px;
 }
+
+/* A program of the catalogue shown as it is, without being put together. */
+.build.still li {
+  animation: none;
+}
+
+.chips.tags {
+  margin: var(--s3) 0;
+}

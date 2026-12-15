@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from app.application.use_cases.program_from_template import ProgramPreview
+from app.application.use_cases.program_from_template import CatalogItem, ProgramPreview
 
 
 class TemplateExerciseData(BaseModel):
@@ -19,6 +19,21 @@ class TemplateDayData(BaseModel):
 
 class TemplatePreviewResponse(BaseModel):
     name: str
+    days: list[TemplateDayData]
+
+
+class CatalogProgramResponse(BaseModel):
+    id: str
+    name: str
+    tagline: str
+    why: str
+    days_per_week: int
+    level_from: int  # 0 — from scratch, 1 — a year, 2 — one to three, 3 — over three
+    sets: int
+    reps_low: int
+    reps_high: int
+    fit: int
+    reasons: list[str]
     days: list[TemplateDayData]
 
 
@@ -42,4 +57,22 @@ def map_preview_to_response(preview: ProgramPreview) -> TemplatePreviewResponse:
             )
             for day in preview.days
         ],
+    )
+
+
+def map_catalog_item_to_response(item: CatalogItem) -> CatalogProgramResponse:
+    program = item.program
+    return CatalogProgramResponse(
+        id=program.id,
+        name=program.name,
+        tagline=program.tagline,
+        why=program.why,
+        days_per_week=program.days_per_week,
+        level_from=program.level_from,
+        sets=program.sets,
+        reps_low=program.reps_low,
+        reps_high=program.reps_high,
+        fit=item.fit.score,
+        reasons=list(item.fit.reasons),
+        days=map_preview_to_response(item.preview).days,
     )

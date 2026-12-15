@@ -90,6 +90,7 @@ beforeEach(() => {
   createStatus = 201;
   window.scrollTo = vi.fn();
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    if (url.startsWith('/api/templates/catalog')) return Promise.resolve(new Response('[]'));
     const method = init.method ?? 'GET';
     requests.push({ method, url, body: init.body && JSON.parse(init.body as string) });
     if (url === '/api/rest/seen') return Promise.resolve(new Response(null, { status: 204 }));
@@ -221,6 +222,7 @@ test('shows the chosen day of the calendar and skips a planned workout', async (
   const sent: unknown[] = [];
   const planned = { on: today(), day_id: 1, day_name: 'День А', original_date: today() };
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    if (url.startsWith('/api/templates/catalog')) return Promise.resolve(new Response('[]'));
     const respond = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data)));
     if (url === '/api/plan' && init.method === 'PUT') {
       sent.push(JSON.parse(init.body as string));
@@ -262,6 +264,7 @@ test('on a rest day offers a day and asks whether it counts for its date', async
   };
   const sent: { url: string; body: unknown }[] = [];
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    if (url.startsWith('/api/templates/catalog')) return Promise.resolve(new Response('[]'));
     const respond = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data)));
     if (init.method !== 'GET') {
       sent.push({ url, body: init.body ? JSON.parse(init.body as string) : null });
@@ -359,6 +362,7 @@ test.each([
   };
   const urls: string[] = [];
   vi.stubGlobal('fetch', (url: string) => {
+    if (url.startsWith('/api/templates/catalog')) return Promise.resolve(new Response('[]'));
     urls.push(url);
     const data = url.startsWith('/api/today')
       ? { ...TODAY, program_name: 'Фулбади', days: [{ id: 5, name: 'День 3', planned: null }], day }
@@ -380,6 +384,7 @@ test.each([
 
 test('has four tabs, and the week line of today opens the week of the progress', async () => {
   vi.stubGlobal('fetch', (url: string) => {
+    if (url.startsWith('/api/templates/catalog')) return Promise.resolve(new Response('[]'));
     const muscle = { muscle: 'chest', sets: 4, planned: 10, target: null, sources: [] };
     const data = url.startsWith('/api/today')
       ? { ...TODAY, muscles: [muscle] }
@@ -424,6 +429,7 @@ test('keeps the other ways to train in one panel', async () => {
   };
   const urls: string[] = [];
   vi.stubGlobal('fetch', (url: string) => {
+    if (url.startsWith('/api/templates/catalog')) return Promise.resolve(new Response('[]'));
     urls.push(url);
     const days = [
       { id: 5, name: 'День 3', planned: null },
@@ -461,6 +467,7 @@ test('opens a section of the profile and saves a field left by the back button',
     },
   } as never;
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    if (url.startsWith('/api/templates/catalog')) return Promise.resolve(new Response('[]'));
     if (init.method === 'PUT') sent.push([url, JSON.parse(init.body as string)]);
     const data =
       url === '/api/settings'

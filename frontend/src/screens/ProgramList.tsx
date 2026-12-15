@@ -1,8 +1,9 @@
 import { useCallback } from 'react';
 
-import { listPrograms } from '../api/client';
+import { listPrograms, type Program } from '../api/client';
 import { Cell, LoadError, Skeleton } from '../components';
 import { t } from '../i18n';
+import { Catalog } from './Catalog';
 import { useLoad } from '../useLoad';
 
 interface Props {
@@ -10,9 +11,11 @@ interface Props {
   /** null creates a new program. */
   onOpen: (id: number | null) => void;
   onLibrary: () => void;
+  /** A program of the catalogue was taken. */
+  onTaken: (program: Program) => void;
 }
 
-export function ProgramList({ version, onOpen, onLibrary }: Props) {
+export function ProgramList({ version, onOpen, onLibrary, onTaken }: Props) {
   const load = useCallback(() => {
     void version;
     return listPrograms();
@@ -53,6 +56,7 @@ export function ProgramList({ version, onOpen, onLibrary }: Props) {
           <Cell coach="new-program" title={t('programs.create')} onClick={() => onOpen(null)} />
         </li>
       </ul>
+      <Catalog onTaken={onTaken} />
     </>
   );
 }

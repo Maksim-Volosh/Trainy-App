@@ -259,6 +259,10 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             version={version}
             onOpen={(id) => push(id === null ? { name: 'program', id } : { name: 'view', id })}
             onLibrary={() => push({ name: 'list' })}
+            onTaken={(program) => {
+              refresh();
+              push({ name: 'view', id: program.id });
+            }}
           />
         );
       case 'view':

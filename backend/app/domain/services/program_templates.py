@@ -133,6 +133,19 @@ def _count(minutes: int | None) -> int:
     return next((count for limit, count in _BY_MINUTES if minutes <= limit), _MOST)
 
 
+def adapt_day(slugs: list[str], beginner: bool, areas: set[Area], minutes: int | None) -> list[str]:
+    """The exercises of a day made fit for the level, the cautions and the time there is."""
+    if beginner:
+        slugs = [_EASIER.get(s, s) for s in slugs]
+    if Area.SHOULDER in areas:
+        slugs = _spare_shoulder(slugs)
+    if Area.BACK in areas:
+        slugs = _spare_back(slugs)
+    if Area.KNEE in areas:
+        slugs = ["leg-press" if s == "bulgarian-split-squat" else s for s in slugs]
+    return list(dict.fromkeys(slugs))[: _count(minutes)]
+
+
 def build_program(profile: ProfileEntity, cautions: Iterable[Area]) -> Template:
     """The program the answers lead to; unanswered questions take the middle road."""
     days_per_week = profile.days_per_week or 3
@@ -150,15 +163,6 @@ def build_program(profile: ProfileEntity, cautions: Iterable[Area]) -> Template:
 
     built = []
     for day_name, line in days:
-        slugs = line.split()
-        if beginner:
-            slugs = [_EASIER.get(s, s) for s in slugs]
-        if Area.SHOULDER in areas:
-            slugs = _spare_shoulder(slugs)
-        if Area.BACK in areas:
-            slugs = _spare_back(slugs)
-        if Area.KNEE in areas:
-            slugs = ["leg-press" if s == "bulgarian-split-squat" else s for s in slugs]
-        slugs = list(dict.fromkeys(slugs))[: _count(profile.minutes)]
+        slugs = adapt_day(line.split(), beginner, areas, profile.minutes)
         built.append(TemplateDay(day_name, tuple(target(s) for s in slugs)))
     return Template(name, sets, low, high, progression, tuple(built))

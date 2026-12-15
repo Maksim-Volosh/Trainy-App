@@ -213,6 +213,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/programs/from-catalog/{catalog_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create From Catalog */
+    post: operations['create_from_catalog_api_programs_from_catalog__catalog_id__post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/programs/from-template': {
     parameters: {
       query?: never;
@@ -275,6 +292,23 @@ export interface paths {
     };
     /** Preview Template */
     get: operations['preview_template_api_templates_preview_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/templates/catalog': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Catalog */
+    get: operations['get_catalog_api_templates_catalog_get'];
     put?: never;
     post?: never;
     delete?: never;
@@ -890,6 +924,33 @@ export interface components {
      * @enum {string}
      */
     BreakReason: 'rest' | 'busy' | 'sick' | 'injury';
+    /** CatalogProgramResponse */
+    CatalogProgramResponse: {
+      /** Id */
+      id: string;
+      /** Name */
+      name: string;
+      /** Tagline */
+      tagline: string;
+      /** Why */
+      why: string;
+      /** Days Per Week */
+      days_per_week: number;
+      /** Level From */
+      level_from: number;
+      /** Sets */
+      sets: number;
+      /** Reps Low */
+      reps_low: number;
+      /** Reps High */
+      reps_high: number;
+      /** Fit */
+      fit: number;
+      /** Reasons */
+      reasons: string[];
+      /** Days */
+      days: components['schemas']['TemplateDayData'][];
+    };
     /**
      * Change
      * @enum {string}
@@ -3046,6 +3107,39 @@ export interface operations {
       };
     };
   };
+  create_from_catalog_api_programs_from_catalog__catalog_id__post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        catalog_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
   create_from_template_api_programs_from_template_post: {
     parameters: {
       query?: never;
@@ -3227,6 +3321,39 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['TemplatePreviewResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_catalog_api_templates_catalog_get: {
+    parameters: {
+      query?: {
+        days_per_week?: number | null;
+      };
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CatalogProgramResponse'][];
         };
       };
       /** @description Validation Error */
