@@ -10,9 +10,11 @@ from app.api.schemas.exercise import (
     ExerciseResponse,
     ExerciseSettingsData,
     ExerciseSummaryResponse,
+    GraphResponse,
     map_card_to_response,
     map_data_to_settings,
     map_exercise_to_summary,
+    map_graph_to_response,
     map_request_to_entity,
 )
 from app.api.schemas.why import WhyResponse, map_explanation_to_response
@@ -62,6 +64,16 @@ async def get_exercise(
     return map_card_to_response(
         card, container.exercise_defaults(), container.exercise_image_base_url()
     )
+
+
+@router.get("/{exercise_id}/graph", response_model=GraphResponse)
+async def get_exercise_graph(
+    exercise_id: int,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> GraphResponse:
+    points = await container.get_exercise_graph().execute(user.id, exercise_id)
+    return map_graph_to_response(points)
 
 
 @router.get("/{exercise_id}/why", response_model=WhyResponse)

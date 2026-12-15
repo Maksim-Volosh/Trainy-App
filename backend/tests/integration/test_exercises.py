@@ -169,3 +169,27 @@ async def test_every_library_exercise_has_steps_mistakes_and_tips(
         assert card["technique"], item["name"]
         assert card["technique_mistakes"], item["name"]
         assert card["technique_tips"], item["name"]
+
+
+async def test_the_graph_of_an_exercise(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    from tests.integration.test_progress_overview import do
+    from tests.integration.test_workouts import exercise_ids, headers
+
+    auth = headers(make_init_data)
+    bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    empty = await client.get(f"/api/exercises/{bench}/graph", headers=auth)
+    assert empty.status_code == 200 and empty.json() == {"points": []}
+
+    from datetime import date, timedelta
+
+    await do(client, auth, bench, date.today() - timedelta(days=7), 40)
+    await do(client, auth, bench, date.today(), 50)
+    points = (await client.get(f"/api/exercises/{bench}/graph", headers=auth)).json()["points"]
+    assert [p["weight"] for p in points] == [40, 50]
+    assert points[1]["volume"] == 400 and points[1]["reps"] == 8
+    assert points[1]["best_by_reps"] == [{"reps": 8, "weight": 50}]
+    assert points[1]["workout_id"] is not None
+
+    assert (await client.get("/api/exercises/999999/graph", headers=auth)).status_code == 404

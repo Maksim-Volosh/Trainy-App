@@ -18,6 +18,7 @@ from app.domain.entities.exercise import (
 )
 from app.domain.entities.workout import HistoryEntry, SetEntity, SetType
 from app.domain.services.exercise_defaults import ExerciseDefaults
+from app.domain.services.exercise_graph import GraphPoint
 from app.engine.progress import Status
 from app.engine.records import Record
 from app.engine.types import Choice, Code, Flag, Reason, Rule, Scheme
@@ -35,6 +36,7 @@ class ExerciseSummaryResponse(BaseModel):
     is_done: bool
     is_compound: bool
     image: str | None
+    slug: str | None = None
 
 
 class ExerciseSettingsData(BaseModel):
@@ -162,6 +164,7 @@ def map_exercise_to_summary(
         is_done=is_done,
         is_compound=exercise.is_compound,
         image=image_base_url + exercise.images[0] if exercise.images else None,
+        slug=exercise.slug,
     )
 
 
@@ -315,4 +318,56 @@ def map_data_to_settings(data: ExerciseSettingsData) -> ExerciseSettingsEntity:
         rest_seconds=data.rest_seconds,
         weight_type=data.weight_type,
         note=data.note or None,
+    )
+
+
+class RepsBestResponse(BaseModel):
+    reps: int
+    weight: float
+
+
+class GraphSetResponse(BaseModel):
+    weight: float
+    reps: int
+
+
+class GraphPointResponse(BaseModel):
+    workout_id: int | None
+    day: date
+    estimate: float | None  # estimated one-rep maximum
+    weight: float  # the heaviest set
+    volume: float  # kg of the whole workout with the exercise
+    reps: int  # all repetitions
+    best_by_reps: list[RepsBestResponse]
+    sets: list[GraphSetResponse]  # the sets that count, in order
+    estimate_from: GraphSetResponse | None  # the set the estimate was taken from
+
+
+class GraphResponse(BaseModel):
+    points: list[GraphPointResponse]  # oldest first
+
+
+def map_graph_to_response(points: list[GraphPoint]) -> GraphResponse:
+    return GraphResponse(
+        points=[
+            GraphPointResponse(
+                workout_id=p.workout_id,
+                day=p.day,
+                estimate=None if p.estimate is None else float(p.estimate),
+                weight=float(p.weight),
+                volume=float(p.volume),
+                reps=p.reps,
+                best_by_reps=[
+                    RepsBestResponse(reps=reps, weight=float(weight))
+                    for reps, weight in sorted(p.best_by_reps.items())
+                ],
+                sets=[GraphSetResponse(weight=float(w), reps=r) for w, r in p.sets],
+                estimate_from=(
+                    None
+                    if p.estimate_from is None
+                    else GraphSetResponse(weight=float(p.estimate_from[0]), reps=p.estimate_from[1])
+                ),
+            )
+            for p in points
+        ]
     )
