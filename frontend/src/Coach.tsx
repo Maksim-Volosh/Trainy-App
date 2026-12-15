@@ -71,26 +71,17 @@ function find(seen: readonly string[]): Found | null {
   }
   for (const hint of HINTS) {
     if (seen.includes(hint)) continue;
-    let far = false;
     for (const element of root.querySelectorAll(`[data-coach="${hint}"]`)) {
       // Screens lower in the stack stay mounted but hidden: they have no boxes.
       if (!element.getClientRects().length) continue;
       const { top, left, width, height } = element.getBoundingClientRect();
       const position = getComputedStyle(element).position;
       const pinned = position === 'fixed' || position === 'sticky';
-      // A target off the screen is not scrolled to by itself (a long program would run the page
-      // down for seconds): the hint waits, in its turn, until the target is on the screen.
-      if (!pinned && (top >= window.innerHeight || top + height < topInset())) {
-        far = true;
-        continue;
-      }
       const offset = pinned
         ? { top, left }
         : { top: top + window.scrollY, left: left + window.scrollX };
       return { hint, element, pinned, box: { ...offset, width, height } };
     }
-    // The next hints do not jump the queue while this one is waiting down the page.
-    if (far) return null;
   }
   return null;
 }
@@ -222,7 +213,11 @@ export function Coach({ seen, onSeen }: { seen: string[]; onSeen: (hints: string
       found.pinned,
     );
     setTop(cardTop);
-    if (Math.abs(scroll - window.scrollY) > 1) window.scrollTo({ top: scroll, behavior: 'smooth' });
+    if (Math.abs(scroll - window.scrollY) > 1) {
+      // A long way is crossed at once: seconds of scrolling past the whole page tire the eyes.
+      const near = Math.abs(scroll - window.scrollY) <= window.innerHeight;
+      window.scrollTo({ top: scroll, behavior: near ? 'smooth' : 'instant' });
+    }
   }, [found]);
 
   if (!found || !open) return null;

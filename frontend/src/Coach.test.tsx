@@ -46,7 +46,11 @@ test('shows nothing while a screen is loading, then starts with the first step, 
   expect(screen.getByRole('dialog').textContent).toContain('Начать тренировку');
 });
 
-test('does not run the page to a target that is far away', () => {
+test('a hint far down the page is shown at once, and the page jumps to it without a long scroll', () => {
+  Object.defineProperty(document.documentElement, 'scrollHeight', {
+    configurable: true,
+    value: 20000,
+  });
   render(
     <>
       <button data-coach="save-program" data-top="9000" />
@@ -54,20 +58,8 @@ test('does not run the page to a target that is far away', () => {
     </>,
   );
   look();
-  expect(screen.queryByRole('dialog')).toBeNull();
-  expect(window.scrollTo).not.toHaveBeenCalled();
-});
-
-test('a far hint is waited for in its turn: the later hints do not jump the queue', () => {
-  render(
-    <>
-      <button data-coach="add-exercise" data-top="9000" />
-      <button data-coach="save-program" data-top="300" />
-      <Coach seen={['program-name', 'add-day']} onSeen={vi.fn()} />
-    </>,
-  );
-  look();
-  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByRole('dialog')).toBeTruthy();
+  expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'instant' }));
 });
 
 test('a floating button is explained where it stands, without moving the page', () => {
@@ -80,16 +72,4 @@ test('a floating button is explained where it stands, without moving the page', 
   look();
   expect(screen.getByRole('dialog').style.position).toBe('fixed');
   expect(window.scrollTo).not.toHaveBeenCalled();
-});
-
-test('the exercise hint comes when its button is on the screen, not when the page ends', () => {
-  render(
-    <>
-      <button data-coach="add-exercise" data-top="500" />
-      <button data-coach="add-day" data-top="9000" />
-      <Coach seen={['program-name']} onSeen={vi.fn()} />
-    </>,
-  );
-  look();
-  expect(screen.getByRole('dialog').textContent).toContain('Упражнения');
 });
