@@ -73,7 +73,7 @@ function Todo(props: Props & { why: Why }) {
     <>
       <h3 className="label">{t('why.todo')}</h3>
       {conclusion && <p>{conclusion}</p>}
-      {suggestion && <SuggestionBlock suggestion={suggestion} history={data.history.slice(0, 3)} />}
+      {suggestion && <SuggestionBlock suggestion={suggestion} history={data.history} />}
       {suggestion && change && change !== 'regular' && (
         <PlateauOptions {...props} change={change} />
       )}

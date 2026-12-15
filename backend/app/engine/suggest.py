@@ -310,7 +310,7 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
                 draft.weight,
                 usual=proven.weight,
                 last=proven.current,
-                days=(facts.today - proven.day).days,
+                day=proven.day.isoformat(),
             )
         elif not proven.lately and held:
             draft = draft.explain(

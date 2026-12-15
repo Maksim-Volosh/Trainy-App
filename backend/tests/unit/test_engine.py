@@ -709,7 +709,7 @@ def test_a_heavier_weight_of_lately_is_taken_up_unless_a_pause_followed(
         # The words say what the latest workout was and when the heavier weight was done.
         said = made.reasons[-1].params
         assert said["last"] == "60" and said["usual"] == "80"
-        assert said["days"] == str(pause + 14)
+        assert said["day"] == (last - timedelta(days=14)).isoformat()
 
 
 def test_one_set_with_a_weight_does_not_prove_it() -> None:

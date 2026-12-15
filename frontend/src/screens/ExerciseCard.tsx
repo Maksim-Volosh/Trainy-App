@@ -296,10 +296,7 @@ export function ExerciseCard({
       </section>
       {!preview && (
         <>
-          <SuggestionBlock
-            suggestion={exercise.suggestion}
-            history={exercise.history.slice(0, 3)}
-          />
+          <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history} />
           {exercise.history.length > 0 && <Progress exercise={exercise} />}
           {exercise.history.length > 0 && <Recent history={exercise.history} />}
           <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} onSaved={onSaved} />

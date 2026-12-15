@@ -10,7 +10,10 @@ type Reason = Suggestion['reasons'][number];
 
 export function reasonText(reason: Reason, suggestion: Suggestion): string {
   const params = Object.fromEntries(
-    Object.entries(reason.params).map(([key, value]) => [key, formatNumber(Number(value))]),
+    Object.entries(reason.params).map(([key, value]) => [
+      key,
+      key === 'day' ? formatDate(value) : formatNumber(Number(value)),
+    ]),
   );
   // What became of the usual weight is said together with it.
   let code: Parameters<typeof t>[0] = `reason.${reason.code}`;
@@ -29,9 +32,13 @@ export function reasonText(reason: Reason, suggestion: Suggestion): string {
 /** The workouts the advice rests on, usually only the latest one. */
 function basis(reasons: Reason[], history: History[]): History[] {
   if (reasons.some((r) => r.code === 'missed_twice')) return history.slice(0, 2);
-  // The usual weight may have been done earlier than the latest workout.
-  const usual = Number(reasons.find((r) => r.code === 'off_range')?.params.usual);
-  const source = history.find((w) => w.sets.some((s) => s.weight === usual));
+  // The usual weight may have been done earlier than the latest workout; the day is named
+  // when the rule knows it.
+  const rule = reasons.find((r) => ['off_range', 'proven', 'secure_first'].includes(r.code));
+  const usual = Number(rule?.params.usual);
+  const source =
+    history.find((w) => w.performed_on === rule?.params.day) ??
+    history.find((w) => w.sets.some((s) => s.weight === usual));
   return history.filter((w, index) => index === 0 || w === source);
 }
 
