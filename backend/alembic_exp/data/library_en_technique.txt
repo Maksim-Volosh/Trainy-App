@@ -5557,3 +5557,159 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Подъемы на носки на степ-платформе|T|At the top, hold a one-second pause, contracting the calves as hard as you can.
 Подъемы на носки на степ-платформе|T|Lower down slowly and under control, feeling the stretch in the back of the lower leg.
 Подъемы на носки на степ-платформе|T|For stability, it is fine to lightly hold a wall or support with a hand, without helping yourself with the torso.
+Подъемы на носки сидя со штангой|S|Sit on a bench with a barbell resting on your thighs just above your knees.
+Подъемы на носки сидя со штангой|S|Place the balls of your feet on a raised surface or a plate.
+Подъемы на носки сидя со штангой|S|Keep your core tight and your back straight.
+Подъемы на носки сидя со штангой|S|Raise your heels as high as you can, contracting your calf muscles.
+Подъемы на носки сидя со штангой|S|Hold at the top, then slowly lower your heels below the platform level for a full stretch.
+Подъемы на носки сидя со штангой|M|Having no soft pad under the bar leads to painful squeezing of the thighs and gets in the way of focusing on the work of the muscles.
+Подъемы на носки сидя со штангой|M|Using a springy bounce at the bottom moves the load from the muscle fibers to the Achilles tendon.
+Подъемы на носки сидя со штангой|M|A shortened range without fully lowering the heels deprives the muscles of the maximum stretch phase.
+Подъемы на носки сидя со штангой|M|Moving the feet too far toward the edge of the support creates a risk of slipping under the weight.
+Подъемы на носки сидя со штангой|T|Use a special bar pad or a rolled-up mat to protect the thighs from the pressure of the metal.
+Подъемы на носки сидя со штангой|T|A pause of one to two seconds at the top helps achieve peak contraction of the soleus muscles.
+Подъемы на носки сидя со штангой|T|Lowering the heels should be controlled and take about two to three seconds for quality work of the eccentric phase.
+Подъемы на носки со штангой|S|Stand upright with your feet shoulder-width apart, holding a barbell across your upper back and shoulders.
+Подъемы на носки со штангой|S|If needed, use a squat rack to get into position.
+Подъемы на носки со штангой|S|Keep your back straight and your abs tight.
+Подъемы на носки со штангой|S|Rise onto your toes, lifting your heels as high as you can, keeping your legs straight.
+Подъемы на носки со штангой|S|Focus on using your calf muscles to do the lift.
+Подъемы на носки со штангой|S|Hold at the top for a moment, tensing your calf muscles.
+Подъемы на носки со штангой|S|Slowly lower your heels back to the floor, controlling the movement.
+Подъемы на носки со штангой|M|Using momentum and bouncing the heels off the floor reduces muscle tension and overloads the Achilles tendon.
+Подъемы на носки со штангой|M|Bending the knees during the lift shifts the load from the gastrocnemius to the quads.
+Подъемы на носки со штангой|M|Too heavy a working weight provokes swaying of the torso and excess strain in the lumbar spine.
+Подъемы на носки со штангой|T|Make a one-second pause at the top of the contraction to load the muscle fibers as much as possible.
+Подъемы на носки со штангой|T|For stability and safety, unrack the barbell from the power rack's supports rather than lifting it from the floor.
+Подъемы на носки со штангой|T|Lowering onto the heels should take twice as long as the lift for quality eccentric load.
+Подъемы на носки со штангой стоя|S|Stand with your feet shoulder-width apart, holding a barbell across your upper back.
+Подъемы на носки со штангой стоя|S|Place your toes on a raised surface or step, letting your heels hang.
+Подъемы на носки со штангой стоя|S|Keep your legs straight and slowly rise onto your toes as high as you can.
+Подъемы на носки со штангой стоя|S|Hold at the top and squeeze your calf muscles.
+Подъемы на носки со штангой стоя|S|Slowly lower your heels below the platform level to feel a stretch in the calves.
+Подъемы на носки со штангой стоя|M|Bouncy movements and a quick rebound at the bottom take load off the muscles and overload the Achilles tendon.
+Подъемы на носки со штангой стоя|M|Bending the knees during the lift turns the movement into something like a squat and reduces the load on the calf muscles.
+Подъемы на носки со штангой стоя|M|Limiting the range without lowering the heel below the platform level shortens the stretch phase and the overall training effect.
+Подъемы на носки со штангой стоя|M|Shifting pressure onto the outer edges of the feet destabilizes the ankle and worsens balance control with free weight.
+Подъемы на носки со штангой стоя|T|It is best to do the exercise in a power rack with safety stops set at a comfortable height.
+Подъемы на носки со штангой стоя|T|At the top of the lift, hold a one-second pause to reach peak muscle contraction.
+Подъемы на носки со штангой стоя|T|Direct the main pressure of the push toward the base of the big toe.
+Подъем на носки стоя с гантелями|S|Stand upright holding dumbbells at your sides.
+Подъем на носки стоя с гантелями|S|Place the balls of your feet on a raised surface with your heels hanging off.
+Подъем на носки стоя с гантелями|S|Rise onto your toes as high as you can, tensing your calves.
+Подъем на носки стоя с гантелями|S|Hold briefly at the top.
+Подъем на носки стоя с гантелями|S|Lower your heels below the platform level for a full stretch.
+Подъем на носки стоя с гантелями|M|Using momentum and swaying the torso reduce the load on the target muscles and raise the risk of straining the Achilles tendon.
+Подъем на носки стоя с гантелями|M|An incomplete range without calf stretch at the bottom and peak contraction at the top greatly reduces the effectiveness of the movement.
+Подъем на носки стоя с гантелями|M|Bending the knees during the lift shifts the focus from the gastrocnemius to the soleus.
+Подъем на носки стоя с гантелями|M|Dumbbells that are too heavy overload the grip and upset balance on the support.
+Подъем на носки стоя с гантелями|T|For maximum contraction, pause at the top for one to two seconds.
+Подъем на носки стоя с гантелями|T|As a platform you can use a stable block, the edge of a step platform or a barbell plate.
+Подъем на носки стоя с гантелями|T|Do the movement slowly and under control through the whole path, especially in the lowering phase.
+Подъемы на носки с гантелью сидя|S|Sit on a bench with dumbbells on your thighs just above your knees.
+Подъемы на носки с гантелью сидя|S|Place your toes on a raised surface or block.
+Подъемы на носки с гантелью сидя|S|Keep your torso upright and slowly rise onto your toes as high as you can.
+Подъемы на носки с гантелью сидя|S|Hold at the top and squeeze your calf muscles.
+Подъемы на носки с гантелью сидя|S|Slowly lower your heels below the platform level to feel the stretch.
+Подъемы на носки с гантелью сидя|M|Working in a shortened range without lowering the heels below the platform level reduces the stretch and the effectiveness of the load on the soleus.
+Подъемы на носки с гантелью сидя|M|Using a rebound and springy movements at the bottom moves the load from the muscles to the Achilles tendon and raises the risk of its inflammation.
+Подъемы на носки с гантелью сидя|M|Shifting weight to the outer or inner edges of the foot leads to uneven distribution of pressure on the ankle joint.
+Подъемы на носки с гантелью сидя|T|Put a rolled-up towel or a soft pad under the dumbbells on your thighs to avoid painful pressure of the weight on the joints and soft tissues.
+Подъемы на носки с гантелью сидя|T|At the top of the movement, hold a one-second pause with maximum static tension of the calves.
+Подъемы на носки с гантелью сидя|T|The downward movement should be controlled and take at least two to three seconds for a deep stretch of the muscles.
+Подъемы на носки сидя с гантелями|S|Sit on a bench with your feet on the floor, holding dumbbells on your thighs just above your knees.
+Подъемы на носки сидя с гантелями|S|Place the balls of your feet on a raised surface or plate so your heels hang off the edge.
+Подъемы на носки сидя с гантелями|S|Keep your back straight and your core tight through the whole movement.
+Подъемы на носки сидя с гантелями|S|Raise your heels as high as you can, contracting your calf muscles and lifting the dumbbells with your legs.
+Подъемы на носки сидя с гантелями|S|Hold at the top and squeeze your calves as hard as you can.
+Подъемы на носки сидя с гантелями|S|Slowly lower your heels below the platform level for a full stretch of the calf muscles.
+Подъемы на носки сидя с гантелями|M|Bouncy movements and a rebound at the bottom move the load from the muscles to the Achilles tendon.
+Подъемы на носки сидя с гантелями|M|Working in a shortened range deprives the fibers of a deep stretch and a full peak contraction.
+Подъемы на носки сидя с гантелями|M|Moving the dumbbells too close to the pelvis shortens the lever and noticeably reduces the useful load on the calves.
+Подъемы на носки сидя с гантелями|T|Put a rolled-up towel or a soft mat under the dumbbells to avoid painful pressure on the thighs.
+Подъемы на носки сидя с гантелями|T|Make a distinct pause at the top for one to two seconds to rule out momentum.
+Подъемы на носки сидя с гантелями|T|Make sure the foot rests on the support with the whole ball of the foot, without rolling onto the outer or inner edge.
+Подъемы на носок одной ноги с гантелью|S|Stand upright holding a dumbbell in one hand.
+Подъемы на носок одной ноги с гантелью|S|Lift one leg, balancing on the other.
+Подъемы на носок одной ноги с гантелью|S|Place the toes of the supporting leg on a raised surface.
+Подъемы на носок одной ноги с гантелью|S|Raise your heel as high as you can, contracting the calf muscle.
+Подъемы на носок одной ноги с гантелью|S|Slowly lower your heel below the platform level, then switch legs.
+Подъемы на носок одной ноги с гантелью|M|Using momentum and bouncy movements at the bottom reduces muscle tension and overloads the Achilles tendon.
+Подъемы на носок одной ноги с гантелью|M|An incomplete range without lowering the heel below the platform level does not give the calf muscles the needed stretch.
+Подъемы на носок одной ноги с гантелью|M|Bending the knee of the supporting leg during the lift moves the load off the gastrocnemius and distorts the biomechanics of the movement.
+Подъемы на носок одной ноги с гантелью|T|Lightly hold a wall or post with your free hand only to control balance, without helping yourself by pulling.
+Подъемы на носок одной ноги с гантелью|T|At the top of the lift, a one-second pause is useful for reaching peak muscle contraction.
+Подъемы на носок одной ноги с гантелью|T|It is more practical to hold the dumbbell on the same side as the working leg to keep the natural path of the center of gravity.
+Подъемы на носок одной ноги с гантелью стоя|S|Stand holding a dumbbell in one hand, balancing on the foot on the same side.
+Подъемы на носок одной ноги с гантелью стоя|S|Place your toes on a raised surface, letting your heel hang.
+Подъемы на носок одной ноги с гантелью стоя|S|If needed, hold on to something with your free hand for balance.
+Подъемы на носок одной ноги с гантелью стоя|S|Slowly rise onto your toes as high as you can.
+Подъемы на носок одной ноги с гантелью стоя|S|Hold at the top, then slowly lower your heel below the platform level.
+Подъемы на носок одной ноги с гантелью стоя|M|Bouncy, quick movements at the bottom reduce effectiveness by shifting the load to the elastic recoil of the Achilles tendon.
+Подъемы на носок одной ноги с гантелью стоя|M|An incomplete range without lowering the heel below the support level keeps the calf muscles from stretching fully.
+Подъемы на носок одной ноги с гантелью стоя|M|Bending the supporting leg at the knee shifts the mechanical load from the gastrocnemius to the quadriceps.
+Подъемы на носок одной ноги с гантелью стоя|M|Shifting body weight to the outer edge of the foot creates excess pressure on the ankle ligaments.
+Подъемы на носок одной ноги с гантелью стоя|T|At the top of the lift, lock in the position for one to two seconds to reach maximum peak contraction.
+Подъемы на носок одной ноги с гантелью стоя|T|Use the free hand strictly to control balance, avoiding pulling the torso up.
+Подъемы на носок одной ноги с гантелью стоя|T|Lower the heel below the support smoothly over two to three seconds for effective eccentric load.
+Жим носками сидя в тренажере|S|Sit in the calf press machine with your back against the pad.
+Жим носками сидя в тренажере|S|Place the balls of your feet on the platform.
+Жим носками сидя в тренажере|S|Keep your knees slightly bent and your core tight.
+Жим носками сидя в тренажере|S|Press the weight by extending your ankles and contracting your calves.
+Жим носками сидя в тренажере|S|Slowly lower the weight for a full stretch of the calf muscles.
+Жим носками сидя в тренажере|M|Bouncy movements at the bottom move the load to the Achilles tendon instead of a quality muscle contraction.
+Жим носками сидя в тренажере|M|Bending and straightening the knees during the press turns the movement into a shortened leg press and reduces the load on the calves.
+Жим носками сидя в тренажере|M|An incomplete range of motion deprives the calf muscles of a deep stretch and peak contraction, slowing progress.
+Жим носками сидя в тренажере|M|Placing the feet on the platform with only the very tips of the toes creates a risk of the foot slipping under load.
+Жим носками сидя в тренажере|T|At the very top, hold a one-second pause for an emphasized contraction of the calf muscles.
+Жим носками сидя в тренажере|T|Lower the platform in a distinctly smooth way, controlling the stretch in the bottom part of the path.
+Жим носками сидя в тренажере|T|Keep the knees slightly soft through the whole set, avoiding sharp straightening of the joints.
+Подъемы на носки в гакк-машине|S|Position yourself in the squat machine with your back against the pad.
+Подъемы на носки в гакк-машине|S|Place the balls of your feet on the lower part of the platform.
+Подъемы на носки в гакк-машине|S|Keep your legs straight and your core tight.
+Подъемы на носки в гакк-машине|S|Raise your heels as high as you can, contracting your calf muscles.
+Подъемы на носки в гакк-машине|S|Slowly lower your heels for a full stretch of the calves.
+Подъемы на носки в гакк-машине|M|Bending the knees during the lift shifts the mechanical load to the quads and reduces the stimulus for the calf muscles.
+Подъемы на носки в гакк-машине|M|Bouncy jerks in the lower phase use the elastic recoil of the Achilles tendon instead of an active muscle contraction.
+Подъемы на носки в гакк-машине|M|A shortened range without an emphasized heel stretch at the bottom deprives the calf of its main growth stimulus.
+Подъемы на носки в гакк-машине|M|Placing the feet at the very edge of the platform on the tips of the toes creates a risk of slipping under load.
+Подъемы на носки в гакк-машине|T|Hold a one-second pause at the bottom point of maximum stretch to fully kill momentum.
+Подъемы на носки в гакк-машине|T|Keep the knees slightly soft but still through the whole set.
+Подъемы на носки в гакк-машине|T|At the top, emphasize the movement through the base of the big toe for peak contraction of the fibers.
+Подъемы на носки в машине Смита|S|Position yourself under the Smith machine bar so it rests on your upper back.
+Подъемы на носки в машине Смита|S|Stand on a raised surface with your toes on the edge.
+Подъемы на носки в машине Смита|S|Unrack the bar and keep your core tight.
+Подъемы на носки в машине Смита|S|Raise your heels as high as you can, contracting your calf muscles.
+Подъемы на носки в машине Смита|S|Slowly lower your heels below the platform level for a full stretch.
+Подъемы на носки в машине Смита|M|Bouncy movements at the bottom use the elasticity of the Achilles tendon instead of a muscle contraction, which reduces effectiveness.
+Подъемы на носки в машине Смита|M|Bending the knees during the lift moves the load to the quads and takes the calf muscles out of the work.
+Подъемы на носки в машине Смита|M|A shortened range without deeply lowering the heels deprives the muscle fibers of the needed stretch under load.
+Подъемы на носки в машине Смита|T|Make a distinct one-second pause at the bottom of the stretch and at the peak of the lift.
+Подъемы на носки в машине Смита|T|Keep the knees fixed with a minimal natural bend, not letting them move during the lift.
+Подъемы на носки в машине Смита|T|Place the feet so the support falls on the balls of the toes, giving stability and full freedom of heel movement.
+Подъем на носки стоя на степ-платформе|S|Stand on the edge of a step or platform with the front of your feet on the surface and your heels hanging off.
+Подъем на носки стоя на степ-платформе|S|Hold on to something for balance if needed.
+Подъем на носки стоя на степ-платформе|S|Rise onto your toes as high as you can, tensing your calves at the top.
+Подъем на носки стоя на степ-платформе|S|Hold for a moment, then slowly lower your heels below the step level.
+Подъем на носки стоя на степ-платформе|S|Keep your legs straight.
+Подъем на носки стоя на степ-платформе|M|A common mistake is using momentum and swaying the torso, which takes the target load off the lower leg muscles.
+Подъем на носки стоя на степ-платформе|M|Doing the movement with bent knees shifts the emphasis from the gastrocnemius to the soleus.
+Подъем на носки стоя на степ-платформе|M|Limiting the range without lowering the heels below the platform level keeps the muscle fibers from stretching fully.
+Подъем на носки стоя на степ-платформе|M|Too fast a pace and no hold at the top reduce mechanical tension in the muscles.
+Подъем на носки стоя на степ-платформе|T|At the bottom, a one-second pause is useful to rule out cushioning by the Achilles tendon.
+Подъем на носки стоя на степ-платформе|T|Hold a wall or support only to keep balance, without pulling yourself up with your hands.
+Подъем на носки стоя на степ-платформе|T|For an even load distribution, the push should land on the balls of the big toes.
+Вис на турнике|S|Grip the bar with your hands slightly wider than your shoulders.
+Вис на турнике|S|Hang with your arms straight and your feet off the floor.
+Вис на турнике|S|Keep your shoulders slightly down and breathe evenly.
+Вис на турнике|M|Shoulders raised to the ears: this makes it harder on the arms and uncomfortable for the shoulders.
+Вис на турнике|M|Swinging the body instead of a calm hang.
+Вис на турнике|T|Start with short sets and add seconds gradually.
+Вис на турнике|T|If your grip gives out, use straps or rest more often.
+Стульчик у стены|S|Lean your back against a wall and walk your feet forward.
+Стульчик у стены|S|Lower down until your thighs are parallel to the floor, with your knees over your feet.
+Стульчик у стены|S|Keep your back pressed against the wall and breathe evenly.
+Стульчик у стены|M|The knees drift forward past the toes.
+Стульчик у стены|M|The hands rest on the thighs and help hold the position.
+Стульчик у стены|T|Start with 20–30 seconds and add 5 seconds at a time.
+Стульчик у стены|T|Breathe evenly and do not hold your breath.
