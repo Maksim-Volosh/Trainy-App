@@ -1,7 +1,7 @@
 /** The engine names the main reason and what a limit took away; this puts them into words. */
 
 import type { Suggestion } from '../api/client';
-import { formatDate, formatNumber, formatWeight } from '../format';
+import { formatDate, formatWeight, paramText } from '../format';
 import { t, type TranslationKey } from '../i18n';
 
 type Reason = Suggestion['reasons'][number];
@@ -10,7 +10,7 @@ function params(reason: Reason, suggestion: Suggestion): Record<string, string> 
   const numbers = Object.fromEntries(
     Object.entries(reason.params).map(([key, value]) => [
       key,
-      key === 'day' ? formatDate(value) : formatNumber(Number(value)),
+      key === 'day' ? formatDate(value) : paramText(key, value),
     ]),
   );
   return {

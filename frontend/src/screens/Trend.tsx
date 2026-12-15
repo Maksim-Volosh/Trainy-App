@@ -1,7 +1,7 @@
 import { useState, type MouseEvent } from 'react';
 
 import type { Why } from '../api/client';
-import { formatDate, formatNumber, formatWeight } from '../format';
+import { formatDate, formatWeight, weightText } from '../format';
 import { t } from '../i18n';
 
 const WIDTH = 320;
@@ -83,7 +83,7 @@ export function TrendChart({
           <g key={value}>
             <line className="grid" x1={LEFT} x2={WIDTH - RIGHT} y1={y(value)} y2={y(value)} />
             <text x={LEFT - 6} y={y(value) + 4} textAnchor="end">
-              {formatNumber(Math.round(value))}
+              {weightText(value)}
             </text>
           </g>
         ))}
@@ -100,7 +100,7 @@ export function TrendChart({
                 y={TOP - 10}
                 textAnchor={group.key === 'then' ? 'start' : 'end'}
               >
-                {group.label} {formatNumber(Math.round(group.level * 10) / 10)}
+                {group.label} {weightText(group.level)}
               </text>
             </g>
           );

@@ -1,3 +1,4 @@
+import { weightText } from '../format';
 import { useCallback, useEffect, useState } from 'react';
 
 import {
@@ -254,7 +255,7 @@ export function Onboarding({ profile, onDone }: Props) {
             name={t('onboarding.qBar')}
             values={BARS}
             selected={bar}
-            label={(value) => t('onboarding.barKg', { weight: `${value}` })}
+            label={(value) => t('onboarding.barKg', { weight: weightText(value) })}
             onSelect={setBar}
           />
           <TrainerReply>{t('onboarding.eBar')}</TrainerReply>

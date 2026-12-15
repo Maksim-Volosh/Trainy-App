@@ -2,12 +2,13 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
 import { addBodyWeight, deleteBodyWeight, getBodyWeights, type BodyWeight } from '../api/client';
 import { Cell, LoadError, Skeleton } from '../components';
-import { formatDate, formatNumber, parseNumber, today } from '../format';
+import { formatDate, parseNumber, today, weightText } from '../format';
+import { fromDisplay, toDisplay } from '../units';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { LineChart } from './LineChart';
 
-const kg = (value: number) => t('mus.kg', { count: formatNumber(value) });
+const kg = (value: number) => t('mus.kg', { count: weightText(value) });
 
 /** The row of the profile: the latest weight, a tap opens the journal. */
 export function BodyWeightRow({ onOpen }: { onOpen: () => void }) {
@@ -48,7 +49,8 @@ export function BodyWeightScreen() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    const value = parseNumber(text);
+    const typed = parseNumber(text);
+    const value = typed === null ? null : fromDisplay(typed);
     if (value === null || value < 30 || value > 300) {
       setInvalid(true);
       return;
@@ -98,7 +100,7 @@ export function BodyWeightScreen() {
         </label>
         {invalid && (
           <p className="error" role="alert">
-            {t('weigh.invalid')}
+            {t('weigh.invalid', { min: weightText(30), max: weightText(300) })}
           </p>
         )}
         {failed && (
@@ -114,7 +116,11 @@ export function BodyWeightScreen() {
       ) : (
         <section className="card">
           <LineChart
-            rows={list.map((row) => ({ id: row.id, day: row.weighed_on, value: row.kg }))}
+            rows={list.map((row) => ({
+              id: row.id,
+              day: row.weighed_on,
+              value: toDisplay(row.kg),
+            }))}
             picked={at}
             onPick={setPicked}
             label={`${t('weigh.chart')}: ${kg(list[0].kg)} → ${kg(last.kg)}`}
@@ -128,7 +134,7 @@ export function BodyWeightScreen() {
               <small>{t('weigh.change')}</small>
               <small>
                 {change > 0 ? '+' : ''}
-                {formatNumber(Math.round(change * 10) / 10)} {t('weigh.unit')}
+                {weightText(change)} {t('weigh.unit')}
               </small>
             </p>
           )}

@@ -2,7 +2,8 @@ import { useCallback, useState } from 'react';
 
 import { getExerciseGraph, type ExerciseGraph as Graph, type GraphPoint } from '../api/client';
 import { LoadError, Skeleton } from '../components';
-import { formatDate, formatNumber, formatWeight } from '../format';
+import { formatDate, formatNumber, weightText } from '../format';
+import { toDisplay } from '../units';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 
@@ -79,7 +80,7 @@ export function niceStep(range: number): number {
 function format(metric: Metric, value: number): string {
   if (metric === 'reps') return t('graph.unitReps', { count: formatNumber(value) });
   if (metric === 'volume') return t('mus.kg', { count: formatNumber(Math.round(value)) });
-  return formatWeight(Math.round(value * 10) / 10);
+  return t('weight.kg', { weight: formatNumber(Math.round(value * 10) / 10) });
 }
 
 function Chart({
@@ -201,7 +202,7 @@ function Chart({
   );
 }
 
-const setText = (weight: number, reps: number) => `${formatNumber(weight)}×${reps}`;
+const setText = (weight: number, reps: number) => `${weightText(weight)}×${reps}`;
 
 /** What the figure under the finger was made of. */
 function Source({ point, metric }: { point: GraphPoint; metric: Metric }) {
@@ -211,7 +212,7 @@ function Source({ point, metric }: { point: GraphPoint; metric: Metric }) {
       <p className="hint xg-from">
         {t('graph.fromEstimate', {
           set: setText(weight, reps),
-          weight: formatNumber(weight),
+          weight: weightText(weight),
           reps: String(reps),
         })}
       </p>
@@ -279,7 +280,10 @@ export function ExerciseGraph({
       label,
       dots: days.flatMap((point, index) => {
         const value = valueOf(point, metric, count ?? 0);
-        return value !== null ? [{ index, value }] : [];
+        // Weights are drawn in the unit the user chose.
+        return value !== null
+          ? [{ index, value: metric === 'reps' ? value : toDisplay(value) }]
+          : [];
       }),
     }))
     .filter((one) => one.dots.length > 0);

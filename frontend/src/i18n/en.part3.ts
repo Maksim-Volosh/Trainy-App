@@ -152,6 +152,7 @@ export const enPart3: Partial<Record<TranslationKey, string>> = {
   'mus.kg': '{count} {unit}',
   'mus.setsByWeek': 'Sets by week',
   'mus.volumeByWeek': 'Volume by week, tonnes',
+  'mus.volumeByWeekLb': 'Volume by week, thousand {unit}',
   'mus.whatIsVolume': 'What is volume?',
   'mus.exercises': 'Exercises',
   'mus.sets': '{count} sets',

@@ -1,6 +1,6 @@
 import { createContext } from 'react';
 
-import { formatNumber } from '../format';
+import { weightText } from '../format';
 import { t } from '../i18n';
 
 const PLATES = [25, 20, 15, 10, 5, 2.5, 1.25];
@@ -23,12 +23,12 @@ export function plateLine(weight: number, { bar, smallest }: Gym): string | null
   const plates: string[] = [];
   for (const plate of PLATES.filter((p) => p >= smallest)) {
     while (left >= plate - 1e-9) {
-      plates.push(formatNumber(plate));
+      plates.push(weightText(plate));
       left -= plate;
     }
   }
   const text = plates.length ? t('plates.side', { plates: plates.join(' + ') }) : t('plates.empty');
   return Math.abs(total - weight) < 1e-9
     ? text
-    : t('plates.nearest', { text, weight: formatNumber(total) });
+    : t('plates.nearest', { text, weight: weightText(total) });
 }

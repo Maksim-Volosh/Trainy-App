@@ -1,5 +1,6 @@
 import type { History, Status } from './api/client';
-import { t } from './i18n';
+import { getLanguage, t } from './i18n';
+import { toDisplay } from './units';
 
 const dayFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' });
 const dateFormat = new Intl.DateTimeFormat('ru-RU', {
@@ -43,18 +44,39 @@ export function formatStatus(status: Status, since?: string | null): string {
 }
 
 export function formatNumber(value: number): string {
-  return value.toLocaleString('ru-RU');
+  return value.toLocaleString(getLanguage() === 'en' ? 'en-US' : 'ru-RU');
 }
+
+/** A weight in kilograms as the number shown in the unit the user chose. */
+export const weightText = (kg: number): string => formatNumber(toDisplay(kg));
+
+/** The values of a hint that are weights, in kilograms; the others are plain numbers. */
+const WEIGHT_PARAMS = new Set([
+  'step',
+  'usual',
+  'last',
+  'before',
+  'after',
+  'heavy',
+  'keep',
+  'done_weight',
+  'weight',
+  'would_be',
+  'now',
+]);
+
+export const paramText = (key: string, value: string | number): string =>
+  WEIGHT_PARAMS.has(key) ? weightText(Number(value)) : formatNumber(Number(value));
 
 /** Negative weights are the help of an assisting machine. */
 export function formatWeight(weight: number): string {
   return weight < 0
-    ? t('weight.help', { weight: formatNumber(-weight) })
-    : t('weight.kg', { weight: formatNumber(weight) });
+    ? t('weight.help', { weight: weightText(-weight) })
+    : t('weight.kg', { weight: weightText(weight) });
 }
 
 export function formatSet(set: Pick<History['sets'][number], 'type' | 'weight' | 'reps'>): string {
-  const text = `${set.weight.toLocaleString('ru-RU')}×${set.reps}`;
+  const text = `${weightText(set.weight)}×${set.reps}`;
   return set.type === 'work' ? text : `${text} (${t(`set.${set.type}`)})`;
 }
 

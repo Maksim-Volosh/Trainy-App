@@ -1,3 +1,4 @@
+import { stepFromDisplay } from '../units';
 import { useCallback, useState, type FormEvent } from 'react';
 
 import {
@@ -17,6 +18,7 @@ import {
   formatStatus,
   formatTimedSet,
   formatWeight,
+  weightText,
   today,
   type RecordKind,
 } from '../format';
@@ -48,7 +50,7 @@ function toNumber(value: string): number | null {
 
 function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => void }) {
   const { settings, defaults } = exercise;
-  const [step, setStep] = useState(settings.step?.toString() ?? '');
+  const [step, setStep] = useState(settings.step == null ? '' : weightText(settings.step));
   const [rest, setRest] = useState(settings.rest_seconds?.toString() ?? '');
   const [weightType, setWeightType] = useState<WeightType>(
     settings.weight_type ?? defaults.weight_type,
@@ -62,7 +64,7 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
     event.preventDefault();
     setStatus('saving');
     saveExerciseSettings(exercise.id, {
-      step: toNumber(step),
+      step: toNumber(step) === null ? null : stepFromDisplay(toNumber(step)!),
       rest_seconds: toNumber(rest),
       weight_type: weightType === defaults.weight_type ? null : weightType,
       note: note.trim() || null,
@@ -95,7 +97,7 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
             <input
               inputMode="decimal"
               value={step}
-              placeholder={defaults.step.toString()}
+              placeholder={weightText(defaults.step)}
               onChange={(event) => setStep(event.target.value)}
             />
           </label>

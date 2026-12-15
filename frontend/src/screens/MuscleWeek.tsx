@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import type { MuscleProgress, MuscleTrend, MuscleVolume } from '../api/client';
 import { formatNumber } from '../format';
+import { getUnit, toDisplay } from '../units';
 import { t } from '../i18n';
 
 const rangeFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
@@ -18,11 +19,11 @@ const round = (value: number) => Math.round(value * 10) / 10;
 
 /** Volume is the weight lifted in total, in kilograms: "21 200 кг". */
 export function formatVolume(kilos: number): string {
-  return t('mus.kg', { count: formatNumber(Math.round(kilos)) });
+  return t('mus.kg', { count: formatNumber(Math.round(toDisplay(kilos))) });
 }
 
 /** The same in tonnes without the unit, for the narrow columns of a chart. */
-const inTonnes = (kilos: number) => formatNumber(Math.round(kilos / 100) / 10);
+const inTonnes = (kilos: number) => formatNumber(Math.round(toDisplay(kilos) / 100) / 10);
 
 function Chart({
   values,
@@ -93,7 +94,7 @@ function Row({
         <div className="mus-more">
           <h3>{t('mus.setsByWeek')}</h3>
           <Chart values={trend.sets} weeks={weeks} at={at} format={(v) => `${round(v)}`} />
-          <h3>{t('mus.volumeByWeek')}</h3>
+          <h3>{t(getUnit() === 'kg' ? 'mus.volumeByWeek' : 'mus.volumeByWeekLb')}</h3>
           <Chart values={trend.load} weeks={weeks} at={at} format={inTonnes} />
           {trend.top.length > 0 && (
             <>

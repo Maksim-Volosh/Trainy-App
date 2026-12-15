@@ -20,9 +20,10 @@ import {
 import { ACCENTS, applyAccent, applyBlueCups } from '../accent';
 import { BodyWeightRow } from './BodyWeight';
 import { Cell, LoadError, Skeleton } from '../components';
-import { formatNumber, parseNumber } from '../format';
+import { parseNumber, weightText } from '../format';
+import { fromDisplay, getUnit, setUnit } from '../units';
 import type { IconName } from '../icons';
-import { options, t, type TranslationKey } from '../i18n';
+import { getLanguage, options, setLanguage, t, unitLabel, type TranslationKey } from '../i18n';
 import { addToHome, canAddToHome } from '../telegram';
 import { useLoad } from '../useLoad';
 import { ProfileForm, type ProfileField } from './ProfileForm';
@@ -111,9 +112,10 @@ function Gym({ coach, change }: { coach: CoachSettings; change: SaveCoach }) {
         {t('profile.bar')}
         <input
           inputMode="decimal"
-          defaultValue={formatNumber(coach.bar_weight)}
+          defaultValue={weightText(coach.bar_weight)}
           onBlur={(event) => {
-            const bar = parseNumber(event.target.value);
+            const typed = parseNumber(event.target.value);
+            const bar = typed === null ? null : fromDisplay(typed);
             if (bar !== null && bar >= 0 && bar <= 50) change({ bar_weight: bar });
           }}
         />
@@ -126,7 +128,7 @@ function Gym({ coach, change }: { coach: CoachSettings; change: SaveCoach }) {
         >
           {PLATE_SIZES.map((size) => (
             <option key={size} value={size}>
-              {formatNumber(size)}
+              {weightText(size)}
             </option>
           ))}
         </select>
@@ -437,6 +439,7 @@ const TITLES = {
   coach: 'profile.addons',
   accent: 'profile.accent',
   targets: 'profile.targets',
+  language: 'profile.language',
 } as const;
 export type SettingsSection = keyof typeof TITLES;
 
@@ -449,6 +452,7 @@ const SECTION_ICONS: Record<SettingsSection, IconName> = {
   coach: 'bulb',
   accent: 'palette',
   targets: 'target',
+  language: 'swap',
 };
 
 function useData(version: number) {
@@ -471,6 +475,43 @@ function useData(version: number) {
     }, [version]),
   );
   return { settings, profile, coach };
+}
+
+/** Language and weight unit live on the device and the app starts over when one changes. */
+function LanguageAndUnits() {
+  return (
+    <section className="card">
+      <fieldset>
+        <legend>{t('profile.languageLabel')}</legend>
+        {(['ru', 'en'] as const).map((language) => (
+          <button
+            key={language}
+            type="button"
+            className="chip"
+            aria-pressed={getLanguage() === language}
+            onClick={() => getLanguage() !== language && setLanguage(language)}
+          >
+            {t(`language.${language}`)}
+          </button>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend>{t('profile.unitLabel')}</legend>
+        {(['kg', 'lb'] as const).map((unit) => (
+          <button
+            key={unit}
+            type="button"
+            className="chip"
+            aria-pressed={getUnit() === unit}
+            onClick={() => getUnit() !== unit && setUnit(unit)}
+          >
+            {t(`unit.${unit}`)}
+          </button>
+        ))}
+      </fieldset>
+      <p className="hint">{t('profile.unitHint')}</p>
+    </section>
+  );
 }
 
 /** One section of the profile, on its own screen. */
@@ -496,6 +537,8 @@ export function SettingsScreen({
     switch (section) {
       case 'about':
         return <Questionnaire initial={profile.data!} onSaved={onSaved} />;
+      case 'language':
+        return <LanguageAndUnits />;
       case 'rest':
         return (
           <SettingsCard initial={app}>
@@ -638,8 +681,8 @@ export function ProfileScreen({
       'gym',
       own &&
         t('profile.gymValue', {
-          bar: formatNumber(own.bar_weight),
-          plate: formatNumber(own.smallest_plate),
+          bar: weightText(own.bar_weight),
+          plate: weightText(own.smallest_plate),
         }),
     ],
     [
@@ -679,6 +722,14 @@ export function ProfileScreen({
             />
           </li>
         ))}
+        <li>
+          <Cell
+            icon="swap"
+            title={t('profile.language')}
+            value={`${t(`language.${getLanguage()}`)}, ${unitLabel()}`}
+            onClick={() => onSection('language')}
+          />
+        </li>
         <li>
           <Cell
             icon="palette"

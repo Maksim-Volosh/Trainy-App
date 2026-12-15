@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { History, Suggestion } from '../api/client';
-import { formatDate, formatNumber, formatWeight } from '../format';
+import { formatDate, formatWeight, paramText, weightText } from '../format';
 import { t } from '../i18n';
 import { conclusion } from './conclusion';
 import { typeMark } from './SetRow';
@@ -12,7 +12,7 @@ export function reasonText(reason: Reason, suggestion: Suggestion): string {
   const params = Object.fromEntries(
     Object.entries(reason.params).map(([key, value]) => [
       key,
-      key === 'day' ? formatDate(value) : formatNumber(Number(value)),
+      key === 'day' ? formatDate(value) : paramText(key, value),
     ]),
   );
   // What became of the usual weight is said together with it.
@@ -89,7 +89,7 @@ export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
         <p>
           {t('hint.leadIns', {
             sets: suggestion.lead_ins
-              .map((set) => `${formatNumber(set.weight)}×${set.reps}`)
+              .map((set) => `${weightText(set.weight)}×${set.reps}`)
               .join(', '),
           })}
         </p>

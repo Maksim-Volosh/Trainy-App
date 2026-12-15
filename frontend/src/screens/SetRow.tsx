@@ -2,7 +2,8 @@ import { useContext, useState } from 'react';
 
 import type { SetType, WorkoutExercise } from '../api/client';
 import { Sheet } from '../components';
-import { formatNumber, parseNumber } from '../format';
+import { formatNumber, parseNumber, weightText } from '../format';
+import { fromDisplay, toDisplay } from '../units';
 import { t } from '../i18n';
 import { GymContext, plateLine } from './plates';
 import { Icon } from '../icons';
@@ -20,7 +21,14 @@ export function typeMark(type: SetType, number: number): string {
   return TYPE_MARKS[type] || `${number}`;
 }
 
-export const toFieldText = (value: number | null) => (value === null ? '' : formatNumber(value));
+/** A weight in kilograms as the text of the weight field. */
+export const toFieldText = (value: number | null) => (value === null ? '' : weightText(value));
+
+/** The weight typed into the field, in kilograms; null when it is not a number. */
+export function fieldKg(text: string): number | null {
+  const typed = parseNumber(text);
+  return typed === null ? null : fromDisplay(typed);
+}
 
 /** What the number in the weight field means for this exercise. */
 export function weightCaption(item: WorkoutExercise): string {
@@ -88,7 +96,7 @@ interface Props {
 export function SetEntry({ number, fields, item, onChange, onDrop }: Props) {
   const [choosing, setChoosing] = useState(false);
   const gym = useContext(GymContext);
-  const weight = parseNumber(fields.weight);
+  const weight = fieldKg(fields.weight);
   const plates =
     gym && weight !== null && item.equipment === 'barbell' && item.weight_type === 'total'
       ? plateLine(weight, gym)
@@ -123,7 +131,7 @@ export function SetEntry({ number, fields, item, onChange, onDrop }: Props) {
           label={t('workout.weight')}
           caption={weightCaption(item)}
           value={fields.weight}
-          step={item.step}
+          step={Math.round(toDisplay(item.step) * 100) / 100}
           // Assisted exercises have a negative weight.
           min={item.weight_type === 'assisted' ? -1000 : 0}
           mode="decimal"

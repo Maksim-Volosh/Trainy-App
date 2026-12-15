@@ -20,11 +20,20 @@ import {
 import { Thumb } from '../animations/ExerciseVideo';
 import { Chips, Sheet } from '../components';
 import { RecordMark } from '../RecordMark';
-import { formatClock, formatNumber, formatWeight, parseNumber, today } from '../format';
+import {
+  formatClock,
+  formatNumber,
+  formatWeight,
+  paramText,
+  parseNumber,
+  today,
+  weightText,
+} from '../format';
 import { options, t } from '../i18n';
 import { notify } from '../notify';
 import { confirm } from '../telegram';
-import { SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
+import { getUnit, STEP_CHOICES, stepFromDisplay } from '../units';
+import { fieldKg, SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
 import { offeredWouldBe } from './conclusion';
 import { HardshipSheet, hardshipName } from './Hardship';
 import { PainSheet, painText } from './Pain';
@@ -35,12 +44,11 @@ import { Icon } from '../icons';
 
 const RESERVES = [0, 1, 2, 3, 4];
 const PAIR_RESTS = [90, 120, 150, 180];
-const STEPS = [0.5, 1, 1.25, 2, 2.5, 5, 10];
 
 const reserveLabel = (value: number) => (value === 4 ? '4+' : `${value}`);
 
 function toValues(fields: Fields): Pick<SetValues, 'type' | 'weight' | 'reps'> | null {
-  const weight = parseNumber(fields.weight);
+  const weight = fieldKg(fields.weight);
   const reps = parseNumber(fields.reps);
   if (weight === null || reps === null || reps < 0 || !Number.isInteger(reps)) return null;
   return { type: fields.type, weight, reps };
@@ -361,7 +369,8 @@ function StepSheet(props: { item: WorkoutExercise; onSaved: () => void; onClose:
   const [own, setOwn] = useState('');
   const [failed, setFailed] = useState(false);
   const custom = parseNumber(own);
-  const valid = custom !== null && custom > 0 && custom <= 50 && Number.isInteger(custom * 4);
+  const valid =
+    custom !== null && custom > 0 && stepFromDisplay(custom) > 0 && stepFromDisplay(custom) <= 50;
 
   const save = async (step: number) => {
     const id = props.item.exercise_id;
@@ -379,13 +388,13 @@ function StepSheet(props: { item: WorkoutExercise; onSaved: () => void; onClose:
     <Sheet title={t('step.title')} onClose={props.onClose}>
       <p className="hint">{t('step.text')}</p>
       <div className="chips">
-        {STEPS.map((value) => (
+        {STEP_CHOICES[getUnit()].map((value) => (
           <button
             key={value}
             type="button"
             className="chip"
-            aria-pressed={props.item.step === value}
-            onClick={() => void save(value)}
+            aria-pressed={props.item.step === stepFromDisplay(value)}
+            onClick={() => void save(stepFromDisplay(value))}
           >
             {formatNumber(value)}
           </button>
@@ -398,7 +407,7 @@ function StepSheet(props: { item: WorkoutExercise; onSaved: () => void; onClose:
         value={own}
         onChange={(event) => setOwn(event.target.value)}
       />
-      <button type="button" disabled={!valid} onClick={() => void save(custom!)}>
+      <button type="button" disabled={!valid} onClick={() => void save(stepFromDisplay(custom!))}>
         {t('save')}
       </button>
       {failed && <p className="error">{t('workout.failed')}</p>}
@@ -823,10 +832,15 @@ export function ExerciseBlock(props: Props) {
                 ? 'reason.goal_kept_reserve'
                 : `reason.${item.adjustment.code}`,
             {
-              ...item.adjustment.params,
+              ...Object.fromEntries(
+                Object.entries(item.adjustment.params).map(([key, value]) => [
+                  key,
+                  paramText(key, value as string | number),
+                ]),
+              ),
               low: `${item.plan?.reps_low}`,
               high: `${item.plan?.reps_high}`,
-              step: formatNumber(item.step),
+              step: weightText(item.step),
               keep: formatWeight(
                 (item.adjustment.weight ?? 0) - Number(item.adjustment.params.step ?? 0),
               ),
@@ -909,7 +923,7 @@ export function ExerciseBlock(props: Props) {
           <strong>{t('workout.left', { count: `${left.length}` })}</strong>
           <ul className="left-list">
             {left.map((row, index) => {
-              const weight = parseNumber(row.fields.weight);
+              const weight = fieldKg(row.fields.weight);
               const open = picked === row.id;
               return (
                 <li key={row.id} {...(left.length > 1 ? dragLeft(index) : {})}>

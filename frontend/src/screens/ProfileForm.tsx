@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 
 import type { ProfileData } from '../api/client';
 import { Chips } from '../components';
-import { parseNumber } from '../format';
+import { parseNumber, weightText } from '../format';
+import { fromDisplay } from '../units';
 import { options, t, type TranslationKey } from '../i18n';
 
 type Experience = NonNullable<ProfileData['experience']>;
@@ -113,8 +114,19 @@ export function ProfileForm({ profile, fields, onChange, bare }: Props) {
         {t(label)}
         <input
           inputMode="decimal"
-          defaultValue={profile[field]?.toString() ?? ''}
-          onChange={(event) => onChange({ [field]: parseNumber(event.target.value) })}
+          defaultValue={
+            profile[field] == null
+              ? ''
+              : field === 'body_weight'
+                ? weightText(profile[field])
+                : profile[field].toString()
+          }
+          onChange={(event) => {
+            const typed = parseNumber(event.target.value);
+            onChange({
+              [field]: field === 'body_weight' && typed !== null ? fromDisplay(typed) : typed,
+            });
+          }}
         />
       </label>
     );

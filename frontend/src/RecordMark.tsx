@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 
 import type { RecordInfo } from './api/client';
 import { Cup, Sheet } from './components';
-import { formatDate, formatNumber, formatWeight } from './format';
+import { formatDate, formatWeight, weightText } from './format';
 import { t } from './i18n';
 import { ShareButton } from './ShareButton';
 
@@ -35,8 +35,8 @@ function Why({ record, set }: { record: RecordInfo; set: Result }) {
       } else if (kind === 'estimate' && record.before_estimate != null) {
         lines.push(
           t('recordInfo.gold.estimate', {
-            now: formatNumber(Math.round(set.weight * (1 + set.reps / 30) * 10) / 10),
-            before: formatNumber(record.before_estimate),
+            now: weightText(Math.round(set.weight * (1 + set.reps / 30) * 10) / 10),
+            before: weightText(record.before_estimate),
           }),
         );
       }

@@ -1,6 +1,7 @@
 /** A picture for a Telegram story, drawn on a canvas in the look of the app. */
 import { createShare } from './api/client';
-import { formatDate, formatNumber } from './format';
+import { formatDate, formatNumber, weightText } from './format';
+import { toDisplay } from './units';
 import { t } from './i18n';
 
 const W = 1080;
@@ -105,8 +106,8 @@ export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
     const y = SAFE_TOP + 330 + name.length * 120 + 170;
     c.fillStyle = accent;
     c.font = `800 330px ${DISPLAY}`;
-    c.fillText(formatNumber(card.weight), SIDE, y);
-    const figure = c.measureText(formatNumber(card.weight)).width;
+    c.fillText(weightText(card.weight), SIDE, y);
+    const figure = c.measureText(weightText(card.weight)).width;
     c.fillStyle = text;
     c.font = `700 96px ${DISPLAY}`;
     c.fillText(t('share.kg'), SIDE + figure + 28, y);
@@ -126,7 +127,7 @@ export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
         : [[`${card.minutes}`, t('done.minutes')] as [string, string]]),
       [`${card.exercises}`, t('done.exercises')],
       [`${card.sets}`, t('done.sets')],
-      [formatNumber(Math.round(card.volume)), t('share.volumeKg')],
+      [formatNumber(Math.round(toDisplay(card.volume))), t('share.volumeKg')],
     ];
     const col = (W - SIDE * 2) / 2;
     stats.forEach(([figure, label], i) => {
