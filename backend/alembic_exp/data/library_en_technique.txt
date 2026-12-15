@@ -3828,3 +3828,156 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Тяга к подбородку в машине Смита|T|Start the movement by spreading and raising the elbows out to the sides, without squeezing the bar too hard.
 Тяга к подбородку в машине Смита|T|Use a grip slightly wider than your shoulders to reduce joint stress.
 Тяга к подбородку в машине Смита|T|At the top of the range, hold a one-second pause to lock in the middle delt contraction.
+Планка уголком|S|Start in a standard plank with your hands under your shoulders.
+Планка уголком|S|Keep your core tight and your body straight.
+Планка уголком|S|Raise your hips up and back, forming an inverted V.
+Планка уголком|S|Hold this pike position, keeping tension in your core.
+Планка уголком|S|Return to the plank and repeat.
+Планка уголком|M|Arching the lower back when returning to the plank overloads the lumbar spine and takes the abs out of the work.
+Планка уголком|M|Bending the knees while raising the hips reduces the hamstring stretch and the load on the abdominal muscles.
+Планка уголком|M|Craning the neck and looking forward instead of keeping the head neutral strains the cervical spine.
+Планка уголком|T|Initiate the hip raise with a conscious contraction of the abs, not by simply pushing off with the shoulders.
+Планка уголком|T|At the top, actively push the palms into the floor, sending the tailbone straight up and back.
+Планка уголком|T|Return to the horizontal position under control, without letting the hips drop sharply.
+Упражнение на ручном велотренажере|S|Sit at the arm ergometer with your feet on the floor.
+Упражнение на ручном велотренажере|S|Grip the handles with both hands at shoulder level.
+Упражнение на ручном велотренажере|S|Keep your core tight and your posture upright.
+Упражнение на ручном велотренажере|S|Turn the pedals with your arms in a smooth circular motion.
+Упражнение на ручном велотренажере|S|Keep a steady pace and breathe rhythmically.
+Упражнение на ручном велотренажере|M|Slouching and leaning the torso forward overload the neck and reduce the stabilizing work of the abs.
+Упражнение на ручном велотренажере|M|Setting the handle height wrong forces you to raise the shoulders too high or hyperextend the elbows.
+Упражнение на ручном велотренажере|M|Jerky turning of the handles instead of a smooth circular motion reduces efficiency and overloads the shoulder joints.
+Упражнение на ручном велотренажере|T|Adjust the height of the axis of rotation to about mid-chest or shoulder level.
+Упражнение на ручном велотренажере|T|Alternate turning the handles forward and backward for a balanced load on the front and back of the shoulder girdle.
+Упражнение на ручном велотренажере|T|Keep the abs lightly tensed to prevent the torso from swaying side to side.
+Обратные подъемы штанги на бицепс|S|Stand with your feet shoulder-width apart, holding the barbell with an overhand grip, hands shoulder-width apart.
+Обратные подъемы штанги на бицепс|S|Keep your elbows close to your torso and your upper arms still.
+Обратные подъемы штанги на бицепс|S|Inhale and brace your abs. Bending the elbows, curl the bar up, focusing on using your forearm muscles.
+Обратные подъемы штанги на бицепс|S|Raise the bar to chest level, making sure your wrists stay straight throughout the movement.
+Обратные подъемы штанги на бицепс|S|As you exhale, slowly lower the bar back to the starting position under control.
+Обратные подъемы штанги на бицепс|M|Bending the wrists back overloads the wrist joints and reduces control of the weight.
+Обратные подъемы штанги на бицепс|M|Swinging the torso to throw the weight up takes load off the target muscles and creates a risk of lower back injury.
+Обратные подъемы штанги на бицепс|M|Flaring the elbows out to the sides during the curl shifts the effort to the shoulders and worsens isolation.
+Обратные подъемы штанги на бицепс|M|Dropping the bar abruptly takes stimulation away from the muscles in the eccentric phase.
+Обратные подъемы штанги на бицепс|T|Using an EZ-bar instead of a straight bar helps reduce unnatural strain on the wrists.
+Обратные подъемы штанги на бицепс|T|Keep the wrists rigidly fixed in line with the forearms through the whole range of motion.
+Обратные подъемы штанги на бицепс|T|A short pause at the top of the lift increases the peak contraction of the brachioradialis.
+Подъем EZ-штанги на скамье Скотта|S|Sit at the preacher bench with an EZ-bar.
+Подъем EZ-штанги на скамье Скотта|S|Place your upper arms on the pad and make sure they are fully supported.
+Подъем EZ-штанги на скамье Скотта|S|Hold the EZ-bar with an underhand grip, hands shoulder-width apart.
+Подъем EZ-штанги на скамье Скотта|S|Start with your arms fully extended and the bar at the bottom.
+Подъем EZ-штанги на скамье Скотта|S|Inhale and brace your abs. As you exhale, curl the bar toward your shoulders, isolating the biceps.
+Подъем EZ-штанги на скамье Скотта|S|Keep your upper arms still, moving only your forearms.
+Подъем EZ-штанги на скамье Скотта|S|Lift the bar until your biceps are fully contracted.
+Подъем EZ-штанги на скамье Скотта|S|Pause briefly at the top of the movement.
+Подъем EZ-штанги на скамье Скотта|S|Slowly lower the bar back to the starting position, controlling the descent and fully extending your arms.
+Подъем EZ-штанги на скамье Скотта|M|Lifting the elbows off the bench pad during the curl shifts the load to the deltoids and reduces biceps isolation.
+Подъем EZ-штанги на скамье Скотта|M|Dropping the bar abruptly and without control at the bottom creates dangerous stretch in the distal biceps tendons and raises the risk of injury.
+Подъем EZ-штанги на скамье Скотта|M|Lifting the bar too high toward the chin puts the forearms in a strictly vertical position, so the working tension in the biceps disappears completely.
+Подъем EZ-штанги на скамье Скотта|M|Bending the wrists too far toward you overloads the forearm ligaments and interferes with proper work of the target muscles.
+Подъем EZ-штанги на скамье Скотта|T|Adjust the seat height so the armpits press firmly against the top edge of the pad without slouching in the upper back.
+Подъем EZ-штанги на скамье Скотта|T|Keep the hands neutral through the whole path, tilted slightly away from you.
+Подъем EZ-штанги на скамье Скотта|T|Lower the bar under control over two to three seconds, smoothly slowing the movement before fully extending the elbows.
+Молотковые сгибания на скамье Скотта|S|Sit at the preacher bench with your arms on the pad, holding dumbbells in a neutral (hammer) grip with your palms facing each other.
+Молотковые сгибания на скамье Скотта|S|Curl the dumbbells toward your shoulders, keeping your palms facing each other throughout the movement.
+Молотковые сгибания на скамье Скотта|S|Squeeze your biceps at the top.
+Молотковые сгибания на скамье Скотта|S|Lower the dumbbells back down under control.
+Молотковые сгибания на скамье Скотта|M|Lifting the elbows off the bench pad during the curl reduces isolation of the target muscles and shifts the load to the shoulder joints.
+Молотковые сгибания на скамье Скотта|M|Dropping the weight abruptly and fully extending the elbows at the bottom creates a dangerous peak load on the distal biceps tendons.
+Молотковые сгибания на скамье Скотта|M|Turning the palms up during the curl shifts the emphasis from the brachialis to the biceps brachii, breaking the mechanics of the neutral grip.
+Молотковые сгибания на скамье Скотта|M|Using too much weight while leaning the torso back cancels the isolating effect of the preacher bench.
+Молотковые сгибания на скамье Скотта|T|Adjust the seat height of the preacher bench so the armpits press firmly against the top edge of the pad without excessive rounding of the back.
+Молотковые сгибания на скамье Скотта|T|Lower the dumbbells under control, keeping a slight angle in the elbow joint in the bottom phase of the range.
+Молотковые сгибания на скамье Скотта|T|At the top of the lift, hold a one-second pause with maximum static muscle tension.
+Молотковые сгибания с гантелями через корпус|S|Stand upright holding a dumbbell in each hand at your sides.
+Молотковые сгибания с гантелями через корпус|S|Keep your elbows close to your torso and your core tight.
+Молотковые сгибания с гантелями через корпус|S|Curl one dumbbell diagonally across toward the opposite shoulder.
+Молотковые сгибания с гантелями через корпус|S|Squeeze the biceps at the top, then slowly lower the weight.
+Молотковые сгибания с гантелями через корпус|S|Alternate arms or do all the reps on one side.
+Молотковые сгибания с гантелями через корпус|M|Swinging the torso and using momentum reduce the load on the target muscles and raise the risk of lower back injury.
+Молотковые сгибания с гантелями через корпус|M|Moving the elbow far forward or out to the side shifts the tension from the biceps and brachialis to the front head of the deltoid.
+Молотковые сгибания с гантелями через корпус|M|Dropping the dumbbell abruptly and without control removes the eccentric phase of the movement and overloads the elbow ligaments.
+Молотковые сгибания с гантелями через корпус|T|Keep a strict neutral grip through the whole movement, without turning the hand outward.
+Молотковые сгибания с гантелями через корпус|T|At the top near the opposite shoulder, a one-second pause helps emphasize peak contraction.
+Молотковые сгибания с гантелями через корпус|T|To minimize cheating, keep your shoulders down and your core in constant tension.
+Подъем гантели на бицепс сидя на скамье Скотта|S|Sit at the preacher bench with your armpits on the top of the pad.
+Подъем гантели на бицепс сидя на скамье Скотта|S|Hold a dumbbell in each hand with an underhand grip.
+Подъем гантели на бицепс сидя на скамье Скотта|S|Rest the backs of your upper arms on the pad.
+Подъем гантели на бицепс сидя на скамье Скотта|S|Inhale and brace your abs. As you exhale, curl the dumbbells toward your shoulders, focusing on your biceps.
+Подъем гантели на бицепс сидя на скамье Скотта|S|Keep your upper arms still on the pad throughout the movement.
+Подъем гантели на бицепс сидя на скамье Скотта|S|Squeeze your biceps at the top of the curl.
+Подъем гантели на бицепс сидя на скамье Скотта|S|Slowly lower the dumbbells back to the starting position under control.
+Подъем гантели на бицепс сидя на скамье Скотта|M|Lifting the elbows off the pad while trying to lift the weight overloads the front delt and reduces biceps isolation.
+Подъем гантели на бицепс сидя на скамье Скотта|M|Fully snapping the elbow joints straight at the bottom creates dangerous strain on the ligaments and tendons.
+Подъем гантели на бицепс сидя на скамье Скотта|M|Bending the wrists back during the lift overloads the wrist joints instead of the target muscles.
+Подъем гантели на бицепс сидя на скамье Скотта|T|Lower the dumbbells under control over 2–3 seconds, keeping a minimal bend in the elbows at the bottom.
+Подъем гантели на бицепс сидя на скамье Скотта|T|Keep the wrists neutral or slightly bent inward through the whole range.
+Подъем гантели на бицепс сидя на скамье Скотта|T|Do the exercise one arm at a time if you need to correct an imbalance in strength or size.
+Поочередные молотковые сгибания на наклонной скамье|S|Sit on an incline bench with your back against the pad.
+Поочередные молотковые сгибания на наклонной скамье|S|Hold a dumbbell in each hand at your sides, palms facing your body.
+Поочередные молотковые сгибания на наклонной скамье|S|Lean back and keep your back flat against the bench.
+Поочередные молотковые сгибания на наклонной скамье|S|Inhale and brace your abs. As you exhale, curl one dumbbell toward your shoulder, keeping your palm facing your body (hammer grip).
+Поочередные молотковые сгибания на наклонной скамье|S|Keep your elbow still and focus on isolating the biceps.
+Поочередные молотковые сгибания на наклонной скамье|S|Slowly lower the dumbbell back to the starting position.
+Поочередные молотковые сгибания на наклонной скамье|S|Alternate arms with each rep, keeping the movement controlled for each arm.
+Поочередные молотковые сгибания на наклонной скамье|M|Moving the elbows forward during the curl shifts part of the load from the arm muscles to the front delts.
+Поочередные молотковые сгибания на наклонной скамье|M|Lifting the back off the bench and swinging the torso create momentum and reduce isolation of the target muscles.
+Поочередные молотковые сгибания на наклонной скамье|M|Supinating the hand during the curl shifts the emphasis from the brachialis and forearms to the inner part of the biceps, defeating the point of the hammer grip.
+Поочередные молотковые сгибания на наклонной скамье|M|Dropping the dumbbell abruptly in the lowering phase deprives the muscles of useful eccentric load and raises the risk of tendon injury.
+Поочередные молотковые сгибания на наклонной скамье|T|The optimal bench incline is 45–60 degrees for a good stretch without extra stress on the shoulder joint.
+Поочередные молотковые сгибания на наклонной скамье|T|Start the movement of the second arm only after the first dumbbell has been fully lowered under control to the starting point.
+Поочередные молотковые сгибания на наклонной скамье|T|Keep the wrists fixed in a neutral position along the whole path of the movement.
+Сгибания Зоттмана одной рукой на скамье Скотта|S|Sit at the preacher bench with one arm on the pad, holding a dumbbell with an underhand grip.
+Сгибания Зоттмана одной рукой на скамье Скотта|S|Curl the dumbbell toward your shoulder.
+Сгибания Зоттмана одной рукой на скамье Скотта|S|At the top, rotate your wrist so your palm faces down.
+Сгибания Зоттмана одной рукой на скамье Скотта|S|Lower the dumbbell with this overhand grip.
+Сгибания Зоттмана одной рукой на скамье Скотта|S|At the bottom, rotate back to the underhand grip.
+Сгибания Зоттмана одной рукой на скамье Скотта|S|Do all the reps on one side, then switch.
+Сгибания Зоттмана одной рукой на скамье Скотта|M|Lifting the elbow off the preacher bench shifts the mechanical load from the biceps to the front delt.
+Сгибания Зоттмана одной рукой на скамье Скотта|M|Dropping the dumbbell too fast and without control reduces the stimulus for the forearms in the key eccentric phase.
+Сгибания Зоттмана одной рукой на скамье Скотта|M|Rotating the hand too early, before reaching the top or bottom point, blurs the emphasis between the lifting and lowering phases.
+Сгибания Зоттмана одной рукой на скамье Скотта|M|Fully locking or hyperextending the elbow joint at the bottom puts excess tension on the distal biceps tendon.
+Сгибания Зоттмана одной рукой на скамье Скотта|T|The armpit should be pressed firmly against the top edge of the preacher bench to rule out extra movement of the humerus.
+Сгибания Зоттмана одной рукой на скамье Скотта|T|Lower the weight with the overhand grip slowly, keeping a tempo of 2–3 seconds.
+Сгибания Зоттмана одной рукой на скамье Скотта|T|Choose the working weight based on your forearms, since the pronated grip on the way down is weaker than the supinated grip on the way up.
+Подъем на бицепс в тренажере на скамье Скотта|S|Sit at the biceps curl machine with your upper arms resting on the pad.
+Подъем на бицепс в тренажере на скамье Скотта|S|Adjust the pad and the seat so your arms are comfortably positioned and your elbows are lined up with the machine's axis of rotation.
+Подъем на бицепс в тренажере на скамье Скотта|S|Take hold of the handles with an underhand grip.
+Подъем на бицепс в тренажере на скамье Скотта|S|Inhale and brace your abs. As you exhale, curl the handles toward your shoulders, focusing on contracting your biceps.
+Подъем на бицепс в тренажере на скамье Скотта|S|Keep your upper arms pressed firmly against the pad throughout the exercise.
+Подъем на бицепс в тренажере на скамье Скотта|S|Squeeze your biceps at the top of the movement.
+Подъем на бицепс в тренажере на скамье Скотта|S|Slowly lower the handles back to the starting position under control.
+Подъем на бицепс в тренажере на скамье Скотта|M|Lifting the elbows off the support pad at the top reduces the isolating load on the biceps and overloads the front delt.
+Подъем на бицепс в тренажере на скамье Скотта|M|Abruptly and fully extending the arms with locked elbows at the bottom creates dangerous overstrain on the ligaments and tendons.
+Подъем на бицепс в тренажере на скамье Скотта|M|A mismatch between the machine's axis of rotation and the elbow joints breaks the anatomical path and overloads the joint capsule.
+Подъем на бицепс в тренажере на скамье Скотта|M|Swinging the torso back while lifting the weight hides the load from the target muscle fibers.
+Подъем на бицепс в тренажере на скамье Скотта|T|Set the seat height so the top edge of the pad rests exactly in the armpits without raising the shoulders toward the ears.
+Подъем на бицепс в тренажере на скамье Скотта|T|At the point of maximum contraction, hold a one-second pause for peak tension in the biceps.
+Подъем на бицепс в тренажере на скамье Скотта|T|Lower the handles slowly and under control, keeping constant tension in the muscles even in the bottom third of the range.
+Молотковые сгибания в блочном тренажере|S|Stand facing the machine with the pulley set low and attach a rope handle.
+Молотковые сгибания в блочном тренажере|S|Grip the rope with both hands in a neutral grip (palms facing each other).
+Молотковые сгибания в блочном тренажере|S|Stand upright with your feet shoulder-width apart and keep your elbows close to your torso.
+Молотковые сгибания в блочном тренажере|S|Keep your upper arms still, your back straight and your abs tight.
+Молотковые сгибания в блочном тренажере|S|Inhale and curl the rope toward your shoulders, tensing your biceps.
+Молотковые сгибания в блочном тренажере|S|Keep your wrists neutral throughout the exercise.
+Молотковые сгибания в блочном тренажере|S|As you exhale, slowly lower the rope back to the starting position, fully extending your arms.
+Молотковые сгибания в блочном тренажере|M|Moving the elbows forward during the curl shifts the load from the target muscles to the front delts.
+Молотковые сгибания в блочном тренажере|M|Swinging the torso reduces tension in the arms and creates excess pressure on the lower back.
+Молотковые сгибания в блочном тренажере|M|Bending or breaking the wrists breaks the neutral grip and overloads the wrist joints.
+Молотковые сгибания в блочном тренажере|M|Dropping the weight abruptly at the bottom deprives the muscles of the benefits of a controlled eccentric phase.
+Молотковые сгибания в блочном тренажере|T|At the top of the movement, spread the ends of the rope slightly apart for a stronger peak contraction.
+Молотковые сгибания в блочном тренажере|T|Keep the elbows fixed against the ribs through the whole set.
+Молотковые сгибания в блочном тренажере|T|Lower the weight smoothly over two to three seconds, keeping constant contact with the cable tension.
+Молотковые сгибания с канатом|S|Stand facing the machine with the pulley set low and attach a rope handle.
+Молотковые сгибания с канатом|S|Grip the rope with both hands in a neutral grip (palms facing each other).
+Молотковые сгибания с канатом|S|Stand upright with your feet shoulder-width apart and keep your elbows close to your torso.
+Молотковые сгибания с канатом|S|Keep your upper arms still, your back straight and your abs tight.
+Молотковые сгибания с канатом|S|Inhale and curl the rope toward your shoulders, tensing your biceps.
+Молотковые сгибания с канатом|S|Keep your wrists neutral throughout the exercise.
+Молотковые сгибания с канатом|S|As you exhale, slowly lower the rope back to the starting position, fully extending your arms.
+Молотковые сгибания с канатом|M|Moving the elbows forward while raising the rope shifts the load from the arm muscles to the front delts.
+Молотковые сгибания с канатом|M|Swinging the torso and leaning back reduce the effectiveness of the exercise by using momentum instead of muscle strength.
+Молотковые сгибания с канатом|M|Bending the wrists back at the top of the movement puts excess tension on the wrist ligaments.
+Молотковые сгибания с канатом|T|At the top of the curl, spread the ends of the rope slightly apart to strengthen the peak contraction of the brachialis and forearms.
+Молотковые сгибания с канатом|T|Keep the elbows still and pressed to the torso through the whole path of the movement.
+Молотковые сгибания с канатом|T|Lower the weight under control over two to three seconds, keeping constant cable tension.
