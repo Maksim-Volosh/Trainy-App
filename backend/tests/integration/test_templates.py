@@ -138,3 +138,40 @@ async def test_an_excluded_knee_leaves_the_squats_out_of_the_programs(
             assert day["exercises"]
             names = [e["name"] for e in day["exercises"]]
             assert not [n for n in names if "присед" in n.lower() or "разгибания ног" in n.lower()]
+
+
+async def test_a_made_program_tells_what_was_left_out_and_why(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    answers = {"experience": "one_to_three", "goal": "muscle", "days_per_week": 3, "minutes": 60}
+    await client.put("/api/profile", json=answers, headers=auth)
+    coach = (await client.get("/api/coach-settings", headers=auth)).json()
+    coach["cautions"] = ["knee", "shoulder"]
+    coach["excluded"] = ["knee"]
+    await client.put("/api/coach-settings", json=coach, headers=auth)
+
+    preview = (await client.get("/api/templates/preview", headers=auth)).json()
+    knee = [a for a in preview["adjustments"] if a["area"] == "knee"]
+    assert knee
+    assert all(a["excluded"] for a in knee)
+    assert any(a["removed"] == "Приседания со штангой" for a in knee), knee
+    assert all(a["added"] != a["removed"] for a in knee)
+    assert any(a["area"] == "shoulder" and not a["excluded"] for a in preview["adjustments"])
+
+    created = (await client.post("/api/programs/from-template", headers=auth)).json()
+    stored = (await client.get(f"/api/programs/{created['id']}", headers=auth)).json()
+    assert stored["adjustments"] == preview["adjustments"]
+
+    own = await client.post(
+        "/api/programs",
+        json={
+            "name": "Своя",
+            "schedule": "rotation",
+            "defaults": {"scheme": "straight", "sets": 3, "reps_low": 8, "reps_high": 12},
+            "days": [{"id": None, "name": "А", "weekdays": [], "exercises": []}],
+        },
+        headers=auth,
+    )
+    assert own.status_code == 201, own.text
+    assert own.json()["adjustments"] == []

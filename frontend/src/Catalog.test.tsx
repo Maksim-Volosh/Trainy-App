@@ -22,6 +22,7 @@ const program = (id: string, name: string, reasons: string[]) => ({
   fit: 90,
   reasons,
   days: [day('День А')],
+  adjustments: [],
 });
 
 const requests: string[] = [];

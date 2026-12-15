@@ -84,6 +84,7 @@ test('walks a beginner from the questions to a ready program', async () => {
   const coach = { cautions: [], seen_whats_new: false, first_weight_help: null };
   const preview = {
     name: 'Всё тело, 3 дня',
+    adjustments: [],
     days: ['День А', 'День Б'].map((name) => ({
       name,
       minutes: 45,
@@ -152,6 +153,7 @@ test('asks only an experienced user about other apps and then offers the questio
   const coach = { cautions: [], seen_whats_new: false, first_weight_help: null };
   const preview = {
     name: 'Full Body, 3 дня',
+    adjustments: [],
     days: [
       { name: 'День А', minutes: 45, exercises: [{ exercise_id: 1, name: 'Присед', sets: 3 }] },
     ],
@@ -195,6 +197,7 @@ test('comes back to the question where the app was closed, and goes back with th
   const coach = { cautions: [], seen_whats_new: false, first_weight_help: null };
   const preview = {
     name: 'Full Body, 3 дня',
+    adjustments: [],
     days: [
       { name: 'День А', minutes: 45, exercises: [{ exercise_id: 1, name: 'Присед', sets: 3 }] },
     ],

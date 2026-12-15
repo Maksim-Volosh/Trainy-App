@@ -126,6 +126,7 @@ test('shows a program to read and opens the card of an exercise', async () => {
     id: 5,
     name: 'Фулбади',
     schedule: 'rotation',
+    adjustments: [],
     is_active: true,
     defaults: target,
     days: [

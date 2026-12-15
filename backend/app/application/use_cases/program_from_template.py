@@ -7,6 +7,7 @@ from app.application.use_cases.save_program import SaveProgram
 from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.preferences import ProfileEntity, UserSettingsEntity
 from app.domain.entities.program import (
+    AdjustmentEntity,
     DayDraft,
     DayExerciseEntity,
     ProgramDraft,
@@ -55,6 +56,7 @@ class ProgramPreview:
     name: str
     defaults: Target
     days: tuple[PreviewDay, ...]
+    adjustments: tuple[AdjustmentEntity, ...]
 
 
 @dataclass(frozen=True)
@@ -129,12 +131,23 @@ class ProgramFromTemplate:
             return estimate_minutes(items, self._config)
 
         days = []
+        adjustments: list[AdjustmentEntity] = []
         for day in template.days:
             rows = [PreviewExercise(by_slug[p.slug], p) for p in day.exercises]
             limit = None if profile.minutes is None else profile.minutes + _SPARE_MINUTES
             if limit is not None and minutes(rows) > limit:
                 rows = rows[:-1]
             days.append(PreviewDay(day.name, tuple(rows), minutes(rows)))
+            adjustments.extend(
+                AdjustmentEntity(
+                    day.name,
+                    change.area,
+                    change.excluded,
+                    by_slug[change.removed].name,
+                    by_slug[change.added].name if change.added else None,
+                )
+                for change in day.changes
+            )
         defaults = Target(
             Scheme.STRAIGHT,
             template.sets,
@@ -142,7 +155,7 @@ class ProgramFromTemplate:
             template.reps_high,
             template.progression,
         )
-        return ProgramPreview(template.name, defaults, tuple(days))
+        return ProgramPreview(template.name, defaults, tuple(days), tuple(adjustments))
 
     async def _library(self, user_id: int) -> dict[str, ExerciseEntity]:
         library = await self._exercises.search(user_id, "", None, None)
@@ -227,6 +240,7 @@ class ProgramFromTemplate:
         )
         draft = ProgramDraft(preview.name, Schedule.ROTATION, preview.defaults, days)
         program_id = await self._save_program.execute(user_id, None, draft)
+        await self._programs.set_adjustments(program_id, preview.adjustments)
         await self._programs.activate(program_id, user_id)
         await self._uow.commit()
         return program_id

@@ -3,7 +3,9 @@ from dataclasses import asdict
 from sqlalchemy import delete, exists, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.domain.entities.preferences import Area
 from app.domain.entities.program import (
+    AdjustmentEntity,
     DayDraft,
     DayEntity,
     DayExerciseEntity,
@@ -115,6 +117,16 @@ class ProgramRepository(IProgramRepository):
             is_active=program.is_active,
             created_on=program.created_at.date(),
             defaults=map_model_to_defaults(program),
+            adjustments=tuple(
+                AdjustmentEntity(
+                    day=row["day"],
+                    area=Area(row["area"]),
+                    excluded=row["excluded"],
+                    removed=row["removed"],
+                    added=row["added"],
+                )
+                for row in program.adjustments or ()
+            ),
             days=tuple(
                 DayEntity(
                     id=day.id,
@@ -181,6 +193,15 @@ class ProgramRepository(IProgramRepository):
             update(ProgramModel)
             .where(ProgramModel.user_id == user_id)
             .values(is_active=ProgramModel.id == program_id)
+        )
+
+    async def set_adjustments(
+        self, program_id: int, adjustments: tuple[AdjustmentEntity, ...]
+    ) -> None:
+        await self._session.execute(
+            update(ProgramModel)
+            .where(ProgramModel.id == program_id)
+            .values(adjustments=[{**asdict(a), "area": a.area.value} for a in adjustments])
         )
 
     async def delete(self, program_id: int) -> None:

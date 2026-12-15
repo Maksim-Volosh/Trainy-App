@@ -23,9 +23,20 @@ class TemplateExercise:
 
 
 @dataclass(frozen=True)
+class Change:
+    """An exercise taken out of a day because of an area, and what took its place."""
+
+    area: Area
+    excluded: bool  # the area is left out entirely; otherwise only spared
+    removed: str  # slug
+    added: str | None  # slug; None when nothing was put instead
+
+
+@dataclass(frozen=True)
 class TemplateDay:
     name: str
     exercises: tuple[TemplateExercise, ...]
+    changes: tuple[Change, ...]
 
 
 @dataclass(frozen=True)
@@ -104,7 +115,7 @@ _BY_MINUTES = ((30, 4), (45, 5), (60, 6))
 _MOST = 7
 
 
-def _spare_back(slugs: list[str]) -> list[str]:
+def _spare_back(slugs: list[str]) -> tuple[list[str], list[tuple[str, str | None]]]:
     curl = "seated-leg-curl" if "lying-leg-curl" in slugs else "lying-leg-curl"
     swaps = {
         "squat": "leg-press",
@@ -112,21 +123,26 @@ def _spare_back(slugs: list[str]) -> list[str]:
         "db-romanian-deadlift": curl,
         "barbell-row": "cable-row",
     }
-    return [swaps.get(s, s) for s in slugs]
+    return [swaps.get(s, s) for s in slugs], [(s, swaps[s]) for s in slugs if s in swaps]
 
 
-def _spare_shoulder(slugs: list[str]) -> list[str]:
+def _spare_shoulder(slugs: list[str]) -> tuple[list[str], list[tuple[str, str | None]]]:
     pressed = bool(_PRESSES & set(slugs))
-    kept = [
-        "bar-pushdown" if s == "overhead-rope-extension" else s
-        for s in slugs
-        if s not in _NOT_WITH_SHOULDER and not s.startswith("dips")
-    ]
+    kept = []
+    pairs: list[tuple[str, str | None]] = []
+    for s in slugs:
+        if s == "overhead-rope-extension":
+            kept.append("bar-pushdown")
+            pairs.append((s, "bar-pushdown"))
+        elif s in _NOT_WITH_SHOULDER or s.startswith("dips"):
+            pairs.append((s, None))
+        else:
+            kept.append(s)
     # The outer rotators go with the days that press; a day of legs has no need.
     if pressed and "face-pull" not in kept:
         last = max((i for i, s in enumerate(kept) if s in COMPOUND), default=-1)
         kept.insert(last + 1, "face-pull")
-    return kept
+    return kept, pairs
 
 
 def _count(minutes: int | None) -> int:
@@ -142,18 +158,33 @@ def adapt_day(
     excluded: Iterable[Area],
     library: Mapping[str, ExerciseEntity],
     minutes: int | None,
-) -> list[str]:
-    """The exercises of a day made fit for the level, the cautions and the time there is."""
+) -> tuple[list[str], list[Change]]:
+    """The exercises of a day made fit for the level, the cautions and the time there is.
+
+    The changes made for an area come with it: what was taken out and what took its place.
+    """
+    left_out = set(excluded)
+    changes: list[Change] = []
+
+    def note(area: Area, pairs: list[tuple[str, str | None]]) -> None:
+        changes.extend(Change(area, False, old, new) for old, new in pairs)
+
     if beginner:
         slugs = [_EASIER.get(s, s) for s in slugs]
-    if Area.SHOULDER in areas:
-        slugs = _spare_shoulder(slugs)
-    if Area.BACK in areas:
-        slugs = _spare_back(slugs)
-    if Area.KNEE in areas:
+    # An area left out entirely is dealt with below, by the swap that takes the whole area.
+    careful = areas - left_out
+    if Area.SHOULDER in careful:
+        slugs, pairs = _spare_shoulder(slugs)
+        note(Area.SHOULDER, pairs)
+    if Area.BACK in careful:
+        slugs, pairs = _spare_back(slugs)
+        note(Area.BACK, pairs)
+    if Area.KNEE in careful and "bulgarian-split-squat" in slugs:
         slugs = ["leg-press" if s == "bulgarian-split-squat" else s for s in slugs]
-    slugs = spare_excluded(slugs, excluded, library)
-    return list(dict.fromkeys(slugs))[: _count(minutes)]
+        note(Area.KNEE, [("bulgarian-split-squat", "leg-press")])
+    slugs, swaps = spare_excluded(slugs, left_out, library)
+    changes.extend(Change(area, True, old, new) for area, old, new in swaps)
+    return list(dict.fromkeys(slugs))[: _count(minutes)], changes
 
 
 def build_program(
@@ -178,6 +209,8 @@ def build_program(
 
     built = []
     for day_name, line in days:
-        slugs = adapt_day(line.split(), beginner, areas, excluded, library, profile.minutes)
-        built.append(TemplateDay(day_name, tuple(target(s) for s in slugs)))
+        slugs, changes = adapt_day(
+            line.split(), beginner, areas, excluded, library, profile.minutes
+        )
+        built.append(TemplateDay(day_name, tuple(target(s) for s in slugs), tuple(changes)))
     return Template(name, sets, low, high, progression, tuple(built))

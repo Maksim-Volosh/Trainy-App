@@ -22,6 +22,7 @@ import { Catalog } from './Catalog';
 import { ExerciseCard } from './ExerciseCard';
 import { HistoryRead } from './HistoryRead';
 import { ImportScreen } from './ImportScreen';
+import { Adjustments } from './Adjustments';
 import { CautionChips } from './Pain';
 import { ProfileForm, type ProfileField } from './ProfileForm';
 import { Tour, Welcome } from './Prologue';
@@ -485,6 +486,7 @@ function ProgramStep(props: {
             minutes: `${average(days.map((day) => day.minutes))}`,
           })}
         </p>
+        <Adjustments adjustments={preview.adjustments} />
         {(all ? days : days.slice(0, 1)).map((day) => (
           <div key={day.name}>
             <strong>{day.name}</strong>

@@ -1,11 +1,12 @@
 /** A program to read; a tap on an exercise opens its card. The settings live in the editor. */
 import { useCallback, useState } from 'react';
 
-import { activateProgram, getProgram } from '../api/client';
+import { activateProgram, getProgram, type Adjustment } from '../api/client';
 import { LoadError, Skeleton } from '../components';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { Thumb } from '../animations/ExerciseVideo';
+import { Adjustments } from './Adjustments';
 import { toDraft, type Draft } from './programDraft';
 import { formatItem, formatTarget } from './programFormat';
 
@@ -17,7 +18,7 @@ interface Props {
   onChanged: () => void;
 }
 
-function View(props: Props & { initial: Draft }) {
+function View(props: Props & { initial: Draft; adjustments: Adjustment[] }) {
   const [draft, setDraft] = useState(props.initial);
   const [failed, setFailed] = useState(false);
 
@@ -45,6 +46,7 @@ function View(props: Props & { initial: Draft }) {
           {t('program.activate')}
         </button>
       )}
+      <Adjustments adjustments={props.adjustments} />
       {draft.days.map((day) => (
         <section className="day" key={day.key}>
           <h2>
@@ -82,12 +84,15 @@ export function ProgramView(props: Props) {
   const { id, version } = props;
   const load = useCallback(() => {
     void version;
-    return getProgram(id).then(toDraft);
+    return getProgram(id).then((program) => ({
+      draft: toDraft(program),
+      adjustments: program.adjustments,
+    }));
   }, [id, version]);
   const { data, error, reload } = useLoad(load);
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;
   // The key drops local state when the editor has changed the program.
-  return <View key={version} {...props} initial={data} />;
+  return <View key={version} {...props} initial={data.draft} adjustments={data.adjustments} />;
 }

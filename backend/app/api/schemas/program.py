@@ -3,7 +3,9 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 
+from app.domain.entities.preferences import Area
 from app.domain.entities.program import (
+    AdjustmentEntity,
     DayDraft,
     DayExerciseEntity,
     ProgramDraft,
@@ -68,6 +70,20 @@ class DayResponse(BaseModel):
     exercises: list[DayExerciseResponse]
 
 
+class AdjustmentData(BaseModel):
+    """What was left out of a made program because of an area, and what took its place."""
+
+    day: str
+    area: Area
+    excluded: bool
+    removed: str
+    added: str | None
+
+
+def map_adjustment_to_data(adjustment: AdjustmentEntity) -> AdjustmentData:
+    return AdjustmentData(**asdict(adjustment))
+
+
 class ProgramResponse(BaseModel):
     id: int
     name: str
@@ -75,6 +91,7 @@ class ProgramResponse(BaseModel):
     is_active: bool
     defaults: TargetData
     days: list[DayResponse]
+    adjustments: list[AdjustmentData]
 
 
 class ProgramSummaryResponse(BaseModel):
@@ -121,6 +138,7 @@ def map_program_to_response(program: ProgramEntity) -> ProgramResponse:
         schedule=program.schedule,
         is_active=program.is_active,
         defaults=TargetData(**asdict(program.defaults)),
+        adjustments=[map_adjustment_to_data(a) for a in program.adjustments],
         days=[
             DayResponse(
                 id=day.id,

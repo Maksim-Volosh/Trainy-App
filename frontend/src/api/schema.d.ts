@@ -894,6 +894,21 @@ export interface components {
       /** Exercise Id */
       exercise_id: number;
     };
+    /**
+     * AdjustmentData
+     * @description What was left out of a made program because of an area, and what took its place.
+     */
+    AdjustmentData: {
+      /** Day */
+      day: string;
+      area: components['schemas']['Area'];
+      /** Excluded */
+      excluded: boolean;
+      /** Removed */
+      removed: string;
+      /** Added */
+      added: string | null;
+    };
     /** ApplyImportRequest */
     ApplyImportRequest: {
       /** Choices */
@@ -952,6 +967,8 @@ export interface components {
       is_current: boolean;
       /** Days */
       days: components['schemas']['TemplateDayData'][];
+      /** Adjustments */
+      adjustments: components['schemas']['AdjustmentData'][];
     };
     /**
      * Change
@@ -1855,6 +1872,8 @@ export interface components {
       defaults: components['schemas']['TargetData'];
       /** Days */
       days: components['schemas']['DayResponse'][];
+      /** Adjustments */
+      adjustments: components['schemas']['AdjustmentData'][];
     };
     /** ProgramSummaryResponse */
     ProgramSummaryResponse: {
@@ -2269,6 +2288,8 @@ export interface components {
       name: string;
       /** Days */
       days: components['schemas']['TemplateDayData'][];
+      /** Adjustments */
+      adjustments: components['schemas']['AdjustmentData'][];
     };
     /** TodayDayData */
     TodayDayData: {

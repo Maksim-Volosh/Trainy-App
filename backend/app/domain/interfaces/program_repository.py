@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 
 from app.domain.entities.program import (
+    AdjustmentEntity,
     DayEntity,
     DayExerciseEntity,
     ProgramDraft,
@@ -27,6 +28,11 @@ class IProgramRepository(ABC):
 
     @abstractmethod
     async def activate(self, program_id: int, user_id: int) -> None: ...
+
+    @abstractmethod
+    async def set_adjustments(
+        self, program_id: int, adjustments: tuple[AdjustmentEntity, ...]
+    ) -> None: ...
 
     @abstractmethod
     async def delete(self, program_id: int) -> None: ...

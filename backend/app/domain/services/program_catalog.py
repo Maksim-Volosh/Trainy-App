@@ -458,8 +458,9 @@ def build_catalog_program(
     days = []
     for name, line in program.days:
         own = {token.partition("@")[0]: token for token in line.split()}
-        slugs = adapt_day(list(own), False, areas, excluded, library, profile.minutes)
-        days.append(TemplateDay(name, tuple(_parse(own.get(s, s), program) for s in slugs)))
+        slugs, changes = adapt_day(list(own), False, areas, excluded, library, profile.minutes)
+        rows = tuple(_parse(own.get(s, s), program) for s in slugs)
+        days.append(TemplateDay(name, rows, tuple(changes)))
     return Template(
         program.name,
         program.sets,

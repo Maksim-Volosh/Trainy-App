@@ -4,6 +4,7 @@ import { createFromCatalog, getCatalog, type CatalogProgram, type Program } from
 import { Cell, LoadError, Sheet, Skeleton } from '../components';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
+import { Adjustments } from './Adjustments';
 
 interface Props {
   /** Stands in for the number of days of the profile, for example by the history. */
@@ -157,6 +158,7 @@ export function Catalog({ days, featured, title, sub, onTaken, onOpenExercise }:
               </ol>
             </Fragment>
           ))}
+          <Adjustments adjustments={open.adjustments} />
           <p className="hint">{t('catalog.takeHint')}</p>
           {status === 'failed' && <p className="error">{t('catalog.failed')}</p>}
           <button

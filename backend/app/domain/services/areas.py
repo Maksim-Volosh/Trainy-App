@@ -54,17 +54,19 @@ _LEGS_LEFT = (Muscle.HAMSTRINGS, Muscle.GLUTES, Muscle.CALVES)
 
 def spare_excluded(
     slugs: list[str], excluded: Iterable[Area], library: Mapping[str, ExerciseEntity]
-) -> list[str]:
+) -> tuple[list[str], list[tuple[Area, str, str | None]]]:
     """Exercises of the day that load an excluded area, swapped for the ones that do not.
 
     The swap shares the main muscle; when no such exercise is left (no quadriceps work with
     a bad knee), a muscle of the same half of the body takes its place. Where there is
-    nothing, the exercise just leaves the day.
+    nothing, the exercise just leaves the day. The swaps come with it: the area, what was
+    taken out and what took its place.
     """
     areas = [area for area in excluded if area != Area.OTHER]
     if not areas:
-        return slugs
+        return slugs, []
     taken = set(slugs)
+    swaps: list[tuple[Area, str, str | None]] = []
     curated = [e for slug, e in library.items() if not slug.startswith("g-")]
     result = []
     for slug in slugs:
@@ -72,6 +74,7 @@ def spare_excluded(
         if current is None or not loads_any(areas, current):
             result.append(slug)
             continue
+        area = next(a for a in areas if covers(a, current))
         free = [e for e in curated if e.slug not in taken and not loads_any(areas, e)]
         main = current.primary_muscles[:1]
         same = [e for e in free if e.primary_muscles[:1] == main]
@@ -86,11 +89,12 @@ def spare_excluded(
                 e.slug or "",
             )
 
-        if pool:
-            best = min(pool, key=closeness)
+        best = min(pool, key=closeness) if pool else None
+        swaps.append((area, slug, best.slug if best else None))
+        if best:
             taken.add(best.slug or "")
             result.append(best.slug or "")
-    return result
+    return result, swaps
 
 
 def pain_of(limits: Iterable[LimitEntity], exercise: ExerciseEntity) -> LimitEntity | None:

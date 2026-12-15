@@ -22,6 +22,7 @@ def program(schedule: Schedule = Schedule.WEEKDAYS) -> ProgramEntity:
         created_on=date(2026, 3, 1),
         defaults=Target(Scheme.STRAIGHT, 3, 8, 12),
         days=(DayEntity(1, "A", (1,), ()), DayEntity(2, "B", (5,), ())),
+        adjustments=(),
     )
 
 

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { type Workout } from './api/client';
 import { ru } from './i18n/ru';
+import { Adjustments } from './screens/Adjustments';
 import { CautionChips, LimitCard, WhatsNew } from './screens/Pain';
 import { WorkoutScreen } from './screens/WorkoutScreen';
 import { COACH, SETTINGS, WORKOUT } from './testData';
@@ -153,4 +154,27 @@ test('a watched place can be left out with its exercises', async () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Колено' }));
   expect(onChange).toHaveBeenLastCalledWith({ cautions: [], excluded: [] });
+});
+
+test('a made program says what it left out and why', () => {
+  render(
+    <Adjustments
+      adjustments={[
+        {
+          day: 'День А',
+          area: 'knee',
+          excluded: true,
+          removed: 'Приседания со штангой',
+          added: 'Сгибания ног лёжа в тренажере',
+        },
+        { day: 'День Б', area: 'shoulder', excluded: false, removed: 'Жим стоя', added: null },
+      ]}
+    />,
+  );
+
+  screen.getByText('Что изменено из-за «Что беречь» (2)');
+  screen.getByText('«Приседания со штангой» заменено на «Сгибания ног лёжа в тренажере»');
+  screen.getByText('День А: ты выбрал не делать колено совсем, замена не нагружает это место');
+  screen.getByText('«Жим стоя» убрано');
+  expect(screen.queryByText(/безопасн/i)).toBeNull();
 });

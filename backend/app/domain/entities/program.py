@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
 
+from app.domain.entities.preferences import Area
 from app.engine.types import Progression, Scheme, Target
 
 
@@ -58,6 +59,17 @@ class DayEntity:
 
 
 @dataclass(frozen=True)
+class AdjustmentEntity:
+    """An exercise left out of a made program because of an area, and what took its place."""
+
+    day: str
+    area: Area
+    excluded: bool  # the area is left out entirely; otherwise only spared
+    removed: str  # names, as they were when the program was made
+    added: str | None
+
+
+@dataclass(frozen=True)
 class ProgramEntity:
     id: int
     user_id: int
@@ -67,6 +79,7 @@ class ProgramEntity:
     created_on: date
     defaults: Target
     days: tuple[DayEntity, ...]
+    adjustments: tuple[AdjustmentEntity, ...]
 
 
 @dataclass(frozen=True)

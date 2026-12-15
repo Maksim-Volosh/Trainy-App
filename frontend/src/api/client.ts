@@ -19,6 +19,7 @@ export type WeightType = Schemas['WeightType'];
 export type History = Schemas['HistoryData'];
 export type Suggestion = Schemas['SuggestionData'];
 export type Program = Schemas['ProgramResponse'];
+export type Adjustment = Schemas['AdjustmentData'];
 export type ProgramRequest = Schemas['ProgramRequest'];
 export type ProgramSummary = Schemas['ProgramSummaryResponse'];
 export type ProgramDefaults = Schemas['ProgramDefaultsResponse'];

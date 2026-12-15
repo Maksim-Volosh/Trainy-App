@@ -486,6 +486,14 @@ export const ru = {
   'limit.still': 'Ещё беспокоит',
   'cautions.title': 'Что беречь?',
   'cautions.hint': 'Покажем заметки на тренировке и поставим выше замены полегче для этого места.',
+  'adjust.title': 'Что изменено из-за «Что беречь» ({count})',
+  'adjust.swap': '«{removed}» заменено на «{added}»',
+  'adjust.removed': '«{removed}» убрано',
+  'adjust.excluded': 'ты выбрал не делать {area} совсем, замена не нагружает это место',
+  'adjust.excludedNone':
+    'ты выбрал не делать {area} совсем, а подходящей замены без этого места нет',
+  'adjust.spared': '{area} ты бережёшь, замена нагружает его меньше',
+  'adjust.sparedNone': '{area} ты бережёшь, а это упражнение нагружает его сильно',
   'cautions.careful': 'Беречь',
   'cautions.leaveOut': 'Не делать совсем',
   'cautions.leaveOutHint':

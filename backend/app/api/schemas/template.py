@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 
+from app.api.schemas.program import AdjustmentData, map_adjustment_to_data
 from app.application.use_cases.program_from_template import CatalogItem, ProgramPreview
 
 
@@ -20,6 +21,7 @@ class TemplateDayData(BaseModel):
 class TemplatePreviewResponse(BaseModel):
     name: str
     days: list[TemplateDayData]
+    adjustments: list[AdjustmentData]
 
 
 class CatalogProgramResponse(BaseModel):
@@ -36,6 +38,7 @@ class CatalogProgramResponse(BaseModel):
     reasons: list[str]
     is_current: bool  # the active program, untouched
     days: list[TemplateDayData]
+    adjustments: list[AdjustmentData]
 
 
 def map_preview_to_response(preview: ProgramPreview) -> TemplatePreviewResponse:
@@ -58,6 +61,7 @@ def map_preview_to_response(preview: ProgramPreview) -> TemplatePreviewResponse:
             )
             for day in preview.days
         ],
+        adjustments=[map_adjustment_to_data(a) for a in preview.adjustments],
     )
 
 
@@ -77,4 +81,5 @@ def map_catalog_item_to_response(item: CatalogItem) -> CatalogProgramResponse:
         reasons=list(item.fit.reasons),
         is_current=item.is_current,
         days=map_preview_to_response(item.preview).days,
+        adjustments=[map_adjustment_to_data(a) for a in item.preview.adjustments],
     )

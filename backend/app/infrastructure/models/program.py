@@ -1,7 +1,8 @@
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import DateTime, ForeignKey, SmallInteger, String, false, func
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.infrastructure.db import Base
@@ -21,6 +22,8 @@ class ProgramModel(Base):
     reps_high: Mapped[int] = mapped_column(server_default="12")
     progression: Mapped[str] = mapped_column(String(16), server_default="reps")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # What was left out of a program made for the user, and why: a list of objects.
+    adjustments: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB)
 
 
 class ProgramDayModel(Base):
