@@ -4868,3 +4868,141 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Неполные подъемы туловища (3/4)|T|Look diagonally up, keeping the neck neutral and a gap between your chin and chest.
 Неполные подъемы туловища (3/4)|T|A short one-second pause at the top helps strengthen the peak contraction of the target muscles.
 Неполные подъемы туловища (3/4)|T|Lower the torso under control over two to three seconds, without dropping to the floor.
+Ножницы|S|Lie on your back with your hands under your glutes for support.
+Ножницы|S|Lift your legs slightly off the floor, keeping them straight.
+Ножницы|S|Alternately raise and lower your legs with a quick, scissor-like movement.
+Ножницы|S|Keep your abs tight and your lower back pressed into the floor throughout the movement.
+Ножницы|M|Lifting the lower back off the floor shifts the load from the abs to the lumbar spine, raising the risk of injury.
+Ножницы|M|Too large a range of swings reduces constant tension in the abdominal muscles.
+Ножницы|M|Bending the legs at the knees during the movement shortens the lever and reduces the training stimulus for the core.
+Ножницы|M|Holding your breath during the exercise raises intra-abdominal pressure and speeds up fatigue.
+Ножницы|T|Keep the lower back pressed to the floor through the whole set by slightly tilting the pelvis.
+Ножницы|T|Keep the range of leg movement within 15–30 centimeters to maintain constant tension.
+Ножницы|T|Placing your palms under your glutes helps stabilize the pelvis and makes it easier to hold the correct back position.
+Перекрестные ножницы лежа|S|Lie on your back with your hands under your glutes for support.
+Перекрестные ножницы лежа|S|Lift both legs slightly off the floor, keeping them straight.
+Перекрестные ножницы лежа|S|Cross one leg over the other in a scissor motion, then switch which leg is on top.
+Перекрестные ножницы лежа|S|Keep alternating in a controlled, rhythmic manner.
+Перекрестные ножницы лежа|M|Lifting the lower back off the floor overloads the lumbar spine and takes the load off the abs.
+Перекрестные ножницы лежа|M|Raising the legs too high noticeably reduces working tension in the abdominal muscles.
+Перекрестные ножницы лежа|M|Chaotic swings by momentum worsen control of the pelvis and torso stability.
+Перекрестные ножницы лежа|M|Holding your breath leads to early fatigue and excess intra-abdominal pressure.
+Перекрестные ножницы лежа|T|Press the lower back firmly into the floor through the whole set, slightly tilting the pelvis toward you.
+Перекрестные ножницы лежа|T|Keep the knees straight and the toes pointed to maintain constant muscle tension.
+Перекрестные ножницы лежа|T|Adjust the load with the angle of the lift: the lower the legs go toward the floor, the higher the intensity for the abs.
+Планка на коленях|S|Get on all fours with your hands directly under your shoulders.
+Планка на коленях|S|Extend one leg back, then the other, but keep your knees on the floor.
+Планка на коленях|S|Keep your body in a straight line from your head to your knees.
+Планка на коленях|S|Tense your abs and hold this position, avoiding sagging at the hips.
+Планка на коленях|M|Sagging hips overload the lumbar spine and take the rectus abdominis out of the work.
+Планка на коленях|M|Raising the hips too high reduces the isometric tension of the core and turns the plank into an easy resting pose.
+Планка на коленях|M|Throwing the head back or dropping it breaks the neutral neck position and creates excess tension in the traps.
+Планка на коленях|M|Holding your breath raises intrathoracic pressure and gets in the way of even control of the abdominal muscles.
+Планка на коленях|T|Put a soft mat under your knees to avoid painful pressure of the joints against the hard floor.
+Планка на коленях|T|Place the hands strictly under the shoulders, actively pushing the floor away with your palms.
+Планка на коленях|T|To lock the pelvis neutral reliably, lightly tense the glutes through the whole hold.
+Планка с касанием бедер|S|Get into a push-up position with your hands directly under your shoulders.
+Планка с касанием бедер|S|Rotate your hips to one side, lowering that hip toward the floor.
+Планка с касанием бедер|S|Return to the center plank position.
+Планка с касанием бедер|S|Rotate your hips to the opposite side.
+Планка с касанием бедер|S|Keep alternating sides, holding a strong plank position.
+Планка с касанием бедер|M|Sagging in the lower back during the rotation overloads the spine instead of the abs.
+Планка с касанием бедер|M|Moving the palms forward of the line of the shoulders creates excess pressure on the shoulder joints.
+Планка с касанием бедер|M|Dropping the hip sharply reduces control over the movement and removes constant tension from the core.
+Планка с касанием бедер|M|Holding your breath during the twist leads to rapid fatigue and a rise in intra-abdominal pressure.
+Планка с касанием бедер|T|Keep your abs and glutes tight to control the movement along the whole path.
+Планка с касанием бедер|T|Try to keep the shoulders parallel to the floor, isolating the rotation in the hip girdle.
+Планка с касанием бедер|T|Constantly push the floor away with your palms, keeping stability in the shoulder blades.
+Планка с касанием коленом|S|Start in a high plank position with your hands under your shoulders.
+Планка с касанием коленом|S|Keep your core tight and your body in a straight line.
+Планка с касанием коленом|S|Slowly lower one knee to lightly touch the floor.
+Планка с касанием коленом|S|Return to the plank position, then repeat with the other knee.
+Планка с касанием коленом|S|Alternate knees, keeping correct plank form.
+Планка с касанием коленом|M|Arching the lower back overloads the spine and takes the abs out of active stabilization.
+Планка с касанием коленом|M|Raising the hips up turns the plank into something like a downward dog, reducing the working load on the core.
+Планка с касанием коленом|M|Banging the knee on the floor instead of a light touch creates impact load on the joint and points to a loss of control of the movement.
+Планка с касанием коленом|M|Swaying the torso from side to side shifts the emphasis from anti-rotation work to compensating movements.
+Планка с касанием коленом|T|The knee movement should be controlled and short, with no change in hip height or lower back position.
+Планка с касанием коленом|T|Look strictly at the floor slightly ahead of your hands to keep the cervical spine neutral.
+Планка с касанием коленом|T|Breathe evenly: a smooth inhale as the knee lowers and an exhale on the return to the start.
+Планка с касанием плеч|S|Get into a push-up position with your hands directly under your shoulders and your body in a straight line.
+Планка с касанием плеч|S|Keeping your hips stable and minimizing rotation, lift one hand off the floor and touch the opposite shoulder.
+Планка с касанием плеч|S|Return the hand to the floor.
+Планка с касанием плеч|S|Alternate sides, touching each shoulder.
+Планка с касанием плеч|M|Swaying the pelvis from side to side reduces the stabilizing load on the core muscles and breaks technique.
+Планка с касанием плеч|M|Arching the lower back overloads the lumbar spine and takes the rectus abdominis out of the work.
+Планка с касанием плеч|M|Placing the feet too close together provokes a loss of balance and forces the torso to twist.
+Планка с касанием плеч|M|Moving the supporting palms forward of the shoulder joints creates excess tension in the shoulders.
+Планка с касанием плеч|T|Place the feet wider than shoulder-width to create a solid base and minimize pelvic rotation.
+Планка с касанием плеч|T|Firmly squeeze the glutes and quads before each lift of the hand from the floor.
+Планка с касанием плеч|T|Move the palm toward the opposite shoulder under control, making a short pause at the point of touch.
+Планка с опусканием колена|S|Start in a high plank with your hands under your shoulders and your body in a straight line.
+Планка с опусканием колена|S|Keeping your upper body stable, slowly lower one knee to touch the floor.
+Планка с опусканием колена|S|Return that leg to the plank and repeat with the other knee.
+Планка с опусканием колена|S|Alternate legs in a controlled manner.
+Планка с опусканием колена|S|Keep your torso tight and your hips level.
+Планка с опусканием колена|S|Avoid rotating your torso.
+Планка с опусканием колена|M|Sagging hips and arching the lower back overload the lumbar spine and take the abs out of the work.
+Планка с опусканием колена|M|Raising the hips too high shifts the load from the abdominal muscles to the shoulder girdle.
+Планка с опусканием колена|M|Twisting the pelvis to the sides as the leg lowers deprives the exercise of its stabilizing effect.
+Планка с опусканием колена|M|Banging the knee on the floor creates injury-prone load on the joint instead of controlled muscle tension.
+Планка с опусканием колена|T|Lower the knee slowly, barely touching the floor without shifting weight onto the leg.
+Планка с опусканием колена|T|Keep the palms strictly under the shoulder joints, pressing the fingers firmly into the floor.
+Планка с опусканием колена|T|Keep the neck neutral, looking at the floor slightly ahead of your hands.
+Планка с поворотами таза|S|Start in a standard plank position with your forearms on the floor.
+Планка с поворотами таза|S|Keep your body in a straight line from head to heels.
+Планка с поворотами таза|S|Slowly rotate your hips to one side, letting your body turn slightly.
+Планка с поворотами таза|S|Return to center, then rotate to the other side.
+Планка с поворотами таза|S|Keep your core tight and do not let your hips sag.
+Планка с поворотами таза|M|Touching the floor with the hips or excessive sagging of the pelvis overloads the lumbar spine and takes tension off the abs.
+Планка с поворотами таза|M|Shifting the shoulders and lifting the elbows off the floor destroy shoulder girdle stability and create excess load on the joints.
+Планка с поворотами таза|M|Too fast a pace and doing the movement by momentum reduce muscle activation of the oblique abdominal muscles.
+Планка с поворотами таза|M|Raising the hips up in the center position reduces constant tension of the core muscles and lowers the effectiveness of the set.
+Планка с поворотами таза|T|Keep the elbows strictly under the shoulder joints, holding the shoulder girdle still through the whole set.
+Планка с поворотами таза|T|Lower the pelvis only to the range where you keep control of the abs, without necessarily trying to touch the floor.
+Планка с поворотами таза|T|Exhale during the phase of rotating the hips to the side for maximum contraction of the obliques.
+Планка с подъемом руки и ноги|S|Get into a standard plank position on your forearms and toes.
+Планка с подъемом руки и ноги|S|Keep your body in a straight line.
+Планка с подъемом руки и ноги|S|At the same time, raise one arm straight in front of you and the opposite leg straight back.
+Планка с подъемом руки и ноги|S|Hold briefly, then return to the plank position.
+Планка с подъемом руки и ноги|S|Alternate sides, raising the opposite arm and leg.
+Планка с подъемом руки и ноги|M|Rotating the pelvis to the side as the limbs lift reduces the load on the core muscles and overloads the lower back.
+Планка с подъемом руки и ноги|M|Sagging the lower back down creates excess compressive pressure on the spine.
+Планка с подъемом руки и ноги|M|Too fast swings by momentum cause a loss of muscle control and coordination.
+Планка с подъемом руки и ноги|M|Holding your breath during the lift leads to a rise in intra-abdominal pressure and fast fatigue.
+Планка с подъемом руки и ноги|T|Before lifting, place the feet slightly wider than hip width to create a solid base.
+Планка с подъемом руки и ноги|T|Look at the floor in front of you, keeping the cervical spine neutral.
+Планка с подъемом руки и ноги|T|At the top of the lift, a one-second pause is recommended to lock in your balance.
+Подъем из положения сидя в положение стоя|S|Lie on your back with your knees bent and your feet on the floor.
+Подъем из положения сидя в положение стоя|S|Do a sit-up, bringing your torso all the way up.
+Подъем из положения сидя в положение стоя|S|Continue the movement with momentum, shifting your weight forward and standing up fully.
+Подъем из положения сидя в положение стоя|S|Do the movement in reverse, sitting back down and lowering to lying under control.
+Подъем из положения сидя в положение стоя|S|Keep your torso tight throughout the movement.
+Подъем из положения сидя в положение стоя|M|Excessive jerking through sharp momentum instead of the work of the abs overloads the lower back and reduces control.
+Подъем из положения сидя в положение стоя|M|Placing the feet too far from the pelvis blocks the forward shift of the center of gravity and does not let you rise without pushing off with the hands.
+Подъем из положения сидя в положение стоя|M|Uncontrolled falling back onto the floor on the way down creates injury-prone impact load on the spine.
+Подъем из положения сидя в положение стоя|T|During the sit-up phase, pull the heels as close to the pelvis as possible for an efficient shift of weight onto the feet.
+Подъем из положения сидя в положение стоя|T|Actively reaching the arms forward in front of you as you stand helps balance the center of gravity.
+Подъем из положения сидя в положение стоя|T|Lower back to lying smoothly through a deep squat, keeping the core muscles tight.
+Подъем ног радугой с собственным весом|S|Lie on your side with your legs stacked and your body in a straight line.
+Подъем ног радугой с собственным весом|S|Support your head with your bottom arm.
+Подъем ног радугой с собственным весом|S|Keeping your legs together and straight, raise both legs up toward the ceiling in an arc.
+Подъем ног радугой с собственным весом|S|Lower the legs back down under control.
+Подъем ног радугой с собственным весом|S|Do all the reps on one side, then switch.
+Подъем ног радугой с собственным весом|M|Tipping the pelvis back during the lift takes load off the obliques and overloads the lower back.
+Подъем ног радугой с собственным весом|M|Bending the legs at the knees shortens the lever of the movement and noticeably lowers the intensity of work for the target muscles.
+Подъем ног радугой с собственным весом|M|Jerking the legs up by momentum reduces time under load and can cause discomfort in the hip joint.
+Подъем ног радугой с собственным весом|T|Press the bottom arm and the side of the torso firmly into the floor to create a rigid base.
+Подъем ног радугой с собственным весом|T|Keep the feet and knees pressed tightly together through the whole range.
+Подъем ног радугой с собственным весом|T|Combine the leg lift with an emphasized exhale and a one-second pause at the top of the path.
+Подъем ног сидя|S|Sit on the edge of a bench or chair, holding the edges with your hands for support.
+Подъем ног сидя|S|Extend your legs straight in front of you.
+Подъем ног сидя|S|Keeping your legs straight, raise them toward your chest, tensing your abs.
+Подъем ног сидя|S|Lower the legs back down under control, stopping before touching the floor.
+Подъем ног сидя|M|Using momentum: swinging the legs and rocking the torso reduce muscle tension and overload the lower back.
+Подъем ног сидя|M|Excessive rounding of the back: slouching during the lift takes load off the abs and creates unwanted pressure on the spine.
+Подъем ног сидя|M|Lowering the legs to the floor between reps: touching the support completely drops constant tension from the abdominal muscles.
+Подъем ног сидя|M|Strong bending at the knees: shortening the lever turns the movement into a knee tuck and noticeably makes the work easier for the target muscles.
+Подъем ног сидя|T|Lean the torso slightly back with a straight back, keeping a stable base through the whole set.
+Подъем ног сидя|T|At the top of the lift, an emphasized exhale and a one-second hold are useful for peak contraction of the abs.
+Подъем ног сидя|T|A firm grip on the edges of the bench or chair helps stabilize the pelvis and avoid swaying.
