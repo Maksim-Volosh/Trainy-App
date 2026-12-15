@@ -58,8 +58,15 @@ class Analysis:
     times: Mapping[Muscle, Decimal]  # how many days a week the muscle is worked
 
 
-def _day_times(program: ProgramEntity, day_weekdays: tuple[int, ...], per_turn: Decimal) -> Decimal:
-    return Decimal(len(day_weekdays)) if program.schedule == Schedule.WEEKDAYS else per_turn
+def week_visits(program: ProgramEntity, days_per_week: int | None) -> dict[int, Decimal]:
+    """How many times a week each day (by its ID) is trained."""
+    if not program.days:
+        return {}
+    per_turn = Decimal(days_per_week or len(program.days)) / len(program.days)
+    return {
+        day.id: Decimal(len(day.weekdays)) if program.schedule == Schedule.WEEKDAYS else per_turn
+        for day in program.days
+    }
 
 
 def _balance(
@@ -82,10 +89,10 @@ def analyze(
     sets = dict.fromkeys(Muscle, Decimal(0))
     times = dict.fromkeys(Muscle, Decimal(0))
     push = pull = Decimal(0)
+    visits_of = week_visits(program, days_per_week)
     if program.days:
-        per_turn = Decimal(days_per_week or len(program.days)) / len(program.days)
         for day in program.days:
-            visits = _day_times(program, day.weekdays, per_turn)
+            visits = visits_of[day.id]
             in_day = dict.fromkeys(Muscle, Decimal(0))
             for row in day.exercises:
                 exercise = exercises.get(row.plan.exercise_id)
