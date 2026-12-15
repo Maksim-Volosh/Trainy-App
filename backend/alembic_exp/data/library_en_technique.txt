@@ -2772,3 +2772,151 @@
 Отжимания на брусьях с акцентом на лопатки|T|Keep the elbows fully locked through the whole set, concentrating purely on moving the shoulder blades.
 Отжимания на брусьях с акцентом на лопатки|T|It is useful to hold at the point of maximal shoulder depression for one to two seconds for a good peak muscle contraction.
 Отжимания на брусьях с акцентом на лопатки|T|Keep the spine neutral and the core tight without arching the lower back.
+Шраги на брусьях|S|Position yourself on parallel bars with your arms fully extended, supporting your body weight.
+Шраги на брусьях|S|Keep your arms straight through the whole movement.
+Шраги на брусьях|S|Raise your shoulders, shrugging them toward your ears as high as possible.
+Шраги на брусьях|S|Hold briefly at the top.
+Шраги на брусьях|S|Lower your shoulders under control.
+Шраги на брусьях|M|Bending the arms at the elbows turns the shrug into a partial dip and takes isolated load off the shoulder blades.
+Шраги на брусьях|M|Swaying the torso creates unnecessary momentum and worsens control at the peak.
+Шраги на брусьях|M|Pushing the head and neck forward creates excess tension in the cervical spine.
+Шраги на брусьях|T|Keep the elbows fully straight through the whole path of the movement.
+Шраги на брусьях|T|At the top it is useful to hold a one-second pause for an emphasized muscle contraction.
+Шраги на брусьях|T|Keep the core and glutes in light tension so the body stays stable.
+Гребля на гребном тренажере|S|Sit on the rowing machine seat and strap your feet into the footplates.
+Гребля на гребном тренажере|S|Take the handle with both hands, palms down.
+Гребля на гребном тренажере|S|Start in the "catch" position: knees bent, arms extended forward, torso leaning slightly forward.
+Гребля на гребном тренажере|S|Push with your legs, fully straightening them, while pulling the handle to your chest. Keep your elbows close to your body and your back flat.
+Гребля на гребном тренажере|S|After your legs are straight, lean back slightly and finish the movement by pulling the handle to your sternum.
+Гребля на гребном тренажере|S|Return to the starting position by straightening your arms, leaning your torso forward and bending your knees.
+Гребля на гребном тренажере|S|Repeat for the set time or the desired number of reps.
+Гребля на гребном тренажере|M|Bending the arms before the legs are fully extended reduces the power of the stroke and overloads the biceps.
+Гребля на гребном тренажере|M|Rounding the back at the start of the movement creates an injury-prone load on the lumbar spine.
+Гребля на гребном тренажере|M|Bending the knees too early while returning the handle makes you carry it over the knees and breaks the rhythm.
+Гребля на гребном тренажере|M|Leaning the torso back too far at the finish of the stroke leads to a loss of control over the movement and tires the lower back.
+Гребля на гребном тренажере|T|Keep a clear order of phases: leg drive, torso lean back and the final arm pull to the lower chest.
+Гребля на гребном тренажере|T|On the return, first straighten the arms, lean the torso from the hips and only then bend the knees.
+Гребля на гребном тренажере|T|The grip on the handle should stay loose without squeezing the hands too hard, so the forearms do not tire early.
+Лыжный эргометр|S|Stand at the ski erg with your feet in position.
+Лыжный эргометр|S|Take the handles with both hands.
+Лыжный эргометр|S|Keep your core tight and hold an athletic stance.
+Лыжный эргометр|S|Pull the cables down and back while pushing with your legs.
+Лыжный эргометр|S|Keep a smooth, rhythmic movement that imitates cross-country skiing.
+Лыжный эргометр|M|Pulling purely with the arms without bending at the hips reduces the power of the stroke and overloads the shoulders.
+Лыжный эргометр|M|Rounding the lower back too much while moving down creates an unwanted compressive load on the spine.
+Лыжный эргометр|M|Squatting too deep instead of hinging at the hips tires the quads early and breaks the rhythm of the cycle.
+Лыжный эргометр|T|Start the downward movement using your own body weight and the torso lean, bringing the arms in after the torso.
+Лыжный эргометр|T|Look ahead and slightly down to keep the cervical spine neutral.
+Лыжный эргометр|T|Return the handles to the top smoothly and under control, without sharp jerks of the cables at the end position.
+Прокатка ролика для пресса|S|Kneel and take the ab wheel handles in both hands.
+Прокатка ролика для пресса|S|Position the wheel directly under your shoulders with your arms extended.
+Прокатка ролика для пресса|S|Slowly roll the wheel forward, stretching your body into a plank position.
+Прокатка ролика для пресса|S|Keep your core tight and do not let your hips sag or your back arch excessively.
+Прокатка ролика для пресса|S|Return to the starting position, tightening your abs and pulling the wheel toward your knees.
+Прокатка ролика для пресса|M|Arching the lower back while rolling forward overloads the lumbar spine and completely switches the abs off.
+Прокатка ролика для пресса|M|Bending the arms at the elbow joints moves the emphasis from the abs to the triceps and shoulders.
+Прокатка ролика для пресса|M|Starting the return by moving the hips back reduces muscle tension in the front abdominal wall.
+Прокатка ролика для пресса|M|Rolling out too deep without proper torso control raises the risk of overloading the shoulder joints.
+Прокатка ролика для пресса|T|Keep a slight rounding of the upper back and hold the pelvis tucked through the whole path.
+Прокатка ролика для пресса|T|Limit the range by rolling to a wall or a firm support until you have enough core strength.
+Прокатка ролика для пресса|T|Start the return with a powerful ab contraction, not by pulling the wheel with the arms.
+Упражнения с канатами|S|Stand with your feet shoulder-width apart and your knees slightly bent, holding one end of each rope.
+Упражнения с канатами|S|Keep your abs tight and your back straight.
+Упражнения с канатами|S|Create waves in the ropes by alternately moving your arms up and down in a fast, powerful motion.
+Упражнения с канатами|S|Maintain a constant rhythm and intensity through the whole set.
+Упражнения с канатами|M|Rounding the back with fatigue moves the load from the core muscles to the lumbar spine.
+Упражнения с канатами|M|Straightening the knees takes away a stable base for the body and overloads the joints instead of spreading the effort through the legs.
+Упражнения с канатами|M|Squeezing the handles too hard makes the forearms tire early, long before the target muscle groups.
+Упражнения с канатами|M|Excess tension in the ropes dampens the amplitude of the wave and breaks the continuity of the tempo.
+Упражнения с канатами|T|Hold a half squat and a slight forward lean, keeping the center of gravity steady.
+Упражнения с канатами|T|Start the arm movement from the shoulder joint and lats, not just by bending the elbows.
+Упражнения с канатами|T|To keep the waves even, it is useful to take a small step toward the anchor, creating a controlled slack in the ropes.
+Болгарские приседания со штангой|S|Stand with your back to a bench and place the barbell on your upper back, gripping it wider than shoulder width.
+Болгарские приседания со штангой|S|Take one leg back and place the top of your foot on the bench.
+Болгарские приседания со штангой|S|Keep your torso upright and your abs tight.
+Болгарские приседания со штангой|S|Inhale and lower your body by bending the knee of the front leg, making sure the knee does not go past the toes.
+Болгарские приседания со штангой|S|Lower until the thigh of the front leg is parallel to the floor.
+Болгарские приседания со штангой|S|As you exhale, rise back to the starting position, focusing on the front leg muscles.
+Болгарские приседания со штангой|M|Shifting weight to the back leg overloads its hip flexors and takes target stimulation away from the working leg.
+Болгарские приседания со штангой|M|Leaning the torso too far forward with a rounded back creates a dangerous load on the lumbar spine under the weight of the bar.
+Болгарские приседания со штангой|M|Placing the front foot too close or too far breaks balance and causes discomfort in the knee or hip joint.
+Болгарские приседания со штангой|M|Letting the knee of the working leg cave inward shows weak work of the gluteus medius and raises the risk of ligament injury.
+Болгарские приседания со штангой|T|Before the barbell set, set the distance to the bench and check your stability without weight.
+Болгарские приседания со штангой|T|The main pressure during the lift should go through the heel and midfoot of the front leg.
+Болгарские приседания со штангой|T|For more stability, fix your gaze on one still point in front of you at eye level or slightly below.
+Выпады со штангой|S|Stand with your feet hip-width apart and place the barbell on your upper back, gripping it wider than shoulder width.
+Выпады со штангой|S|Step forward with one leg, keeping your torso upright and your abs tight.
+Выпады со штангой|S|Lower your body until the front thigh is parallel to the floor and the back knee almost touches the ground. Make sure the front knee does not go past the toes.
+Выпады со штангой|S|Inhale as you lower and exhale as you return to the starting position, pushing off the heel of the front foot.
+Выпады со штангой|M|Letting the front knee cave inward, which creates a dangerous twisting load on the joint's ligaments.
+Выпады со штангой|M|Leaning the torso too far forward, which overloads the lumbar spine instead of the target leg muscles.
+Выпады со штангой|M|Taking too short a step, so the heel of the front foot lifts off the floor and the knee load rises sharply.
+Выпады со штангой|M|Banging the knee of the back leg on the floor at the bottom, which can lead to a kneecap injury.
+Выпады со штангой|T|Take the bar off the rack of the power rack at collarbone level, rather than lifting the weight from the floor onto your back.
+Выпады со штангой|T|Fix your gaze on a still point in front of you to keep balance through the whole set.
+Выпады со штангой|T|Lower smoothly and under control, avoiding a bounce at the bottom of the range.
+Обратные выпады со штангой|S|Stand with your feet hip-width apart and place the barbell on your upper back, gripping it wider than shoulder width.
+Обратные выпады со штангой|S|Keep your torso upright and your abs tight.
+Обратные выпады со штангой|S|Step back with one leg, lowering your hips until the front thigh is parallel to the floor and the back knee almost touches the ground. Make sure the front knee does not go past the toes.
+Обратные выпады со штангой|S|The back leg should be on the toes, with the heel off the ground.
+Обратные выпады со штангой|S|Inhale as you step back and exhale as you return to the starting position, pushing off the heel of the front foot.
+Обратные выпады со штангой|M|Taking too short a step back overloads the knee joint of the supporting leg and reduces glute involvement.
+Обратные выпады со штангой|M|Banging the knee of the back leg on the floor creates a risk of kneecap and joint ligament injury.
+Обратные выпады со штангой|M|Letting the knee of the front leg cave inward on the way up reduces stability and overloads the ligaments.
+Обратные выпады со штангой|M|Leaning the torso too far forward with a rounded lower back shifts the load from the legs to the back extensors.
+Обратные выпады со штангой|T|Press the bar firmly into the traps and keep the torso rigid before taking the step.
+Обратные выпады со штангой|T|During the lift, drive the pressure through the heel and midfoot of the front leg.
+Обратные выпады со штангой|T|For better stability, take the step back along the width of the pelvis, as if on parallel rails.
+Олимпийские приседания со штангой|S|Stand with your feet slightly wider than shoulder width and your toes turned slightly out.
+Олимпийские приседания со штангой|S|Place the barbell on your upper back, just below the neck, gripping it wider than shoulder width.
+Олимпийские приседания со штангой|S|Keep your back straight, chest up and abs tight.
+Олимпийские приседания со штангой|S|Take a deep breath. As you exhale, bend your knees and hips, lowering as if sitting on a chair.
+Олимпийские приседания со штангой|S|Lower until your thighs are parallel to the floor or lower, if your flexibility allows.
+Олимпийские приседания со штангой|S|Keep your knees in line with your toes and your chest up through the whole movement.
+Олимпийские приседания со штангой|S|Push through your heels to return to the starting position, exhaling on the way up.
+Олимпийские приседания со штангой|M|Setting the bar too low on the shoulder blades turns the movement into a powerlifting squat and tilts the torso too far forward.
+Олимпийские приседания со штангой|M|Lifting the heels off the floor at the bottom points to insufficient ankle mobility and overloads the knee joints.
+Олимпийские приседания со штангой|M|Letting the knees cave inward on the way up weakens the glutes and creates a dangerous load on the knee ligaments.
+Олимпийские приседания со штангой|M|Rounding the lumbar spine at the bottom ("butt wink") creates compressive pressure on the intervertebral discs.
+Олимпийские приседания со штангой|T|Weightlifting shoes with a raised heel help keep the torso vertical and give a comfortable squat depth.
+Олимпийские приседания со штангой|T|Before starting, actively drive the elbows down and squeeze the shoulder blades together, creating a rigid shelf for the bar from the upper traps.
+Олимпийские приседания со штангой|T|Look straight ahead or slightly up to avoid a reflex tilt of the upper back.
+Приседания Джефферсона со штангой|S|Stand so the barbell is between your legs, perpendicular to your body.
+Приседания Джефферсона со штангой|S|Squat down and grab the bar with one hand in front of you and the other behind you.
+Приседания Джефферсона со штангой|S|Keep your chest up and your abs tight.
+Приседания Джефферсона со штангой|S|Push through your heels and stand up, lifting the bar.
+Приседания Джефферсона со штангой|S|Lower under control.
+Приседания Джефферсона со штангой|S|Switch your hand positions between sets.
+Приседания Джефферсона со штангой|M|Twisting the torso toward the front hand shifts the load axis and overloads the lumbar spine.
+Приседания Джефферсона со штангой|M|Letting the knees cave inward on the way up reduces glute involvement and creates injury-prone pressure on the knee joints.
+Приседания Джефферсона со штангой|M|Not changing the grip and foot position between sets leads to asymmetric muscle development.
+Приседания Джефферсона со штангой|M|Rounding the back at the bottom takes stability from the torso and raises the risk of injury.
+Приседания Джефферсона со штангой|T|Keep the torso as close to vertical as possible, spreading pressure evenly across the whole of the feet.
+Приседания Джефферсона со штангой|T|Change the grip and the leading leg every set for a symmetrical workout of both sides of the body.
+Приседания Джефферсона со штангой|T|Do the lift by driving the heels hard into the floor, keeping the knees pointing along the line of the toes.
+Приседания на одной ноге со штангой|S|Stand with your back to a bench and place the barbell on your upper back, gripping it wider than shoulder width.
+Приседания на одной ноге со штангой|S|Place one foot on the bench behind you, balancing on the other leg in front of the bench.
+Приседания на одной ноге со штангой|S|Keep your torso upright, abs tight and back straight.
+Приседания на одной ноге со штангой|S|As you inhale, lower your body by bending the knee of the front leg. Make sure the knee does not go past the toes and the back leg bends at the knee as you lower.
+Приседания на одной ноге со штангой|S|Lower until the thigh of the front leg is parallel to the floor.
+Приседания на одной ноге со штангой|S|As you exhale, rise back to the starting position, focusing on the front leg muscles.
+Приседания на одной ноге со штангой|M|Placing the front foot too close to the bench leads to an acute angle in the knee and overloads the kneecap.
+Приседания на одной ноге со штангой|M|Shifting a significant share of weight to the back leg reduces the effectiveness of the exercise and turns it into a passive stretch.
+Приседания на одной ноге со штангой|M|Letting the knee of the working leg cave inward creates a dangerous rotational load on the joint and ligaments.
+Приседания на одной ноге со штангой|M|Rounding the back under the weight of the bar many times increases the unwanted pressure on the lumbar spine.
+Приседания на одной ноге со штангой|T|Practice balance and the exact foot placement with an empty bar inside a power rack.
+Приседания на одной ноге со штангой|T|Drive the main effort on the way up through the heel and midfoot of the working leg, keeping the torso slightly leaning forward with a straight back.
+Приседания на одной ноге со штангой|T|To reduce tension in the back leg, it is easier to lay the foot on the bench with the top of the foot down rather than on the toes.
+Приседания со штангой широкой постановкой ног|S|Stand with your feet wider than shoulder width and toes slightly turned out, holding the barbell on your upper back.
+Приседания со штангой широкой постановкой ног|S|Keep your back straight, chest up and shoulders pulled back.
+Приседания со штангой широкой постановкой ног|S|Inhale and brace your abs. Begin lowering your body by bending your knees and pushing your hips back.
+Приседания со штангой широкой постановкой ног|S|Keep your knees in line with your toes and lower until your thighs are parallel to the floor.
+Приседания со штангой широкой постановкой ног|S|Make sure your heels stay on the floor through the whole movement.
+Приседания со штангой широкой постановкой ног|S|As you exhale, rise back to the starting position, pushing through your heels.
+Приседания со штангой широкой постановкой ног|M|Letting the knees cave inward on the way up overloads the ligaments of the knee joint and reduces glute activity.
+Приседания со штангой широкой постановкой ног|M|Leaning the torso too far forward moves the load from the target leg muscles to the lumbar spine.
+Приседания со штангой широкой постановкой ног|M|Lifting the heels off the floor breaks stability and creates dangerous pressure on the kneecaps.
+Приседания со штангой широкой постановкой ног|M|Not squatting deep enough does not let the adductors stretch and engage fully.
+Приседания со штангой широкой постановкой ног|T|Before starting, turn the feet out at about 30–45 degrees and point the knees strictly along the line of the toes.
+Приседания со штангой широкой постановкой ног|T|Hold a rigid muscular corset and keep the spine neutral through the whole path.
+Приседания со штангой широкой постановкой ног|T|Do the lift with an emphasis on pushing through the heels and the outer edges of the feet.
