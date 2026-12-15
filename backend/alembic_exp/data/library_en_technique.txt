@@ -2041,3 +2041,152 @@
 Скручивающая гиперэкстензия под 45°|T|The machine's pad should sit just below the iliac crests, allowing free bending at the hip joints.
 Скручивающая гиперэкстензия под 45°|T|Start the rotation of the torso from the thoracic spine, keeping the pelvis pressed firmly to the support.
 Скручивающая гиперэкстензия под 45°|T|Do the movement at a slow pace, exhaling as you lift and twist the torso.
+Тяга в наклоне V-грифом в тренажере|S|Stand facing the lever machine with a V-shaped handle.
+Тяга в наклоне V-грифом в тренажере|S|Hinge forward at the hips and knees, keeping your back straight.
+Тяга в наклоне V-грифом в тренажере|S|Take the V-handle with both hands.
+Тяга в наклоне V-грифом в тренажере|S|Pull the handle toward your lower abdomen, driving your elbows back.
+Тяга в наклоне V-грифом в тренажере|S|Squeeze your back muscles at the top.
+Тяга в наклоне V-грифом в тренажере|S|Return to the starting position under control.
+Тяга в наклоне V-грифом в тренажере|M|Rounding the lumbar spine under load creates dangerous pressure on the intervertebral discs.
+Тяга в наклоне V-грифом в тренажере|M|Jerking the torso up to break the weight free reduces time under tension and greatly raises the risk of strains.
+Тяга в наклоне V-грифом в тренажере|M|Starting the movement with the biceps instead of driving the elbows back and squeezing the shoulder blades takes the main growth stimulus away from the back.
+Тяга в наклоне V-грифом в тренажере|M|Flaring the elbows too wide overloads the shoulder joints and shifts the load vector away from the target back areas.
+Тяга в наклоне V-грифом в тренажере|T|Keep a small knee bend and hold the torso lean firmly from the first rep to the last.
+Тяга в наклоне V-грифом в тренажере|T|Make a distinct one-second pause at the point of peak contraction, squeezing the shoulder blades together.
+Тяга в наклоне V-грифом в тренажере|T|Choose the foot position on the platform so the handle moves along a natural path exactly to the lower abdomen.
+Тяга в тренажере к верхней части груди|S|Sit at the machine and adjust the seat as needed.
+Тяга в тренажере к верхней части груди|S|Take the handles so your palms face each other.
+Тяга в тренажере к верхней части груди|S|Lean slightly forward from the hips, keeping your back straight.
+Тяга в тренажере к верхней части груди|S|Inhale and brace your abs. As you exhale, pull the handles toward your upper abdomen, driving your elbows back.
+Тяга в тренажере к верхней части груди|S|Squeeze your shoulder blades together at the end of the movement.
+Тяга в тренажере к верхней части груди|S|Focus on using the upper back muscles, especially the traps and rear delts.
+Тяга в тренажере к верхней части груди|S|Slowly return the handles to the starting position, controlling the movement and feeling a stretch in the upper back.
+Тяга в тренажере к верхней части груди|M|Leaning the torso far back reduces upper back isolation and overloads the lower back through momentum.
+Тяга в тренажере к верхней части груди|M|Shrugging the shoulders to the ears while driving the elbows back moves the tension to the neck and upper traps instead of the rhomboids.
+Тяга в тренажере к верхней части груди|M|Pulling mostly with the biceps and bending the wrists reduce the range of the shoulder blade squeeze and steal load from the target muscle groups.
+Тяга в тренажере к верхней части груди|T|Before starting, lock the shoulder blades in a lowered position and hold the torso firmly in the start position.
+Тяга в тренажере к верхней части груди|T|Focus on driving the elbows back and out rather than simply bending the arms.
+Тяга в тренажере к верхней части груди|T|At the point of maximal contraction hold a one-second pause, consciously squeezing the muscles between the shoulder blades.
+Тяга нижнего блока в тренажере|S|Sit at the seated row machine with a lever.
+Тяга нижнего блока в тренажере|S|Plant your feet on the footplates and slightly bend your knees.
+Тяга нижнего блока в тренажере|S|Lean forward to take the handles with an overhand or underhand grip depending on the machine design.
+Тяга нижнего блока в тренажере|S|Sit up straight, aligning your torso perpendicular to the floor.
+Тяга нижнего блока в тренажере|S|Inhale and brace your abs. As you exhale, pull the handles toward your abdomen.
+Тяга нижнего блока в тренажере|S|Keep your elbows close to your body and focus on using the back muscles, especially the middle back.
+Тяга нижнего блока в тренажере|S|Squeeze your shoulder blades together at the end of the movement.
+Тяга нижнего блока в тренажере|S|Slowly extend your arms back to the starting position, controlling the movement and keeping good posture.
+Тяга нижнего блока в тренажере|M|Leaning the torso far back during the pull shifts the load from the back to the lower back and makes the movement momentum-driven.
+Тяга нижнего блока в тренажере|M|Flaring the elbows wide overloads the rear delts and traps instead of isolating the lats.
+Тяга нижнего блока в тренажере|M|Rounding the upper or lower back while returning the weight increases the injury-prone load on the intervertebral discs.
+Тяга нижнего блока в тренажере|T|Start the movement by squeezing the shoulder blades together, driving the elbows back along the torso.
+Тяга нижнего блока в тренажере|T|At the end point of the path hold a one-second pause for maximal contraction of the target muscles.
+Тяга нижнего блока в тренажере|T|Plant the feet firmly on the platforms with slightly bent knees to give the torso a stable base.
+Шраги в тренажере для жима|S|Lie on the chest press machine with the handles at chest level.
+Шраги в тренажере для жима|S|Grip the handles and press them until your arms are fully straight.
+Шраги в тренажере для жима|S|From this position, raise your shoulders, pushing them toward your ears, keeping your arms straight.
+Шраги в тренажере для жима|S|Hold briefly at the top.
+Шраги в тренажере для жима|S|Lower your shoulders back down.
+Шраги в тренажере для жима|M|Bending the arms at the elbows moves the effort to the triceps and chest instead of isolating the traps.
+Шраги в тренажере для жима|M|Lifting the lower back off the machine's back pad reduces stability and creates parasitic tension in the lower back.
+Шраги в тренажере для жима|M|Doing reps with momentum and no hold at the peak takes time under tension away from the muscles.
+Шраги в тренажере для жима|M|Wrongly adjusting the machine's stops limits the range of the shoulder blade squeeze and lift.
+Шраги в тренажере для жима|T|Keep the arms fully straight through the whole path, moving only the shoulder girdle.
+Шраги в тренажере для жима|T|At the point of maximal contraction it is useful to pause for a second for full engagement of the upper traps.
+Шраги в тренажере для жима|T|Press the back of the head and the shoulder blades firmly into the bench to remove unnecessary compensating movements.
+Боковая тяга с маг хватом в кроссовере|S|Sit at the lat pulldown machine with a neutral handle.
+Боковая тяга с маг хватом в кроссовере|S|Take the handles with your palms facing each other.
+Боковая тяга с маг хватом в кроссовере|S|Pull the handles down toward your upper chest, driving your elbows down and back.
+Боковая тяга с маг хватом в кроссовере|S|Squeeze your lats at the bottom of the movement.
+Боковая тяга с маг хватом в кроссовере|S|Keep your chest lifted and do not lean back excessively.
+Боковая тяга с маг хватом в кроссовере|S|Slowly return to the starting position under control.
+Боковая тяга с маг хватом в кроссовере|M|Leaning the torso back too far turns the movement into a horizontal row and moves the load from the lats to the traps and rear delts.
+Боковая тяга с маг хватом в кроссовере|M|Pulling with the strength of the biceps and forearms instead of driving the elbows down takes the main growth stimulus away from the back.
+Боковая тяга с маг хватом в кроссовере|M|Sharply returning the weight at the top with the hips lifting off the seat overloads the shoulder joint ligaments and reduces muscle tension.
+Боковая тяга с маг хватом в кроссовере|T|Focus on driving the elbows strictly down toward the ribs, not on bending the arms at the elbow joints.
+Боковая тяга с маг хватом в кроссовере|T|Lock your thighs firmly under the machine's pads before starting to stop the torso from swaying.
+Боковая тяга с маг хватом в кроссовере|T|Hold for a second at the bottom of the path, squeezing the lats as hard as possible before the slow return to the start.
+Боковая тяга с магнитным хватом в кроссовере|S|Sit at the lat pulldown machine with a MAG grip (neutral handles).
+Боковая тяга с магнитным хватом в кроссовере|S|Take the handles with your palms facing each other.
+Боковая тяга с магнитным хватом в кроссовере|S|Pull the handles down toward your chest, driving your elbows down and back.
+Боковая тяга с магнитным хватом в кроссовере|S|Squeeze your lats at the bottom.
+Боковая тяга с магнитным хватом в кроссовере|S|Return to the starting position under control.
+Боковая тяга с магнитным хватом в кроссовере|M|Leaning the torso back too far turns the vertical pull into a horizontal one and overloads the lumbar spine.
+Боковая тяга с магнитным хватом в кроссовере|M|Pulling the handle purely with the arms without first lowering the shoulder blades takes the lats out of active work.
+Боковая тяга с магнитным хватом в кроссовере|M|Sharply and uncontrollably raising the weight to the start creates an injury-prone jerk in the shoulder joints and removes the eccentric phase of the load.
+Боковая тяга с магнитным хватом в кроссовере|T|Focus on driving the elbows strictly down toward the hips, not on bending the forearms.
+Боковая тяга с магнитным хватом в кроссовере|T|Keep the chest open, holding a stable torso lean of about 10–15 degrees.
+Боковая тяга с магнитным хватом в кроссовере|T|At the bottom of the range it is useful to pause for a second for an emphasized back muscle contraction.
+Высокая тяга в кроссовере|S|Sit or stand facing the cable machine with a straight bar or handle at upper chest level.
+Высокая тяга в кроссовере|S|Take the handle with both hands.
+Высокая тяга в кроссовере|S|Pull the handle toward your upper chest or face, driving your elbows back and up.
+Высокая тяга в кроссовере|S|Squeeze your upper back and rear delts.
+Высокая тяга в кроссовере|S|Return to the starting position under control.
+Высокая тяга в кроссовере|M|Shrugging the shoulders to the ears during the movement overloads the upper traps and switches off the target back areas.
+Высокая тяга в кроссовере|M|Swaying the torso and leaning back reduce the load on the rear delts by bringing in momentum.
+Высокая тяга в кроссовере|M|Pulling with the hands instead of emphasizing driving the elbows back moves the tension to the forearms and biceps.
+Высокая тяга в кроссовере|M|Flaring the elbows too wide to a right angle with the torso creates excess stress in the shoulder joints.
+Высокая тяга в кроссовере|T|For a natural hand position and maximal range of motion, use a rope attachment.
+Высокая тяга в кроссовере|T|At the end point of the pull it is useful to pause for a second, squeezing the shoulder blades together.
+Высокая тяга в кроссовере|T|Return the weight to the start smoothly, keeping constant control of the cable.
+Высокая тяга одной рукой в кроссовере|S|Stand facing the cable machine with a single handle at upper chest level.
+Высокая тяга одной рукой в кроссовере|S|Take the handle in one hand.
+Высокая тяга одной рукой в кроссовере|S|Pull the handle toward your upper chest or face, driving your elbow back and up.
+Высокая тяга одной рукой в кроссовере|S|Slightly rotate your torso toward the working arm.
+Высокая тяга одной рукой в кроссовере|S|Squeeze your upper back.
+Высокая тяга одной рукой в кроссовере|S|Return to the starting position under control.
+Высокая тяга одной рукой в кроссовере|S|Do all the reps on one side, then switch.
+Высокая тяга одной рукой в кроссовере|M|Excessive torso rotation shifts the load from the upper back muscles to the lumbar spine.
+Высокая тяга одной рукой в кроссовере|M|Shrugging the shoulder to the ear during the pull overloads the upper traps and switches off the target rhomboids.
+Высокая тяга одной рукой в кроссовере|M|Jerking with the torso takes away the constant tension that the cable machine provides.
+Высокая тяга одной рукой в кроссовере|T|Drive the elbow back and slightly out, concentrating on moving the shoulder blade toward the spine.
+Высокая тяга одной рукой в кроссовере|T|Keep a rigid stance and tighten the core, controlling the slight turn of the torso.
+Высокая тяга одной рукой в кроссовере|T|Hold the peak contraction for one second before smoothly returning the handle forward.
+Высокая тяга с упором грудью в кроссовере|S|Set an incline bench in front of the cable machine with the pulley at upper chest height.
+Высокая тяга с упором грудью в кроссовере|S|Lie chest down on the bench and take the pulley handles or bar.
+Высокая тяга с упором грудью в кроссовере|S|Pull the handle toward your upper chest, driving your elbows back and up.
+Высокая тяга с упором грудью в кроссовере|S|Squeeze your upper back and rear delts.
+Высокая тяга с упором грудью в кроссовере|S|Return to the starting position under control.
+Высокая тяга с упором грудью в кроссовере|M|Shrugging the shoulders to the ears during the movement, which moves the load from the mid-back to the neck and upper traps.
+Высокая тяга с упором грудью в кроссовере|M|Lifting the chest off the bench back and hyperextending the lower back, which loses the stabilizing effect of the support.
+Высокая тяга с упором грудью в кроссовере|M|Pulling by bending the forearms and wrists instead of emphasized driving of the elbows back, which reduces the back's work.
+Высокая тяга с упором грудью в кроссовере|M|Dropping the weight sharply in the stretch phase, which takes useful tension under load away from the muscles.
+Высокая тяга с упором грудью в кроссовере|T|Set the bench at 30–45 degrees so the cable pulls straight to the upper chest without kinks in the wrists.
+Высокая тяга с упором грудью в кроссовере|T|Make a one-second pause at the point of maximal shoulder blade squeeze for better activation of the upper back muscles.
+Высокая тяга с упором грудью в кроссовере|T|Keep the neck neutral as an extension of the spine, without lifting the head up during the pull.
+Жим вниз на наклонной скамье в кроссовере|S|Set the pulley to the high position with a straight bar or rope.
+Жим вниз на наклонной скамье в кроссовере|S|Stand facing the machine, leaning your torso slightly forward.
+Жим вниз на наклонной скамье в кроссовере|S|Take the handle with your arms bent to 90 degrees.
+Жим вниз на наклонной скамье в кроссовере|S|Fully straighten your elbows, pushing the handle down, keeping your shoulders still.
+Жим вниз на наклонной скамье в кроссовере|S|Return to the starting position under control.
+Жим вниз на наклонной скамье в кроссовере|M|Flaring the elbows to the sides reduces the load on the triceps and overloads the shoulder joints.
+Жим вниз на наклонной скамье в кроссовере|M|Using torso momentum while extending the arms takes the target stimulus away from the muscles and raises the risk of a lower-back injury.
+Жим вниз на наклонной скамье в кроссовере|M|Not fully straightening the elbows at the bottom shortens the range and gets in the way of peak contraction of the medial and lateral heads.
+Жим вниз на наклонной скамье в кроссовере|M|Bending the arms too much at the top by lifting the shoulders moves the tension to the trapezius muscles.
+Жим вниз на наклонной скамье в кроссовере|T|Fix the upper arms still at your sides through the whole set.
+Жим вниз на наклонной скамье в кроссовере|T|At the bottom it is useful to pause for one second for maximal isometric triceps contraction.
+Жим вниз на наклонной скамье в кроссовере|T|To take axial load off the back, slightly bend the knees and keep the core tight.
+Жим каната вниз стоя в кроссовере|S|Stand facing the cable machine with a rope attachment at the top position.
+Жим каната вниз стоя в кроссовере|S|Take the rope with both hands, palms facing each other.
+Жим каната вниз стоя в кроссовере|S|Keep your elbows slightly bent and close to your body.
+Жим каната вниз стоя в кроссовере|S|Pull the rope down by extending your shoulders, bringing your arms to your thighs.
+Жим каната вниз стоя в кроссовере|S|Return to the starting position under control.
+Жим каната вниз стоя в кроссовере|M|Bending and straightening the arms at the elbows moves the load from the lats to the triceps.
+Жим каната вниз стоя в кроссовере|M|Swaying the torso forward and back brings in momentum and takes tension off the target back muscles.
+Жим каната вниз стоя в кроссовере|M|Raising the arms too high at the start overloads the shoulder joints and breaks the lock of the shoulder blades.
+Жим каната вниз стоя в кроссовере|T|At the bottom of the range spread the ends of the rope out toward the outside of the thighs for maximal peak contraction of the back.
+Жим каната вниз стоя в кроссовере|T|Hold the torso in a slight static forward lean with a neutral lower back.
+Жим каната вниз стоя в кроссовере|T|Focusing on moving the elbows back and down helps engage the lats better and reduces the grip of the forearms.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|S|Stand facing the cable machine with a single handle at the low position.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|S|Hinge at the hips and knees, keeping your back straight.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|S|Reach across your body to take the handle with the opposite hand.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|S|Pull the handle up and across your body toward the opposite hip, driving your elbow back and out.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|S|Squeeze the rear delt.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|S|Return to the starting position under control.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|S|Do all the reps on one side, then switch.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|M|Rounding the lumbar spine under load overloads the spine and raises the risk of injury.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|M|Excessive rotation of the torso during the pull reduces isolation of the rear delt through the momentum of the torso muscles.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|M|Pulling by bending the forearm with the biceps instead of emphasized driving of the elbow back and out switches off the target group.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|M|Using too heavy a weight shortens the range and moves the work to the lats.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|T|Point the elbow of the working arm back and slightly out, at about 45–60 degrees from the torso.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|T|It is useful to brace your free hand on your knee or the machine's post for extra fixation of the back position.
+Контралатеральная тяга на заднюю дельту в наклоне в кроссовере|T|At the point of maximal contraction pause for a second before slowly returning the arm along the diagonal.
