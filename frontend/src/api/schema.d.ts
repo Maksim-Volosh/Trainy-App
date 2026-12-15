@@ -247,6 +247,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/programs/{program_id}/analysis': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Analyze Program */
+    get: operations['analyze_program_api_programs__program_id__analysis_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/programs/{program_id}': {
     parameters: {
       query?: never;
@@ -909,6 +926,18 @@ export interface components {
       /** Added */
       added: string | null;
     };
+    /** AnalysisResponse */
+    AnalysisResponse: {
+      verdict: components['schemas']['Verdict'];
+      /** Findings */
+      findings: components['schemas']['FindingData'][];
+      /** Muscles */
+      muscles: components['schemas']['MuscleWeekData'][];
+      /** Days */
+      days: components['schemas']['DayMinutesData'][];
+      /** Budget Minutes */
+      budget_minutes: number | null;
+    };
     /** ApplyImportRequest */
     ApplyImportRequest: {
       /** Choices */
@@ -1038,6 +1067,11 @@ export interface components {
       reminder_hour: number;
       /** Timezone */
       timezone?: string | null;
+      /**
+       * Accents
+       * @default []
+       */
+      accents: components['schemas']['MuscleGroup'][];
     };
     /**
      * Code
@@ -1171,6 +1205,13 @@ export interface components {
       name: string;
       /** Slug */
       slug?: string | null;
+    };
+    /** DayMinutesData */
+    DayMinutesData: {
+      /** Name */
+      name: string;
+      /** Minutes */
+      minutes: number;
     };
     /** DayRequest */
     DayRequest: {
@@ -1344,6 +1385,19 @@ export interface components {
      * @enum {string}
      */
     FeltEasier: 'yes' | 'no' | 'as_usual';
+    /** FindingData */
+    FindingData: {
+      kind: components['schemas']['Kind'];
+      muscle: components['schemas']['Muscle'] | null;
+      /** Value */
+      value: number | null;
+      /** Norm */
+      norm: number | null;
+      /** Day */
+      day: string | null;
+      /** Lacking */
+      lacking: string | null;
+    };
     /**
      * Flag
      * @enum {string}
@@ -1505,6 +1559,19 @@ export interface components {
       /** Content */
       content: string;
     };
+    /**
+     * Kind
+     * @enum {string}
+     */
+    Kind:
+      | 'missing'
+      | 'low'
+      | 'high'
+      | 'frequency'
+      | 'push_pull'
+      | 'upper_lower'
+      | 'hips_knees'
+      | 'time';
     /** LeadInData */
     LeadInData: {
       /** Weight */
@@ -1635,6 +1702,12 @@ export interface components {
       /** Sources */
       sources: components['schemas']['VolumeSourceData'][];
     };
+    /**
+     * MuscleGroup
+     * @description The big groups a person picks what to improve from.
+     * @enum {string}
+     */
+    MuscleGroup: 'chest' | 'back' | 'shoulders' | 'arms' | 'legs' | 'glutes' | 'abs';
     /** MuscleProgressResponse */
     MuscleProgressResponse: {
       /** Weeks */
@@ -1670,6 +1743,14 @@ export interface components {
       load_change: number | null;
       /** Top */
       top: components['schemas']['MuscleTopResponse'][];
+    };
+    /** MuscleWeekData */
+    MuscleWeekData: {
+      muscle: components['schemas']['Muscle'];
+      /** Sets */
+      sets: number;
+      /** Times */
+      times: number;
     };
     /** NewLimitRequest */
     NewLimitRequest: {
@@ -2406,6 +2487,11 @@ export interface components {
       /** Context */
       ctx?: Record<string, never>;
     };
+    /**
+     * Verdict
+     * @enum {string}
+     */
+    Verdict: 'good' | 'can_improve' | 'needs_work';
     /** VolumeSourceData */
     VolumeSourceData: {
       /** Name */
@@ -3225,6 +3311,39 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ProgramResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  analyze_program_api_programs__program_id__analysis_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        program_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AnalysisResponse'];
         };
       };
       /** @description Validation Error */

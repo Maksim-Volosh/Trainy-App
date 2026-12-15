@@ -1,0 +1,74 @@
+/** What the program gives in a week and what could be better: a verdict in words and a few cards. */
+import { useCallback } from 'react';
+
+import { getProgramAnalysis, type Finding } from '../api/client';
+import { LoadError, Skeleton } from '../components';
+import { formatNumber } from '../format';
+import { t, type TranslationKey } from '../i18n';
+import { useLoad } from '../useLoad';
+
+// The most important first.
+const ORDER = [
+  'missing',
+  'low',
+  'push_pull',
+  'upper_lower',
+  'hips_knees',
+  'frequency',
+  'high',
+  'time',
+];
+
+const round = (value: number | null) => formatNumber(Math.round((value ?? 0) * 10) / 10);
+
+export function describe(finding: Finding): { title: string; sub: string } {
+  const params = {
+    muscle: finding.muscle ? t(`muscle.${finding.muscle}`) : '',
+    value: round(finding.value),
+    norm: round(finding.norm),
+    day: finding.day ?? '',
+  };
+  const kind = finding.kind;
+  const title =
+    kind === 'push_pull'
+      ? t(finding.lacking === 'push' ? 'improve.push_pull.push' : 'improve.push_pull.pull')
+      : t(`improve.${kind}` as TranslationKey, params);
+  return { title, sub: t(`improve.${kind}.sub` as TranslationKey, params) };
+}
+
+export function ImproveProgram({ id }: { id: number }) {
+  const load = useCallback(() => getProgramAnalysis(id), [id]);
+  const { data, error, reload } = useLoad(load);
+
+  if (error !== undefined) return <LoadError onRetry={reload} />;
+  if (!data) return <Skeleton />;
+  const findings = [...data.findings].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
+  return (
+    <>
+      <h1>{t('improve.title')}</h1>
+      <section className="card">
+        <h2>{t(`improve.verdict.${data.verdict}` as TranslationKey)}</h2>
+        <p className="hint">{t(`improve.verdict.${data.verdict}.sub` as TranslationKey)}</p>
+      </section>
+      {findings.length === 0 ? (
+        <p className="hint">{t('improve.nothing')}</p>
+      ) : (
+        <ul className="list stack">
+          {findings.map((finding, index) => {
+            const { title, sub } = describe(finding);
+            return (
+              <li
+                key={`${finding.kind}-${finding.muscle ?? finding.day ?? index}`}
+                className="card"
+              >
+                <strong>{title}</strong>
+                <small className="hint">{sub}</small>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <p className="hint">{t('mus.normsHelp')}</p>
+    </>
+  );
+}

@@ -19,6 +19,8 @@ export type WeightType = Schemas['WeightType'];
 export type History = Schemas['HistoryData'];
 export type Suggestion = Schemas['SuggestionData'];
 export type Program = Schemas['ProgramResponse'];
+export type ProgramAnalysis = Schemas['AnalysisResponse'];
+export type Finding = Schemas['FindingData'];
 export type Adjustment = Schemas['AdjustmentData'];
 export type ProgramRequest = Schemas['ProgramRequest'];
 export type ProgramSummary = Schemas['ProgramSummaryResponse'];
@@ -164,6 +166,9 @@ export const createFromCatalog = (id: string) =>
 export const getProgramDefaults = () => request<ProgramDefaults>('GET', '/programs/defaults');
 
 export const getProgram = (id: number) => request<Program>('GET', `/programs/${id}`);
+
+export const getProgramAnalysis = (id: number) =>
+  request<ProgramAnalysis>('GET', `/programs/${id}/analysis`);
 
 export const saveProgram = (id: number | null, data: ProgramRequest) =>
   id === null

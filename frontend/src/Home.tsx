@@ -19,6 +19,7 @@ import { ProfileScreen, SettingsScreen, type SettingsSection } from './screens/P
 import { Toasts } from './screens/Toasts';
 import { ProgramEditor } from './screens/ProgramEditor';
 import { ProgramList } from './screens/ProgramList';
+import { ImproveProgram } from './screens/ImproveProgram';
 import { ProgramView } from './screens/ProgramView';
 import { ProgressTab, type ProgressSection } from './screens/ProgressTab';
 import { SummaryScreen } from './screens/SummaryScreen';
@@ -36,6 +37,7 @@ type Route =
   | { name: 'settings'; section: SettingsSection }
   | { name: 'program'; id: number | null }
   | { name: 'view'; id: number }
+  | { name: 'improve'; id: number }
   | { name: 'pick'; onPick: (exercise: ExerciseSummary) => void }
   | { name: 'card'; id: number; preview?: boolean }
   | { name: 'exerciseHistory'; id: number }
@@ -272,10 +274,13 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             id={route.id}
             version={version}
             onEdit={() => push({ name: 'program', id: route.id })}
+            onImprove={() => push({ name: 'improve', id: route.id })}
             onOpenExercise={openExercise}
             onChanged={refresh}
           />
         );
+      case 'improve':
+        return <ImproveProgram id={route.id} />;
       case 'program':
         return (
           <ProgramEditor
