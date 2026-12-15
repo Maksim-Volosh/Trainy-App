@@ -264,10 +264,11 @@ function ProgramStep(props: {
 
   if (cardId !== null) {
     return (
-      <div className="card-overlay">
+      <div className="screen card-overlay">
         <ExerciseCard
           id={cardId}
           version={0}
+          preview
           onDeleted={() => setCardId(null)}
           onSaved={() => setCardId(null)}
         />

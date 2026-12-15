@@ -31,6 +31,8 @@ interface Props {
   onHistory?: () => void;
   /** The settings are stored: the screen is done. */
   onSaved: () => void;
+  /** Only what the exercise is: the animation, the muscles and the technique (a program being read). */
+  preview?: boolean;
 }
 
 function toNumber(value: string): number | null {
@@ -216,7 +218,15 @@ function Recent({ history }: { history: History[] }) {
   );
 }
 
-export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSaved }: Props) {
+export function ExerciseCard({
+  id,
+  version,
+  onEdit,
+  onDeleted,
+  onHistory,
+  onSaved,
+  preview = false,
+}: Props) {
   const load = useCallback(() => {
     void version;
     return getExercise(id, today());
@@ -249,8 +259,10 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
           .filter(Boolean)
           .join(' · ')}
       </p>
-      {exercise.history.length > 0 && <Standing exercise={exercise} onChanged={reload} />}
-      {exercise.history.length > 0 && onHistory && (
+      {!preview && exercise.history.length > 0 && (
+        <Standing exercise={exercise} onChanged={reload} />
+      )}
+      {!preview && exercise.history.length > 0 && onHistory && (
         <button type="button" className="secondary" onClick={onHistory}>
           {t('card.allHistory', { count: `${exercise.history.length}` })}
         </button>
@@ -282,11 +294,18 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
         )}
         {exercise.name_en && <p className="hint">{exercise.name_en}</p>}
       </section>
-      <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history.slice(0, 3)} />
-      {exercise.history.length > 0 && <Progress exercise={exercise} />}
-      {exercise.history.length > 0 && <Recent history={exercise.history} />}
-      <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} onSaved={onSaved} />
-      {exercise.is_custom && onEdit && (
+      {!preview && (
+        <>
+          <SuggestionBlock
+            suggestion={exercise.suggestion}
+            history={exercise.history.slice(0, 3)}
+          />
+          {exercise.history.length > 0 && <Progress exercise={exercise} />}
+          {exercise.history.length > 0 && <Recent history={exercise.history} />}
+          <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} onSaved={onSaved} />
+        </>
+      )}
+      {!preview && exercise.is_custom && onEdit && (
         <>
           <div className="row">
             <button type="button" className="secondary" onClick={() => onEdit(exercise)}>

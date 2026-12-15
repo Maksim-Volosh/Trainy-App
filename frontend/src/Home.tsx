@@ -37,7 +37,7 @@ type Route =
   | { name: 'program'; id: number | null }
   | { name: 'view'; id: number }
   | { name: 'pick'; onPick: (exercise: ExerciseSummary) => void }
-  | { name: 'card'; id: number }
+  | { name: 'card'; id: number; preview?: boolean }
   | { name: 'exerciseHistory'; id: number }
   | { name: 'form'; exercise?: Exercise }
   | { name: 'workout'; id: number }
@@ -259,7 +259,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             version={version}
             onOpen={(id) => push(id === null ? { name: 'program', id } : { name: 'view', id })}
             onLibrary={() => push({ name: 'list' })}
-            onOpenExercise={openExercise}
+            onOpenExercise={(id) => push({ name: 'card', id, preview: true })}
             onTaken={(program) => {
               refresh();
               push({ name: 'view', id: program.id });
@@ -315,6 +315,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
           <ExerciseCard
             id={route.id}
             version={version}
+            preview={route.preview}
             onEdit={(exercise) => push({ name: 'form', exercise })}
             onDeleted={deleted}
             onHistory={() => openHistory(route.id)}

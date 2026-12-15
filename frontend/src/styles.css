@@ -4601,7 +4601,6 @@ details.card.movable > summary .plan-text small {
   z-index: 20;
   inset: 0;
   overflow-y: auto;
-  padding: var(--s5) var(--s4) calc(var(--s6) * 2);
   background: var(--bg);
 }
 
