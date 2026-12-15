@@ -3079,3 +3079,157 @@
 Трастеры с гантелями|T|Keeping the elbows pointing forward through the whole squat helps hold the torso vertical.
 Трастеры с гантелями|T|A powerful push of the heels off the floor at the end of the rise should serve as the impulse driving the dumbbells up until your arms are fully straight.
 Трастеры с гантелями|T|Synchronize lowering the weights to the shoulders with the start of the next descent into the squat to keep a smooth rhythm.
+Фронтальные приседания с гантелями|S|Take the dumbbells in both hands and raise them to shoulder level, with your palms facing each other and your elbows forward.
+Фронтальные приседания с гантелями|S|Stand with your feet shoulder-width apart, toes turned slightly out.
+Фронтальные приседания с гантелями|S|Keeping your back straight and your core tight, bend your knees and push your hips back, lowering into a squat.
+Фронтальные приседания с гантелями|S|Keep going down until your thighs are parallel to the floor, or as low as your mobility allows.
+Фронтальные приседания с гантелями|S|Push through your heels to return to the starting position, keeping the dumbbells at shoulder level.
+Фронтальные приседания с гантелями|S|Repeat for the desired number of reps.
+Фронтальные приседания с гантелями|M|Dropping the elbows during the squat rounds the upper back and dangerously tilts the torso forward.
+Фронтальные приседания с гантелями|M|Lifting the heels off the floor overloads the knee joints and takes stability from the base.
+Фронтальные приседания с гантелями|M|Letting the knees cave inward on the way up reduces glute involvement and creates unwanted tension in the knee ligaments.
+Фронтальные приседания с гантелями|M|Not squatting deep enough reduces the range of the quads' work and lowers the overall effectiveness of the exercise.
+Фронтальные приседания с гантелями|T|Through the whole movement, actively drive the elbows forward and up, keeping the chest open.
+Фронтальные приседания с гантелями|T|Lower under control, spreading the weight evenly across the whole foot with an emphasis on the heel and outer edge.
+Фронтальные приседания с гантелями|T|Before the squat, take a belly breath and brace the abs to stabilize the lower back.
+Вертикальные приседания в тренажере|S|Position yourself under the squat machine with your shoulders and back against the pads.
+Вертикальные приседания в тренажере|S|Adjust the machine to your height and stand with your feet shoulder-width apart and toes slightly turned out.
+Вертикальные приседания в тренажере|S|Hold the handles or the sides of the machine for stability.
+Вертикальные приседания в тренажере|S|Release the safety stops and stand upright to start the exercise.
+Вертикальные приседания в тренажере|S|Inhale and brace your abs. As you exhale, lower into a squat, bending your knees and hips.
+Вертикальные приседания в тренажере|S|Keep your back pressed against the pad and lower until your thighs are parallel to the floor or lower, if your flexibility allows.
+Вертикальные приседания в тренажере|S|Make sure your knees do not go past your toes and all your weight is on your feet.
+Вертикальные приседания в тренажере|S|Push through your heels to return to the starting position, straightening your legs and hips.
+Вертикальные приседания в тренажере|M|Lifting the heels off the platform at the bottom overloads the knee joint ligaments.
+Вертикальные приседания в тренажере|M|Lifting the hips or lower back off the back pad breaks the neutral spine position under load.
+Вертикальные приседания в тренажере|M|Sharply locking out the knees at the top moves tension from the working muscles to the joints.
+Вертикальные приседания в тренажере|M|Too short a range of motion reduces the stretch and activation of the glutes.
+Вертикальные приседания в тренажере|T|Place the feet on the platform so the heels keep firm contact with the surface in the lower phase.
+Вертикальные приседания в тренажере|T|Press the back and hips firmly into the pad through the whole path of the movement.
+Вертикальные приседания в тренажере|T|Leave the knees slightly bent at the top to keep continuous tension in the quads.
+Жим ногами под углом в тренажере|S|Sit in the leg press machine and adjust the seat so your knees are at 90 degrees when your feet are on the platform.
+Жим ногами под углом в тренажере|S|Place your feet on the platform shoulder-width apart, with your heels pressed to the platform and toes slightly turned out.
+Жим ногами под углом в тренажере|S|Grip the handles or side rails to stabilize your upper body.
+Жим ногами под углом в тренажере|S|Push through your heels to straighten your legs, moving the platform away from you.
+Жим ногами под углом в тренажере|S|Stop when your legs are almost straight but keep a slight bend in the knees so you do not lock them.
+Жим ногами под углом в тренажере|S|Slowly bring the platform back, bending your knees and controlling the movement through the whole rep.
+Жим ногами под углом в тренажере|M|Lifting the lower back or sacrum off the machine's back pad at the bottom of the movement, which puts a dangerous load on the intervertebral discs.
+Жим ногами под углом в тренажере|M|Fully locking the knee joints at the top, which takes constant tension from the muscles and overloads the knee ligaments.
+Жим ногами под углом в тренажере|M|Letting the knees cave inward while pressing the platform, which raises the risk of injury to the menisci and ligaments.
+Жим ногами под углом в тренажере|M|Lifting the heels off the platform with pressure only on the toes, which creates excess pressure on the patellar tendons.
+Жим ногами под углом в тренажере|T|Press the hips firmly into the seat and hold the side handles tightly through the whole path of the movement.
+Жим ногами под углом в тренажере|T|Lower the platform under control to a knee angle of about 90 degrees, avoiding curling the pelvis under.
+Жим ногами под углом в тренажере|T|Adjust the emphasis with foot position: placing the feet closer to the top edge of the platform loads the glutes, and closer to the bottom edge the quads.
+Полные гакк-приседания|S|Position yourself in the hack squat machine with your back and shoulders against the pads.
+Полные гакк-приседания|S|Stand with your feet shoulder-width apart and toes slightly turned out.
+Полные гакк-приседания|S|Hold the handles or side posts for stability.
+Полные гакк-приседания|S|Release the safety stops and start in the standing position.
+Полные гакк-приседания|S|Inhale and brace your abs. As you exhale, bend your knees and hips, lowering into a deep squat.
+Полные гакк-приседания|S|Lower as far as your flexibility allows, trying to get your thighs below parallel to the floor.
+Полные гакк-приседания|S|Keep your back straight and push through your heels to raise your body back up.
+Полные гакк-приседания|S|Fully straighten your legs at the top of the movement, returning to the starting position.
+Полные гакк-приседания|M|Lifting the heels off the platform at the bottom overloads the knee ligaments and reduces the stability of the base.
+Полные гакк-приседания|M|Lifting the lower back or hips off the back pad in a deep squat creates a dangerous shearing moment in the lumbar spine.
+Полные гакк-приседания|M|Letting the knees cave inward while raising the carriage leads to an uneven load distribution on the joints.
+Полные гакк-приседания|M|Sharply locking the knee joints at the top drops tension off the muscles and puts the platform's weight on the joints and ligaments.
+Полные гакк-приседания|T|To minimize stress in the lower back, press the sacrum firmly into the pad through the whole path.
+Полные гакк-приседания|T|Adjust squat depth by your ankle mobility, not letting the pelvis curl under.
+Полные гакк-приседания|T|A smooth transition from the bottom into the lift without bouncing gives maximal quad stimulation.
+Приседания в тренажере|S|Position yourself under the squat machine, with your shoulders under the pads.
+Приседания в тренажере|S|Adjust the machine to your height and stand with your feet shoulder-width apart and toes slightly turned out.
+Приседания в тренажере|S|Hold the handles or the sides of the machine for stability.
+Приседания в тренажере|S|Inhale and brace your abs. As you exhale, bend your knees and lower into a squat, keeping your back straight and chest up.
+Приседания в тренажере|S|Lower until your thighs are parallel to the floor or lower, if your flexibility allows.
+Приседания в тренажере|S|Focus on keeping your knees in line with your toes and your weight on your heels.
+Приседания в тренажере|S|Push through your heels to return to the starting position, straightening your legs.
+Приседания в тренажере|M|Lifting the heels off the platform puts excess pressure on the knee joints and breaks stability.
+Приседания в тренажере|M|Letting the knees cave inward on the way up overloads the ligaments of the knee.
+Приседания в тренажере|M|Rounding the lower back at the bottom of the range creates a dangerous load on the intervertebral discs.
+Приседания в тренажере|M|Fully locking the knee joints at the top takes useful tension off the muscles and overloads the joints.
+Приседания в тренажере|T|Set the height of the shoulder pads so you can take the machine off the catches without a deep squat at the start.
+Приседания в тренажере|T|Pressure should spread evenly across the whole foot with constant pressure on the heels.
+Приседания в тренажере|T|Moving the feet slightly forward shifts the emphasis to the glutes, while placing them closer under the torso loads the quads more.
+Приседания с отведением бедра в тренажере|S|Position yourself in the hip abduction machine with your back against the pad.
+Приседания с отведением бедра в тренажере|S|Place your legs against the outer pads, feet on the footrests.
+Приседания с отведением бедра в тренажере|S|Take the handles for stability and brace your core.
+Приседания с отведением бедра в тренажере|S|Slowly spread your legs out to the sides against the resistance, focusing on the outer thighs.
+Приседания с отведением бедра в тренажере|S|Hold at the end of the movement, then slowly return to the starting position.
+Приседания с отведением бедра в тренажере|M|Jerking the torso and using momentum reduce the load on the target muscles and create excess tension in the hip joints.
+Приседания с отведением бедра в тренажере|M|Bringing the legs together sharply without controlling the eccentric phase takes much of the growth stimulus away from the glutes.
+Приседания с отведением бедра в тренажере|M|Lifting the lower back or sacrum off the seat back moves the load from the glutes to the lumbar spine.
+Приседания с отведением бедра в тренажере|T|Hold a one-second pause at the point of maximal spread to strengthen the peak contraction of the glutes.
+Приседания с отведением бедра в тренажере|T|Return the pads to the start slowly, controlling the resistance over two to three seconds.
+Приседания с отведением бедра в тренажере|T|Set the starting position of the levers so the muscles are under slight tension from the very start of the range.
+Отведение бедра в блочном тренажере|S|Attach an ankle strap to the low pulley of the cable crossover and fasten it to your lower shin.
+Отведение бедра в блочном тренажере|S|Stand sideways to the machine, holding its frame for support.
+Отведение бедра в блочном тренажере|S|Slightly bend the leg you are standing on to keep your balance.
+Отведение бедра в блочном тренажере|S|Inhale and brace your abs. As you exhale, slowly raise the strapped leg out to the side, keeping it straight.
+Отведение бедра в блочном тренажере|S|Raise the leg as high as you can, controlling the movement and without leaning the torso much.
+Отведение бедра в блочном тренажере|S|Focus on using the muscles of the outer thigh and hip for the movement.
+Отведение бедра в блочном тренажере|S|Slowly return the leg to the starting position, controlling the movement and resisting the pull of the cable.
+Отведение бедра в блочном тренажере|M|Leaning the torso strongly to the side moves the load from the glutes to the lower back and reduces the isolating effect.
+Отведение бедра в блочном тренажере|M|Using momentum and jerks when raising the leg reduces mechanical tension and overloads the hip joint.
+Отведение бедра в блочном тренажере|M|Turning the toe of the working leg out shifts the working emphasis from the lateral part of the glutes to the hip flexors.
+Отведение бедра в блочном тренажере|T|Keep the foot of the working leg pointing strictly forward or slightly inward for an isolated load on the gluteus medius.
+Отведение бедра в блочном тренажере|T|Keep the torso still, holding the machine's handle and controlling core tension.
+Отведение бедра в блочном тренажере|T|Hold the leg at the top of the range for one second to reach peak muscle contraction.
+Приведение бедра в кроссовере|S|Attach a cuff to the low pulley.
+Приведение бедра в кроссовере|S|Stand sideways to the machine with the cuff on your inside leg.
+Приведение бедра в кроссовере|S|Hold on to the machine for support.
+Приведение бедра в кроссовере|S|Keeping your leg straight, pull it across your body in front of the supporting leg.
+Приведение бедра в кроссовере|S|Hold briefly, then return to the starting position under control.
+Приведение бедра в кроссовере|S|Keep your torso upright.
+Приведение бедра в кроссовере|M|Swaying the torso to get past the resistance reduces the load on the target muscles and overloads the lower back.
+Приведение бедра в кроссовере|M|Bending the working leg too much at the knee turns the adduction into a swinging movement and reduces the isolating effect.
+Приведение бедра в кроссовере|M|Sharply and uncontrollably returning the leg to the start takes away useful eccentric load and raises the risk of ligament strain.
+Приведение бедра в кроссовере|T|Keep the supporting leg slightly bent at the knee for better stability of the whole body.
+Приведение бедра в кроссовере|T|Point the toe of the working leg forward or slightly inward to keep the maximal emphasis on the inner thigh.
+Приведение бедра в кроссовере|T|A firm grip on the crossover frame lets you hold the pelvis still and rule out parasitic rotation of the torso.
+Фронтальные приседания в кроссовере|S|Stand with your back to the cable machine with a straight bar or rope at shoulder level.
+Фронтальные приседания в кроссовере|S|Hold the handle at shoulder level in front of your body.
+Фронтальные приседания в кроссовере|S|Stand with your feet shoulder-width apart.
+Фронтальные приседания в кроссовере|S|Lower into a squat, bending your knees and hips, keeping your chest up and elbows high.
+Фронтальные приседания в кроссовере|S|Push through your heels to return to the starting position.
+Фронтальные приседания в кроссовере|M|Dropping the elbows and rounding the upper back, which shifts the center of gravity and overloads the lower back.
+Фронтальные приседания в кроссовере|M|Letting the knees cave inward when rising from the bottom, which creates a dangerous load on the knee ligaments.
+Фронтальные приседания в кроссовере|M|Lifting the heels off the floor while squatting, which takes away the base and breaks balance.
+Фронтальные приседания в кроссовере|T|To hold the torso vertical, drive the elbows forward and up through the whole range.
+Фронтальные приседания в кроссовере|T|Control the cable through the whole path, not letting it drop sharply into the bottom of the squat.
+Фронтальные приседания в кроссовере|T|Set the feet shoulder-width apart with the toes turned slightly out for natural opening of the hip joints.
+Болгарские выпады в машине Смита|S|Stand in the Smith machine with the bar on your upper back.
+Болгарские выпады в машине Смита|S|Step one leg forward and the other back into a split stance.
+Болгарские выпады в машине Смита|S|Lower by bending both knees until the back knee almost touches the floor.
+Болгарские выпады в машине Смита|S|Keep the front knee in line with the ankle.
+Болгарские выпады в машине Смита|S|Push through the front heel to return to the starting position.
+Болгарские выпады в машине Смита|M|Placing the front foot too close to the bar line overloads the knee joint and provokes the heel lifting off the floor.
+Болгарские выпады в машине Смита|M|Shifting too much body weight to the back leg reduces the load on the working front leg.
+Болгарские выпады в машине Смита|M|Letting the knee of the working leg cave inward on the way up raises the risk of ligament injury.
+Болгарские выпады в машине Смита|M|Rounding the lower back under the weight of the bar leads to unwanted axial pressure on the spine.
+Болгарские выпады в машине Смита|T|Place the front foot forward so that at the bottom the shin stays almost vertical and the heel is firmly on the floor.
+Болгарские выпады в машине Смита|T|For more glute involvement the torso can be tilted slightly forward, keeping the back absolutely straight.
+Болгарские выпады в машине Смита|T|Do the lift with an emphasized pressing of the heel into the floor, without fully locking the knee out at the top.
+Полные приседания в машине Смита|S|Stand in the Smith machine with the bar resting on your shoulders just below your neck.
+Полные приседания в машине Смита|S|Set your feet shoulder-width apart, toes slightly turned out.
+Полные приседания в машине Смита|S|Unrack the bar by rotating the hooks and lifting it.
+Полные приседания в машине Смита|S|Inhale and brace your abs. As you exhale, lower your body by bending your knees and pushing your hips back, as if sitting on a chair.
+Полные приседания в машине Смита|S|Keep your back straight and chest up through the whole movement.
+Полные приседания в машине Смита|S|Lower until your thighs are parallel to the floor or lower, if your flexibility allows.
+Полные приседания в машине Смита|S|Make sure your knees do not go past your toes and all your weight is on your feet.
+Полные приседания в машине Смита|S|Push through your heels to return to the starting position, straightening your legs and hips.
+Полные приседания в машине Смита|M|Placing the feet directly under the bar moves the load vector forward and creates dangerous shear stress in the knee joints.
+Полные приседания в машине Смита|M|Rounding the lower back in the lower phase of the squat takes stability from the torso and overloads the intervertebral discs.
+Полные приседания в машине Смита|M|Bouncing at the bottom of the movement reduces muscle activation and raises the risk of knee ligament injury.
+Полные приседания в машине Смита|T|Place the feet slightly forward of the bar line to keep the spine neutral and go to full depth.
+Полные приседания в машине Смита|T|Always set the mechanical safety stops just below the working bottom point in case your muscles fail.
+Полные приседания в машине Смита|T|Do the lift pushing through the midfoot and heels, keeping constant muscle tension without snapping the knees at the top.
+Приседания сумо в машине Смита|S|Stand in the Smith machine with your feet wider than shoulder width and toes turned out at 45 degrees.
+Приседания сумо в машине Смита|S|Position the bar on your upper back.
+Приседания сумо в машине Смита|S|Lower by bending your knees and hips, keeping your chest up and knees pointing along the line of your toes.
+Приседания сумо в машине Смита|S|Lower until your thighs are parallel to the floor.
+Приседания сумо в машине Смита|S|Push through your heels to return to the starting position.
+Приседания сумо в машине Смита|M|Letting the knees cave inward on the way up overloads the knee joints and switches off the target adductors.
+Приседания сумо в машине Смита|M|Leaning the torso too far forward moves the load from the leg muscles to the lower back.
+Приседания сумо в машине Смита|M|Placing the feet directly under the bar breaks the biomechanics and creates excess pressure on the knee ligaments.
+Приседания сумо в машине Смита|T|Keep pointing the knees strictly in the direction of the toes through the whole path of the movement.
+Приседания сумо в машине Смита|T|Place the feet slightly forward relative to the bar so that at the bottom the shins stay almost vertical.
+Приседания сумо в машине Смита|T|Emphasize pressure on the heels and the outer edges of the feet for maximal glute engagement.
