@@ -239,10 +239,15 @@ export function TodayScreen({
   useEffect(() => {
     const button = window.Telegram?.WebApp.BackButton;
     if (!button || !picked) return;
-    const leave = () => setDayId(null);
+    // Telegram hands a press to every handler of the list, also to one added while it goes on: the
+    // press that brought this screen back from an exercise card must not leave the chosen day.
+    let armed = false;
+    const arm = setTimeout(() => (armed = true), 400);
+    const leave = () => armed && setDayId(null);
     button.onClick(leave);
     button.show();
     return () => {
+      clearTimeout(arm);
       button.offClick(leave);
       button.hide();
     };
@@ -407,9 +412,9 @@ export function TodayScreen({
                     : t('today.minutes', { count: `${day.minutes}` })}
                 </button>
                 {data.due_day_name && (
-                  <p className="hint">
+                  <p className="hint day-note">
                     {t('today.dueDay', { due: data.due_day_name, chosen: day.name })}{' '}
-                    <button type="button" className="link" onClick={() => setDayId(null)}>
+                    <button type="button" className="link inline" onClick={() => setDayId(null)}>
                       {t('today.backToDue', { due: data.due_day_name })}
                     </button>
                   </p>

@@ -341,6 +341,11 @@ test('a day picked on a rest day is left with the back button', async () => {
   fireEvent.click(await screen.findByText('День 3'));
   expect(await screen.findByText('Начать')).toBeTruthy();
 
+  // A press in the same breath as the screen appears does not count: Telegram may pass it on.
+  act(() => back());
+  expect(screen.getByText('Начать')).toBeTruthy();
+
+  await act(() => new Promise((resolve) => setTimeout(resolve, 450)));
   act(() => back());
 
   expect(await screen.findByText('Сегодня отдых')).toBeTruthy();

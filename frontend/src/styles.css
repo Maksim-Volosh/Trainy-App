@@ -4563,3 +4563,17 @@ details.card.movable > summary .plan-text small {
 .catalog > .card + h3 {
   margin-top: var(--s5);
 }
+
+/* Which day is in turn while another was chosen: close lines, air below before the cards. */
+.day-note {
+  margin: var(--s3) 0 var(--s4);
+  line-height: 1.4;
+}
+
+.day-note button.link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  line-height: inherit;
+  vertical-align: baseline;
+}

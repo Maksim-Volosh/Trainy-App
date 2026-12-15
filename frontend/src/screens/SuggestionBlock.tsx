@@ -96,6 +96,16 @@ export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
       )}
       {open && (
         <>
+          {/* Without a past workout the list is empty: the words say where the weight comes from. */}
+          {basis(reasons, history).length === 0 && (
+            <p>
+              {t(
+                reasons.some((r) => r.code === 'first_time_light')
+                  ? 'hint.whyFirst'
+                  : 'hint.whyNoHistory',
+              )}
+            </p>
+          )}
           {basis(reasons, history).map((workout) => (
             <section key={workout.performed_on} className="past">
               <h3>{formatDate(workout.performed_on)}</h3>
