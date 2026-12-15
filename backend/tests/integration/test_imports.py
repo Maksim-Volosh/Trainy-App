@@ -217,3 +217,24 @@ async def test_card_without_history(
     assert suggestion["weight"] is None
     assert suggestion["flags"] == ["low_data"]
     assert await database.fetchval("SELECT count(*) FROM suggestions") == 0
+
+
+async def test_names_from_other_apps_match_exactly(client: AsyncClient, me: dict[str, str]) -> None:
+    slugs = {
+        "Lever Seated Shoulder Press": "machine-shoulder-press",
+        "Iso-Lateral Row (Machine)": "hammer-row",
+        "Skullcrusher (Barbell)": "skull-crusher",
+        "Lever Lateral Pulldown": "machine-pulldown",
+        "EZ-bar Biceps Curl": "ez-curl",
+        "Lever Seated Fly": "pec-deck",
+        "Lever Total Abdominal Crunch": "machine-crunch",
+        "Cable Triceps Pushdown": "bar-pushdown",
+        "Weighted Tricep Dips": "dips-triceps",
+    }
+    lines = "".join(f"2024-11-05,{name},Other,20.0,kgs,10,,,,\n" for name in slugs)
+    preview = await upload(client, me, lines)
+
+    for match in preview["matches"]:
+        assert match["confidence"] == "exact", match["name"]
+        found = await client.get(f"/api/exercises/{match['exercise_id']}", headers=me)
+        assert found.json()["slug"] == slugs[match["name"]]
