@@ -5006,3 +5006,139 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Подъем ног сидя|T|Lean the torso slightly back with a straight back, keeping a stable base through the whole set.
 Подъем ног сидя|T|At the top of the lift, an emphasized exhale and a one-second hold are useful for peak contraction of the abs.
 Подъем ног сидя|T|A firm grip on the edges of the bench or chair helps stabilize the pelvis and avoid swaying.
+Подъемы ног со скручиванием таза|S|Lie on your back with your hands under your glutes for support.
+Подъемы ног со скручиванием таза|S|Keep your legs straight and together.
+Подъемы ног со скручиванием таза|S|Raise your legs up while rotating your hips to one side.
+Подъемы ног со скручиванием таза|S|Lower your legs toward that side without touching the floor.
+Подъемы ног со скручиванием таза|S|Raise them back up and rotate to the other side.
+Подъемы ног со скручиванием таза|S|Alternate sides with each rep.
+Подъемы ног со скручиванием таза|M|Lifting the lower back off the floor at the bottom increases compressive load on the spine and switches off the abs.
+Подъемы ног со скручиванием таза|M|Doing the movement by momentum and swinging the legs reduces muscle tension and worsens control.
+Подъемы ног со скручиванием таза|M|Lowering the legs all the way to touch the floor between reps drops the useful load from the abdominal muscles.
+Подъемы ног со скручиванием таза|T|For better pelvis stabilization and lower back control, press your palms firmly into the floor under your glutes.
+Подъемы ног со скручиванием таза|T|Do the lift and rotation by contracting the abs, not by using the hip flexors.
+Подъемы ног со скручиванием таза|T|Sync your breathing: exhale on the lift and pelvic twist, and inhale on the smooth lowering.
+Подъемы туловища|S|Lie on your back on a mat and raise your legs, bending the knees at 90 degrees so your shins are parallel to the floor. Put your hands behind your head or cross them over your chest.
+Подъемы туловища|S|Tense your abs and, as you exhale, raise your upper body toward your knees, gradually curling the spine.
+Подъемы туловища|S|Keep your legs still and do not use momentum from the hip joints or legs.
+Подъемы туловища|S|As you inhale, slowly lower your torso back to the starting position, controlling the movement.
+Подъемы туловища|M|Jerking the neck with your hands creates excess pressure on the cervical spine and reduces the load on the abs.
+Подъемы туловища|M|Dropping or swinging the shins brings in momentum and takes tension off the target abdominal muscles.
+Подъемы туловища|M|Quickly dropping the torso onto the mat removes the controlled eccentric lowering phase, lowering the overall effectiveness of the movement.
+Подъемы туловища|T|Fix your gaze diagonally upward, keeping the neck neutral through the whole range.
+Подъемы туловища|T|Fully exhale at the top of the path for peak contraction of the abdominals.
+Подъемы туловища|T|Keep the thighs strictly at a right angle to the torso, without pulling the knees toward the chest.
+Полу-дворники с согнутыми ногами|S|Lie on your back with your arms extended out to the sides for stability.
+Полу-дворники с согнутыми ногами|S|Bend your knees to 90 degrees and raise your legs so your thighs are perpendicular to the floor.
+Полу-дворники с согнутыми ногами|S|Lower your bent legs to one side, keeping your shoulders on the floor.
+Полу-дворники с согнутыми ногами|S|Return to center, then lower to the opposite side.
+Полу-дворники с согнутыми ногами|M|Lifting the opposite shoulder off the floor reduces the load on the obliques and overloads the upper back.
+Полу-дворники с согнутыми ногами|M|Swinging the legs by momentum deprives the core muscles of controlled static-dynamic tension.
+Полу-дворники с согнутыми ногами|M|Lowering the legs fully to the floor at the bottom leads to a loss of muscle control and relaxation of the abs.
+Полу-дворники с согнутыми ногами|M|Letting the knees straighten on their own during the movement changes the load lever and breaks the correct path.
+Полу-дворники с согнутыми ногами|T|Press your palms and arms firmly into the floor to create a stable base.
+Полу-дворники с согнутыми ногами|T|Make a powerful exhale through the mouth as you bring the legs back to center.
+Полу-дворники с согнутыми ногами|T|Lower the legs only to the point where both shoulder blades stay pressed still to the floor.
+Поочередное подтягивание колена к груди сидя на стуле|S|Sit on the edge of a chair, holding the edges with your hands for support.
+Поочередное подтягивание колена к груди сидя на стуле|S|Lean back slightly and extend both legs in front of you.
+Поочередное подтягивание колена к груди сидя на стуле|S|Pull one knee toward your chest, keeping the other leg extended.
+Поочередное подтягивание колена к груди сидя на стуле|S|Return that leg to the extended position while pulling the other knee in.
+Поочередное подтягивание колена к груди сидя на стуле|S|Keep alternating legs in a controlled manner.
+Поочередное подтягивание колена к груди сидя на стуле|S|Keep your torso tight.
+Поочередное подтягивание колена к груди сидя на стуле|M|Excessive rounding of the back and slouching in the upper back overloads the lower back and takes the abs out of the work.
+Поочередное подтягивание колена к груди сидя на стуле|M|Using momentum and too fast a pace reduce muscle control and the effectiveness of the contraction.
+Поочередное подтягивание колена к груди сидя на стуле|M|Lowering the feet to the floor at the bottom of the range loses constant tension in the abdominal muscles.
+Поочередное подтягивание колена к груди сидя на стуле|T|For stability and safety, use a sturdy chair without wheels.
+Поочередное подтягивание колена к груди сидя на стуле|T|Exhale as the knee is pulled toward the chest, strengthening the peak contraction of the abs.
+Поочередное подтягивание колена к груди сидя на стуле|T|Keep the backward lean angle of the torso constant through the whole set, avoiding rocking.
+Поочередные подъемы ног с поднятой головой|S|Lie on your back with your hands under your glutes for support.
+Поочередные подъемы ног с поднятой головой|S|Lift your head and shoulders slightly off the floor and hold that position.
+Поочередные подъемы ног с поднятой головой|S|Keeping your legs straight, raise one leg about 45 degrees.
+Поочередные подъемы ног с поднятой головой|S|Lower it while raising the other leg at the same time.
+Поочередные подъемы ног с поднятой головой|S|Keep alternating legs, keeping your head raised.
+Поочередные подъемы ног с поднятой головой|M|Lifting the lower back off the floor overloads the lumbar spine instead of working the target abs.
+Поочередные подъемы ног с поднятой головой|M|Pressing the chin too hard to the chest overstrains the neck muscles and breaks the neutral cervical position.
+Поочередные подъемы ног с поднятой головой|M|Too fast a pace and swinging the legs by momentum reduce muscle control and the effectiveness of the exercise.
+Поочередные подъемы ног с поднятой головой|M|Holding your breath while switching legs leads to quick fatigue and a spike in intra-abdominal pressure.
+Поочередные подъемы ног с поднятой головой|T|Press the lower back firmly into the floor or onto your palms through the whole set.
+Поочередные подъемы ног с поднятой головой|T|Look up and slightly forward, keeping a small gap between your chin and chest.
+Поочередные подъемы ног с поднятой головой|T|Lower each leg smoothly and under control, without touching the floor with your heels.
+Попеременный подъем ног лежа на полу|S|Lie on your back with your hands under your glutes for support.
+Попеременный подъем ног лежа на полу|S|Keep your legs straight.
+Попеременный подъем ног лежа на полу|S|Raise one leg up toward the ceiling, keeping the other leg hovering just above the floor.
+Попеременный подъем ног лежа на полу|S|Lower the raised leg while raising the other leg at the same time.
+Попеременный подъем ног лежа на полу|S|Keep alternating under control.
+Попеременный подъем ног лежа на полу|M|Lifting the lower back off the floor overloads the lumbar spine and reduces engagement of the abs.
+Попеременный подъем ног лежа на полу|M|Touching the floor with the lowering leg takes constant tension off the working abdominal muscles.
+Попеременный подъем ног лежа на полу|M|Using momentum and swinging the legs instead of a controlled muscle contraction reduces the effectiveness of the exercise.
+Попеременный подъем ног лежа на полу|T|Press the lower back firmly into the floor, keeping a slight backward tilt of the pelvis through the whole set.
+Попеременный подъем ног лежа на полу|T|It is fine to bend the knees slightly if tight hamstrings provoke arching in the lower back.
+Попеременный подъем ног лежа на полу|T|Sync your breathing with the phases of the movement: exhale as the leg rises and inhale when switching legs.
+Попеременный подъем ног с поднятой головой|S|Lie on your back with your hands under your glutes for support.
+Попеременный подъем ног с поднятой головой|S|Lift your head and shoulders slightly off the floor.
+Попеременный подъем ног с поднятой головой|S|Keeping your legs straight, raise one leg up toward the ceiling, keeping the other leg hovering just above the floor.
+Попеременный подъем ног с поднятой головой|S|Lower the raised leg while raising the other leg at the same time.
+Попеременный подъем ног с поднятой головой|S|Keep alternating.
+Попеременный подъем ног с поднятой головой|M|Lifting the lower back off the floor leads to overload of the lumbar spine instead of working the abs.
+Попеременный подъем ног с поднятой головой|M|Pressing the chin too hard to the chest overstrains the neck muscles instead of holding the shoulder girdle with the abs.
+Попеременный подъем ног с поднятой головой|M|Lowering the heels to the floor at the bottom takes constant isometric tension off the target muscles.
+Попеременный подъем ног с поднятой головой|M|Using swinging momentum reduces the effectiveness of the exercise and moves the load to the hip flexors.
+Попеременный подъем ног с поднятой головой|T|Press the lower back firmly into the floor or your hands through the whole set.
+Попеременный подъем ног с поднятой головой|T|Look forward and up, keeping a small gap between your chin and chest.
+Попеременный подъем ног с поднятой головой|T|Move the legs under control and smoothly, keeping the torso still.
+Скручивания колено к локтю|S|Lie on your back with your hands behind your head and your knees bent.
+Скручивания колено к локтю|S|Lift your shoulder blades off the floor and pull one knee toward your chest.
+Скручивания колено к локтю|S|At the same time, rotate your torso so the opposite elbow moves toward the raised knee.
+Скручивания колено к локтю|S|Return to the starting position, then repeat with the other knee and elbow.
+Скручивания колено к локтю|S|Alternate sides, keeping your core tight.
+Скручивания колено к локтю|M|Pulling on the neck with your hands creates an injury-prone load on the cervical spine instead of contracting the abs.
+Скручивания колено к локтю|M|Using momentum and rocking the torso reduce tension in the target muscles and lower the effectiveness of the movement.
+Скручивания колено к локтю|M|Lifting the lower back off the floor overloads the lower back and switches off the deep abdominal muscles.
+Скручивания колено к локтю|T|Keep your fingers lightly pressed to the temples or the back of the head, without clasping your hands together.
+Скручивания колено к локтю|T|Twist the torso by moving the shoulder girdle toward the pelvis, not by simply bringing the elbows together in front of the face.
+Скручивания колено к локтю|T|Make a powerful exhale at the point where the knee and the opposite elbow come closest.
+Скручивания лежа с согнутыми коленями|S|Lie on your back with your knees bent and your feet on the floor.
+Скручивания лежа с согнутыми коленями|S|Extend your arms out to the sides for stability.
+Скручивания лежа с согнутыми коленями|S|Lift your feet off the floor, keeping your knees bent.
+Скручивания лежа с согнутыми коленями|S|Lower your knees to one side, keeping your shoulders on the floor.
+Скручивания лежа с согнутыми коленями|S|Return to center, then lower to the opposite side.
+Скручивания лежа с согнутыми коленями|M|Lifting the shoulders and shoulder blades off the floor while turning the legs shifts the load from the abs and overloads the upper spine.
+Скручивания лежа с согнутыми коленями|M|Using momentum and quickly dropping the knees to the sides reduces control and raises the risk of lower back discomfort.
+Скручивания лежа с согнутыми коленями|M|Fully lowering the hips to the floor at the bottom completely takes working tension off the core muscles.
+Скручивания лежа с согнутыми коленями|T|Press your palms and shoulder blades firmly into the floor through the whole range, creating a solid base.
+Скручивания лежа с согнутыми коленями|T|To keep constant tension in the abs, keep the angle at the knee joints around 90 degrees.
+Скручивания лежа с согнутыми коленями|T|Return the legs to the starting vertical position on a powerful exhale with an isolated contraction of the obliques.
+Скручивания локоть к колену|S|Lie on your back with your hands behind your head and your knees bent.
+Скручивания локоть к колену|S|Lift your shoulders off the floor, tensing your core.
+Скручивания локоть к колену|S|Bring your right elbow toward your left knee while extending your right leg.
+Скручивания локоть к колену|S|Return to center, then bring your left elbow toward your right knee.
+Скручивания локоть к колену|S|Alternate sides with a controlled movement, as if cycling.
+Скручивания локоть к колену|M|Pulling on the neck with your hands creates excess compressive pressure on the cervical spine instead of working the abs.
+Скручивания локоть к колену|M|Too fast a pace by momentum reduces muscle tension and raises the risk of losing control of the lower back.
+Скручивания локоть к колену|M|Trying to reach the knee with the elbow by bringing the shoulders together, rather than twisting the torso in the upper back, takes the obliques out of the work.
+Скручивания локоть к колену|M|Lifting the lower back off the floor leads to overload of the lumbar region and weaker tension of the abdominals.
+Скручивания локоть к колену|T|Direct the movement with the shoulder toward the opposite knee, not just by reaching with the elbow.
+Скручивания локоть к колену|T|Keep the lower back pressed firmly to the floor through the whole range of motion.
+Скручивания локоть к колену|T|Exhale at the point of maximum twist, holding the contraction for one second.
+Скручивания с вытянутыми руками|S|Lie on your back with your knees bent and your feet on the floor.
+Скручивания с вытянутыми руками|S|Extend your arms straight overhead, keeping them in line with your torso.
+Скручивания с вытянутыми руками|S|Tense your core and lift your shoulder blades off the floor.
+Скручивания с вытянутыми руками|S|Reach your extended arms toward the ceiling, curling up.
+Скручивания с вытянутыми руками|S|Slowly and under control, return to the starting position.
+Скручивания с вытянутыми руками|M|Swinging the arms forward to create momentum takes the target load off the abdominal muscles.
+Скручивания с вытянутыми руками|M|Pressing the chin too hard to the chest overloads the cervical spine.
+Скручивания с вытянутыми руками|M|Lifting the lower back off the floor moves tension to the hip flexors and raises the risk of back discomfort.
+Скручивания с вытянутыми руками|T|Keep the arms straight, in line with the torso, through the whole rep.
+Скручивания с вытянутыми руками|T|At the top of the lift, make a distinct exhale and a one-second pause for maximum contraction of the abs.
+Скручивания с вытянутыми руками|T|Look up and slightly forward, keeping the neck in a neutral position.
+Скручивания с касанием колена|S|Lie on your back, bend your knees and put your feet on the floor.
+Скручивания с касанием колена|S|Place your hands on your thighs.
+Скручивания с касанием колена|S|Curl up, sliding your hands toward your knees.
+Скручивания с касанием колена|S|Try to touch your knees with your hands at the top of the movement.
+Скручивания с касанием колена|S|Tense your abs, then slowly lower back down under control.
+Скручивания с касанием колена|M|Jerking the neck forward instead of lifting with the abs overloads the cervical spine.
+Скручивания с касанием колена|M|Lifting the lower back off the floor shifts the load to the hip flexors and raises the risk of back discomfort.
+Скручивания с касанием колена|M|Quickly dropping the torso without control removes the eccentric phase of the work and reduces the effectiveness of the movement.
+Скручивания с касанием колена|T|Press the lower back to the floor through the whole range of motion.
+Скручивания с касанием колена|T|At the top, a one-second pause with a conscious contraction of the abdominal muscles is useful.
+Скручивания с касанием колена|T|Look diagonally upward to keep the neck neutral.
