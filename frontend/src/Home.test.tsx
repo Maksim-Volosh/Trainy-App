@@ -297,62 +297,6 @@ test('on a rest day offers a day and asks whether it counts for its date', async
   expect(change?.body).toMatchObject({ day_id: 5, original_date: later, moved_to: today() });
 });
 
-test('a day picked on a rest day is left with the back button', async () => {
-  const planned = { on: '2099-01-02', day_id: 5, day_name: 'День 3', original_date: '2099-01-02' };
-  const day = {
-    id: 5,
-    name: 'День 3',
-    number: 3,
-    total: 3,
-    minutes: 40,
-    exercises: [],
-    ask_break_reason: false,
-    can_report: true,
-  };
-  let back = () => {};
-  window.Telegram = {
-    WebApp: {
-      BackButton: {
-        onClick: (handler: () => void) => (back = handler),
-        offClick: () => {},
-        show: () => {},
-        hide: () => {},
-      },
-    },
-  } as never;
-  vi.stubGlobal('fetch', (url: string) =>
-    Promise.resolve(
-      new Response(
-        JSON.stringify(
-          url.startsWith('/api/today')
-            ? {
-                ...TODAY,
-                program_name: 'Фулбади',
-                days: [{ id: 5, name: 'День 3', planned }],
-                day,
-                rest_day: true,
-              }
-            : null,
-        ),
-      ),
-    ),
-  );
-  render(<Home user={{ first_name: 'Макс' } as never} />);
-  fireEvent.click(await screen.findByText('День 3'));
-  expect(await screen.findByText('Начать')).toBeTruthy();
-
-  // A press in the same breath as the screen appears does not count: Telegram may pass it on.
-  act(() => back());
-  expect(screen.getByText('Начать')).toBeTruthy();
-
-  await act(() => new Promise((resolve) => setTimeout(resolve, 450)));
-  act(() => back());
-
-  expect(await screen.findByText('Сегодня отдых')).toBeTruthy();
-  expect(screen.queryByText('Начать')).toBeNull();
-  delete (window as { Telegram?: unknown }).Telegram;
-});
-
 test('a chosen day stays after an exercise card is opened and left with the back button', async () => {
   const planned = { on: '2099-01-02', day_id: 5, day_name: 'День 3', original_date: '2099-01-02' };
   const row = {

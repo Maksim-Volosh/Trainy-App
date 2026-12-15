@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import {
   changePlan,
@@ -44,8 +44,6 @@ interface Props {
   onPrograms: () => void;
   /** The sets of the week, in the progress tab. */
   onWeek: () => void;
-  /** The screen is on top: under another one it is built but hidden and must not take the back button. */
-  onTop: boolean;
 }
 
 function weekLine(muscles: MuscleVolume[]): string {
@@ -181,25 +179,33 @@ function DayList({
   );
 }
 
-// What was chosen today survives a step to an exercise card and back, where this screen is built
-// again; a new day starts clean.
-const kept: { on: string; values: Record<string, unknown> } = { on: '', values: {} };
+// What was chosen today survives a step to an exercise card and back, and closing the app; a new
+// day starts clean.
+const KEPT_KEY = 'trainy.today-choices';
+
+function readKept(): { on: string; values: Record<string, unknown> } {
+  try {
+    const stored = JSON.parse(localStorage.getItem(KEPT_KEY) ?? 'null');
+    if (stored?.on === today() && typeof stored.values === 'object') return stored;
+  } catch {
+    // A damaged record is the same as none.
+  }
+  return { on: today(), values: {} };
+}
 
 export function forgetChoices() {
-  kept.values = {};
+  localStorage.removeItem(KEPT_KEY);
 }
 
 function useKept<T>(key: string, initial: T): [T, (next: T) => void] {
   const [value, setValue] = useState<T>(() =>
-    kept.on === today() && key in kept.values ? (kept.values[key] as T) : initial,
+    key in readKept().values ? (readKept().values[key] as T) : initial,
   );
   const set = useCallback(
     (next: T) => {
-      if (kept.on !== today()) {
-        kept.on = today();
-        kept.values = {};
-      }
-      kept.values[key] = next;
+      const stored = readKept();
+      stored.values[key] = next;
+      localStorage.setItem(KEPT_KEY, JSON.stringify(stored));
       setValue(next);
     },
     [key],
@@ -214,7 +220,6 @@ export function TodayScreen({
   onOpenExercise,
   onPrograms,
   onWeek,
-  onTop,
 }: Props) {
   const [dayId, setDayId] = useKept<number | null>('dayId', null);
   const [reason, setReason] = useKept<BreakReason | null>('reason', null);
@@ -235,26 +240,6 @@ export function TodayScreen({
     return getToday(today(), dayId, reason, budget);
   }, [version, dayId, reason, budget]);
   const { data, error, reload } = useLoad<Today>(load);
-
-  // A day picked by hand can be left with Telegram's back button: the plan (or the list of days
-  // on a rest day) comes back.
-  const picked = dayId !== null;
-  useEffect(() => {
-    const button = window.Telegram?.WebApp.BackButton;
-    if (!button || !picked || !onTop) return;
-    // Telegram hands a press to every handler of the list, also to one added while it goes on: the
-    // press that brought this screen back from an exercise card must not leave the chosen day.
-    let armed = false;
-    const arm = setTimeout(() => (armed = true), 400);
-    const leave = () => armed && setDayId(null);
-    button.onClick(leave);
-    button.show();
-    return () => {
-      clearTimeout(arm);
-      button.offClick(leave);
-      button.hide();
-    };
-  }, [picked, onTop]);
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;

@@ -186,8 +186,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
   const openHistory = (id: number) => push({ name: 'exerciseHistory', id });
   const pick = (onPick: (exercise: ExerciseSummary) => void) => push({ name: 'pick', onPick });
 
-  // The screens under the top one stay built, hidden: only the top one answers the back button.
-  const render = (route: Route, top: boolean) => {
+  const render = (route: Route) => {
     switch (route.name) {
       case 'today':
         return (
@@ -198,7 +197,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onOpenExercise={openExercise}
             onPrograms={() => toRoot('programs')}
             onWeek={openWeek}
-            onTop={top}
           />
         );
       case 'workout':
@@ -350,7 +348,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
               ?
             </button>
           )}
-          {render(route, index === depth - 1)}
+          {render(route)}
         </main>
       ))}
       <Toasts />
