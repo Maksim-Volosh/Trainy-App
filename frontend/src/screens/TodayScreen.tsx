@@ -127,7 +127,7 @@ function DayList({
             >
               <span className="cell-main">
                 <span className="cell-title">{row.name}</span>
-                <strong>
+                <strong className={suggestion.weight === null ? 'no-weight' : undefined}>
                   {suggestion.weight === null
                     ? t('today.firstTime')
                     : t('today.target', {

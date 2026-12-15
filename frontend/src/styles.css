@@ -4636,3 +4636,11 @@ details.card.movable > summary .plan-text small {
   background: var(--accent-soft);
   color: var(--accent);
 }
+
+/* No weight to show yet: a sentence, not a figure, so it is set small, in the text face. */
+.today-row strong.no-weight {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
