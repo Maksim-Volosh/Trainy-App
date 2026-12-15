@@ -46,6 +46,13 @@ class ProgramNorms:
     # A muscle trained fewer times a week than this is told to be split over more days.
     min_frequency: int = 2
     max_accents: int = 2
+    # Pulling sets against pushing ones, lower body against upper, hamstrings and glutes
+    # against quadriceps: the lesser side is told to grow when it is under this share.
+    push_pull_ratio: float = 0.6
+    lower_upper_ratio: float = 0.4
+    hips_knees_ratio: float = 0.5
+    # A day may run this much over the minutes the user said before it is mentioned.
+    time_tolerance: float = 0.1
 
     def minimum(self, experience: Experience | None) -> int:
         return self.min_beginner if experience == Experience.BEGINNER else self.min_trained
