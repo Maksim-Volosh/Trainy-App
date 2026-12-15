@@ -3,7 +3,8 @@ from datetime import date
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import select, update
+from sqlalchemy import func, literal, select, update
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.entities.exercise import Muscle, MuscleGroup
@@ -18,6 +19,7 @@ from app.domain.entities.preferences import (
     ReminderTarget,
     ReserveMode,
     Sex,
+    SummaryTarget,
     UserSettingsEntity,
 )
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
@@ -77,6 +79,9 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
         accents=tuple(
             dict.fromkeys(MuscleGroup(g) for g in data.get("accents", ()) if g in groups)
         )[:2],
+        weekly_summary=bool(data.get("weekly_summary", default.weekly_summary)),
+        summary_day=min(7, max(1, int(data.get("summary_day", default.summary_day)))),
+        summary_hour=min(23, max(0, int(data.get("summary_hour", default.summary_hour)))),
     )
 
 
@@ -89,7 +94,12 @@ def map_json_to_reminder_state(data: dict[str, Any] | None) -> ReminderState:
     )
 
 
-_STATE = {"reminder_sent_on", "reminder_streak"}
+def _sent_week(data: dict[str, Any] | None) -> date | None:
+    sent = (data or {}).get("summary_sent_week")
+    return None if sent is None else date.fromisoformat(sent)
+
+
+_STATE = {"reminder_sent_on", "reminder_streak", "summary_sent_week"}
 
 
 class PreferencesRepository(IPreferencesRepository):
@@ -106,7 +116,7 @@ class PreferencesRepository(IPreferencesRepository):
         data["smallest_plate"] = str(coach.smallest_plate)
         # What the bot remembers about its reminders is kept.
         old = await self._session.scalar(select(UserModel.coach).where(UserModel.id == user_id))
-        kept = {k: v for k, v in (old or {}).items() if k.startswith("reminder_") and k in _STATE}
+        kept = {k: v for k, v in (old or {}).items() if k in _STATE}
         await self._session.execute(
             update(UserModel).where(UserModel.id == user_id).values(coach=kept | data)
         )
@@ -132,6 +142,34 @@ class PreferencesRepository(IPreferencesRepository):
         await self._session.execute(
             update(UserModel).where(UserModel.id == user_id).values(coach=data)
         )
+
+    async def list_summary_targets(self) -> list[SummaryTarget]:
+        rows = await self._session.execute(
+            select(UserModel.id, UserModel.telegram_id, UserModel.coach).where(
+                UserModel.coach["weekly_summary"].astext.is_distinct_from("false")
+            )
+        )
+        return [
+            SummaryTarget(user_id, telegram_id, map_json_to_coach(coach), _sent_week(coach))
+            for user_id, telegram_id, coach in rows
+        ]
+
+    async def claim_summary(self, user_id: int, week: date) -> bool:
+        """Remember the week as sent; only one caller gets True for a week."""
+        statement = (
+            update(UserModel)
+            .where(
+                UserModel.id == user_id,
+                UserModel.coach["summary_sent_week"].astext.is_distinct_from(week.isoformat()),
+            )
+            .values(
+                coach=func.coalesce(UserModel.coach, literal({}, JSONB)).concat(
+                    {"summary_sent_week": week.isoformat()}
+                )
+            )
+            .returning(UserModel.id)
+        )
+        return await self._session.scalar(statement) is not None
 
     async def get_settings(self, user_id: int) -> UserSettingsEntity:
         statement = select(UserModel.settings).where(UserModel.id == user_id)

@@ -75,6 +75,9 @@ class CoachSettingsEntity:
     reminder_hour: int = 18  # local hour of the day
     timezone: str | None = None  # IANA name; the reminder hour is read in it
     accents: tuple[MuscleGroup, ...] = ()  # groups to improve first, at most two
+    weekly_summary: bool = True  # the bot sends the week's summary
+    summary_day: int = 7  # ISO weekday, 7 is Sunday; read in the user's time zone
+    summary_hour: int = 19
 
 
 class Experience(StrEnum):
@@ -125,3 +128,11 @@ class ReminderTarget:
     telegram_id: int
     coach: CoachSettingsEntity
     state: ReminderState
+
+
+@dataclass(frozen=True)
+class SummaryTarget:
+    user_id: int
+    telegram_id: int
+    coach: CoachSettingsEntity
+    sent_week: date | None  # the Monday of the last week reported on

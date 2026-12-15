@@ -1,10 +1,12 @@
 from abc import ABC, abstractmethod
+from datetime import date
 
 from app.domain.entities.preferences import (
     CoachSettingsEntity,
     ProfileEntity,
     ReminderState,
     ReminderTarget,
+    SummaryTarget,
     UserSettingsEntity,
 )
 
@@ -36,3 +38,11 @@ class IPreferencesRepository(ABC):
 
     @abstractmethod
     async def save_reminder_state(self, user_id: int, state: ReminderState) -> None: ...
+
+    @abstractmethod
+    async def list_summary_targets(self) -> list[SummaryTarget]:
+        """Users who did not switch the weekly summary off."""
+
+    @abstractmethod
+    async def claim_summary(self, user_id: int, week: date) -> bool:
+        """Mark the week as reported; True for the one caller that got there first."""

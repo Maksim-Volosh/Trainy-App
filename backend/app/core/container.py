@@ -39,6 +39,7 @@ from app.application.use_cases.save_exercise_settings import SaveExerciseSetting
 from app.application.use_cases.save_program import SaveProgram
 from app.application.use_cases.search_exercises import SearchExercises
 from app.application.use_cases.send_reminders import SendReminders
+from app.application.use_cases.send_summaries import SendSummaries
 from app.application.use_cases.start_workout import StartWorkout
 from app.application.use_cases.suggest_exercise import SuggestExercise
 from app.application.use_cases.update_exercise import UpdateExercise
@@ -298,6 +299,17 @@ class RequestContainer:
             ProgramRepository(self._session),
             PlanRepository(self._session),
             self._messenger,
+            UnitOfWork(self._session),
+        )
+
+    def send_summaries(self) -> SendSummaries:
+        return SendSummaries(
+            PreferencesRepository(self._session),
+            WorkoutLogRepository(self._session),
+            self._exercises(),
+            self.get_progress(),
+            self._messenger,
+            self._settings.program_norms,
             UnitOfWork(self._session),
         )
 

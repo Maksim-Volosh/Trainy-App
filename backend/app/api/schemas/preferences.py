@@ -59,6 +59,9 @@ class CoachSettingsData(BaseModel):
     reminder_hour: Annotated[int, Field(ge=0, le=23)] = 18
     timezone: Annotated[str, StringConstraints(max_length=64)] | None = None
     accents: Annotated[list[MuscleGroup], Field(max_length=2)] = []
+    weekly_summary: bool = True
+    summary_day: Annotated[int, Field(ge=1, le=7)] = 7
+    summary_hour: Annotated[int, Field(ge=0, le=23)] = 19
 
     @field_validator("timezone")
     @classmethod
@@ -155,6 +158,9 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         reminder_hour=coach.reminder_hour,
         timezone=coach.timezone,
         accents=list(coach.accents),
+        weekly_summary=coach.weekly_summary,
+        summary_day=coach.summary_day,
+        summary_hour=coach.summary_hour,
     )
 
 

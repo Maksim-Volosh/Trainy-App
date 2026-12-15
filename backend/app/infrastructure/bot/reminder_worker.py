@@ -14,6 +14,8 @@ async def run_reminder_worker(container: Container, address: WebAppAddress) -> N
         try:
             async with container.request_scope() as scope:
                 await scope.send_reminders().execute(datetime.now(UTC), address.url)
+            async with container.request_scope() as scope:
+                await scope.send_summaries().execute(datetime.now(UTC), address.url)
         except Exception:
-            _logger.exception("Reminder worker pass failed")
+            _logger.exception("Reminder and summary worker pass failed")
         await asyncio.sleep(_PAUSE_SECONDS)
