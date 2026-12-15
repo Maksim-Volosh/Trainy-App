@@ -3,6 +3,7 @@ from datetime import date
 
 from pydantic import BaseModel
 
+from app.application.use_cases.get_muscle_progress import MuscleProgress, to_float
 from app.application.use_cases.get_progress import ProgressOverview
 from app.domain.entities.exercise import Muscle
 from app.engine.progress import Status
@@ -59,3 +60,46 @@ class ProgressResponse(BaseModel):
 
 def map_overview_to_response(overview: ProgressOverview) -> ProgressResponse:
     return ProgressResponse.model_validate(asdict(overview))
+
+
+class MuscleTopResponse(BaseModel):
+    exercise_id: int
+    name: str
+    sets: float
+
+
+class MuscleTrendResponse(BaseModel):
+    muscle: Muscle
+    sets: list[float]  # per shown week, oldest first
+    load: list[float]  # kg lifted per shown week
+    sets_change: float | None  # percent, last 4 whole weeks against the 4 before
+    load_change: float | None
+    top: list[MuscleTopResponse]
+
+
+class MuscleProgressResponse(BaseModel):
+    weeks: list[date]
+    muscles: list[MuscleTrendResponse]
+
+
+def map_muscle_progress_to_response(progress: MuscleProgress) -> MuscleProgressResponse:
+    return MuscleProgressResponse(
+        weeks=progress.weeks,
+        muscles=[
+            MuscleTrendResponse(
+                muscle=m.muscle,
+                sets=[float(x) for x in m.sets],
+                load=[float(x) for x in m.load],
+                sets_change=to_float(m.sets_change),
+                load_change=to_float(m.load_change),
+                top=[
+                    MuscleTopResponse(
+                        exercise_id=exercise_id, name=progress.names[exercise_id], sets=float(sets)
+                    )
+                    for exercise_id, sets in m.top
+                    if exercise_id in progress.names
+                ],
+            )
+            for m in progress.muscles
+        ],
+    )

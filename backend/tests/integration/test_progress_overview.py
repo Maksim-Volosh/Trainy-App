@@ -129,3 +129,32 @@ async def test_the_verdict_explains_itself(
 
     other = await client.get(url, params=params, headers=headers(make_init_data, OTHER_ID))
     assert other.status_code == 200 and other.json()["workouts"] == 0
+
+
+async def test_muscle_progress_by_week(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    empty = await client.get(
+        "/api/progress/muscles", params={"today": TODAY.isoformat()}, headers=auth
+    )
+    assert empty.status_code == 200
+    assert len(empty.json()["weeks"]) == 8
+    assert all(sum(m["sets"]) == 0 for m in empty.json()["muscles"])
+
+    bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    await do(client, auth, bench, TODAY, 40)  # one set of 8 at 40 kg
+    found = await client.get(
+        "/api/progress/muscles", params={"today": TODAY.isoformat()}, headers=auth
+    )
+    chest = next(m for m in found.json()["muscles"] if m["muscle"] == "chest")
+    assert chest["sets"][-1] == 1 and chest["load"][-1] == 320
+    assert chest["sets_change"] is None
+    assert chest["top"][0]["exercise_id"] == bench
+
+    other = await client.get(
+        "/api/progress/muscles",
+        params={"today": TODAY.isoformat()},
+        headers=headers(make_init_data, OTHER_ID),
+    )
+    assert all(sum(m["sets"]) == 0 for m in other.json()["muscles"])

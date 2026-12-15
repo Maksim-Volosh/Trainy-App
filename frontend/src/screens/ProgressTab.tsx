@@ -1,13 +1,20 @@
 /** Everything about "how is it going": exercises, the sets of the week, the calendar. */
 import { useCallback, useState } from 'react';
 
-import { getProgress, getToday, type ProgressOverview, type Today } from '../api/client';
+import {
+  getMuscleProgress,
+  getProgress,
+  getToday,
+  type MuscleProgress,
+  type ProgressOverview,
+  type Today,
+} from '../api/client';
 import { Cell, LoadError, Skeleton } from '../components';
 import { formatDate, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { CalendarScreen } from './CalendarScreen';
-import { MuscleBars } from './MuscleBars';
+import { MuscleWeek } from './MuscleWeek';
 import { ProgressScreen } from './ProgressScreen';
 
 const SECTIONS = [
@@ -20,18 +27,22 @@ export type ProgressSection = (typeof SECTIONS)[number][0];
 function Week({ version, onTargets }: { version: number; onTargets: () => void }) {
   const load = useCallback(() => {
     void version;
-    return Promise.all([getToday(today(), null, null, null), getProgress(today())]);
+    return Promise.all([
+      getToday(today(), null, null, null),
+      getProgress(today()),
+      getMuscleProgress(today()),
+    ]);
   }, [version]);
-  const { data, error, reload } = useLoad<[Today, ProgressOverview]>(load);
+  const { data, error, reload } = useLoad<[Today, ProgressOverview, MuscleProgress]>(load);
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;
-  const [{ muscles }, { weeks }] = data;
+  const [{ muscles }, { weeks }, trends] = data;
 
   return (
     <>
       {muscles ? (
-        <MuscleBars muscles={muscles} />
+        <MuscleWeek progress={trends} volume={muscles} />
       ) : (
         <p className="hint">{t('progress.noCounter')}</p>
       )}
@@ -66,7 +77,6 @@ interface Props {
   initial?: ProgressSection;
   onOpenExercise: (id: number) => void;
   onOpenWorkout: (id: number) => void;
-  onLibrary: () => void;
   onTargets: () => void;
 }
 
@@ -93,11 +103,7 @@ export function ProgressTab(props: Props) {
       </div>
       <div key={section} className="seg-body">
         {section === 'exercises' && (
-          <ProgressScreen
-            version={version}
-            onOpen={props.onOpenExercise}
-            onLibrary={props.onLibrary}
-          />
+          <ProgressScreen version={version} onOpen={props.onOpenExercise} />
         )}
         {section === 'week' && <Week version={version} onTargets={props.onTargets} />}
         {section === 'calendar' && (

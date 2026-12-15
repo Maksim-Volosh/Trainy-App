@@ -42,7 +42,7 @@ test('the bad news comes first, with since when, and opens its card', async () =
     row(3, 'Тяга', 'decline', 80, 70),
   ]);
   const onOpen = vi.fn();
-  render(<ProgressScreen version={0} onOpen={onOpen} onLibrary={vi.fn()} />);
+  render(<ProgressScreen version={0} onOpen={onOpen} />);
 
   expect(await screen.findByText('Не растёт 2 из 3.')).toBeTruthy();
   expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual([
@@ -62,7 +62,7 @@ test('the bad news comes first, with since when, and opens its card', async () =
 
 test('a newcomer is told when the answer will appear', async () => {
   server([row(1, 'Жим', 'low_data', null, 40)]);
-  render(<ProgressScreen version={0} onOpen={vi.fn()} onLibrary={vi.fn()} />);
+  render(<ProgressScreen version={0} onOpen={vi.fn()} />);
 
   expect(await screen.findByText(/6 тренировок за 6 недель/)).toBeTruthy();
   expect(screen.queryByText('40×8')).toBeNull();

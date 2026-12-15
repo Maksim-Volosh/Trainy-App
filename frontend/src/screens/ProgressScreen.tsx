@@ -33,11 +33,9 @@ function conclusion(exercises: ExerciseProgress[]): string {
 interface Props {
   version: number;
   onOpen: (id: number) => void;
-  /** All exercises and making an own one. */
-  onLibrary: () => void;
 }
 
-export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
+export function ProgressScreen({ version, onOpen }: Props) {
   const [query, setQuery] = useState('');
   const [searching, setSearching] = useState(false);
   const [why, setWhy] = useState<number | null>(null);
@@ -47,21 +45,7 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
   }, [version]);
   const { data, error, reload } = useLoad<ProgressOverview>(load);
 
-  const library = (
-    <ul className="group">
-      <li>
-        <Cell title={t('library.open')} sub={t('library.sub')} onClick={onLibrary} />
-      </li>
-    </ul>
-  );
-  if (error !== undefined) {
-    return (
-      <>
-        <LoadError onRetry={reload} />
-        {library}
-      </>
-    );
-  }
+  if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;
 
   const wanted = searching ? query.trim().toLowerCase() : '';
@@ -69,7 +53,6 @@ export function ProgressScreen({ version, onOpen, onLibrary }: Props) {
 
   return (
     <>
-      {library}
       <div className="progress-head">
         <p>{conclusion(data.exercises)}</p>
         {data.exercises.length > 0 && (
