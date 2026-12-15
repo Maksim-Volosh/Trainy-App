@@ -69,6 +69,8 @@ def working_weight(
     When no set did, the most used one.
     """
     weights = [s.weight for s in counted_sets(session)]
+    if not weights:
+        return Decimal(0)
     if scheme == Scheme.PYRAMID:
         return max(weights)
     sets = counted_sets(session)
@@ -112,6 +114,8 @@ def reserve_of(fact: SetFact) -> int | None:
 def detect_scheme(session: Session) -> Scheme:
     """A pyramid ramps up through different weights to one or two heavy sets."""
     weights = [s.weight for s in counted_sets(session)]
+    if not weights:
+        return Scheme.STRAIGHT
     top = max(weights)
     first_top = weights.index(top)
     ramp = weights[: first_top + 1]

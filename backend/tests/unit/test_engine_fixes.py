@@ -424,3 +424,12 @@ def test_the_one_heavy_set_of_a_pyramid_at_the_top_still_adds_weight() -> None:
 def test_only_all_planned_sets_at_the_top_add_weight() -> None:
     assert run(weekly(sets("60", 12, 12))).weight == Decimal(60)
     assert run(weekly(sets("60", 12, 12, 12))).weight == Decimal(65)
+
+
+def test_a_session_without_working_sets_does_not_crash() -> None:
+    from app.engine.sets import detect_scheme, working_weight
+
+    empty = Session(TODAY, ())
+    assert working_weight(empty, Scheme.STRAIGHT, 8, 12) == 0
+    assert detect_scheme(empty) == Scheme.STRAIGHT
+    run([*timeline((14, sets("60", 10, 10, 10))), empty])
