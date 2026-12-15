@@ -353,6 +353,77 @@ test('a day picked on a rest day is left with the back button', async () => {
   delete (window as { Telegram?: unknown }).Telegram;
 });
 
+test('a chosen day stays after an exercise card is opened and left with the back button', async () => {
+  const planned = { on: '2099-01-02', day_id: 5, day_name: 'День 3', original_date: '2099-01-02' };
+  const row = {
+    exercise_id: 7,
+    name: 'Жим штанги лёжа',
+    pain: false,
+    record_close: false,
+    stall: null,
+    stall_since: null,
+    suggestion: {
+      weight: 60,
+      reps_low: 8,
+      reps_high: 12,
+      sets: 3,
+      reasons: [],
+      flags: [],
+      would_be: null,
+    },
+  };
+  const day = {
+    id: 5,
+    name: 'День 3',
+    number: 3,
+    total: 3,
+    minutes: 40,
+    exercises: [row],
+    ask_break_reason: false,
+    can_report: true,
+  };
+  // Telegram passes a press to every handler: the hidden Today screen must not answer it.
+  const handlers = new Set<() => void>();
+  window.Telegram = {
+    WebApp: {
+      BackButton: {
+        onClick: (handler: () => void) => handlers.add(handler),
+        offClick: (handler: () => void) => handlers.delete(handler),
+        show: () => {},
+        hide: () => {},
+      },
+    },
+  } as never;
+  vi.stubGlobal('fetch', (url: string) =>
+    Promise.resolve(
+      new Response(
+        JSON.stringify(
+          url.startsWith('/api/today')
+            ? {
+                ...TODAY,
+                program_name: 'Фулбади',
+                days: [{ id: 5, name: 'День 3', planned }],
+                day,
+                rest_day: true,
+              }
+            : url.startsWith('/api/templates/catalog')
+              ? []
+              : null,
+        ),
+      ),
+    ),
+  );
+  render(<Home user={{ first_name: 'Макс' } as never} />);
+  fireEvent.click(await screen.findByText('День 3'));
+  fireEvent.click(await screen.findByText('Жим штанги лёжа'));
+  await act(() => new Promise((resolve) => setTimeout(resolve, 450)));
+  act(() => [...handlers].forEach((handler) => handler()));
+
+  expect(await screen.findByText('Начать')).toBeTruthy();
+  expect(screen.queryByText('Сегодня отдых')).toBeNull();
+  delete (window as { Telegram?: unknown }).Telegram;
+});
+
 test.each([
   [true, 'Тебя не было'],
   [false, 'Другая тренировка'],

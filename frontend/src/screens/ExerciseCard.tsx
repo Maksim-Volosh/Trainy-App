@@ -25,9 +25,10 @@ import { Icon } from '../icons';
 interface Props {
   id: number;
   version: number;
-  onEdit: (exercise: Exercise) => void;
+  /** Without a handler the button is not shown (a card read before the first workout). */
+  onEdit?: (exercise: Exercise) => void;
   onDeleted: () => void;
-  onHistory: () => void;
+  onHistory?: () => void;
   /** The settings are stored: the screen is done. */
   onSaved: () => void;
 }
@@ -249,7 +250,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
           .join(' · ')}
       </p>
       {exercise.history.length > 0 && <Standing exercise={exercise} onChanged={reload} />}
-      {exercise.history.length > 0 && (
+      {exercise.history.length > 0 && onHistory && (
         <button type="button" className="secondary" onClick={onHistory}>
           {t('card.allHistory', { count: `${exercise.history.length}` })}
         </button>
@@ -285,7 +286,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
       {exercise.history.length > 0 && <Progress exercise={exercise} />}
       {exercise.history.length > 0 && <Recent history={exercise.history} />}
       <Settings key={JSON.stringify(exercise.settings)} exercise={exercise} onSaved={onSaved} />
-      {exercise.is_custom && (
+      {exercise.is_custom && onEdit && (
         <>
           <div className="row">
             <button type="button" className="secondary" onClick={() => onEdit(exercise)}>

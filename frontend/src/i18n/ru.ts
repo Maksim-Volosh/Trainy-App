@@ -948,7 +948,7 @@ export const ru = {
   'onboarding.rotation':
     'По кругу значит, что дни идут по очереди, сколько бы времени ни прошло между тренировками.',
   'onboarding.take': 'Взять эту программу',
-  'onboarding.createProgram': 'Сделаю сам',
+  'onboarding.otherPrograms': 'Другие программы',
   'onboarding.noProgram': 'Пока без программы',
   'onboarding.history': 'Есть история в FitNotes, Hevy или Lifta? Загрузить',
   'onboarding.qApps': 'Раньше записывал тренировки в другом приложении?',

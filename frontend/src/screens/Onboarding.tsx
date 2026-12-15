@@ -18,6 +18,7 @@ import { LoadError, Skeleton } from '../components';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { Catalog } from './Catalog';
+import { ExerciseCard } from './ExerciseCard';
 import { HistoryRead } from './HistoryRead';
 import { ImportScreen } from './ImportScreen';
 import { CautionChips } from './Pain';
@@ -71,9 +72,8 @@ export function Onboarding({ profile, onDone }: Props) {
   });
   const [cautions, setCautions] = useState<Area[] | null>(null);
   const [coach, setCoach] = useState<CoachSettings | null>(null);
-  // How step six ended: the first day of the taken program, or an own one to make.
+  // How step six ended: the first day of the taken program, if one was taken.
   const [firstDay, setFirstDay] = useState<string | null>(null);
-  const [own, setOwn] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -168,10 +168,6 @@ export function Onboarding({ profile, onDone }: Props) {
             setFirstDay(day);
             next();
           }}
-          onOwn={() => {
-            setOwn(true);
-            next();
-          }}
           onNone={next}
           onDays={(count) => setAnswers((current) => ({ ...current, days_per_week: count }))}
           onBack={() => setStep(step - 1)}
@@ -191,7 +187,7 @@ export function Onboarding({ profile, onDone }: Props) {
           ) : (
             <Readiness />
           )}
-          <button type="button" className="pin" onClick={() => void finish(own)}>
+          <button type="button" className="pin" onClick={() => void finish(false)}>
             {t('onboarding.finish')}
           </button>
         </>
@@ -210,7 +206,6 @@ function ProgramStep(props: {
   answers: ProfileData;
   cautions: Area[] | null;
   onTaken: (firstDay: string) => void;
-  onOwn: () => void;
   onNone: () => void;
   /** The user corrected how many times a week they train after reading their history. */
   onDays: (days: number) => void;
@@ -218,6 +213,9 @@ function ProgramStep(props: {
 }) {
   const { answers, cautions } = props;
   const [all, setAll] = useState(false);
+  const [others, setOthers] = useState(false);
+  // An exercise tapped in a program opens its full card over the step.
+  const [cardId, setCardId] = useState<number | null>(null);
   const [importing, setImporting] = useState(false);
   const [imported, setImported] = useState(false);
   // Someone who trained before is asked about other apps once; the history changes the offer.
@@ -238,6 +236,21 @@ function ProgramStep(props: {
     }, [answers, cautions]),
   );
 
+  if (cardId !== null) {
+    return (
+      <div className="card-overlay">
+        <ExerciseCard
+          id={cardId}
+          version={0}
+          onDeleted={() => setCardId(null)}
+          onSaved={() => setCardId(null)}
+        />
+        <button type="button" className="link" onClick={() => setCardId(null)}>
+          {t('onboarding.back')}
+        </button>
+      </div>
+    );
+  }
   if (importing) {
     // After the file is taken in, the trainer reads it aloud; the program is then built again.
     if (imported) {
@@ -316,10 +329,8 @@ function ProgramStep(props: {
           title={t('onboarding.fromHistory')}
           sub={t('onboarding.fromHistorySub')}
           onTaken={(program) => props.onTaken(program.days[0]?.name ?? '')}
+          onOpenExercise={setCardId}
         />
-        <button type="button" className="secondary" onClick={props.onOwn}>
-          {t('onboarding.createProgram')}
-        </button>
         <button type="button" className="secondary" onClick={props.onNone}>
           {t('onboarding.noProgram')}
         </button>
@@ -361,8 +372,10 @@ function ProgramStep(props: {
                   key={`${item.name}-${index}`}
                   style={{ animationDelay: `${900 + index * 160}ms` }}
                 >
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  {item.name}
+                  <button type="button" onClick={() => setCardId(item.exercise_id)}>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    {item.name}
+                  </button>
                 </li>
               ))}
             </ol>
@@ -378,12 +391,19 @@ function ProgramStep(props: {
       <button type="button" className="pin" disabled={status === 'taking'} onClick={take}>
         {t('onboarding.take')}
       </button>
-      <button type="button" className="secondary" onClick={props.onOwn}>
-        {t('onboarding.createProgram')}
+      <button type="button" className="secondary" onClick={() => setOthers((shown) => !shown)}>
+        {t('onboarding.otherPrograms')}
       </button>
       <button type="button" className="secondary" onClick={props.onNone}>
         {t('onboarding.noProgram')}
       </button>
+      {others && (
+        <Catalog
+          days={answers.days_per_week ?? undefined}
+          onTaken={(program) => props.onTaken(program.days[0]?.name ?? '')}
+          onOpenExercise={setCardId}
+        />
+      )}
       {beginner && (
         <button type="button" className="link" onClick={() => setImporting(true)}>
           {t('onboarding.history')}

@@ -13,9 +13,10 @@ interface Props {
   onLibrary: () => void;
   /** A program of the catalogue was taken. */
   onTaken: (program: Program) => void;
+  onOpenExercise: (id: number) => void;
 }
 
-export function ProgramList({ version, onOpen, onLibrary, onTaken }: Props) {
+export function ProgramList({ version, onOpen, onLibrary, onTaken, onOpenExercise }: Props) {
   const load = useCallback(() => {
     void version;
     return listPrograms();
@@ -56,7 +57,7 @@ export function ProgramList({ version, onOpen, onLibrary, onTaken }: Props) {
           <Cell coach="new-program" title={t('programs.create')} onClick={() => onOpen(null)} />
         </li>
       </ul>
-      <Catalog onTaken={onTaken} />
+      <Catalog onTaken={onTaken} onOpenExercise={onOpenExercise} />
     </>
   );
 }

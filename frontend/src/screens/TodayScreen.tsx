@@ -44,6 +44,8 @@ interface Props {
   onPrograms: () => void;
   /** The sets of the week, in the progress tab. */
   onWeek: () => void;
+  /** The screen is on top: under another one it is built but hidden and must not take the back button. */
+  onTop: boolean;
 }
 
 function weekLine(muscles: MuscleVolume[]): string {
@@ -212,6 +214,7 @@ export function TodayScreen({
   onOpenExercise,
   onPrograms,
   onWeek,
+  onTop,
 }: Props) {
   const [dayId, setDayId] = useKept<number | null>('dayId', null);
   const [reason, setReason] = useKept<BreakReason | null>('reason', null);
@@ -238,7 +241,7 @@ export function TodayScreen({
   const picked = dayId !== null;
   useEffect(() => {
     const button = window.Telegram?.WebApp.BackButton;
-    if (!button || !picked) return;
+    if (!button || !picked || !onTop) return;
     // Telegram hands a press to every handler of the list, also to one added while it goes on: the
     // press that brought this screen back from an exercise card must not leave the chosen day.
     let armed = false;
@@ -251,7 +254,7 @@ export function TodayScreen({
       button.offClick(leave);
       button.hide();
     };
-  }, [picked]);
+  }, [picked, onTop]);
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;

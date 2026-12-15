@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { Fragment, useCallback, useState } from 'react';
 
 import { createFromCatalog, getCatalog, type CatalogProgram, type Program } from '../api/client';
 import { Cell, LoadError, Sheet, Skeleton } from '../components';
@@ -13,6 +13,8 @@ interface Props {
   title?: string;
   sub?: string;
   onTaken: (program: Program) => void;
+  /** A tap on an exercise of a program opens its card. */
+  onOpenExercise?: (id: number) => void;
 }
 
 const LEVELS: TranslationKey[] = [
@@ -32,6 +34,8 @@ function target(low: number, high: number, sets: number): string {
     : t('catalog.target', { sets: `${sets}`, low: `${low}`, high: `${high}` });
 }
 
+let keptOpen: string | null = null;
+
 /** The mark of a row: the program the user has now, else the best fit at the top. */
 function mark(program: CatalogProgram, best: boolean) {
   if (program.is_current) return <span className="status growing">{t('catalog.current')}</span>;
@@ -39,9 +43,15 @@ function mark(program: CatalogProgram, best: boolean) {
 }
 
 /** The ready programs of the catalogue, the best fit first; one is opened and taken. */
-export function Catalog({ days, featured, title, sub, onTaken }: Props) {
+export function Catalog({ days, featured, title, sub, onTaken, onOpenExercise }: Props) {
   const { data, error, reload } = useLoad(useCallback(() => getCatalog(days), [days]));
-  const [open, setOpen] = useState<CatalogProgram | null>(null);
+  // The open program is kept: a step to the card of an exercise and back builds this again.
+  const [openId, setOpenId] = useState<string | null>(keptOpen);
+  const open = data?.find((program) => program.id === openId) ?? null;
+  const setOpen = (program: CatalogProgram | null) => {
+    keptOpen = program?.id ?? null;
+    setOpenId(keptOpen);
+  };
   const [status, setStatus] = useState<'idle' | 'taking' | 'failed'>('idle');
 
   const take = (program: CatalogProgram) => {
@@ -126,17 +136,26 @@ export function Catalog({ days, featured, title, sub, onTaken }: Props) {
           <h3>{t('catalog.why')}</h3>
           <p>{open.why}</p>
           {open.days.map((day) => (
-            <div key={day.name}>
+            <Fragment key={day.name}>
               <h3>{t('catalog.day', { name: day.name, minutes: `${day.minutes}` })}</h3>
               <ol className="build still">
                 {day.exercises.map((item, index) => (
                   <li key={`${item.exercise_id}-${index}`}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    {item.name}
+                    {onOpenExercise ? (
+                      <button type="button" onClick={() => onOpenExercise(item.exercise_id)}>
+                        <span>{String(index + 1).padStart(2, '0')}</span>
+                        {item.name}
+                      </button>
+                    ) : (
+                      <>
+                        <span>{String(index + 1).padStart(2, '0')}</span>
+                        {item.name}
+                      </>
+                    )}
                   </li>
                 ))}
               </ol>
-            </div>
+            </Fragment>
           ))}
           <p className="hint">{t('catalog.takeHint')}</p>
           {status === 'failed' && <p className="error">{t('catalog.failed')}</p>}

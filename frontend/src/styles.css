@@ -4577,3 +4577,33 @@ details.card.movable > summary .plan-text small {
   line-height: inherit;
   vertical-align: baseline;
 }
+
+/* An exercise of a program in the list is a button that opens its card. */
+.build li > button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* A card read over the questions: the whole screen, with a way back. */
+.card-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow-y: auto;
+  padding: var(--s5) var(--s4) calc(var(--s6) * 2);
+  background: var(--bg);
+}
+
+/* An h3 in a sheet has no browser margin of its own: the gap of the sheet spaces it. */
+.sheet > h3 {
+  margin: var(--s2) 0 0;
+}
