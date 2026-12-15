@@ -1,5 +1,5 @@
 from aiogram import Bot
-from aiogram.types import BufferedInputFile
+from aiogram.types import BufferedInputFile, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 
 from app.domain.interfaces.messenger import IMessenger
 
@@ -24,6 +24,13 @@ class TelegramMessenger(IMessenger):
 
     async def send_rest_over(self, telegram_id: int) -> int:
         return (await self._bot.send_message(telegram_id, REST_OVER)).message_id
+
+    async def send_reminder(self, telegram_id: int, text: str, app_url: str) -> None:
+        keyboard = None
+        if app_url:
+            button = InlineKeyboardButton(text="Открыть Trainy", web_app=WebAppInfo(url=app_url))
+            keyboard = InlineKeyboardMarkup(inline_keyboard=[[button]])
+        await self._bot.send_message(telegram_id, text, reply_markup=keyboard)
 
     async def delete(self, telegram_id: int, message_id: int) -> None:
         await self._bot.delete_message(telegram_id, message_id)

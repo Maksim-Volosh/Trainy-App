@@ -1,0 +1,19 @@
+import asyncio
+import logging
+from datetime import UTC, datetime
+
+from app.core.container import Container
+from app.infrastructure.bot.webapp import WebAppAddress
+
+_logger = logging.getLogger(__name__)
+_PAUSE_SECONDS = 60
+
+
+async def run_reminder_worker(container: Container, address: WebAppAddress) -> None:
+    while True:
+        try:
+            async with container.request_scope() as scope:
+                await scope.send_reminders().execute(datetime.now(UTC), address.url)
+        except Exception:
+            _logger.exception("Reminder worker pass failed")
+        await asyncio.sleep(_PAUSE_SECONDS)

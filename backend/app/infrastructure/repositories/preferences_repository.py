@@ -1,4 +1,5 @@
 from dataclasses import asdict
+from datetime import date
 from decimal import Decimal
 from typing import Any
 
@@ -13,6 +14,8 @@ from app.domain.entities.preferences import (
     Experience,
     Goal,
     ProfileEntity,
+    ReminderState,
+    ReminderTarget,
     ReserveMode,
     Sex,
     UserSettingsEntity,
@@ -63,7 +66,22 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
         bar_weight=Decimal(data.get("bar_weight", default.bar_weight)),
         smallest_plate=Decimal(data.get("smallest_plate", default.smallest_plate)),
         accent=accents.get(data.get("accent", ""), default.accent),
+        reminder=bool(data.get("reminder", default.reminder)),
+        reminder_hour=min(23, max(0, int(data.get("reminder_hour", default.reminder_hour)))),
+        timezone=data.get("timezone"),
     )
+
+
+def map_json_to_reminder_state(data: dict[str, Any] | None) -> ReminderState:
+    data = data or {}
+    sent = data.get("reminder_sent_on")
+    return ReminderState(
+        sent_on=None if sent is None else date.fromisoformat(sent),
+        streak=int(data.get("reminder_streak", 0)),
+    )
+
+
+_STATE = {"reminder_sent_on", "reminder_streak"}
 
 
 class PreferencesRepository(IPreferencesRepository):
@@ -78,6 +96,31 @@ class PreferencesRepository(IPreferencesRepository):
         data = asdict(coach)
         data["bar_weight"] = str(coach.bar_weight)
         data["smallest_plate"] = str(coach.smallest_plate)
+        # What the bot remembers about its reminders is kept.
+        old = await self._session.scalar(select(UserModel.coach).where(UserModel.id == user_id))
+        kept = {k: v for k, v in (old or {}).items() if k.startswith("reminder_") and k in _STATE}
+        await self._session.execute(
+            update(UserModel).where(UserModel.id == user_id).values(coach=kept | data)
+        )
+
+    async def list_reminder_targets(self) -> list[ReminderTarget]:
+        rows = await self._session.execute(
+            select(UserModel.id, UserModel.telegram_id, UserModel.coach).where(
+                UserModel.coach["reminder"].as_boolean().is_(True)
+            )
+        )
+        return [
+            ReminderTarget(
+                user_id, telegram_id, map_json_to_coach(coach), map_json_to_reminder_state(coach)
+            )
+            for user_id, telegram_id, coach in rows
+        ]
+
+    async def save_reminder_state(self, user_id: int, state: ReminderState) -> None:
+        old = await self._session.scalar(select(UserModel.coach).where(UserModel.id == user_id))
+        data = dict(old or {})
+        data["reminder_sent_on"] = None if state.sent_on is None else state.sent_on.isoformat()
+        data["reminder_streak"] = state.streak
         await self._session.execute(
             update(UserModel).where(UserModel.id == user_id).values(coach=data)
         )

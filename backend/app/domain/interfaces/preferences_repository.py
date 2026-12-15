@@ -3,6 +3,8 @@ from abc import ABC, abstractmethod
 from app.domain.entities.preferences import (
     CoachSettingsEntity,
     ProfileEntity,
+    ReminderState,
+    ReminderTarget,
     UserSettingsEntity,
 )
 
@@ -27,3 +29,10 @@ class IPreferencesRepository(ABC):
 
     @abstractmethod
     async def save_profile(self, user_id: int, profile: ProfileEntity) -> None: ...
+
+    @abstractmethod
+    async def list_reminder_targets(self) -> list[ReminderTarget]:
+        """Users who asked for reminders."""
+
+    @abstractmethod
+    async def save_reminder_state(self, user_id: int, state: ReminderState) -> None: ...

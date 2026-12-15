@@ -160,6 +160,9 @@ function SettingsCard(props: {
   );
 }
 
+// The hours a reminder can be set to: not in the night.
+const REMINDER_HOURS = Array.from({ length: 16 }, (_, index) => index + 6);
+
 const number = (value: string, limit: number) => {
   const parsed = parseNumber(value);
   return parsed === null ? null : Math.min(limit, Math.max(0, Math.round(parsed)));
@@ -228,6 +231,34 @@ function Workout(props: {
           change({ blue_cups });
         }}
       />
+      <Check
+        label="profile.reminder"
+        hint="profile.reminderHint"
+        checked={coach.reminder}
+        onChange={(reminder) =>
+          change({ reminder, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone })
+        }
+      />
+      {coach.reminder && (
+        <label>
+          {t('profile.reminderHour')}
+          <select
+            value={coach.reminder_hour}
+            onChange={(event) =>
+              change({
+                reminder_hour: Number(event.target.value),
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+              })
+            }
+          >
+            {REMINDER_HOURS.map((hour) => (
+              <option key={hour} value={hour}>
+                {`${hour}:00`}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
     </>
   );
 }

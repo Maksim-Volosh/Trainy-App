@@ -1,8 +1,9 @@
 from datetime import date
 from decimal import Decimal
 from typing import Annotated
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import BaseModel, Field, StringConstraints, field_validator
 
 from app.domain.entities.exercise import Muscle
 from app.domain.entities.preferences import (
@@ -52,6 +53,18 @@ class CoachSettingsData(BaseModel):
     smallest_plate: Annotated[float, Field(gt=0, le=25)]
     accent: Accent = Accent.ORANGE
     blue_cups: bool = True
+    reminder: bool = False
+    reminder_hour: Annotated[int, Field(ge=0, le=23)] = 18
+    timezone: Annotated[str, StringConstraints(max_length=64)] | None = None
+
+    @field_validator("timezone")
+    @classmethod
+    def _known_zone(cls, value: str | None) -> str | None:
+        try:
+            ZoneInfo(value or "UTC")
+        except ZoneInfoNotFoundError, ValueError:
+            return None
+        return value
 
 
 class ProfileData(BaseModel):
@@ -133,6 +146,9 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         smallest_plate=float(coach.smallest_plate),
         accent=coach.accent,
         blue_cups=coach.blue_cups,
+        reminder=coach.reminder,
+        reminder_hour=coach.reminder_hour,
+        timezone=coach.timezone,
     )
 
 

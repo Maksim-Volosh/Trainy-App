@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 
@@ -67,6 +68,9 @@ class CoachSettingsEntity:
     bar_weight: Decimal = Decimal("20")
     smallest_plate: Decimal = Decimal("1.25")
     accent: Accent = Accent.ORANGE
+    reminder: bool = False  # the bot reminds about a workout
+    reminder_hour: int = 18  # local hour of the day
+    timezone: str | None = None  # IANA name; the reminder hour is read in it
 
 
 class Experience(StrEnum):
@@ -101,3 +105,19 @@ class ProfileEntity:
     body_weight: Decimal | None = None
     onboarded: bool = False
     hints_seen: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class ReminderState:
+    """What the bot remembers about its reminders, apart from the settings."""
+
+    sent_on: date | None = None  # the local day of the last reminder
+    streak: int = 0  # reminders in a row that no workout followed
+
+
+@dataclass(frozen=True)
+class ReminderTarget:
+    user_id: int
+    telegram_id: int
+    coach: CoachSettingsEntity
+    state: ReminderState

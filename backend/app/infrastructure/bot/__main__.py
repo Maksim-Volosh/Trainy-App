@@ -6,6 +6,7 @@ from aiogram import Bot, Dispatcher
 from app.core.config import Settings
 from app.core.container import Container
 from app.infrastructure.bot.handlers import build_router
+from app.infrastructure.bot.reminder_worker import run_reminder_worker
 from app.infrastructure.bot.rest_worker import run_rest_worker
 from app.infrastructure.bot.webapp import WebAppAddress, run_tunnel_watcher
 
@@ -18,7 +19,10 @@ async def main() -> None:
     dispatcher.include_router(build_router(container, settings.allowed_telegram_ids, address))
     async with Bot(settings.bot_token.get_secret_value()) as bot:
         await address.show_in_menu(bot)
-        tasks = [asyncio.create_task(run_rest_worker(container))]
+        tasks = [
+            asyncio.create_task(run_rest_worker(container)),
+            asyncio.create_task(run_reminder_worker(container, address)),
+        ]
         if settings.tunnel_metrics_url:
             watcher = run_tunnel_watcher(address, bot, settings.tunnel_metrics_url)
             tasks.append(asyncio.create_task(watcher))
