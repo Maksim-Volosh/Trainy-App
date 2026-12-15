@@ -21,6 +21,7 @@ export function reasonText(reason: Reason, suggestion: Suggestion): string {
   return t(code, {
     low: `${suggestion.reps_low}`,
     high: `${suggestion.reps_high}`,
+    weight: suggestion.weight === null ? '' : formatWeight(suggestion.weight),
     ...params,
   });
 }

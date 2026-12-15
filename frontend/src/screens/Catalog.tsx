@@ -32,6 +32,12 @@ function target(low: number, high: number, sets: number): string {
     : t('catalog.target', { sets: `${sets}`, low: `${low}`, high: `${high}` });
 }
 
+/** The mark of a row: the program the user has now, else the best fit at the top. */
+function mark(program: CatalogProgram, best: boolean) {
+  if (program.is_current) return <span className="status growing">{t('catalog.current')}</span>;
+  return best && <span className="status growing">{t('catalog.best')}</span>;
+}
+
 /** The ready programs of the catalogue, the best fit first; one is opened and taken. */
 export function Catalog({ days, featured, title, sub, onTaken }: Props) {
   const { data, error, reload } = useLoad(useCallback(() => getCatalog(days), [days]));
@@ -51,7 +57,7 @@ export function Catalog({ days, featured, title, sub, onTaken }: Props) {
   };
 
   return (
-    <section>
+    <section className="catalog">
       <h2>{title ?? t('catalog.title')}</h2>
       <p className="hint">{sub ?? t('catalog.sub')}</p>
       {error !== undefined && <LoadError onRetry={reload} />}
@@ -92,10 +98,7 @@ export function Catalog({ days, featured, title, sub, onTaken }: Props) {
                   'catalog.minutes',
                   { count: `${average(program.days.map((day) => day.minutes))}` },
                 )}`}
-                value={
-                  index === 0 &&
-                  !featured && <span className="status growing">{t('catalog.best')}</span>
-                }
+                value={mark(program, index === 0 && !featured)}
                 onClick={() => {
                   setStatus('idle');
                   setOpen(program);
@@ -140,10 +143,10 @@ export function Catalog({ days, featured, title, sub, onTaken }: Props) {
           <button
             type="button"
             className="pin"
-            disabled={status === 'taking'}
+            disabled={status === 'taking' || open.is_current}
             onClick={() => take(open)}
           >
-            {t('catalog.take')}
+            {t(open.is_current ? 'catalog.isCurrent' : 'catalog.take')}
           </button>
         </Sheet>
       )}

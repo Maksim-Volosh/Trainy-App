@@ -83,7 +83,8 @@ def test_the_light_start_depends_on_what_is_lifted() -> None:
     assert light("barbell", False) == 10
     assert light("dumbbell", True, WeightType.PER_DUMBBELL) == 5
     assert light("machine", True) == 20
-    assert light("cable", False) == 10
+    assert light("cable", False) == 5
+    assert light("machine", False) == 5
     assert light("smith", True) == 20
     assert light("bodyweight", True, WeightType.ADDED) == 0
     assert light("machine", True, WeightType.ASSISTED) == -40

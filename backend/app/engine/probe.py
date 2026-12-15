@@ -25,8 +25,12 @@ def light_weight(
         return config.light_dumbbell
     if equipment == "smith":
         return config.light_compound
-    if equipment in ("barbell", "machine", "cable"):
-        return config.light_compound if is_compound else config.light_isolation
+    if is_compound and equipment in ("barbell", "machine", "cable"):
+        return config.light_compound
+    if equipment == "barbell":
+        return config.light_isolation
+    if equipment in ("machine", "cable"):
+        return config.light_stack_isolation
     return None
 
 

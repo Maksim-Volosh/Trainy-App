@@ -6,7 +6,13 @@ from app.application.services.workout_view import RestRules
 from app.application.use_cases.save_program import SaveProgram
 from app.domain.entities.exercise import ExerciseEntity
 from app.domain.entities.preferences import ProfileEntity, UserSettingsEntity
-from app.domain.entities.program import DayDraft, DayExerciseEntity, ProgramDraft, Schedule
+from app.domain.entities.program import (
+    DayDraft,
+    DayExerciseEntity,
+    ProgramDraft,
+    ProgramEntity,
+    Schedule,
+)
 from app.domain.exceptions import ProgramNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
@@ -56,6 +62,26 @@ class CatalogItem:
     program: CatalogProgram
     fit: Fit
     preview: ProgramPreview
+    is_current: bool  # the active program is this one, as it was taken
+
+
+def _same_program(program: ProgramEntity, preview: ProgramPreview) -> bool:
+    """Whether a stored program is still the previewed one: edits make it the user's own."""
+    if program.name != preview.name or len(program.days) != len(preview.days):
+        return False
+    for stored, planned in zip(program.days, preview.days, strict=True):
+        if stored.name != planned.name or len(stored.exercises) != len(planned.exercises):
+            return False
+        for left, right in zip(stored.exercises, planned.exercises, strict=True):
+            plan = left.plan
+            if (plan.exercise_id, plan.sets, plan.reps_low, plan.reps_high) != (
+                right.exercise.id,
+                right.plan.sets,
+                right.plan.reps_low,
+                right.plan.reps_high,
+            ):
+                return False
+    return True
 
 
 class ProgramFromTemplate:
@@ -137,19 +163,23 @@ class ProgramFromTemplate:
         by_slug = await self._library(user_id)
         everything = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         style = detect_style(await self._log.list_all(user_id), everything)
-        items = [
-            CatalogItem(
-                program,
-                program_fit(program, profile, days_per_week, style),
-                self._preview_of(
-                    build_catalog_program(program, profile, coach.cautions),
-                    profile,
-                    settings,
-                    by_slug,
-                ),
+        active = next(
+            (p for p in await self._programs.list_summaries(user_id) if p.is_active), None
+        )
+        current = None if active is None else await self._programs.get(active.id, user_id)
+        items = []
+        for program in CATALOG:
+            preview = self._preview_of(
+                build_catalog_program(program, profile, coach.cautions), profile, settings, by_slug
             )
-            for program in CATALOG
-        ]
+            items.append(
+                CatalogItem(
+                    program,
+                    program_fit(program, profile, days_per_week, style),
+                    preview,
+                    current is not None and _same_program(current, preview),
+                )
+            )
         return sorted(items, key=lambda item: -item.fit.score)
 
     async def take(self, user_id: int) -> int:

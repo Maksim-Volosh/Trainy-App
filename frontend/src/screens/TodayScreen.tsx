@@ -179,6 +179,32 @@ function DayList({
   );
 }
 
+// What was chosen today survives a step to an exercise card and back, where this screen is built
+// again; a new day starts clean.
+const kept: { on: string; values: Record<string, unknown> } = { on: '', values: {} };
+
+export function forgetChoices() {
+  kept.values = {};
+}
+
+function useKept<T>(key: string, initial: T): [T, (next: T) => void] {
+  const [value, setValue] = useState<T>(() =>
+    kept.on === today() && key in kept.values ? (kept.values[key] as T) : initial,
+  );
+  const set = useCallback(
+    (next: T) => {
+      if (kept.on !== today()) {
+        kept.on = today();
+        kept.values = {};
+      }
+      kept.values[key] = next;
+      setValue(next);
+    },
+    [key],
+  );
+  return [value, set];
+}
+
 export function TodayScreen({
   name,
   version,
@@ -187,16 +213,16 @@ export function TodayScreen({
   onPrograms,
   onWeek,
 }: Props) {
-  const [dayId, setDayId] = useState<number | null>(null);
-  const [reason, setReason] = useState<BreakReason | null>(null);
-  const [skipped, setSkipped] = useState(false);
+  const [dayId, setDayId] = useKept<number | null>('dayId', null);
+  const [reason, setReason] = useKept<BreakReason | null>('reason', null);
+  const [skipped, setSkipped] = useKept('skipped', false);
   // The panel of everything but the next day of the program, and the step inside it.
   const [other, setOther] = useState<'menu' | 'days' | 'pause' | null>(null);
   const [hurting, setHurting] = useState(false);
   const [stuck, setStuck] = useState<number | null>(null);
   const [status, setStatus] = useState<'idle' | 'starting' | 'failed'>('idle');
   // The time there is; null is as long as it takes.
-  const [budget, setBudget] = useState<number | null>(null);
+  const [budget, setBudget] = useKept<number | null>('budget', null);
   const [shortening, setShortening] = useState(false);
   // A workout of a coming date is being started today.
   const [early, setEarly] = useState<PlannedWorkout | null>(null);
@@ -380,6 +406,14 @@ export function TodayScreen({
                     ? t('today.shortened', { count: `${day.plan.minutes_estimate}` })
                     : t('today.minutes', { count: `${day.minutes}` })}
                 </button>
+                {data.due_day_name && (
+                  <p className="hint">
+                    {t('today.dueDay', { due: data.due_day_name, chosen: day.name })}{' '}
+                    <button type="button" className="link" onClick={() => setDayId(null)}>
+                      {t('today.backToDue', { due: data.due_day_name })}
+                    </button>
+                  </p>
+                )}
                 {(reason === 'sick' || reason === 'injury') && (
                   <p className="hint">{t(`today.noted.${reason}`)}</p>
                 )}

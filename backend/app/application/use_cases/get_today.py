@@ -109,6 +109,8 @@ class Today:
     whats_new: bool
     # The last workout finished today, with something recorded in it.
     done_today: int | None = None
+    # The day the program has in turn, when the user chose another one by hand.
+    due_day_name: str | None = None
 
 
 class GetToday:
@@ -161,6 +163,7 @@ class GetToday:
         done = [w for w in workouts if not w.is_active]
         day = missed = None
         rest_day = False
+        due_day_name = None
         upcoming: dict[int, PlannedWorkoutEntity] = {}
         if program is not None:
             changes = await self._plan.list_all(user_id)
@@ -177,8 +180,10 @@ class GetToday:
             break_reason = break_reason or next(
                 (c.reason for c in changes if c.moved_to == today), None
             )
-            chosen = next((d for d in program.days if d.id == day_id), None)
-            chosen = chosen or next_day(program, workouts, today, changes)
+            due = next_day(program, workouts, today, changes)
+            chosen = next((d for d in program.days if d.id == day_id), None) or due
+            if due is not None and chosen is not None and due.id != chosen.id:
+                due_day_name = due.name
             if chosen is not None:
                 day = await self._day(
                     user_id,
@@ -215,6 +220,7 @@ class GetToday:
             settings=settings,
             missed=missed,
             rest_day=rest_day,
+            due_day_name=due_day_name,
             upcoming=upcoming,
             limit_questions=[limit for limit in limits if limit.ask_on <= today],
             # Only for someone who knew the app before.

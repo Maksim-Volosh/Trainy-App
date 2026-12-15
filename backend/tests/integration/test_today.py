@@ -90,6 +90,9 @@ async def test_the_next_day_follows_the_last_one(
         "/api/today", params={"today": friday.isoformat(), "day_id": days[0]}, headers=auth
     )
     assert other.json()["day"]["id"] == days[0]
+    # The day in turn is told while another one is chosen by hand, and not otherwise.
+    assert other.json()["due_day_name"] == "Б"
+    assert body["due_day_name"] is None
 
     monday = await client.get(
         "/api/today", params={"today": (friday + timedelta(days=3)).isoformat()}, headers=auth

@@ -32,7 +32,8 @@ class EngineConfig:
     sets: int = 3
     # The light start of a new exercise, in kg; negative is help from the machine.
     light_compound: Decimal = Decimal(20)  # a barbell (the empty bar), machine or cable
-    light_isolation: Decimal = Decimal(10)
+    light_isolation: Decimal = Decimal(10)  # a barbell
+    light_stack_isolation: Decimal = Decimal(5)  # a cable or machine: raises start from little
     light_dumbbell: Decimal = Decimal(5)
     light_assisted: Decimal = Decimal(-40)
     # Looking for the working weight: the next set is heavier by this share, but by no

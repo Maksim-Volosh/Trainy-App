@@ -94,3 +94,27 @@ async def test_the_catalogue_is_sorted_by_fit_and_a_program_is_taken(
 
     missing = await client.post("/api/programs/from-catalog/nothing", headers=auth)
     assert missing.status_code == 404
+
+
+async def test_the_taken_program_is_current_until_the_user_changes_it(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    await client.put(
+        "/api/profile", json={"experience": "beginner", "days_per_week": 3}, headers=auth
+    )
+
+    async def current() -> list[str]:
+        catalog = (await client.get("/api/templates/catalog", headers=auth)).json()
+        return [c["id"] for c in catalog if c["is_current"]]
+
+    assert await current() == []
+    created = (await client.post("/api/programs/from-catalog/full3", headers=auth)).json()
+    assert await current() == ["full3"]
+
+    first = created["days"][0]["exercises"][0]
+    first["sets"] += 1
+    first["custom"] = True
+    changed = await client.put(f"/api/programs/{created['id']}", json=created, headers=auth)
+    assert changed.status_code == 200, changed.text
+    assert await current() == []

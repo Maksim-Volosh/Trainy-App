@@ -4546,3 +4546,20 @@ details.card.movable > summary .plan-text small {
 .chips.tags {
   margin: var(--s3) 0;
 }
+
+/* The catalogue of ready programs: air between the caption, its note and the list. */
+.catalog {
+  margin-top: var(--s5);
+}
+
+.catalog > .hint {
+  margin: var(--s2) 0 var(--s4);
+}
+
+.catalog > h3 {
+  margin: var(--s5) 0 var(--s3);
+}
+
+.catalog > .card + h3 {
+  margin-top: var(--s5);
+}

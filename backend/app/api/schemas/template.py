@@ -34,6 +34,7 @@ class CatalogProgramResponse(BaseModel):
     reps_high: int
     fit: int
     reasons: list[str]
+    is_current: bool  # the active program, untouched
     days: list[TemplateDayData]
 
 
@@ -74,5 +75,6 @@ def map_catalog_item_to_response(item: CatalogItem) -> CatalogProgramResponse:
         reps_high=program.reps_high,
         fit=item.fit.score,
         reasons=list(item.fit.reasons),
+        is_current=item.is_current,
         days=map_preview_to_response(item.preview).days,
     )

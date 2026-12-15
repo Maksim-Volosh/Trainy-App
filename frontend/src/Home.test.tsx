@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { today } from './format';
 import { Home } from './Home';
+import { forgetChoices } from './screens/TodayScreen';
 import { COACH, SETTINGS, TODAY } from './testData';
 
 const SUMMARY = {
@@ -86,6 +87,7 @@ const requests: { method: string; url: string; body: unknown }[] = [];
 let createStatus = 201;
 
 beforeEach(() => {
+  forgetChoices();
   requests.length = 0;
   createStatus = 201;
   window.scrollTo = vi.fn();
@@ -374,7 +376,7 @@ test.each([
   const found = await screen.findByText(opener, { exact: false });
   if (!asked) {
     fireEvent.click(found);
-    fireEvent.click(screen.getByText('Был перерыв'));
+    fireEvent.click(screen.getByText('Болел или что-то болит'));
   }
   fireEvent.click(screen.getByText('Что-то болит'));
   fireEvent.click(screen.getByRole('button', { name: 'Плечо' }));
@@ -436,7 +438,14 @@ test('keeps the other ways to train in one panel', async () => {
       { id: 6, name: 'День 4', planned: null },
     ];
     const data = url.startsWith('/api/today')
-      ? { ...TODAY, program_name: 'Фулбади', days, day }
+      ? {
+          ...TODAY,
+          program_name: 'Фулбади',
+          days,
+          day,
+          // The server tells the day in turn only while another one is chosen by hand.
+          due_day_name: url.includes('day_id=6') ? 'День 3' : null,
+        }
       : null;
     return Promise.resolve(new Response(JSON.stringify(data)));
   });
@@ -444,12 +453,21 @@ test('keeps the other ways to train in one panel', async () => {
 
   fireEvent.click(await screen.findByText('Другая тренировка'));
   expect(screen.getByText('Пустая тренировка')).toBeTruthy();
-  expect(screen.queryByText('Был перерыв')).toBeNull();
+  expect(screen.queryByText('Болел или что-то болит')).toBeNull();
   fireEvent.click(screen.getByText('Другой день'));
   fireEvent.click(screen.getByText('День 4'));
 
   expect(screen.queryByRole('dialog')).toBeNull();
   await vi.waitFor(() => expect(urls.at(-1)).toContain('day_id=6'));
+
+  // While another day is chosen by hand, the screen says which one is in turn.
+  expect(await screen.findByText(/По порядку сейчас «День 3», а ты выбрал/)).toBeTruthy();
+
+  // A step to an exercise card and back builds the screen again: the chosen day stays.
+  cleanup();
+  urls.length = 0;
+  render(<Home user={{ first_name: 'Макс' }} />);
+  await vi.waitFor(() => expect(urls.some((url) => url.includes('day_id=6'))).toBe(true));
 });
 
 test('opens a section of the profile and saves a field left by the back button', async () => {

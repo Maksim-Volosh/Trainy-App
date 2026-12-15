@@ -72,3 +72,19 @@ test('opens a program with the reasons and takes it', async () => {
   await vi.waitFor(() => expect(onTaken).toHaveBeenCalledWith({ id: 5 }));
   expect(requests).toContain('POST /api/programs/from-catalog/full3');
 });
+
+test('the program the user has now is marked as current instead of the best fit', async () => {
+  vi.stubGlobal('fetch', () =>
+    Promise.resolve(
+      new Response(
+        JSON.stringify([
+          { ...program('full3', 'Full Body, 3 дня', ['days']), is_current: true },
+          { ...program('ppl', 'PPL, 6 дней', []), is_current: false },
+        ]),
+      ),
+    ),
+  );
+  render(<Catalog onTaken={vi.fn()} />);
+  expect(await screen.findByText('Текущая')).toBeTruthy();
+  expect(screen.queryByText('Лучший выбор')).toBeNull();
+});

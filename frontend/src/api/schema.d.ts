@@ -948,6 +948,8 @@ export interface components {
       fit: number;
       /** Reasons */
       reasons: string[];
+      /** Is Current */
+      is_current: boolean;
       /** Days */
       days: components['schemas']['TemplateDayData'][];
     };
@@ -2320,6 +2322,8 @@ export interface components {
       whats_new: boolean;
       /** Done Today */
       done_today: number | null;
+      /** Due Day Name */
+      due_day_name: string | null;
       /** Muscles */
       muscles: components['schemas']['MuscleData'][] | null;
     };
