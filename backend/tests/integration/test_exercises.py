@@ -76,7 +76,7 @@ async def test_filters(client: AsyncClient, me: dict[str, str]) -> None:
 async def test_every_library_exercise_opens(client: AsyncClient, me: dict[str, str]) -> None:
     library = await search(client, me)
 
-    assert len(library) == 105
+    assert len(library) == 107
     for item in library:
         response = await client.get(f"/api/exercises/{item['id']}", headers=me)
         assert response.status_code == 200
