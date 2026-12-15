@@ -64,6 +64,6 @@ test('a newcomer is told when the answer will appear', async () => {
   server([row(1, 'Жим', 'low_data', null, 40)]);
   render(<ProgressScreen version={0} onOpen={vi.fn()} />);
 
-  expect(await screen.findByText(/примерно через 6 недель/)).toBeTruthy();
+  expect(await screen.findByText(/после 6 тренировок с ним/)).toBeTruthy();
   expect(screen.queryByText('40×8')).toBeNull();
 });

@@ -814,7 +814,7 @@ export const ru = {
   'progress.title': 'Прогресс',
   'progress.allGrow': 'Растут все упражнения, о которых можно судить: {total}.',
   'progress.notGrowing': 'Не растёт {count} из {total}.',
-  'progress.empty': 'Пока мало данных. Прогресс появится примерно через 6 недель тренировок.',
+  'progress.empty': 'Пока мало данных. Прогресс по упражнению появится после 6 тренировок с ним.',
   'progress.growing': 'Растут',
   'progress.slow': 'Растут медленно',
   'progress.decline': 'Спад',
