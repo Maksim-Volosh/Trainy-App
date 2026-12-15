@@ -1,5 +1,6 @@
 import logging
 from datetime import datetime
+from decimal import Decimal
 
 from app.application.use_cases.get_progress import GetProgress
 from app.domain.entities.preferences import SummaryTarget
@@ -8,7 +9,7 @@ from app.domain.interfaces.messenger import IMessenger
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
-from app.domain.services.muscle_volume import HALF, weekly_volume
+from app.domain.services.muscle_volume import weekly_volume
 from app.domain.services.program_norms import ProgramNorms
 from app.domain.services.reminder import local_time
 from app.domain.services.weekly_summary import (
@@ -65,7 +66,7 @@ class SendSummaries:
             today,
             [e.name for e in shown if e.status == Status.GROWING],
             [e.name for e in shown if e.status in stuck],
-            weekly_volume(workouts, exercises, today, HALF),
+            weekly_volume(workouts, exercises, today, Decimal(0)),
             profile.experience,
             target.coach.accents,
             self._norms,

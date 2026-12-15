@@ -120,7 +120,7 @@ export function ImproveGaps({
 
   return (
     <>
-      <h2>{t('improve.add.title')}</h2>
+      <h2 className="label">{t('improve.add.title')}</h2>
       <p className="hint">{t('improve.add.sub')}</p>
       {data.gaps.map((gap) => {
         const pick = chosen[gap.muscle] as Pick | undefined;
@@ -223,7 +223,7 @@ export function ImproveGaps({
       <p className="hint">{t('improve.add.note')}</p>
       {asking === null ? (
         <button type="button" disabled={picked === 0 || busy} onClick={() => void create()}>
-          {t('improve.add.create')}
+          {t(busy ? 'improve.add.creating' : 'improve.add.create')}
         </button>
       ) : (
         <section className="card" aria-live="polite">

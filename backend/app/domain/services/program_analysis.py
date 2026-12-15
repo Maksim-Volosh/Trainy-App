@@ -1,6 +1,6 @@
 """Is a program enough for a week, and what would make it better.
 
-Counts sets per muscle in a week (a helping muscle is half a set whatever the screen shows),
+Counts sets per muscle in a week (only sets of the main muscle count),
 how often a muscle is worked, the balance of pushing, pulling, legs and the time of a day.
 The answer is a verdict and a list of findings; there is no score.
 """
@@ -13,9 +13,11 @@ from enum import StrEnum
 from app.domain.entities.exercise import ExerciseEntity, MovementType, Muscle, MuscleGroup
 from app.domain.entities.preferences import Experience
 from app.domain.entities.program import ProgramEntity, Schedule
-from app.domain.services.muscle_volume import HALF, shares
+from app.domain.services.muscle_volume import shares
 from app.domain.services.program_norms import ProgramNorms, group_of
 
+# The norms are in sets of the main muscle: a helping muscle gets nothing.
+NO_HELP = Decimal(0)
 PUSH = {MovementType.HORIZONTAL_PRESS, MovementType.VERTICAL_PRESS}
 PULL = {MovementType.HORIZONTAL_PULL, MovementType.VERTICAL_PULL}
 LOWER = {Muscle.QUADRICEPS, Muscle.HAMSTRINGS, Muscle.GLUTES, Muscle.ADDUCTORS, Muscle.CALVES}
@@ -99,7 +101,7 @@ def analyze(
                 if exercise is None:
                     continue
                 count = Decimal(row.plan.sets)
-                for muscle, share in shares(exercise, HALF).items():
+                for muscle, share in shares(exercise, NO_HELP).items():
                     in_day[muscle] += share * count
                     sets[muscle] += share * count * visits
                 if exercise.movement_type in PUSH:

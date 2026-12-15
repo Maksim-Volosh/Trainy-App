@@ -59,16 +59,16 @@ def _kinds(result: Analysis, kind: Kind) -> list[Muscle | None]:
 # Two days, each worked twice a week with every muscle at 6+ sets.
 FULL_BODY = [
     ("bench-press", 3),
-    ("db-shoulder-press", 2),
+    ("db-shoulder-press", 3),
     ("db-lateral-raise", 3),
     ("lat-pulldown", 3),
-    ("barbell-row", 2),
-    ("rear-db-raise", 2),
-    ("db-curl", 2),
-    ("rope-pushdown", 2),
+    ("barbell-row", 3),
+    ("rear-db-raise", 3),
+    ("db-curl", 3),
+    ("rope-pushdown", 3),
     ("squat", 3),
-    ("romanian-deadlift", 2),
-    ("hip-thrust", 2),
+    ("romanian-deadlift", 3),
+    ("hip-thrust", 3),
     ("standing-calf-raise", 3),
     ("cable-crunch", 3),
 ]
@@ -151,10 +151,10 @@ def test_a_day_longer_than_the_time_given_is_mentioned() -> None:
     assert times[0].value == Decimal(95)
 
 
-def test_helping_muscles_count_as_half_a_set() -> None:
+def test_only_sets_of_the_main_muscle_count() -> None:
     result = _run(_program([("bench-press", 4)]))
     assert result.sets[Muscle.CHEST] == Decimal(4)
-    assert result.sets[Muscle.TRICEPS] == Decimal(2)
+    assert result.sets[Muscle.TRICEPS] == Decimal(0)
 
 
 def test_too_much_alone_never_makes_the_verdict_severe() -> None:

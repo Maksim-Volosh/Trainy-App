@@ -46,7 +46,7 @@ def test_a_full_program_has_no_gaps_until_a_priority_is_picked() -> None:
 
 
 def test_a_priority_leaves_a_muscle_alone_that_is_not_lagging() -> None:
-    heavy = [("db-shoulder-press", 4), *_without("db-shoulder-press")]
+    heavy = [("db-shoulder-press", 5), *_without("db-shoulder-press")]
     gaps = _gaps(_program(heavy, heavy), accents=(MuscleGroup.SHOULDERS,))
     assert Muscle.FRONT_DELT not in {g.muscle for g in gaps}
 
