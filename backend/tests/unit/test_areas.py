@@ -84,3 +84,20 @@ def test_replacements_leave_out_what_loads_an_excluded_area() -> None:
     found = order_replacements(current, candidates, set(), (), (Area.KNEE,), [], 20)
     assert found
     assert not any(zone(Area.KNEE, e.movement_type, e.slug, e.equipment) for e in found)
+
+
+def test_a_sore_back_offers_exercises_with_support_first() -> None:
+    current = ENTITIES["barbell-row"]
+    candidates = [e for e in ENTITIES.values() if e is not current]
+    found = order_replacements(current, candidates, set(), (Area.BACK,), (), [], 3)
+    assert found
+    assert not any(zone(Area.BACK, e.movement_type, e.slug, e.equipment) for e in found)
+    assert all(e.equipment in ("machine", "cable") for e in found)
+
+
+def test_an_unnamed_pain_still_offers_gentle_replacements() -> None:
+    current = ENTITIES["barbell-row"]
+    candidates = [e for e in ENTITIES.values() if e is not current]
+    found = order_replacements(current, candidates, set(), (Area.OTHER,), (), [], 3)
+    assert found
+    assert all(e.equipment in ("machine", "cable") for e in found)

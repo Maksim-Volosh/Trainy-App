@@ -192,8 +192,12 @@ def order_replacements(
     def usual(e: ExerciseEntity) -> tuple[bool, bool, str]:
         return e.id not in done, e.equipment != current.equipment, e.name
 
+    # "Other" names no zone: nothing is told apart by it, so it only asks for a gentle pick.
+    gentle = bool({Area.BACK, Area.OTHER} & areas)
+    zones = areas - {Area.OTHER}
+
     def loads(e: ExerciseEntity) -> bool:
-        return any(covers(area, e) for area in areas)
+        return any(covers(area, e) for area in zones)
 
     alike = sorted(
         (
@@ -207,12 +211,14 @@ def order_replacements(
     if not sore:
         return alike[:count]
 
-    def spared(e: ExerciseEntity) -> tuple[bool, bool, bool, bool, str]:
+    def spared(e: ExerciseEntity) -> tuple[bool, bool, bool, bool, bool, str]:
         # For a press overhead the closest thing is a press on an incline.
         incline = current.movement_type == MovementType.VERTICAL_PRESS and (
             e.slug or ""
         ).startswith("incline")
-        return not incline, not e.is_compound, *usual(e)
+        # A sore back or an unnamed pain: something with support (a machine, a cable) first.
+        unsupported = gentle and e.equipment not in ("machine", "cable")
+        return not incline, unsupported, not e.is_compound, *usual(e)
 
     first = sorted((e for e in pool if not loads(e)), key=spared)[:3]
     machines = sorted(
