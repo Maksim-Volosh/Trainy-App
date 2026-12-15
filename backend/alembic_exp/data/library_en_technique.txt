@@ -1751,3 +1751,150 @@
 Тяга штанги к подбородку широким хватом|T|Choose the grip width so the elbow angle at the top of the movement is about 90 degrees.
 Тяга штанги к подбородку широким хватом|T|Do the pull strictly with the elbows up and out, keeping the hands relaxed and slightly below the forearms.
 Тяга штанги к подбородку широким хватом|T|Guide the bar close to the torso, stopping the lift at mid-chest level.
+Тяга штанги лежа на стойке|S|Set a barbell on a rack at about hip height.
+Тяга штанги лежа на стойке|S|Lie face up under the bar and grip it with an overhand, shoulder-width grip.
+Тяга штанги лежа на стойке|S|Hang so your body forms a straight line from head to heels, with only your heels touching the floor.
+Тяга штанги лежа на стойке|S|Pull your chest up to the bar, driving your elbows back.
+Тяга штанги лежа на стойке|S|Lower yourself under control.
+Тяга штанги лежа на стойке|M|Sagging hips or hyperextending the lower back breaks torso stabilization and moves the load away from the back muscles.
+Тяга штанги лежа на стойке|M|Jerking the hips up during the pull reduces mechanical tension in the lats.
+Тяга штанги лежа на стойке|M|Flaring the elbows too wide to the sides overloads the rotator cuff.
+Тяга штанги лежа на стойке|M|A partial range without the chest touching the bar takes peak contraction away from the target muscles at the top.
+Тяга штанги лежа на стойке|T|To adjust the load, just change the bar height: the higher the bar, the easier the reps.
+Тяга штанги лежа на стойке|T|Keep the abs and glutes tight through the whole set, holding a single line of the body.
+Тяга штанги лежа на стойке|T|At the top of the movement hold a one-second pause, consciously squeezing the shoulder blades together.
+Тяга штанги на заднюю дельту на наклонной скамье|S|Lie chest down on an incline bench set at 30-45 degrees.
+Тяга штанги на заднюю дельту на наклонной скамье|S|Take the barbell with an overhand, shoulder-width grip.
+Тяга штанги на заднюю дельту на наклонной скамье|S|Let the bar hang from your extended arms below you.
+Тяга штанги на заднюю дельту на наклонной скамье|S|Pull the bar toward your upper chest, flaring your elbows out to the sides.
+Тяга штанги на заднюю дельту на наклонной скамье|S|Squeeze the rear delts and upper back at the top.
+Тяга штанги на заднюю дельту на наклонной скамье|S|Lower under control.
+Тяга штанги на заднюю дельту на наклонной скамье|M|Pressing the elbows against the torso moves the main work to the lats and switches off the rear delts.
+Тяга штанги на заднюю дельту на наклонной скамье|M|Lifting the chest off the bench pad creates parasitic momentum and reduces isolation of the target muscles.
+Тяга штанги на заднюю дельту на наклонной скамье|M|Too heavy a working weight shortens the range of motion and makes you pull the bar with the biceps.
+Тяга штанги на заднюю дельту на наклонной скамье|M|Pulling the bar to the waist instead of the upper chest shifts the load angle from the delts to the mid-back.
+Тяга штанги на заднюю дельту на наклонной скамье|T|Point the elbows strictly out to the sides, perpendicular to the torso, leading the movement through them.
+Тяга штанги на заднюю дельту на наклонной скамье|T|At the top of the path pause for a second for a pronounced peak contraction of the rear delts.
+Тяга штанги на заднюю дельту на наклонной скамье|T|Set the bench angle within 30–45 degrees, leaving enough clearance for the bar to move without touching the floor.
+Тяга штанги на наклонной скамье|S|Set an incline bench at 30-45 degrees and lie on it chest down.
+Тяга штанги на наклонной скамье|S|Take the barbell with an overhand, shoulder-width grip.
+Тяга штанги на наклонной скамье|S|Let the bar hang from your extended arms below you.
+Тяга штанги на наклонной скамье|S|Pull the bar toward your lower chest, driving your elbows back.
+Тяга штанги на наклонной скамье|S|Squeeze your shoulder blades together at the top.
+Тяга штанги на наклонной скамье|S|Lower the bar under control.
+Тяга штанги на наклонной скамье|M|Lifting the chest off the bench during the pull creates parasitic acceleration from back extension and reduces isolation of the target muscles.
+Тяга штанги на наклонной скамье|M|Banging the bar against the bench frame interrupts the path of the movement and takes peak contraction away from the muscles.
+Тяга штанги на наклонной скамье|M|Flaring the elbows too wide overloads the shoulder joint capsule and shifts the load to the upper traps.
+Тяга штанги на наклонной скамье|T|Place the bar on blocks or safety stops under the bench so you do not strain your muscles at the start of the movement.
+Тяга штанги на наклонной скамье|T|Start the pull by driving the elbows back, controlling the squeeze of the shoulder blades in the top half of the range.
+Тяга штанги на наклонной скамье|T|At the point of maximal lift pause for one second for a good contraction of the upper back.
+Тяга штанги обратным хватом на наклонной скамье|S|Lie chest down on an incline bench set at 30-45 degrees.
+Тяга штанги обратным хватом на наклонной скамье|S|Take the barbell with a reverse (supinated), shoulder-width grip.
+Тяга штанги обратным хватом на наклонной скамье|S|Let the bar hang from your extended arms below you.
+Тяга штанги обратным хватом на наклонной скамье|S|Pull the bar toward your lower chest, keeping your elbows close to your body.
+Тяга штанги обратным хватом на наклонной скамье|S|Squeeze your back muscles at the top.
+Тяга штанги обратным хватом на наклонной скамье|S|Lower under control.
+Тяга штанги обратным хватом на наклонной скамье|M|Flaring the elbows out to the sides reduces the load on the lats and creates unwanted tension in the shoulder joints.
+Тяга штанги обратным хватом на наклонной скамье|M|Lifting the chest off the bench during the pull brings in momentum and takes the target tension off the back muscles.
+Тяга штанги обратным хватом на наклонной скамье|M|Using too heavy a bar shortens the range of motion and prevents a full peak contraction.
+Тяга штанги обратным хватом на наклонной скамье|M|Pulling purely with the forearms and biceps leads to the arms tiring before the back engages.
+Тяга штанги обратным хватом на наклонной скамье|T|Start the movement by driving the elbows back and up toward the waist, keeping them close to the torso.
+Тяга штанги обратным хватом на наклонной скамье|T|Pause for a second at the top of the path, squeezing the shoulder blades together as far as possible.
+Тяга штанги обратным хватом на наклонной скамье|T|Set the bench angle within 30–45 degrees, giving enough height for a full stretch of the back muscles at the bottom.
+Тяга штанги узким обратным хватом лежа на стойке|S|Set a barbell on a rack at about hip height.
+Тяга штанги узким обратным хватом лежа на стойке|S|Lie face up under the bar and grip it with a reverse grip, hands close together.
+Тяга штанги узким обратным хватом лежа на стойке|S|Hang so your body forms a straight line from head to heels, with only your heels touching the floor.
+Тяга штанги узким обратным хватом лежа на стойке|S|Pull your chest up to the bar, keeping your elbows close to your body.
+Тяга штанги узким обратным хватом лежа на стойке|S|Lower yourself under control.
+Тяга штанги узким обратным хватом лежа на стойке|M|Sagging hips or hyperextending the lower back, which switches off the core and overloads the lumbar spine.
+Тяга штанги узким обратным хватом лежа на стойке|M|Flaring the elbows to the sides, which reduces lat involvement and creates unwanted pressure on the shoulder joints.
+Тяга штанги узким обратным хватом лежа на стойке|M|A partial range without the chest touching the bar, which prevents maximal contraction of the back muscles.
+Тяга штанги узким обратным хватом лежа на стойке|M|Jerking the torso to get past the sticking point, which shifts the load to momentum and raises the risk of injury.
+Тяга штанги узким обратным хватом лежа на стойке|T|To adjust difficulty, just change the bar height or raise your feet onto a platform.
+Тяга штанги узким обратным хватом лежа на стойке|T|Keep the elbows as close to the torso as possible through the whole path of the movement.
+Тяга штанги узким обратным хватом лежа на стойке|T|Constant tension in the glutes and abs helps keep a straight line of the body from heels to head.
+Обратная тяга гантелей в наклоне|S|Stand holding the dumbbells with an overhand grip.
+Обратная тяга гантелей в наклоне|S|Hinge forward at the hips and slightly bend your knees, keeping your back straight and your torso at about 45 degrees.
+Обратная тяга гантелей в наклоне|S|Let the dumbbells hang from your extended arms.
+Обратная тяга гантелей в наклоне|S|Pull the dumbbells to your lower abdomen, driving your elbows back.
+Обратная тяга гантелей в наклоне|S|Squeeze your back muscles at the top.
+Обратная тяга гантелей в наклоне|S|Lower under control.
+Обратная тяга гантелей в наклоне|M|Rounding the lumbar spine overloads the spine and shifts the load away from the target muscles.
+Обратная тяга гантелей в наклоне|M|Swaying the torso to throw the weight up reduces mechanical tension in the lats.
+Обратная тяга гантелей в наклоне|M|Pulling the dumbbells with the biceps instead of driving the elbows back prevents a full back contraction.
+Обратная тяга гантелей в наклоне|T|Hold the torso at a steady lean by locking the pelvis and tightening the core muscles.
+Обратная тяга гантелей в наклоне|T|Pull the dumbbells toward the lower abdomen, focusing on moving the elbows back and up.
+Обратная тяга гантелей в наклоне|T|At the top of the range it is useful to pause for a second for maximal shoulder blade squeeze.
+Обратные разведения с гантелями|S|Sit on the edge of a bench with your feet planted firmly on the floor.
+Обратные разведения с гантелями|S|Lean forward from the hips, keeping your back straight.
+Обратные разведения с гантелями|S|Hold a dumbbell in each hand, arms hanging freely, palms facing each other.
+Обратные разведения с гантелями|S|Inhale and brace your abs. As you exhale, raise the dumbbells out to the sides and up in a wide arc, squeezing your shoulder blades.
+Обратные разведения с гантелями|S|Focus on the work of the upper back and rear delt muscles.
+Обратные разведения с гантелями|S|The movements should be controlled; avoid swinging the dumbbells.
+Обратные разведения с гантелями|S|Slowly lower the dumbbells back to the starting position, feeling the tension in the upper back.
+Обратные разведения с гантелями|M|Using too much weight leads to swaying the torso and overloading the lower back through momentum.
+Обратные разведения с гантелями|M|Bending the elbows too much turns the fly into a regular row, shifting the emphasis from the rear delt to the lats.
+Обратные разведения с гантелями|M|Shrugging the shoulders to the ears during the lift overloads the upper traps and causes excess tension in the neck.
+Обратные разведения с гантелями|M|Dropping the dumbbells sharply removes the eccentric phase of the movement and lowers the overall effectiveness of the exercise.
+Обратные разведения с гантелями|T|At the top of the path, lead with the elbows up and out, keeping a light fixed bend in them.
+Обратные разведения с гантелями|T|Planting the feet firmly in the floor and holding the torso steady helps isolate the rear delts without bringing in momentum.
+Обратные разведения с гантелями|T|Lower the weights under control, keeping constant tension in the target muscles.
+Подъемы гантелей в стороны в наклоне|S|Stand with your feet shoulder-width apart, holding a dumbbell in each hand.
+Подъемы гантелей в стороны в наклоне|S|Bend your knees slightly and lean forward from the hips, keeping your back straight.
+Подъемы гантелей в стороны в наклоне|S|Let your arms hang freely, palms facing each other.
+Подъемы гантелей в стороны в наклоне|S|Inhale and brace your abs. As you exhale, raise the dumbbells out to the sides and slightly back, keeping your elbows slightly bent.
+Подъемы гантелей в стороны в наклоне|S|Focus on the work of the upper back and rear shoulders.
+Подъемы гантелей в стороны в наклоне|S|Squeeze your shoulder blades together at the top of the movement.
+Подъемы гантелей в стороны в наклоне|S|Control the movement, slowly lowering the dumbbells back to the starting position.
+Подъемы гантелей в стороны в наклоне|M|Rounding the lumbar spine in the bent-over position, which raises the injury-prone load on the spine.
+Подъемы гантелей в стороны в наклоне|M|Swaying the torso and jerking with momentum, which takes tension off the target muscles.
+Подъемы гантелей в стороны в наклоне|M|Bending the elbows too much and turning the raise into a row to the waist, which moves the work to the lats.
+Подъемы гантелей в стороны в наклоне|T|Keep the elbows slightly bent at a constant angle through the whole path.
+Подъемы гантелей в стороны в наклоне|T|Look at the floor a little ahead of you, keeping the neck in line with the back.
+Подъемы гантелей в стороны в наклоне|T|At the top of the movement it is useful to make a short one-second pause to emphasize the peak contraction of the delts.
+Разведение гантелей лежа на заднюю дельту|S|Lie face down on a flat or incline bench with dumbbells in your hands.
+Разведение гантелей лежа на заднюю дельту|S|Let the dumbbells hang from your extended arms below you, palms facing each other.
+Разведение гантелей лежа на заднюю дельту|S|Raise the dumbbells out to the sides in an arc, slightly bending your elbows.
+Разведение гантелей лежа на заднюю дельту|S|Squeeze the rear delts at the top.
+Разведение гантелей лежа на заднюю дельту|S|Lower under control.
+Разведение гантелей лежа на заднюю дельту|M|Squeezing the shoulder blades together in the first phase moves the load from the rear delt to the rhomboids and traps.
+Разведение гантелей лежа на заднюю дельту|M|Using too much weight provokes jerking of the torso and a loss of control over the lowering of the dumbbells.
+Разведение гантелей лежа на заднюю дельту|M|Excess bending of the arms at the elbows turns the fly into a row to the waist, reducing the isolating stimulus.
+Разведение гантелей лежа на заднюю дельту|T|Keep the elbows fixed with a light bend and point them out and up, leading the movement through them.
+Разведение гантелей лежа на заднюю дельту|T|At the top of the range a half-second pause is useful for an emphasized contraction of the rear delt.
+Разведение гантелей лежа на заднюю дельту|T|Setting the bench at a small angle of 15–30 degrees makes breathing easier and gives a comfortable path of movement.
+Становая тяга с гантелями|S|Stand with your feet shoulder-width apart, holding the dumbbells in front of your thighs with your palms facing your body.
+Становая тяга с гантелями|S|Keep your chest up, shoulders pulled back and core tight.
+Становая тяга с гантелями|S|Hinge forward at the hips with your knees slightly bent to lower the dumbbells, keeping them close to your legs.
+Становая тяга с гантелями|S|Lower until you feel a stretch in the back of your thighs or the dumbbells are just above the floor.
+Становая тяга с гантелями|S|Push through your heels, straighten your hips and return to the starting position, keeping your back straight through the whole movement.
+Становая тяга с гантелями|S|Repeat for the desired number of reps.
+Становая тяга с гантелями|M|Rounding the lower back while bending moves a dangerous load to the intervertebral discs.
+Становая тяга с гантелями|M|Letting the dumbbells drift far from the shins increases the lever and overloads the lumbar spine.
+Становая тяга с гантелями|M|Bending the knees too much turns the lift into a squat and takes the load off the hamstrings.
+Становая тяга с гантелями|M|Pulling the shoulders back with hyperextension of the lower back at the top creates injury-prone compressive pressure on the spine.
+Становая тяга с гантелями|T|Start the movement by pushing the hips back, keeping the weights in constant contact with your legs.
+Становая тяга с гантелями|T|Look at the floor about a meter in front of you so the neck stays in line with the spine.
+Становая тяга с гантелями|T|To engage the lats and stabilize the shoulders, slightly rotate the elbows back.
+Тяга гантелей лежа на заднюю дельту|S|Lie face down on a flat or incline bench with dumbbells in your hands.
+Тяга гантелей лежа на заднюю дельту|S|Let the dumbbells hang from your extended arms below you.
+Тяга гантелей лежа на заднюю дельту|S|Pull the dumbbells toward your hips, driving your elbows back and out at about 45 degrees.
+Тяга гантелей лежа на заднюю дельту|S|Squeeze the rear delts and upper back at the top.
+Тяга гантелей лежа на заднюю дельту|S|Lower under control.
+Тяга гантелей лежа на заднюю дельту|M|Bringing the elbows too close to the torso moves the main load to the lats instead of the rear delts.
+Тяга гантелей лежа на заднюю дельту|M|Lifting the chest off the bench to create momentum reduces the isolating load and overloads the lower back.
+Тяга гантелей лежа на заднюю дельту|M|Bending the arms mainly with the biceps instead of driving the elbows back and out reduces how well the shoulders are worked.
+Тяга гантелей лежа на заднюю дельту|T|For maximal rear delt engagement, point the elbows back and out at about 45–60 degrees to the torso.
+Тяга гантелей лежа на заднюю дельту|T|At the top it is useful to make a short pause, emphasizing the peak contraction of the target muscles.
+Тяга гантелей лежа на заднюю дельту|T|Setting the bench at 30–45 degrees helps find the optimal pull path and reduces tension in the neck.
+Тяга гантелей нейтральным хватом лежа на стойке|S|Set a bench at a slight incline, or lie face up on a flat bench set above a rack.
+Тяга гантелей нейтральным хватом лежа на стойке|S|Hold the dumbbells with a neutral grip (palms facing each other), hanging below you.
+Тяга гантелей нейтральным хватом лежа на стойке|S|Pull the dumbbells toward your torso, driving your elbows back.
+Тяга гантелей нейтральным хватом лежа на стойке|S|Squeeze your back muscles at the top.
+Тяга гантелей нейтральным хватом лежа на стойке|S|Lower under control.
+Тяга гантелей нейтральным хватом лежа на стойке|M|Lifting the chest off the support surface at the top brings in the lower back and reduces isolation of the target back muscles.
+Тяга гантелей нейтральным хватом лежа на стойке|M|Pulling the weights by bending the arms instead of driving the elbows overloads the biceps and prevents a good lat contraction.
+Тяга гантелей нейтральным хватом лежа на стойке|M|Dropping the dumbbells sharply without controlling the negative phase overloads the shoulder joints and takes a large share of the stimulus from the muscles.
+Тяга гантелей нейтральным хватом лежа на стойке|T|At the point of maximal contraction hold a one-second pause, consciously squeezing the shoulder blades.
+Тяга гантелей нейтральным хватом лежа на стойке|T|Guide the elbows along the torso toward the waist, avoiding flaring them too wide.
+Тяга гантелей нейтральным хватом лежа на стойке|T|At the bottom fully let the shoulder blades spread, giving the back muscles a controlled stretch.
