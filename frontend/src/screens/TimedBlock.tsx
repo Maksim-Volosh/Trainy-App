@@ -50,7 +50,9 @@ function Stopwatch({ onStop }: { onStop: (seconds: number) => void }) {
 export function TimedBlock({ item, active, actions, onNext }: Props) {
   const cardio = item.record_type === 'cardio';
   const last = item.recent[0]?.sets.at(-1);
-  const goal = item.plan?.reps_low;
+  // A program made before time goals had reps here: under a minute is no goal for cardio.
+  const planned = item.plan?.reps_low;
+  const goal = cardio && planned !== undefined && planned < 60 ? undefined : planned;
   const start = last?.reps ?? goal ?? (cardio ? 20 * 60 : 30);
   const [amount, setAmount] = useState(cardio ? formatNumber(Math.round(start / 60)) : `${start}`);
   const [distance, setDistance] = useState(

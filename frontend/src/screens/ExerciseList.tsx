@@ -1,12 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import {
-  searchExercises,
-  type RecordType,
-  type Equipment,
-  type ExerciseSummary,
-  type Muscle,
-} from '../api/client';
+import { searchExercises, type Equipment, type ExerciseSummary, type Muscle } from '../api/client';
 import { LoadError, Sheet, Skeleton } from '../components';
 import { options, t } from '../i18n';
 import { Thumb } from '../animations/ExerciseVideo';
@@ -22,21 +16,54 @@ interface Props {
   onCreate?: () => void;
 }
 
+type Group = 'chest' | 'back' | 'shoulders' | 'arms' | 'legs' | 'glutes' | 'abs';
+type Quick = '' | 'cardio' | 'bodyweight' | Group;
+
+const QUICK: Quick[] = [
+  '',
+  'cardio',
+  'bodyweight',
+  'chest',
+  'back',
+  'shoulders',
+  'arms',
+  'legs',
+  'glutes',
+  'abs',
+];
+
+// The same groups as in the choice of accents.
+const GROUP_MUSCLES: Record<Group, Muscle[]> = {
+  chest: ['chest'],
+  back: ['lats', 'upper_back'],
+  shoulders: ['front_delt', 'side_delt', 'rear_delt'],
+  arms: ['biceps', 'triceps'],
+  legs: ['quadriceps', 'hamstrings', 'adductors', 'calves'],
+  glutes: ['glutes'],
+  abs: ['abs'],
+};
+
+function matchesQuick(exercise: ExerciseSummary, quick: Quick): boolean {
+  if (quick === '') return true;
+  if (quick === 'cardio') return exercise.record_type === 'cardio';
+  if (quick === 'bodyweight')
+    return exercise.equipment === 'bodyweight' && exercise.record_type !== 'cardio';
+  return exercise.primary_muscles.some((muscle) => GROUP_MUSCLES[quick].includes(muscle));
+}
+
 export function ExerciseList({ version, onOpen, onCreate }: Props) {
   const [text, setText] = useState('');
   const [query, setQuery] = useState('');
-  const [muscle, setMuscle] = useState<Muscle | ''>('');
+  const [quick, setQuick] = useState<Quick>('');
   const [equipment, setEquipment] = useState<Equipment | ''>('');
   const [kind, setKind] = useState<'' | 'compound' | 'isolation'>('');
-  const [record, setRecord] = useState<'' | RecordType>('');
   const [mine, setMine] = useState<'' | 'done' | 'new' | 'custom'>('');
   const [filters, setFilters] = useState(false);
-  const active = [equipment, kind, record, mine].filter(Boolean).length;
+  const active = [equipment, kind, mine].filter(Boolean).length;
   const reset = () => {
-    setMuscle('');
+    setQuick('');
     setEquipment('');
     setKind('');
-    setRecord('');
     setMine('');
   };
 
@@ -47,14 +74,14 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
 
   const load = useCallback(() => {
     void version;
-    return searchExercises(query, muscle, equipment);
-  }, [query, muscle, equipment, version]);
+    return searchExercises(query, '', equipment);
+  }, [query, equipment, version]);
   const { data, error, reload } = useLoad(load);
 
   const shown = (data ?? []).filter(
     (exercise) =>
+      matchesQuick(exercise, quick) &&
       (kind === '' || exercise.is_compound === (kind === 'compound')) &&
-      (record === '' || exercise.record_type === record) &&
       (mine === '' ||
         (mine === 'done' && exercise.is_done) ||
         (mine === 'new' && !exercise.is_done) ||
@@ -82,16 +109,16 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
         autoComplete="off"
         spellCheck={false}
       />
-      <div className="chips scroll" role="group" aria-label={t('list.muscle')}>
-        {['' as const, ...options<Muscle>('muscle')].map((value) => (
+      <div className="chips scroll" role="group" aria-label={t('list.quick')}>
+        {QUICK.map((value) => (
           <button
             key={value || 'all'}
             type="button"
             className="chip"
-            aria-pressed={muscle === value}
-            onClick={() => setMuscle(value)}
+            aria-pressed={quick === value}
+            onClick={() => setQuick(value)}
           >
-            {value ? t(`muscle.${value}`) : t('list.allMuscles')}
+            {value ? t(`list.quick.${value}`) : t('list.allMuscles')}
           </button>
         ))}
       </div>
@@ -100,7 +127,7 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
           {t('list.filters')}
           {active > 0 && <span className="count">{active}</span>}
         </button>
-        {(active > 0 || muscle) && (
+        {(active > 0 || quick) && (
           <button type="button" className="link" onClick={reset}>
             {t('list.reset')}
           </button>
@@ -133,20 +160,6 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
                 onClick={() => setKind(value)}
               >
                 {t(`list.kind.${value || 'any'}`)}
-              </button>
-            ))}
-          </div>
-          <h2>{t('list.record')}</h2>
-          <div className="chips">
-            {(['', 'weighted', 'time', 'cardio'] as const).map((value) => (
-              <button
-                key={value || 'any'}
-                type="button"
-                className="chip"
-                aria-pressed={record === value}
-                onClick={() => setRecord(value)}
-              >
-                {t(`list.record.${value || 'any'}`)}
               </button>
             ))}
           </div>

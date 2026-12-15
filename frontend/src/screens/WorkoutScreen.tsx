@@ -428,7 +428,11 @@ export function WorkoutScreen(props: Props) {
     );
 
   // Nothing is left of the plan: finishing becomes the main thing to do.
-  const allPlanned = exercises.length > 0 && exercises.every((item) => !item.planned.length);
+  const allPlanned =
+    exercises.length > 0 &&
+    exercises.every((item) =>
+      item.record_type === 'weighted' ? !item.planned.length : item.sets.length > 0,
+    );
 
   const gym = coach ? { bar: coach.bar_weight, smallest: coach.smallest_plate } : null;
 

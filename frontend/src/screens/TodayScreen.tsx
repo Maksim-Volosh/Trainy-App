@@ -138,7 +138,9 @@ function DayList({
                   }
                 >
                   {row.record_type !== 'weighted'
-                    ? t('today.goalTime', { time: formatDuration(suggestion.reps_low) })
+                    ? row.record_type === 'cardio' && suggestion.reps_low < 60
+                      ? t('today.noGoal')
+                      : t('today.goalTime', { time: formatDuration(suggestion.reps_low) })
                     : suggestion.weight === null
                       ? t('today.firstTime')
                       : t('today.target', {

@@ -1484,6 +1484,15 @@ button.log:disabled {
   gap: var(--s2);
 }
 
+.tools:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+/* Under the name, the note starts where the name does. */
+.exercise header small {
+  padding-left: var(--inset);
+}
+
 .tools button {
   padding: 0 var(--s1);
   font-weight: 500;
