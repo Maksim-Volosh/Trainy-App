@@ -336,6 +336,12 @@ export function TodayScreen({
         ) : (
           data.whats_new && <WhatsNew onDone={reload} />
         ))}
+      {!active && !done && data.tired_streak && (
+        <div className="card">
+          <h2>{t('tired.title')}</h2>
+          <p>{t('tired.text')}</p>
+        </div>
+      )}
       {active ? (
         <>
           <div className="head">

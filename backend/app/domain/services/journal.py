@@ -8,6 +8,7 @@ from app.domain.entities.exercise import ExerciseEntity, Muscle, WeightType
 from app.domain.entities.program import DayExerciseEntity
 from app.domain.entities.workout import (
     FeltEasier,
+    Hardship,
     HistoryEntry,
     LoggedSetEntity,
     SetEntity,
@@ -123,6 +124,17 @@ def unwell_days(workouts: list[WorkoutEntity]) -> list[date]:
     """Workouts the user came to after sickness or an injury."""
     unwell = (BreakReason.SICK, BreakReason.INJURY)
     return sorted(w.performed_on for w in workouts if w.break_reason in unwell)
+
+
+def tired_streak(workouts: list[WorkoutEntity], today: date, config: EngineConfig) -> bool:
+    """The latest workouts all had an exercise cut short for lack of energy, and it is recent."""
+    done = [w for w in workouts if not w.is_active]
+    latest = done[-config.tired_streak :]
+    if len(latest) < config.tired_streak:
+        return False
+    if (today - latest[-1].performed_on).days > config.tired_streak_days:
+        return False
+    return all(any(e.hardship == Hardship.NO_ENERGY for e in w.exercises) for w in latest)
 
 
 def personal_break(

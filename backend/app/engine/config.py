@@ -45,6 +45,9 @@ class EngineConfig:
     # "Make it easier" after pain: the share taken off the working weight.
     pain_lighter: Decimal = Decimal("0.2")
     tired_lighter: Decimal = Decimal("0.1")  # "no energy" today: a tenth less
+    # This many latest workouts in a row with "no energy" named, none older than the days: rest.
+    tired_streak: int = 3
+    tired_streak_days: int = 14
     compound_reps: tuple[int, int] = (8, 12)
     isolation_reps: tuple[int, int] = (8, 12)
     heavy_reps: tuple[int, int] = (6, 10)  # the heavy set of a pyramid

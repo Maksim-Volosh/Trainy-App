@@ -12,6 +12,7 @@ export const TODAY: Today = {
   muscles: null,
   limit_questions: [],
   whats_new: false,
+  tired_streak: false,
   done_today: null,
   due_day_name: null,
 };

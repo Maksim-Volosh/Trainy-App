@@ -36,6 +36,7 @@ from app.domain.services.journal import (
     performances,
     personal_break,
     progress_of,
+    tired_streak,
     unwell_days,
 )
 from app.domain.services.muscle_volume import HALF, MuscleVolume, planned_volume, weekly_volume
@@ -111,6 +112,8 @@ class Today:
     done_today: int | None = None
     # The day the program has in turn, when the user chose another one by hand.
     due_day_name: str | None = None
+    # The latest workouts all went with no energy: a soft hint to rest.
+    tired_streak: bool = False
 
 
 class GetToday:
@@ -232,6 +235,7 @@ class GetToday:
             limit_questions=[limit for limit in limits if limit.ask_on <= today],
             # Only for someone who knew the app before.
             whats_new=bool(done) and not coach.seen_whats_new,
+            tired_streak=tired_streak(done, today, self._config),
             done_today=next(
                 (
                     w.id

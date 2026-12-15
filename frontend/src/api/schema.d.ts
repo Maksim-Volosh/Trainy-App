@@ -2565,6 +2565,8 @@ export interface components {
       limit_questions: components['schemas']['LimitData'][];
       /** Whats New */
       whats_new: boolean;
+      /** Tired Streak */
+      tired_streak: boolean;
       /** Done Today */
       done_today: number | null;
       /** Due Day Name */
