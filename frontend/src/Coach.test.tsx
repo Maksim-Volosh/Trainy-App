@@ -81,3 +81,15 @@ test('a floating button is explained where it stands, without moving the page', 
   expect(screen.getByRole('dialog').style.position).toBe('fixed');
   expect(window.scrollTo).not.toHaveBeenCalled();
 });
+
+test('the exercise hint comes when its button is on the screen, not when the page ends', () => {
+  render(
+    <>
+      <button data-coach="add-exercise" data-top="500" />
+      <button data-coach="add-day" data-top="9000" />
+      <Coach seen={['program-name']} onSeen={vi.fn()} />
+    </>,
+  );
+  look();
+  expect(screen.getByRole('dialog').textContent).toContain('Упражнения');
+});

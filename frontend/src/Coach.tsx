@@ -8,8 +8,8 @@ export const HINTS = [
   'create-program',
   'new-program',
   'program-name',
-  'add-day',
   'add-exercise',
+  'add-day',
   'save-program',
   'today-row',
   'short-time',
@@ -78,9 +78,9 @@ function find(seen: readonly string[]): Found | null {
       const { top, left, width, height } = element.getBoundingClientRect();
       const position = getComputedStyle(element).position;
       const pinned = position === 'fixed' || position === 'sticky';
-      // A target more than a screen away is not scrolled to by itself (a long program would
-      // run the page down for seconds): the hint waits, in its turn, until the user gets near.
-      if (!pinned && (top > window.innerHeight * 1.2 || top + height < -window.innerHeight)) {
+      // A target off the screen is not scrolled to by itself (a long program would run the page
+      // down for seconds): the hint waits, in its turn, until the target is on the screen.
+      if (!pinned && (top >= window.innerHeight || top + height < topInset())) {
         far = true;
         continue;
       }
