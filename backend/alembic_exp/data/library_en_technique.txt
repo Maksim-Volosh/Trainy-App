@@ -1898,3 +1898,146 @@
 Тяга гантелей нейтральным хватом лежа на стойке|T|At the point of maximal contraction hold a one-second pause, consciously squeezing the shoulder blades.
 Тяга гантелей нейтральным хватом лежа на стойке|T|Guide the elbows along the torso toward the waist, avoiding flaring them too wide.
 Тяга гантелей нейтральным хватом лежа на стойке|T|At the bottom fully let the shoulder blades spread, giving the back muscles a controlled stretch.
+Тяга гантели|S|Place your right knee and right hand on a flat bench for support, keeping your back parallel to the floor.
+Тяга гантели|S|Plant your left foot firmly on the floor and hold a dumbbell in your left hand with your arm extended.
+Тяга гантели|S|Keep your back straight and your abs tight.
+Тяга гантели|S|Inhale and brace your abs. As you exhale, pull the dumbbell up to your waist, keeping your elbow close to your body.
+Тяга гантели|S|Squeeze your shoulder blade toward your spine at the top of the movement.
+Тяга гантели|S|Keep your head in line with your spine, avoiding tension in the neck.
+Тяга гантели|S|Slowly lower the dumbbell back to the starting position, controlling the movement.
+Тяга гантели|M|Rotating the torso at the top smears the load away from the lat and overloads the lumbar spine.
+Тяга гантели|M|Pulling the weight straight up with the biceps instead of driving the elbow back toward the hip reduces back muscle engagement.
+Тяга гантели|M|Rounding the back or throwing the head back creates dangerous compressive pressure on the spine.
+Тяга гантели|M|Dropping the weight down without controlling the lowering phase takes the eccentric load off the muscles.
+Тяга гантели|T|For a better lat contraction, guide the elbow in an arc toward the waist, not toward the chest.
+Тяга гантели|T|At the bottom it is useful to let the shoulder drop slightly to fully stretch the target fibers before starting the pull.
+Тяга гантели|T|Keep the supporting arm slightly bent at the elbow so you do not overload the joint and keep the shoulder girdle stable.
+Тяга гантели в наклоне|S|Stand with your feet shoulder-width apart, a dumbbell in each hand.
+Тяга гантели в наклоне|S|Bend your knees slightly and lean forward from the hips, keeping your back straight and almost parallel to the floor.
+Тяга гантели в наклоне|S|Let your arms hang freely, palms facing each other.
+Тяга гантели в наклоне|S|Inhale and brace your abs. As you exhale, pull the dumbbells up to your waist, keeping your elbows close to your body.
+Тяга гантели в наклоне|S|Squeeze your shoulder blades together at the top of the movement.
+Тяга гантели в наклоне|S|Keep your neck neutral, in line with your spine.
+Тяга гантели в наклоне|S|Slowly lower the dumbbells back to the starting position.
+Тяга гантели в наклоне|M|Rounding the lower back during the hinge creates dangerous pressure on the intervertebral discs.
+Тяга гантели в наклоне|M|Jerking the torso to get a heavy weight up takes the load off the back muscles and overloads the lower back.
+Тяга гантели в наклоне|M|Flaring the elbows too wide to the sides shifts the focus away from the lats and creates unwanted tension in the shoulder joints.
+Тяга гантели в наклоне|M|Pulling the weights by bending the arms without first squeezing the shoulder blades reduces the overall effectiveness of the exercise.
+Тяга гантели в наклоне|T|Start the movement by squeezing the shoulder blades together, driving the elbows back and up along the torso.
+Тяга гантели в наклоне|T|For torso stability, keep the knees slightly bent and the core under constant tension.
+Тяга гантели в наклоне|T|At the top of the range a one-second pause with an emphasis on peak contraction of the target muscles is useful.
+Тяга гантели в наклоне с поворотом кисти|S|Take the dumbbells in both hands with your palms facing your body.
+Тяга гантели в наклоне с поворотом кисти|S|Stand with your feet shoulder-width apart, bend your knees slightly and lean your torso forward until it is almost parallel to the floor.
+Тяга гантели в наклоне с поворотом кисти|S|Start by pulling the dumbbells toward your body while rotating your palms outward so that at the top they face forward.
+Тяга гантели в наклоне с поворотом кисти|S|At the top, squeeze your shoulder blades together.
+Тяга гантели в наклоне с поворотом кисти|S|Slowly lower the dumbbells back to the starting position, rotating your palms back toward your body.
+Тяга гантели в наклоне с поворотом кисти|S|Repeat the required number of times.
+Тяга гантели в наклоне с поворотом кисти|M|Rounding the lumbar spine overloads the intervertebral discs and raises the risk of a back injury.
+Тяга гантели в наклоне с поворотом кисти|M|Using torso momentum to throw the dumbbells up reduces mechanical tension in the target back muscles.
+Тяга гантели в наклоне с поворотом кисти|M|Flaring the elbows too wide while supinating switches off the lats and overloads the front delt.
+Тяга гантели в наклоне с поворотом кисти|M|Turning the hands too early breaks the path of the elbows and moves the emphasis of the load to the biceps.
+Тяга гантели в наклоне с поворотом кисти|T|Start the movement by driving the elbows back along the ribs, smoothly turning the palms forward as the weight rises.
+Тяга гантели в наклоне с поворотом кисти|T|Through the whole set keep the spine neutral and the core tight, with the knees slightly bent.
+Тяга гантели в наклоне с поворотом кисти|T|At the point of maximal contraction hold a one-second pause, concentrating on squeezing the shoulder blades.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|S|Lie chest down on an incline bench set at 30-45 degrees with dumbbells in your hands.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|S|Hold the dumbbells with a neutral (hammer) grip, palms facing each other.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|S|Pull the dumbbells toward your hips, driving your elbows back.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|S|Squeeze your back muscles at the top.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|S|Lower the dumbbells under control.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|M|Lifting the chest off the bench back creates momentum and overloads the lumbar spine.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|M|Pulling by bending the elbows instead of moving the shoulder blades puts the main effort on the biceps and reduces the stimulus for the back muscles.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|M|Flaring the elbows too wide shifts the emphasis from the lats and creates unwanted pressure on the shoulder joints.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|M|Dropping the dumbbells down without muscle control removes the eccentric phase and raises the risk of ligament strain.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|T|Start the movement by squeezing the shoulder blades together, driving the elbows back toward the hips.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|T|At the top it is useful to make a one-second pause for maximal peak contraction of the target muscles.
+Тяга двух гантелей нейтральным хватом на наклонной скамье|T|Keep the head and neck in line with the spine, avoiding throwing them back.
+Шраги с гантелями на наклонной скамье|S|Lie chest down on an incline bench set at 30-45 degrees with dumbbells in your hands.
+Шраги с гантелями на наклонной скамье|S|Let the dumbbells hang from your extended arms below you.
+Шраги с гантелями на наклонной скамье|S|Raise your shoulders, shrugging them toward your ears, keeping your arms straight.
+Шраги с гантелями на наклонной скамье|S|Hold briefly at the top.
+Шраги с гантелями на наклонной скамье|S|Lower your shoulders under control.
+Шраги с гантелями на наклонной скамье|M|Bending the arms at the elbows during the lift, which moves part of the load to the biceps and reduces trap isolation.
+Шраги с гантелями на наклонной скамье|M|Lifting the chest off the bench and jerking the torso, which overloads the shoulder joints and smears the working range.
+Шраги с гантелями на наклонной скамье|M|Throwing the head back, which creates excess tension in the cervical spine.
+Шраги с гантелями на наклонной скамье|M|Fast uncontrolled lowering of the dumbbells, which removes the muscle stretch phase under load.
+Шраги с гантелями на наклонной скамье|T|At the top of the movement, do not only raise the shoulders to the ears but also squeeze the shoulder blades together with emphasis.
+Шраги с гантелями на наклонной скамье|T|Keep the neck neutral, looking at the floor in front of the bench.
+Шраги с гантелями на наклонной скамье|T|At the point of maximal contraction pause for a second before smoothly lowering the weight.
+Шраги с гантелями на наклонной скамье вниз|S|Lie face down on a decline bench with dumbbells in your hands, arms hanging straight down.
+Шраги с гантелями на наклонной скамье вниз|S|Keep your arms extended and raise your shoulders, shrugging them toward your ears.
+Шраги с гантелями на наклонной скамье вниз|S|Hold briefly at the top, squeezing your traps.
+Шраги с гантелями на наклонной скамье вниз|S|Lower your shoulders under control.
+Шраги с гантелями на наклонной скамье вниз|M|Bending the arms at the elbows turns the shrug into a row and moves the load from the traps to the biceps.
+Шраги с гантелями на наклонной скамье вниз|M|Jerking the torso and using momentum reduce muscle tension and add unnecessary load to the shoulder joints.
+Шраги с гантелями на наклонной скамье вниз|M|Throwing the head back too far leads to overstrain of the neck muscles.
+Шраги с гантелями на наклонной скамье вниз|M|Limiting the range at the bottom does not let the traps stretch fully.
+Шраги с гантелями на наклонной скамье вниз|T|Keep your arms straight through the whole set and make the movement purely by raising and squeezing the shoulder blades.
+Шраги с гантелями на наклонной скамье вниз|T|Hold the top point of the movement for one second for maximal peak muscle contraction.
+Шраги с гантелями на наклонной скамье вниз|T|Press the chest firmly into the bench back to fully remove any help from the torso muscles.
+Гиперэкстензия на одной ноге под 45°|S|Position yourself on a 45-degree hyperextension bench, locking one foot under the pad.
+Гиперэкстензия на одной ноге под 45°|S|Keep the other leg raised and bent at the knee.
+Гиперэкстензия на одной ноге под 45°|S|Cross your arms on your chest or put them behind your head.
+Гиперэкстензия на одной ноге под 45°|S|Slowly lower your torso until you feel a stretch in the back of your thigh and glutes.
+Гиперэкстензия на одной ноге под 45°|S|Tense your glutes and hamstring to raise your torso back to the starting position.
+Гиперэкстензия на одной ноге под 45°|M|Excessive hyperextension of the lower back at the top overloads the intervertebral discs and takes tension off the target muscles.
+Гиперэкстензия на одной ноге под 45°|M|Twisting the pelvis toward the free leg breaks the technique and reduces isolation of the working glute.
+Гиперэкстензия на одной ноге под 45°|M|Jerking the torso up with momentum rules out quality strength work for the back of the thigh.
+Гиперэкстензия на одной ноге под 45°|T|Adjust the machine's support just below the hip bones so the pad does not get in the way of free bending at the hip joint.
+Гиперэкстензия на одной ноге под 45°|T|Keep the pelvis strictly parallel to the pads through the whole range of motion.
+Гиперэкстензия на одной ноге под 45°|T|Make a one-second pause at the top, concentrating on maximal contraction of the working glute.
+Гиперэкстензия под 90°|S|Position yourself on a 90-degree hyperextension bench with your thighs at the edge.
+Гиперэкстензия под 90°|S|Lock your feet under the pads and cross your arms on your chest.
+Гиперэкстензия под 90°|S|Slowly lower your torso until it is perpendicular to your legs.
+Гиперэкстензия под 90°|S|Tense your glutes and hamstrings to raise your torso back to the starting position.
+Гиперэкстензия под 90°|S|Keep your back straight through the whole movement.
+Гиперэкстензия под 90°|M|Excessive hyperextension of the lower back at the top creates dangerous compression of the intervertebral discs.
+Гиперэкстензия под 90°|M|Jerking the torso with momentum takes the load off the target muscles and overloads the spinal ligaments.
+Гиперэкстензия под 90°|M|Setting the support pad too high blocks the hip joint and makes you bend the lumbar spine instead of the hips.
+Гиперэкстензия под 90°|M|Throwing the head back during the lift strains the neck muscles and breaks the neutral spine position.
+Гиперэкстензия под 90°|T|Adjust the machine's pad strictly to the level of the hip crease so the pelvis can tilt forward freely.
+Гиперэкстензия под 90°|T|At the top it is enough to bring the torso into one straight line with the legs, consciously squeezing the glutes.
+Гиперэкстензия под 90°|T|Lowering the torso should take two to three seconds under full muscle control, without dropping down.
+Подтягивания нейтральным хватом на брусьях|S|Grip parallel bars with a neutral grip (palms facing each other).
+Подтягивания нейтральным хватом на брусьях|S|Hang with your arms fully extended.
+Подтягивания нейтральным хватом на брусьях|S|Pull yourself up, driving your elbows down, until your chin is above the bars.
+Подтягивания нейтральным хватом на брусьях|S|Lower back to the starting position under control.
+Подтягивания нейтральным хватом на брусьях|M|Swaying the torso and kicking the legs reduce the target load on the lats and raise the risk of strains.
+Подтягивания нейтральным хватом на брусьях|M|Shrugging the shoulders to the ears during the pull overloads the upper traps instead of the back.
+Подтягивания нейтральным хватом на брусьях|M|A partial range of motion reduces the stretch and peak contraction of the back and forearm flexors.
+Подтягивания нейтральным хватом на брусьях|M|Dropping down sharply without controlling the eccentric phase creates a dangerous impact load on the shoulder and elbow joints.
+Подтягивания нейтральным хватом на брусьях|T|Start the upward movement by actively squeezing and lowering the shoulder blades rather than jerking with the arms.
+Подтягивания нейтральным хватом на брусьях|T|Through the whole path point the elbows down and along the torso, without flaring them wide to the sides.
+Подтягивания нейтральным хватом на брусьях|T|Bending the knees and tightening the core help stabilize the pelvis and stop swinging.
+Подтягивания параллельным хватом на брусьях|S|Grip parallel bars with a neutral grip (palms facing each other).
+Подтягивания параллельным хватом на брусьях|S|Hang with your arms fully straight.
+Подтягивания параллельным хватом на брусьях|S|Pull yourself up until your chin is above the bars, keeping your elbows close to your body.
+Подтягивания параллельным хватом на брусьях|S|Tense your back muscles at the top.
+Подтягивания параллельным хватом на брусьях|S|Lower back down under control until your arms are fully straight.
+Подтягивания параллельным хватом на брусьях|M|Swaying the torso and kicking the legs steal load from the lats and overload the shoulder ligaments.
+Подтягивания параллельным хватом на брусьях|M|Not fully extending the arms at the bottom shortens the working range and does not let the back muscles stretch under load.
+Подтягивания параллельным хватом на брусьях|M|Flaring the elbows out to the sides instead of keeping them closer to the torso reduces lat involvement and overloads the small rotators of the shoulder.
+Подтягивания параллельным хватом на брусьях|T|Before bending the arms, consciously pull the shoulder blades down to activate the target back muscles.
+Подтягивания параллельным хватом на брусьях|T|To minimize swinging, bend the knees, cross the shins and keep the abs in static tension.
+Подтягивания параллельным хватом на брусьях|T|Lower under control over two to three seconds, keeping tension in the back muscles until your arms are fully straight.
+Разгибания спины в тренажере|S|Position yourself in the back extension machine with your thighs on the support and your feet locked in.
+Разгибания спины в тренажере|S|Cross your arms on your chest or put them behind your head.
+Разгибания спины в тренажере|S|Lower your upper body by bending at the waist until you feel a stretch in the lower back.
+Разгибания спины в тренажере|S|Raise your torso back until your body forms a straight line.
+Разгибания спины в тренажере|M|Excessive hyperextension of the torso at the top creates excess compressive load on the lumbar vertebrae.
+Разгибания спины в тренажере|M|Using momentum and jerking the torso reduce muscle tension and raise the risk of back ligament strain.
+Разгибания спины в тренажере|M|Wrongly adjusting the pad or the machine's pivot relative to the hip joints breaks natural biomechanics and overloads the joints.
+Разгибания спины в тренажере|T|Adjust the machine's supports so that its pivot lines up exactly with the hip joints' line of bending.
+Разгибания спины в тренажере|T|Hold the torso at the top of the movement for one second, keeping the spine neutral and straight.
+Разгибания спины в тренажере|T|Lower the weight under control, taking at least two to three seconds for the lowering phase.
+Скручивающая гиперэкстензия под 45°|S|Position yourself on a 45-degree hyperextension bench, locking both feet.
+Скручивающая гиперэкстензия под 45°|S|Cross your arms on your chest or put them behind your head.
+Скручивающая гиперэкстензия под 45°|S|Slowly lower your torso while rotating to one side.
+Скручивающая гиперэкстензия под 45°|S|Tighten your core and back muscles to return to the starting position.
+Скручивающая гиперэкстензия под 45°|S|Alternate the twist to each side with every rep.
+Скручивающая гиперэкстензия под 45°|M|Excessive hyperextension of the lower back at the top overloads the intervertebral discs.
+Скручивающая гиперэкстензия под 45°|M|Using momentum and jerks during the twist reduces muscle tension and raises the risk of injury.
+Скручивающая гиперэкстензия под 45°|M|Setting the support pad too high blocks the movement at the hip joints and leads to dangerous rounding of the lumbar spine.
+Скручивающая гиперэкстензия под 45°|M|Turning the neck separately from the shoulder girdle creates unwanted tension in the cervical spine.
+Скручивающая гиперэкстензия под 45°|T|The machine's pad should sit just below the iliac crests, allowing free bending at the hip joints.
+Скручивающая гиперэкстензия под 45°|T|Start the rotation of the torso from the thoracic spine, keeping the pelvis pressed firmly to the support.
+Скручивающая гиперэкстензия под 45°|T|Do the movement at a slow pace, exhaling as you lift and twist the torso.
