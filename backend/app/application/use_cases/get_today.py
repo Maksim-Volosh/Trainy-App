@@ -32,6 +32,7 @@ from app.domain.services.first_weight import light_start
 from app.domain.services.journal import (
     body_of,
     felt_easier_last,
+    goal_set,
     map_performance_to_history,
     muscle_days,
     performances,
@@ -345,7 +346,12 @@ class GetToday:
                 loaded,
                 today,
                 target=Target(
-                    plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression
+                    plan.scheme,
+                    plan.sets,
+                    # No goal unless the program sets one: the usual 8-12 means nothing here.
+                    plan.reps_low if goal_set(exercise, plan.custom) else 0,
+                    plan.reps_high if goal_set(exercise, plan.custom) else 0,
+                    plan.progression,
                 ),
                 break_reason=break_reason_for(break_reason or BreakReason.REST, limits, exercise),
                 pain=pain is not None,

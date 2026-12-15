@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from app.domain.entities.exercise import ExerciseEntity, Muscle, WeightType
+from app.domain.entities.exercise import ExerciseEntity, Muscle, RecordType, WeightType
 from app.domain.entities.program import DayExerciseEntity
 from app.domain.entities.workout import (
     FeltEasier,
@@ -194,3 +194,12 @@ def progress_of(
 ) -> Progress:
     sessions = tuple(map_performance_to_session(p) for p in done)
     return judge_progress(sessions, today, config, body, since)
+
+
+def goal_set(exercise: ExerciseEntity, custom: bool) -> bool:
+    """Whether a target means something: the usual one is only for exercises with weight.
+
+    Time and cardio keep a goal in time, repetitions a range, but only when the program was
+    given one by hand; otherwise the exercise is only written down.
+    """
+    return exercise.record_type == RecordType.WEIGHTED or custom

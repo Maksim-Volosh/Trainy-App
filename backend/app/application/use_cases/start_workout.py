@@ -5,6 +5,7 @@ from app.application.services.workout_planner import WorkoutPlanner
 from app.application.services.workout_view import WorkoutViewBuilder
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_today import GetToday
+from app.domain.entities.exercise import RecordType
 from app.domain.entities.workout import (
     Hardship,
     NewWorkoutEntity,
@@ -90,11 +91,12 @@ class StartWorkout:
             for position, named in enumerate(day.exercises):
                 plan = named.plan
                 rest = await self._planner.rest_for(user_id, plan.exercise_id, plan.rest_seconds)
+                no_goal = named.record_type != RecordType.WEIGHTED and not plan.custom
                 target = PlanEntity(
                     plan.scheme,
                     plan.sets,
-                    plan.reps_low,
-                    plan.reps_high,
+                    0 if no_goal else plan.reps_low,
+                    0 if no_goal else plan.reps_high,
                     rest,
                     plan.progression,
                 )

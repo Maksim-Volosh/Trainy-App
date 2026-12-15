@@ -70,7 +70,7 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
     ? last.reps
     : byTime
       ? (goal ?? (cardio ? 20 * 60 : 30))
-      : (item.plan?.reps_high ?? 10);
+      : item.plan?.reps_high || 10;
   const [amount, setAmount] = useState(cardio ? formatNumber(Math.round(start / 60)) : `${start}`);
   const [distance, setDistance] = useState(
     cardio && last?.distance_km ? formatNumber(last.distance_km) : '',
@@ -97,7 +97,8 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
         distance_km: km,
         timed,
       },
-      false,
+      // Cardio has no rest after it: the same flag as for a drop set.
+      cardio,
       key.current,
     );
     setSending(false);
@@ -118,7 +119,7 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
         {!reps && goal !== undefined && goal > 0 && (
           <small>{t('timed.goal', { time: formatDuration(goal) })}</small>
         )}
-        {reps && item.plan && (
+        {reps && item.plan && item.plan.reps_low > 0 && (
           <small>
             {t('timed.goalReps', {
               sets: `${item.plan.sets}`,
@@ -143,8 +144,8 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
       )}
       <ul className="list sets">
         {item.sets.map((set, index) => (
-          <li key={set.id}>
-            <span className="set-done">
+          <li key={set.id} className="timed-set">
+            <span className="timed-done">
               <span className="set-type done">{index + 1}</span>
               <span>{formatTimedSet(set, item.record_type)}</span>
             </span>
@@ -161,7 +162,8 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
           </li>
         ))}
       </ul>
-      {active && (
+      {/* One run is one set: to write it again, delete it first. */}
+      {active && !(cardio && item.sets.length > 0) && (
         <div className="entry">
           <div className="entry-head">
             <strong>{t('workout.set', { number: `${item.sets.length + 1}` })}</strong>
@@ -176,7 +178,7 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
                   aria-pressed={mode === value}
                   onClick={() => {
                     setMode(value);
-                    setAmount(value === 'reps' ? `${item.plan?.reps_high ?? 10}` : `${goal ?? 30}`);
+                    setAmount(value === 'reps' ? `${item.plan?.reps_high || 10}` : `${goal ?? 30}`);
                   }}
                 >
                   {t(value === 'reps' ? 'timed.byReps' : 'timed.bySeconds')}

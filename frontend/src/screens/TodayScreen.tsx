@@ -137,22 +137,24 @@ function DayList({
                       : undefined
                   }
                 >
-                  {row.record_type === 'reps' || row.record_type === 'flex'
-                    ? t('timed.goalReps', {
-                        sets: formatNumber(suggestion.sets),
-                        reps: `${suggestion.reps_low}–${suggestion.reps_high}`,
-                      })
-                    : row.record_type !== 'weighted'
-                      ? row.record_type === 'cardio' && suggestion.reps_low < 60
-                        ? t('today.noGoal')
-                        : t('today.goalTime', { time: formatDuration(suggestion.reps_low) })
-                      : suggestion.weight === null
-                        ? t('today.firstTime')
-                        : t('today.target', {
-                            weight: formatWeight(suggestion.weight),
-                            reps: `${suggestion.reps_low}–${suggestion.reps_high}`,
-                            sets: formatNumber(suggestion.sets),
-                          })}
+                  {row.record_type !== 'weighted' && suggestion.reps_low === 0
+                    ? t('today.noGoal')
+                    : row.record_type === 'reps' || row.record_type === 'flex'
+                      ? t('timed.goalReps', {
+                          sets: formatNumber(suggestion.sets),
+                          reps: `${suggestion.reps_low}–${suggestion.reps_high}`,
+                        })
+                      : row.record_type !== 'weighted'
+                        ? row.record_type === 'cardio' && suggestion.reps_low < 60
+                          ? t('today.noGoal')
+                          : t('today.goalTime', { time: formatDuration(suggestion.reps_low) })
+                        : suggestion.weight === null
+                          ? t('today.firstTime')
+                          : t('today.target', {
+                              weight: formatWeight(suggestion.weight),
+                              reps: `${suggestion.reps_low}–${suggestion.reps_high}`,
+                              sets: formatNumber(suggestion.sets),
+                            })}
                 </strong>
                 {suggestion.weight !== null && row.record_type === 'weighted' && main && (
                   <small>{reasonText(main, suggestion)}</small>

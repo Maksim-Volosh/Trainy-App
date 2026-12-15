@@ -1,6 +1,6 @@
 """What an exercise added to a workout aims at."""
 
-from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.exercise import ExerciseEntity, RecordType
 from app.domain.entities.workout import PlanEntity, WorkoutEntity
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
 from app.domain.interfaces.program_repository import IProgramRepository
@@ -42,11 +42,13 @@ class WorkoutPlanner:
         if plans:
             stored = latest_plan(plans, workouts, exercise.id)
             rest = await self.rest_for(user_id, exercise.id, stored.rest_seconds)
+            # Without weight the target counts only when the program was given it by hand.
+            no_goal = exercise.record_type != RecordType.WEIGHTED and not stored.custom
             return PlanEntity(
                 stored.scheme,
                 stored.sets,
-                stored.reps_low,
-                stored.reps_high,
+                0 if no_goal else stored.reps_low,
+                0 if no_goal else stored.reps_high,
                 rest,
                 stored.progression,
             )
@@ -59,11 +61,12 @@ class WorkoutPlanner:
             self._config,
         )
         rest = await self.rest_for(user_id, exercise.id, None)
+        no_goal = exercise.record_type != RecordType.WEIGHTED
         return PlanEntity(
             target.scheme,
             target.sets,
-            target.reps_low,
-            target.reps_high,
+            0 if no_goal else target.reps_low,
+            0 if no_goal else target.reps_high,
             rest,
             target.progression,
         )

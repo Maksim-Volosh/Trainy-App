@@ -5,20 +5,7 @@ import { Cell, LoadError, Skeleton } from '../components';
 import { formatDate, formatNumber, parseNumber, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
-import { niceStep } from './ExerciseGraph';
-
-const WIDTH = 340;
-const HEIGHT = 190;
-const LEFT = 40;
-const RIGHT = 12;
-const TOP = 14;
-const BOTTOM = 26;
-const DAY = 24 * 60 * 60 * 1000;
-
-const parse = (day: string) => {
-  const [year, month, date] = day.split('-').map(Number);
-  return new Date(year, month - 1, date).getTime();
-};
+import { LineChart } from './LineChart';
 
 const kg = (value: number) => t('mus.kg', { count: formatNumber(value) });
 
@@ -42,97 +29,6 @@ export function BodyWeightRow({ onOpen }: { onOpen: () => void }) {
       value={last ? kg(last.kg) : rows ? t('weigh.none') : undefined}
       onClick={onOpen}
     />
-  );
-}
-
-function Chart({
-  rows,
-  picked,
-  onPick,
-}: {
-  rows: BodyWeight[];
-  picked: number;
-  onPick: (i: number) => void;
-}) {
-  const values = rows.map((row) => row.kg);
-  const from = parse(rows[0].weighed_on);
-  const span = Math.max(parse(rows[rows.length - 1].weighed_on) - from, DAY);
-  let low = Math.min(...values);
-  let high = Math.max(...values);
-  const step = niceStep(Math.max(high - low, 2));
-  low = Math.floor(low / step) * step;
-  high = Math.ceil(high / step) * step;
-  if (high === low) high = low + step;
-  const ticks: number[] = [];
-  for (let v = low; v <= high + step / 2; v += step) ticks.push(v);
-  const x = (day: string) => LEFT + ((parse(day) - from) / span) * (WIDTH - LEFT - RIGHT);
-  const y = (value: number) => TOP + (1 - (value - low) / (high - low)) * (HEIGHT - TOP - BOTTOM);
-  const base = HEIGHT - BOTTOM;
-  const pick = (event: React.PointerEvent<SVGSVGElement> | React.MouseEvent<SVGSVGElement>) => {
-    const box = event.currentTarget.getBoundingClientRect();
-    const at = ((event.clientX - box.left) / box.width) * WIDTH;
-    onPick(
-      rows.reduce(
-        (best, row, i) =>
-          Math.abs(x(row.weighed_on) - at) < Math.abs(x(rows[best].weighed_on) - at) ? i : best,
-        0,
-      ),
-    );
-  };
-  const points = rows.map((row) => `${x(row.weighed_on)},${y(row.kg)}`).join(' ');
-  return (
-    <svg
-      className="xg"
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      role="img"
-      aria-label={`${t('weigh.chart')}: ${kg(values[0])} → ${kg(values[values.length - 1])}`}
-      onPointerDown={(event) => {
-        event.currentTarget.setPointerCapture?.(event.pointerId);
-        pick(event);
-      }}
-      onPointerMove={(event) => (event.buttons > 0 || event.pointerType === 'mouse') && pick(event)}
-      onClick={pick}
-    >
-      {ticks.map((value) => (
-        <g key={value}>
-          <line className="grid" x1={LEFT} x2={WIDTH - RIGHT} y1={y(value)} y2={y(value)} />
-          <text x={LEFT - 6} y={y(value) + 4} textAnchor="end">
-            {formatNumber(Math.round(value * 10) / 10)}
-          </text>
-        </g>
-      ))}
-      <polygon
-        className="area"
-        points={`${x(rows[0].weighed_on)},${base} ${points} ${x(rows[rows.length - 1].weighed_on)},${base}`}
-      />
-      <line
-        className="pick"
-        x1={x(rows[picked].weighed_on)}
-        x2={x(rows[picked].weighed_on)}
-        y1={TOP}
-        y2={base}
-      />
-      <g style={{ color: 'var(--accent)' }}>
-        <polyline className="line" points={points} />
-        {rows.map((row, i) =>
-          rows.length <= 40 || i === picked ? (
-            <circle
-              key={row.id}
-              cx={x(row.weighed_on)}
-              cy={y(row.kg)}
-              r={i === picked ? 5 : 4}
-              className={i === picked ? 'on' : undefined}
-            />
-          ) : null,
-        )}
-      </g>
-      <text x={LEFT} y={HEIGHT - 6} textAnchor="start">
-        {formatDate(rows[0].weighed_on)}
-      </text>
-      <text x={WIDTH - RIGHT} y={HEIGHT - 6} textAnchor="end">
-        {formatDate(rows[rows.length - 1].weighed_on)}
-      </text>
-    </svg>
   );
 }
 
@@ -217,7 +113,12 @@ export function BodyWeightScreen() {
         <p className="hint">{t('weigh.empty')}</p>
       ) : (
         <section className="card">
-          <Chart rows={list} picked={at} onPick={setPicked} />
+          <LineChart
+            rows={list.map((row) => ({ id: row.id, day: row.weighed_on, value: row.kg }))}
+            picked={at}
+            onPick={setPicked}
+            label={`${t('weigh.chart')}: ${kg(list[0].kg)} → ${kg(last.kg)}`}
+          />
           <p className="xg-value" aria-live="polite">
             <strong>{kg(list[at].kg)}</strong>
             <span>{formatDate(list[at].weighed_on)}</span>

@@ -78,6 +78,8 @@ async def test_reps_only_and_reps_or_time_exercises_keep_what_a_set_was(
         item = added.json()["exercises"][index]
         assert item["record_type"] == kind
         assert item["suggestion"] is None and item["planned"] == []
+        # No program set a goal, so there is none: 8-12 would mean nothing for these.
+        assert item["plan"]["reps_low"] == 0 and item["plan"]["reps_high"] == 0
 
         url = f"/api/workouts/{workout['id']}/exercises/{item['id']}/sets"
         by_reps = await client.post(url, json=new_set(0, 15), headers=auth)

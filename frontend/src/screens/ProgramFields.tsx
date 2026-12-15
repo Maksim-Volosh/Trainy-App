@@ -14,24 +14,30 @@ export function TargetFields(props: {
   value: TargetDraft;
   config: ProgramDefaults;
   onChange: (changes: Partial<TargetDraft>) => void;
+  /** Sets and repetitions only: for an exercise without weight there is no scheme or step-up. */
+  simple?: boolean;
 }) {
   const { value, onChange } = props;
   return (
     <>
-      <label>
-        {t('program.scheme')}
-        <select
-          value={value.scheme}
-          onChange={(event) => {
-            const scheme = event.target.value as Scheme;
-            onChange({ scheme, ...repsFor(scheme, props.config) });
-          }}
-        >
-          <option value="straight">{t('scheme.straight')}</option>
-          <option value="pyramid">{t('scheme.pyramid')}</option>
-        </select>
-      </label>
-      <p className="hint">{t(`scheme.${value.scheme}.hint`)}</p>
+      {!props.simple && (
+        <>
+          <label>
+            {t('program.scheme')}
+            <select
+              value={value.scheme}
+              onChange={(event) => {
+                const scheme = event.target.value as Scheme;
+                onChange({ scheme, ...repsFor(scheme, props.config) });
+              }}
+            >
+              <option value="straight">{t('scheme.straight')}</option>
+              <option value="pyramid">{t('scheme.pyramid')}</option>
+            </select>
+          </label>
+          <p className="hint">{t(`scheme.${value.scheme}.hint`)}</p>
+        </>
+      )}
       <div className="row">
         {NUMBER_FIELDS.map(([field, label]) => (
           <label key={field}>
@@ -44,17 +50,21 @@ export function TargetFields(props: {
           </label>
         ))}
       </div>
-      <label>
-        {t('program.progression')}
-        <select
-          value={value.progression}
-          onChange={(event) => onChange({ progression: event.target.value as Progression })}
-        >
-          <option value="reps">{t('progression.reps')}</option>
-          <option value="every">{t('progression.every')}</option>
-        </select>
-      </label>
-      <p className="hint">{t(`progression.${value.progression}.hint`)}</p>
+      {!props.simple && (
+        <>
+          <label>
+            {t('program.progression')}
+            <select
+              value={value.progression}
+              onChange={(event) => onChange({ progression: event.target.value as Progression })}
+            >
+              <option value="reps">{t('progression.reps')}</option>
+              <option value="every">{t('progression.every')}</option>
+            </select>
+          </label>
+          <p className="hint">{t(`progression.${value.progression}.hint`)}</p>
+        </>
+      )}
     </>
   );
 }
@@ -86,6 +96,8 @@ export function ExerciseSettings(props: {
 }) {
   const { item, shared } = props;
   const timed = item.record_type === 'cardio' || item.record_type === 'time';
+  // Repetitions only, or by repetitions or time: a goal only when it is asked for.
+  const noWeight = item.record_type === 'reps' || item.record_type === 'flex';
   return (
     <>
       {timed ? (
@@ -103,10 +115,17 @@ export function ExerciseSettings(props: {
                 )
               }
             />
-            <span>{t('program.custom')}</span>
+            <span>{t(noWeight ? 'program.setGoal' : 'program.custom')}</span>
           </label>
           {item.custom ? (
-            <TargetFields value={item} config={props.config} onChange={props.onChange} />
+            <TargetFields
+              value={item}
+              config={props.config}
+              onChange={props.onChange}
+              simple={noWeight}
+            />
+          ) : noWeight ? (
+            <p className="hint">{t('program.noGoal')}</p>
           ) : (
             <p className="hint">{t('program.asShared', { target: formatTarget(shared) })}</p>
           )}

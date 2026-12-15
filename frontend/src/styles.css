@@ -4797,3 +4797,27 @@ details.card.movable > summary .plan-text small {
   width: auto;
   min-height: 44px;
 }
+
+/* A done set of a time or cardio exercise: the number, what was done, the delete button. */
+.timed-set {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s1);
+  background: var(--surface);
+  border-radius: var(--r2);
+}
+
+.timed-done {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s3);
+  font-size: 20px;
+  min-width: 0;
+}
+
+.timed-set .drop {
+  flex: none;
+  color: var(--hint);
+}

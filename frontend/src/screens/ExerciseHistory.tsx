@@ -8,6 +8,7 @@ import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { HistoryEntry } from './ExerciseCard';
 import { ExerciseGraph } from './ExerciseGraph';
+import { ValueGraph } from './ValueGraph';
 
 interface Props {
   id: number;
@@ -39,7 +40,12 @@ export function ExerciseHistory({ id, version, onOpen }: Props) {
           </button>
         ))}
       </div>
-      {tab === 'graph' && <ExerciseGraph id={id} version={version} onOpen={onOpen} />}
+      {tab === 'graph' &&
+        (data.record_type === 'weighted' ? (
+          <ExerciseGraph id={id} version={version} onOpen={onOpen} />
+        ) : (
+          <ValueGraph exercise={data} />
+        ))}
       {tab === 'history' && <p className="hint">{t('exerciseHistory.hint')}</p>}
       {tab === 'history' && data.history.length === 0 && (
         <p className="hint">{t('exerciseHistory.empty')}</p>

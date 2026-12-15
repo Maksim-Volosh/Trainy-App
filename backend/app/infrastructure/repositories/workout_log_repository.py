@@ -51,7 +51,8 @@ def map_model_to_workout_exercise(
 ) -> WorkoutExerciseEntity:
     plan = None
     if model.scheme is not None:
-        assert model.sets and model.reps_low and model.reps_high
+        # A reps range of 0 is "no goal": an exercise without weight that has none.
+        assert model.sets and model.reps_low is not None and model.reps_high is not None
         plan = PlanEntity(
             Scheme(model.scheme),
             model.sets,
