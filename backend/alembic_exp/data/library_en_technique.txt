@@ -4585,3 +4585,147 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Ягодичный мостик с шагами|T|Lean mainly on the heel of the supporting leg for deeper activation of the gluteus maximus.
 Ягодичный мостик с шагами|T|Keep the abdominal muscles in constant tension to hold the pelvis neutral.
 Ягодичный мостик с шагами|T|Make a one-second pause as you lift the hip, checking that the pelvic bones are level.
+Высокая планка|S|Start in a push-up position with your hands directly under your shoulders.
+Высокая планка|S|Keep your arms straight and your body in a straight line from head to heels.
+Высокая планка|S|Tense your core, glutes and legs to hold the correct position.
+Высокая планка|S|Do not let your hips sag or rise.
+Высокая планка|S|Hold this position, breathing normally.
+Высокая планка|M|Sagging hips overload the lumbar spine and take the target abdominal muscles out of the work.
+Высокая планка|M|Raising the hips too high takes tension off the abs, turning the plank into a passive hold.
+Высокая планка|M|Placing the hands far ahead of the line of the shoulders creates excess pressure on the wrist joints.
+Высокая планка|M|Collapsing between the shoulder blades relaxes the shoulder girdle and breaks the overall rigidity of the body.
+Высокая планка|T|Actively pushing the floor away with your palms engages the serratus muscles and locks the upper back.
+Высокая планка|T|Consciously tensing the glutes helps hold the pelvis neutral and protect the lower back.
+Высокая планка|T|Look at the floor slightly ahead of your hands so the neck stays a natural continuation of the spine.
+Подъемы прямых ног в висе|S|Hang from a bar with your arms fully extended.
+Подъемы прямых ног в висе|S|Keep your legs straight and together.
+Подъемы прямых ног в висе|S|Tighten your core and avoid swinging.
+Подъемы прямых ног в висе|S|Raise your legs to parallel with the floor or higher.
+Подъемы прямых ног в висе|S|Slowly and under control, lower your legs to the starting position.
+Подъемы прямых ног в висе|M|Swinging the torso with momentum reduces the load on the target muscles and overloads the shoulder joints.
+Подъемы прямых ног в висе|M|Not tilting the pelvis up shifts the lion's share of the work from the abs to the hip flexors.
+Подъемы прямых ног в висе|M|Letting the legs drop sharply at the bottom takes the abs out of the eccentric phase and creates compressive load on the lower back.
+Подъемы прямых ног в висе|M|Bending the knees during the lift shortens the lever and points to a lack of hamstring flexibility or a weak core.
+Подъемы прямых ног в висе|T|For maximum ab engagement, deliberately tilt the pelvis forward and up, bringing the pubic bone toward the ribs.
+Подъемы прямых ног в висе|T|Active static tension of the lats stabilizes the shoulder girdle and prevents the torso from swinging.
+Подъемы прямых ног в висе|T|If your grip tires before your abs, use gymnastic straps.
+Боковая планка|S|Lie on your side with your forearm on the floor and your elbow under your shoulder.
+Боковая планка|S|Stack your feet on top of each other and keep your body in a straight line.
+Боковая планка|S|Raise your hips off the floor, creating a straight line from your head to your feet.
+Боковая планка|S|Tense your core and hold this position.
+Боковая планка|S|Keep your head in a neutral position relative to the spine.
+Боковая планка|M|Sagging the hips down shifts the load from the core muscles to the passive ligaments of the spine and hip joint.
+Боковая планка|M|Rotating the top shoulder or hip forward or backward breaks the side axis and reduces the effectiveness of the hold.
+Боковая планка|M|Placing the supporting elbow farther or closer than the shoulder joint creates excessive buckling pressure on the shoulder.
+Боковая планка|M|Throwing the head up or dropping it toward the chest overstrains the cervical spine.
+Боковая планка|T|To reduce the load at first, do the hold with support on bent knees.
+Боковая планка|T|Actively pushing the floor away with the supporting forearm helps lock the shoulder blade and unload the neck.
+Боковая планка|T|Tension in the glutes and quads through the whole set gives a rigid straight line of the torso.
+Повороты корпуса стоя со штангой|S|Stand with your feet shoulder-width apart, holding a barbell across your upper back, resting on your shoulders.
+Повороты корпуса стоя со штангой|S|Keep your hips facing forward and your knees slightly bent.
+Повороты корпуса стоя со штангой|S|Inhale and brace your abs. Rotate your torso to one side, keeping your arms and the bar in line with your shoulders.
+Повороты корпуса стоя со штангой|S|Keep the movement controlled and avoid jerking.
+Повороты корпуса стоя со штангой|S|Rotate back to center, then to the opposite side.
+Повороты корпуса стоя со штангой|S|As you exhale, return to center. Repeat the rotation the required number of times.
+Повороты корпуса стоя со штангой|M|Rotating the hips together with the shoulders reduces the load on the obliques and cuts the benefit of the exercise to a minimum.
+Повороты корпуса стоя со штангой|M|Too sharp, ballistic movements create excess twisting load on the lumbar intervertebral discs.
+Повороты корпуса стоя со штангой|M|Using too heavy a weight overloads the neck and shoulders, provoking a rounded back and loss of the neutral position.
+Повороты корпуса стоя со штангой|T|Keep the knees slightly bent and the pelvis fixed facing straight ahead through the whole path of the movement.
+Повороты корпуса стоя со штангой|T|Do the rotation only by consciously contracting the abdominal muscles, avoiding swinging by momentum.
+Повороты корпуса стоя со штангой|T|For effective work, an empty bar or a light body bar is enough, putting the focus on smooth control.
+Скручивания сидя со штангой|S|Sit on a bench with a barbell across your upper back and shoulders.
+Скручивания сидя со штангой|S|Keep your feet fully on the floor and your abs tight.
+Скручивания сидя со штангой|S|Rotate your torso to one side as far as is comfortable, keeping your pelvis still.
+Скручивания сидя со штангой|S|Return to center, then rotate your torso to the opposite side.
+Скручивания сидя со штангой|S|Do the movement under control.
+Скручивания сидя со штангой|M|Momentum jerks and excessive speed create a dangerous twisting load on the lumbar intervertebral discs.
+Скручивания сидя со штангой|M|Shifting the pelvis and hips during the rotation takes the load off the target abdominal muscles and lowers the effectiveness of the exercise.
+Скручивания сидя со штангой|M|Using a heavy bar overloads the cervical spine and shoulder joints, breaking the correct rotation mechanics.
+Скручивания сидя со штангой|T|Press the feet firmly into the floor and keep the pelvis still through the whole set.
+Скручивания сидя со штангой|T|A short conscious pause at the point of maximum rotation helps get peak contraction of the obliques.
+Скручивания сидя со штангой|T|Start learning the technique with an empty bar or a light body bar, controlling the smoothness of each rep.
+Боковые наклоны с гантелью|S|Stand with your feet shoulder-width apart, holding a dumbbell in one hand.
+Боковые наклоны с гантелью|S|Keep your other hand on your hip or let it hang naturally.
+Боковые наклоны с гантелью|S|Slowly bend to the side with the weight, lowering it toward your knee.
+Боковые наклоны с гантелью|S|Keep your torso facing forward and avoid twisting.
+Боковые наклоны с гантелью|S|Return to the starting position, tensing the obliques on the opposite side.
+Боковые наклоны с гантелью|M|Using dumbbells in both hands at once: the second dumbbell works as a counterweight and takes load off the target muscles.
+Боковые наклоны с гантелью|M|Twisting the torso forward or back during the bend: combining rotation and side flexion creates an injury-prone load on the lumbar intervertebral discs.
+Боковые наклоны с гантелью|M|Too heavy a working weight: a heavy dumbbell provokes jerky work and overloads the ligaments of the spine.
+Боковые наклоны с гантелью|M|Bending too deep by force: overextension under load raises the risk of muscle spasm and nerve root compression.
+Боковые наклоны с гантелью|T|The movement should happen strictly in one plane, as if your back and glutes slide along a flat wall.
+Боковые наклоны с гантелью|T|At the top of the range, hold a one-second pause, additionally squeezing the obliques on the working side.
+Боковые наклоны с гантелью|T|Keep the pelvis and knees still to rule out help from the legs and a shift of the center of gravity.
+Диагональные скручивания на наклонной скамье|S|Lie on an incline bench with your feet secured at the top.
+Диагональные скручивания на наклонной скамье|S|Put your hands behind your head or cross them over your chest.
+Диагональные скручивания на наклонной скамье|S|Rise up while rotating your torso, bringing your elbow toward the opposite knee.
+Диагональные скручивания на наклонной скамье|S|Return to the starting position under control.
+Диагональные скручивания на наклонной скамье|S|Alternate sides with each rep.
+Диагональные скручивания на наклонной скамье|M|Pulling on the neck with your hands creates excess compression in the cervical spine and reduces the load on the abs.
+Диагональные скручивания на наклонной скамье|M|Rotating only by bringing the shoulder in, instead of a full twist of the rib cage, takes the oblique abdominal muscles out of the work.
+Диагональные скручивания на наклонной скамье|M|Quickly dropping back onto the bench without control removes the eccentric load and raises the risk of lower back injury.
+Диагональные скручивания на наклонной скамье|M|Excessive arching of the lower back at the bottom of the movement overloads the ligaments of the spine.
+Диагональные скручивания на наклонной скамье|T|Aim the ribs toward the opposite hip, keeping constant tension in the abdominal muscles through the whole range.
+Диагональные скручивания на наклонной скамье|T|A strong exhale at the top of the lift helps achieve peak contraction of the obliques.
+Диагональные скручивания на наклонной скамье|T|To reduce the load, lower the bench incline or cross your arms over your chest instead of holding them behind your head.
+Обратные скручивания с согнутыми коленями на наклонной скамье|S|Lie on an incline bench with your head toward the lower end, holding the bench behind your head.
+Обратные скручивания с согнутыми коленями на наклонной скамье|S|Bend your knees to 90 degrees and raise your hips so they are perpendicular to the bench.
+Обратные скручивания с согнутыми коленями на наклонной скамье|S|Tense your core and pull your knees toward your chest, lifting your hips off the bench.
+Обратные скручивания с согнутыми коленями на наклонной скамье|S|Hold at the top, then slowly lower your hips back to the starting position.
+Обратные скручивания с согнутыми коленями на наклонной скамье|S|Keep your knees bent throughout the movement.
+Обратные скручивания с согнутыми коленями на наклонной скамье|M|Swinging the legs with momentum reduces the load on the abs and overloads the hip flexors.
+Обратные скручивания с согнутыми коленями на наклонной скамье|M|Dropping the pelvis onto the bench abruptly in the eccentric phase deprives the muscles of useful time under tension.
+Обратные скручивания с согнутыми коленями на наклонной скамье|M|Extending the legs at the knees during the lift overloads the lower back and takes the focus off the target area.
+Обратные скручивания с согнутыми коленями на наклонной скамье|T|Focus on tilting the pelvis toward the ribs, not on simply moving the knees toward the chest.
+Обратные скручивания с согнутыми коленями на наклонной скамье|T|A firm grip on the handles or the edge of the bench helps lock the shoulder girdle and rule out extra torso movement.
+Обратные скручивания с согнутыми коленями на наклонной скамье|T|At the top of the pelvis lift, an emphasized exhale helps get maximum peak contraction of the abs.
+Подъемы ног на наклонной скамье|S|Lie on an incline bench with your head toward the lower end.
+Подъемы ног на наклонной скамье|S|Hold on to the bench behind your head for stability.
+Подъемы ног на наклонной скамье|S|Keep your legs straight or slightly bent.
+Подъемы ног на наклонной скамье|S|Raise your legs until they are perpendicular to your torso.
+Подъемы ног на наклонной скамье|S|Slowly lower your legs toward the bench without touching it.
+Подъемы ног на наклонной скамье|M|Lifting the lower back off the bench at the bottom overloads the lumbar spine and takes the load off the abs.
+Подъемы ног на наклонной скамье|M|Using momentum and swinging the legs cancel out the work of the abdominal muscles and raise the risk of injury.
+Подъемы ног на наклонной скамье|M|Lowering the legs too fast and without control removes the eccentric phase, lowering the overall effectiveness of the movement.
+Подъемы ног на наклонной скамье|M|Bending the legs too much at the knees shortens the lever and shifts almost all the load to the quads and iliopsoas.
+Подъемы ног на наклонной скамье|T|Press the lower back firmly into the bench through the whole range, especially while lowering the legs.
+Подъемы ног на наклонной скамье|T|At the top, it helps to lift the pelvis slightly off the bench to contract the rectus abdominis as much as possible.
+Подъемы ног на наклонной скамье|T|You can keep a minimal fixed knee bend if straight legs create excess tension behind the knees.
+Подъемы прямых ног в упоре|S|Go to the machine and position yourself with your back against the backrest.
+Подъемы прямых ног в упоре|S|Grip the handles and stabilize your upper body.
+Подъемы прямых ног в упоре|S|Let your legs hang freely.
+Подъемы прямых ног в упоре|S|Inhale and brace your abs. As you exhale, slowly raise your legs in front of you, keeping them straight.
+Подъемы прямых ног в упоре|S|Raise your legs until they are parallel to the floor or as high as is comfortable for you, without arching your back.
+Подъемы прямых ног в упоре|S|Focus on using your abdominal muscles to lift your legs, controlling the movement.
+Подъемы прямых ног в упоре|S|Avoid swinging or using momentum to lift your legs.
+Подъемы прямых ног в упоре|S|Slowly lower your legs back to the starting position, controlling the descent.
+Подъемы прямых ног в упоре|M|Swinging the torso and lifting the legs by momentum take the load off the abs and overload the lumbar spine.
+Подъемы прямых ног в упоре|M|Sagging at the shoulder joints without actively pressing into the pads creates injury-prone pressure on the neck and shoulder girdle.
+Подъемы прямых ног в упоре|M|Bending the legs at the knees shortens the resistance lever and lowers the intended difficulty of the exercise.
+Подъемы прямых ног в упоре|M|Excessive arching of the lower back at the bottom of the path raises the risk of overloading the lumbosacral region.
+Подъемы прямых ног в упоре|T|Actively push away from the machine's pads with your forearms, keeping your shoulders down and not tensing the neck.
+Подъемы прямых ног в упоре|T|Tilt the pelvis slightly forward at the top of the movement for maximum contraction of the abs.
+Подъемы прямых ног в упоре|T|Lower the legs under control over two to three seconds, not letting them drop freely.
+Скручивания на наклонной скамье|S|Lie on an incline bench with your feet secured at the top.
+Скручивания на наклонной скамье|S|Put your hands behind your head or cross them over your chest.
+Скручивания на наклонной скамье|S|Keep your lower back pressed against the bench.
+Скручивания на наклонной скамье|S|Do a crunch by contracting your abs and raising your shoulders toward your knees.
+Скручивания на наклонной скамье|S|Slowly and under control, return to the starting position.
+Скручивания на наклонной скамье|M|Lifting the whole torso shifts the load from the abs to the hip flexors and creates excess tension in the lower back.
+Скручивания на наклонной скамье|M|Jerking the head and pressing on the back of the head with your hands overload the cervical spine and knock off the movement path.
+Скручивания на наклонной скамье|M|Fully relaxing the muscles at the bottom deprives the abs of constant tension and lowers the overall effectiveness of the set.
+Скручивания на наклонной скамье|M|Lifting the lower back off the bench back at the start of the movement leads to harmful compression of the intervertebral discs.
+Скручивания на наклонной скамье|T|Focus on bringing the ribs toward the pelvis by rounding the back, not on a straight-line lift of the torso.
+Скручивания на наклонной скамье|T|Hold a one-second pause at the point of maximum contraction of the abs before a slow, controlled lowering.
+Скручивания на наклонной скамье|T|Increase the bench incline only after you have reached perfect control at the current position.
+Скручивания с поворотом на наклонной скамье|S|Lie on an incline bench with your feet secured at the top.
+Скручивания с поворотом на наклонной скамье|S|Put your hands behind your head or cross them over your chest.
+Скручивания с поворотом на наклонной скамье|S|Rise up while rotating your torso to one side.
+Скручивания с поворотом на наклонной скамье|S|Return to the starting position, then repeat rotating to the other side.
+Скручивания с поворотом на наклонной скамье|S|Alternate sides with each rep.
+Скручивания с поворотом на наклонной скамье|M|Pulling on your head with your hands overloads the cervical spine and steals the load from the abdominal muscles.
+Скручивания с поворотом на наклонной скамье|M|Lifting with an absolutely straight back moves the work from the abs to the iliopsoas and creates extra pressure on the lower back.
+Скручивания с поворотом на наклонной скамье|M|A sharp rotation of the torso by momentum reduces muscle tension and raises the risk of spine injury.
+Скручивания с поворотом на наклонной скамье|T|Start the movement with curling the rib cage toward the pelvis, adding the shoulder rotation closer to the top of the range.
+Скручивания с поворотом на наклонной скамье|T|Choose the bench incline so you can control the lowering of the body through the whole rep without falling back.
+Скручивания с поворотом на наклонной скамье|T|Exhale on the lift at maximum contraction of the obliques, and inhale on the smooth return to the starting position.
