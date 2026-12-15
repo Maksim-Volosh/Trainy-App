@@ -18,6 +18,7 @@ import {
   type SettingsData,
 } from '../api/client';
 import { ACCENTS, applyAccent, applyBlueCups } from '../accent';
+import { BodyWeightRow } from './BodyWeight';
 import { Cell, LoadError, Skeleton } from '../components';
 import { formatNumber, parseNumber } from '../format';
 import type { IconName } from '../icons';
@@ -237,6 +238,12 @@ function Workout(props: {
         hint="profile.secondaryMusclesHint"
         checked={coach.secondary_muscles}
         onChange={(secondary_muscles) => change({ secondary_muscles })}
+      />
+      <Check
+        label="profile.weighReminder"
+        hint="profile.weighReminderHint"
+        checked={coach.weigh_reminder}
+        onChange={(weigh_reminder) => change({ weigh_reminder })}
       />
       <Check
         label="profile.reminder"
@@ -564,7 +571,7 @@ export function SettingsScreen({
 }
 
 /** Pages of the profile that are not settings: written by hand, not in a form. */
-export type ProfilePage = 'feedback' | 'deleteData' | 'privacy' | 'terms' | 'admin';
+export type ProfilePage = 'feedback' | 'bodyWeight' | 'deleteData' | 'privacy' | 'terms' | 'admin';
 
 interface Props {
   version: number;
@@ -689,6 +696,9 @@ export function ProfileScreen({
         </li>
       </ul>
       <ul className="group">
+        <li>
+          <BodyWeightRow onOpen={() => onPage('bodyWeight')} />
+        </li>
         <li>
           <Cell icon="upload" coach="profile-import" title={t('import.open')} onClick={onImport} />
         </li>

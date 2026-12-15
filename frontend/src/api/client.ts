@@ -346,6 +346,16 @@ export type AdminOverview = Schemas['AdminOverviewResponse'];
 export const sendFeedback = (kind: FeedbackKind, text: string, appVersion: string) =>
   request<void>('POST', '/me/feedback', { kind, text, app_version: appVersion });
 
+export type BodyWeight = Schemas['BodyWeightData'];
+
+export const getBodyWeights = () => request<BodyWeight[]>('GET', '/me/weights');
+
+export const addBodyWeight = (kg: number, today: string) =>
+  request<BodyWeight[]>('POST', '/me/weights', { kg, today });
+
+export const deleteBodyWeight = (id: number) =>
+  request<BodyWeight[]>('DELETE', `/me/weights/${id}`);
+
 export const deleteAccount = () => request<void>('DELETE', '/me');
 
 export const getAdminOverview = () => request<AdminOverview>('GET', '/admin/overview');

@@ -4767,3 +4767,24 @@ details.card.movable > summary .plan-text small {
 .improve-day select {
   flex: 1;
 }
+
+.weigh-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s2) var(--s4);
+}
+
+.weigh-row > span {
+  display: grid;
+}
+
+.weigh-row small {
+  color: var(--hint);
+}
+
+.weigh-row button {
+  width: auto;
+  min-height: 44px;
+}

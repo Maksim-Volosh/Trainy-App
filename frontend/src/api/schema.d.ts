@@ -39,6 +39,41 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/me/weights': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Weights */
+    get: operations['list_weights_api_me_weights_get'];
+    put?: never;
+    /** Add Weight */
+    post: operations['add_weight_api_me_weights_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/me/weights/{weighing_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Weight */
+    delete: operations['delete_weight_api_me_weights__weighing_id__delete'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/admin/overview': {
     parameters: {
       query?: never;
@@ -1067,6 +1102,30 @@ export interface components {
       /** Estimate */
       estimate: number | null;
     };
+    /** BodyWeightData */
+    BodyWeightData: {
+      /** Id */
+      id: number;
+      /**
+       * Weighed On
+       * Format: date
+       */
+      weighed_on: string;
+      /** Kg */
+      kg: number;
+    };
+    /** BodyWeightRequest */
+    BodyWeightRequest: {
+      /** Kg */
+      kg: number;
+      /**
+       * Today
+       * Format: date
+       */
+      today: string;
+      /** Weighed On */
+      weighed_on?: string | null;
+    };
     /**
      * BreakReason
      * @enum {string}
@@ -1191,6 +1250,11 @@ export interface components {
        * @default 19
        */
       summary_hour: number;
+      /**
+       * Weigh Reminder
+       * @default true
+       */
+      weigh_reminder: boolean;
       /** Terms Accepted At */
       terms_accepted_at?: string | null;
     };
@@ -2687,6 +2751,8 @@ export interface components {
       limit_questions: components['schemas']['LimitData'][];
       /** Whats New */
       whats_new: boolean;
+      /** Weigh In Due */
+      weigh_in_due: boolean;
       /** Tired Streak */
       tired_streak: boolean;
       /** Done Today */
@@ -3040,6 +3106,114 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  list_weights_api_me_weights_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BodyWeightData'][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  add_weight_api_me_weights_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['BodyWeightRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BodyWeightData'][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  delete_weight_api_me_weights__weighing_id__delete: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path: {
+        weighing_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BodyWeightData'][];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
         };
       };
     };

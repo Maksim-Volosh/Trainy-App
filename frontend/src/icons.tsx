@@ -29,6 +29,7 @@ const PATHS = {
   doc: 'M7 3h7l4 4v14H7ZM14 3v4h4M10 12h5M10 16h5',
   trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6',
   home: 'M4 11 12 4l8 7M6 10v10h12V10M10 20v-5h4v5',
+  scale: 'M5 4h14v16H5ZM9 9a3 3 0 0 1 6 0M12 9l1.500-1.500',
   plusCircle: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 8v8M8 12h8',
 } as const;
 

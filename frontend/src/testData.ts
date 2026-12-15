@@ -13,6 +13,7 @@ export const TODAY: Today = {
   limit_questions: [],
   whats_new: false,
   tired_streak: false,
+  weigh_in_due: false,
   done_today: null,
   due_day_name: null,
 };

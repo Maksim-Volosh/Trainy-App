@@ -24,6 +24,7 @@ import { ProgramView } from './screens/ProgramView';
 import { ProgressTab, type ProgressSection } from './screens/ProgressTab';
 import { Admin } from './screens/Admin';
 import { DeleteData } from './screens/DeleteData';
+import { BodyWeightScreen } from './screens/BodyWeight';
 import { Feedback } from './screens/Feedback';
 import { Legal, type LegalDoc } from './screens/Legal';
 import { SummaryScreen } from './screens/SummaryScreen';
@@ -39,6 +40,7 @@ type Route =
   | { name: 'list' }
   | { name: 'import' }
   | { name: 'feedback' }
+  | { name: 'bodyWeight' }
   | { name: 'deleteData' }
   | { name: 'legal'; doc: LegalDoc }
   | { name: 'admin' }
@@ -207,6 +209,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onOpenExercise={openExercise}
             onPrograms={() => toRoot('programs')}
             onWeek={openWeek}
+            onBodyWeight={() => push({ name: 'bodyWeight' })}
           />
         );
       case 'workout':
@@ -334,6 +337,8 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
         return <ImportScreen onImported={refresh} />;
       case 'feedback':
         return <Feedback onDone={pop} />;
+      case 'bodyWeight':
+        return <BodyWeightScreen />;
       case 'deleteData':
         return <DeleteData />;
       case 'legal':

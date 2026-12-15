@@ -45,6 +45,8 @@ interface Props {
   onPrograms: () => void;
   /** The sets of the week, in the progress tab. */
   onWeek: () => void;
+  /** The journal of weighings. */
+  onBodyWeight: () => void;
 }
 
 function weekLine(muscles: MuscleVolume[]): string {
@@ -229,6 +231,7 @@ export function TodayScreen({
   onOpenExercise,
   onPrograms,
   onWeek,
+  onBodyWeight,
 }: Props) {
   const [dayId, setDayId] = useKept<number | null>('dayId', null);
   const [reason, setReason] = useKept<BreakReason | null>('reason', null);
@@ -349,6 +352,15 @@ export function TodayScreen({
         <div className="card">
           <h2>{t('tired.title')}</h2>
           <p>{t('tired.text')}</p>
+        </div>
+      )}
+      {!active && !done && data.weigh_in_due && (
+        <div className="card">
+          <h2>{t('weigh.title')}</h2>
+          <p>{t('weigh.text')}</p>
+          <button type="button" className="secondary" onClick={onBodyWeight}>
+            {t('weigh.open')}
+          </button>
         </div>
       )}
       {active ? (
