@@ -768,3 +768,103 @@
 Жим Арнольда|T|Press the back firmly against the support, keeping the spine neutral and the core tight.
 Жим Арнольда|T|Rotate the forearms smoothly and in sync through the whole lift and lowering.
 Жим Арнольда|T|At the top avoid fully locking the elbows so you do not lose constant tension in the delts.
+Жим на плечи сидя в тренажере|M|Excessive arching of the lower back moves the load from the delts to the upper chest and overloads the lower back.
+Жим на плечи сидя в тренажере|M|Slamming the elbows into lockout at the top creates impact load on the joints and reduces constant tension in the delts.
+Жим на плечи сидя в тренажере|M|Setting the seat too low puts the handles too deep at the start, adding excess pressure on the shoulder joints.
+Жим на плечи сидя в тренажере|T|Adjust the seat so the handles start at about shoulder level or the top of the collarbones.
+Жим на плечи сидя в тренажере|T|Keep the elbows pointing slightly forward in the scapular plane instead of flaring them straight out.
+Жим на плечи сидя в тренажере|T|Lower the weight smoothly and under control over two to three seconds, keeping continuous muscle tension.
+Жим на плечи в машине Смита|M|Excessive arching of the lower back turns the shoulder press into an incline press for the upper chest and overloads the spine.
+Жим на плечи в машине Смита|M|Lowering the bar below chin level creates dangerous twisting stress for the shoulder joints.
+Жим на плечи в машине Смита|M|Fully locking out the elbows at the top removes the working load from the delts and strains the joints.
+Жим на плечи в машине Смита|M|Poor bench placement relative to the rails forces a press line that is unnatural for the shoulders.
+Жим на плечи в машине Смита|T|Set the bench at a slight incline of about 75–80 degrees to avoid shoulder impingement.
+Жим на плечи в машине Смита|T|Keep the elbows pointing slightly forward under the bar and avoid flaring them out too far.
+Жим на плечи в машине Смита|T|Lower the bar under control and make a smooth turnaround at the bottom without bouncing off the stops.
+Тяга штанги к подбородку|M|A grip that is too narrow overloads the wrists and provokes tendon impingement in the shoulder joint.
+Тяга штанги к подбородку|M|Lifting the elbows above shoulder level significantly raises the risk of impingement syndrome.
+Тяга штанги к подбородку|M|Using momentum and swaying the torso takes the isolating load off the side delts and strains the lower back.
+Тяга штанги к подбородку|T|Initiate the movement with the elbows, driving them up and out, rather than trying to pull the weight with the hands.
+Тяга штанги к подбородку|T|Move the bar in a strictly vertical path, keeping it as close to the body as possible through the whole rep.
+Тяга штанги к подбородку|T|Use a grip about shoulder width, or swap the straight bar for an EZ bar for a more natural wrist position.
+Подъемы гантелей в стороны стоя|M|Lifting the dumbbells well above shoulder level overloads the traps and can provoke tendon impingement in the joint.
+Подъемы гантелей в стороны стоя|M|Swaying the torso and pushing with the legs reduces delt isolation and moves part of the load to the lower back.
+Подъемы гантелей в стороны стоя|M|Letting the elbows drop below the wrists in the top phase shifts the emphasis from the side delt to the front delt.
+Подъемы гантелей в стороны стоя|T|Lead the movement with the elbows upward, keeping a light fixed angle in the elbow joint throughout the set.
+Подъемы гантелей в стороны стоя|T|Pause for a second at the top of the path for better control and a peak muscle contraction.
+Подъемы гантелей в стороны стоя|T|A slight forward lean of the torso helps direct the raise into the scapular plane.
+Подъем одной руки в сторону в кроссовере|M|Jerking the torso and using momentum reduces the load on the side delt and overloads the lower back.
+Подъем одной руки в сторону в кроссовере|M|Raising the arm well above shoulder level moves the load from the delt to the upper traps.
+Подъем одной руки в сторону в кроссовере|M|Fully straightening the arm and locking the elbow creates excess strain in the elbow ligaments.
+Подъем одной руки в сторону в кроссовере|T|Keep a small fixed bend in the elbow through the whole path.
+Подъем одной руки в сторону в кроссовере|T|Hold the machine's post with your free hand to stop the torso from swaying.
+Подъем одной руки в сторону в кроссовере|T|Lower the handle under control over two to three seconds, resisting the pull of the cable.
+Подъемы рук в стороны в тренажере|S|Sit or stand at the lateral raise machine and adjust the height to fit you.
+Подъемы рук в стороны в тренажере|S|Take the handles with your arms along your body and your palms facing it.
+Подъемы рук в стороны в тренажере|S|Keep your back straight and your abs tight.
+Подъемы рук в стороны в тренажере|S|Inhale and brace your abs. Exhale and raise your arms out to the sides to shoulder level.
+Подъемы рук в стороны в тренажере|S|Focus on the shoulder muscles working, especially the side delts.
+Подъемы рук в стороны в тренажере|S|Keep the movement smooth and controlled and avoid jerking.
+Подъемы рук в стороны в тренажере|S|Slowly return your arms to the starting position.
+Подъемы рук в стороны в тренажере|M|Shrugging the shoulder girdle toward the ears brings in the traps and reduces the stimulus for the side delts.
+Подъемы рук в стороны в тренажере|M|Swaying the torso at the start moves the load to momentum instead of muscle contraction.
+Подъемы рук в стороны в тренажере|M|A wrong seat height misaligns the machine's pivot with the shoulder joints and overloads the connective tissue.
+Подъемы рук в стороны в тренажере|T|Adjust the seat so the pivot of the levers is exactly in line with your shoulder joints.
+Подъемы рук в стороны в тренажере|T|Make a clear one-second pause at the top of the path to strengthen the peak delt contraction.
+Подъемы рук в стороны в тренажере|T|Lower the levers slowly and under control over two to three seconds and do not let the weight drop to the start.
+Подъемы гантелей перед собой|M|Swinging the torso and throwing the weights up with momentum reduce the load on the front delt and overload the lower back.
+Подъемы гантелей перед собой|M|Raising the dumbbells well above parallel to the floor moves the tension to the traps and raises the risk of shoulder impingement.
+Подъемы гантелей перед собой|M|Fully straightening the arms and locking the elbows puts excess pressure on the elbow ligaments.
+Подъемы гантелей перед собой|T|Keep a light, fixed bend in the elbows through the whole movement.
+Подъемы гантелей перед собой|T|Make a short pause at the top for an emphasized peak contraction of the delts.
+Подъемы гантелей перед собой|T|To reduce shoulder discomfort, turn the hands so the palms face each other and use a neutral grip.
+Разведения на задние дельты с гантелями|M|Using dumbbells that are too heavy makes the torso swing with momentum and takes the target load off the rear delts.
+Разведения на задние дельты с гантелями|M|Bending the elbows too much turns the raise into a row, shifting the emphasis to the lats and biceps.
+Разведения на задние дельты с гантелями|M|Rounding the back in the bent-over position puts dangerous load on the lower back.
+Разведения на задние дельты с гантелями|T|Keep the elbows slightly bent and drive the movement through the elbows up and out.
+Разведения на задние дельты с гантелями|T|Hold the torso in a steady bend, almost parallel to the floor, keeping the spine neutral.
+Разведения на задние дельты с гантелями|T|Pause for a second at the top for an emphasized contraction of the target muscles.
+Обратные разведения сидя в тренажере|M|Shrugging the shoulders toward the ears during the fly overloads the upper traps and switches the rear delts off.
+Обратные разведения сидя в тренажере|M|Bending the elbows too much turns the isolating fly into a row, reducing the target mechanical tension.
+Обратные разведения сидя в тренажере|M|Lifting the chest off the pad brings in torso momentum and overloads the lower back.
+Обратные разведения сидя в тренажере|T|Adjust the seat so the machine handles are at shoulder or collarbone level.
+Обратные разведения сидя в тренажере|T|Keep a small constant angle in the elbow joints through the whole range.
+Обратные разведения сидя в тренажере|T|Initiate the movement by taking the elbows back and out without clamping the neck.
+Подъем штанги на бицепс|M|Swaying the torso and using momentum reduce the load on the biceps and overload the lower back.
+Подъем штанги на бицепс|M|Bringing the elbows forward at the top moves part of the tension from the biceps to the front delts.
+Подъем штанги на бицепс|M|Not fully extending the arms at the bottom shortens the working range and reduces the muscle stimulus.
+Подъем штанги на бицепс|M|Bending the wrists back puts excess pressure on the wrist joints and can inflame the ligaments.
+Подъем штанги на бицепс|T|If your wrists are uncomfortable, swap the straight bar for a curved EZ bar with a grip that is more natural for the joints.
+Подъем штанги на бицепс|T|Keep the elbows still at your sides through the whole path.
+Подъем штанги на бицепс|T|Lowering the bar should take two to three seconds to fully work the biceps in the eccentric phase.
+Подъем EZ-штанги на бицепс|M|Swaying the torso and using back momentum takes the load off the biceps and overloads the lower back.
+Подъем EZ-штанги на бицепс|M|Bringing the elbows forward at the top of the lift shifts the tension to the front delts.
+Подъем EZ-штанги на бицепс|M|Dropping the bar fast without controlling the eccentric phase reduces the growth stimulus and strains the elbow tendons.
+Подъем EZ-штанги на бицепс|T|Press the elbows to the torso and keep them still through the whole path.
+Подъем EZ-штанги на бицепс|T|At the top of the range make a clear one-second pause with peak biceps tension.
+Подъем EZ-штанги на бицепс|T|Keep the hands in line with the forearms and do not let the wrists bend back under the weight of the bar.
+Подъём штанги на бицепс сидя|S|Sit down with the barbell in your hands and your elbows resting on your thighs.
+Подъём штанги на бицепс сидя|S|Bend your arms and raise the bar toward your shoulders.
+Подъём штанги на бицепс сидя|S|Squeeze the biceps.
+Подъём штанги на бицепс сидя|S|Lower until your arms are almost straight.
+Подъём штанги на бицепс сидя|M|Lifting the elbows off the thighs.
+Подъём штанги на бицепс сидя|M|Jerking with the back.
+Подъём штанги на бицепс сидя|M|A partial range.
+Подъём штанги на бицепс сидя|M|Too heavy a weight.
+Подъём штанги на бицепс сидя|T|Keep the elbows fixed.
+Подъём штанги на бицепс сидя|T|Use less weight than when standing.
+Подъём штанги на бицепс сидя|T|Lower smoothly.
+Подъем гантелей на бицепс|M|Swaying the torso to throw the weight up takes the target load off the biceps and adds strain to the lower back.
+Подъем гантелей на бицепс|M|Bringing the elbows forward during the curl shifts the emphasis to the front delts.
+Подъем гантелей на бицепс|M|Dropping the dumbbells in the negative phase removes the eccentric load and lowers the productivity of the rep.
+Подъем гантелей на бицепс|M|Bending the wrists back at the top overloads the wrist joints.
+Подъем гантелей на бицепс|T|Keep the elbows still at your sides through the whole range of motion.
+Подъем гантелей на бицепс|T|At the top of the path pause for a second with maximal static biceps tension.
+Подъем гантелей на бицепс|T|Lower the dumbbells under control, spending about two to three seconds on the eccentric phase.
+Поочередные сгибания на бицепс на наклонной скамье|M|Bringing the elbow forward during the lift moves the load from the biceps to the front delt.
+Поочередные сгибания на бицепс на наклонной скамье|M|Lowering the dumbbell too fast removes the eccentric phase and raises the risk of tendon injury.
+Поочередные сгибания на бицепс на наклонной скамье|M|Lifting the back or shoulders off the bench turns the isolated movement into torso cheating.
+Поочередные сгибания на бицепс на наклонной скамье|M|A bench set too low, below 45 degrees, puts excess stress on the shoulder joints without extra benefit for the biceps.
+Поочередные сгибания на бицепс на наклонной скамье|T|The best bench angle is 45 to 60 degrees, balancing the muscle stretch and shoulder comfort.
+Поочередные сгибания на бицепс на наклонной скамье|T|At the bottom straighten the arm under control, keeping constant muscle tension.
+Поочередные сгибания на бицепс на наклонной скамье|T|Start turning the hand palm up from the middle of the range for maximal peak contraction.
