@@ -54,6 +54,13 @@ class ProgramNotFoundError(Exception):
         super().__init__(self.message)
 
 
+class ProgramTooLongError(Exception):
+    message = "A day of the program is longer than the time there is."
+
+    def __init__(self) -> None:
+        super().__init__(self.message)
+
+
 class WorkoutNotFoundError(Exception):
     message = "Workout not found."
 

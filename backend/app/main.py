@@ -30,6 +30,7 @@ from app.domain.exceptions import (
     InvalidInitDataError,
     LimitNotFoundError,
     ProgramNotFoundError,
+    ProgramTooLongError,
     WorkoutNotFoundError,
 )
 
@@ -41,6 +42,7 @@ _ERROR_STATUSES: dict[type[Exception], int] = {
     ExerciseInUseError: 409,
     ImportNotFoundError: 404,
     ProgramNotFoundError: 404,
+    ProgramTooLongError: 409,
     WorkoutNotFoundError: 404,
     LimitNotFoundError: 404,
     IncompleteMappingError: 422,

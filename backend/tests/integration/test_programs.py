@@ -190,3 +190,106 @@ async def test_analysis_of_a_program_is_private_and_lists_what_is_missing(
     other = {"X-Init-Data": make_init_data(OTHER_ID)}
     assert (await client.get(url, headers=other)).status_code == 404
     assert (await client.get("/api/programs/999999/analysis", headers=me)).status_code == 404
+
+
+async def test_improvement_offers_exercises_and_makes_a_copy_with_what_changed(
+    client: AsyncClient, me: dict[str, str], database: asyncpg.Connection
+) -> None:
+    bench = await exercise_id(client, me, "жим штанги лежа")
+    original = await create(client, me, program(day("А", item(bench, sets=4))))
+    url = f"/api/programs/{original['id']}/improvement"
+
+    offered = (await client.get(url, headers=me)).json()
+    abs_gap = next(g for g in offered["gaps"] if g["muscle"] == "abs")
+    assert abs_gap["kind"] == "missing"
+    assert 1 <= len(abs_gap["options"]) <= 3
+    assert abs_gap["day_id"] == original["days"][0]["id"]
+
+    pick = abs_gap["options"][0]
+    body = {
+        "choices": [
+            {
+                "muscle": "abs",
+                "exercise_id": pick["exercise_id"],
+                "day_id": abs_gap["day_id"],
+                "sets": abs_gap["sets_per_visit"],
+            }
+        ]
+    }
+    made = await client.post(url, json=body, headers=me)
+    assert made.status_code == 201, made.text
+    copy = made.json()
+    assert copy["id"] != original["id"]
+    assert copy["is_active"] is True
+    assert [e["exercise_id"] for e in copy["days"][0]["exercises"]] == [bench, pick["exercise_id"]]
+    assert any(
+        a["reason"] == "added" and a["muscle"] == "abs" and a["added"] == pick["name"]
+        for a in copy["adjustments"]
+    )
+    # The program it came from stays as it was, no longer the active one.
+    kept = (await client.get(f"/api/programs/{original['id']}", headers=me)).json()
+    assert len(kept["days"][0]["exercises"]) == 1
+    assert kept["is_active"] is False
+
+
+async def test_a_day_that_grows_too_long_asks_what_to_do(
+    client: AsyncClient, me: dict[str, str], database: asyncpg.Connection
+) -> None:
+    bench = await exercise_id(client, me, "жим штанги лежа")
+    curl = await exercise_id(client, me, "Barbell Curl")
+    created = await create(client, me, program(day("А", item(bench), item(curl, sets=3))))
+    await client.put("/api/profile", json={"minutes": 20, "onboarded": True}, headers=me)
+    url = f"/api/programs/{created['id']}/improvement"
+    gap = next(
+        g for g in (await client.get(url, headers=me)).json()["gaps"] if g["muscle"] == "abs"
+    )
+    choice = {
+        "muscle": "abs",
+        "exercise_id": gap["options"][0]["exercise_id"],
+        "day_id": gap["day_id"],
+        "sets": 4,
+    }
+
+    shown = (await client.post(f"{url}/preview", json={"choices": [choice]}, headers=me)).json()
+    assert shown["days"][0]["over"] is True
+    assert (await client.post(url, json={"choices": [choice]}, headers=me)).status_code == 409
+
+    # The two exercises of the day are its main ones: there is nothing minor to take out.
+    nothing = await client.post(url, json={"choices": [choice], "time": "trim"}, headers=me)
+    assert nothing.status_code == 409
+
+    kept = await client.post(url, json={"choices": [choice], "time": "extend"}, headers=me)
+    assert kept.status_code == 201
+    minutes = (await client.get("/api/profile", headers=me)).json()["minutes"]
+    assert minutes > 20 and minutes % 5 == 0
+
+
+async def test_minor_exercises_are_taken_out_when_the_person_asks_for_it(
+    client: AsyncClient, me: dict[str, str]
+) -> None:
+    bench = await exercise_id(client, me, "жим штанги лежа")
+    row = await exercise_id(client, me, "Barbell Row")
+    curl = await exercise_id(client, me, "Barbell Curl")
+    created = await create(
+        client, me, program(day("А", item(bench), item(row), item(curl, sets=3)))
+    )
+    await client.put("/api/profile", json={"minutes": 30, "onboarded": True}, headers=me)
+    url = f"/api/programs/{created['id']}/improvement"
+    gaps = (await client.get(url, headers=me)).json()["gaps"]
+    gap = next(g for g in gaps if g["muscle"] == "abs")
+    choice = {
+        "muscle": "abs",
+        "exercise_id": gap["options"][0]["exercise_id"],
+        "day_id": gap["day_id"],
+        "sets": 4,
+    }
+    shown = (
+        await client.post(f"{url}/preview", json={"choices": [choice], "time": "trim"}, headers=me)
+    ).json()["days"][0]
+    assert shown["removed"] == ["Подъём штанги на бицепс"]
+
+    made = await client.post(url, json={"choices": [choice], "time": "trim"}, headers=me)
+    assert made.status_code == 201, made.text
+    ids = [e["exercise_id"] for e in made.json()["days"][0]["exercises"]]
+    assert curl not in ids and choice["exercise_id"] in ids
+    assert any(a["reason"] == "time" for a in made.json()["adjustments"])

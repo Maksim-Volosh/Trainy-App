@@ -1,7 +1,16 @@
 from fastapi import APIRouter, Depends, Query, status
 
 from app.api.dependencies import get_container, get_current_user
-from app.api.schemas.analysis import AnalysisResponse, map_result_to_response
+from app.api.schemas.analysis import (
+    AnalysisResponse,
+    ImprovementResponse,
+    ImprovePreviewResponse,
+    ImproveRequest,
+    map_lengths_to_response,
+    map_request_to_choices,
+    map_result_to_response,
+    map_suggestions_to_response,
+)
 from app.api.schemas.program import (
     ProgramDefaultsResponse,
     ProgramRequest,
@@ -102,6 +111,47 @@ async def analyze_program(
     container: RequestContainer = Depends(get_container),
 ) -> AnalysisResponse:
     return map_result_to_response(await container.analyze_program().execute(user.id, program_id))
+
+
+@router.get("/{program_id}/improvement", response_model=ImprovementResponse)
+async def get_improvement(
+    program_id: int,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> ImprovementResponse:
+    return map_suggestions_to_response(
+        await container.improve_program().suggestions(user.id, program_id)
+    )
+
+
+@router.post("/{program_id}/improvement/preview", response_model=ImprovePreviewResponse)
+async def preview_improvement(
+    program_id: int,
+    request: ImproveRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> ImprovePreviewResponse:
+    lengths = await container.improve_program().preview(
+        user.id, program_id, map_request_to_choices(request), request.time
+    )
+    return map_lengths_to_response(lengths)
+
+
+@router.post(
+    "/{program_id}/improvement",
+    response_model=ProgramResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def apply_improvement(
+    program_id: int,
+    request: ImproveRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> ProgramResponse:
+    new_id = await container.improve_program().apply(
+        user.id, program_id, map_request_to_choices(request), request.time
+    )
+    return map_program_to_response(await container.manage_programs().get(user.id, new_id))
 
 
 @router.get("/{program_id}", response_model=ProgramResponse)

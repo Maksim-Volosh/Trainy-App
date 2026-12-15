@@ -3,6 +3,7 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 
+from app.domain.entities.exercise import Muscle
 from app.domain.entities.preferences import Area
 from app.domain.entities.program import (
     AdjustmentEntity,
@@ -74,10 +75,12 @@ class AdjustmentData(BaseModel):
     """What was left out of a made program because of an area, and what took its place."""
 
     day: str
-    area: Area
+    area: Area | None
     excluded: bool
     removed: str
     added: str | None
+    reason: str
+    muscle: Muscle | None
 
 
 def map_adjustment_to_data(adjustment: AdjustmentEntity) -> AdjustmentData:

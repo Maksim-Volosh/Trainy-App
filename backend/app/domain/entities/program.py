@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
 
+from app.domain.entities.exercise import Muscle
 from app.domain.entities.preferences import Area
 from app.engine.types import Progression, Scheme, Target
 
@@ -60,13 +61,20 @@ class DayEntity:
 
 @dataclass(frozen=True)
 class AdjustmentEntity:
-    """An exercise left out of a made program because of an area, and what took its place."""
+    """What was changed in a made program and why.
+
+    By default an exercise left out because of an area and what took its place; with `reason`
+    "added" an exercise added for a muscle that had too few sets, with "time" one taken out
+    because the day got longer than the time there is.
+    """
 
     day: str
-    area: Area
+    area: Area | None
     excluded: bool  # the area is left out entirely; otherwise only spared
     removed: str  # names, as they were when the program was made
     added: str | None
+    reason: str = "area"
+    muscle: Muscle | None = None
 
 
 @dataclass(frozen=True)

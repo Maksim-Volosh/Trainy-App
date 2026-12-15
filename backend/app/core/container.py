@@ -24,6 +24,7 @@ from app.application.use_cases.get_history_insights import GetHistoryInsights
 from app.application.use_cases.get_muscle_progress import GetMuscleProgress
 from app.application.use_cases.get_progress import GetProgress
 from app.application.use_cases.get_today import GetToday
+from app.application.use_cases.improve_program import ImproveProgram
 from app.application.use_cases.list_history import ListHistory
 from app.application.use_cases.log_sets import LogSets
 from app.application.use_cases.manage_limits import ManageLimits
@@ -167,6 +168,19 @@ class RequestContainer:
             self.rest_rules(),
             self._settings.program_norms,
             self._settings.engine,
+        )
+
+    def improve_program(self) -> ImproveProgram:
+        return ImproveProgram(
+            PreferencesRepository(self._session),
+            self._exercises(),
+            ProgramRepository(self._session),
+            LimitRepository(self._session),
+            self.save_program(),
+            self.rest_rules(),
+            self._settings.program_norms,
+            self._settings.engine,
+            UnitOfWork(self._session),
         )
 
     def manage_programs(self) -> ManagePrograms:
