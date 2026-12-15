@@ -17,6 +17,7 @@ import {
   type SetValues,
   type WorkoutExercise,
 } from '../api/client';
+import { Thumb } from '../animations/ExerciseVideo';
 import { Chips, Sheet } from '../components';
 import { RecordMark } from '../RecordMark';
 import { formatClock, formatNumber, formatWeight, parseNumber, today } from '../format';
@@ -286,11 +287,7 @@ function ReplacePanel(props: {
                 props.onClose();
               }}
             >
-              {exercise.image ? (
-                <img src={exercise.image} alt="" loading="lazy" />
-              ) : (
-                <span className="thumb" />
-              )}
+              <Thumb slug={exercise.slug ?? null} image={exercise.image} />
               <span>
                 {exercise.name}
                 {exercise.is_done && <small>{t('replace.done')}</small>}

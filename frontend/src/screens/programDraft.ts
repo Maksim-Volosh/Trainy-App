@@ -20,6 +20,7 @@ export interface ItemDraft extends TargetDraft {
   key: number;
   exercise_id: number;
   name: string;
+  slug?: string | null; // of a library exercise, for the thumbnail
   rest: string;
   /** Without own settings the program's are used, and the fields here are ignored. */
   custom: boolean;
@@ -110,6 +111,7 @@ export function toDraft(program: Program): Draft {
         key: newKey(),
         exercise_id: item.exercise_id,
         name: item.name,
+        slug: item.slug ?? null,
         rest: item.rest_seconds === null ? '' : `${item.rest_seconds}`,
         custom: item.custom,
         priority: item.priority ?? null,

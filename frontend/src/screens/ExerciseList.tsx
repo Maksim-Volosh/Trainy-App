@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { searchExercises, type Equipment, type ExerciseSummary, type Muscle } from '../api/client';
 import { LoadError, Sheet, Skeleton } from '../components';
 import { options, t } from '../i18n';
+import { Thumb } from '../animations/ExerciseVideo';
 import { useLoad } from '../useLoad';
 
 const SEARCH_DELAY_MS = 250;
@@ -156,11 +157,7 @@ export function ExerciseList({ version, onOpen, onCreate }: Props) {
             {items.map((exercise) => (
               <li key={exercise.id}>
                 <button type="button" className="item" onClick={() => onOpen(exercise)}>
-                  {exercise.image ? (
-                    <img src={exercise.image} alt="" loading="lazy" />
-                  ) : (
-                    <span className="thumb" />
-                  )}
+                  <Thumb slug={exercise.slug ?? null} image={exercise.image} />
                   <span>
                     {exercise.name}
                     <small>

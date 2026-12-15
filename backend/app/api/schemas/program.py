@@ -58,6 +58,7 @@ class ProgramRequest(BaseModel):
 
 class DayExerciseResponse(DayExerciseData):
     name: str
+    slug: str | None = None
 
 
 class DayResponse(BaseModel):
@@ -128,6 +129,7 @@ def map_program_to_response(program: ProgramEntity) -> ProgramResponse:
                 exercises=[
                     DayExerciseResponse(
                         name=item.name,
+                        slug=item.slug,
                         exercise_id=item.plan.exercise_id,
                         scheme=item.plan.scheme,
                         sets=item.plan.sets,

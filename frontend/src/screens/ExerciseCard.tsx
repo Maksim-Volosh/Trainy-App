@@ -19,6 +19,7 @@ import { SuggestionBlock } from './SuggestionBlock';
 import { WhySheet } from './Why';
 import { Technique } from './Technique';
 import { ExerciseAnimation, hasAnimation } from '../animations/ExerciseAnimation';
+import { ExerciseVideo, useHasVideo } from '../animations/ExerciseVideo';
 import { Icon } from '../icons';
 
 interface Props {
@@ -221,6 +222,7 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
   }, [id, version]);
   const { data: exercise, error, reload } = useLoad(load);
   const [deleteProblem, setDeleteProblem] = useState<TranslationKey>();
+  const hasVideo = useHasVideo(exercise?.slug ?? null);
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!exercise) return <Skeleton />;
@@ -252,8 +254,9 @@ export function ExerciseCard({ id, version, onEdit, onDeleted, onHistory, onSave
           {t('card.allHistory', { count: `${exercise.history.length}` })}
         </button>
       )}
-      <ExerciseAnimation slug={exercise.slug} />
-      {!hasAnimation(exercise.slug) && exercise.images.length > 0 && (
+      {hasVideo && exercise.slug !== null && <ExerciseVideo slug={exercise.slug} />}
+      {!hasVideo && <ExerciseAnimation slug={exercise.slug} />}
+      {!hasVideo && !hasAnimation(exercise.slug) && exercise.images.length > 0 && (
         <div className="row">
           {exercise.images.map((url) => (
             <img key={url} className="photo" src={url} alt="" />

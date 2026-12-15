@@ -120,7 +120,7 @@ test('asks before leaving unsaved changes', async () => {
   expect(screen.getByLabelText('Название')).toBeTruthy();
 });
 
-test('shows a program to read and sets up one exercise alone', async () => {
+test('shows a program to read and opens the card of an exercise', async () => {
   const target = { scheme: 'straight', progression: 'reps', sets: 3, reps_low: 8, reps_high: 12 };
   const program = {
     id: 5,
@@ -159,12 +159,8 @@ test('shows a program to read and sets up one exercise alone', async () => {
   expect(screen.queryByLabelText('Название')).toBeNull();
   expect(screen.queryByLabelText('Подходы')).toBeNull();
   fireEvent.click(row);
-  fireEvent.click(screen.getByLabelText('Свои настройки'));
-  fireEvent.change(screen.getByLabelText('Подходы'), { target: { value: '5' } });
-  fireEvent.click(screen.getByText('Сохранить'));
 
-  await vi.waitFor(() => expect(requests.at(-1)?.method).toBe('PUT'));
-  expect(requests.at(-1)?.body).toMatchObject({
-    days: [{ id: 1, exercises: [{ exercise_id: 7, sets: 5, custom: true }] }],
-  });
+  // The card of the exercise opens; the program is not touched.
+  await vi.waitFor(() => expect(requests.at(-1)?.url).toContain('/api/exercises/7'));
+  expect(requests.some((r) => r.method === 'PUT')).toBe(false);
 });

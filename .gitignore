@@ -18,3 +18,8 @@ reports/
 
 # Texts collected from other sites stay on this computer only
 tools/exercises/
+tools/gloox_videos/videos/
+tools/gloox_videos/report.md
+tools/gloox_videos/web/
+tools/gloox_videos/pages_cache.json
+tools/gloox_videos/run*.log

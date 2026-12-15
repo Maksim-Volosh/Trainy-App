@@ -195,6 +195,7 @@ class ReplacementData(BaseModel):
     name: str
     is_done: bool
     image: str | None
+    slug: str | None = None
 
 
 def map_data_to_values(data: SetValuesData) -> SetValues:
@@ -316,4 +317,5 @@ def map_to_replacement(
         name=exercise.name,
         is_done=is_done,
         image=image_base_url + exercise.images[0] if exercise.images else None,
+        slug=exercise.slug,
     )

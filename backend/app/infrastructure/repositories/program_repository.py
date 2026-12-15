@@ -97,15 +97,15 @@ class ProgramRepository(IProgramRepository):
             .order_by(ProgramDayModel.position, ProgramDayModel.id)
         )
         items = await self._session.execute(
-            select(ProgramExerciseModel, ExerciseModel.name_ru)
+            select(ProgramExerciseModel, ExerciseModel.name_ru, ExerciseModel.slug)
             .join(ExerciseModel, ExerciseModel.id == ProgramExerciseModel.exercise_id)
             .join(ProgramDayModel, ProgramDayModel.id == ProgramExerciseModel.day_id)
             .where(ProgramDayModel.program_id == program_id)
             .order_by(ProgramExerciseModel.position, ProgramExerciseModel.id)
         )
         by_day: dict[int, list[NamedDayExerciseEntity]] = {}
-        for model, name in items:
-            named = NamedDayExerciseEntity(name, map_model_to_plan(model))
+        for model, name, slug in items:
+            named = NamedDayExerciseEntity(name, map_model_to_plan(model), slug)
             by_day.setdefault(model.day_id, []).append(named)
         return ProgramEntity(
             id=program.id,

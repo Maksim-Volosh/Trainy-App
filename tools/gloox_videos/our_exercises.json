@@ -1,0 +1,2417 @@
+[
+ {
+  "slug": "bench-press",
+  "name_ru": "Жим штанги лежа",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "incline-bench-press",
+  "name_ru": "Жим штанги лежа на наклонной скамье",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "decline-bench-press",
+  "name_ru": "Жим штанги лежа на наклонной скамье (головой вниз)",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "close-grip-bench",
+  "name_ru": "Жим штанги лежа узким хватом",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "db-bench-press",
+  "name_ru": "Жим гантелей лежа",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "incline-db-press",
+  "name_ru": "Жим гантелей лежа на наклонной скамье",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "decline-db-press",
+  "name_ru": "Жим гантелей лежа на наклонной скамье (головой вниз)",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "machine-chest-press",
+  "name_ru": "Жим лежа в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "hammer-incline-press",
+  "name_ru": "Жим на наклонной скамье в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "hammer-decline-press",
+  "name_ru": "Жим на наклонной скамье в тренажере (головой вниз)",
+  "equipment": "machine"
+ },
+ {
+  "slug": "smith-bench-press",
+  "name_ru": "Жим лежа в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "smith-incline-press",
+  "name_ru": "Жим лежа на наклонной скамье в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "dips-chest",
+  "name_ru": "Отжимания на брусьях",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "push-ups",
+  "name_ru": "Отжимания от пола",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "db-fly",
+  "name_ru": "Разведения гантелей лежа",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "incline-db-fly",
+  "name_ru": "Разведения гантелей на наклонной скамье",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "pec-deck",
+  "name_ru": "Сведение рук в тренажере бабочка",
+  "equipment": "machine"
+ },
+ {
+  "slug": "cable-crossover",
+  "name_ru": "Сведение рук в верхнем кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "pull-ups",
+  "name_ru": "Подтягивания",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "chin-ups",
+  "name_ru": "Подтягивания обратным хватом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "assisted-pull-ups",
+  "name_ru": "Подтягивания с поддержкой",
+  "equipment": "machine"
+ },
+ {
+  "slug": "lat-pulldown",
+  "name_ru": "Тяга верхнего блока",
+  "equipment": "cable"
+ },
+ {
+  "slug": "close-pulldown",
+  "name_ru": "Тяга верхнего блока с V-рукояткой",
+  "equipment": "cable"
+ },
+ {
+  "slug": "machine-pulldown",
+  "name_ru": "Тяга верхнего блока в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "straight-arm-pulldown",
+  "name_ru": "Пуловер в блочном тренажере на прямых руках",
+  "equipment": "cable"
+ },
+ {
+  "slug": "db-pullover",
+  "name_ru": "Пуловер с гантелью",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "barbell-row",
+  "name_ru": "Тяга штанги в наклоне",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "pendlay-row",
+  "name_ru": "Тяга штанги Пендлея",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "tbar-row",
+  "name_ru": "Тяга Т-грифа в тренажере",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "db-row",
+  "name_ru": "Тяга гантели одной рукой в наклоне",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "incline-db-row",
+  "name_ru": "Тяга гантелей на наклонной скамье",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "smith-row",
+  "name_ru": "Тяга в наклоне в Смите",
+  "equipment": "smith"
+ },
+ {
+  "slug": "cable-row",
+  "name_ru": "Тяга нижнего блока сидя",
+  "equipment": "cable"
+ },
+ {
+  "slug": "hammer-row",
+  "name_ru": "Тяга в тренажере сидя",
+  "equipment": "machine"
+ },
+ {
+  "slug": "inverted-row",
+  "name_ru": "Горизонтальные подтягивания",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "face-pull",
+  "name_ru": "Протяжка к лицу с канатом стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "barbell-shrug",
+  "name_ru": "Шраги со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "db-shrug",
+  "name_ru": "Шраги с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "ohp",
+  "name_ru": "Жим штанги над головой стоя",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "seated-bb-press",
+  "name_ru": "Жим штанги сидя над головой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "db-shoulder-press",
+  "name_ru": "Жим гантелей на плечи сидя",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "arnold-press",
+  "name_ru": "Жим Арнольда",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "machine-shoulder-press",
+  "name_ru": "Жим на плечи сидя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "smith-shoulder-press",
+  "name_ru": "Жим на плечи в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "upright-row",
+  "name_ru": "Тяга штанги к подбородку",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "db-lateral-raise",
+  "name_ru": "Подъемы гантелей в стороны стоя",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "cable-lateral-raise",
+  "name_ru": "Подъем одной руки в сторону в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "machine-lateral-raise",
+  "name_ru": "Подъемы рук в стороны в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "front-db-raise",
+  "name_ru": "Подъемы гантелей перед собой",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "rear-db-raise",
+  "name_ru": "Разведения на задние дельты с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "rear-machine-fly",
+  "name_ru": "Обратные разведения сидя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "barbell-curl",
+  "name_ru": "Подъем штанги на бицепс",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "ez-curl",
+  "name_ru": "Подъем EZ-штанги на бицепс",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "seated-bb-curl",
+  "name_ru": "Подъём штанги на бицепс сидя",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "db-curl",
+  "name_ru": "Подъем гантелей на бицепс",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "incline-db-curl",
+  "name_ru": "Поочередные сгибания на бицепс на наклонной скамье",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "hammer-curl",
+  "name_ru": "Молотковые сгибания с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "preacher-curl",
+  "name_ru": "Подъем штанги на бицепс на скамье Скотта",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "db-preacher-curl",
+  "name_ru": "Подъем гантели на бицепс на скамье Скотта",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "concentration-curl",
+  "name_ru": "Концентрированные сгибания с гантелью",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "cable-curl",
+  "name_ru": "Подъем на бицепс в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "machine-curl",
+  "name_ru": "Сгибания на бицепс в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "rope-pushdown",
+  "name_ru": "Разгибания на трицепс с канатом",
+  "equipment": "cable"
+ },
+ {
+  "slug": "bar-pushdown",
+  "name_ru": "Разгибания рук на блоке",
+  "equipment": "cable"
+ },
+ {
+  "slug": "overhead-rope-extension",
+  "name_ru": "Разгибания на трицепс в верхнем блоке над головой",
+  "equipment": "cable"
+ },
+ {
+  "slug": "skull-crusher",
+  "name_ru": "Французский жим лежа со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "db-overhead-extension",
+  "name_ru": "Разгибания над головой на наклонной скамье с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "kickback",
+  "name_ru": "Разгибания рук с гантелью в наклоне",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "dips-triceps",
+  "name_ru": "Отжимания на брусьях (трицепс)",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "assisted-dips",
+  "name_ru": "Брусья в гравитроне",
+  "equipment": "machine"
+ },
+ {
+  "slug": "bench-dips",
+  "name_ru": "Обратные отжимания от скамьи",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "squat",
+  "name_ru": "Приседания со штангой на спине",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "front-squat",
+  "name_ru": "Фронтальные приседания со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "smith-squat",
+  "name_ru": "Приседания в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "hack-squat",
+  "name_ru": "Гакк-приседания",
+  "equipment": "machine"
+ },
+ {
+  "slug": "leg-press",
+  "name_ru": "Жим ногами под углом 45 градусов",
+  "equipment": "machine"
+ },
+ {
+  "slug": "leg-press-machine",
+  "name_ru": "Жим ногами сидя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "goblet-squat",
+  "name_ru": "Приседания с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "db-lunge",
+  "name_ru": "Выпады с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "bulgarian-split-squat",
+  "name_ru": "Болгарские приседания с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "step-up",
+  "name_ru": "Зашагивания на платформу с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "leg-extension",
+  "name_ru": "Разгибания ног в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "deadlift",
+  "name_ru": "Становая тяга со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "romanian-deadlift",
+  "name_ru": "Румынская становая тяга",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "db-romanian-deadlift",
+  "name_ru": "Румынская становая тяга с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "sumo-deadlift",
+  "name_ru": "Становая тяга сумо",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "hip-thrust",
+  "name_ru": "Ягодичный мостик со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "good-morning",
+  "name_ru": "Наклоны со штангой на плечах",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "back-extension",
+  "name_ru": "Гиперэкстензия",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "cable-pull-through",
+  "name_ru": "Протяжка на нижнем блоке",
+  "equipment": "cable"
+ },
+ {
+  "slug": "glute-kickback",
+  "name_ru": "Махи ногой назад в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "lying-leg-curl",
+  "name_ru": "Сгибания ног лежа в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "seated-leg-curl",
+  "name_ru": "Сгибания ног сидя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "hip-abduction",
+  "name_ru": "Отведение бедер сидя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "hip-adduction",
+  "name_ru": "Приведение бедер сидя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "standing-calf-raise",
+  "name_ru": "Подъемы на носки стоя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "seated-calf-raise",
+  "name_ru": "Подъемы на носки сидя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "leg-press-calf-raise",
+  "name_ru": "Подъемы на носки в тренажере для жима ног",
+  "equipment": "machine"
+ },
+ {
+  "slug": "crunch",
+  "name_ru": "Скручивания",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "cable-crunch",
+  "name_ru": "Скручивания на коленях в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "machine-crunch",
+  "name_ru": "Скручивания в тренажере сидя",
+  "equipment": "machine"
+ },
+ {
+  "slug": "hanging-leg-raise",
+  "name_ru": "Подъемы ног в висе",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "ab-rollout",
+  "name_ru": "Прокат ролика",
+  "equipment": "other"
+ },
+ {
+  "slug": "plank",
+  "name_ru": "Планка",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "russian-twist",
+  "name_ru": "Русские скручивания с гантелью",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-fb200995a4",
+  "name_ru": "Жим штанги лежа широким хватом",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-54f940d9c6",
+  "name_ru": "Пуловер со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-e03a0c2fd3",
+  "name_ru": "Пуловер со штангой с согнутыми руками",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-030cadac03",
+  "name_ru": "Жим Свенда с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-645aa90136",
+  "name_ru": "Пуловер с гантелью на наклонной скамье",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-834824a0df",
+  "name_ru": "Пуловер с гантелью на наклонной скамье вниз",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-a9d1c2408b",
+  "name_ru": "Разведения гантелей на наклонной скамье (головой вниз)",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-f1e65a51fa",
+  "name_ru": "Жим в тренажере на грудь",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-cf6473bf35",
+  "name_ru": "Разведение рук на наклонной скамье в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-c3af1aa644",
+  "name_ru": "Сведения рук в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-6cdb25b82f",
+  "name_ru": "Жим в блочном тренажере на среднюю часть груди",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-3019ee1765",
+  "name_ru": "Жим в нижнем блоке на грудь",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-b45970e0e1",
+  "name_ru": "Жим на наклонной скамье в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-71bb2b0a38",
+  "name_ru": "Жим на скамье в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-8709e0709c",
+  "name_ru": "Жим от груди сидя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-a5ce2ed105",
+  "name_ru": "Жим от груди стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-9f9f31511c",
+  "name_ru": "Попеременное разведение в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-fa60e398ea",
+  "name_ru": "Разведение рук в кроссовере на наклонной скамье",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-8ec3fa2844",
+  "name_ru": "Разведение рук в кроссовере на наклонной скамье вниз",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-933d1ef26e",
+  "name_ru": "Разведение рук в кроссовере с упором грудью",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-e388a42330",
+  "name_ru": "Разведение рук лежа в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-c3c53242ce",
+  "name_ru": "Разведение рук сидя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-408294af69",
+  "name_ru": "Сведение рук в среднем кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-0097a53dde",
+  "name_ru": "Сведения рук в верхнем блоке",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-b0f36fe2da",
+  "name_ru": "Сведения рук в нижнем блоке",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-661b984a3f",
+  "name_ru": "Сведения рук лежа в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-e06979d55b",
+  "name_ru": "Сведения рук стоя в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-013d2a90ac",
+  "name_ru": "Жим лежа на наклонной скамье в машине Смита (головой вниз)",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-136ed3c660",
+  "name_ru": "Берпи с прыжками в стороны",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-46123ca63b",
+  "name_ru": "Отжимания на коленях",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-59d29865de",
+  "name_ru": "Отжимания на наклонной скамье (вниз головой)",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-e6e34eea08",
+  "name_ru": "Отжимания с наклоном вниз",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-3bfe7cabb8",
+  "name_ru": "Отжимания узким хватом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-0aef094239",
+  "name_ru": "Отжимания на брусьях с отягощением",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-bddf81a9b5",
+  "name_ru": "Жим Свенда на наклонной скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-a05e4bcb2c",
+  "name_ru": "Жим Свенда на скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-506f1e3794",
+  "name_ru": "Жим Свенда с отягощением",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-ba793419ac",
+  "name_ru": "Взятие штанги на грудь и жим",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-047bf44c45",
+  "name_ru": "Гуд морнинг сидя со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-8fc3fe67c9",
+  "name_ru": "Наклоны сидя со штангой (гуд морнинг)",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-a377f29d5b",
+  "name_ru": "Румынская становая тяга сумо со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-7462a825a8",
+  "name_ru": "Тяга одной рукой в наклоне на мине",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-8f447beb75",
+  "name_ru": "Тяга штанги в наклоне на скамье",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-309a6b4689",
+  "name_ru": "Тяга штанги в наклоне обратным хватом",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-386fb652a4",
+  "name_ru": "Тяга штанги к подбородку широким хватом",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-8394f1a7cb",
+  "name_ru": "Тяга штанги лежа на стойке",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-c12da677fa",
+  "name_ru": "Тяга штанги на заднюю дельту на наклонной скамье",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-24de7509fb",
+  "name_ru": "Тяга штанги на наклонной скамье",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-0381cfcae4",
+  "name_ru": "Тяга штанги обратным хватом на наклонной скамье",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-89ecbe46c1",
+  "name_ru": "Тяга штанги узким обратным хватом лежа на стойке",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-882a9c2313",
+  "name_ru": "Обратная тяга гантелей в наклоне",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-d8b7a22912",
+  "name_ru": "Обратные разведения с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-10a0b72ec0",
+  "name_ru": "Подъемы гантелей в стороны в наклоне",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-58f62fc147",
+  "name_ru": "Разведение гантелей лежа на заднюю дельту",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-6e04174046",
+  "name_ru": "Становая тяга с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-69a0c836ae",
+  "name_ru": "Тяга гантелей лежа на заднюю дельту",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-2040e73d3c",
+  "name_ru": "Тяга гантелей нейтральным хватом лежа на стойке",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-4d5ff33c0f",
+  "name_ru": "Тяга гантели",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-f2e8727d4a",
+  "name_ru": "Тяга гантели в наклоне",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-9879ea5ad5",
+  "name_ru": "Тяга гантели в наклоне с поворотом кисти",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-7765a80bf0",
+  "name_ru": "Тяга двух гантелей нейтральным хватом на наклонной скамье",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-13969e3b2b",
+  "name_ru": "Шраги с гантелями на наклонной скамье",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-e9b9ce82ff",
+  "name_ru": "Шраги с гантелями на наклонной скамье вниз",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-d1b97ec042",
+  "name_ru": "Гиперэкстензия на одной ноге под 45°",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-50400de6a5",
+  "name_ru": "Гиперэкстензия под 90°",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-d4cabf27d3",
+  "name_ru": "Подтягивания нейтральным хватом на брусьях",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-ec7b143918",
+  "name_ru": "Подтягивания параллельным хватом на брусьях",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-ace8558395",
+  "name_ru": "Разгибания спины в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-6458ea5d14",
+  "name_ru": "Скручивающая гиперэкстензия под 45°",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-603278ebbd",
+  "name_ru": "Тяга в наклоне V-грифом в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-c230ef8cca",
+  "name_ru": "Тяга в тренажере к верхней части груди",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-670101c4e0",
+  "name_ru": "Тяга нижнего блока в тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-8569831817",
+  "name_ru": "Шраги в тренажере для жима",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-17d2337546",
+  "name_ru": "Боковая тяга с маг хватом в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-6e28d93a56",
+  "name_ru": "Боковая тяга с магнитным хватом в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-ba060b551a",
+  "name_ru": "Высокая тяга в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-88694760fb",
+  "name_ru": "Высокая тяга одной рукой в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-50d7947abf",
+  "name_ru": "Высокая тяга с упором грудью в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-75020607db",
+  "name_ru": "Жим вниз на наклонной скамье в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-6adec3b1e8",
+  "name_ru": "Жим каната вниз стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-937ea08de0",
+  "name_ru": "Контралатеральная тяга на заднюю дельту в наклоне в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-5839316f29",
+  "name_ru": "Обратное разведение лежа в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-babe749029",
+  "name_ru": "Обратное разведение под 45 градусов в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-cd0a6fd421",
+  "name_ru": "Перекрестная тяга верхнего блока в тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-e175dfcd10",
+  "name_ru": "Перекрестная тяга сверху в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-0feeb99752",
+  "name_ru": "Протяжка к лицу с колена в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-5371a9abd2",
+  "name_ru": "Протяжка к лицу стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-ff23a86b6d",
+  "name_ru": "Пуловер лежа с канатом в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-91bfe9a5f6",
+  "name_ru": "Румынская тяга в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-827e01bc29",
+  "name_ru": "Тяга в блочном тренажере с возвышения",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-1616b8795a",
+  "name_ru": "Тяга в наклоне в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-8b95c8e487",
+  "name_ru": "Тяга верхнего блока за голову",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-8d3e78a515",
+  "name_ru": "Тяга верхнего блока сидя с V-рукояткой",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-f0405f27cf",
+  "name_ru": "Тяга верхнего блока широким хватом",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-9abe7bf4ee",
+  "name_ru": "Тяга к подбородку в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-f8293cb77f",
+  "name_ru": "Тяга каната прямыми руками в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-deb6704748",
+  "name_ru": "Тяга каната сверху в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-aa226fcb8d",
+  "name_ru": "Тяга каната снизу в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-a7f6cad57b",
+  "name_ru": "Тяга нижнего блока сидя с прямой спиной с V-рукояткой",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-273a85cafe",
+  "name_ru": "Тяга нижнего блока широким хватом сидя",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-4cc83d8200",
+  "name_ru": "Тяга обратным хватом в наклоне в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-182be253d2",
+  "name_ru": "Тяга одной рукой в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-657f0b82e4",
+  "name_ru": "Тяга одной рукой на наклонной скамье в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-e40fb09690",
+  "name_ru": "Тяга одной рукой с колена в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-d48e8fcd35",
+  "name_ru": "Тяга одной рукой сверху в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-9f7ff3b105",
+  "name_ru": "Тяга одной рукой сидя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-5e2ae2d4a4",
+  "name_ru": "Тяга одной рукой сидя с акцентом на широчайшие в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-32bdeb7053",
+  "name_ru": "Тяга параллельным хватом на полу в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-94f10298ed",
+  "name_ru": "Тяга параллельным хватом с двумя рукоятками в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-83e6850469",
+  "name_ru": "Тяга с поворотом в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-d76dd38734",
+  "name_ru": "Тяга сверху в кроссовере с полной амплитудой",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-6c775beaec",
+  "name_ru": "Тяга сверху стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-74fbbcd620",
+  "name_ru": "Тяга Тибодо (каяк) в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-1d0af1e92d",
+  "name_ru": "Тяга широким хватом сидя под наклоном в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-5f155edde6",
+  "name_ru": "Широкая тяга нейтральным хватом в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-f95f3e544a",
+  "name_ru": "Шраги в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-90c9ee6b07",
+  "name_ru": "Обратная гиперэкстензия в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-2f7a2f36e0",
+  "name_ru": "Становая тяга сумо в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-7d4b31688d",
+  "name_ru": "Обратная планка",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-e3d967ad21",
+  "name_ru": "Обратная планка на локтях",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-2f077f409d",
+  "name_ru": "Поочередный подъем противоположных рук и ног лежа",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-3177c9f553",
+  "name_ru": "Румынская тяга стоя с собственным весом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-8590c216c6",
+  "name_ru": "Становая тяга с касанием голени",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-15f69fb936",
+  "name_ru": "Супермен",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-2e1fb63f0c",
+  "name_ru": "Удержание гиперэкстензии лежа",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-b1bdbf03f1",
+  "name_ru": "Подтягивания параллельным узким хватом с поддержкой",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-8a5e047d53",
+  "name_ru": "Подтягивания узким хватом с поддержкой на брусьях",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-ab450912bd",
+  "name_ru": "Подтягивания широким хватом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-2153e9028e",
+  "name_ru": "Отжимания на брусьях с акцентом на лопатки",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-cb9b4f98bf",
+  "name_ru": "Шраги на брусьях",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-c4048b3fbf",
+  "name_ru": "Гребля на гребном тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-a784e7e48e",
+  "name_ru": "Лыжный эргометр",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-f376e4eba7",
+  "name_ru": "Прокатка ролика для пресса",
+  "equipment": "other"
+ },
+ {
+  "slug": "g-24e0e182f0",
+  "name_ru": "Упражнения с канатами",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-1d083eef98",
+  "name_ru": "Болгарские приседания со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-e15d0ead10",
+  "name_ru": "Выпады со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-5cbe24e5f5",
+  "name_ru": "Обратные выпады со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-4afd983caa",
+  "name_ru": "Олимпийские приседания со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-76d2d6e8ba",
+  "name_ru": "Приседания Джефферсона со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-a130644e3b",
+  "name_ru": "Приседания на одной ноге со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-af958ee514",
+  "name_ru": "Приседания со штангой широкой постановкой ног",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-817b9c4fa6",
+  "name_ru": "Приседания сумо со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-9d34660209",
+  "name_ru": "Проходка выпадами со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-ae1b420a3d",
+  "name_ru": "Сплит-приседания со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-2da1021427",
+  "name_ru": "Фронтальные приседания с лэндмайном",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-d8464e41a5",
+  "name_ru": "Болгарские приседания с гантелями с поддержкой",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-dacdd7e93c",
+  "name_ru": "Обратные выпады с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-b99caea04e",
+  "name_ru": "Плиометрические приседания с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-defc54e91f",
+  "name_ru": "Приседания сумо с гантелью",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-eb0bdd58d5",
+  "name_ru": "Реверанс выпады с гантелью у груди",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-dca12bacbc",
+  "name_ru": "Сплит-приседания с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-f6ae1193db",
+  "name_ru": "Статические выпады с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-02875d26cf",
+  "name_ru": "Трастеры с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-3f22fce714",
+  "name_ru": "Фронтальные приседания с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-6365197020",
+  "name_ru": "Вертикальные приседания в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-d85a4dc187",
+  "name_ru": "Жим ногами под углом в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-0bd2770b71",
+  "name_ru": "Полные гакк-приседания",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-0e35908d54",
+  "name_ru": "Приседания в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-d138b883d6",
+  "name_ru": "Приседания с отведением бедра в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-ae2ef6d5ce",
+  "name_ru": "Отведение бедра в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-f889cdf995",
+  "name_ru": "Приведение бедра в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-c61b571190",
+  "name_ru": "Приведение бедра в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-e2fd10a313",
+  "name_ru": "Фронтальные приседания в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-a7fa902ef3",
+  "name_ru": "Болгарские выпады в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-3c9cebd752",
+  "name_ru": "Полные приседания в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-09523f0413",
+  "name_ru": "Приседания сумо в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-e51b164264",
+  "name_ru": "Становая тяга в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-076216a344",
+  "name_ru": "Воздушные приседания",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-a3c6cbc83b",
+  "name_ru": "Выпады назад с собственным весом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-6194ea791b",
+  "name_ru": "Глубокие приседания заключенного с собственным весом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-e4f211078c",
+  "name_ru": "Зашагивания с собственным весом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-95dc673886",
+  "name_ru": "Изометрические приседания пистолетиком под 90 градусов",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-27fdff3a72",
+  "name_ru": "Мостик на бицепс бедра",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-d89272efea",
+  "name_ru": "Планка с переходом в присед лягушкой",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-963864fc4a",
+  "name_ru": "Подъем корпуса с вставанием",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-77802d9800",
+  "name_ru": "Приседания на одной ноге с поддержкой",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-772627f2b8",
+  "name_ru": "Приседания на скамью с собственным весом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-efd9c58bcc",
+  "name_ru": "Приседания реверанс",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-2494d2f557",
+  "name_ru": "Приседания с вытянутыми руками",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-8bb14bea78",
+  "name_ru": "Прыжки «звездочка»",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-e2fd222a4d",
+  "name_ru": "Пульсирующие приседания с собственным весом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-d48bf40b25",
+  "name_ru": "Разведение ног лежа на животе",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-59aefce3a8",
+  "name_ru": "Прыжки на скакалке",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-38642205ed",
+  "name_ru": "Бег на беговой дорожке",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-ef23415bc1",
+  "name_ru": "Велосипед лежа",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-128c9c7e32",
+  "name_ru": "Велотренажер",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-b0dd5aab0f",
+  "name_ru": "Горизонтальный велотренажер",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-959dc70e4f",
+  "name_ru": "Степпер",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-5fbb377c2b",
+  "name_ru": "Ходьба на беговой дорожке",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-1d9d598b3f",
+  "name_ru": "Ходьба на степпере",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-e28242cd37",
+  "name_ru": "Ходьба на эллиптическом тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-78e74b2694",
+  "name_ru": "Эллиптический тренажер",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-74c235f2c0",
+  "name_ru": "Подъемы гантелей в стороны",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-4085a35715",
+  "name_ru": "Армейский жим стоя",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-285b9b14be",
+  "name_ru": "Жим лэндмайна",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-e386c689ce",
+  "name_ru": "Жим лэндмайна одной рукой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-00e1560981",
+  "name_ru": "Жим штанги на плечи на наклонной скамье",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-b5b569eab4",
+  "name_ru": "Жим штанги сидя из-за головы",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-d6a295eea4",
+  "name_ru": "Подъем штанги перед собой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-969191da65",
+  "name_ru": "Тяга штанги к подбородку для задних дельт",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-dde874199f",
+  "name_ru": "Тяга штанги к подбородку узким хватом",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-3d5427c66f",
+  "name_ru": "Жим гантелей на плечи",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-58f89626cd",
+  "name_ru": "Жим гантелей над головой стоя",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-3895191583",
+  "name_ru": "Подъемы гантелей в стороны сидя",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-130aa80cd5",
+  "name_ru": "Подъемы гантелей в стороны стоя с небольшим сгибом рук",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-87ba0c73a3",
+  "name_ru": "Швунг с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-8fe44d0f1e",
+  "name_ru": "Армейский жим сидя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-fcc4baf096",
+  "name_ru": "Обратные разведения в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-9d331cc979",
+  "name_ru": "Подъем одной руки в сторону в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-3f07b7f6c4",
+  "name_ru": "Подъем рук в стороны с наклоном в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-e09ef8e38c",
+  "name_ru": "Подъемы перед собой в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-f60887ada1",
+  "name_ru": "Подъемы рук в стороны в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-3d2fb80bd8",
+  "name_ru": "Тяга на заднюю дельту стоя в кроссовере с канатом",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-1c89d70730",
+  "name_ru": "Y-подъемы с канатом стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-5c3593b393",
+  "name_ru": "Жим из-за головы в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-b3de8c07e2",
+  "name_ru": "Тяга к подбородку в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-96930e425c",
+  "name_ru": "Планка уголком",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-306b2fd158",
+  "name_ru": "Упражнение на ручном велотренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-da5a6635c3",
+  "name_ru": "Обратные подъемы штанги на бицепс",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-31abfaba0a",
+  "name_ru": "Подъем EZ-штанги на скамье Скотта",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-c7fcd23ec5",
+  "name_ru": "Молотковые сгибания на скамье Скотта",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-e752c22c0a",
+  "name_ru": "Молотковые сгибания с гантелями через корпус",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-52e603e91b",
+  "name_ru": "Подъем гантелей на бицепс стоя",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-42bbd403c7",
+  "name_ru": "Подъем гантели на бицепс сидя на скамье Скотта",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-0cf2bf3113",
+  "name_ru": "Поочередные молотковые сгибания на наклонной скамье",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-952c74bbed",
+  "name_ru": "Сгибания Зоттмана одной рукой на скамье Скотта",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-c267170594",
+  "name_ru": "Подъем на бицепс в тренажере на скамье Скотта",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-2463d4d393",
+  "name_ru": "Поочередные сгибания на бицепс в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-5b37de2e18",
+  "name_ru": "Молотковые сгибания в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-c9f9617944",
+  "name_ru": "Молотковые сгибания с канатом",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-bb6dd36253",
+  "name_ru": "Молотковые сгибания через тело в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-472bf48128",
+  "name_ru": "Подъем на бицепс в верхнем блоке",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-6ccb015c4d",
+  "name_ru": "Разгибания на трицепс в верхнем блоке",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-9f59b65a40",
+  "name_ru": "Разгибания на трицепс с EZ-штангой на наклонной скамье",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-23a2bf8756",
+  "name_ru": "Разгибания на трицепс сидя с EZ-штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-bbb4f37cd1",
+  "name_ru": "Разгибания на трицепс сидя со штангой над головой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-fd4561cb7b",
+  "name_ru": "Французский жим лежа с EZ-штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-23d85b56bf",
+  "name_ru": "Французский жим на наклонной скамье",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-d87b9903a7",
+  "name_ru": "Отжимания в тренажере сидя",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-57abe5aaca",
+  "name_ru": "Разгибания на трицепс в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-d27eddd7af",
+  "name_ru": "Разгибание одной руки на трицепс в кроссовере с канатом",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-6d2ba75fbe",
+  "name_ru": "Разгибания на трицепс одной рукой с канатом в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-fc4a1ef55b",
+  "name_ru": "Разгибания на трицепс с канатом в наклоне в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-7205e3c5cc",
+  "name_ru": "Разгибания одной руки на блоке",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-516e653fb2",
+  "name_ru": "Разгибания рук на блоке обратным хватом",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-f7ad7700d5",
+  "name_ru": "Выпады со штангой с поворотом",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-bf0a80992d",
+  "name_ru": "Ягодичный мостик на одной ноге со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-9955ad5a6f",
+  "name_ru": "Ягодичный мостик со штангой на полу",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-802002cff3",
+  "name_ru": "Ягодичный мостик с гантелью на скамье",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-60e372ffb0",
+  "name_ru": "Ягодичный мостик с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-3ae738d9c0",
+  "name_ru": "Подъемы прямых ног на наклонной скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-0ac55d02f3",
+  "name_ru": "Разгибание бедра в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-468a75612d",
+  "name_ru": "Разгибание бедра стоя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-393354c13e",
+  "name_ru": "Ягодичный мостик в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-872ff7e96e",
+  "name_ru": "Диагональные махи ногой в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-6f64e14263",
+  "name_ru": "Отведение бедра на коленях в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-20b08d3efd",
+  "name_ru": "Отведение бедра назад стоя в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-293b41420f",
+  "name_ru": "Отведение ноги на ягодицы на коленях в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-f079fda237",
+  "name_ru": "Разгибание бедра в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-a1d254f742",
+  "name_ru": "Толчки бедрами стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-d1549ee52e",
+  "name_ru": "Махи ногой назад в тренажере Смита стоя на коленях",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-6c846a25b7",
+  "name_ru": "Ягодичный мостик в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-980f757e36",
+  "name_ru": "Боковая планка с подъемом таза",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-47fbeead32",
+  "name_ru": "Махи ногой назад от базового до перекрестного",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-0b050db97f",
+  "name_ru": "Мостик с поочередным подъемом ног",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-2ba4581f8a",
+  "name_ru": "Мостик с шагами",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-604c882618",
+  "name_ru": "Планка с подъемом ноги",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-d9f957b255",
+  "name_ru": "Подъемы ног с подъемом таза",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-9a46a6f4cc",
+  "name_ru": "Поочередные махи ногой назад",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-53b4b02aff",
+  "name_ru": "Пульсирующий мостик на четвереньках",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-ea4aab9a54",
+  "name_ru": "Толчки одной ногой",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-a7130ed0cc",
+  "name_ru": "Ягодичный мостик двумя ногами на полу",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-a66abde342",
+  "name_ru": "Ягодичный мостик двумя ногами на скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-c44a040eb3",
+  "name_ru": "Ягодичный мостик на одной ноге на скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-e206cf6b05",
+  "name_ru": "Ягодичный мостик на одной ноге с собственным весом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-8d311bbdfb",
+  "name_ru": "Ягодичный мостик на полу с вытянутой ногой",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-8cc998ed4c",
+  "name_ru": "Ягодичный мостик на скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-52537477ba",
+  "name_ru": "Ягодичный мостик с ногой на колене",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-f1ada9ea60",
+  "name_ru": "Ягодичный мостик с шагами",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-5445a9e61b",
+  "name_ru": "Высокая планка",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-9bcd0751c0",
+  "name_ru": "Подъемы прямых ног в висе",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-5a648c6749",
+  "name_ru": "Боковая планка",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-a4e0b32834",
+  "name_ru": "Повороты корпуса стоя со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-2637184a68",
+  "name_ru": "Скручивания сидя со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-78f7beca80",
+  "name_ru": "Боковые наклоны с гантелью",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-2d2738ba85",
+  "name_ru": "Диагональные скручивания на наклонной скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-ad47321cc1",
+  "name_ru": "Обратные скручивания с согнутыми коленями на наклонной скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-78f4a3670d",
+  "name_ru": "Подъемы ног на наклонной скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-c5b69d674b",
+  "name_ru": "Подъемы прямых ног в упоре",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-e66676dadf",
+  "name_ru": "Скручивания на наклонной скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-c6407bb6f3",
+  "name_ru": "Скручивания с поворотом на наклонной скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-a0a922a20a",
+  "name_ru": "Скручивающие подъемы туловища на наклонной скамье",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-0eab53310a",
+  "name_ru": "Боковые наклоны в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-95c1388222",
+  "name_ru": "Повороты корпуса в блочном тренажере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-e43b89f9a5",
+  "name_ru": "Скручивания стоя на блоке с канатом",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-614bb1324f",
+  "name_ru": "Атомные скручивания",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-0ef5e210b3",
+  "name_ru": "Боковые скручивания стоя",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-cb3b564023",
+  "name_ru": "Касание пяток с отклонением назад",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-329cc8c5f7",
+  "name_ru": "Касания пяток",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-0b72005f6a",
+  "name_ru": "Кокон (скручивания с подтягиванием коленей)",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-964fe497da",
+  "name_ru": "Махи согнутой ногой",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-78b2a51995",
+  "name_ru": "Мертвый жук",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-50bc1c98bf",
+  "name_ru": "Неполные подъемы туловища (3/4)",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-552542ec36",
+  "name_ru": "Ножницы",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-734910befe",
+  "name_ru": "Перекрестные ножницы лежа",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-50551bb17c",
+  "name_ru": "Планка на коленях",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-0586f3efe3",
+  "name_ru": "Планка с касанием бедер",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-e511c2db61",
+  "name_ru": "Планка с касанием коленом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-bd12d8d9fb",
+  "name_ru": "Планка с касанием плеч",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-b507bffec5",
+  "name_ru": "Планка с опусканием колена",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-2fda9748e7",
+  "name_ru": "Планка с поворотами таза",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-e819400b84",
+  "name_ru": "Планка с подъемом руки и ноги",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-aaa3e2607f",
+  "name_ru": "Подъем из положения сидя в положение стоя",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-9d2f898de8",
+  "name_ru": "Подъем ног радугой с собственным весом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-a143cb4cc0",
+  "name_ru": "Подъем ног сидя",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-dc948f7608",
+  "name_ru": "Подъемы ног со скручиванием таза",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-90e55cdb09",
+  "name_ru": "Подъемы туловища",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-76bf5c95e2",
+  "name_ru": "Полу-дворники с согнутыми ногами",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-d621aa0606",
+  "name_ru": "Поочередное подтягивание колена к груди сидя на стуле",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-d6a8d273f2",
+  "name_ru": "Поочередные подъемы ног с поднятой головой",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-8ae615256f",
+  "name_ru": "Попеременный подъем ног лежа на полу",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-b052f6fca6",
+  "name_ru": "Попеременный подъем ног с поднятой головой",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-7d1176ccfb",
+  "name_ru": "Скручивания колено к локтю",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-4590ac2aac",
+  "name_ru": "Скручивания лежа с согнутыми коленями",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-4ca8ee0d17",
+  "name_ru": "Скручивания локоть к колену",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-8f703b2f61",
+  "name_ru": "Скручивания с вытянутыми руками",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-a1b6d8e986",
+  "name_ru": "Скручивания с касанием колена",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-065f53e78b",
+  "name_ru": "Скручивания с поворотом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-6773b275cd",
+  "name_ru": "Скручивания с прямыми руками",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-35545a902a",
+  "name_ru": "Скручивания с руками над головой",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-1027b4d972",
+  "name_ru": "Скручивающие подъемы ног",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-d5b0b944a7",
+  "name_ru": "Удержание лодочки",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-a373d3b2ae",
+  "name_ru": "Дворники прямыми ногами в висе",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-470bad9623",
+  "name_ru": "Подъемы коленей к локтям в висе",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-cb2fc8682b",
+  "name_ru": "Боковые подъемы бедра на брусьях",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-2c471afad9",
+  "name_ru": "Подъемы туловища на фитболе",
+  "equipment": "other"
+ },
+ {
+  "slug": "g-9cc6bfc733",
+  "name_ru": "Скручивания на фитболе",
+  "equipment": "other"
+ },
+ {
+  "slug": "g-6bc53eeb13",
+  "name_ru": "Скручивания на BOSU-платформе",
+  "equipment": "other"
+ },
+ {
+  "slug": "g-3e43342797",
+  "name_ru": "Скручивания с медицинским мячом",
+  "equipment": "other"
+ },
+ {
+  "slug": "g-60f9dfafd2",
+  "name_ru": "Скручивания с ногами на фитболе",
+  "equipment": "other"
+ },
+ {
+  "slug": "g-319273ea96",
+  "name_ru": "Велосипед",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-fafbe8833c",
+  "name_ru": "Велосипед сидя на стуле",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-805e80a003",
+  "name_ru": "Боковые наклоны под 45°",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-4a1823fef9",
+  "name_ru": "Наклоны в сторону под углом 45 градусов",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-8b42e0aa4b",
+  "name_ru": "Прокат ролика стоя",
+  "equipment": "other"
+ },
+ {
+  "slug": "g-d9ac94750e",
+  "name_ru": "Прокатывания колеса для пресса стоя",
+  "equipment": "other"
+ },
+ {
+  "slug": "g-0b722e9942",
+  "name_ru": "Обратные сгибания запястий со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-a2856201f2",
+  "name_ru": "Обратные сгибания запястий со штангой стоя",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-87e94f7358",
+  "name_ru": "Сгибания запястий сидя со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-fcc26acfbd",
+  "name_ru": "Сгибания запястий со штангой стоя",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-f1e40aa5b0",
+  "name_ru": "Нейтральные сгибания запястий с гантелью сидя",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-7e400ef3bb",
+  "name_ru": "Обратные сгибания запястий с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-a8e60243d3",
+  "name_ru": "Обратные сгибания запястий с гантелями стоя",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-62cb6e7001",
+  "name_ru": "Обратные сгибания запястий с гантелями через скамью",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-f59fc9a852",
+  "name_ru": "Сгибания запястий с гантелями за спиной",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-8878c405c5",
+  "name_ru": "Сгибания запястий с гантелями сидя нейтральным хватом",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-5969e2e0ed",
+  "name_ru": "Сгибания запястий с гантелями через скамью",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-76472e1cf3",
+  "name_ru": "Сгибания запястий сидя ладонями вверх",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-b7290d2f60",
+  "name_ru": "Вращение запястий стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-e88bfe27a1",
+  "name_ru": "Обратные сгибания запястий стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-0ae89373cc",
+  "name_ru": "Сгибания запястий стоя в кроссовере",
+  "equipment": "cable"
+ },
+ {
+  "slug": "g-d564d104aa",
+  "name_ru": "Ролик для запястий",
+  "equipment": "other"
+ },
+ {
+  "slug": "g-21ee5b7c9c",
+  "name_ru": "Подъем на носки стоя с собственным весом",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-743f51cc08",
+  "name_ru": "Подъемы на носки на степ-платформе",
+  "equipment": "bodyweight"
+ },
+ {
+  "slug": "g-c70447112c",
+  "name_ru": "Подъемы на носки сидя со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-77b449a046",
+  "name_ru": "Подъемы на носки со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-6a7dd0b2a0",
+  "name_ru": "Подъемы на носки со штангой сидя",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-f3266a4c59",
+  "name_ru": "Подъемы на носки со штангой стоя",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-585dbdf5de",
+  "name_ru": "Подъемы на носки стоя со штангой",
+  "equipment": "barbell"
+ },
+ {
+  "slug": "g-0e9e6b3b98",
+  "name_ru": "Подъем на носки стоя с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-5b496c907e",
+  "name_ru": "Подъемы на носки с гантелью сидя",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-95db1ee7e5",
+  "name_ru": "Подъемы на носки сидя с гантелями",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-90117bcd90",
+  "name_ru": "Подъемы на носок одной ноги с гантелью",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-3aa8e4b06e",
+  "name_ru": "Подъемы на носок одной ноги с гантелью стоя",
+  "equipment": "dumbbell"
+ },
+ {
+  "slug": "g-aa0ba19086",
+  "name_ru": "Жим носками сидя в тренажере",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-379f89a272",
+  "name_ru": "Подъемы на носки в гакк-машине",
+  "equipment": "machine"
+ },
+ {
+  "slug": "g-1e93a03cc0",
+  "name_ru": "Подъемы на носки в машине Смита",
+  "equipment": "smith"
+ },
+ {
+  "slug": "g-5d766e1fe5",
+  "name_ru": "Подъем на носки стоя на степ-платформе",
+  "equipment": "bodyweight"
+ }
+]

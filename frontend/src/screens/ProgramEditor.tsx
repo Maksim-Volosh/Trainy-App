@@ -30,6 +30,7 @@ import { ExerciseSettings, TargetFields } from './ProgramFields';
 import { formatItem } from './programFormat';
 import { moved, useDragOrder, type RowProps } from './useDragOrder';
 import { Icon } from '../icons';
+import { Thumb } from '../animations/ExerciseVideo';
 
 interface Props {
   id: number | null;
@@ -81,8 +82,10 @@ function Item(props: {
       }}
     >
       <summary>
-        <span>
-          {item.name} <small>{formatItem(item, props.shared)}</small>
+        <Thumb slug={item.slug ?? null} image={null} />
+        <span className="plan-text">
+          <span>{item.name}</span>
+          <small>{formatItem(item, props.shared)}</small>
         </span>
         <span className="grip">
           <Icon name="grip" />
@@ -213,6 +216,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
             ...draft.defaults,
             exercise_id: exercise.id,
             name: exercise.name,
+            slug: exercise.slug ?? null,
             rest: '',
             custom: false,
             priority: null,
@@ -277,9 +281,6 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
         </select>
       </label>
 
-      {(draft.days.length > 1 || draft.days.some((day) => day.items.length > 1)) && (
-        <p className="hint">{t('program.dragHint')}</p>
-      )}
       <div className="stack drag-list">
         {draft.days.map((day, index) => {
           const row = dragDay(index);

@@ -30,6 +30,7 @@ class NamedDayExerciseEntity:
 
     name: str
     plan: DayExerciseEntity
+    slug: str | None = None  # of a library exercise
 
 
 @dataclass(frozen=True)

@@ -50,12 +50,16 @@ class FakeMessenger(IMessenger):
         self.sent: list[int] = []
         self.deleted: list[int] = []
         self.files: list[tuple[int, str, bytes]] = []
+        self.reminders: list[tuple[int, str, str]] = []
 
     async def close(self) -> None:
         pass
 
     async def send_file(self, telegram_id: int, name: str, content: bytes) -> None:
         self.files.append((telegram_id, name, content))
+
+    async def send_reminder(self, telegram_id: int, text: str, app_url: str) -> None:
+        self.reminders.append((telegram_id, text, app_url))
 
     async def send_rest_over(self, telegram_id: int) -> int:
         self.sent.append(telegram_id)
