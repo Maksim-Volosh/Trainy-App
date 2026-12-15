@@ -75,10 +75,24 @@ export function Onboarding({ profile, onDone }: Props) {
   });
   const [cautions, setCautions] = useState<Area[] | null>(null);
   const [bar, setBar] = useState(20);
+  // The step stays built under the card, so the open program and the scroll are still there.
+  const [cardId, setCardId] = useState<number | null>(null);
   const [coach, setCoach] = useState<CoachSettings | null>(null);
   // How step six ended: the first day of the taken program, if one was taken.
   const [firstDay, setFirstDay] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const button = window.Telegram?.WebApp.BackButton;
+    if (!button || cardId === null) return;
+    const close = () => setCardId(null);
+    button.onClick(close);
+    button.show();
+    return () => {
+      button.offClick(close);
+      button.hide();
+    };
+  }, [cardId]);
 
   useEffect(() => {
     getCoachSettings().then(setCoach, () => setCoach(null));
@@ -188,6 +202,7 @@ export function Onboarding({ profile, onDone }: Props) {
       {step === PROGRAM && (
         <ProgramStep
           bar={bar}
+          onCard={setCardId}
           answers={answers}
           cautions={cautions}
           onTaken={(day) => {
@@ -219,6 +234,22 @@ export function Onboarding({ profile, onDone }: Props) {
         </>
       )}
       {failed && <p className="error">{t('notSaved')}</p>}
+      {cardId !== null && (
+        <div className="screen card-overlay">
+          <ExerciseCard
+            id={cardId}
+            version={0}
+            preview
+            onDeleted={() => setCardId(null)}
+            onSaved={() => setCardId(null)}
+          />
+          {!window.Telegram?.WebApp.BackButton && (
+            <button type="button" className="link" onClick={() => setCardId(null)}>
+              {t('onboarding.back')}
+            </button>
+          )}
+        </div>
+      )}
     </main>
   );
 }
@@ -232,6 +263,8 @@ function ProgramStep(props: {
   answers: ProfileData;
   cautions: Area[] | null;
   bar: number;
+  /** An exercise of a program was tapped: its card opens over the step. */
+  onCard: (id: number) => void;
   onTaken: (firstDay: string) => void;
   onNone: () => void;
   /** The user corrected how many times a week they train after reading their history. */
@@ -241,8 +274,6 @@ function ProgramStep(props: {
   const { answers, cautions, bar } = props;
   const [all, setAll] = useState(false);
   const [others, setOthers] = useState(false);
-  // An exercise tapped in a program opens its full card over the step.
-  const [cardId, setCardId] = useState<number | null>(null);
   const [importing, setImporting] = useState(false);
   const [imported, setImported] = useState(false);
   // Someone who trained before is asked about other apps once; the history changes the offer.
@@ -262,22 +293,6 @@ function ProgramStep(props: {
     }, [answers, cautions, bar]),
   );
 
-  if (cardId !== null) {
-    return (
-      <div className="screen card-overlay">
-        <ExerciseCard
-          id={cardId}
-          version={0}
-          preview
-          onDeleted={() => setCardId(null)}
-          onSaved={() => setCardId(null)}
-        />
-        <button type="button" className="link" onClick={() => setCardId(null)}>
-          {t('onboarding.back')}
-        </button>
-      </div>
-    );
-  }
   if (importing) {
     // After the file is taken in, the trainer reads it aloud; the program is then built again.
     if (imported) {
@@ -356,7 +371,7 @@ function ProgramStep(props: {
           title={t('onboarding.fromHistory')}
           sub={t('onboarding.fromHistorySub')}
           onTaken={(program) => props.onTaken(program.days[0]?.name ?? '')}
-          onOpenExercise={setCardId}
+          onOpenExercise={props.onCard}
         />
         <button type="button" className="secondary" onClick={props.onNone}>
           {t('onboarding.noProgram')}
@@ -399,7 +414,7 @@ function ProgramStep(props: {
                   key={`${item.name}-${index}`}
                   style={{ animationDelay: `${900 + index * 160}ms` }}
                 >
-                  <button type="button" onClick={() => setCardId(item.exercise_id)}>
+                  <button type="button" onClick={() => props.onCard(item.exercise_id)}>
                     <span>{String(index + 1).padStart(2, '0')}</span>
                     {item.name}
                   </button>
@@ -428,7 +443,7 @@ function ProgramStep(props: {
         <Catalog
           days={answers.days_per_week ?? undefined}
           onTaken={(program) => props.onTaken(program.days[0]?.name ?? '')}
-          onOpenExercise={setCardId}
+          onOpenExercise={props.onCard}
         />
       )}
       {beginner && (
