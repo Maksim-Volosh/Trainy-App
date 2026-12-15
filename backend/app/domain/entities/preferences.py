@@ -3,7 +3,7 @@ from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 
-from app.domain.entities.exercise import Muscle
+from app.domain.entities.exercise import Muscle, MuscleGroup
 
 
 @dataclass(frozen=True)
@@ -74,6 +74,7 @@ class CoachSettingsEntity:
     reminder: bool = False  # the bot reminds about a workout
     reminder_hour: int = 18  # local hour of the day
     timezone: str | None = None  # IANA name; the reminder hour is read in it
+    accents: tuple[MuscleGroup, ...] = ()  # groups to improve first, at most two
 
 
 class Experience(StrEnum):

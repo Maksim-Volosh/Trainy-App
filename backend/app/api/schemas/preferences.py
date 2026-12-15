@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
-from app.domain.entities.exercise import Muscle
+from app.domain.entities.exercise import Muscle, MuscleGroup
 from app.domain.entities.preferences import (
     Accent,
     Area,
@@ -58,6 +58,7 @@ class CoachSettingsData(BaseModel):
     reminder: bool = False
     reminder_hour: Annotated[int, Field(ge=0, le=23)] = 18
     timezone: Annotated[str, StringConstraints(max_length=64)] | None = None
+    accents: Annotated[list[MuscleGroup], Field(max_length=2)] = []
 
     @field_validator("timezone")
     @classmethod
@@ -153,6 +154,7 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         reminder=coach.reminder,
         reminder_hour=coach.reminder_hour,
         timezone=coach.timezone,
+        accents=list(coach.accents),
     )
 
 
@@ -161,6 +163,7 @@ def map_data_to_coach(data: CoachSettingsData) -> CoachSettingsEntity:
     return CoachSettingsEntity(
         cautions=tuple(dict.fromkeys(values.pop("cautions"))),
         excluded=tuple(a for a in dict.fromkeys(values.pop("excluded")) if a != Area.OTHER),
+        accents=tuple(dict.fromkeys(values.pop("accents"))),
         bar_weight=Decimal(str(values.pop("bar_weight"))),
         smallest_plate=Decimal(str(values.pop("smallest_plate"))),
         **values,

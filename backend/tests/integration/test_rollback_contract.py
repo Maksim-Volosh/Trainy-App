@@ -155,6 +155,7 @@ async def test_coach_settings_survive_saving_the_old_ones_and_tolerate_unknown_v
         "reminder": False,
         "reminder_hour": 18,
         "timezone": None,
+        "accents": [],
     }
 
     unknown = {"cautions": ["knee", "tail"], "reserve_mode": "sometimes", "later": 1}

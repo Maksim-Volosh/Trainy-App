@@ -20,6 +20,18 @@ class Muscle(StrEnum):
     ABS = "abs"
 
 
+class MuscleGroup(StrEnum):
+    """The big groups a person picks what to improve from."""
+
+    CHEST = "chest"
+    BACK = "back"
+    SHOULDERS = "shoulders"
+    ARMS = "arms"
+    LEGS = "legs"
+    GLUTES = "glutes"
+    ABS = "abs"
+
+
 class Equipment(StrEnum):
     BARBELL = "barbell"
     DUMBBELL = "dumbbell"

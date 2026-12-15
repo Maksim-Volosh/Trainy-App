@@ -10,11 +10,11 @@ from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum
 
-from app.domain.entities.exercise import ExerciseEntity, MovementType, Muscle
+from app.domain.entities.exercise import ExerciseEntity, MovementType, Muscle, MuscleGroup
 from app.domain.entities.preferences import Experience
 from app.domain.entities.program import ProgramEntity, Schedule
 from app.domain.services.muscle_volume import HALF, shares
-from app.domain.services.program_norms import MuscleGroup, ProgramNorms, group_of
+from app.domain.services.program_norms import ProgramNorms, group_of
 
 PUSH = {MovementType.HORIZONTAL_PRESS, MovementType.VERTICAL_PRESS}
 PULL = {MovementType.HORIZONTAL_PULL, MovementType.VERTICAL_PULL}

@@ -1,21 +1,9 @@
 """How many sets of a muscle a week are enough, and the big groups an accent is chosen from."""
 
 from dataclasses import dataclass
-from enum import StrEnum
 
-from app.domain.entities.exercise import Muscle
+from app.domain.entities.exercise import Muscle, MuscleGroup
 from app.domain.entities.preferences import Experience
-
-
-class MuscleGroup(StrEnum):
-    CHEST = "chest"
-    BACK = "back"
-    SHOULDERS = "shoulders"
-    ARMS = "arms"
-    LEGS = "legs"
-    GLUTES = "glutes"
-    ABS = "abs"
-
 
 # Every muscle is in exactly one group; the order is the one shown to the user.
 GROUP_MUSCLES: dict[MuscleGroup, tuple[Muscle, ...]] = {

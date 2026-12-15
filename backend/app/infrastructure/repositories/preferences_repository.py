@@ -6,7 +6,7 @@ from typing import Any
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.domain.entities.exercise import Muscle
+from app.domain.entities.exercise import Muscle, MuscleGroup
 from app.domain.entities.preferences import (
     Accent,
     Area,
@@ -54,6 +54,7 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
     areas = {area.value: area for area in Area}
     modes = {mode.value: mode for mode in ReserveMode}
     accents = {accent.value: accent for accent in Accent}
+    groups = {group.value for group in MuscleGroup}
     return CoachSettingsEntity(
         cautions=tuple(areas[a] for a in data.get("cautions", ()) if a in areas),
         excluded=tuple(
@@ -73,6 +74,9 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
         reminder=bool(data.get("reminder", default.reminder)),
         reminder_hour=min(23, max(0, int(data.get("reminder_hour", default.reminder_hour)))),
         timezone=data.get("timezone"),
+        accents=tuple(
+            dict.fromkeys(MuscleGroup(g) for g in data.get("accents", ()) if g in groups)
+        )[:2],
     )
 
 

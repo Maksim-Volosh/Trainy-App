@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, Query, status
 
 from app.api.dependencies import get_container, get_current_user
+from app.api.schemas.analysis import AnalysisResponse, map_result_to_response
 from app.api.schemas.program import (
     ProgramDefaultsResponse,
     ProgramRequest,
@@ -92,6 +93,15 @@ async def create_from_template(
 ) -> ProgramResponse:
     program_id = await container.program_from_template().take(user.id)
     return map_program_to_response(await container.manage_programs().get(user.id, program_id))
+
+
+@router.get("/{program_id}/analysis", response_model=AnalysisResponse)
+async def analyze_program(
+    program_id: int,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> AnalysisResponse:
+    return map_result_to_response(await container.analyze_program().execute(user.id, program_id))
 
 
 @router.get("/{program_id}", response_model=ProgramResponse)

@@ -169,3 +169,24 @@ async def test_exercises_follow_the_program_unless_set_by_hand(
         headers=me,
     )
     assert started.json()["exercises"][0]["plan"]["sets"] == 4
+
+
+async def test_analysis_of_a_program_is_private_and_lists_what_is_missing(
+    client: AsyncClient, me: dict[str, str], make_init_data: InitDataFactory
+) -> None:
+    bench = await exercise_id(client, me, "жим штанги лежа")
+    created = await create(client, me, program(day("А", item(bench, sets=4))))
+    url = f"/api/programs/{created['id']}/analysis"
+
+    result = (await client.get(url, headers=me)).json()
+    assert result["verdict"] == "needs_work"
+    chest = next(m for m in result["muscles"] if m["muscle"] == "chest")
+    assert chest["sets"] == 4
+    assert {"kind": "missing", "muscle": "abs"}.items() <= next(
+        f for f in result["findings"] if f["muscle"] == "abs"
+    ).items()
+    assert result["days"][0]["name"] == "А"
+
+    other = {"X-Init-Data": make_init_data(OTHER_ID)}
+    assert (await client.get(url, headers=other)).status_code == 404
+    assert (await client.get("/api/programs/999999/analysis", headers=me)).status_code == 404

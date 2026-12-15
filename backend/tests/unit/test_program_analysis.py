@@ -1,7 +1,7 @@
 from datetime import date
 from decimal import Decimal
 
-from app.domain.entities.exercise import Muscle
+from app.domain.entities.exercise import Muscle, MuscleGroup
 from app.domain.entities.preferences import Experience
 from app.domain.entities.program import (
     DayEntity,
@@ -11,7 +11,7 @@ from app.domain.entities.program import (
     Schedule,
 )
 from app.domain.services.program_analysis import Analysis, Kind, Verdict, analyze
-from app.domain.services.program_norms import MuscleGroup, ProgramNorms
+from app.domain.services.program_norms import ProgramNorms
 from app.engine.types import Progression, Scheme, Target
 from tests.unit.library import ENTITIES
 

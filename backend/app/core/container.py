@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from app.application.services.init_data import InitDataVerifier
 from app.application.services.workout_planner import WorkoutPlanner
 from app.application.services.workout_view import RestRules, WorkoutViewBuilder
+from app.application.use_cases.analyze_program import AnalyzeProgram
 from app.application.use_cases.apply_import import ApplyImport
 from app.application.use_cases.authenticate_user import AuthenticateUser
 from app.application.use_cases.change_workout import ChangeWorkout
@@ -156,6 +157,16 @@ class RequestContainer:
             self.rest_rules(),
             self._settings.engine,
             UnitOfWork(self._session),
+        )
+
+    def analyze_program(self) -> AnalyzeProgram:
+        return AnalyzeProgram(
+            PreferencesRepository(self._session),
+            self._exercises(),
+            ProgramRepository(self._session),
+            self.rest_rules(),
+            self._settings.program_norms,
+            self._settings.engine,
         )
 
     def manage_programs(self) -> ManagePrograms:
