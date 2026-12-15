@@ -172,6 +172,7 @@ export function Onboarding({ profile, onDone }: Props) {
             next();
           }}
           onNone={next}
+          onDays={(count) => setAnswers((current) => ({ ...current, days_per_week: count }))}
           onBack={() => setStep(step - 1)}
         />
       )}
@@ -210,6 +211,8 @@ function ProgramStep(props: {
   onTaken: (firstDay: string) => void;
   onOwn: () => void;
   onNone: () => void;
+  /** The user corrected how many times a week they train after reading their history. */
+  onDays: (days: number) => void;
   onBack: () => void;
 }) {
   const { answers, cautions } = props;
@@ -236,6 +239,8 @@ function ProgramStep(props: {
     if (imported) {
       return (
         <HistoryRead
+          days={answers.days_per_week ?? null}
+          onDays={props.onDays}
           onDone={() => {
             setImporting(false);
             setImported(false);

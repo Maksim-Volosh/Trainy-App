@@ -19,6 +19,7 @@ from app.application.use_cases.export_data import ExportData
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_exercise import GetExercise
 from app.application.use_cases.get_exercise_graph import GetExerciseGraph
+from app.application.use_cases.get_history_insights import GetHistoryInsights
 from app.application.use_cases.get_muscle_progress import GetMuscleProgress
 from app.application.use_cases.get_progress import GetProgress
 from app.application.use_cases.get_today import GetToday
@@ -313,6 +314,9 @@ class RequestContainer:
             ProgramRepository(self._session),
             self._settings.engine,
         )
+
+    def get_history_insights(self) -> GetHistoryInsights:
+        return GetHistoryInsights(self._exercises(), WorkoutLogRepository(self._session))
 
     def get_muscle_progress(self) -> GetMuscleProgress:
         return GetMuscleProgress(self._exercises(), WorkoutLogRepository(self._session))

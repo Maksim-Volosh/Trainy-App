@@ -4528,3 +4528,12 @@ details.card.movable > summary .plan-text {
 details.card.movable > summary .plan-text small {
   font-size: 14px;
 }
+
+/* Three tiles in a row: four digits still fit, five get smaller. */
+.done-stats.three strong {
+  font-size: 40px;
+}
+
+.done-stats.three strong.long {
+  font-size: 30px;
+}

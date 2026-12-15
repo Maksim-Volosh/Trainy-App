@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from app.application.use_cases.get_muscle_progress import MuscleProgress, to_float
 from app.application.use_cases.get_progress import ProgressOverview
 from app.domain.entities.exercise import Muscle
+from app.domain.services.history_insights import HistoryInsights, MuscleShare
 from app.engine.progress import Status
 from app.engine.reasons import ReasonCode
 
@@ -102,4 +103,32 @@ def map_muscle_progress_to_response(progress: MuscleProgress) -> MuscleProgressR
             )
             for m in progress.muscles
         ],
+    )
+
+
+class MuscleShareResponse(BaseModel):
+    muscle: Muscle
+    share: float  # of all counted sets, 0 to 1
+
+
+class HistoryInsightsResponse(BaseModel):
+    first_day: date
+    last_day: date
+    workouts: int
+    per_week: float  # recent workouts a week, to a half
+    most: list[MuscleShareResponse]
+    forgotten: list[MuscleShareResponse]
+
+
+def map_history_insights_to_response(found: HistoryInsights) -> HistoryInsightsResponse:
+    def rows(items: list[MuscleShare]) -> list[MuscleShareResponse]:
+        return [MuscleShareResponse(muscle=i.muscle, share=float(i.share)) for i in items]
+
+    return HistoryInsightsResponse(
+        first_day=found.first_day,
+        last_day=found.last_day,
+        workouts=found.workouts,
+        per_week=float(found.per_week),
+        most=rows(found.most),
+        forgotten=rows(found.forgotten),
     )

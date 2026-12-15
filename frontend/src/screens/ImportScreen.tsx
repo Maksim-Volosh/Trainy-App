@@ -1,4 +1,4 @@
-import { useCallback, useState, type ChangeEvent } from 'react';
+import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
 
 import {
   ApiError,
@@ -10,10 +10,63 @@ import {
   type ImportPreview,
   type ImportReport,
 } from '../api/client';
-import { LoadError, Skeleton } from '../components';
+import { LoadError, Sheet, Skeleton } from '../components';
+import { Thumb } from '../animations/ExerciseVideo';
+import { Icon } from '../icons';
 import { formatDate } from '../format';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
+
+/** Choose the exercise for a name of the file: the search, the closest ones, or an own one. */
+function Picker(props: {
+  name: string;
+  current: number | null;
+  onPick: (exerciseId: number | null) => void;
+  onClose: () => void;
+}) {
+  const [query, setQuery] = useState('');
+  const [settled, setSettled] = useState('');
+  // The search waits for the typing to pause.
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(query.trim()), 250);
+    return () => clearTimeout(timer);
+  }, [query]);
+  // Until something is typed, the closest ones to the name from the file.
+  const wanted = settled || props.name;
+  const load = useCallback(() => searchExercises(wanted, '', ''), [wanted]);
+  const { data } = useLoad(load);
+  return (
+    <Sheet title={props.name} onClose={props.onClose}>
+      <input
+        type="search"
+        value={query}
+        placeholder={t('import.search')}
+        aria-label={t('import.search')}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      <p className="hint">{t(settled ? 'import.found.search' : 'import.similar')}</p>
+      <ul className="list">
+        {(data ?? []).slice(0, 12).map((exercise) => (
+          <li key={exercise.id}>
+            <button
+              type="button"
+              className="item"
+              aria-pressed={props.current === exercise.id}
+              onClick={() => props.onPick(exercise.id)}
+            >
+              <Thumb slug={exercise.slug ?? null} image={exercise.image} />
+              <span>{exercise.name}</span>
+              {props.current === exercise.id && <Icon name="check" />}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <button type="button" className="secondary" onClick={() => props.onPick(null)}>
+        {t('import.create')}
+      </button>
+    </Sheet>
+  );
+}
 
 function Mapping(props: {
   preview: ImportPreview;
@@ -21,28 +74,54 @@ function Mapping(props: {
   onDone: (report: ImportReport) => void;
 }) {
   const { preview, library } = props;
-  // An empty string stands for "create my own".
-  const [choices, setChoices] = useState<Record<string, string>>(() =>
-    Object.fromEntries(
-      preview.matches.map((match) => [match.name, match.exercise_id?.toString() ?? '']),
-    ),
+  // Null stands for "create my own".
+  const [choices, setChoices] = useState<Record<string, number | null>>(() =>
+    Object.fromEntries(preview.matches.map((match) => [match.name, match.exercise_id])),
   );
+  const [editing, setEditing] = useState<string>();
   const [status, setStatus] = useState<'idle' | 'applying' | 'failed'>('idle');
+  const byId = new Map(library.map((exercise) => [exercise.id, exercise]));
 
   const apply = () => {
     setStatus('applying');
     const chosen = preview.matches.map((match) => ({
       name: match.name,
-      exercise_id: choices[match.name] ? Number(choices[match.name]) : null,
+      exercise_id: choices[match.name],
     }));
     applyImport(preview.id, chosen).then(props.onDone, () => setStatus('failed'));
   };
 
-  // Doubtful names first: they are the ones to check.
-  const matches = [...preview.matches].sort(
-    (a, b) => Number(a.confidence === 'exact') - Number(b.confidence === 'exact'),
-  );
-  const sorted = [...library].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  const doubtful = preview.matches.filter((match) => match.confidence !== 'exact');
+  const sure = preview.matches.filter((match) => match.confidence === 'exact');
+
+  const row = (match: ImportPreview['matches'][number]) => {
+    const chosen = choices[match.name];
+    const exercise = chosen === null ? undefined : byId.get(chosen);
+    const note =
+      match.confidence === 'guess'
+        ? t('import.guess')
+        : match.confidence === 'none'
+          ? t('import.new')
+          : null;
+    return (
+      <li key={match.name}>
+        <button
+          type="button"
+          className="card plan-row with-thumb"
+          onClick={() => setEditing(match.name)}
+        >
+          <Thumb slug={exercise?.slug ?? null} image={exercise?.image ?? null} />
+          <span className="plan-text">
+            <span>{exercise ? exercise.name : t('import.createOwn')}</span>
+            <small>
+              {match.name} · {t('import.sets', { count: `${match.sets}` })}
+              {note && ` · ${note}`}
+            </small>
+          </span>
+        </button>
+      </li>
+    );
+  };
 
   return (
     <>
@@ -56,34 +135,34 @@ function Mapping(props: {
       {preview.skipped_lines > 0 && (
         <p className="hint">{t('import.skipped', { count: `${preview.skipped_lines}` })}</p>
       )}
-      <h2>{t('import.mapping')}</h2>
-      {matches.map((match) => (
-        <label key={match.name}>
-          <span>
-            {match.name}{' '}
-            <small>
-              · {t('import.sets', { count: `${match.sets}` })}
-              {match.confidence === 'guess' && ` · ${t('import.guess')}`}
-              {match.confidence === 'none' && ` · ${t('import.new')}`}
-            </small>
-          </span>
-          <select
-            value={choices[match.name]}
-            onChange={(event) => setChoices({ ...choices, [match.name]: event.target.value })}
-          >
-            <option value="">{t('import.create')}</option>
-            {sorted.map((exercise) => (
-              <option key={exercise.id} value={exercise.id}>
-                {exercise.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      ))}
+      {doubtful.length > 0 && (
+        <>
+          <h2>{t('import.check', { count: `${doubtful.length}` })}</h2>
+          <p className="hint">{t('import.checkHint')}</p>
+          <ul className="list stack">{doubtful.map(row)}</ul>
+        </>
+      )}
+      {sure.length > 0 && (
+        <details className="card">
+          <summary>{t('import.sure', { count: `${sure.length}` })}</summary>
+          <ul className="list stack">{sure.map(row)}</ul>
+        </details>
+      )}
       {status === 'failed' && <p className="error">{t('notSaved')}</p>}
       <button type="button" className="bottom" onClick={apply} disabled={status === 'applying'}>
         {t(status === 'applying' ? 'import.applying' : 'import.apply')}
       </button>
+      {editing !== undefined && (
+        <Picker
+          name={editing}
+          current={choices[editing]}
+          onPick={(exerciseId) => {
+            setChoices({ ...choices, [editing]: exerciseId });
+            setEditing(undefined);
+          }}
+          onClose={() => setEditing(undefined)}
+        />
+      )}
     </>
   );
 }

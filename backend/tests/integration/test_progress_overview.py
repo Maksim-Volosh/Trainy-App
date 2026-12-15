@@ -158,3 +158,15 @@ async def test_muscle_progress_by_week(
         headers=headers(make_init_data, OTHER_ID),
     )
     assert all(sum(m["sets"]) == 0 for m in other.json()["muscles"])
+
+
+async def test_history_insights_are_empty_for_a_newcomer_and_read_the_workouts(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    assert (await client.get("/api/progress/history", headers=auth)).json() is None
+    bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    await do(client, auth, bench, TODAY, 60)
+    body = (await client.get("/api/progress/history", headers=auth)).json()
+    assert body["workouts"] == 1 and body["per_week"] == 1.0
+    assert body["most"][0]["muscle"] == "chest"

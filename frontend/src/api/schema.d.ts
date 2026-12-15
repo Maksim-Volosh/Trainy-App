@@ -801,6 +801,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/progress/history': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get History Insights */
+    get: operations['get_history_insights_api_progress_history_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/shares': {
     parameters: {
       query?: never;
@@ -912,7 +929,7 @@ export interface components {
       bar_weight: number;
       /** Smallest Plate */
       smallest_plate: number;
-      /** @default orange */
+      /** @default blue */
       accent: components['schemas']['Accent'];
       /**
        * Blue Cups
@@ -1311,6 +1328,27 @@ export interface components {
       /** Sets */
       sets: components['schemas']['SetData'][];
     };
+    /** HistoryInsightsResponse */
+    HistoryInsightsResponse: {
+      /**
+       * First Day
+       * Format: date
+       */
+      first_day: string;
+      /**
+       * Last Day
+       * Format: date
+       */
+      last_day: string;
+      /** Workouts */
+      workouts: number;
+      /** Per Week */
+      per_week: number;
+      /** Most */
+      most: components['schemas']['MuscleShareResponse'][];
+      /** Forgotten */
+      forgotten: components['schemas']['MuscleShareResponse'][];
+    };
     /** HistoryItemData */
     HistoryItemData: {
       /** Id */
@@ -1513,6 +1551,12 @@ export interface components {
       weeks: string[];
       /** Muscles */
       muscles: components['schemas']['MuscleTrendResponse'][];
+    };
+    /** MuscleShareResponse */
+    MuscleShareResponse: {
+      muscle: components['schemas']['Muscle'];
+      /** Share */
+      share: number;
     };
     /** MuscleTopResponse */
     MuscleTopResponse: {
@@ -4477,6 +4521,37 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['MuscleProgressResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_history_insights_api_progress_history_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HistoryInsightsResponse'] | null;
         };
       };
       /** @description Validation Error */

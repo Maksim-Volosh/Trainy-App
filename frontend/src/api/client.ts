@@ -50,6 +50,7 @@ export type Profile = Schemas['ProfileResponse'];
 export type CoachSettings = Schemas['CoachSettingsData'];
 export type ProgressOverview = Schemas['ProgressResponse'];
 export type MuscleProgress = Schemas['MuscleProgressResponse'];
+export type HistoryInsights = Schemas['HistoryInsightsResponse'];
 export type ExerciseGraph = Schemas['GraphResponse'];
 export type GraphPoint = Schemas['GraphPointResponse'];
 export type MuscleTrend = Schemas['MuscleTrendResponse'];
@@ -94,6 +95,8 @@ async function request<T>(
 
 export const createShare = (image: string) =>
   request<{ path: string }>('POST', '/shares', { image });
+
+export const getHistoryInsights = () => request<HistoryInsights | null>('GET', '/progress/history');
 
 export const getMe = () => request<User>('GET', '/me');
 
