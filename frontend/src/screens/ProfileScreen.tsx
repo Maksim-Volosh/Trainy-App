@@ -592,7 +592,7 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
           <li key={section}>
             <Cell
               icon={SECTION_ICONS[section]}
-              coach={section === 'coach' ? 'addons' : undefined}
+              coach={section === 'coach' ? 'addons' : section === 'gym' ? 'profile-gym' : undefined}
               title={t(TITLES[section])}
               value={value}
               onClick={() => onSection(section)}
@@ -617,7 +617,7 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
       </ul>
       <ul className="group">
         <li>
-          <Cell icon="upload" title={t('import.open')} onClick={onImport} />
+          <Cell icon="upload" coach="profile-import" title={t('import.open')} onClick={onImport} />
         </li>
         <li>
           <Cell

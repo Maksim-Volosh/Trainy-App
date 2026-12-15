@@ -388,6 +388,7 @@ export function TodayScreen({
                 </p>
                 <button
                   type="button"
+                  data-coach="short-time"
                   className="chip time"
                   aria-haspopup="dialog"
                   onClick={() => {

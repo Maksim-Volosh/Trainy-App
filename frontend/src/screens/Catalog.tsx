@@ -73,7 +73,7 @@ export function Catalog({ days, featured, title, sub, onTaken, onOpenExercise }:
       {error !== undefined && <LoadError onRetry={reload} />}
       {error === undefined && data === undefined && <Skeleton />}
       {data && featured && data[0] && (
-        <div className="card assembled">
+        <div className="card assembled" data-coach="catalog">
           <h2>{data[0].name}</h2>
           <p className="hint">{data[0].tagline}</p>
           <div className="chips tags">
@@ -99,7 +99,7 @@ export function Catalog({ days, featured, title, sub, onTaken, onOpenExercise }:
       )}
       {data && featured && <h3>{t('catalog.others')}</h3>}
       {data && (
-        <ul className="group">
+        <ul className="group" data-coach="catalog">
           {(featured ? data.slice(1) : data).map((program, index) => (
             <li key={program.id}>
               <Cell

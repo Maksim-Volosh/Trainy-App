@@ -53,7 +53,7 @@ export function ProgressScreen({ version, onOpen }: Props) {
 
   return (
     <>
-      <div className="progress-head">
+      <div className="progress-head" data-coach="progress">
         <p>{conclusion(data.exercises)}</p>
         {data.exercises.length > 0 && (
           <button

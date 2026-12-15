@@ -69,6 +69,7 @@ export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
   const why = (
     <button
       type="button"
+      data-coach="why"
       className={compact ? 'link inline' : 'secondary'}
       aria-expanded={open}
       onClick={() => setOpen(!open)}

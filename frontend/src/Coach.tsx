@@ -12,18 +12,25 @@ export const HINTS = [
   'add-exercise',
   'save-program',
   'today-row',
+  'short-time',
   'start',
   'rest',
   'offers',
   'pager',
   'check',
+  'why',
   'reserve',
   'set-type',
   'exercise-menu',
   'finish',
+  'cups',
   'plan-row',
   'month',
   'search',
+  'progress',
+  'catalog',
+  'profile-gym',
+  'profile-import',
   'addons',
   // Last: the help is not a step of the way, and jumping to the corner breaks the story.
   'today-help',
@@ -54,12 +61,21 @@ interface Found {
 function find(seen: readonly string[]): Found | null {
   // An open panel covers the page: only what is on the panel can be explained.
   const root: ParentNode = document.querySelector('.backdrop') ?? document;
+  // While a screen is still loading, whatever is already there (the help button) is not the
+  // first step of the story: nothing is shown until the content has come.
+  for (const loading of root.querySelectorAll('[aria-busy="true"]')) {
+    if (loading.getClientRects().length) return null;
+  }
   for (const hint of HINTS) {
     if (seen.includes(hint)) continue;
     for (const element of root.querySelectorAll(`[data-coach="${hint}"]`)) {
       // Screens lower in the stack stay mounted but hidden: they have no boxes.
       if (element.getClientRects().length) {
         const { top, left, width, height } = element.getBoundingClientRect();
+        // A target more than a screen away is not scrolled to by itself (a long program would
+        // run the page down for seconds): the hint comes when the user gets near it.
+        const far = top > window.innerHeight * 1.2 || top + height < -window.innerHeight;
+        if (far) continue;
         return {
           hint,
           element,
