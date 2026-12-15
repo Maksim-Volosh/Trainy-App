@@ -1063,3 +1063,97 @@
 Румынская становая тяга|T|Start the movement with a controlled push of the hips back, keeping the knees only slightly bent.
 Румынская становая тяга|T|The bar should slide almost against the front of the thighs and shins through the whole path.
 Румынская становая тяга|T|Lower the weight only to the limit of your hamstring stretch, usually just below the knees, without letting the back round.
+Румынская становая тяга с гантелями|M|Rounding the lumbar spine while bending over puts a dangerous load on the intervertebral discs.
+Румынская становая тяга с гантелями|M|Bending the knees too much turns the lift into a squat and removes the target stretch from the hamstrings.
+Румынская становая тяга с гантелями|M|Letting the dumbbells drift far forward from the line of the legs overloads the lower back and worsens balance control.
+Румынская становая тяга с гантелями|M|Tilting the head back creates excess tension in the cervical spine.
+Румынская становая тяга с гантелями|T|Keep the dumbbells close to the thighs and shins through the whole path of the movement.
+Румынская становая тяга с гантелями|T|Start the bend purely by pushing the hips back, keeping the knees fixed in a slightly bent position.
+Румынская становая тяга с гантелями|T|Finish the movement with a strong glute contraction at the top without leaning the torso back.
+Становая тяга сумо|M|Letting the knees cave inward as the bar breaks off the floor overloads the knee joints and disrupts the bar path.
+Становая тяга сумо|M|Lifting the hips too early before the bar leaves the floor puts all the work on the lower back and switches the legs off.
+Становая тяга сумо|M|Rounding the lumbar spine raises the risk of a back injury under load.
+Становая тяга сумо|M|Letting the bar drift away from the shins lengthens the lever and leads to a loss of balance.
+Становая тяга сумо|T|Turn the knees strictly in the direction of the toes through the whole range of motion.
+Становая тяга сумо|T|Before the lift, pull the bar toward you to take out the slack and engage the lats.
+Становая тяга сумо|T|Start the movement by pushing the feet hard into the floor, keeping the torso as upright as possible.
+Ягодичный мостик со штангой|M|Excessive extension of the lower back at the top overloads the spine instead of the target muscles.
+Ягодичный мостик со штангой|M|Placing the feet too close or too far shifts the load to the quads or hamstrings and reduces the return for the glutes.
+Ягодичный мостик со штангой|M|Throwing the head back breaks the neutral spine position and provokes a dangerous arch in the lower back.
+Ягодичный мостик со штангой|M|A partial range of motion with no hold at the top prevents the glutes from reaching peak contraction.
+Ягодичный мостик со штангой|T|To protect the hip bones from the pressure of the hard bar, use a special pad or a rolled-up mat.
+Ягодичный мостик со штангой|T|At the top the shins should be perpendicular to the floor and your gaze directed straight ahead or at your knees.
+Ягодичный мостик со штангой|T|Lift the weight by driving hard through the heels, consciously squeezing the glutes in the peak contraction phase.
+Наклоны со штангой на плечах|M|Rounding the lower back during the bend overloads the intervertebral discs and raises the risk of injury.
+Наклоны со штангой на плечах|M|Bending the knees too much turns the bend into a half squat and removes the target stretch from the hamstrings.
+Наклоны со штангой на плечах|M|Placing the bar too high on the neck vertebrae creates dangerous local pressure instead of an even rest on the traps.
+Наклоны со штангой на плечах|M|Using too much weight leads to a loss of control over the torso at the bottom of the range.
+Наклоны со штангой на плечах|T|Start the movement with a smooth push of the hips back, keeping the shins almost vertical.
+Наклоны со штангой на плечах|T|Before each rep, tightly brace your abdominal muscles to stabilize the torso.
+Наклоны со штангой на плечах|T|Lower the torso only until you feel tension in the back of the thigh, without forcing the bend by flexing the spine.
+Гиперэкстензия|M|Hyperextending the spine at the top creates a dangerous compressive load on the lumbar spine.
+Гиперэкстензия|M|Jerking with momentum reduces muscle tension and raises the risk of injuring the back ligaments.
+Гиперэкстензия|M|Setting the support pad too high blocks the hip joint and forces you to bend the spine instead of tilting naturally at the hips.
+Гиперэкстензия|T|To set up the machine, place the edge of the pad strictly under the crease of the hip joint, leaving the thighs free to move.
+Гиперэкстензия|T|At the top it is enough to bring the torso into one straight line with the legs, avoiding a kink in the lower back.
+Гиперэкстензия|T|Keep the neck neutral, looking at the floor in front of you and not throwing the head back on the way up.
+Протяжка на нижнем блоке|M|Rounding the back.
+Протяжка на нижнем блоке|M|Pulling with the arms.
+Протяжка на нижнем блоке|M|Squatting instead of hinging.
+Протяжка на нижнем блоке|M|Hyperextending the lower back.
+Протяжка на нижнем блоке|T|The movement comes from the hip joints.
+Протяжка на нижнем блоке|T|Arms act like hooks.
+Протяжка на нижнем блоке|T|Squeeze the glutes at the top.
+Махи ногой назад в блочном тренажере|M|Arching the lower back at the top of the movement moves the load from the glutes to the lumbar spine and raises the risk of injury.
+Махи ногой назад в блочном тренажере|M|Using momentum and swaying the torso reduces constant cable tension and lowers the effectiveness of the exercise.
+Махи ногой назад в блочном тренажере|M|Too heavy a working weight limits the range of motion and forces the hamstrings into the work instead of the glutes.
+Махи ногой назад в блочном тренажере|M|Fully straightening the supporting knee creates unnecessary strain in the joint and worsens overall stability.
+Махи ногой назад в блочном тренажере|T|Hold the torso at a slight forward lean and brace the abs to stabilize the pelvis.
+Махи ногой назад в блочном тренажере|T|Drive the heel back and up with a distinct pause at the point of peak muscle contraction.
+Махи ногой назад в блочном тренажере|T|Lower the leg under control, keeping constant cable tension through the whole path.
+Сгибания ног лежа в тренажере|M|Lifting the hips off the bench during the curl moves the load to the lower back and reduces how well the hamstring is worked.
+Сгибания ног лежа в тренажере|M|Jerking in the first phase creates a dangerous peak load on the knee joints and removes constant tension from the muscles.
+Сгибания ног лежа в тренажере|M|Wrongly adjusting the pad so that it rests on the calves or heels breaks the anatomical lever and puts excess pressure on the Achilles tendon.
+Сгибания ног лежа в тренажере|M|Dropping the weight sharply in the lowering phase removes the negative phase needed for full hypertrophy.
+Сгибания ног лежа в тренажере|T|Adjust the machine so the knee joints are exactly in line with the lever's pivot.
+Сгибания ног лежа в тренажере|T|Keep the hips pressed firmly into the pad and pull the toes slightly toward you for better isolation of the back of the thigh.
+Сгибания ног лежа в тренажере|T|Do the lift under control and hold a one-second pause at the top point of maximal muscle contraction.
+Сгибания ног сидя в тренажере|M|Lifting the hips and lower back off the seat back removes tension from the hamstring and overloads the spine.
+Сгибания ног сидя в тренажере|M|Sharply returning the weight to the start cancels the eccentric phase, reducing the overall effectiveness of the set.
+Сгибания ног сидя в тренажере|M|A knee joint axis that does not line up with the machine's hinge creates damaging shear load on the knee ligaments.
+Сгибания ног сидя в тренажере|T|Before you start, adjust the backrest so the knee joints are exactly in line with the machine's pivot.
+Сгибания ног сидя в тренажере|T|Hold the handles firmly and press the thighs into the seat through the whole path of the movement.
+Сгибания ног сидя в тренажере|T|Pulling the toes toward you focuses the load on the back of the thigh and helps prevent calf cramps.
+Отведение бедер сидя в тренажере|M|Using momentum and swaying the torso reduce muscle tension and raise the risk of hip joint injury.
+Отведение бедер сидя в тренажере|M|Lifting the hips or lower back off the seat back creates an unwanted compressive load on the lumbar spine.
+Отведение бедер сидя в тренажере|M|Bringing the legs together too fast and without control removes effective muscle work in the eccentric phase.
+Отведение бедер сидя в тренажере|T|At the point of maximal spread make a clear one-second pause for an emphasized glute contraction.
+Отведение бедер сидя в тренажере|T|A slight forward lean of the straight torso shifts the emphasis deeper onto the upper part of the glutes.
+Отведение бедер сидя в тренажере|T|Push on the pads with the outside of the thighs and the knees, keeping the feet relaxed.
+Приведение бедер сидя в тренажере|M|Using momentum and jerks while closing reduces the load on the adductors and raises the risk of a groin strain.
+Приведение бедер сидя в тренажере|M|Starting with the pads spread too wide can overstretch the ligaments and cause discomfort in the hip joint.
+Приведение бедер сидя в тренажере|M|Lifting the hips or lower back off the machine's back pad moves part of the effort to the torso and worsens isolation of the target group.
+Приведение бедер сидя в тренажере|M|Dropping the weight in the opening phase removes the eccentric load from the muscles and creates impact on the joints.
+Приведение бедер сидя в тренажере|T|At the end point of the closing pause for a second, emphasizing the peak contraction of the inner thighs.
+Приведение бедер сидя в тренажере|T|Return the legs to the start under control, resisting the weight for at least two to three seconds.
+Приведение бедер сидя в тренажере|T|For torso stability, hold the side handles firmly and press the sacrum into the back pad.
+Подъемы на носки стоя в тренажере|M|Bouncing and rebounding at the bottom, which overloads the Achilles tendon and takes the useful work off the muscles.
+Подъемы на носки стоя в тренажере|M|Fully locking the knee joints, which creates dangerous hyperextension and excess pressure on the knee ligaments.
+Подъемы на носки стоя в тренажере|M|A shortened range of motion, so the calf muscle loses its deep stretch and full peak contraction.
+Подъемы на носки стоя в тренажере|M|Letting the feet roll outward or inward, which leads to an uneven load distribution and an unstable ankle.
+Подъемы на носки стоя в тренажере|T|Pause for one to two seconds at the bottom of the stretch to kill momentum and avoid elastic rebound from the tendons.
+Подъемы на носки стоя в тренажере|T|Keep the knees barely bent through the whole set to take stress off the joints.
+Подъемы на носки стоя в тренажере|T|Direct the main pressure into the base of the big toe, aiming for maximal contraction of the medial head of the calf.
+Подъемы на носки сидя в тренажере|M|Using a springy bounce at the bottom moves the load from the muscles to the Achilles tendon.
+Подъемы на носки сидя в тренажере|M|Shortening the range of motion reduces the stretch and peak contraction of the soleus muscle.
+Подъемы на носки сидя в тренажере|M|Placing the pad directly on the knee joints creates excess pressure instead of fixing the lower thighs.
+Подъемы на носки сидя в тренажере|T|Pause for a second at the bottom of the stretch to remove the elastic rebound of the tendons.
+Подъемы на носки сидя в тренажере|T|Press into the platform with the base of the big toe for an even load on the calf.
+Подъемы на носки сидя в тренажере|T|Lower the heels under control over two to three seconds, keeping continuous tension.
+Подъемы на носки в тренажере для жима ног|M|Fully locking the knee joints moves the load to the ligaments and creates dangerous pressure on the kneecaps.
+Подъемы на носки в тренажере для жима ног|M|Using momentum and a springy rebound of the platform at the bottom reduces muscle work and overloads the Achilles tendons.
+Подъемы на носки в тренажере для жима ног|M|Too small a contact area of the toes on the platform raises the risk of the foot slipping off under load.
+Подъемы на носки в тренажере для жима ног|M|Working in a shortened range does not let you fully stretch and contract the calf muscles.
+Подъемы на носки в тренажере для жима ног|T|Keep the knees slightly bent through the whole set to protect the joints.
+Подъемы на носки в тренажере для жима ног|T|At the top of the lift pause for a second to remove momentum and lock in the peak contraction.
+Подъемы на носки в тренажере для жима ног|T|Set the machine's safety stops at a height where the platform will not crush your legs if your feet slip off.
