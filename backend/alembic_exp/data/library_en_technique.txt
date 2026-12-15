@@ -3233,3 +3233,145 @@
 Приседания сумо в машине Смита|T|Keep pointing the knees strictly in the direction of the toes through the whole path of the movement.
 Приседания сумо в машине Смита|T|Place the feet slightly forward relative to the bar so that at the bottom the shins stay almost vertical.
 Приседания сумо в машине Смита|T|Emphasize pressure on the heels and the outer edges of the feet for maximal glute engagement.
+Становая тяга в машине Смита|S|Stand inside the Smith machine with your feet shoulder-width apart.
+Становая тяга в машине Смита|S|Bend your knees slightly and hinge at the hips to take the bar.
+Становая тяга в машине Смита|S|Keep your back straight and grip the bar with your hands just wider than your legs, palms facing you.
+Становая тяга в машине Смита|S|Inhale and brace your abs. As you exhale, straighten your legs and lift the bar by extending your hips, keeping your back straight.
+Становая тяга в машине Смита|S|Lift the bar to full lockout and pause at the top.
+Становая тяга в машине Смита|S|Focus on using the glutes, hamstrings and lower back to lift.
+Становая тяга в машине Смита|S|Slowly lower the bar to the starting position, hinging at the hips and slightly bending your knees.
+Становая тяга в машине Смита|M|Standing too far forward or back relative to the bar, which creates excess breaking load on the lower back because of the machine's rigid vertical path.
+Становая тяга в машине Смита|M|Rounding the back while lifting or lowering the weight, which raises the risk of damaging the intervertebral discs.
+Становая тяга в машине Смита|M|Hyperextending the lower back at the top of the range, which overloads the facet joints of the spine without extra glute engagement.
+Становая тяга в машине Смита|T|Place the midfoot strictly under the bar before starting to keep anatomically correct levers.
+Становая тяга в машине Смита|T|Tense the core and the lats before breaking the bar off the floor to lock a neutral spine.
+Становая тяга в машине Смита|T|Push into the floor with the heels and drive the movement through hip extension, without trying to lift the weight purely with the back.
+Воздушные приседания|S|Stand with your feet shoulder-width apart and your toes slightly turned out.
+Воздушные приседания|S|Extend your arms in front of you for balance.
+Воздушные приседания|S|Push your hips back and bend your knees to lower your body.
+Воздушные приседания|S|Keep your chest up and your weight on your heels.
+Воздушные приседания|S|Lower until your thighs are parallel to the floor.
+Воздушные приседания|S|Push through your heels to return to standing.
+Воздушные приседания|M|Letting the knees cave inward on the way up overloads the knee joints and ligaments.
+Воздушные приседания|M|Lifting the heels off the floor shifts the center of gravity forward and puts excess load on the kneecaps.
+Воздушные приседания|M|Rounding the lumbar spine at the bottom of the movement raises the risk of a spinal injury.
+Воздушные приседания|M|Not squatting deep enough reduces the range of the glutes' work and the overall effectiveness of the exercise.
+Воздушные приседания|T|To control balance and torso stability, keep your gaze ahead at eye level.
+Воздушные приседания|T|Before starting, it is useful to point the knees strictly along the path of the toes.
+Воздушные приседания|T|Constant tension in the abdominal muscles helps keep the spine neutral through the whole rep.
+Выпады назад с собственным весом|S|Stand upright with your feet hip-width apart and your hands on your hips or at your sides.
+Выпады назад с собственным весом|S|Step one leg back and lower until both knees are bent at about 90 degrees.
+Выпады назад с собственным весом|S|The back knee should almost touch the floor.
+Выпады назад с собственным весом|S|Push off the front heel to return to the starting position.
+Выпады назад с собственным весом|S|Alternate legs.
+Выпады назад с собственным весом|M|Stepping back in line with the front foot takes stability from the base and breaks balance.
+Выпады назад с собственным весом|M|Lifting the heel of the front foot off the floor moves the load from the glutes to the knee joint.
+Выпады назад с собственным весом|M|Letting the knee of the front leg cave inward creates a dangerous twisting stress in the ligaments.
+Выпады назад с собственным весом|M|Banging the knee of the supporting leg on the floor shows a lack of muscle control in the eccentric phase.
+Выпады назад с собственным весом|T|Keep the distance between the feet at hip width even when stepping back.
+Выпады назад с собственным весом|T|Direct the main effort on the way up through the heel and midfoot of the front foot.
+Выпады назад с собственным весом|T|Hold the torso with a slight forward lean and a neutral spine for stronger glute engagement.
+Глубокие приседания заключенного с собственным весом|S|Stand with your feet shoulder-width apart and put your hands behind your head, elbows pointing out to the sides.
+Глубокие приседания заключенного с собственным весом|S|Lower into a deep squat as far as your mobility allows, keeping your chest up and heels on the floor.
+Глубокие приседания заключенного с собственным весом|S|Push through your heels to return to the starting position.
+Глубокие приседания заключенного с собственным весом|M|Pulling on the back of the head with the hands and bringing the elbows forward, which overloads the neck and rounds the upper back.
+Глубокие приседания заключенного с собственным весом|M|Lifting the heels off the floor at the bottom, which puts excessive load on the knee joints.
+Глубокие приседания заключенного с собственным весом|M|Letting the knees cave inward on the way up, which reduces glute involvement and creates a risk of ligament injury.
+Глубокие приседания заключенного с собственным весом|M|Rounding the lower back at the bottom of the range because of a lack of hip mobility.
+Глубокие приседания заключенного с собственным весом|T|Keep the elbows constantly spread out to the sides, squeezing the shoulder blades to stabilize the upper spine.
+Глубокие приседания заключенного с собственным весом|T|Go down only to the depth at which the feet keep full contact with the floor and the back stays flat.
+Глубокие приседания заключенного с собственным весом|T|Through the whole path the knees should move strictly in the direction of the toes.
+Зашагивания с собственным весом|S|Stand facing a bench or box with your feet hip-width apart.
+Зашагивания с собственным весом|S|Step up onto the platform with one leg, pushing through the heel.
+Зашагивания с собственным весом|S|Bring the other leg up to stand on the platform.
+Зашагивания с собственным весом|S|Step down with the same leg you stepped up with first.
+Зашагивания с собственным весом|S|Alternate the leading leg, or do all the reps on one side and then switch.
+Зашагивания с собственным весом|M|Pushing off too hard with the lower leg reduces the load on the working leg and turns the step into a momentum movement.
+Зашагивания с собственным весом|M|Letting the knee of the supporting leg cave inward overloads the ligaments of the knee joint.
+Зашагивания с собственным весом|M|Choosing too high a platform leads to rounding of the lower back and an unnatural pelvic tilt at the bottom.
+Зашагивания с собственным весом|M|Stepping down too fast without muscle control creates compressive load on the joints on landing.
+Зашагивания с собственным весом|T|At the top of the movement it is useful to fully extend the hip joint, locking in the glute contraction.
+Зашагивания с собственным весом|T|Hold the torso with a slight forward lean, keeping the natural curves of the spine for better glute activation.
+Зашагивания с собственным весом|T|Step down slowly and under control, softly touching the floor with the toe of the free leg.
+Изометрические приседания пистолетиком под 90 градусов|S|Stand on one leg with the other leg extended straight out in front of you.
+Изометрические приседания пистолетиком под 90 градусов|S|Lower by bending the supporting leg until the thigh is parallel to the floor (a 90-degree angle at the knee).
+Изометрические приседания пистолетиком под 90 градусов|S|Hold this position, keeping the extended leg above the floor and your chest up.
+Изометрические приседания пистолетиком под 90 градусов|S|Maintain balance and tension through the whole hold.
+Изометрические приседания пистолетиком под 90 градусов|S|Do the hold on one side, then switch.
+Изометрические приседания пистолетиком под 90 градусов|M|Letting the knee of the supporting leg cave inward, which creates a dangerous twisting load on the joint's ligaments.
+Изометрические приседания пистолетиком под 90 градусов|M|Lowering the extended leg to the floor, which takes the necessary tension off the hip flexors and core muscles.
+Изометрические приседания пистолетиком под 90 градусов|M|Lifting the heel of the supporting leg off the floor, which overloads the knee joint and worsens balance.
+Изометрические приседания пистолетиком под 90 градусов|M|Excessive rounding of the back and tilting the shoulders forward, which shift the center of gravity and lead to a loss of control of the position.
+Изометрические приседания пистолетиком под 90 градусов|T|Extend the arms forward and fix your gaze on a still point to hold your balance.
+Изометрические приседания пистолетиком под 90 градусов|T|Press the whole foot of the supporting leg into the floor, keeping the emphasis on the heel and the base of the big toe.
+Изометрические приседания пистолетиком под 90 градусов|T|To learn the movement, you can use a light support with one hand on a wall or post without putting your main weight on it.
+Мостик на бицепс бедра|S|Lie on your back with your knees bent and your feet on the floor close to your glutes.
+Мостик на бицепс бедра|S|Place your arms at your sides.
+Мостик на бицепс бедра|S|Push through your heels, lifting your hips up until your body forms a straight line from shoulders to knees.
+Мостик на бицепс бедра|S|Squeeze your glutes and hamstrings at the top.
+Мостик на бицепс бедра|S|Lower your hips back down under control.
+Мостик на бицепс бедра|M|Excessive arching of the lower back at the top moves the load from the target muscles to the spine.
+Мостик на бицепс бедра|M|Lifting the heels off the floor reduces hamstring involvement and overloads the front of the knee.
+Мостик на бицепс бедра|M|A pace that is too fast with jerks gets in the way of holding peak contraction in the muscles of the back of the thigh.
+Мостик на бицепс бедра|T|Focus on pressing into the floor specifically through the heels for better isolation of the back of the thigh.
+Мостик на бицепс бедра|T|At the top of the movement it is useful to hold a pause of one to two seconds, additionally squeezing the glutes and hamstrings.
+Мостик на бицепс бедра|T|To shift the emphasis to the hamstrings, you can place the feet slightly farther from the hips, keeping a stable angle in the knees.
+Планка с переходом в присед лягушкой|S|Get into a plank position with your hands directly under your shoulders.
+Планка с переходом в присед лягушкой|S|Jump or step both feet forward, landing outside your hands in a deep squat with low hips.
+Планка с переходом в присед лягушкой|S|Jump or step your feet back into the plank position.
+Планка с переходом в присед лягушкой|S|Keep alternating between the plank and the frog squat position.
+Планка с переходом в присед лягушкой|M|Landing only on the toes overloads the knee joints and takes stability from the base.
+Планка с переходом в присед лягушкой|M|Sagging hips in the plank phase create excess compressive load on the lower back.
+Планка с переходом в присед лягушкой|M|Not lowering the hips enough in the squat turns the movement into a bend and reduces leg muscle involvement.
+Планка с переходом в присед лягушкой|M|Moving the shoulders far forward past the line of the palms overloads the wrist joints.
+Планка с переходом в присед лягушкой|T|Place the feet down flat, wider than the hands, keeping the upper back open.
+Планка с переходом в присед лягушкой|T|Locking the core hard before bouncing back will prevent arching in the lumbar spine.
+Планка с переходом в присед лягушкой|T|To reduce impact load, the jumps can be replaced with alternating steps with the legs.
+Подъем корпуса с вставанием|S|Lie on your back with your knees bent and your feet on the floor.
+Подъем корпуса с вставанием|S|Do a sit-up, raising your torso to a seated position.
+Подъем корпуса с вставанием|S|Keep going, pulling your feet under you and standing all the way up.
+Подъем корпуса с вставанием|S|Do the movement in reverse, sitting back down and lowering to the starting position.
+Подъем корпуса с вставанием|M|Lifting the heels off the floor during the move into the squat overloads the knee joints and upsets balance.
+Подъем корпуса с вставанием|M|Dropping onto the floor on your back without control in the reverse phase creates a dangerous impact load on the spine.
+Подъем корпуса с вставанием|M|Letting the knees cave inward when getting up onto the feet raises the risk of knee ligament injury.
+Подъем корпуса с вставанием|M|A sharp jerk of the neck forward to create momentum overstrains the cervical spine instead of engaging the abs.
+Подъем корпуса с вставанием|T|To make it easier to get onto your feet, pull the feet as close to the hips as possible at the top of the sit-up.
+Подъем корпуса с вставанием|T|Start lowering to the floor with a deep controlled squat, softly rolling onto your back.
+Подъем корпуса с вставанием|T|Look forward and keep the chest open to hold balance while standing up.
+Приседания на одной ноге с поддержкой|S|Stand on one leg next to a wall or post for support.
+Приседания на одной ноге с поддержкой|S|Extend the other leg straight out in front of you.
+Приседания на одной ноге с поддержкой|S|Lower by bending the supporting leg, keeping your chest up and the extended leg above the floor.
+Приседания на одной ноге с поддержкой|S|Use your hand for balance as needed.
+Приседания на одной ноге с поддержкой|S|Push through your heel to return to the starting position.
+Приседания на одной ноге с поддержкой|S|Do all the reps on one side, then switch.
+Приседания на одной ноге с поддержкой|M|Leaning too much on the hand reduces the working load on the target thigh muscles.
+Приседания на одной ноге с поддержкой|M|Lifting the heel of the supporting leg off the floor overloads the knee joint and worsens balance.
+Приседания на одной ноге с поддержкой|M|Letting the knee cave inward while lowering creates a dangerous twisting stress in the ligaments.
+Приседания на одной ноге с поддержкой|M|Rounding the lower back at the bottom increases parasitic pressure on the intervertebral discs.
+Приседания на одной ноге с поддержкой|T|Use the support only with the fingertips for balance control, doing the lift with the strength of the leg.
+Приседания на одной ноге с поддержкой|T|Point the knee of the supporting leg strictly along the line of the second toe through the whole range.
+Приседания на одной ноге с поддержкой|T|Keep a smooth tempo with a two-second controlled lowering on each rep.
+Приседания на скамью с собственным весом|S|Stand in front of a bench with your feet shoulder-width apart.
+Приседания на скамью с собственным весом|S|Lower by pushing your hips back and bending your knees, as if sitting down.
+Приседания на скамью с собственным весом|S|Lightly touch the bench with your glutes without fully sitting.
+Приседания на скамью с собственным весом|S|Keep your chest up and your weight on your heels.
+Приседания на скамью с собственным весом|S|Push through your heels to return to standing.
+Приседания на скамью с собственным весом|S|The bench serves as a depth marker.
+Приседания на скамью с собственным весом|M|Fully transferring body weight onto the bench with the core relaxed reduces the effectiveness of the exercise and creates excess pressure on the lower back on the way up.
+Приседания на скамью с собственным весом|M|Letting the knees cave inward while lowering or rising overloads the ligaments of the knee joints.
+Приседания на скамью с собственным весом|M|Lifting the heels off the floor shifts the center of gravity forward and overloads the kneecaps.
+Приседания на скамью с собственным весом|M|Rounding the back at the bottom takes stability from the torso and raises the risk of a spinal injury.
+Приседания на скамью с собственным весом|T|Touch the bench surface only lightly, keeping constant tension in the leg and abdominal muscles.
+Приседания на скамью с собственным весом|T|Look straight ahead, keeping the chest open through the whole movement.
+Приседания на скамью с собственным весом|T|For the right height, use the position of the thighs parallel to the floor at the bottom touch point as a guide.
+Приседания реверанс|S|Stand with your feet hip-width apart and your hands on your hips.
+Приседания реверанс|S|Step one leg back and diagonally behind the other leg, as in a curtsy.
+Приседания реверанс|S|Lower by bending both knees until the front thigh is parallel to the floor.
+Приседания реверанс|S|Push off the front heel to return to the starting position.
+Приседания реверанс|S|Alternate legs.
+Приседания реверанс|M|A diagonal step that is too deep overloads the knee joint of the supporting leg because of the excess rotational moment.
+Приседания реверанс|M|Letting the knee of the front leg cave inward takes stability from the pelvis and moves the load from the glutes to the ligaments.
+Приседания реверанс|M|Lifting the heel of the supporting leg off the floor transfers body weight to the toe, overloading the kneecap.
+Приседания реверанс|T|Keep the torso and pelvis pointing strictly forward through the whole path of the movement.
+Приседания реверанс|T|Do the lift with an emphasized pressure through the heel of the front leg.
+Приседания реверанс|T|Lower to the bottom point under control, avoiding banging the knee of the back leg on the floor.
