@@ -563,15 +563,27 @@ export function SettingsScreen({
   );
 }
 
+/** Pages of the profile that are not settings: written by hand, not in a form. */
+export type ProfilePage = 'feedback' | 'deleteData' | 'privacy' | 'terms' | 'admin';
+
 interface Props {
   version: number;
   onSection: (section: SettingsSection) => void;
   onImport: () => void;
+  isAdmin: boolean;
+  onPage: (page: ProfilePage) => void;
   /** Shows the first-run hints again, from the start. */
   onReplayHints?: () => void;
 }
 
-export function ProfileScreen({ version, onSection, onImport, onReplayHints }: Props) {
+export function ProfileScreen({
+  version,
+  onSection,
+  onImport,
+  isAdmin,
+  onPage,
+  onReplayHints,
+}: Props) {
   const { settings, profile, coach } = useData(version);
   const [exported, setExported] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const [homeOffer, setHomeOffer] = useState(false);
@@ -713,6 +725,35 @@ export function ProfileScreen({ version, onSection, onImport, onReplayHints }: P
             <Cell icon="replay" title={t('profile.replay')} onClick={onReplayHints} />
           </li>
         )}
+      </ul>
+      <ul className="group">
+        <li>
+          <Cell
+            icon="chat"
+            title={t('feedback.row')}
+            sub={t('feedback.rowSub')}
+            onClick={() => onPage('feedback')}
+          />
+        </li>
+        <li>
+          <Cell icon="doc" title={t('legal.privacy')} onClick={() => onPage('privacy')} />
+        </li>
+        <li>
+          <Cell icon="doc" title={t('legal.terms')} onClick={() => onPage('terms')} />
+        </li>
+        {isAdmin && (
+          <li>
+            <Cell icon="user" title={t('admin.row')} onClick={() => onPage('admin')} />
+          </li>
+        )}
+        <li>
+          <Cell
+            icon="trash"
+            title={t('delete.row')}
+            sub={t('delete.rowSub')}
+            onClick={() => onPage('deleteData')}
+          />
+        </li>
       </ul>
       <p className="hint">{t('profile.aboutText', { version: APP_VERSION })}</p>
     </>

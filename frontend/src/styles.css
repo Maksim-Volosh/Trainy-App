@@ -3421,6 +3421,35 @@ body:has(.tabbar)::after {
   margin-top: var(--s2);
 }
 
+/* The terms: what pressing «Start» agrees to, two links under the button. */
+.welcome .consent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: calc(var(--s2) * -1);
+}
+
+.welcome .consent p {
+  font-size: 14px;
+}
+
+.welcome .consent button.link {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.legal section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.legal section p {
+  margin: 0;
+}
+
 /* The scenes: a card of the app doing its work, a title, a line. */
 .screen.tour {
   min-height: 100dvh;

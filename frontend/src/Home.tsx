@@ -22,6 +22,10 @@ import { ProgramList } from './screens/ProgramList';
 import { ImproveProgram } from './screens/ImproveProgram';
 import { ProgramView } from './screens/ProgramView';
 import { ProgressTab, type ProgressSection } from './screens/ProgressTab';
+import { Admin } from './screens/Admin';
+import { DeleteData } from './screens/DeleteData';
+import { Feedback } from './screens/Feedback';
+import { Legal, type LegalDoc } from './screens/Legal';
 import { SummaryScreen } from './screens/SummaryScreen';
 import { TodayScreen } from './screens/TodayScreen';
 import { WorkoutScreen } from './screens/WorkoutScreen';
@@ -34,6 +38,10 @@ type Route =
   | { name: 'progress'; section?: ProgressSection }
   | { name: 'list' }
   | { name: 'import' }
+  | { name: 'feedback' }
+  | { name: 'deleteData' }
+  | { name: 'legal'; doc: LegalDoc }
+  | { name: 'admin' }
   | { name: 'settings'; section: SettingsSection }
   | { name: 'program'; id: number | null }
   | { name: 'view'; id: number }
@@ -244,6 +252,14 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             version={version}
             onSection={(section) => push({ name: 'settings', section })}
             onImport={() => push({ name: 'import' })}
+            isAdmin={user.is_admin}
+            onPage={(page) =>
+              push(
+                page === 'privacy' || page === 'terms'
+                  ? { name: 'legal', doc: page }
+                  : { name: page },
+              )
+            }
             onReplayHints={
               onReplayHints &&
               (() => {
@@ -316,6 +332,14 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
         );
       case 'import':
         return <ImportScreen onImported={refresh} />;
+      case 'feedback':
+        return <Feedback onDone={pop} />;
+      case 'deleteData':
+        return <DeleteData />;
+      case 'legal':
+        return <Legal doc={route.doc} />;
+      case 'admin':
+        return <Admin version={version} />;
       case 'list':
         return (
           <ExerciseList

@@ -32,13 +32,13 @@ afterEach(() => {
 });
 
 test('greets a user from the whitelist', async () => {
-  respond(200, { first_name: 'Макс' });
+  respond(200, { first_name: 'Макс', is_admin: false });
   render(<App />);
   expect(await screen.findByText('Привет, Макс')).toBeTruthy();
 });
 
 test('shows the result of a workout finished today with a button for a clean one', async () => {
-  const fetch = respond(200, { first_name: 'Макс' });
+  const fetch = respond(200, { first_name: 'Макс', is_admin: false });
   const usual = fetch.getMockImplementation()!;
   fetch.mockImplementation((url: string, init: RequestInit) => {
     if (url.startsWith('/api/today')) {
@@ -75,7 +75,7 @@ test('lets the user retry after a server error', async () => {
   respond(500);
   render(<App />);
   const retry = await screen.findByText('Повторить');
-  respond(200, { first_name: 'Макс' });
+  respond(200, { first_name: 'Макс', is_admin: false });
   fireEvent.click(retry);
   expect(await screen.findByText('Привет, Макс')).toBeTruthy();
 });
@@ -91,7 +91,7 @@ test('walks a beginner from the questions to a ready program', async () => {
       exercises: [{ exercise_id: 1, name: `Упражнение ${name}`, sets: 3 }],
     })),
   };
-  const fetch = respond(200, { first_name: 'Макс' }, false);
+  const fetch = respond(200, { first_name: 'Макс', is_admin: false }, false);
   const usual = fetch.getMockImplementation()!;
   fetch.mockImplementation((url: string, init: RequestInit) => {
     const body =
@@ -158,7 +158,7 @@ test('asks only an experienced user about other apps and then offers the questio
       { name: 'День А', minutes: 45, exercises: [{ exercise_id: 1, name: 'Присед', sets: 3 }] },
     ],
   };
-  const fetch = respond(200, { first_name: 'Макс' }, false);
+  const fetch = respond(200, { first_name: 'Макс', is_admin: false }, false);
   const usual = fetch.getMockImplementation()!;
   fetch.mockImplementation((url: string, init: RequestInit) => {
     const body =
@@ -202,7 +202,7 @@ test('comes back to the question where the app was closed, and goes back with th
       { name: 'День А', minutes: 45, exercises: [{ exercise_id: 1, name: 'Присед', sets: 3 }] },
     ],
   };
-  const fetch = respond(200, { first_name: 'Макс' }, false);
+  const fetch = respond(200, { first_name: 'Макс', is_admin: false }, false);
   const usual = fetch.getMockImplementation()!;
   fetch.mockImplementation((url: string, init: RequestInit) => {
     const body =
@@ -257,7 +257,7 @@ test('comes back to the question where the app was closed, and goes back with th
 test('points at one thing at a time and remembers what was seen', async () => {
   // jsdom has no layout: pretend that everything marked is on screen.
   Element.prototype.getClientRects = () => [{}] as unknown as DOMRectList;
-  const fetch = respond(200, { first_name: 'Макс' });
+  const fetch = respond(200, { first_name: 'Макс', is_admin: false });
   fetch.mockImplementation((url: string, init: RequestInit) => {
     if (init.method !== 'GET') return Promise.resolve(new Response(null, { status: 204 }));
     const body =
@@ -269,7 +269,7 @@ test('points at one thing at a time and remembers what was seen', async () => {
             ? null
             : url === '/api/programs' || url === '/api/templates/catalog'
               ? []
-              : { first_name: 'Макс' };
+              : { first_name: 'Макс', is_admin: false };
     return Promise.resolve(new Response(JSON.stringify(body)));
   });
   render(<App />);

@@ -25,6 +25,7 @@ import { ImportScreen } from './ImportScreen';
 import { Adjustments } from './Adjustments';
 import { CautionChips } from './Pain';
 import { ProfileForm, type ProfileField } from './ProfileForm';
+import { Legal, type LegalDoc } from './Legal';
 import { Tour, Welcome } from './Prologue';
 import { TrainerReply, TrainerSays } from './Trainer';
 
@@ -108,6 +109,8 @@ export function Onboarding({ profile, onDone }: Props) {
   // How step six ended: the first day of the taken program, if one was taken.
   const [firstDay, setFirstDay] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  // The terms are read from the welcome screen and left with the back button.
+  const [legal, setLegal] = useState<LegalDoc | null>(null);
 
   useEffect(() => {
     localStorage.setItem(
@@ -119,17 +122,19 @@ export function Onboarding({ profile, onDone }: Props) {
   // Telegram's back button goes one stage back: the card, a program step, a question, the scenes.
   // On the program step the step itself decides (it has stages of its own).
   const back =
-    cardId !== null
-      ? () => setCardId(null)
-      : intro === 'welcome'
-        ? null
-        : intro === 'tour'
-          ? () => setIntro('welcome')
-          : step === 1
-            ? () => setIntro('tour')
-            : step < PROGRAM
-              ? () => setStep(step - 1)
-              : null;
+    legal !== null
+      ? () => setLegal(null)
+      : cardId !== null
+        ? () => setCardId(null)
+        : intro === 'welcome'
+          ? null
+          : intro === 'tour'
+            ? () => setIntro('welcome')
+            : step === 1
+              ? () => setIntro('tour')
+              : step < PROGRAM
+                ? () => setStep(step - 1)
+                : null;
   useBackButton(back);
 
   useEffect(() => {
@@ -142,7 +147,11 @@ export function Onboarding({ profile, onDone }: Props) {
       await saveProfile({ ...answers, onboarded: true });
       // Everything here is new to this user: no card about what has changed.
       const current = await getCoachSettings();
-      await saveCoachSettings({ ...current, seen_whats_new: true });
+      await saveCoachSettings({
+        ...current,
+        seen_whats_new: true,
+        terms_accepted_at: new Date().toISOString(),
+      });
       localStorage.removeItem(SAVED_KEY);
       onDone(open);
     } catch {
@@ -151,7 +160,16 @@ export function Onboarding({ profile, onDone }: Props) {
   };
   const question = QUESTIONS[step - 1];
 
-  if (intro === 'welcome') return <Welcome onStart={() => setIntro('tour')} />;
+  if (legal) {
+    return (
+      <main className="screen">
+        <Legal doc={legal} />
+      </main>
+    );
+  }
+  if (intro === 'welcome') {
+    return <Welcome onStart={() => setIntro('tour')} onLegal={setLegal} />;
+  }
   if (intro === 'tour') return <Tour onDone={() => setIntro(null)} />;
 
   return (

@@ -48,7 +48,7 @@ afterEach(() => {
 });
 
 async function openNewProgram() {
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Программы' }));
   fireEvent.click(await screen.findByText('+ Новая программа'));
   fireEvent.change(await screen.findByLabelText('Название'), { target: { value: 'Фулбади' } });
@@ -152,7 +152,7 @@ test('shows a program to read and opens the card of an exercise', async () => {
     if (url.startsWith('/api/today')) return respond(TODAY);
     return respond(null);
   });
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Программы' }));
   fireEvent.click(await screen.findByText('Фулбади'));
 

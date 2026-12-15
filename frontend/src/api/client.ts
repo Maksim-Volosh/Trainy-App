@@ -339,6 +339,16 @@ export const getProfile = () => request<Profile>('GET', '/profile');
 
 export const saveProfile = (data: ProfileData) => request<void>('PUT', '/profile', data);
 
+export type FeedbackKind = Schemas['FeedbackKind'];
+export type AdminOverview = Schemas['AdminOverviewResponse'];
+
+export const sendFeedback = (kind: FeedbackKind, text: string, appVersion: string) =>
+  request<void>('POST', '/me/feedback', { kind, text, app_version: appVersion });
+
+export const deleteAccount = () => request<void>('DELETE', '/me');
+
+export const getAdminOverview = () => request<AdminOverview>('GET', '/admin/overview');
+
 export const exportData = () => request<void>('POST', '/export');
 
 export const reportPain = (data: Schemas['NewLimitRequest']) =>

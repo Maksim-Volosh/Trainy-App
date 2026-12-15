@@ -25,6 +25,9 @@ const PATHS = {
   target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM12 12h.01',
   swap: 'M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4',
+  chat: 'M5 5h14v10H9l-4 4V5Z',
+  doc: 'M7 3h7l4 4v14H7ZM14 3v4h4M10 12h5M10 16h5',
+  trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6',
   home: 'M4 11 12 4l8 7M6 10v10h12V10M10 20v-5h4v5',
   plusCircle: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 8v8M8 12h8',
 } as const;

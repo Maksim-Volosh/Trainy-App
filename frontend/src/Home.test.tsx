@@ -132,7 +132,7 @@ afterEach(() => {
 });
 
 async function openList() {
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Программы' }));
   fireEvent.click(await screen.findByText('Библиотека упражнений'));
   return screen.findByText(SUMMARY.name);
@@ -190,7 +190,7 @@ test('shows recent workouts on the card', async () => {
 });
 
 test('imports the pending file with the confirmed choices', async () => {
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Профиль' }));
   fireEvent.click(await screen.findByText('Импорт из другого приложения'));
 
@@ -237,7 +237,7 @@ test('shows the chosen day of the calendar and skips a planned workout', async (
     if (url.startsWith('/api/today')) return respond(TODAY);
     return respond(null);
   });
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Прогресс' }));
   fireEvent.click(screen.getByRole('button', { name: 'Календарь' }));
   // Without a chosen day the past workouts are listed; today is chosen by a tap.
@@ -283,7 +283,7 @@ test('on a rest day offers a day and asks whether it counts for its date', async
     }
     return respond(null);
   });
-  render(<Home user={{ first_name: 'Макс' } as never} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false } as never} />);
 
   expect(await screen.findByText('Сегодня отдых')).toBeTruthy();
   expect(screen.queryByText('Начать')).toBeNull();
@@ -357,7 +357,7 @@ test('a chosen day stays after an exercise card is opened and left with the back
       ),
     ),
   );
-  render(<Home user={{ first_name: 'Макс' } as never} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false } as never} />);
   fireEvent.click(await screen.findByText('День 3'));
   fireEvent.click(await screen.findByText('Жим штанги лёжа'));
   await act(() => new Promise((resolve) => setTimeout(resolve, 450)));
@@ -391,7 +391,7 @@ test.each([
       : null;
     return Promise.resolve(new Response(JSON.stringify(data)));
   });
-  render(<Home user={{ first_name: 'Макс' } as never} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false } as never} />);
 
   const found = await screen.findByText(opener, { exact: false });
   if (!asked) {
@@ -417,7 +417,7 @@ test('has four tabs, and the week line of today opens the week of the progress',
           : null;
     return Promise.resolve(new Response(JSON.stringify(data)));
   });
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
 
   expect([...document.querySelectorAll('.tabbar button')].map((b) => b.textContent)).toEqual([
     'Сегодня',
@@ -469,7 +469,7 @@ test('keeps the other ways to train in one panel', async () => {
       : null;
     return Promise.resolve(new Response(JSON.stringify(data)));
   });
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
 
   fireEvent.click(await screen.findByText('Другая тренировка'));
   expect(screen.getByText('Пустая тренировка')).toBeTruthy();
@@ -486,7 +486,7 @@ test('keeps the other ways to train in one panel', async () => {
   // A step to an exercise card and back builds the screen again: the chosen day stays.
   cleanup();
   urls.length = 0;
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
   await vi.waitFor(() => expect(urls.some((url) => url.includes('day_id=6'))).toBe(true));
 });
 
@@ -519,7 +519,7 @@ test('opens a section of the profile and saves a field left by the back button',
               : null;
     return Promise.resolve(new Response(JSON.stringify(data)));
   });
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Профиль' }));
   expect(await screen.findByText('набрать мышцы, 3/нед')).toBeTruthy();
   expect(screen.getByText('150 / 90 / 60 с')).toBeTruthy();
@@ -563,7 +563,7 @@ test('tells the server the time zone of a user who has none, for the weekly summ
               : null;
     return Promise.resolve(new Response(JSON.stringify(data)));
   });
-  render(<Home user={{ first_name: 'Макс' }} />);
+  render(<Home user={{ first_name: 'Макс', is_admin: false }} />);
   fireEvent.click(screen.getByRole('button', { name: 'Профиль' }));
   await screen.findByText('набрать мышцы, 3/нед');
   await vi.waitFor(() => expect(sent).toHaveLength(1));
