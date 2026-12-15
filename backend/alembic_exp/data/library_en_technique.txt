@@ -5281,3 +5281,143 @@ Y-подъемы с канатом стоя в кроссовере|T|Choose a m
 Скручивания с медицинским мячом|T|Through the whole rep, keep the lower back pressed firmly to the floor, lifting only the shoulder blades.
 Скручивания с медицинским мячом|T|At the top of the movement, make an emphasized exhale for maximum peak contraction of the abdominal muscles.
 Скручивания с медицинским мячом|T|To increase the difficulty, hold the ball on straight arms overhead, which lengthens the load lever.
+Скручивания с ногами на фитболе|S|Lie on your back with your shins resting on a stability ball.
+Скручивания с ногами на фитболе|S|Put your hands behind your head or cross them over your chest.
+Скручивания с ногами на фитболе|S|Keep your knees bent at 90 degrees, with the ball supporting your legs.
+Скручивания с ногами на фитболе|S|Tense your core and lift your shoulder blades off the floor.
+Скручивания с ногами на фитболе|S|Hold at the top, then slowly return to the starting position.
+Скручивания с ногами на фитболе|M|Pulling on the neck or head with your hands puts excess load on the cervical spine instead of working the abs.
+Скручивания с ногами на фитболе|M|Pulling the ball toward you by bending the knees overloads the hamstrings and takes tension off the abdominal muscles.
+Скручивания с ногами на фитболе|M|Lifting the lower back off the floor turns the isolated crunch into a sit-up and overloads the lumbar spine.
+Скручивания с ногами на фитболе|T|On the exhale, concentrate on bringing the ribs toward the pelvis, keeping the lower back pressed firmly into the floor.
+Скручивания с ногами на фитболе|T|Keep the legs resting passively on the ball with a ninety-degree knee angle, avoiding pressing down with the heels.
+Скручивания с ногами на фитболе|T|Make a short pause at the top of the movement for a quality peak contraction of the abs.
+Велосипед|S|Lie on your back with your hands behind your head and your knees bent.
+Велосипед|S|Lift your shoulders off the floor and pull your knees toward your chest.
+Велосипед|S|Extend your right leg while bringing your left knee toward your right elbow.
+Велосипед|S|Switch sides, bringing your right knee toward your left elbow.
+Велосипед|S|Keep alternating in a pedaling-like motion.
+Велосипед|M|Pulling on the neck with your hands creates excess load on the cervical spine and reduces engagement of the abs.
+Велосипед|M|Lifting the lower back off the floor while extending the leg overloads the lumbar region and takes tension off the core.
+Велосипед|M|Doing the movements by momentum at too fast a pace takes the abdominal muscles out of the controlled contraction phase.
+Велосипед|T|Keep the elbows wide apart, concentrating on rotating the shoulder girdle and rib cage rather than bringing the arms together.
+Велосипед|T|Keep the lower back pressed firmly to the floor through the whole set.
+Велосипед|T|Exhale at the moment of peak twist as the opposite elbow and knee come together.
+Велосипед сидя на стуле|S|Sit on the edge of a chair with your hands behind your head.
+Велосипед сидя на стуле|S|Lean back slightly and lift your feet off the floor.
+Велосипед сидя на стуле|S|Pull one knee toward your chest while rotating your torso so the opposite elbow moves toward that knee.
+Велосипед сидя на стуле|S|Extend that leg while pulling the other knee in and rotating to the opposite side.
+Велосипед сидя на стуле|S|Keep alternating in a pedaling motion.
+Велосипед сидя на стуле|M|Pressing on the back of the head with your hands creates excess tension in the cervical spine instead of working the abs.
+Велосипед сидя на стуле|M|Too fast a pace by momentum reduces the muscles' time under load and worsens the quality of the contraction.
+Велосипед сидя на стуле|M|Leaning on the back of the chair and losing the neutral torso position take the abdominal muscles almost completely out of the work.
+Велосипед сидя на стуле|T|Rotate the torso with the upper back and obliques, not by simply bringing the elbow to the knee.
+Велосипед сидя на стуле|T|On every diagonal crunch, an emphasized exhale is useful for maximum contraction of the abs.
+Велосипед сидя на стуле|T|Choose a stable chair without wheels and sit closer to the front edge of the seat.
+Боковые наклоны под 45°|S|Stand with your feet shoulder-width apart, holding a dumbbell in one hand.
+Боковые наклоны под 45°|S|Keep your other hand on your hip or behind your head.
+Боковые наклоны под 45°|S|Slowly bend to the side with the weight, lowering it toward your knee.
+Боковые наклоны под 45°|S|Feel the stretch on the opposite side of the torso.
+Боковые наклоны под 45°|S|Return to the starting position, tensing the obliques and core.
+Боковые наклоны под 45°|M|Twisting the torso forward or leaning back instead of moving strictly in the lateral plane creates an injury-prone load on the lumbar vertebrae.
+Боковые наклоны под 45°|M|Holding weights in both hands at once creates a counterweight effect and lowers the working load on the target muscles.
+Боковые наклоны под 45°|M|Using too much weight leads to momentum jerks and loss of muscle control over the path.
+Боковые наклоны под 45°|M|Shifting the pelvis to the opposite side during the bend reduces the range of the stretch and takes tension off the core.
+Боковые наклоны под 45°|T|Do the movement smoothly, concentrating on stretching the muscles on one side and contracting them on the other.
+Боковые наклоны под 45°|T|Keep the pelvis and legs still, bending only by flexing the spine in the lateral plane.
+Боковые наклоны под 45°|T|At the top of the range, hold a one-second pause, avoiding overextension to the opposite side.
+Наклоны в сторону под углом 45 градусов|S|Position yourself sideways on a 45-degree hyperextension bench, pressing your hip against the pad.
+Наклоны в сторону под углом 45 градусов|S|Secure your feet under the supports and cross your arms over your chest or put them behind your head.
+Наклоны в сторону под углом 45 градусов|S|Keep your body straight and tense your core muscles throughout the movement.
+Наклоны в сторону под углом 45 градусов|S|Slowly lower your upper body to the side toward the floor, feeling a stretch in the obliques.
+Наклоны в сторону под углом 45 градусов|S|Return to the starting position, contracting the obliques on the working side.
+Наклоны в сторону под углом 45 градусов|S|Do all the reps on one side before moving to the other.
+Наклоны в сторону под углом 45 градусов|M|Twisting the torso forward or back during the bend shifts the load from the obliques to the rectus abdominis or the back extensors.
+Наклоны в сторону под углом 45 градусов|M|Using momentum and jerking at the bottom of the movement raises the risk of lower back injury.
+Наклоны в сторону под углом 45 градусов|M|Bending too deep through pain or excessive overextension overloads the facet joints of the spine.
+Наклоны в сторону под углом 45 градусов|M|Setting the machine's pad above the hip joint blocks the natural range and presses on the soft tissues.
+Наклоны в сторону под углом 45 градусов|T|The machine's support pad should sit strictly below the iliac crest so the hip can bend freely to the side.
+Наклоны в сторону под углом 45 градусов|T|At the top, it is enough to bring the torso into line with the legs, avoiding excessive bending to the side.
+Наклоны в сторону под углом 45 градусов|T|To make the load harder, you can hold a light plate at your chest, keeping a strict path of movement.
+Прокатывания колеса для пресса стоя|S|Stand upright holding an ab wheel with both hands.
+Прокатывания колеса для пресса стоя|S|Place your feet shoulder-width apart and tense your core.
+Прокатывания колеса для пресса стоя|S|Slowly roll the wheel forward, stretching your body out into a plank.
+Прокатывания колеса для пресса стоя|S|Go as far as you can while keeping control.
+Прокатывания колеса для пресса стоя|S|Return to the starting position, contracting your abs.
+Прокатывания колеса для пресса стоя|M|Sagging of the lower back in the stretch phase overloads the lumbar spine and takes the abs out of the work.
+Прокатывания колеса для пресса стоя|M|Starting the return by moving the hips back instead of a strong contraction of the abdominal muscles shifts the load to the hip flexors.
+Прокатывания колеса для пресса стоя|M|Bending the arms at the elbows during the movement turns the exercise into something like a press and reduces core tension.
+Прокатывания колеса для пресса стоя|M|A sudden uncontrolled roll forward greatly raises the risk of shoulder joint injury.
+Прокатывания колеса для пресса стоя|T|Keep a slight posterior pelvic tilt and a hollow body position through the whole range of motion.
+Прокатывания колеса для пресса стоя|T|Limit the roll-out distance by stopping the wheel against a wall or a box, gradually moving farther back as your strength grows.
+Прокатывания колеса для пресса стоя|T|Actively press your palms into the wheel's handles to firmly engage the lats and stabilize the shoulder girdle.
+Обратные сгибания запястий со штангой|S|Sit on a bench with your feet firmly on the floor, shoulder-width apart.
+Обратные сгибания запястий со штангой|S|Hold the barbell with an overhand grip, hands shoulder-width apart, with your forearms resting on your thighs and your wrists hanging over your knees.
+Обратные сгибания запястий со штангой|S|Keep your back straight and your abs tight.
+Обратные сгибания запястий со штангой|S|Inhale and extend your wrists upward, lifting the bar using only your forearm muscles.
+Обратные сгибания запястий со штангой|S|Make sure your forearms stay on your thighs throughout the exercise.
+Обратные сгибания запястий со штангой|S|As you exhale, slowly lower the bar back to the starting position under control, bending your wrists down.
+Обратные сгибания запястий со штангой|M|Lifting the forearms off the thighs or bench brings in momentum from the shoulders and reduces the load on the target extensors.
+Обратные сгибания запястий со штангой|M|Using too heavy a working weight shortens the range of motion and overloads the wrist joints.
+Обратные сгибания запястий со штангой|M|Jerking the bar instead of a controlled lift raises the risk of wrist ligament strains.
+Обратные сгибания запястий со штангой|T|At the top of the range, hold a one-second pause for an emphasized muscle contraction.
+Обратные сгибания запястий со штангой|T|The grip should be firm, with the fingers fully wrapped around the bar through the whole set.
+Обратные сгибания запястий со штангой|T|If you feel discomfort in the wrists, you can swap the straight bar for a curved EZ-bar.
+Обратные сгибания запястий со штангой стоя|S|Stand upright holding the barbell with an overhand grip at your sides.
+Обратные сгибания запястий со штангой стоя|S|Keep your forearms close to your body and your elbows still.
+Обратные сгибания запястий со штангой стоя|S|Start with your wrists in a neutral position.
+Обратные сгибания запястий со штангой стоя|S|Raise the bar by extending your wrists up as high as you can.
+Обратные сгибания запястий со штангой стоя|S|Slowly lower the weight to the starting position.
+Обратные сгибания запястий со штангой стоя|M|Bending the arms at the elbows instead of working strictly with the wrists steals load from the forearms and moves it to the biceps.
+Обратные сгибания запястий со штангой стоя|M|Using too heavy a working weight limits the range of motion and creates injury-prone pressure on the wrist ligaments.
+Обратные сгибания запястий со штангой стоя|M|Dropping the bar abruptly in the negative phase overloads the joints and deprives the muscles of eccentric load.
+Обратные сгибания запястий со штангой стоя|T|For strict forearm isolation, keep the elbows pressed firmly to the torso through the whole set.
+Обратные сгибания запястий со штангой стоя|T|At the top of the range, a short pause for an emphasized muscle contraction is useful.
+Обратные сгибания запястий со штангой стоя|T|If you feel excess pressure on the wrists, swap the straight barbell for a curved EZ-bar.
+Сгибания запястий сидя со штангой|S|Sit on a bench with your feet firmly on the floor and your forearms resting on your thighs, palms up, holding a barbell.
+Сгибания запястий сидя со штангой|S|The bar should be over your knees with your wrists hanging off the edge of your thighs.
+Сгибания запястий сидя со штангой|S|Keep your back straight and your abs tight.
+Сгибания запястий сидя со штангой|S|Inhale and curl your wrists toward your biceps, lifting the bar using only your wrist muscles.
+Сгибания запястий сидя со штангой|S|Make sure your forearms stay on your thighs throughout the exercise.
+Сгибания запястий сидя со штангой|S|As you exhale, slowly lower the bar back to the starting position under control.
+Сгибания запястий сидя со штангой|M|Lifting the forearms off the thighs during the lift moves the mechanical load from the wrists to the biceps.
+Сгибания запястий сидя со штангой|M|Using too heavy a working weight cuts the range of motion and creates a risk of wrist joint injury.
+Сгибания запястий сидя со штангой|M|Dropping the bar abruptly in the negative phase overloads the connective tissues and wrist ligaments.
+Сгибания запястий сидя со штангой|T|Smoothly rolling the bar down to your fingertips at the bottom helps maximize the working range.
+Сгибания запястий сидя со штангой|T|A short pause at the top of the contraction gives maximum muscle tension in the target area.
+Сгибания запястий сидя со штангой|T|To reduce the torque on the wrist joints, you can use a curved bar instead of a straight one.
+Сгибания запястий со штангой стоя|S|Stand upright holding the barbell with an underhand grip at your sides.
+Сгибания запястий со штангой стоя|S|Keep your forearms close to your body and your elbows still.
+Сгибания запястий со штангой стоя|S|Let the bar roll down to your fingertips.
+Сгибания запястий со штангой стоя|S|Raise the bar by curling your wrists as high as you can.
+Сгибания запястий со штангой стоя|S|Slowly lower the weight to the starting position.
+Сгибания запястий со штангой стоя|M|Using too much weight provokes swinging of the torso and overloads the wrist joints instead of the target work of the forearms.
+Сгибания запястий со штангой стоя|M|Bending the arms at the elbow joints during the lift shifts the load from the forearms to the biceps.
+Сгибания запястий со штангой стоя|M|Lowering the bar too fast and without control removes the eccentric phase of the movement and raises the risk of ligament strains.
+Сгибания запястий со штангой стоя|T|At the bottom, let the bar roll gently onto your fingers for maximum stretch of the forearm flexors.
+Сгибания запястий со штангой стоя|T|At the top, a one-second pause is useful for an emphasized peak contraction of the muscles.
+Сгибания запястий со штангой стоя|T|If you feel discomfort in the wrist joints, swap the straight bar for a slightly curved EZ-bar.
+Нейтральные сгибания запястий с гантелью сидя|S|Sit on a bench with your forearms on your thighs, holding dumbbells with a neutral grip.
+Нейтральные сгибания запястий с гантелью сидя|S|Let your wrists hang over your knees with the weights pointing toward the floor.
+Нейтральные сгибания запястий с гантелью сидя|S|Keep your forearms still and slowly curl your wrists upward.
+Нейтральные сгибания запястий с гантелью сидя|S|Raise the dumbbells by curling your wrists as high as you can.
+Нейтральные сгибания запястий с гантелью сидя|S|Slowly lower the weights to the starting position.
+Нейтральные сгибания запястий с гантелью сидя|M|Lifting the forearms off the thighs during the lift brings in the upper arm muscles and reduces forearm isolation.
+Нейтральные сгибания запястий с гантелью сидя|M|Using too much weight leads to jerking and a risk of overloading the wrist joints.
+Нейтральные сгибания запястий с гантелью сидя|M|An incomplete range of motion keeps the forearm muscles from getting enough stretch and contraction.
+Нейтральные сгибания запястий с гантелью сидя|T|Do the movement smoothly, pausing for a second at the top point of maximum contraction.
+Нейтральные сгибания запястий с гантелью сидя|T|For wrist stability, hold the dumbbells with a firm, confident grip through the whole set.
+Нейтральные сгибания запястий с гантелью сидя|T|If sharp pain appears in the wrist joints, stop the set and consult a specialist.
+Обратные сгибания запястий с гантелями|S|Sit on a bench or chair with your feet firmly on the floor.
+Обратные сгибания запястий с гантелями|S|Hold a dumbbell in each hand, palms facing down.
+Обратные сгибания запястий с гантелями|S|Rest your forearms on your thighs or the bench so your wrists are just past your knees.
+Обратные сгибания запястий с гантелями|S|Inhale and keep your forearms still. As you exhale, raise the dumbbells by extending your wrists upward.
+Обратные сгибания запястий с гантелями|S|Focus on using your forearm muscles to do the movement.
+Обратные сгибания запястий с гантелями|S|Slowly lower the dumbbells back to the starting position, bending your wrists down.
+Обратные сгибания запястий с гантелями|M|Using too much weight leads to cheating with the torso and overload of the wrist joints.
+Обратные сгибания запястий с гантелями|M|Lifting the forearms off the thighs or bench steals load from the target muscles and brings in the shoulders.
+Обратные сгибания запястий с гантелями|M|Dropping the weight abruptly instead of a controlled lowering injures the wrist ligaments.
+Обратные сгибания запястий с гантелями|M|An incomplete range of motion reduces the effectiveness of working the extensors.
+Обратные сгибания запястий с гантелями|T|Choose a moderate dumbbell weight, going by smoothness of movement and peak contraction at the top.
+Обратные сгибания запястий с гантелями|T|To reduce the load on the fingers and fix the grip better, you can use a grip with the fingers over the handle.
+Обратные сгибания запястий с гантелями|T|Controlling the tempo with a one-second pause at the top noticeably increases the payoff of each rep.
