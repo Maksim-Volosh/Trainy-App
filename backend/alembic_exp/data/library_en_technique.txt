@@ -1157,3 +1157,131 @@
 Подъемы на носки в тренажере для жима ног|T|Keep the knees slightly bent through the whole set to protect the joints.
 Подъемы на носки в тренажере для жима ног|T|At the top of the lift pause for a second to remove momentum and lock in the peak contraction.
 Подъемы на носки в тренажере для жима ног|T|Set the machine's safety stops at a height where the platform will not crush your legs if your feet slip off.
+Скручивания|M|Pulling on the neck with the hands puts excessive load on the cervical spine and reduces ab involvement.
+Скручивания|M|Lifting the lower back off the floor moves the load from the abs to the hip flexors and raises the risk of back discomfort.
+Скручивания|M|Doing the movement with momentum and at a fast pace takes the target muscles out of the full contraction phase.
+Скручивания|T|Look up and slightly forward, keeping a fist-sized gap between the chin and the chest.
+Скручивания|T|At the top of the range make a one-second pause with a strong exhale for maximal peak contraction.
+Скручивания|T|Keep the arms crossed on the chest or touch the temples with the fingertips, without locking the hands behind the head.
+Скручивания на коленях в блочном тренажере|M|Moving at the hip joints instead of flexing the spine shifts the load from the abs to the hip flexors.
+Скручивания на коленях в блочном тренажере|M|Pulling the cable with the arms using the triceps and lats reduces ab involvement.
+Скручивания на коленях в блочном тренажере|M|Excessive extension of the lower back at the top of the range creates a dangerous compressive load on the spine.
+Скручивания на коленях в блочном тренажере|T|Fix the hips still above the knees and do the movement purely by bringing the ribcage toward the pelvis.
+Скручивания на коленях в блочном тренажере|T|Keep the hands with the rope handle still near the temples, without changing the elbow angle through the whole set.
+Скручивания на коленях в блочном тренажере|T|At the bottom make a short pause with a full exhale for peak contraction of the abs.
+Скручивания в тренажере сидя|M|Pulling the handles with the arms instead of bending the torso with the abs overloads the shoulders and reduces the effect of the exercise.
+Скручивания в тренажере сидя|M|Bending only at the hip joints with a straight back rules out a full contraction of the abdominal muscles.
+Скручивания в тренажере сидя|M|Using momentum and dropping the weight at the top overloads the lower back and takes tension off the target muscles.
+Скручивания в тренажере сидя|T|Before the set, adjust the seat height so the machine's pivot lines up with the line along which your torso bends.
+Скручивания в тренажере сидя|T|At the point of maximal contraction pause for a second, consciously tensing the abs.
+Скручивания в тренажере сидя|T|Return to the start under control, without letting the weight plates touch between reps.
+Подъемы ног в висе|M|Swinging the torso and lifting the legs with momentum reduce the load on the target ab muscles.
+Подъемы ног в висе|M|Not curling the pelvis up moves the main work to the hip flexors instead of the abs.
+Подъемы ног в висе|M|Dropping the legs down without control removes useful eccentric tension and overloads the lower back.
+Подъемы ног в висе|M|A passive hang with relaxed shoulders creates excess strain in the shoulder joints.
+Подъемы ног в висе|T|For maximal ab contraction, try to bring the pelvis closer to the ribs at the top of the movement.
+Подъемы ног в висе|T|If you lack strength or flexibility, it is better to start with raising legs bent at the knees.
+Подъемы ног в висе|T|To avoid swinging, tense the lats and lock the shoulder girdle through the whole set.
+Прокат ролика|M|Arching the lower back: leads to a dangerous compressive load on the intervertebral discs and takes tension off the abs.
+Прокат ролика|M|Starting the return by sending the hips back: bending at the hip joints before the abs engage turns the exercise into work done by the hip flexors.
+Прокат ролика|M|Bending the arms too much at the elbows: turns the exercise into a triceps extension and reduces the load on the torso muscles.
+Прокат ролика|M|Tilting the head up: creates excess tension in the cervical spine and breaks the overall neutral position.
+Прокат ролика|T|In the start position keep the pelvis in a slight posterior tilt and hold it through the whole path.
+Прокат ролика|T|Increase the range of motion gradually, stopping before you lose control of the lower back.
+Прокат ролика|T|To practice the technique and safely control depth, you can roll with the wheel stopping against a wall.
+Планка|M|Letting the hips sag down overloads the lumbar spine and takes the rectus abdominis out of the work.
+Планка|M|Raising the hips too high makes the hold easier and removes the target load from the core muscles.
+Планка|M|Throwing the head back or dropping it too far down creates harmful tension in the cervical spine.
+Планка|M|Holding your breath during the hold leads to an unwanted rise in intra-abdominal and blood pressure.
+Планка|T|Actively push the forearms into the floor, keeping the shoulder blades neutral or slightly spread.
+Планка|T|Tensing the glutes and quads helps lock the pelvis and protect the lower back from arching.
+Планка|T|Look at the floor a little ahead of you so the cervical spine stays a natural extension of the spine.
+Русские скручивания с гантелью|M|Moving only the arms without rotating the torso reduces the load on the oblique abs.
+Русские скручивания с гантелью|M|Rounding the lower back while leaning back overloads the intervertebral discs.
+Русские скручивания с гантелью|M|A tempo that is too fast and momentum take the controlled tension off the target muscles.
+Русские скручивания с гантелью|M|Uncontrolled swaying of the legs and hips breaks stability and reduces the effectiveness of the movement.
+Русские скручивания с гантелью|T|Follow the dumbbell with your eyes to get a full rotation of the thoracic spine.
+Русские скручивания с гантелью|T|If you struggle with balance, lower the heels to the floor, keeping the torso lean and the abs tight.
+Русские скручивания с гантелью|T|Hold the dumbbell closer to the body at first, gradually lengthening the lever as you get stronger.
+Жим штанги лежа широким хватом|S|Lie on your back on a flat bench with your hands on the bar wider than shoulder width.
+Жим штанги лежа широким хватом|S|Keep your feet firmly on the floor, shoulder blades squeezed together.
+Жим штанги лежа широким хватом|S|Lower the bar to your chest under control, flaring the elbows out to the sides.
+Жим штанги лежа широким хватом|S|Press the bar up powerfully, fully straightening your arms.
+Жим штанги лежа широким хватом|M|An excessively wide grip far outside the bar's rings overloads the ligaments and the capsule of the shoulder joint.
+Жим штанги лежа широким хватом|M|Bouncing the bar off the chest at the bottom of the range takes away useful muscle tension and creates a dangerous load on the ribs.
+Жим штанги лежа широким хватом|M|Flaring the elbows straight out at a 90-degree angle to the torso provokes impingement of the rotator cuff.
+Жим штанги лежа широким хватом|T|Squeeze the shoulder blades together and keep them pressed against the bench through the whole set for a stable shoulder girdle.
+Жим штанги лежа широким хватом|T|Lower the bar smoothly and under control, keeping the angle between the upper arm and the torso around 60–75 degrees.
+Жим штанги лежа широким хватом|T|Use moderate working weights, avoiding sharp movements at the point of maximal chest stretch.
+Пуловер со штангой|S|Lie on a flat bench so that your upper back and shoulders are on the bench.
+Пуловер со штангой|S|Hold the barbell with both hands, grip wider than shoulders. The bar should be over your chest with your arms extended.
+Пуловер со штангой|S|Inhale and brace your abs. As you exhale, slowly lower the bar back and over your head in an arc, keeping your arms straight.
+Пуловер со штангой|S|Lower the bar until your arms are in line with your body and parallel to the floor, feeling a stretch in the chest and lats.
+Пуловер со штангой|S|Control the movement and avoid bending your elbows.
+Пуловер со штангой|S|As you inhale, return the bar to above your chest, using the same arc.
+Пуловер со штангой|M|Bending the arms too much at the elbows turns the pullover into a skull crusher and takes the target tension off the back and chest.
+Пуловер со штангой|M|Lowering the bar too deep overloads the shoulder girdle ligaments and creates a risk of rotator cuff injury.
+Пуловер со штангой|M|A pronounced arch in the lower back with the hips coming off the bench steals range from the target muscles and creates a dangerous load on the spine.
+Пуловер со штангой|T|Fix the elbows in a slightly bent position through the whole path, without changing the joint angle.
+Пуловер со штангой|T|Lower the bar under control as you inhale, concentrating on the stretch of the lats.
+Пуловер со штангой|T|If your wrists are uncomfortable, swap the straight bar for a curved EZ bar for a more anatomical grip.
+Пуловер со штангой с согнутыми руками|S|Lie on a flat bench with your feet flat on the floor and your head at the edge of the bench.
+Пуловер со штангой с согнутыми руками|S|Hold the barbell with a shoulder-width grip, elbows slightly bent.
+Пуловер со штангой с согнутыми руками|S|Start with the bar over your chest, arms extended.
+Пуловер со штангой с согнутыми руками|S|Inhale and brace your abs. Slowly move the bar behind your head in an arc, keeping your arms bent.
+Пуловер со штангой с согнутыми руками|S|Lower the bar until it is level with your head or as far as your flexibility allows, feeling a stretch in the chest and lats.
+Пуловер со штангой с согнутыми руками|S|The movement should be controlled; avoid bending the elbows excessively.
+Пуловер со штангой с согнутыми руками|S|As you exhale, raise the bar back over your chest to the starting position, using the same arc.
+Пуловер со штангой с согнутыми руками|M|Bending the elbows too much at the bottom of the range turns the pullover into a skull crusher and takes the load off the target back and chest muscles.
+Пуловер со штангой с согнутыми руками|M|Lifting the hips off the bench and arching the lower back strongly creates injury-prone compression on the lumbar spine.
+Пуловер со штангой с согнутыми руками|M|Forcing the bar down too low overloads the shoulder joints and the capsule and ligament apparatus.
+Пуловер со штангой с согнутыми руками|T|Set the elbow bend angle at the start of the set and keep it unchanged through the whole path of the movement.
+Пуловер со штангой с согнутыми руками|T|Lower the bar under control in a wide arc, keeping the abs tight to stabilize the torso.
+Пуловер со штангой с согнутыми руками|T|Using an EZ bar instead of a straight one helps reduce the twisting load on the hands and wrists.
+Жим Свенда с гантелями|S|Hold the dumbbell horizontally between your palms at chest level, pressing your hands together from each end.
+Жим Свенда с гантелями|S|Keep your elbows bent and close to your body.
+Жим Свенда с гантелями|S|Press the dumbbell straight out in front of you, fully straightening your arms.
+Жим Свенда с гантелями|S|Maintain pressure between your palms through the whole movement.
+Жим Свенда с гантелями|S|Return the dumbbell to your chest under control.
+Жим Свенда с гантелями|M|Easing the palm pressure on the dumbbell as the arms straighten reduces the load on the chest and moves it to the front delts.
+Жим Свенда с гантелями|M|Using too heavy a working weight leans the torso back and creates an unwanted arch in the lower back.
+Жим Свенда с гантелями|M|Letting the path drop below mid-chest level takes peak contraction away from the chest muscles.
+Жим Свенда с гантелями|M|Sharply straightening the elbows at the end point creates excess strain in the elbow joints.
+Жим Свенда с гантелями|T|The main focus of the movement should be on constantly squeezing the dumbbell inward with the heels of the palms, not just pushing the weight forward.
+Жим Свенда с гантелями|T|At the point of maximal arm extension pause for a second to lock in the peak chest contraction.
+Жим Свенда с гантелями|T|Keep the shoulder blades squeezed together and down to avoid a compensating shrug of the shoulders to the ears.
+Пуловер с гантелью на наклонной скамье|S|Lie on an incline bench, holding a dumbbell with both hands over your chest, arms extended.
+Пуловер с гантелью на наклонной скамье|S|Keeping your arms relatively straight with a slight bend in the elbows, lower the dumbbell back behind your head in an arc.
+Пуловер с гантелью на наклонной скамье|S|Feel the stretch in your lats and chest.
+Пуловер с гантелью на наклонной скамье|S|Return the dumbbell to the starting position.
+Пуловер с гантелью на наклонной скамье|M|Bending the elbows too much turns the movement into a skull crusher and takes the target load off the back and chest.
+Пуловер с гантелью на наклонной скамье|M|Lifting the lower back off the bench backrest overloads the lumbar spine and reduces control of the movement.
+Пуловер с гантелью на наклонной скамье|M|Lowering the weight too deep behind the head creates a dangerous overstretch of the shoulder joints.
+Пуловер с гантелью на наклонной скамье|M|Using momentum and jerks when lifting the dumbbell raises the risk of shoulder injury and reduces muscle tension.
+Пуловер с гантелью на наклонной скамье|T|Set the bench angle within 30–45 degrees to keep constant tension.
+Пуловер с гантелью на наклонной скамье|T|Keep the elbows fixed at a small bend angle through the whole set.
+Пуловер с гантелью на наклонной скамье|T|At the bottom of the range a one-second pause without relaxing the muscles removes the bounce effect.
+Пуловер с гантелью на наклонной скамье вниз|S|Lie on a decline bench, holding a dumbbell with both hands over your chest, arms extended.
+Пуловер с гантелью на наклонной скамье вниз|S|Keeping your arms relatively straight with a slight bend in the elbows, lower the dumbbell back behind your head in an arc.
+Пуловер с гантелью на наклонной скамье вниз|S|Feel the stretch in your lats and chest.
+Пуловер с гантелью на наклонной скамье вниз|S|Return the dumbbell to the starting position.
+Пуловер с гантелью на наклонной скамье вниз|M|Bending the elbows too much turns the movement into a skull crusher and moves the load to the triceps.
+Пуловер с гантелью на наклонной скамье вниз|M|Lowering the weight too deep with limited shoulder mobility creates dangerous overstrain in the shoulder joints.
+Пуловер с гантелью на наклонной скамье вниз|M|Lifting the lower back off the bench with a strong arch reduces tension in the target muscles and overloads the lumbar spine.
+Пуловер с гантелью на наклонной скамье вниз|T|Lock in a slight bend in the elbows and keep that angle constant through the whole rep.
+Пуловер с гантелью на наклонной скамье вниз|T|Lower the dumbbell under control, concentrating on the stretch of the lats and chest.
+Пуловер с гантелью на наклонной скамье вниз|T|Firmly secure the shins under the bench pads to keep the torso position stable.
+Разведения гантелей на наклонной скамье (головой вниз)|S|Lie on a decline bench and lock your legs under the pads.
+Разведения гантелей на наклонной скамье (головой вниз)|S|Hold a dumbbell in each hand over your chest, arms extended, palms facing each other.
+Разведения гантелей на наклонной скамье (головой вниз)|S|Keep your back pressed firmly to the bench and your feet steady.
+Разведения гантелей на наклонной скамье (головой вниз)|S|Inhale and slightly bend your elbows. As you exhale, lower the dumbbells in a wide arc to chest level.
+Разведения гантелей на наклонной скамье (головой вниз)|S|Keep your elbows slightly bent through the whole movement.
+Разведения гантелей на наклонной скамье (головой вниз)|S|Feel the stretch in your chest at the bottom.
+Разведения гантелей на наклонной скамье (головой вниз)|S|Raise the dumbbells back in a wide arc, tensing your chest muscles.
+Разведения гантелей на наклонной скамье (головой вниз)|S|Avoid sharp bouncing of the dumbbells at the bottom.
+Разведения гантелей на наклонной скамье (головой вниз)|M|Lowering the dumbbells too deep overloads the front capsule of the shoulder joint and raises the risk of injury.
+Разведения гантелей на наклонной скамье (головой вниз)|M|Bending the arms too much at the elbows turns the fly into a press and reduces isolating tension in the chest muscles.
+Разведения гантелей на наклонной скамье (головой вниз)|M|Using momentum and a bounce at the bottom of the movement removes the target load and can lead to ligament strain.
+Разведения гантелей на наклонной скамье (головой вниз)|T|Set the elbow bend angle at the start of the movement and keep it unchanged through the whole range.
+Разведения гантелей на наклонной скамье (головой вниз)|T|At the top make a short pause, consciously squeezing the lower chest.
+Разведения гантелей на наклонной скамье (головой вниз)|T|Lower the dumbbells noticeably slowly, controlling the stretch over two to three seconds.
