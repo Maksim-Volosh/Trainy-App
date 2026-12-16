@@ -190,6 +190,16 @@ def test_a7_failure_within_the_range_reduces_only_near_the_bottom(
         assert (advice.code, advice.weight) == (Code.TOO_HEAVY, Decimal(expected))
 
 
+def test_a7_the_bottom_of_the_range_to_failure_on_the_last_set_is_good() -> None:
+    assert adjust_during_workout(hard("90", 8), STRAIGHT, STEP, CONFIG, last_set=True) is None
+    # Before the last set the next one would fall short, so the weight is lowered.
+    early = adjust_during_workout(hard("90", 8), STRAIGHT, STEP, CONFIG)
+    assert early is not None and early.code == Code.TOO_HEAVY
+    # Falling short of the range on the last set is still too heavy.
+    short = adjust_during_workout(hard("90", 7), STRAIGHT, STEP, CONFIG, last_set=True)
+    assert short is not None and short.code == Code.TOO_HEAVY
+
+
 # A8, A9, A10, A11
 
 

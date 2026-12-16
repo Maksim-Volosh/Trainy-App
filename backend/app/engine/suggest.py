@@ -414,11 +414,14 @@ def adjust_during_workout(
     weight_type: WeightType = WeightType.TOTAL,
     first: SetFact | None = None,
     rested: int | None = None,
+    last_set: bool = False,
 ) -> Reason | None:
     """The failure rule applied to a single set.
 
     first is the first working set when done is a later one, rested the seconds before it.
     TOO_HEAVY means the next sets get the new weight; the rest is only a proposal.
+    After the last set nothing is left to lower: a set to failure that still reached the bottom
+    of the range is a good result, only one that fell short is too heavy.
     """
     if first is not None and rested is not None:
         dropped = _sharp_drop(done, first, rested, config)
@@ -427,7 +430,7 @@ def adjust_during_workout(
     reserve = reserve_of(done)
     missed = done.reps < target.reps_low
     # Nothing left near the bottom: the next set would fall short.
-    gave_out = reserve == 0 and done.reps <= target.reps_low + 1
+    gave_out = not last_set and reserve == 0 and done.reps <= target.reps_low + 1
     if missed or gave_out:
         params = {"low": str(target.reps_low), "high": str(target.reps_high)}
         lighter = done.weight - step

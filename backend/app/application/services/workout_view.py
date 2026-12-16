@@ -315,6 +315,7 @@ class WorkoutViewBuilder:
                         weight_type=EngineWeightType(weight_type),
                         first=first,
                         rested=rested,
+                        last_set=len(done_counted) >= target.sets,
                     )
                     # A lighter weight than the advised one is no reason to offer the advised
                     # weight again as a new step, and with fewer repetitions at that.
