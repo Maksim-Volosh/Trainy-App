@@ -88,7 +88,9 @@ class ImproveProgram:
         norms: ProgramNorms,
         config: EngineConfig,
         uow: IUnitOfWork,
+        language: str = "ru",
     ) -> None:
+        self._language = language
         self._preferences = preferences
         self._exercises = exercises
         self._programs = programs
@@ -281,7 +283,10 @@ class ImproveProgram:
             raised = math.ceil(Decimal(longest) / _MINUTES_STEP) * _MINUTES_STEP
             await self._preferences.save_profile(user_id, replace(profile, minutes=raised))
         draft = ProgramDraft(
-            f"{program.name}, улучшенная", program.schedule, program.defaults, tuple(days)
+            f"{program.name}, {'improved' if self._language == 'en' else 'улучшенная'}",
+            program.schedule,
+            program.defaults,
+            tuple(days),
         )
         new_id = await self._save_program.execute(user_id, None, draft)
         await self._programs.set_adjustments(new_id, tuple(adjustments))

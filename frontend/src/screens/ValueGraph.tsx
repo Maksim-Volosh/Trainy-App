@@ -52,7 +52,7 @@ function format(metric: Metric, value: number): string {
     case 'minutes':
       return formatDuration(Math.round(value * 60));
     case 'km':
-      return `${formatNumber(Math.round(value * 100) / 100)} км`;
+      return `${formatNumber(Math.round(value * 100) / 100)} ${t('unit.km')}`;
     case 'pace':
       return formatPace(Math.round(value * 60), 1) ?? '';
     case 'seconds':

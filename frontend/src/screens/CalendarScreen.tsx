@@ -4,14 +4,14 @@ import { useCallback, useState } from 'react';
 import { getHistory, getPlan, type HistoryItem, type PlannedWorkout } from '../api/client';
 import { Cup, LoadError, Skeleton } from '../components';
 import { formatDate, today } from '../format';
-import { t } from '../i18n';
+import { locale, t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { PlanActions } from './PlanActions';
 import { Icon } from '../icons';
 
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
-const monthFormat = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
-const dayLabel = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' });
+const monthFormat = new Intl.DateTimeFormat(locale(), { month: 'long', year: 'numeric' });
+const dayLabel = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' });
 
 const toDay = (date: Date) => {
   const two = (value: number) => `${value}`.padStart(2, '0');

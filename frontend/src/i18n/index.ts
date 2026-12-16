@@ -25,6 +25,9 @@ let language: Language = initialLanguage();
 
 export const getLanguage = (): Language => language;
 
+/** The locale for dates and numbers. */
+export const locale = (): string => (language === 'en' ? 'en-US' : 'ru-RU');
+
 /** Texts are read when a screen is drawn, so the app starts over with the new language. */
 export function setLanguage(next: Language): void {
   window.localStorage.setItem(STORAGE_KEY, next);

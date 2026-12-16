@@ -199,6 +199,7 @@ class RequestContainer:
             self.rest_rules(),
             self._settings.engine,
             UnitOfWork(self._session),
+            self._language,
         )
 
     def analyze_program(self) -> AnalyzeProgram:
@@ -222,6 +223,7 @@ class RequestContainer:
             self._settings.program_norms,
             self._settings.engine,
             UnitOfWork(self._session),
+            self._language,
         )
 
     def manage_programs(self) -> ManagePrograms:

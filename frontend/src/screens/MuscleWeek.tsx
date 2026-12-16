@@ -3,10 +3,10 @@ import { useState } from 'react';
 import type { MuscleProgress, MuscleTrend, MuscleVolume } from '../api/client';
 import { formatNumber } from '../format';
 import { getUnit, toDisplay } from '../units';
-import { t } from '../i18n';
+import { locale, t } from '../i18n';
 
-const rangeFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
-const shortFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'numeric' });
+const rangeFormat = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' });
+const shortFormat = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'numeric' });
 
 const parse = (day: string) => {
   const [year, month, date] = day.split('-').map(Number);

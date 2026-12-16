@@ -250,4 +250,16 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'profile.readiness': 'How you feel affects the increase',
   'volume.help':
     'Working sets are counted; if a muscle helps rather than is the main one, as half. By research reviews: from 4 sets a week a muscle already grows, about 10 and more is clearly better, after 20 the gain is small. It is a guide, not a norm',
+  'setType.mark.warmup': 'W',
+  'setType.mark.drop': 'D',
+  'setType.mark.failure': 'F',
+  'unit.hours': 'h',
+  'unit.minutes': 'min',
+  'unit.seconds': 's',
+  'unit.km': 'km',
+  'unit.perKm': '/km',
+  'unit.repsShort': 'reps',
+  'why.workoutsFew': 'workouts',
+  'why.workoutsMany': 'workouts',
+  'animation.benchPress': 'Bench press',
 };

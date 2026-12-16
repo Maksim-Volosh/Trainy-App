@@ -47,7 +47,7 @@
 
 ## Ветка experimental
 
-Свой контекст: `docs/experimental/context.md` (читать первым). Миграции ветки — `backend/alembic_exp/`; перед выкладкой `scripts/rollback_check.sh`; в старые колонки базы только значения, известные `main`.
+Свой контекст: `docs/experimental/context.md` (читать первым). Миграции ветки — `backend/alembic_exp/`; перед выкладкой `scripts/release_check.sh` (копия живой базы: миграции, запись, перезапуск, чтение); в старые колонки базы только значения, известные `main`.
 
 ## Правила
 

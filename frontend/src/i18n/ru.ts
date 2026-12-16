@@ -1624,4 +1624,16 @@ export const ru = {
   'profile.readiness': 'Самочувствие влияет на прибавку',
   'volume.help':
     'Считаются рабочие подходы; если мышца помогает, а не главная, за половину. По обзорам исследований: от 4 подходов в неделю мышца уже растёт, около 10 и больше заметно лучше, после 20 прибавка небольшая. Это ориентир, не норма',
+  'setType.mark.warmup': 'Р',
+  'setType.mark.drop': 'Д',
+  'setType.mark.failure': 'М',
+  'unit.hours': 'ч',
+  'unit.minutes': 'мин',
+  'unit.seconds': 'с',
+  'unit.km': 'км',
+  'unit.perKm': '/км',
+  'unit.repsShort': 'повт.',
+  'why.workoutsFew': 'тренировки',
+  'why.workoutsMany': 'тренировок',
+  'animation.benchPress': 'Жим штанги лёжа',
 } as const;

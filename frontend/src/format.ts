@@ -1,9 +1,9 @@
 import type { History, Status } from './api/client';
-import { getLanguage, t } from './i18n';
+import { locale, t } from './i18n';
 import { toDisplay } from './units';
 
-const dayFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' });
-const dateFormat = new Intl.DateTimeFormat('ru-RU', {
+const dayFormat = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' });
+const dateFormat = new Intl.DateTimeFormat(locale(), {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
@@ -17,7 +17,7 @@ export function formatDate(day: string): string {
   return format.format(new Date(year, month - 1, date)).replace(/\sг\.$/, '');
 }
 
-const weekdayFormat = new Intl.DateTimeFormat('ru-RU', {
+const weekdayFormat = new Intl.DateTimeFormat(locale(), {
   weekday: 'short',
   day: 'numeric',
   month: 'long',
@@ -44,7 +44,7 @@ export function formatStatus(status: Status, since?: string | null): string {
 }
 
 export function formatNumber(value: number): string {
-  return value.toLocaleString(getLanguage() === 'en' ? 'en-US' : 'ru-RU');
+  return value.toLocaleString(locale());
 }
 
 /** A weight in kilograms as the number shown in the unit the user chose. */
@@ -80,7 +80,7 @@ export function formatSet(set: Pick<History['sets'][number], 'type' | 'weight' |
   return set.type === 'work' ? text : `${text} (${t(`set.${set.type}`)})`;
 }
 
-const timeFormat = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' });
+const timeFormat = new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit' });
 
 /** The phone's time of a server timestamp. */
 export function formatTime(moment: string): string {
@@ -117,16 +117,22 @@ export function formatDuration(seconds: number): string {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   const rest = seconds % 60;
-  if (hours > 0) return minutes ? `${hours} ч ${minutes} мин` : `${hours} ч`;
-  if (minutes > 0) return rest ? `${minutes} мин ${rest} с` : `${minutes} мин`;
-  return `${rest} с`;
+  if (hours > 0)
+    return minutes
+      ? `${hours} ${t('unit.hours')} ${minutes} ${t('unit.minutes')}`
+      : `${hours} ${t('unit.hours')}`;
+  if (minutes > 0)
+    return rest
+      ? `${minutes} ${t('unit.minutes')} ${rest} ${t('unit.seconds')}`
+      : `${minutes} ${t('unit.minutes')}`;
+  return `${rest} ${t('unit.seconds')}`;
 }
 
 /** The time of one kilometre: «5:43 /км»; nothing without a distance. */
 export function formatPace(seconds: number, km: number | null | undefined): string | null {
   if (!km || km <= 0 || seconds <= 0) return null;
   const each = Math.round(seconds / km);
-  return `${Math.floor(each / 60)}:${`${each % 60}`.padStart(2, '0')} /км`;
+  return `${Math.floor(each / 60)}:${`${each % 60}`.padStart(2, '0')} ${t('unit.perKm')}`;
 }
 
 /** A set of a time or cardio exercise: «20 мин · 3,5 км · 5:43 /км». */
@@ -135,10 +141,11 @@ export function formatTimedSet(
   kind: RecordKind,
 ): string {
   // Repetitions only, or a set of a "repetitions or time" exercise done by count.
-  if (kind === 'reps' || (kind === 'flex' && !set.timed)) return `${set.reps} повт.`;
+  if (kind === 'reps' || (kind === 'flex' && !set.timed))
+    return `${set.reps} ${t('unit.repsShort')}`;
   const parts = [formatDuration(set.reps)];
   if (kind === 'cardio' && set.distance_km) {
-    parts.push(`${formatNumber(set.distance_km)} км`);
+    parts.push(`${formatNumber(set.distance_km)} ${t('unit.km')}`);
     const pace = formatPace(set.reps, set.distance_km);
     if (pace) parts.push(pace);
   }

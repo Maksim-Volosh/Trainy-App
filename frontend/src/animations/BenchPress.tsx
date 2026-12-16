@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { t } from '../i18n';
 
 /** Muscles that work are blue; the rest of the body is grey. */
 const MUSCLE = '#4aa3ff';
@@ -63,7 +64,7 @@ export function BenchPress() {
       className="exercise-animation"
       viewBox="40 44 270 200"
       role="img"
-      aria-label="Жим штанги лёжа"
+      aria-label={t('animation.benchPress')}
     >
       <rect x="60" y="176" width="250" height="16" rx="6" fill="#3a3d44" />
       <rect x="92" y="192" width="8" height="40" fill="#3a3d44" />

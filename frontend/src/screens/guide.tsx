@@ -100,9 +100,9 @@ const SECTIONS: Record<Topic, { title: TranslationKey; body: () => ReactNode }> 
         <Legend
           rows={[
             [mark('1'), 'guide.types.work'],
-            [mark('Р'), 'guide.types.warmup'],
-            [mark('Д'), 'guide.types.drop'],
-            [mark('М'), 'guide.types.failure'],
+            [mark(t('setType.mark.warmup')), 'guide.types.warmup'],
+            [mark(t('setType.mark.drop')), 'guide.types.drop'],
+            [mark(t('setType.mark.failure')), 'guide.types.failure'],
           ]}
         />
         <div className="chips" aria-hidden="true">

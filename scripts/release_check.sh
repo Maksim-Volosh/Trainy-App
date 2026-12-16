@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
-# Proves on a copy of the live database that going back to `main` is safe:
-# experimental migrates and writes, `main` starts and reads, experimental returns.
-# The live database is only read. Run from anywhere; needs the compose db and .venv.
+# Release check on a COPY of the live database (the live one is only read):
+#   1. the copy is migrated to the head of both alembic trees,
+#   2. the current code starts and writes (workout, sets, limits, superset, coach settings),
+#   3. the API is restarted and reads everything back, then writes again.
+# With OLD_REF=<git ref> (a tag, a commit, origin/main) the code of that ref starts in step 3
+# instead, which shows whether going back to that version reads the migrated data. Since main
+# and experimental were merged, an old ref may not know new values (for example a record type),
+# so a failure there means "restore the dump" (scripts/restore.sh), not a bug of the script.
+# Run from anywhere; needs the compose db and .venv.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
 copy=trainy_rollback_test_db
-tree=/tmp/trainy-main
+tree=/tmp/trainy-old
 exp_port=8002
-main_port=8003
+old_port=8003
 work=$(mktemp -d)
 pids=()
 created_tree=
@@ -23,9 +29,9 @@ cleanup() {
   [[ -z $created_tree ]] || git worktree remove --force "$tree" || true
   if [[ $status == 0 ]]; then
     rm -rf "$work"
-    echo "ROLLBACK OK"
+    echo "RELEASE CHECK OK"
   else
-    echo "ROLLBACK FAILED at: $step (logs in $work)" >&2
+    echo "RELEASE CHECK FAILED at: $step (logs in $work)" >&2
   fi
 }
 
@@ -66,9 +72,11 @@ db "dropdb -U \"\$POSTGRES_USER\" --force --if-exists $copy"
 db "createdb -U \"\$POSTGRES_USER\" $copy"
 db "pg_restore -U \"\$POSTGRES_USER\" -d $copy --no-owner" <"$dump"
 
-step="3: worktree of main"
-if [[ ! -d $tree ]]; then
-  git worktree add --quiet "$tree" main
+if [[ -n ${OLD_REF:-} ]]; then
+  step="3: worktree of $OLD_REF"
+  rm -rf "$tree"
+  git worktree prune
+  git worktree add --quiet --detach "$tree" "$OLD_REF"
   created_tree=1
 fi
 
@@ -79,21 +87,31 @@ POSTGRES_USER=${POSTGRES_USER:-trainy}
 export BOT_TOKEN POSTGRES_PASSWORD POSTGRES_USER
 export POSTGRES_HOST=localhost POSTGRES_PORT=5433 POSTGRES_DB=$copy
 
-step="4: migrate the copy with experimental"
+step="4: migrate the copy to the head of both trees"
 (cd backend && "$root/.venv/bin/alembic" upgrade head &&
   "$root/.venv/bin/alembic" -c alembic_exp.ini upgrade head) >"$work/migrate.log" 2>&1
 
 ROLLBACK_TELEGRAM_ID=$(db "psql -U \"\$POSTGRES_USER\" -d $copy -Atc 'SELECT telegram_id FROM users ORDER BY id LIMIT 1'")
 export ROLLBACK_TELEGRAM_ID ALLOWED_TELEGRAM_IDS=$ROLLBACK_TELEGRAM_ID
 
-step="5: experimental writes"
+step="5: the current code writes"
 start_api "$root/backend" $exp_port
 scenario experimental $exp_port
 
-step="6: main migrates, reads and saves"
-(cd "$tree/backend" && "$root/.venv/bin/alembic" upgrade head) >"$work/migrate-main.log" 2>&1
-start_api "$tree/backend" $main_port
-scenario main $main_port
+step="6: restart, read it all back and write again"
+for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null && wait "$pid" 2>/dev/null || true; done
+pids=()
+if [[ -n ${OLD_REF:-} ]]; then
+  (cd "$tree/backend" && "$root/.venv/bin/alembic" upgrade head) >"$work/migrate-old.log" 2>&1
+  start_api "$tree/backend" $old_port
+  scenario main $old_port
+  for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null && wait "$pid" 2>/dev/null || true; done
+  pids=()
+  start_api "$root/backend" $exp_port
+else
+  start_api "$root/backend" $exp_port
+  scenario main $exp_port
+fi
 
-step="7: experimental again"
+step="7: the current code again"
 scenario back $exp_port

@@ -47,3 +47,23 @@ async def test_an_exercise_without_an_english_name_keeps_the_russian_one(
     }
     assert (await client.post("/api/exercises", json=custom, headers=me)).status_code == 201
     assert "Моё упражнение" in await names(client, {**me, "X-Language": "en"}, "Моё")
+
+
+async def test_ready_programs_speak_english_and_are_taken_in_english(
+    client: AsyncClient, me: dict[str, str]
+) -> None:
+    english = {**me, "X-Language": "en"}
+    await client.put(
+        "/api/profile",
+        json={"experience": "beginner", "goal": "muscle", "days_per_week": 3, "minutes": 60},
+        headers=me,
+    )
+    catalog = (await client.get("/api/templates/catalog", headers=english)).json()
+    text = " ".join(f"{c['name']} {c['tagline']} {c['why']}" for c in catalog)
+    days = [d["name"] for c in catalog for d in c["days"]]
+    assert not any("а" <= ch.lower() <= "я" for ch in text + " ".join(days))
+    created = await client.post("/api/programs/from-catalog/full3", headers=english)
+    assert created.status_code == 201
+    assert [d["name"] for d in created.json()["days"]] == ["Day A", "Day B", "Day C"]
+    russian = (await client.get("/api/templates/catalog", headers=me)).json()
+    assert any("День А" in [d["name"] for d in c["days"]] for c in russian)

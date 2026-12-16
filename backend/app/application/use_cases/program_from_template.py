@@ -29,6 +29,8 @@ from app.domain.services.program_catalog import (
     program_fit,
 )
 from app.domain.services.program_templates import Template, TemplateExercise, build_program
+from app.domain.services.program_texts_en import catalog_program
+from app.domain.services.program_texts_en import template as localized
 from app.domain.services.training_style import detect_style
 from app.engine.config import EngineConfig
 from app.engine.day_plan import DayItem, estimate_minutes
@@ -97,7 +99,9 @@ class ProgramFromTemplate:
         rest_rules: RestRules,
         config: EngineConfig,
         uow: IUnitOfWork,
+        language: str = "ru",
     ) -> None:
+        self._language = language
         self._preferences = preferences
         self._exercises = exercises
         self._programs = programs
@@ -130,6 +134,7 @@ class ProgramFromTemplate:
             ]
             return estimate_minutes(items, self._config)
 
+        template = localized(template, self._language)
         days = []
         adjustments: list[AdjustmentEntity] = []
         for day in template.days:
@@ -191,7 +196,7 @@ class ProgramFromTemplate:
             )
             items.append(
                 CatalogItem(
-                    program,
+                    catalog_program(program, self._language),
                     program_fit(program, profile, days_per_week, style),
                     preview,
                     current is not None and _same_program(current, preview),
