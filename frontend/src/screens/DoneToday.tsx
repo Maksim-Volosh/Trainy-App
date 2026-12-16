@@ -69,8 +69,9 @@ export function DoneToday({ id }: { id: number }) {
             <h3>{item.name}</h3>
             <ul className="done-sets">
               {item.sets.map((set, index) => {
-                // A maximum set has nothing left by its meaning; a warm-up is not asked about.
-                const left = set.type === 'failure' ? 0 : set.reps_in_reserve;
+                // A set to failure is named so; a warm-up is not asked about the reserve.
+                const failure = set.type === 'failure';
+                const left = failure ? null : set.reps_in_reserve;
                 return (
                   <li key={set.id}>
                     <span className="set-type done">{typeMark(set.type, index + 1)}</span>
@@ -78,6 +79,7 @@ export function DoneToday({ id }: { id: number }) {
                       {item.record_type === 'weighted'
                         ? `${formatWeight(set.weight)} × ${set.reps}`
                         : formatTimedSet(set, item.record_type)}
+                      {failure && <small>{t('set.failure')}</small>}
                       {left !== null && (
                         <small>
                           {t('workout.reserve')} {left === 4 ? '4+' : left}

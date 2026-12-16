@@ -141,10 +141,14 @@ function SetText({ values }: { values: SetValues }) {
   return (
     <>
       {formatWeight(values.weight)} × {values.reps}
-      {values.reps_in_reserve != null && (
-        <small>
-          {t('workout.reserve')} {reserveLabel(values.reps_in_reserve)}
-        </small>
+      {values.type === 'failure' ? (
+        <small>{t('set.failure')}</small>
+      ) : (
+        values.reps_in_reserve != null && (
+          <small>
+            {t('workout.reserve')} {reserveLabel(values.reps_in_reserve)}
+          </small>
+        )
       )}
       {values.note && <small>{values.note}</small>}
     </>
