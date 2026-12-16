@@ -102,21 +102,23 @@ export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
   c.fillStyle = glow;
   c.fillRect(0, 0, W, H);
 
-  c.fillStyle = text;
-  c.font = `800 64px ${DISPLAY}`;
-  c.letterSpacing = '14px';
-  c.fillText('TRAINY', SIDE, SAFE_TOP);
-  // The mark of the app after the name; the glyph fills the middle of its 1024 square.
-  const mark = c.measureText('TRAINY').width;
-  c.letterSpacing = '0px';
+  // The mark of the app before the name, a little under the middle of the letters to look level;
+  // the glyph fills the middle of its 1024 square.
+  let shift = 0;
   try {
     const logo = new Image();
     logo.src = logoUrl;
     await logo.decode();
-    c.drawImage(logo, 190, 235, 640, 550, SIDE + mark + 24, SAFE_TOP - 64, 75, 64);
+    c.drawImage(logo, 190, 235, 640, 550, SIDE, SAFE_TOP - 46, 65, 56);
+    shift = 65 + 28;
   } catch {
     // The card is fine without the mark.
   }
+  c.fillStyle = text;
+  c.font = `800 64px ${DISPLAY}`;
+  c.letterSpacing = '14px';
+  c.fillText('TRAINY', SIDE + shift, SAFE_TOP);
+  c.letterSpacing = '0px';
 
   if (card.kind === 'record') {
     pill(c, t('share.record'), SIDE, SAFE_TOP + 90, accent, ink);
