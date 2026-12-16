@@ -40,7 +40,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'consent.health.hint':
     'Entering it is optional. Only the algorithm sees it, to work out suggestions. You can withdraw consent at any time: delete your data in the profile.',
   'consent.age': 'I am at least 16 years old',
-  'consent.age.hint': 'Under 16 you can use the app only with a parent’s consent.',
+  'consent.age.hint': 'Under 16 you may not use the app.',
   'consent.submit': 'Continue',
   'consent.back': 'Back',
   'consent.error': 'Could not save. Check your connection and try again.',
@@ -48,7 +48,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'privacy.title': 'Privacy policy',
   'privacy.who.h': 'Who is responsible for the data',
   'privacy.who.p':
-    'The developer of the Trainy app. The operator\'s name, address and e-mail will be shown here before the app opens to everyone. Until then, write through "Report a problem" in the profile.',
+    'Maksim Volash, self-employed in Lithuania (individual activity). Contact for data matters: maksimvolash@gmail.com. He decides why and how data is processed in the Trainy app.',
   'privacy.collect.h': 'What we store',
   'privacy.collect.p':
     'Your Telegram account name and number. Everything you enter yourself: the answers at first launch (goal, experience, sessions per week, body weight, areas to protect), workouts, sets, weights, notes, pain and how you felt after exercises, body weight by date, programs, your own exercises and their pictures, settings. Messages from "Report a problem". The time you last opened the app. A record of your consents: the version of the documents, the time and the items ticked.',
@@ -60,10 +60,10 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
     'Pain, how you feel and body weight are health data. You enter them yourself, and only if you want to. Only the algorithm uses them, to work out your suggestions. The app does not assess your health and does not replace a doctor. You can withdraw consent at any time: delete your data in the profile and it disappears. Everything before withdrawal was processed lawfully.',
   'privacy.share.h': 'Who receives it',
   'privacy.share.p':
-    'Telegram: a separate operator that sees you open the bot and the app. The connection provider that makes the app reachable from Telegram (a tunnel service): traffic passes through it. No one else. The "Share workout" picture is made when you tap the button and goes only where you send it. Which services run and in which country will be shown before the app opens to everyone.',
+    'Telegram: a separate operator that sees you open the bot and the app and delivers the messages of the bot. Hosting provider: the server with the app and the database is located in the European Union, and the provider stores the data on our behalf. No one else. No external AI services are used: the suggestions are calculated by the algorithm itself and your data is not sent there. The "Share workout" picture is made when you tap the button and goes only where you send it.',
   'privacy.keep.h': 'How long we keep it',
   'privacy.keep.p':
-    'While you use the app. As soon as you delete your data, everything disappears from the server immediately. Database backups are kept for 14 days and then overwritten. Problem reports are deleted with your account.',
+    'While you use the app. As soon as you delete your data, everything disappears from the server immediately. If you have not opened the app for 24 months, the account and its data are deleted automatically; 30 days before that the bot sends a warning in Telegram. Database backups are kept for 14 days and then overwritten. Problem reports are deleted with your account.',
   'privacy.rights.h': 'Your rights',
   'privacy.rights.p':
     'You may get a copy of your data (you can download all workouts as a file in the profile), correct it, delete it, restrict processing, object to it, move it and withdraw consent. Deleting and downloading are in the profile. For the rest, write through "Report a problem". If you think we break the law, you can complain to the State Data Protection Inspectorate of Lithuania (vdai.lrv.lt) or to the authority of your own country.',
@@ -71,8 +71,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'privacy.auto.p':
     'Weight and rep suggestions are calculated by an algorithm from your history. It is advice, not a decision with legal effect on you: you decide. People do not look at your data, unless you write to us through "Report a problem".',
   'privacy.age.h': 'Age',
-  'privacy.age.p':
-    "You can use the app from age 16. If you are younger, a parent's consent is needed.",
+  'privacy.age.p': 'You can use the app from age 16. If you are under 16, you may not use the app.',
   'privacy.safe.h': 'Data protection',
   'privacy.safe.p':
     "Data is available only after Telegram's signature is verified, the connection is encrypted, and database backups are made every day. If a breach happens, we will tell you and the inspectorate within the time the law requires.",
@@ -85,19 +84,19 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
     'Trainy keeps a log of your strength workouts and suggests what weight and how many reps to take next time. You make the decisions.',
   'terms.who.h': 'Who provides it',
   'terms.who.p':
-    'The developer of the Trainy app. The name, address and e-mail will be shown here before the app opens to everyone; until then, write through "Report a problem".',
+    'Maksim Volash, self-employed in Lithuania (individual activity). E-mail: maksimvolash@gmail.com.',
   'terms.health.h': 'Not a doctor',
   'terms.health.p':
     "The app's suggestions are general and do not take everything about your health into account. We do not treat or assess health, and the app does not replace a doctor or a coach. If something hurts, stop the exercise and see a specialist. This does not remove liability that cannot be excluded by law, including for harm to life or health caused by our fault.",
   'terms.age.h': 'Age and consent',
   'terms.age.p':
-    "You can use the app from age 16 (younger only with a parent's consent). When you sign in you tick separately: the terms, the policy, consent to health data and your age. When the documents change, we ask again.",
+    'You can use the app from age 16. When you sign in you tick separately: the terms, the policy, consent to health data and your age. When the documents change, we ask again.',
   'terms.rules.h': 'Rules',
   'terms.rules.p':
     "Do not try to get other people's data or disrupt the app. Do not put other people's personal data in messages. We may close access for a breach.",
   'terms.work.h': 'How the service works',
   'terms.work.p':
-    'The app is free and still developing: features may change and there may be failures. Data copies are made every day and kept for 14 days, but we cannot guarantee uninterrupted operation. If the app becomes paid, we will say so beforehand and will not change what you paid for without your consent.',
+    'The app is currently free and still developing: features may change and there may be failures. Data copies are made every day and kept for 14 days, but we cannot guarantee uninterrupted operation. A paid version may appear later: we will say so beforehand, update the terms and will not change what you paid for without your consent.',
   'terms.data.h': 'Data',
   'terms.data.p':
     'Your workouts remain yours. How we handle them is described in the privacy policy. You can download and delete your data in the profile.',
@@ -108,7 +107,8 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'terms.law.p':
     'The law of Lithuania applies; the mandatory consumer rights under the law of your country remain. Write to us first and we will answer within a reasonable time. You may turn to the consumer protection authority of your country or to a court.',
   'terms.contact.h': 'Contact',
-  'terms.contact.p': 'Write questions and complaints through "Report a problem" in the profile.',
+  'terms.contact.p':
+    'Write questions and complaints to maksimvolash@gmail.com or through "Report a problem" in the profile.',
   'admin.row': 'For the owner',
   'admin.title': 'Summary',
   'admin.users': 'Users',
