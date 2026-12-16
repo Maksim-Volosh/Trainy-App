@@ -14,6 +14,7 @@ import { today } from '../format';
 import { t } from '../i18n';
 import { confirm } from '../telegram';
 import { useLoad } from '../useLoad';
+import { ArticleLink } from '../knowledge/ArticleLink';
 
 type Planned = Program['days'][number]['exercises'][number];
 
@@ -87,6 +88,7 @@ export function PlateauOptions({
   return (
     <>
       {failed && <p className="error">{t('notSaved')}</p>}
+      {view === 'options' && <ArticleLink id="plateau" />}
       {view === 'options' && advised === 'add_set' && (
         <>
           {!planned ? (

@@ -448,7 +448,7 @@ test.each([
   fireEvent.click(screen.getByText('Что-то болит'));
   fireEvent.click(screen.getByRole('button', { name: 'Плечо' }));
 
-  await vi.waitFor(() => expect(urls.at(-1)).toContain('break_reason=injury'));
+  await vi.waitFor(() => expect(urls.some((u) => u.includes('break_reason=injury'))).toBe(true));
 });
 
 test('has four tabs, and the week line of today opens the week of the progress', async () => {

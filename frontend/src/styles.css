@@ -5172,3 +5172,25 @@ details.card.movable > summary .plan-text small {
   font-size: 13px;
   line-height: 1.4;
 }
+
+/* The card of the knowledge base on Today: one row with its own close button. */
+.know-card {
+  position: relative;
+}
+
+.know-card .group {
+  margin: 0;
+}
+
+.know-card .cell {
+  padding-right: 96px;
+}
+
+.know-card > button.icon {
+  position: absolute;
+  top: 50%;
+  right: var(--s2);
+  transform: translateY(-50%);
+  background: transparent;
+  color: var(--hint);
+}

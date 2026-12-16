@@ -5,6 +5,7 @@ import { formatNumber } from '../format';
 import { ShareButton } from '../ShareButton';
 import { getUnit, toDisplay } from '../units';
 import { locale, t } from '../i18n';
+import { ArticleLink } from '../knowledge/ArticleLink';
 
 const rangeFormat = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' });
 const shortFormat = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'numeric' });
@@ -207,6 +208,7 @@ export function MuscleWeek({
             {t('mus.whatIsVolume')}
           </button>
           {help && <p className="hint">{t('mus.volumeHelp')}</p>}
+          <ArticleLink id="how-many-sets" />
         </>
       )}
       {worked.length > 0 && total > 0 && (

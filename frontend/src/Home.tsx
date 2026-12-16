@@ -19,6 +19,7 @@ import { ProfileScreen, SettingsScreen, type SettingsSection } from './screens/P
 import { Toasts } from './screens/Toasts';
 import { ProgramEditor } from './screens/ProgramEditor';
 import { ArticleScreen } from './knowledge/ArticleScreen';
+import { setArticleOpener } from './knowledge/open';
 import { SourcesScreen } from './knowledge/SourcesScreen';
 import type { ApplyTarget } from './knowledge/types';
 import { ProgramList } from './screens/ProgramList';
@@ -203,6 +204,11 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
     else if (target.to === 'library') push({ name: 'list' });
     else toRoot('programs');
   };
+  const openArticleRoute = useCallback((id: string) => push({ name: 'article', id }), [push]);
+  useEffect(() => {
+    setArticleOpener(openArticleRoute);
+    return () => setArticleOpener(undefined);
+  }, [openArticleRoute]);
   const openExercise = (id: number) => push({ name: 'card', id });
   const openWorkout = (id: number) => push({ name: 'workout', id });
   const openHistory = (id: number) => push({ name: 'exerciseHistory', id });

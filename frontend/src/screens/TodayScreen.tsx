@@ -36,6 +36,7 @@ import { askToReplace } from './replaceRequest';
 import { ShortTimeSheet, usualBudget } from './ShortTime';
 import { reasonText } from './SuggestionBlock';
 import { Icon } from '../icons';
+import { StartCard } from '../knowledge/StartCard';
 
 interface Props {
   name: string;
@@ -360,6 +361,7 @@ export function TodayScreen({
     <>
       {/* No greeting on the page; screen readers still hear it. */}
       <p className="sr-only">{t('home.greeting', { name })}</p>
+      {!active && <StartCard />}
       {/* One question at a time: the pause and the missed workout come first. */}
       {!active &&
         !(day && !resting && (data.missed || (day.ask_break_reason && !skipped))) &&

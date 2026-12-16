@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ALL_ARTICLES } from './articles';
 import { ArticleScreen } from './ArticleScreen';
 import { KnowledgeList } from './KnowledgeList';
+import { StartCard } from './StartCard';
 import { SOURCES } from './sources';
 
 const GROUPS = ['start', 'basics', 'training', 'expert'];
@@ -88,5 +89,40 @@ describe('knowledge base screens', () => {
     await vi.waitFor(() => expect(calls.some((c) => c.method === 'PUT')).toBe(true));
     const put = calls.find((c) => c.method === 'PUT');
     expect(JSON.parse(put?.body ?? '{}').lessons_read).toEqual([ALL_ARTICLES[0].id]);
+  });
+});
+
+describe('the card on Today', () => {
+  const answer = (coach: object, profile: object) =>
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) =>
+        Promise.resolve(
+          new Response(JSON.stringify(url.includes('profile') ? profile : coach), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          }),
+        ),
+      ),
+    );
+
+  it('shows for a beginner', async () => {
+    answer({ lessons_read: [] }, { experience: 'beginner' });
+    render(<StartCard />);
+    expect(await screen.findByText('Начни с азов')).toBeTruthy();
+  });
+
+  it('stays away when closed, for the experienced, and on strange answers', async () => {
+    for (const [coach, profile] of [
+      [{ lessons_read: ['card'] }, { experience: 'beginner' }],
+      [{ lessons_read: [] }, { experience: 'over_three' }],
+      [[], []],
+    ] as const) {
+      answer(coach, profile);
+      const { container, unmount } = render(<StartCard />);
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(container.textContent).toBe('');
+      unmount();
+    }
   });
 });

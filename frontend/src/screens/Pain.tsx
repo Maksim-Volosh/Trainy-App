@@ -10,6 +10,7 @@ import {
 import { Chips, Sheet } from '../components';
 import { today } from '../format';
 import { t } from '../i18n';
+import { ArticleLink } from '../knowledge/ArticleLink';
 
 const AREAS: Area[] = ['shoulder', 'elbow', 'wrist', 'knee', 'back', 'other'];
 /** What can be watched all the time. */
@@ -94,6 +95,7 @@ export function PainSheet(props: {
       )}
       <p className="error">{t('pain.warning')}</p>
       <p className="hint">{t('pain.profileHint')}</p>
+      <ArticleLink id="soreness-and-pain" />
     </Sheet>
   );
 }
