@@ -14,7 +14,7 @@ import {
   type WeightType,
 } from '../api/client';
 import { options, t, type TranslationKey } from '../i18n';
-import { compressImage } from '../image';
+import { CropSheet } from './CropSheet';
 
 interface Props {
   /** Absent when a new exercise is created. */
@@ -69,6 +69,10 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
   // undefined: the picture stays as it is; null: it is removed; a blob: a new one.
   const [photo, setPhoto] = useState<Blob | null | undefined>(undefined);
   const [preview, setPreview] = useState<string | undefined>(exercise?.images[0]);
+  // The photo being framed: the chosen file, or the saved picture to frame again.
+  const [framing, setFraming] = useState<Blob>();
+  // The file as it was chosen, so the frame can be changed later without losing the cut-off parts.
+  const original = useRef<Blob>(undefined);
   const picker = useRef<HTMLInputElement>(null);
   const created = useRef<number>(undefined);
 
@@ -89,18 +93,29 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
+    original.current = file;
+    setFraming(file);
+  };
+
+  const reframe = async () => {
     try {
-      const small = await compressImage(file);
-      setPhoto(small);
-      show(URL.createObjectURL(small));
-      setProblem(undefined);
+      original.current ??= await (await fetch(preview ?? '')).blob();
+      setFraming(original.current);
     } catch {
       setProblem('notSaved');
     }
   };
 
+  const framed = (picture: Blob) => {
+    setPhoto(picture);
+    show(URL.createObjectURL(picture));
+    setProblem(undefined);
+    setFraming(undefined);
+  };
+
   const removePhoto = () => {
     setPhoto(exercise?.images.length ? null : undefined);
+    original.current = undefined;
     show(undefined);
   };
 
@@ -232,6 +247,11 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
             {t(preview ? 'form.photoChange' : 'form.photoAdd')}
           </button>
           {preview && (
+            <button type="button" className="secondary" onClick={() => void reframe()}>
+              {t('form.photoFrame')}
+            </button>
+          )}
+          {preview && (
             <button type="button" className="secondary" onClick={removePhoto}>
               {t('form.photoRemove')}
             </button>
@@ -249,6 +269,9 @@ export function ExerciseForm({ exercise, onSaved }: Props) {
       <button type="submit" disabled={saving}>
         {t('save')}
       </button>
+      {framing && (
+        <CropSheet source={framing} onDone={framed} onClose={() => setFraming(undefined)} />
+      )}
     </form>
   );
 }
