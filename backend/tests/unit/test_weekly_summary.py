@@ -129,4 +129,4 @@ def test_the_summary_and_the_reminder_speak_english() -> None:
         "Holding or going hard: E.",
         "Muscles: enough: chest; a lot: abs.",
     ]
-    assert reminder_text(Reminder("Push", date(2026, 1, 5), 1), "en").startswith("Today the plan")
+    assert reminder_text(Reminder("Push", date(2026, 1, 5), 1), "en").count("Push") == 1

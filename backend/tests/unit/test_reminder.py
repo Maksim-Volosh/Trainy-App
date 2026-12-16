@@ -100,5 +100,13 @@ def test_without_a_program_only_after_three_days_and_never_for_a_newcomer() -> N
     assert due(workouts=[workout(TODAY - timedelta(days=2))]) is None
     generic = due(workouts=[workout(TODAY - timedelta(days=3))])
     assert generic is not None and generic.day_name is None
-    assert "Давно не тренировался" in reminder_text(generic)
+    assert "{" not in reminder_text(generic)
     assert due(workouts=[]) is None
+
+
+def test_the_phrase_changes_from_day_to_day_in_both_languages() -> None:
+    days = [Reminder("Push", TODAY + timedelta(days=n), 1) for n in range(6)]
+    for language in ("ru", "en"):
+        texts = [reminder_text(day, language) for day in days]
+        assert len(set(texts)) == 6
+        assert all("Push" in text and "{" not in text for text in texts)

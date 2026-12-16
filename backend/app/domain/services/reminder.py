@@ -80,6 +80,6 @@ def due_reminder(
 
 
 def reminder_text(reminder: Reminder, language: str = "ru") -> str:
-    if reminder.day_name:
-        return pick(REMINDER_DAY, language).format(name=reminder.day_name)
-    return pick(REMINDER_AWAY, language)
+    phrases = pick(REMINDER_DAY if reminder.day_name else REMINDER_AWAY, language)
+    phrase = phrases[reminder.today.toordinal() % len(phrases)]
+    return phrase.format(name=reminder.day_name)

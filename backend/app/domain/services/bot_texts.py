@@ -2,15 +2,37 @@
 
 REST_OVER = {"ru": "Отдых закончен, можешь продолжать", "en": "Rest is over, you can continue"}
 OPEN_BUTTON = {"ru": "Открыть Trainy", "en": "Open Trainy"}
+# Several phrases per language: the reminder takes the next one each day, so it does not get stale.
+# Upbeat and concrete, no guilt, and not a word about skipping.
 REMINDER_DAY = {
-    "ru": "Сегодня по плану «{name}». "
-    "Если сегодня не получится, ничего страшного: просто пропусти.",
-    "en": 'Today the plan says "{name}". If today does not work out, no problem: just skip it.',
+    "ru": [
+        "Сегодня «{name}». Вес для первого подхода уже посчитан, осталось начать 💪",
+        "«{name}» ждёт тебя. Ещё одна тренировка в копилку: так и строится результат.",
+        "Время «{name}». Разомнись, открой приложение, и первый подход за тобой.",
+        "Сегодня «{name}». Каждая тренировка делает следующую легче. Начнём?",
+        "«{name}» по плану. Ты уже на пути, осталось сделать сегодняшний шаг.",
+        "Привет! Сегодня «{name}». Подходы записываются за пару касаний, заходи 🔥",
+    ],
+    "en": [
+        'Today is "{name}". Your first-set weight is already worked out, just start 💪',
+        '"{name}" is waiting for you. One more workout in the bank: that is how results are built.',
+        'Time for "{name}". Warm up, open the app, and the first set is yours.',
+        'Today is "{name}". Every workout makes the next one easier. Shall we start?',
+        '"{name}" is on the plan. You are already on your way, just take today\'s step.',
+        'Hi! Today is "{name}". Sets are logged in a couple of taps, come on in 🔥',
+    ],
 }
 REMINDER_AWAY = {
-    "ru": "Давно не тренировался. Если есть силы, сегодня хороший день. Если нет, пропусти.",
-    "en": "You have not trained for a while. If you have the energy, today is a good day. "
-    "If not, skip it.",
+    "ru": [
+        "Пора вернуться в ритм! Открой Trainy: подсказка на первый подход уже ждёт 💪",
+        "Давно не виделись. Одна тренировка, и ты снова в деле. Начнём?",
+        "Сегодня хороший день, чтобы начать заново. Всё, что нужно, уже в приложении.",
+    ],
+    "en": [
+        "Time to get back in the groove! Open Trainy: your first-set tip is ready 💪",
+        "Long time no see. One workout and you are back in business. Shall we start?",
+        "Today is a good day for a fresh start. Everything you need is already in the app.",
+    ],
 }
 INACTIVE_WARNING = {
     "ru": "Ты давно не заходил в Trainy. Через {days} дней аккаунт и все твои данные "
