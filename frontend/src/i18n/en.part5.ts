@@ -63,7 +63,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
     'Telegram: a separate operator that sees you open the bot and the app and delivers the messages of the bot. Hosting provider: the server with the app and the database is located in the European Union, and the provider stores the data on our behalf. No one else. No external AI services are used: the suggestions are calculated by the algorithm itself and your data is not sent there. The "Share workout" picture is made when you tap the button and goes only where you send it.',
   'privacy.keep.h': 'How long we keep it',
   'privacy.keep.p':
-    'While you use the app. As soon as you delete your data, everything disappears from the server immediately. If you have not opened the app for 24 months, the account and its data are deleted automatically; 30 days before that the bot sends a warning in Telegram. Database backups are kept for 14 days and then overwritten. Problem reports are deleted with your account.',
+    'While you use the app. As soon as you delete your data, everything disappears from the server immediately. If you have not opened the app for 24 months, the account and its data are deleted automatically; 30 days before that the bot sends a warning in Telegram. Database backups are made every 3 days and kept for about 15 days and then overwritten. Problem reports are deleted with your account.',
   'privacy.rights.h': 'Your rights',
   'privacy.rights.p':
     'You may get a copy of your data (you can download all workouts as a file in the profile), correct it, delete it, restrict processing, object to it, move it and withdraw consent. Deleting and downloading are in the profile. For the rest, write through "Report a problem". If you think we break the law, you can complain to the State Data Protection Inspectorate of Lithuania (vdai.lrv.lt) or to the authority of your own country.',
@@ -74,7 +74,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'privacy.age.p': 'You can use the app from age 16. If you are under 16, you may not use the app.',
   'privacy.safe.h': 'Data protection',
   'privacy.safe.p':
-    "Data is available only after Telegram's signature is verified, the connection is encrypted, and database backups are made every day. If a breach happens, we will tell you and the inspectorate within the time the law requires.",
+    "Data is available only after Telegram's signature is verified, the connection is encrypted, and database backups are made every 3 days. If a breach happens, we will tell you and the inspectorate within the time the law requires.",
   'privacy.changes.h': 'Changes',
   'privacy.changes.p':
     'If the policy changes significantly, we will show it in the app and ask for your consent again. Without it the app will not open.',
@@ -96,7 +96,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
     "Do not try to get other people's data or disrupt the app. Do not put other people's personal data in messages. We may close access for a breach.",
   'terms.work.h': 'How the service works',
   'terms.work.p':
-    'The app is currently free and still developing: features may change and there may be failures. Data copies are made every day and kept for 14 days, but we cannot guarantee uninterrupted operation. A paid version may appear later: we will say so beforehand, update the terms and will not change what you paid for without your consent.',
+    'The app is currently free and still developing: features may change and there may be failures. Data copies are made every 3 days and kept for about 15 days, but we cannot guarantee uninterrupted operation. A paid version may appear later: we will say so beforehand, update the terms and will not change what you paid for without your consent.',
   'terms.data.h': 'Data',
   'terms.data.p':
     'Your workouts remain yours. How we handle them is described in the privacy policy. You can download and delete your data in the profile.',

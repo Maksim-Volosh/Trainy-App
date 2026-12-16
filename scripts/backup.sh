@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs in the backup container: one dump a day, the newest $KEEP are kept.
+# Runs in the backup container: one dump every 3 days, the newest $KEEP are kept.
 # With a public key in /backup-key/public.asc the dump is encrypted for it and the plain file is
 # removed: only the owner of the private key (kept off this computer) can read the copy.
 set -eu
@@ -8,7 +8,7 @@ KEY=/backup-key/public.asc
 
 while true; do
   # Checked every hour, so a computer that was off catches up soon after it starts.
-  if [ -z "$(find /backups -name 'auto-*' -mmin -1440 | head -n 1)" ]; then
+  if [ -z "$(find /backups -name 'auto-*' -mmin -4320 | head -n 1)" ]; then
     file=/backups/auto-$(date +%Y-%m-%d_%H%M).dump
     if pg_dump --format=custom --file="$file.part"; then
       if [ -f "$KEY" ]; then

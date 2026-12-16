@@ -37,7 +37,7 @@
 ## Команды
 
 - Запустить или обновить всё: `docker compose up -d --build` (после перезагрузки компьютера поднимается само). Остановить: `docker compose down` (данные остаются в томе `pgdata`).
-- Копии базы: каждый день в `backups/auto-*.dump` (14 штук); восстановить: `scripts/restore.sh <файл>` (спрашивает подтверждение).
+- Копии базы: раз в 3 суток в `backups/auto-*.dump` (5 штук, ~15 дней); восстановить: `scripts/restore.sh <файл>` (спрашивает подтверждение).
 - Перед обновлением контейнеров с миграцией сделать дамп живой базы в `backups/`.
 - Бэкенд, из `backend/`: `../.venv/bin/ruff check .`, `../.venv/bin/ruff format --check .`, `../.venv/bin/mypy app alembic scripts tests`, `../.venv/bin/pytest` (нужны база из compose и `backend/.env.test`).
 - Фронтенд, из `frontend/`: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`; типы API: `npm run gen:api`.

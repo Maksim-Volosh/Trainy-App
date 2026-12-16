@@ -91,7 +91,7 @@ services:
     depends_on:
       - web
 
-  # A dump of the database every day in ./backups; the last 14 are kept.
+  # A dump of the database every 3 days in ./backups; the last 5 are kept (about 15 days).
   backup:
     image: postgres:16
     restart: unless-stopped
@@ -101,7 +101,7 @@ services:
       PGUSER: ${POSTGRES_USER:-trainy}
       PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       PGDATABASE: ${POSTGRES_DB:-trainy}
-      KEEP: "14"
+      KEEP: "5"
     command: ["sh", "/backup.sh"]
     volumes:
       - ./scripts/backup.sh:/backup.sh:ro
