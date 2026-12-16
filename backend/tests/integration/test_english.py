@@ -1,6 +1,9 @@
 import pytest
 from httpx import AsyncClient
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import create_async_engine
 
+from app.core.config import Settings
 from tests.integration.conftest import ALLOWED_ID, InitDataFactory
 
 
@@ -67,3 +70,22 @@ async def test_ready_programs_speak_english_and_are_taken_in_english(
     assert [d["name"] for d in created.json()["days"]] == ["Day A", "Day B", "Day C"]
     russian = (await client.get("/api/templates/catalog", headers=me)).json()
     assert any("День А" in [d["name"] for d in c["days"]] for c in russian)
+
+
+async def test_the_app_tells_the_bot_its_language(
+    client: AsyncClient, me: dict[str, str], settings: Settings
+) -> None:
+    async def stored() -> str | None:
+        engine = create_async_engine(settings.database_url)
+        async with engine.connect() as connection:
+            query = text("SELECT language FROM users WHERE telegram_id = :id")
+            language = await connection.scalar(query, {"id": ALLOWED_ID})
+        await engine.dispose()
+        return None if language is None else str(language)
+
+    await client.get("/api/exercises", headers={**me, "X-Language": "en"})
+    assert await stored() == "en"
+    await client.get("/api/exercises", headers={**me, "X-Language": "xx"})
+    assert await stored() == "en"
+    await client.get("/api/exercises", headers={**me, "X-Language": "ru"})
+    assert await stored() == "ru"

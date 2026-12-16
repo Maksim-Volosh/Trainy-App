@@ -51,7 +51,7 @@ class RestMessageRepository(IRestMessageRepository):
     async def _lock(self, *conditions: ColumnElement[bool]) -> list[RestMessageEntity]:
         # SKIP LOCKED: a second worker would take other rows instead of waiting.
         statement = (
-            select(RestMessageModel, UserModel.telegram_id)
+            select(RestMessageModel, UserModel.telegram_id, UserModel.language)
             .join(UserModel, UserModel.id == RestMessageModel.user_id)
             .where(*conditions)
             .order_by(RestMessageModel.fire_at)
@@ -59,9 +59,14 @@ class RestMessageRepository(IRestMessageRepository):
         )
         return [
             RestMessageEntity(
-                model.id, telegram_id, model.exercise_name, model.set_number, model.message_id
+                model.id,
+                telegram_id,
+                model.exercise_name,
+                model.set_number,
+                model.message_id,
+                language or "ru",
             )
-            for model, telegram_id in await self._session.execute(statement)
+            for model, telegram_id, language in await self._session.execute(statement)
         ]
 
     async def lock_due_to_send(self, now: datetime) -> list[RestMessageEntity]:

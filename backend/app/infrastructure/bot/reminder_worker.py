@@ -14,8 +14,9 @@ async def run_reminder_worker(container: Container, address: WebAppAddress) -> N
         try:
             async with container.request_scope() as scope:
                 await scope.send_reminders().execute(datetime.now(UTC), address.url)
-            async with container.request_scope() as scope:
-                await scope.send_summaries().execute(datetime.now(UTC), address.url)
+            for language in ("ru", "en"):
+                async with container.request_scope(language) as scope:
+                    await scope.send_summaries().execute(datetime.now(UTC), address.url, language)
             async with container.request_scope() as scope:
                 await scope.send_feedback_to_owner().execute(datetime.now(UTC))
         except Exception:

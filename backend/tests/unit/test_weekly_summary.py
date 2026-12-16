@@ -7,7 +7,9 @@ from app.domain.entities.preferences import CoachSettingsEntity, Experience
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.services.muscle_volume import MuscleVolume
 from app.domain.services.program_norms import ProgramNorms
+from app.domain.services.reminder import Reminder, reminder_text
 from app.domain.services.weekly_summary import (
+    WeekSummary,
     build_summary,
     due_summary,
     summary_text,
@@ -115,3 +117,16 @@ def test_a_long_list_is_cut_to_three_names() -> None:
         ProgramNorms(),
     )
     assert "Растёт: А, Б, В и ещё 2." in summary_text(summary)
+
+
+def test_the_summary_and_the_reminder_speak_english() -> None:
+    summary = WeekSummary(3, 135, ("A", "B", "C", "D"), ("E",), (Muscle.CHEST,), (), (Muscle.ABS,))
+    text = summary_text(summary, "en")
+    assert text.splitlines() == [
+        "Summary of the week",
+        "Workouts: 3, 2 h 15 min in total.",
+        "Growing: A, B, C and 1 more.",
+        "Holding or going hard: E.",
+        "Muscles: enough: chest; a lot: abs.",
+    ]
+    assert reminder_text(Reminder("Push", date(2026, 1, 5), 1), "en").startswith("Today the plan")

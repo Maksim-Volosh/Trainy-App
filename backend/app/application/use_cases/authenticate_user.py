@@ -25,8 +25,11 @@ class AuthenticateUser:
         self._clock = clock
         self._seen_interval = seen_interval
 
-    async def execute(self, init_data: str) -> UserEntity:
+    async def execute(self, init_data: str, language: str | None = None) -> UserEntity:
         user = await self._register_user.execute(self._verifier.verify(init_data))
-        if await self._users.touch_last_seen(user.id, self._clock(), self._seen_interval):
+        changed = await self._users.touch_last_seen(user.id, self._clock(), self._seen_interval)
+        if language in ("ru", "en") and user.language != language:
+            changed = await self._users.set_language(user.id, language) or changed
+        if changed:
             await self._uow.commit()
         return user

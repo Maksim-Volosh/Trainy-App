@@ -15,10 +15,12 @@ SUNDAY = TODAY - timedelta(days=(TODAY.isoweekday() % 7))
 EVENING = datetime(SUNDAY.year, SUNDAY.month, SUNDAY.day, 19, 30, tzinfo=UTC)
 
 
-async def summarise(settings: Settings, messenger: FakeMessenger, now: datetime = EVENING) -> int:
+async def summarise(
+    settings: Settings, messenger: FakeMessenger, now: datetime = EVENING, language: str = "ru"
+) -> int:
     container = Container(settings, messenger)
-    async with container.request_scope() as scope:
-        sent = await scope.send_summaries().execute(now, "https://example.test")
+    async with container.request_scope(language) as scope:
+        sent = await scope.send_summaries().execute(now, "https://example.test", language)
     await container.close()
     return sent
 

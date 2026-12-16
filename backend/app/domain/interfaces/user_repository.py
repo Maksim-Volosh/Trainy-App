@@ -16,6 +16,10 @@ class IUserRepository(ABC):
     async def update_first_name(self, user_id: int, first_name: str) -> None: ...
 
     @abstractmethod
+    async def set_language(self, user_id: int, language: str) -> bool:
+        """Remember the language of the interface; say if it changed."""
+
+    @abstractmethod
     async def touch_last_seen(self, user_id: int, now: datetime, interval: timedelta) -> bool:
         """Remember `now` unless it was remembered less than `interval` ago; say if it changed."""
 

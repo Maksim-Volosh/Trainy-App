@@ -2,8 +2,7 @@ from aiogram import Bot
 from aiogram.types import BufferedInputFile, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 
 from app.domain.interfaces.messenger import IMessenger
-
-REST_OVER = "Отдых закончен, можешь продолжать"
+from app.domain.services.bot_texts import OPEN_BUTTON, REST_OVER, pick
 
 
 class TelegramMessenger(IMessenger):
@@ -22,13 +21,17 @@ class TelegramMessenger(IMessenger):
         if self._client is not None:
             await self._client.session.close()
 
-    async def send_rest_over(self, telegram_id: int) -> int:
-        return (await self._bot.send_message(telegram_id, REST_OVER)).message_id
+    async def send_rest_over(self, telegram_id: int, language: str) -> int:
+        return (await self._bot.send_message(telegram_id, pick(REST_OVER, language))).message_id
 
-    async def send_reminder(self, telegram_id: int, text: str, app_url: str) -> None:
+    async def send_reminder(
+        self, telegram_id: int, text: str, app_url: str, language: str = "ru"
+    ) -> None:
         keyboard = None
         if app_url:
-            button = InlineKeyboardButton(text="Открыть Trainy", web_app=WebAppInfo(url=app_url))
+            button = InlineKeyboardButton(
+                text=pick(OPEN_BUTTON, language), web_app=WebAppInfo(url=app_url)
+            )
             keyboard = InlineKeyboardMarkup(inline_keyboard=[[button]])
         await self._bot.send_message(telegram_id, text, reply_markup=keyboard)
 

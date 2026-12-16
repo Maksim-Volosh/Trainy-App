@@ -21,5 +21,7 @@ class UserModel(Base):
     # Added by alembic_exp: whatever the first version of the app does not know.
     coach: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # "ru" or "en": the language of the interface, as the app last told it; None before that.
+    language: Mapped[str | None] = mapped_column(String(5))
     # What the user agreed to: {"version", "accepted_at", "items", "history": [...]}.
     consent: Mapped[dict[str, Any] | None] = mapped_column(JSONB)

@@ -8,6 +8,7 @@ from app.domain.entities.plan import PlanChangeEntity
 from app.domain.entities.preferences import CoachSettingsEntity, ReminderState
 from app.domain.entities.program import ProgramEntity, Schedule
 from app.domain.entities.workout import WorkoutEntity
+from app.domain.services.bot_texts import REMINDER_AWAY, REMINDER_DAY, pick
 from app.domain.services.next_day import next_day
 from app.domain.services.schedule import planned_workouts
 
@@ -78,10 +79,7 @@ def due_reminder(
     return Reminder(name, today, streak + 1)
 
 
-def reminder_text(reminder: Reminder) -> str:
+def reminder_text(reminder: Reminder, language: str = "ru") -> str:
     if reminder.day_name:
-        return (
-            f"Сегодня по плану «{reminder.day_name}». "
-            "Если сегодня не получится, ничего страшного: просто пропусти."
-        )
-    return "Давно не тренировался. Если есть силы, сегодня хороший день. Если нет, пропусти."
+        return pick(REMINDER_DAY, language).format(name=reminder.day_name)
+    return pick(REMINDER_AWAY, language)

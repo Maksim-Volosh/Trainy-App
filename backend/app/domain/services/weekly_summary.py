@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta
 from app.domain.entities.exercise import Muscle, MuscleGroup
 from app.domain.entities.preferences import CoachSettingsEntity, Experience
 from app.domain.entities.workout import WorkoutEntity
+from app.domain.services.bot_texts import MUSCLES_EN, SUMMARY, pick
 from app.domain.services.muscle_volume import MuscleVolume
 from app.domain.services.program_analysis import NOT_REPORTED
 from app.domain.services.program_norms import ProgramNorms, group_of
@@ -111,35 +112,44 @@ def build_summary(
     )
 
 
-def _list(names: list[str]) -> str:
+def _list(names: list[str], words: dict[str, str]) -> str:
     shown = names[:NAMES_SHOWN]
     rest = len(names) - len(shown)
-    return ", ".join(shown) + (f" и ещё {rest}" if rest > 0 else "")
+    return ", ".join(shown) + (words["more"].format(rest=rest) if rest > 0 else "")
 
 
-def _duration(minutes: int) -> str:
+def _duration(minutes: int, words: dict[str, str]) -> str:
     hours, rest = divmod(minutes, 60)
-    return f"{hours} ч {rest} мин" if hours else f"{rest} мин"
+    if hours:
+        return words["hours"].format(hours=hours, minutes=rest)
+    return words["minutes"].format(minutes=rest)
 
 
-def summary_text(summary: WeekSummary) -> str:
-    lines = ["Итоги недели"]
-    trained = f"Тренировок: {summary.workouts}"
+def _muscle(muscle: Muscle, language: str) -> str:
+    return MUSCLES_EN[muscle.value] if language == "en" else _MUSCLES[muscle]
+
+
+def summary_text(summary: WeekSummary, language: str = "ru") -> str:
+    words = pick(SUMMARY, language)
+    lines = [words["title"]]
+    trained = words["workouts"].format(count=summary.workouts)
     lines.append(
-        f"{trained}, всего {_duration(summary.minutes)}." if summary.minutes else f"{trained}."
+        trained + words["total"].format(duration=_duration(summary.minutes, words))
+        if summary.minutes
+        else f"{trained}."
     )
     if summary.growing:
-        lines.append(f"Растёт: {_list(list(summary.growing))}.")
+        lines.append(words["growing"].format(names=_list(list(summary.growing), words)))
     if summary.stuck:
-        lines.append(f"Стоит на месте или идёт тяжело: {_list(list(summary.stuck))}.")
+        lines.append(words["stuck"].format(names=_list(list(summary.stuck), words)))
     parts = []
     for label, muscles in (
-        ("в норме", summary.enough),
-        ("пока маловато", summary.low),
-        ("многовато", summary.high),
+        (words["enough"], summary.enough),
+        (words["low"], summary.low),
+        (words["high"], summary.high),
     ):
         if muscles:
-            parts.append(f"{label}: {_list([_MUSCLES[m] for m in muscles])}")
+            parts.append(f"{label}: {_list([_muscle(m, language) for m in muscles], words)}")
     if parts:
-        lines.append("Мышцы: " + "; ".join(parts) + ".")
+        lines.append(words["muscles"].format(parts="; ".join(parts)))
     return "\n".join(lines)

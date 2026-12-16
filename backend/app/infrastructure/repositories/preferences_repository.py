@@ -125,15 +125,19 @@ class PreferencesRepository(IPreferencesRepository):
 
     async def list_reminder_targets(self) -> list[ReminderTarget]:
         rows = await self._session.execute(
-            select(UserModel.id, UserModel.telegram_id, UserModel.coach).where(
+            select(UserModel.id, UserModel.telegram_id, UserModel.coach, UserModel.language).where(
                 UserModel.coach["reminder"].as_boolean().is_(True)
             )
         )
         return [
             ReminderTarget(
-                user_id, telegram_id, map_json_to_coach(coach), map_json_to_reminder_state(coach)
+                user_id,
+                telegram_id,
+                map_json_to_coach(coach),
+                map_json_to_reminder_state(coach),
+                language or "ru",
             )
-            for user_id, telegram_id, coach in rows
+            for user_id, telegram_id, coach, language in rows
         ]
 
     async def save_reminder_state(self, user_id: int, state: ReminderState) -> None:
@@ -147,13 +151,15 @@ class PreferencesRepository(IPreferencesRepository):
 
     async def list_summary_targets(self) -> list[SummaryTarget]:
         rows = await self._session.execute(
-            select(UserModel.id, UserModel.telegram_id, UserModel.coach).where(
+            select(UserModel.id, UserModel.telegram_id, UserModel.coach, UserModel.language).where(
                 UserModel.coach["weekly_summary"].astext.is_distinct_from("false")
             )
         )
         return [
-            SummaryTarget(user_id, telegram_id, map_json_to_coach(coach), _sent_week(coach))
-            for user_id, telegram_id, coach in rows
+            SummaryTarget(
+                user_id, telegram_id, map_json_to_coach(coach), _sent_week(coach), language or "ru"
+            )
+            for user_id, telegram_id, coach, language in rows
         ]
 
     async def claim_summary(self, user_id: int, week: date) -> bool:

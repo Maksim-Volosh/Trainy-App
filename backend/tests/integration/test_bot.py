@@ -7,7 +7,8 @@ import pytest
 
 from app.core.config import Settings
 from app.core.container import Container
-from app.infrastructure.bot.handlers import BAD_FILE, COMING_SOON, build_router
+from app.domain.services.bot_texts import BAD_FILE, COMING_SOON
+from app.infrastructure.bot.handlers import build_router
 from app.infrastructure.bot.webapp import WebAppAddress
 from tests.integration.conftest import ALLOWED_ID
 
@@ -22,7 +23,7 @@ async def send_file(settings: Settings, sender_id: int, content: bytes) -> str:
     router = build_router(container, settings.allowed_telegram_ids, WebAppAddress())
     receive_file = router.message.handlers[1].callback
     message = SimpleNamespace(
-        from_user=SimpleNamespace(id=sender_id, first_name="Макс"),
+        from_user=SimpleNamespace(id=sender_id, first_name="Макс", language_code="ru"),
         document=SimpleNamespace(file_size=len(content), file_name="export.csv"),
         answer=AsyncMock(),
     )
@@ -45,9 +46,9 @@ async def test_file_sent_to_the_bot_waits_in_the_app(
 @pytest.mark.parametrize(
     ("sender_id", "content", "expected"),
     [
-        (ALLOWED_ID, b"a,b\n", BAD_FILE),
-        (ALLOWED_ID, b"\xff\xfe\x00", BAD_FILE),
-        (7, FILE, COMING_SOON),
+        (ALLOWED_ID, b"a,b\n", BAD_FILE["ru"]),
+        (ALLOWED_ID, b"\xff\xfe\x00", BAD_FILE["ru"]),
+        (7, FILE, COMING_SOON["ru"]),
     ],
 )
 async def test_bot_refuses(

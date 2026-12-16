@@ -16,6 +16,7 @@ def map_model_to_entity(model: UserModel) -> UserEntity:
         telegram_id=model.telegram_id,
         first_name=model.first_name,
         consent_version=version if isinstance(version, str) else None,
+        language=model.language,
     )
 
 
@@ -41,6 +42,15 @@ class UserRepository(IUserRepository):
     async def update_first_name(self, user_id: int, first_name: str) -> None:
         query = update(UserModel).where(UserModel.id == user_id).values(first_name=first_name)
         await self._session.execute(query)
+
+    async def set_language(self, user_id: int, language: str) -> bool:
+        query = (
+            update(UserModel)
+            .where(UserModel.id == user_id, UserModel.language.is_distinct_from(language))
+            .values(language=language)
+            .returning(UserModel.id)
+        )
+        return await self._session.scalar(query) is not None
 
     async def touch_last_seen(self, user_id: int, now: datetime, interval: timedelta) -> bool:
         query = (

@@ -66,17 +66,24 @@ class SendSummaries:
             target.coach.accents,
             self._norms,
         )
-        return summary_text(summary)
+        return summary_text(summary, target.language)
 
-    async def execute(self, now: datetime, app_url: str) -> int:
-        """Return how many summaries were sent."""
+    async def execute(self, now: datetime, app_url: str, language: str) -> int:
+        """Return how many summaries were sent to those who use this language.
+
+        The scope of the pass speaks the same language, so the names of the exercises match.
+        """
         sent = 0
         for target in await self._preferences.list_summary_targets():
+            if target.language != language:
+                continue
             try:
                 text = await self._text(target, now)
                 if text is None:
                     continue
-                await self._messenger.send_reminder(target.telegram_id, text, app_url)
+                await self._messenger.send_reminder(
+                    target.telegram_id, text, app_url, target.language
+                )
                 sent += 1
             except Exception:
                 _logger.warning("Summary for user %s failed", target.user_id, exc_info=True)

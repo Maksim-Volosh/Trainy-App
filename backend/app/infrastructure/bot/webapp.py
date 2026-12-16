@@ -12,9 +12,10 @@ import aiohttp
 from aiogram import Bot
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonWebApp, WebAppInfo
 
+from app.domain.services.bot_texts import OPEN_BUTTON, pick
+
 _logger = logging.getLogger(__name__)
 _PAUSE_SECONDS = 20
-OPEN_BUTTON = "Открыть Trainy"
 MENU_BUTTON = "Trainy"
 
 
@@ -22,10 +23,12 @@ class WebAppAddress:
     def __init__(self, url: str = "") -> None:
         self.url = url
 
-    def keyboard(self) -> InlineKeyboardMarkup | None:
+    def keyboard(self, language: str = "ru") -> InlineKeyboardMarkup | None:
         if not self.url:
             return None
-        button = InlineKeyboardButton(text=OPEN_BUTTON, web_app=WebAppInfo(url=self.url))
+        button = InlineKeyboardButton(
+            text=pick(OPEN_BUTTON, language), web_app=WebAppInfo(url=self.url)
+        )
         return InlineKeyboardMarkup(inline_keyboard=[[button]])
 
     async def show_in_menu(self, bot: Bot) -> None:

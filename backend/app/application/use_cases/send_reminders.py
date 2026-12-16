@@ -54,7 +54,10 @@ class SendReminders:
                 )
                 await self._uow.commit()
                 await self._messenger.send_reminder(
-                    target.telegram_id, reminder_text(reminder), app_url
+                    target.telegram_id,
+                    reminder_text(reminder, target.language),
+                    app_url,
+                    target.language,
                 )
                 sent += 1
             except Exception:

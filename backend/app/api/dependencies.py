@@ -17,6 +17,7 @@ async def get_container(
 
 async def get_current_user(
     x_init_data: str = Header(default=""),
+    x_language: str | None = Header(default=None),
     container: RequestContainer = Depends(get_container),
 ) -> UserEntity:
-    return await container.authenticate_user().execute(x_init_data)
+    return await container.authenticate_user().execute(x_init_data, x_language)

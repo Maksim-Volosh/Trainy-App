@@ -58,10 +58,12 @@ class FakeMessenger(IMessenger):
     async def send_file(self, telegram_id: int, name: str, content: bytes) -> None:
         self.files.append((telegram_id, name, content))
 
-    async def send_reminder(self, telegram_id: int, text: str, app_url: str) -> None:
+    async def send_reminder(
+        self, telegram_id: int, text: str, app_url: str, language: str = "ru"
+    ) -> None:
         self.reminders.append((telegram_id, text, app_url))
 
-    async def send_rest_over(self, telegram_id: int) -> int:
+    async def send_rest_over(self, telegram_id: int, language: str) -> int:
         self.sent.append(telegram_id)
         return len(self.sent)
 

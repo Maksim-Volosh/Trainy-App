@@ -130,6 +130,7 @@ class ReminderTarget:
     telegram_id: int
     coach: CoachSettingsEntity
     state: ReminderState
+    language: str  # of the user's interface
 
 
 @dataclass(frozen=True)
@@ -138,3 +139,4 @@ class SummaryTarget:
     telegram_id: int
     coach: CoachSettingsEntity
     sent_week: date | None  # the Monday of the last week reported on
+    language: str  # of the user's interface
