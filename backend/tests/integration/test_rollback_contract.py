@@ -164,6 +164,7 @@ async def test_coach_settings_survive_saving_the_old_ones_and_tolerate_unknown_v
         "last_set_rest_seconds": 60,
         "last_set_rest_declined": False,
         "terms_accepted_at": None,
+        "lessons_read": [],
     }
 
     unknown = {"cautions": ["knee", "tail"], "reserve_mode": "sometimes", "later": 1}

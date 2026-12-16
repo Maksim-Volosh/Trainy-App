@@ -91,6 +91,7 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
             data.get("last_set_rest_declined", default.last_set_rest_declined)
         ),
         terms_accepted_at=data.get("terms_accepted_at"),
+        lessons_read=tuple(dict.fromkeys(str(i)[:32] for i in data.get("lessons_read", ())))[:60],
     )
 
 

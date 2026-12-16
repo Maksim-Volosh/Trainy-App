@@ -67,6 +67,9 @@ class CoachSettingsData(BaseModel):
     last_set_rest_seconds: Annotated[int, Field(ge=15, le=600)] = 60
     last_set_rest_declined: bool = False
     terms_accepted_at: Annotated[str, StringConstraints(max_length=40)] | None = None
+    lessons_read: Annotated[
+        list[Annotated[str, StringConstraints(max_length=32)]], Field(max_length=60)
+    ] = []
 
     @field_validator("timezone")
     @classmethod
@@ -171,6 +174,7 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         last_set_rest_seconds=coach.last_set_rest_seconds,
         last_set_rest_declined=coach.last_set_rest_declined,
         terms_accepted_at=coach.terms_accepted_at,
+        lessons_read=list(coach.lessons_read),
     )
 
 
@@ -180,6 +184,7 @@ def map_data_to_coach(data: CoachSettingsData) -> CoachSettingsEntity:
         cautions=tuple(dict.fromkeys(values.pop("cautions"))),
         excluded=tuple(a for a in dict.fromkeys(values.pop("excluded")) if a != Area.OTHER),
         accents=tuple(dict.fromkeys(values.pop("accents"))),
+        lessons_read=tuple(dict.fromkeys(values.pop("lessons_read"))),
         bar_weight=Decimal(str(values.pop("bar_weight"))),
         smallest_plate=Decimal(str(values.pop("smallest_plate"))),
         **values,

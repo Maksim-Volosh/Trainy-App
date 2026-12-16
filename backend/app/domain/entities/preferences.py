@@ -83,6 +83,8 @@ class CoachSettingsEntity:
     last_set_rest_seconds: int = 60  # how much more
     last_set_rest_declined: bool = False  # the user said no to the suggestion to turn it on
     terms_accepted_at: str | None = None  # when the user accepted the terms (ISO time)
+    # Ids of the knowledge base lessons read, and "card" once the Today card is closed.
+    lessons_read: tuple[str, ...] = ()
 
 
 class Experience(StrEnum):

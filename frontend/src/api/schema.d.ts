@@ -1310,6 +1310,11 @@ export interface components {
       last_set_rest_declined: boolean;
       /** Terms Accepted At */
       terms_accepted_at?: string | null;
+      /**
+       * Lessons Read
+       * @default []
+       */
+      lessons_read: string[];
     };
     /**
      * Code

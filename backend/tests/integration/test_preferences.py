@@ -81,3 +81,17 @@ async def test_export_sends_a_file_with_every_set(
     assert rows[0]["weight_kg"] == "40"
     assert rows[0]["set"] == "1"
     assert rows[0]["note"] == "'=1+1"
+
+
+async def test_read_lessons_are_kept_without_repeats_and_start_empty(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    body = (await client.get("/api/coach-settings", headers=auth)).json()
+    assert body["lessons_read"] == []
+    body["lessons_read"] = ["growth", "rest", "growth"]
+    assert (await client.put("/api/coach-settings", json=body, headers=auth)).status_code == 204
+    saved = (await client.get("/api/coach-settings", headers=auth)).json()
+    assert saved["lessons_read"] == ["growth", "rest"]
+    body["lessons_read"] = ["x" * 40]
+    assert (await client.put("/api/coach-settings", json=body, headers=auth)).status_code == 422
