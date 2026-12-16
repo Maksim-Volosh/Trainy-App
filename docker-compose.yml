@@ -106,6 +106,7 @@ services:
     volumes:
       - ./scripts/backup.sh:/backup.sh:ro
       - ./backups:/backups
+      - ./backup-key:/backup-key:ro
     depends_on:
       migrate:
         condition: service_completed_successfully

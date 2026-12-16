@@ -6,9 +6,16 @@ cd "$(dirname "$0")/.."
 
 file=${1:-}
 if [[ ! -f $file ]]; then
-  echo "Usage: scripts/restore.sh backups/<file>.dump" >&2
+  echo "Usage: scripts/restore.sh backups/<file>.dump[.gpg]" >&2
   ls -1t backups/*.dump 2>/dev/null | head -n 5 >&2 || true
   exit 1
+fi
+# An encrypted backup is opened with the private key, which must be in your gpg keyring.
+if [[ $file == *.gpg ]]; then
+  plain=$(mktemp)
+  trap 'rm -f "$plain"' EXIT
+  gpg --decrypt --output "$plain" "$file"
+  file=$plain
 fi
 read -r -p "Replace the current data with $file? Type yes: " answer
 [[ $answer == yes ]] || exit 1
