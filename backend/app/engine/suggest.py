@@ -423,7 +423,9 @@ def adjust_during_workout(
     After the last set nothing is left to lower: a set to failure that still reached the bottom
     of the range is a good result, only one that fell short is too heavy.
     """
-    if first is not None and rested is not None:
+    # A few repetitions are too heavy, not tired: the weight goes down, rest does not help.
+    far_too_heavy = done.reps < min(config.very_low_reps, target.reps_low)
+    if first is not None and rested is not None and not far_too_heavy:
         dropped = _sharp_drop(done, first, rested, config)
         if dropped is not None:
             return dropped
@@ -433,7 +435,7 @@ def adjust_during_workout(
     gave_out = not last_set and reserve == 0 and done.reps <= target.reps_low + 1
     if missed or gave_out:
         params = {"low": str(target.reps_low), "high": str(target.reps_high)}
-        lighter = done.weight - step
+        lighter = done.weight - step * (config.very_low_steps if far_too_heavy else 1)
         if weight_type != WeightType.ASSISTED and done.weight >= 0:
             floor = Decimal(0) if weight_type == WeightType.ADDED else step
             if done.weight <= floor:

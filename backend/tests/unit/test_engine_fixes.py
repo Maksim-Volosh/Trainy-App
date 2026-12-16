@@ -216,6 +216,19 @@ def test_a7_the_bottom_of_the_range_to_failure_keeps_the_weight_for_next_time(
     assert (suggestion.weight, suggestion.main) == (Decimal(90), Code.ADD_REPS)
 
 
+def test_a7_a_few_repetitions_take_two_steps_off_instead_of_a_longer_rest() -> None:
+    first = work("25", 8, 1)
+    # Three repetitions after eight a minute ago: too heavy, not just tired.
+    advice = adjust_during_workout(hard("25", 3), STRAIGHT, STEP, CONFIG, first=first, rested=60)
+    assert advice is not None
+    assert (advice.code, advice.weight) == (Code.TOO_HEAVY, Decimal("20"))
+    # Five repetitions after twelve is still a drop that rest can help.
+    tired = adjust_during_workout(
+        hard("25", 5), STRAIGHT, STEP, CONFIG, first=work("25", 12), rested=60
+    )
+    assert tired is not None and tired.code == Code.REST_MORE
+
+
 # A8, A9, A10, A11
 
 
