@@ -182,7 +182,8 @@ export const enPart3: Partial<Record<TranslationKey, string>> = {
   'done.minutes': 'Minutes',
   'done.exercises': 'Exercises',
   'done.sets': 'Sets',
-  'done.rest': 'Rest and recover. If you want more, you can start a clean workout.',
+  'done.rest':
+    'Rest and recover. If you want more, you can start a clean workout, or look at the other days and start one.',
   'done.clean': 'Start a clean workout',
   'workout.finish': 'Finish',
   'workout.finishConfirm': 'Finish the workout?',

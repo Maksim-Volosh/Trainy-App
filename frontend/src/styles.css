@@ -1542,6 +1542,10 @@ button.link {
   min-height: 36px;
 }
 
+button.link.start {
+  justify-content: flex-start;
+}
+
 /* A panel from the bottom of the screen */
 .backdrop {
   position: fixed;

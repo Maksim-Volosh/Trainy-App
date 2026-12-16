@@ -193,7 +193,7 @@ export function MuscleWeek({
           {rest && <small className="hint">{t('mus.planMark')}</small>}
           <button
             type="button"
-            className="link"
+            className="link start"
             aria-expanded={help}
             onClick={() => setHelp(!help)}
           >
@@ -201,6 +201,13 @@ export function MuscleWeek({
           </button>
           {help && <p className="hint">{t('mus.volumeHelp')}</p>}
         </>
+      )}
+      {idle.length > 0 && worked.length > 0 && (
+        <small className="hint">
+          {t('mus.idle', {
+            muscles: idle.map((m) => t(`muscle.${m.muscle}`).toLowerCase()).join(', '),
+          })}
+        </small>
       )}
       {worked.length > 0 && total > 0 && (
         <ShareButton
@@ -221,13 +228,6 @@ export function MuscleWeek({
               })),
           }}
         />
-      )}
-      {idle.length > 0 && worked.length > 0 && (
-        <small className="hint">
-          {t('mus.idle', {
-            muscles: idle.map((m) => t(`muscle.${m.muscle}`).toLowerCase()).join(', '),
-          })}
-        </small>
       )}
     </section>
   );
