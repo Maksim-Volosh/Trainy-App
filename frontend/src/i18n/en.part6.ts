@@ -311,4 +311,20 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'knowledge.card.close': 'Hide',
   'knowledge.more': 'Learn more',
   'knowledge.chart.scheme': 'sketch',
+  'knowledge.chart.protein': 'Muscle protein synthesis after training, above usual',
+  'knowledge.chart.protein.note':
+    'Six men, one arm trained. By 36 hours it was almost back to usual.',
+  'knowledge.chart.hours': '{count} h',
+  'knowledge.chart.nearNormal': 'near usual',
+  'knowledge.chart.fatigue': 'Reps per set at one weight, share of the first set',
+  'knowledge.chart.fatigue.note':
+    'A guide from the average of 29 studies, sets close to failure. Your numbers will differ.',
+  'knowledge.chart.set': 'Set {count}',
+  'knowledge.chart.returns': 'Growth by sets per week',
+  'knowledge.chart.returns.alt':
+    'Sketch: the curve climbs steeply over the first sets and flattens over the later ones.',
+  'knowledge.chart.returns.x': 'sets per week',
+  'knowledge.chart.returns.y': 'growth',
+  'knowledge.chart.returns.note':
+    'A sketch of the idea, not measurements: the first sets give the most, each next one less.',
 };

@@ -1698,4 +1698,20 @@ export const ru = {
   'knowledge.card.close': 'Скрыть',
   'knowledge.more': 'Подробнее',
   'knowledge.chart.scheme': 'схема',
+  'knowledge.chart.protein': 'Синтез мышечного белка после тренировки, выше обычного',
+  'knowledge.chart.protein.note':
+    'Опыт на шести мужчинах: работала одна рука. К 36 часам показатель почти вернулся к обычному.',
+  'knowledge.chart.hours': '{count} ч',
+  'knowledge.chart.nearNormal': 'почти норма',
+  'knowledge.chart.fatigue': 'Повторы по подходам с одним весом, от первого подхода',
+  'knowledge.chart.fatigue.note':
+    'Ориентир по среднему из 29 исследований, подходы близко к отказу. У тебя цифры будут другими.',
+  'knowledge.chart.set': '{count}-й',
+  'knowledge.chart.returns': 'Рост от числа подходов в неделю',
+  'knowledge.chart.returns.alt':
+    'Схема: кривая растёт круто на первых подходах и всё более полого на следующих.',
+  'knowledge.chart.returns.x': 'подходов в неделю',
+  'knowledge.chart.returns.y': 'рост',
+  'knowledge.chart.returns.note':
+    'Схема идеи, не измерения: первые подходы дают больше всего, каждый следующий меньше.',
 } as const;
