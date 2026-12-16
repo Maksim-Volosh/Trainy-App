@@ -405,6 +405,15 @@ def _sharp_drop(done: SetFact, first: SetFact, rested: int, config: EngineConfig
     return Reason(Rule.ADJUST, code, done.weight, params)
 
 
+def _lighter(weight: Decimal, step: Decimal, weight_type: WeightType) -> Decimal | None:
+    """One step off, never below the floor of the exercise; None where there is nothing to take."""
+    if weight_type == WeightType.ASSISTED:
+        return None
+    floor = Decimal(0) if weight_type == WeightType.ADDED else step
+    lighter = max(weight - step, floor)
+    return lighter if lighter < weight else None
+
+
 def adjust_during_workout(
     done: SetFact,
     target: Target,
@@ -423,11 +432,14 @@ def adjust_during_workout(
     After the last set nothing is left to lower: a set to failure that still reached the bottom
     of the range is a good result, only one that fell short is too heavy.
     """
-    # A few repetitions are too heavy, not tired: the weight goes down, rest does not help.
-    far_too_heavy = done.reps < min(config.very_low_reps, target.reps_low)
-    if first is not None and rested is not None and not far_too_heavy:
+    if first is not None and rested is not None:
         dropped = _sharp_drop(done, first, rested, config)
         if dropped is not None:
+            # A few repetitions are more than tiredness: a lighter weight is offered with the rest.
+            if done.reps < min(config.very_low_reps, target.reps_low):
+                lighter = _lighter(done.weight, step, weight_type)
+                if lighter is not None:
+                    return replace(dropped, params={**dropped.params, "lighter": str(lighter)})
             return dropped
     reserve = reserve_of(done)
     missed = done.reps < target.reps_low
@@ -435,7 +447,7 @@ def adjust_during_workout(
     gave_out = not last_set and reserve == 0 and done.reps <= target.reps_low + 1
     if missed or gave_out:
         params = {"low": str(target.reps_low), "high": str(target.reps_high)}
-        lighter = done.weight - step * (config.very_low_steps if far_too_heavy else 1)
+        lighter = done.weight - step
         if weight_type != WeightType.ASSISTED and done.weight >= 0:
             floor = Decimal(0) if weight_type == WeightType.ADDED else step
             if done.weight <= floor:

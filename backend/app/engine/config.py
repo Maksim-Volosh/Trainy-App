@@ -173,9 +173,8 @@ class EngineConfig:
     drop_share: Decimal = Decimal("0.7")
     severe_drop_share: Decimal = Decimal("0.6")
     drop_rest_seconds: int = 150
-    # Under this many repetitions, and under the range, the weight is far too heavy: two steps off.
+    # Under this many repetitions, and under the range, a lighter weight is offered with the rest.
     very_low_reps: int = 4
-    very_low_steps: int = 2
     rest_more_seconds: int = 60
     # The time of a set itself, taken off the time between two records to get the rest;
     # also what a set adds to the length of a day.

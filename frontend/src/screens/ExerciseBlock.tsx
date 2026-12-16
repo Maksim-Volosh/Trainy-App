@@ -866,16 +866,27 @@ export function ExerciseBlock(props: Props) {
         </p>
       )}
       {active && item.adjustment?.code === 'rest_more' && rested !== item.sets.length && (
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => {
-            setRested(item.sets.length);
-            actions.restMore();
-          }}
-        >
-          {t('workout.restMore', { extra: item.adjustment.params.extra })}
-        </button>
+        <div className="offers">
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => {
+              setRested(item.sets.length);
+              actions.restMore();
+            }}
+          >
+            {t('workout.restMore', { extra: item.adjustment.params.extra })}
+          </button>
+          {item.adjustment.params.lighter !== undefined && (
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => take(Number(item.adjustment?.params.lighter))}
+            >
+              {t('workout.take', { weight: formatWeight(Number(item.adjustment.params.lighter)) })}
+            </button>
+          )}
+        </div>
       )}
 
       {active && partner && next && (

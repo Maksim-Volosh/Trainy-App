@@ -216,17 +216,21 @@ def test_a7_the_bottom_of_the_range_to_failure_keeps_the_weight_for_next_time(
     assert (suggestion.weight, suggestion.main) == (Decimal(90), Code.ADD_REPS)
 
 
-def test_a7_a_few_repetitions_take_two_steps_off_instead_of_a_longer_rest() -> None:
+def test_a7_a_few_repetitions_offer_a_lighter_weight_with_the_rest() -> None:
     first = work("25", 8, 1)
-    # Three repetitions after eight a minute ago: too heavy, not just tired.
+    # Three repetitions after eight a minute ago: the rest stays advised, a lighter weight is added.
     advice = adjust_during_workout(hard("25", 3), STRAIGHT, STEP, CONFIG, first=first, rested=60)
     assert advice is not None
-    assert (advice.code, advice.weight) == (Code.TOO_HEAVY, Decimal("20"))
-    # Five repetitions after twelve is still a drop that rest can help.
+    assert (advice.code, advice.weight) == (Code.REST_MORE, Decimal("25"))
+    assert advice.params["lighter"] == "22.5"
+    # Five repetitions after twelve is a drop that rest alone can help.
     tired = adjust_during_workout(
         hard("25", 5), STRAIGHT, STEP, CONFIG, first=work("25", 12), rested=60
     )
-    assert tired is not None and tired.code == Code.REST_MORE
+    assert tired is not None and tired.code == Code.REST_MORE and "lighter" not in tired.params
+    # Without a first set to compare with, three repetitions simply mean too heavy.
+    alone = adjust_during_workout(hard("25", 3), STRAIGHT, STEP, CONFIG)
+    assert alone is not None and (alone.code, alone.weight) == (Code.TOO_HEAVY, Decimal("22.5"))
 
 
 # A8, A9, A10, A11
