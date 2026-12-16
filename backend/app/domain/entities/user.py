@@ -1,10 +1,20 @@
 from dataclasses import dataclass
+from datetime import datetime
 
 
 @dataclass(frozen=True)
 class NewUserEntity:
     telegram_id: int
     first_name: str
+
+
+@dataclass(frozen=True)
+class InactiveUserEntity:
+    user_id: int
+    telegram_id: int
+    language: str  # of the user's interface
+    last_seen_at: datetime  # the last visit, or the registration for those who never came back
+    warned_at: datetime | None  # None if not warned since that visit
 
 
 @dataclass(frozen=True)

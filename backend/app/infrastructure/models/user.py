@@ -23,5 +23,7 @@ class UserModel(Base):
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # "ru" or "en": the language of the interface, as the app last told it; None before that.
     language: Mapped[str | None] = mapped_column(String(5))
+    # When the bot warned that an account nobody opens will be deleted.
+    inactivity_warned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # What the user agreed to: {"version", "accepted_at", "items", "history": [...]}.
     consent: Mapped[dict[str, Any] | None] = mapped_column(JSONB)

@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     init_data_ttl_seconds: int = 24 * 60 * 60
     # "Last seen" is rewritten at most this often per user.
     last_seen_interval_seconds: int = 5 * 60
+    # An account nobody opens for this long is deleted, after a warning this many days before.
+    inactive_days: int = 730
+    inactive_warning_days: int = 30
     feedback_max_length: int = 2000
 
     # Pictures for stories are kept this long, in this folder.

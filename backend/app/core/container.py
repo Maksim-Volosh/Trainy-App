@@ -22,6 +22,7 @@ from app.application.use_cases.control_rest import ControlRest
 from app.application.use_cases.create_exercise import CreateExercise
 from app.application.use_cases.delete_account import DeleteAccount
 from app.application.use_cases.delete_exercise import DeleteExercise
+from app.application.use_cases.delete_inactive_users import DeleteInactiveUsers
 from app.application.use_cases.deliver_rest_messages import DeliverRestMessages
 from app.application.use_cases.exercise_image import SetExerciseImage
 from app.application.use_cases.explain_progress import ExplainProgress
@@ -477,6 +478,16 @@ class RequestContainer:
             self._exercises(),
             self.exercise_image_store(),
             UnitOfWork(self._session),
+        )
+
+    def delete_inactive_users(self) -> DeleteInactiveUsers:
+        return DeleteInactiveUsers(
+            UserRepository(self._session),
+            self.delete_account(),
+            self._messenger,
+            UnitOfWork(self._session),
+            self._settings.inactive_days,
+            self._settings.inactive_warning_days,
         )
 
     def send_feedback_to_owner(self) -> SendFeedbackToOwner:

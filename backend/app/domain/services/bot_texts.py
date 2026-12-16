@@ -12,6 +12,12 @@ REMINDER_AWAY = {
     "en": "You have not trained for a while. If you have the energy, today is a good day. "
     "If not, skip it.",
 }
+INACTIVE_WARNING = {
+    "ru": "Ты давно не заходил в Trainy. Через {days} дней аккаунт и все твои данные "
+    "будут удалены. Чтобы сохранить их, просто открой приложение.",
+    "en": "You have not opened Trainy for a long time. In {days} days your account and all "
+    "your data will be deleted. To keep them, just open the app.",
+}
 COMING_SOON = {"ru": "Trainy скоро откроется.", "en": "Trainy opens soon."}
 NOT_CONFIGURED = {
     "ru": "Адрес приложения ещё не настроен.",

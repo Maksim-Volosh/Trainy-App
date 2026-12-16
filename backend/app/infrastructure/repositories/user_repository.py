@@ -1,10 +1,10 @@
 from datetime import datetime, timedelta
 
-from sqlalchemy import delete, or_, select, update
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.domain.entities.user import NewUserEntity, UserEntity
+from app.domain.entities.user import InactiveUserEntity, NewUserEntity, UserEntity
 from app.domain.interfaces.user_repository import IUserRepository
 from app.infrastructure.models import UserModel
 
@@ -80,6 +80,28 @@ class UserRepository(IUserRepository):
             "items": items,
             "history": history,
         }
+
+    async def list_inactive(self, seen_before: datetime) -> list[InactiveUserEntity]:
+        seen = func.coalesce(UserModel.last_seen_at, UserModel.created_at)
+        rows = await self._session.execute(
+            select(
+                UserModel.id,
+                UserModel.telegram_id,
+                UserModel.language,
+                seen,
+                UserModel.inactivity_warned_at,
+            )
+            .where(seen < seen_before)
+            .order_by(UserModel.id)
+        )
+        return [
+            InactiveUserEntity(user_id, telegram_id, language or "ru", last_seen, warned_at)
+            for user_id, telegram_id, language, last_seen, warned_at in rows
+        ]
+
+    async def mark_warned(self, user_id: int, at: datetime) -> None:
+        query = update(UserModel).where(UserModel.id == user_id).values(inactivity_warned_at=at)
+        await self._session.execute(query)
 
     async def delete(self, user_id: int) -> None:
         await self._session.execute(delete(UserModel).where(UserModel.id == user_id))

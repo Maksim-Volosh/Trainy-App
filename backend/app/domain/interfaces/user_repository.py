@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from datetime import datetime, timedelta
 
-from app.domain.entities.user import NewUserEntity, UserEntity
+from app.domain.entities.user import InactiveUserEntity, NewUserEntity, UserEntity
 
 
 class IUserRepository(ABC):
@@ -28,6 +28,13 @@ class IUserRepository(ABC):
         self, user_id: int, version: str, accepted_at: datetime, items: list[str]
     ) -> None:
         """Remember what the user agreed to; the earlier agreement goes to the history."""
+
+    @abstractmethod
+    async def list_inactive(self, seen_before: datetime) -> list[InactiveUserEntity]:
+        """Users whose last visit (or registration) is older than `seen_before`."""
+
+    @abstractmethod
+    async def mark_warned(self, user_id: int, at: datetime) -> None: ...
 
     @abstractmethod
     async def delete(self, user_id: int) -> None:
