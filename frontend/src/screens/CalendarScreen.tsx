@@ -8,6 +8,7 @@ import { locale, t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { PlanActions } from './PlanActions';
 import { Icon } from '../icons';
+import { ShareButton } from '../ShareButton';
 
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 const monthFormat = new Intl.DateTimeFormat(locale(), { month: 'long', year: 'numeric' });
@@ -98,6 +99,9 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
     setMonth(toDay(new Date(first.getFullYear(), first.getMonth() + months, 1)));
   const onSelected = done.filter((item) => item.performed_on === selected);
   const plannedSelected = planned.filter((item) => item.on === selected);
+  const inMonth = done.filter((item) => item.performed_on.startsWith(month.slice(0, 7)));
+  const minutes = inMonth.reduce((sum, item) => sum + (item.minutes ?? 0), 0);
+  const cups = inMonth.reduce((sum, item) => sum + item.gold + item.blue, 0);
   const past = [...done].sort((a, b) => b.performed_on.localeCompare(a.performed_on));
 
   return (
@@ -158,6 +162,22 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
         })}
       </div>
       <p className="hint">{t('calendar.legend')}</p>
+      {inMonth.length > 0 && (
+        <ShareButton
+          card={{
+            kind: 'period',
+            label: t('share.month'),
+            title: monthFormat.format(first).replace(/\sг\.$/, ''),
+            stats: [
+              [`${inMonth.length}`, t('share.workouts')],
+              ...(minutes > 0 ? [[`${minutes}`, t('done.minutes')] as [string, string]] : []),
+              [`${inMonth.reduce((sum, item) => sum + item.sets, 0)}`, t('done.sets')],
+              ...(cups > 0 ? [[`${cups}`, t('share.records')] as [string, string]] : []),
+            ],
+            rows: [],
+          }}
+        />
+      )}
 
       {selected === null ? (
         <>

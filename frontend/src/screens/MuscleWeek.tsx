@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import type { MuscleProgress, MuscleTrend, MuscleVolume } from '../api/client';
 import { formatNumber } from '../format';
+import { ShareButton } from '../ShareButton';
 import { getUnit, toDisplay } from '../units';
 import { locale, t } from '../i18n';
 
@@ -200,6 +201,26 @@ export function MuscleWeek({
           </button>
           {help && <p className="hint">{t('mus.volumeHelp')}</p>}
         </>
+      )}
+      {worked.length > 0 && total > 0 && (
+        <ShareButton
+          card={{
+            kind: 'period',
+            label: t('share.week'),
+            title: `${rangeFormat.format(start)} – ${rangeFormat.format(plus(start, 6))}`,
+            stats: [
+              [formatNumber(round(total)), t('done.sets')],
+              [formatNumber(Math.round(toDisplay(kilos))), t('share.volumeKg')],
+            ],
+            rows: [...worked]
+              .sort((a, b) => b.sets[at] - a.sets[at])
+              .filter((m) => m.sets[at] > 0)
+              .map((m) => ({
+                name: t(`muscle.${m.muscle}`),
+                result: t('mus.sets', { count: formatNumber(round(m.sets[at])) }),
+              })),
+          }}
+        />
       )}
       {idle.length > 0 && worked.length > 0 && (
         <small className="hint">

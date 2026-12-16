@@ -1,6 +1,6 @@
 /** A picture for a Telegram story, drawn on a canvas in the look of the app. */
-import { createShare } from './api/client';
-import { formatDate, formatNumber, weightText } from './format';
+import { createShare, type Workout } from './api/client';
+import { formatDate, formatNumber, formatWeight, weightText } from './format';
 import { toDisplay } from './units';
 import { t } from './i18n';
 
@@ -22,6 +22,14 @@ export type Card =
       sets: number;
       volume: number;
       records: { name: string; result: string }[];
+    }
+  // A week or a month: the figures are ready-made text, the rows are the list under them.
+  | {
+      kind: 'period';
+      label: string;
+      title: string;
+      stats: [string, string][];
+      rows: { name: string; result: string }[];
     };
 
 const token = (name: string) =>
@@ -117,18 +125,22 @@ export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
     c.font = `400 44px ${TEXT}`;
     c.fillText(formatDate(card.day), SIDE, y + 190);
   } else {
-    pill(c, t('share.workout'), SIDE, SAFE_TOP + 90, accent, ink);
+    const workout = card.kind === 'workout';
+    pill(c, workout ? t('share.workout') : card.label, SIDE, SAFE_TOP + 90, accent, ink);
     c.fillStyle = text;
     c.font = `800 112px ${DISPLAY}`;
-    c.fillText(formatDate(card.day).toUpperCase(), SIDE, SAFE_TOP + 330);
-    const stats: [string, string][] = [
-      ...(card.minutes === null
-        ? []
-        : [[`${card.minutes}`, t('done.minutes')] as [string, string]]),
-      [`${card.exercises}`, t('done.exercises')],
-      [`${card.sets}`, t('done.sets')],
-      [formatNumber(Math.round(toDisplay(card.volume))), t('share.volumeKg')],
-    ];
+    c.fillText((workout ? formatDate(card.day) : card.title).toUpperCase(), SIDE, SAFE_TOP + 330);
+    const stats: [string, string][] = workout
+      ? [
+          ...(card.minutes === null
+            ? []
+            : [[`${card.minutes}`, t('done.minutes')] as [string, string]]),
+          [`${card.exercises}`, t('done.exercises')],
+          [`${card.sets}`, t('done.sets')],
+          [formatNumber(Math.round(toDisplay(card.volume))), t('share.volumeKg')],
+        ]
+      : card.stats;
+    const rows = workout ? card.records : card.rows;
     const col = (W - SIDE * 2) / 2;
     stats.forEach(([figure, label], i) => {
       const x = SIDE + (i % 2) * col;
@@ -149,12 +161,12 @@ export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
     c.strokeStyle = line;
     c.lineWidth = 2;
     const top = SAFE_TOP + 540 + Math.ceil(stats.length / 2) * 300 - 60;
-    if (card.records.length > 0 && top + 130 < SAFE_BOTTOM) {
+    if (rows.length > 0 && top + 130 < SAFE_BOTTOM) {
       c.beginPath();
       c.moveTo(SIDE, top);
       c.lineTo(W - SIDE, top);
       c.stroke();
-      card.records.slice(0, 3).forEach((record, i) => {
+      rows.slice(0, workout ? 3 : 4).forEach((record, i) => {
         const y = top + 100 + i * 92;
         if (y > SAFE_BOTTOM - 40) return;
         c.fillStyle = text;
@@ -187,4 +199,36 @@ export async function shareCard(card: Card): Promise<boolean> {
   const { path } = await createShare(image);
   app.shareToStory(`${window.location.origin}${path}`, { text: t('share.caption') });
   return true;
+}
+
+/** The card of a finished workout, the same wherever it is shared from. */
+export function workoutCard(workout: Workout): Card {
+  const exercises = workout.exercises.filter((item) => item.sets.length > 0);
+  const minutes =
+    workout.started_at && workout.finished_at
+      ? Math.round((Date.parse(workout.finished_at) - Date.parse(workout.started_at)) / 60000)
+      : null;
+  return {
+    kind: 'workout',
+    day: workout.performed_on,
+    minutes,
+    exercises: exercises.length,
+    sets: exercises.reduce((total, item) => total + item.sets.length, 0),
+    volume: exercises.reduce(
+      (total, item) =>
+        total +
+        item.sets.reduce(
+          (sum, set) => (set.type === 'warmup' ? sum : sum + Math.max(set.weight, 0) * set.reps),
+          0,
+        ),
+      0,
+    ),
+    records: exercises.flatMap((item) =>
+      item.sets.flatMap((set) =>
+        set.record
+          ? [{ name: item.name, result: `${formatWeight(set.weight)} × ${set.reps}` }]
+          : [],
+      ),
+    ),
+  };
 }

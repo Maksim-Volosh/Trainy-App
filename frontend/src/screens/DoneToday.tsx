@@ -9,6 +9,8 @@ import { useLoad } from '../useLoad';
 import { SkippedList, WhySkipped } from './Skipped';
 import { typeMark } from './SetRow';
 import { Icon } from '../icons';
+import { ShareButton } from '../ShareButton';
+import { workoutCard } from '../share';
 
 /** What the home screen shows once today's workout is finished: how it went. */
 export function DoneToday({ id }: { id: number }) {
@@ -95,6 +97,7 @@ export function DoneToday({ id }: { id: number }) {
         ))}
       </div>
       <SkippedList workout={workout} />
+      <ShareButton card={workoutCard(workout)} />
       <WhySkipped id={id} workout={workout} onAnswered={reload} />
       <p className="hint">{t('done.rest')}</p>
     </section>

@@ -318,6 +318,21 @@ export function TodayScreen({
     .flatMap((item) => (item.planned ? [item.planned] : []))
     .sort((a, b) => a.on.localeCompare(b.on))[0];
 
+  const dayChoices = data.days.map((item) => (
+    <button
+      key={item.id}
+      type="button"
+      className="choice"
+      aria-pressed={item.id === day?.id}
+      onClick={() => {
+        setDayId(item.id);
+        setOther(null);
+      }}
+    >
+      <strong>{item.name}</strong>
+    </button>
+  ));
+
   const begin = () => {
     if (planned && planned.on > today()) {
       setShortening(false);
@@ -572,21 +587,7 @@ export function TodayScreen({
                   )}
                 </>
               )}
-              {other === 'days' &&
-                data.days.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="choice"
-                    aria-pressed={item.id === day?.id}
-                    onClick={() => {
-                      setDayId(item.id);
-                      setOther(null);
-                    }}
-                  >
-                    <strong>{item.name}</strong>
-                  </button>
-                ))}
+              {other === 'days' && dayChoices}
               {other === 'pause' && (
                 <PauseAnswers name={t('today.pauseChoice')} selected={reason} onSelect={answer} />
               )}
@@ -624,11 +625,18 @@ export function TodayScreen({
           )}
         </>
       )}
-      {((!active && data.muscles) || (!active && day && !done)) && (
+      {((!active && data.muscles) ||
+        (!active && day && !done) ||
+        (done && data.days.length > 1)) && (
         <ul className="group">
           {!active && day && !done && (
             <li>
               <Cell title={t('today.other')} onClick={() => setOther('menu')} />
+            </li>
+          )}
+          {done && data.days.length > 1 && (
+            <li>
+              <Cell title={t('today.otherDay')} onClick={() => setOther('days')} />
             </li>
           )}
           {!active && data.muscles && (
@@ -637,6 +645,11 @@ export function TodayScreen({
             </li>
           )}
         </ul>
+      )}
+      {done && other === 'days' && (
+        <Sheet title={t('today.otherDay')} onClose={() => setOther(null)}>
+          {dayChoices}
+        </Sheet>
       )}
       {done && (
         <div className="dock">

@@ -8,6 +8,7 @@ import { t } from '../i18n';
 import { Icon } from '../icons';
 import { useLoad } from '../useLoad';
 import { ShareButton } from '../ShareButton';
+import { workoutCard } from '../share';
 import { SkippedList, WhySkipped } from './Skipped';
 import { detailsOf } from './WorkoutScreen';
 
@@ -149,29 +150,7 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
         />
       </label>
       {failed && <p className="error">{t('notSaved')}</p>}
-      <ShareButton
-        card={{
-          kind: 'workout',
-          day: workout.performed_on,
-          minutes,
-          exercises: exercises.length,
-          sets,
-          volume: exercises.reduce(
-            (total, item) =>
-              total +
-              item.sets.reduce(
-                (sum, set) =>
-                  set.type === 'warmup' ? sum : sum + Math.max(set.weight, 0) * set.reps,
-                0,
-              ),
-            0,
-          ),
-          records: records.map(({ item, set }) => ({
-            name: item.name,
-            result: `${formatWeight(set.weight)} × ${set.reps}`,
-          })),
-        }}
-      />
+      <ShareButton card={workoutCard(workout)} />
       <WhySkipped id={id} workout={workout} onAnswered={reload} />
       <button type="button" className="bottom" onClick={onClose}>
         {t('summary.close')}

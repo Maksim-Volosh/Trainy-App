@@ -48,6 +48,8 @@ import { moved, useDragOrder } from './useDragOrder';
 import { useNow } from './useNow';
 import { useWakeLock } from './useWakeLock';
 import { Icon } from '../icons';
+import { ShareButton } from '../ShareButton';
+import { workoutCard } from '../share';
 
 export const FEELINGS = ['😫', '😕', '😐', '🙂', '😄'];
 const FEELING_VALUES = [1, 2, 3, 4, 5];
@@ -529,6 +531,9 @@ export function WorkoutScreen(props: Props) {
       {!active && (
         <>
           {note}
+          {exercises.some((item) => item.sets.length > 0) && (
+            <ShareButton card={workoutCard(workout)} />
+          )}
           <button type="button" className="secondary danger" onClick={() => void remove()}>
             {t('workout.delete')}
           </button>

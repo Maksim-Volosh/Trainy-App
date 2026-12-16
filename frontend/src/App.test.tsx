@@ -43,7 +43,17 @@ test('shows the result of a workout finished today with a button for a clean one
   fetch.mockImplementation((url: string, init: RequestInit) => {
     if (url.startsWith('/api/today')) {
       return Promise.resolve(
-        new Response(JSON.stringify({ ...TODAY, done_today: 11 }), { status: 200 }),
+        new Response(
+          JSON.stringify({
+            ...TODAY,
+            done_today: 11,
+            days: [
+              { id: 1, name: 'Грудь', planned: null },
+              { id: 2, name: 'Спина', planned: null },
+            ],
+          }),
+          { status: 200 },
+        ),
       );
     }
     if (url === '/api/workouts/11') {
@@ -57,6 +67,9 @@ test('shows the result of a workout finished today with a button for a clean one
   expect(await screen.findByText('Тренировка сегодня сделана')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Начать чистую тренировку' })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Начать' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Поделиться в сторис' })).toBeTruthy();
+  fireEvent.click(screen.getByText('Другой день'));
+  expect(screen.getByRole('button', { name: 'Спина' })).toBeTruthy();
 });
 
 test('tells a stranger that the app opens soon', async () => {
