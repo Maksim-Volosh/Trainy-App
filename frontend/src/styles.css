@@ -4937,3 +4937,179 @@ details.card.movable > summary .plan-text small {
   min-height: 44px;
   accent-color: var(--accent);
 }
+
+/* Knowledge base: a list as a path and an article that reads easily on a phone. */
+.know-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: var(--s3) 0;
+  padding: 0 var(--s2);
+  color: var(--hint);
+  font-size: 14px;
+}
+
+.know-progress i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.know-progress b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width var(--fast) var(--ease);
+}
+
+.know-done {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.know-done .ico {
+  width: 16px;
+  height: 16px;
+}
+
+.know-article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.know-lead h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+}
+
+.know-lead .ico {
+  width: 16px;
+  height: 16px;
+}
+
+.know-lead p {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.know-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.know-body p,
+.know-list,
+.know-terms dd {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.know-body h3 {
+  margin: var(--s3) 0 0;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.know-list {
+  margin: 0;
+  padding-left: var(--s5);
+}
+
+.know-list li + li {
+  margin-top: var(--s2);
+}
+
+.know-trainy {
+  background: var(--accent-soft);
+}
+
+.know-trainy p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.know-terms {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0;
+}
+
+.know-terms dt {
+  font-weight: 650;
+}
+
+.know-terms dd {
+  margin: 0;
+  color: var(--hint);
+}
+
+.know-disagree {
+  margin-bottom: var(--s4);
+  color: var(--hint);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.know-sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.know-source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s4);
+  border-radius: var(--r3);
+  background: var(--surface);
+}
+
+.know-source a {
+  min-height: 24px;
+  color: var(--accent);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.know-source p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.know-source-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.know-source-meta small {
+  color: var(--hint);
+}
+
+.know-readline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 48px;
+  color: var(--hint);
+}

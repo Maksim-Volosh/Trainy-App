@@ -18,6 +18,9 @@ import { ImportScreen } from './screens/ImportScreen';
 import { ProfileScreen, SettingsScreen, type SettingsSection } from './screens/ProfileScreen';
 import { Toasts } from './screens/Toasts';
 import { ProgramEditor } from './screens/ProgramEditor';
+import { ArticleScreen } from './knowledge/ArticleScreen';
+import { SourcesScreen } from './knowledge/SourcesScreen';
+import type { ApplyTarget } from './knowledge/types';
 import { ProgramList } from './screens/ProgramList';
 import { ImproveProgram } from './screens/ImproveProgram';
 import { ProgramView } from './screens/ProgramView';
@@ -54,7 +57,9 @@ type Route =
   | { name: 'form'; exercise?: Exercise }
   | { name: 'workout'; id: number }
   | { name: 'summary'; id: number }
-  | { name: 'help'; topic: Topic };
+  | { name: 'help'; topic: Topic }
+  | { name: 'article'; id: string }
+  | { name: 'sources' };
 
 const TABS: { tab: Tab; label: TranslationKey }[] = [
   { tab: 'today', label: 'tab.today' },
@@ -193,6 +198,11 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
     scrolls.current = [];
     setStack([{ name: 'progress', section: 'week' }]);
   };
+  const applyArticle = (target: ApplyTarget) => {
+    if (target.to === 'settings') push({ name: 'settings', section: target.section });
+    else if (target.to === 'library') push({ name: 'list' });
+    else toRoot('programs');
+  };
   const openExercise = (id: number) => push({ name: 'card', id });
   const openWorkout = (id: number) => push({ name: 'workout', id });
   const openHistory = (id: number) => push({ name: 'exerciseHistory', id });
@@ -280,6 +290,8 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             version={version}
             onOpen={(id) => push(id === null ? { name: 'program', id } : { name: 'view', id })}
             onLibrary={() => push({ name: 'list' })}
+            onOpenArticle={(id) => push({ name: 'article', id })}
+            onSources={() => push({ name: 'sources' })}
             onOpenExercise={(id) => push({ name: 'card', id, preview: true })}
             onTaken={(program) => {
               refresh();
@@ -287,6 +299,19 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             }}
           />
         );
+      case 'article':
+        return (
+          <ArticleScreen
+            key={route.id}
+            id={route.id}
+            onOpen={(id) =>
+              setStack((current) => [...current.slice(0, -1), { name: 'article', id }])
+            }
+            onApply={applyArticle}
+          />
+        );
+      case 'sources':
+        return <SourcesScreen />;
       case 'view':
         return (
           <ProgramView
