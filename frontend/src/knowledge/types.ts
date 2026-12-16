@@ -39,7 +39,7 @@ export interface ArticleText {
   lead: string;
   body: Block[];
   expert?: Block[];
-  /** One line about where other reviews disagree. */
+  /** One line about where other reviews disagree (shown in the sources fold). */
   disagree?: string;
   applyLabel?: string;
 }
