@@ -200,6 +200,22 @@ def test_a7_the_bottom_of_the_range_to_failure_on_the_last_set_is_good() -> None
     assert short is not None and short.code == Code.TOO_HEAVY
 
 
+@pytest.mark.parametrize(
+    "last",
+    [
+        (work("90", 11, 1), work("90", 10, 0), hard("90", 8)),
+        (work("90", 9), work("90", 8), hard("90", 8)),
+        (hard("90", 8), hard("90", 8), hard("90", 8)),
+    ],
+)
+def test_a7_the_bottom_of_the_range_to_failure_keeps_the_weight_for_next_time(
+    last: tuple[SetFact, ...],
+) -> None:
+    suggestion = run(weekly(last))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(90), Code.ADD_REPS)
+
+
 # A8, A9, A10, A11
 
 
