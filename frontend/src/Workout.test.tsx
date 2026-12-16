@@ -332,6 +332,26 @@ test('offers the weight a limit held back and a longer rest after a sharp drop',
   expect(screen.queryByRole('button', { name: '+60 с' })).toBeNull();
 });
 
+test('a few repetitions after a drop offer lighter weights and never change the weight', async () => {
+  workout.exercises[0].adjustment = {
+    rule: 'adjust',
+    code: 'rest_more',
+    weight: 40,
+    params: { first: '8', reps: '3', extra: '60', lighter: '37.5', lighter2: '35' },
+  };
+  await renderScreen();
+
+  expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('40');
+  expect(screen.getByRole('button', { name: 'Оставить 40 кг' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Взять 37,5 кг' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Взять 35 кг' }));
+  expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('35');
+  fireEvent.click(screen.getByRole('button', { name: '+60 с' }));
+  expect(screen.queryByRole('button', { name: '+60 с' })).toBeNull();
+  expect(screen.getByText('Добавлено: +60 с к отдыху')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Оставить 40 кг' })).toBeTruthy();
+});
+
 test('a deleted set leaves the screen at once and gives its number back', async () => {
   await renderScreen();
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {

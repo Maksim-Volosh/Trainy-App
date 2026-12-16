@@ -728,6 +728,7 @@ export const ru = {
   'workout.feelingKept': 'пока только запомним',
   'workout.addSet': 'Подход',
   'workout.restMore': '+{extra} с',
+  'workout.restAdded': 'Добавлено: +{extra} с к отдыху',
   'workout.removeExercise': 'Убрать упражнение',
   'workout.skipExercise': 'Пропустить упражнение',
   'hardship.title': 'Что случилось?',

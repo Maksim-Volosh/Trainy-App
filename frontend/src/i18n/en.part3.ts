@@ -207,6 +207,7 @@ export const enPart3: Partial<Record<TranslationKey, string>> = {
   'workout.feelingKept': 'for now we only remember it',
   'workout.addSet': 'Set',
   'workout.restMore': '+{extra} s',
+  'workout.restAdded': 'Added: +{extra} s of rest',
   'workout.removeExercise': 'Remove exercise',
   'workout.skipExercise': 'Skip exercise',
   'hardship.title': 'What happened?',

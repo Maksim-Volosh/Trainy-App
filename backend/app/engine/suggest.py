@@ -405,12 +405,12 @@ def _sharp_drop(done: SetFact, first: SetFact, rested: int, config: EngineConfig
     return Reason(Rule.ADJUST, code, done.weight, params)
 
 
-def _lighter(weight: Decimal, step: Decimal, weight_type: WeightType) -> Decimal | None:
-    """One step off, never below the floor of the exercise; None where there is nothing to take."""
+def _lighter(weight: Decimal, step: Decimal, steps: int, weight_type: WeightType) -> Decimal | None:
+    """Some steps off, never below the floor; None where there is nothing to take."""
     if weight_type == WeightType.ASSISTED:
         return None
     floor = Decimal(0) if weight_type == WeightType.ADDED else step
-    lighter = max(weight - step, floor)
+    lighter = max(weight - step * steps, floor)
     return lighter if lighter < weight else None
 
 
@@ -435,11 +435,17 @@ def adjust_during_workout(
     if first is not None and rested is not None:
         dropped = _sharp_drop(done, first, rested, config)
         if dropped is not None:
-            # A few repetitions are more than tiredness: a lighter weight is offered with the rest.
-            if done.reps < min(config.very_low_reps, target.reps_low):
-                lighter = _lighter(done.weight, step, weight_type)
-                if lighter is not None:
-                    return replace(dropped, params={**dropped.params, "lighter": str(lighter)})
+            # A few repetitions are more than tiredness: lighter weights are offered with the
+            # rest, never set on their own.
+            if done.reps <= config.lighter_offer_reps and done.reps < target.reps_low:
+                params = dict(dropped.params)
+                one = _lighter(done.weight, step, 1, weight_type)
+                two = _lighter(done.weight, step, 2, weight_type)
+                if one is not None:
+                    params["lighter"] = str(one)
+                if two is not None and two != one and done.reps < config.very_low_reps:
+                    params["lighter2"] = str(two)
+                return replace(dropped, params=params)
             return dropped
     reserve = reserve_of(done)
     missed = done.reps < target.reps_low

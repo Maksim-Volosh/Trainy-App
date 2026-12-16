@@ -216,18 +216,25 @@ def test_a7_the_bottom_of_the_range_to_failure_keeps_the_weight_for_next_time(
     assert (suggestion.weight, suggestion.main) == (Decimal(90), Code.ADD_REPS)
 
 
-def test_a7_a_few_repetitions_offer_a_lighter_weight_with_the_rest() -> None:
+def test_a7_a_few_repetitions_offer_lighter_weights_with_the_rest() -> None:
     first = work("25", 8, 1)
-    # Three repetitions after eight a minute ago: the rest stays advised, a lighter weight is added.
+    # Three repetitions after eight a minute ago: the rest stays advised, one and two steps
+    # lighter are offered, the weight itself is not touched.
     advice = adjust_during_workout(hard("25", 3), STRAIGHT, STEP, CONFIG, first=first, rested=60)
     assert advice is not None
     assert (advice.code, advice.weight) == (Code.REST_MORE, Decimal("25"))
-    assert advice.params["lighter"] == "22.5"
-    # Five repetitions after twelve is a drop that rest alone can help.
-    tired = adjust_during_workout(
-        hard("25", 5), STRAIGHT, STEP, CONFIG, first=work("25", 12), rested=60
+    assert (advice.params["lighter"], advice.params["lighter2"]) == ("22.5", "20.0")
+    # Five repetitions: only one step lighter.
+    five = adjust_during_workout(
+        hard("25", 5), STRAIGHT, STEP, CONFIG, first=work("25", 9), rested=60
     )
-    assert tired is not None and tired.code == Code.REST_MORE and "lighter" not in tired.params
+    assert five is not None and five.code == Code.REST_MORE
+    assert five.params["lighter"] == "22.5" and "lighter2" not in five.params
+    # Seven repetitions after twelve are still under the range, but not that few: rest alone.
+    seven = adjust_during_workout(
+        hard("25", 7), STRAIGHT, STEP, CONFIG, first=work("25", 12), rested=60
+    )
+    assert seven is not None and seven.code == Code.REST_MORE and "lighter" not in seven.params
     # Without a first set to compare with, three repetitions simply mean too heavy.
     alone = adjust_during_workout(hard("25", 3), STRAIGHT, STEP, CONFIG)
     assert alone is not None and (alone.code, alone.weight) == (Code.TOO_HEAVY, Decimal("22.5"))

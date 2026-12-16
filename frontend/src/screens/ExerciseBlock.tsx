@@ -444,6 +444,33 @@ function offersFor(item: WorkoutExercise): Offer[] {
       },
     ];
   }
+  const lighter = adjustment?.params.lighter;
+  if (
+    (adjustment?.code === 'rest_more' || adjustment?.code === 'enough_for_today') &&
+    adjustment.weight !== null &&
+    lighter !== undefined
+  ) {
+    // Lighter weights are only offered; the weight stays until one is taken.
+    const lighter2 = adjustment.params.lighter2;
+    return [
+      {
+        label: t('workout.take', { weight: formatWeight(Number(lighter)) }),
+        weight: Number(lighter),
+      },
+      ...(lighter2 === undefined
+        ? []
+        : [
+            {
+              label: t('workout.take', { weight: formatWeight(Number(lighter2)) }),
+              weight: Number(lighter2),
+            },
+          ]),
+      {
+        label: t('workout.keep', { weight: formatWeight(adjustment.weight) }),
+        weight: adjustment.weight,
+      },
+    ];
+  }
   if (adjustment?.code === 'offer_more' && adjustment.weight !== null) {
     const offers = [
       {
@@ -866,27 +893,21 @@ export function ExerciseBlock(props: Props) {
         </p>
       )}
       {active && item.adjustment?.code === 'rest_more' && rested !== item.sets.length && (
-        <div className="offers">
-          <button
-            type="button"
-            className="secondary"
-            onClick={() => {
-              setRested(item.sets.length);
-              actions.restMore();
-            }}
-          >
-            {t('workout.restMore', { extra: item.adjustment.params.extra })}
-          </button>
-          {item.adjustment.params.lighter !== undefined && (
-            <button
-              type="button"
-              className="secondary"
-              onClick={() => take(Number(item.adjustment?.params.lighter))}
-            >
-              {t('workout.take', { weight: formatWeight(Number(item.adjustment.params.lighter)) })}
-            </button>
-          )}
-        </div>
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => {
+            setRested(item.sets.length);
+            actions.restMore();
+          }}
+        >
+          {t('workout.restMore', { extra: item.adjustment.params.extra })}
+        </button>
+      )}
+      {active && item.adjustment?.code === 'rest_more' && rested === item.sets.length && (
+        <p className="hint" role="status">
+          {t('workout.restAdded', { extra: item.adjustment.params.extra })}
+        </p>
       )}
 
       {active && partner && next && (

@@ -173,7 +173,9 @@ class EngineConfig:
     drop_share: Decimal = Decimal("0.7")
     severe_drop_share: Decimal = Decimal("0.6")
     drop_rest_seconds: int = 150
-    # Under this many repetitions, and under the range, a lighter weight is offered with the rest.
+    # After a sharp drop, up to this many repetitions (and under the range) a lighter weight is
+    # offered next to the rest; under very_low_reps a two-step lighter one is offered as well.
+    lighter_offer_reps: int = 6
     very_low_reps: int = 4
     rest_more_seconds: int = 60
     # The time of a set itself, taken off the time between two records to get the rest;
