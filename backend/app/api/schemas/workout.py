@@ -164,6 +164,7 @@ class WorkoutExerciseData(BaseModel):
     how_to: list[str]
     how_to_open: bool
     superset: SupersetData | None
+    offer_last_set_rest: bool
 
 
 def _removed_reason(view: WorkoutView, exercise_id: int) -> Hardship | None:
@@ -284,6 +285,7 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         probing=view.probing,
         how_to=list(view.how_to),
         how_to_open=view.how_to_open,
+        offer_last_set_rest=view.offer_last_set_rest,
         superset=None
         if view.superset is None
         else SupersetData(

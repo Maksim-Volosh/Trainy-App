@@ -549,3 +549,33 @@ async def test_a_workout_is_cut_to_the_time_and_gives_back_what_was_left_out(
     assert [e["exercise_id"] for e in restored["exercises"]] == ids
     assert restored["exercises"][2]["plan"]["sets"] == 3
     assert restored["removed"] == [] and restored["shortened"]
+
+
+async def test_more_rest_before_the_last_set_when_the_user_turns_it_on(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    coach = (await client.get("/api/coach-settings", headers=auth)).json()
+    await client.put(
+        "/api/coach-settings",
+        json={**coach, "last_set_rest": True, "last_set_rest_seconds": 75},
+        headers=auth,
+    )
+    workout, sets_url = await start_with_exercise(client, auth)
+    rests = []
+    for reps in (10, 10, 9):
+        body = (await client.post(sets_url, json=new_set(40, reps), headers=auth)).json()
+        rests.append(body["rest"]["seconds"])
+    # The rest after the second of three sets is longer; the others are the usual one.
+    assert rests == [150, 150 + 75, 150]
+
+    # The exercise's own choice wins over the profile.
+    exercise_id = workout["exercises"][0]["exercise_id"]
+    own = (await client.get(f"/api/exercises/{exercise_id}", headers=auth)).json()["settings"]
+    await client.put(
+        f"/api/exercises/{exercise_id}/settings", json={**own, "last_set_rest": False}, headers=auth
+    )
+    current = (await client.get("/api/workouts/current", headers=auth)).json()
+    second_url = f"/api/workouts/{current['id']}/exercises/{current['exercises'][0]['id']}/sets"
+    again = (await client.post(second_url, json=new_set(40, 8), headers=auth)).json()
+    assert again["rest"]["seconds"] == 150

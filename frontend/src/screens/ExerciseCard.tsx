@@ -56,6 +56,9 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
     settings.weight_type ?? defaults.weight_type,
   );
   const [note, setNote] = useState(settings.note ?? '');
+  const [lastSetRest, setLastSetRest] = useState(
+    settings.last_set_rest == null ? 'default' : settings.last_set_rest ? 'on' : 'off',
+  );
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
   // Without weight there is no step and no kind of weight to choose.
   const weighted = exercise.record_type === 'weighted';
@@ -68,6 +71,7 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
       rest_seconds: toNumber(rest),
       weight_type: weightType === defaults.weight_type ? null : weightType,
       note: note.trim() || null,
+      last_set_rest: lastSetRest === 'default' ? null : lastSetRest === 'on',
     }).then(
       () => {
         setStatus('saved');
@@ -129,6 +133,16 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
                 {t(`weightType.${value}`)}
               </option>
             ))}
+          </select>
+        </label>
+      )}
+      {weighted && (
+        <label>
+          {t('card.lastSetRest')}
+          <select value={lastSetRest} onChange={(event) => setLastSetRest(event.target.value)}>
+            <option value="default">{t('card.lastSetRest.default')}</option>
+            <option value="on">{t('card.lastSetRest.on')}</option>
+            <option value="off">{t('card.lastSetRest.off')}</option>
           </select>
         </label>
       )}

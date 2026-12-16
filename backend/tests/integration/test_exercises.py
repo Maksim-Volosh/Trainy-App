@@ -137,9 +137,9 @@ async def test_settings_are_personal(
         assert response.status_code == 204
 
     mine = (await client.get(url, headers=me)).json()["settings"]
-    assert mine == settings | {"note": "сиденье на 4"}
+    assert mine == settings | {"note": "сиденье на 4", "last_set_rest": None}
     theirs = (await client.get(url, headers=other)).json()["settings"]
-    assert theirs == dict.fromkeys(settings)
+    assert theirs == dict.fromkeys([*settings, "last_set_rest"])
 
 
 @pytest.mark.parametrize(

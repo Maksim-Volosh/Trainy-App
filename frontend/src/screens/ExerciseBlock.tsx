@@ -507,6 +507,18 @@ export function ExerciseBlock(props: Props) {
     'more' | 'replace' | 'dumbbells' | 'step' | 'pain' | 'drop' | null
   >(props.startReplacing ? 'replace' : null);
   const [why, setWhy] = useState<ReplaceReason | null>(null);
+  // The suggestion of more rest before the last set was answered here.
+  const [offerHandled, setOfferHandled] = useState(false);
+  const answerOffer = (turnOn: boolean) => {
+    setOfferHandled(true);
+    void getCoachSettings()
+      .then((coach) =>
+        saveCoachSettings(
+          turnOn ? { ...coach, last_set_rest: true } : { ...coach, last_set_rest_declined: true },
+        ),
+      )
+      .catch(() => setOfferHandled(false));
+  };
   // The most to lift after "make it easier".
   const [eased, setEased] = useState<number | null>(null);
   const sets = useSetQueue(workoutId, item.id, item.exercise_id);
@@ -963,6 +975,19 @@ export function ExerciseBlock(props: Props) {
       {active && !current && (
         <>
           <p className="hint">{t('workout.allDone')}</p>
+          {item.offer_last_set_rest && !offerHandled && (
+            <section className="card" aria-label={t('workout.lastSetRest.title')}>
+              <p>{t('workout.lastSetRest.ask')}</p>
+              <div className="row">
+                <button type="button" onClick={() => answerOffer(true)}>
+                  {t('workout.lastSetRest.on')}
+                </button>
+                <button type="button" className="secondary" onClick={() => answerOffer(false)}>
+                  {t('workout.lastSetRest.no')}
+                </button>
+              </div>
+            </section>
+          )}
           {props.onNext && (
             <button type="button" className="log" onClick={props.onNext}>
               {t('workout.next')}

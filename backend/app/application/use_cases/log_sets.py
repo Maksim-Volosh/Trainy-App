@@ -20,6 +20,7 @@ from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
 from app.domain.services.first_weight import helps_with_first_weight
 from app.domain.services.journal import map_set_to_fact, performances
+from app.domain.services.last_set_rest import extra_seconds
 from app.domain.services.supersets import partner_of
 from app.engine.config import EngineConfig
 from app.engine.probe import probe
@@ -141,9 +142,18 @@ class LogSets:
                     chosen = item.plan.rest_seconds if item.plan else None
                     usual = self._rest_rules.working(chosen, exercise.is_compound, settings)
                     # Read again: the set just recorded counts.
-                    seconds = await self._pair_rest(
-                        user_id, await self._workout(user_id, workout_id), item.id, usual
-                    )
+                    fresh = await self._workout(user_id, workout_id)
+                    seconds = await self._pair_rest(user_id, fresh, item.id, usual)
+                    if seconds > 0:
+                        done = counted(
+                            tuple(map_set_to_fact(s) for s in find_item(fresh, item.id).sets)
+                        )
+                        seconds += extra_seconds(
+                            await self._preferences.get_coach(user_id),
+                            await self._exercise_settings.get(user_id, exercise.id),
+                            len(done),
+                            item.plan.sets if item.plan else None,
+                        )
                 if seconds > 0:
                     rest = RestEntity(now + timedelta(seconds=seconds), seconds, item.id)
                     if settings.bot_messages:

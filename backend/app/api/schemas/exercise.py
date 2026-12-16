@@ -49,6 +49,7 @@ class ExerciseSettingsData(BaseModel):
     rest_seconds: Annotated[int, Field(ge=0, le=900)] | None
     weight_type: WeightType | None
     note: Note | None
+    last_set_rest: bool | None = None  # null follows the profile
 
 
 class ExerciseDefaultsData(BaseModel):
@@ -205,7 +206,7 @@ def map_card_to_response(
     card: ExerciseCard, defaults: ExerciseDefaults, image_base_url: str
 ) -> ExerciseResponse:
     exercise, settings, history = card.exercise, card.settings, card.history
-    overrides = settings or ExerciseSettingsEntity(None, None, None, None)
+    overrides = settings or ExerciseSettingsEntity(None, None, None, None, None)
     return ExerciseResponse(
         id=exercise.id,
         name=exercise.name,
@@ -233,6 +234,7 @@ def map_card_to_response(
             rest_seconds=overrides.rest_seconds,
             weight_type=overrides.weight_type,
             note=overrides.note,
+            last_set_rest=overrides.last_set_rest,
         ),
         history=[
             _with_records(map_history_to_data(entry), marks)
@@ -340,6 +342,7 @@ def map_data_to_settings(data: ExerciseSettingsData) -> ExerciseSettingsEntity:
         rest_seconds=data.rest_seconds,
         weight_type=data.weight_type,
         note=data.note or None,
+        last_set_rest=data.last_set_rest,
     )
 
 

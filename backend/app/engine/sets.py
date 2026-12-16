@@ -121,3 +121,19 @@ def detect_scheme(session: Session) -> Scheme:
     ramp = weights[: first_top + 1]
     is_pyramid = weights.count(top) <= 2 and len(set(ramp)) >= 3 and ramp == sorted(ramp)
     return Scheme.PYRAMID if is_pyramid else Scheme.STRAIGHT
+
+
+DROP_REPS = 2
+_COMPARED_SETS = 2
+
+
+def dropped_on_last_set(
+    session: Session, scheme: Scheme, reps_low: int, reps_high: int | None = None
+) -> bool:
+    """The last set at the working weight has at least two repetitions fewer than each of the
+    two before it: tiredness, not weight, is what stops it."""
+    sets = judged_sets(session, scheme, reps_low, reps_high)
+    if len(sets) < _COMPARED_SETS + 1:
+        return False
+    before = [s.reps for s in sets[-_COMPARED_SETS - 1 : -1]]
+    return sets[-1].reps <= min(before) - DROP_REPS

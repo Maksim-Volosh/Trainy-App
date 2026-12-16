@@ -242,6 +242,13 @@ function Workout(props: {
         onChange={(secondary_muscles) => change({ secondary_muscles })}
       />
       <Check
+        label="profile.lastSetRest"
+        hint="profile.lastSetRestHint"
+        checked={coach.last_set_rest}
+        onChange={(last_set_rest) => change({ last_set_rest })}
+      />
+      {coach.last_set_rest && <LastSetRestSeconds coach={coach} change={change} />}
+      <Check
         label="profile.weighReminder"
         hint="profile.weighReminderHint"
         checked={coach.weigh_reminder}
@@ -343,6 +350,28 @@ function Rest({ settings, change }: { settings: Settings; change: SaveSettings }
       ))}
       <p className="hint">{t('profile.restHint')}</p>
     </>
+  );
+}
+
+/** How much longer to rest before the last set: a number of seconds, saved when the field is left. */
+function LastSetRestSeconds({ coach, change }: { coach: CoachSettings; change: SaveCoach }) {
+  const [seconds, setSeconds] = useState(`${coach.last_set_rest_seconds}`);
+  const save = () => {
+    const typed = Math.round(Number(seconds.replace(',', '.')));
+    const value = Number.isFinite(typed) && typed > 0 ? Math.min(600, Math.max(15, typed)) : 60;
+    setSeconds(`${value}`);
+    if (value !== coach.last_set_rest_seconds) change({ last_set_rest_seconds: value });
+  };
+  return (
+    <label>
+      {t('profile.lastSetRestSeconds')}
+      <input
+        inputMode="numeric"
+        value={seconds}
+        onChange={(event) => setSeconds(event.target.value)}
+        onBlur={save}
+      />
+    </label>
   );
 }
 

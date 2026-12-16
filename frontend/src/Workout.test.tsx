@@ -796,3 +796,65 @@ test('a heavy empty bar offers only dumbbell lifts, and replaces the exercise wi
     }),
   );
 });
+
+test('offers more rest before the last set when all sets are done, and remembers the answer', async () => {
+  workout.exercises[0].planned = [];
+  workout.exercises[0].sets = [
+    {
+      id: 30,
+      client_key: null,
+      type: 'work',
+      weight: 40,
+      reps: 9,
+      reps_in_reserve: null,
+      note: null,
+      distance_km: null,
+      timed: false,
+      record: null,
+    },
+  ];
+  workout.exercises[0].offer_last_set_rest = true;
+  await renderScreen();
+
+  fireEvent.click(await screen.findByText('Добавить'));
+
+  await waitFor(() =>
+    expect(
+      requests.find((r) => r.method === 'PUT' && r.url === '/api/coach-settings')?.body,
+    ).toMatchObject({
+      last_set_rest: true,
+    }),
+  );
+  expect(screen.queryByText('Добавить')).toBeNull();
+});
+
+test('says no to the offer of more rest and is not asked again', async () => {
+  workout.exercises[0].planned = [];
+  workout.exercises[0].sets = [
+    {
+      id: 30,
+      client_key: null,
+      type: 'work',
+      weight: 40,
+      reps: 9,
+      reps_in_reserve: null,
+      note: null,
+      distance_km: null,
+      timed: false,
+      record: null,
+    },
+  ];
+  workout.exercises[0].offer_last_set_rest = true;
+  await renderScreen();
+
+  fireEvent.click(await screen.findByText('Не надо'));
+
+  await waitFor(() =>
+    expect(
+      requests.find((r) => r.method === 'PUT' && r.url === '/api/coach-settings')?.body,
+    ).toMatchObject({
+      last_set_rest: false,
+      last_set_rest_declined: true,
+    }),
+  );
+});

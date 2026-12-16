@@ -79,6 +79,9 @@ class CoachSettingsEntity:
     summary_day: int = 7  # ISO weekday, 7 is Sunday; read in the user's time zone
     summary_hour: int = 19
     weigh_reminder: bool = True  # the home screen suggests a weighing once a week
+    last_set_rest: bool = False  # more rest before the last set of an exercise
+    last_set_rest_seconds: int = 60  # how much more
+    last_set_rest_declined: bool = False  # the user said no to the suggestion to turn it on
     terms_accepted_at: str | None = None  # when the user accepted the terms (ISO time)
 
 

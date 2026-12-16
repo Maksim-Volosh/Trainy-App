@@ -40,6 +40,7 @@ from app.domain.services.journal import (
     records_by_set,
     unwell_days,
 )
+from app.domain.services.last_set_rest import worth_suggesting
 from app.domain.services.supersets import partner_of
 from app.engine.config import EngineConfig
 from app.engine.plan import PlannedSet, lighter_weight, remaining_sets, warmup_sets
@@ -55,6 +56,7 @@ from app.engine.types import (
     Reason,
     Rule,
     Scheme,
+    Session,
     SetFact,
     Target,
 )
@@ -90,6 +92,7 @@ class ExerciseView:
     how_to: tuple[str, ...]  # technique, shown to a beginner
     how_to_open: bool
     superset: SupersetView | None = None
+    offer_last_set_rest: bool = False  # suggest more rest before the last set
 
 
 @dataclass(frozen=True)
@@ -273,6 +276,7 @@ class WorkoutViewBuilder:
         suggestion, adjustment = None, None
         planned: tuple[PlannedSet, ...] = ()
         probing = False
+        offered = False
         if item.plan is not None and weighted:
             plan = item.plan
             target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
@@ -300,6 +304,17 @@ class WorkoutViewBuilder:
             decision = with_taken_weight(suggestion.decision, done)
             suggestion = replace(suggestion, decision=decision)
             done_counted = counted(done)
+            offered = worth_suggesting(
+                coach,
+                own,
+                plan.sets,
+                len(done_counted),
+                Session(workout.performed_on, done),
+                tuple(map_performance_to_session(p) for p in done_before),
+                plan.scheme,
+                plan.reps_low,
+                plan.reps_high,
+            )
             # Nothing about pain may push towards more, or towards going on.
             if settings.adjust and done_counted and pain is None:
                 last = done_counted[-1]
@@ -392,4 +407,5 @@ class WorkoutViewBuilder:
             how_to=exercise.technique if experience == Experience.BEGINNER else (),
             # Open for the first two workouts with the exercise.
             how_to_open=len(done_before) < 2,
+            offer_last_set_rest=offered,
         )

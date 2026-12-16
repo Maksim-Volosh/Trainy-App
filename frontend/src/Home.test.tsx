@@ -164,7 +164,7 @@ test('opens a card and saves personal settings', async () => {
   expect(requests.find((r) => r.method === 'PUT')).toEqual({
     method: 'PUT',
     url: '/api/exercises/7/settings',
-    body: { step: 1.25, rest_seconds: null, weight_type: null, note: null },
+    body: { step: 1.25, rest_seconds: null, weight_type: null, note: null, last_set_rest: null },
   });
 });
 

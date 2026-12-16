@@ -63,6 +63,9 @@ class CoachSettingsData(BaseModel):
     summary_day: Annotated[int, Field(ge=1, le=7)] = 7
     summary_hour: Annotated[int, Field(ge=0, le=23)] = 19
     weigh_reminder: bool = True
+    last_set_rest: bool = False
+    last_set_rest_seconds: Annotated[int, Field(ge=15, le=600)] = 60
+    last_set_rest_declined: bool = False
     terms_accepted_at: Annotated[str, StringConstraints(max_length=40)] | None = None
 
     @field_validator("timezone")
@@ -164,6 +167,9 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         summary_day=coach.summary_day,
         summary_hour=coach.summary_hour,
         weigh_reminder=coach.weigh_reminder,
+        last_set_rest=coach.last_set_rest,
+        last_set_rest_seconds=coach.last_set_rest_seconds,
+        last_set_rest_declined=coach.last_set_rest_declined,
         terms_accepted_at=coach.terms_accepted_at,
     )
 

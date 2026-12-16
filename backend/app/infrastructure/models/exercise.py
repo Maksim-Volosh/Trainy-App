@@ -53,3 +53,4 @@ class ExerciseSettingsModel(Base):
     rest_seconds: Mapped[int | None]
     weight_type: Mapped[str | None] = mapped_column(String(16))
     note: Mapped[str | None] = mapped_column(Text)
+    last_set_rest: Mapped[bool | None]

@@ -83,6 +83,13 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
         summary_day=min(7, max(1, int(data.get("summary_day", default.summary_day)))),
         summary_hour=min(23, max(0, int(data.get("summary_hour", default.summary_hour)))),
         weigh_reminder=bool(data.get("weigh_reminder", default.weigh_reminder)),
+        last_set_rest=bool(data.get("last_set_rest", default.last_set_rest)),
+        last_set_rest_seconds=min(
+            600, max(15, int(data.get("last_set_rest_seconds", default.last_set_rest_seconds)))
+        ),
+        last_set_rest_declined=bool(
+            data.get("last_set_rest_declined", default.last_set_rest_declined)
+        ),
         terms_accepted_at=data.get("terms_accepted_at"),
     )
 

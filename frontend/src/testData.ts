@@ -36,6 +36,9 @@ export const SETTINGS = {
 };
 
 export const COACH = {
+  last_set_rest: false,
+  last_set_rest_seconds: 60,
+  last_set_rest_declined: false,
   cautions: [],
   excluded: [],
   reserve_mode: 'auto',
@@ -103,6 +106,7 @@ export const WORKOUT: Workout = {
       how_to: [],
       how_to_open: false,
       superset: null,
+      offer_last_set_rest: false,
     },
   ],
 };

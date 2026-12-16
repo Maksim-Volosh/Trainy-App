@@ -127,6 +127,7 @@ class ExerciseSettingsEntity:
     rest_seconds: int | None
     weight_type: WeightType | None
     note: str | None
+    last_set_rest: bool | None  # more rest before the last set: None follows the profile
 
 
 _WITHOUT_WEIGHT = {RecordType.REPS, RecordType.FLEX, RecordType.TIME}

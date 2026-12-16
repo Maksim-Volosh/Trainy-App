@@ -15,6 +15,7 @@ def map_model_to_entity(model: ExerciseSettingsModel) -> ExerciseSettingsEntity:
         rest_seconds=model.rest_seconds,
         weight_type=None if model.weight_type is None else WeightType(model.weight_type),
         note=model.note,
+        last_set_rest=model.last_set_rest,
     )
 
 

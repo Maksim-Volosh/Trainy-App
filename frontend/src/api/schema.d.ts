@@ -22,6 +22,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/me/consent': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Accept Consent */
+    post: operations['accept_consent_api_me_consent_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/me/feedback': {
     parameters: {
       query?: never;
@@ -174,6 +191,27 @@ export interface paths {
     put: operations['save_exercise_settings_api_exercises__exercise_id__settings_put'];
     post?: never;
     delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/exercises/{exercise_id}/image': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Set Exercise Image
+     * @description The body is the JPEG itself, already made small by the app.
+     */
+    put: operations['set_exercise_image_api_exercises__exercise_id__image_put'];
+    post?: never;
+    /** Remove Exercise Image */
+    delete: operations['remove_exercise_image_api_exercises__exercise_id__image_delete'];
     options?: never;
     head?: never;
     patch?: never;
@@ -1255,6 +1293,21 @@ export interface components {
        * @default true
        */
       weigh_reminder: boolean;
+      /**
+       * Last Set Rest
+       * @default false
+       */
+      last_set_rest: boolean;
+      /**
+       * Last Set Rest Seconds
+       * @default 60
+       */
+      last_set_rest_seconds: number;
+      /**
+       * Last Set Rest Declined
+       * @default false
+       */
+      last_set_rest_declined: boolean;
       /** Terms Accepted At */
       terms_accepted_at?: string | null;
     };
@@ -1302,6 +1355,19 @@ export interface components {
       | 'no_help'
       | 'rest_more'
       | 'enough_for_today';
+    /** ConsentData */
+    ConsentData: {
+      /** Version */
+      version: string;
+      /** Terms */
+      terms: boolean;
+      /** Privacy */
+      privacy: boolean;
+      /** Health */
+      health: boolean;
+      /** Age */
+      age: boolean;
+    };
     /** CutChangeData */
     CutChangeData: {
       /**
@@ -1573,6 +1639,8 @@ export interface components {
       weight_type: components['schemas']['WeightType'] | null;
       /** Note */
       note: string | null;
+      /** Last Set Rest */
+      last_set_rest?: boolean | null;
     };
     /** ExerciseSummaryResponse */
     ExerciseSummaryResponse: {
@@ -2820,19 +2888,6 @@ export interface components {
       /** Consent Version */
       consent_version: string;
     };
-    /** ConsentData */
-    ConsentData: {
-      /** Version */
-      version: string;
-      /** Terms */
-      terms: boolean;
-      /** Privacy */
-      privacy: boolean;
-      /** Health */
-      health: boolean;
-      /** Age */
-      age: boolean;
-    };
     /** ValidationError */
     ValidationError: {
       /** Location */
@@ -2979,6 +3034,8 @@ export interface components {
       /** How To Open */
       how_to_open: boolean;
       superset: components['schemas']['SupersetData'] | null;
+      /** Offer Last Set Rest */
+      offer_last_set_rest: boolean;
     };
     /** WorkoutResponse */
     WorkoutResponse: {
@@ -3056,6 +3113,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3105,6 +3163,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3129,11 +3188,46 @@ export interface operations {
       };
     };
   };
+  accept_consent_api_me_consent_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ConsentData'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
   send_feedback_api_me_feedback_post: {
     parameters: {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3167,6 +3261,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3198,6 +3293,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3233,6 +3329,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         weighing_id: number;
@@ -3275,6 +3372,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3319,6 +3417,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3350,6 +3449,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3387,6 +3487,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         exercise_id: number;
@@ -3420,6 +3521,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         exercise_id: number;
@@ -3455,6 +3557,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         exercise_id: number;
@@ -3486,6 +3589,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         exercise_id: number;
@@ -3522,6 +3626,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         exercise_id: number;
@@ -3555,6 +3660,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         exercise_id: number;
@@ -3585,11 +3691,76 @@ export interface operations {
       };
     };
   };
+  set_exercise_image_api_exercises__exercise_id__image_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  remove_exercise_image_api_exercises__exercise_id__image_delete: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
   upload_import_api_imports_post: {
     parameters: {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3625,6 +3796,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3656,6 +3828,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         import_id: number;
@@ -3696,6 +3869,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3727,6 +3901,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3760,6 +3935,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3791,6 +3967,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3826,6 +4003,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3857,6 +4035,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         catalog_id: string;
@@ -3890,6 +4069,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -3921,6 +4101,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         program_id: number;
@@ -3954,6 +4135,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         program_id: number;
@@ -3987,6 +4169,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         program_id: number;
@@ -4024,6 +4207,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         program_id: number;
@@ -4061,6 +4245,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         program_id: number;
@@ -4094,6 +4279,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         program_id: number;
@@ -4131,6 +4317,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         program_id: number;
@@ -4162,6 +4349,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         program_id: number;
@@ -4193,6 +4381,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -4226,6 +4415,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -4257,6 +4447,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -4288,6 +4479,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -4323,6 +4515,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4356,6 +4549,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4393,6 +4587,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4424,6 +4619,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4457,6 +4653,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4494,6 +4691,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4533,6 +4731,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4567,6 +4766,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4605,6 +4805,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4643,6 +4844,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4683,6 +4885,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4717,6 +4920,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4755,6 +4959,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4793,6 +4998,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4831,6 +5037,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4869,6 +5076,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4903,6 +5111,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -4937,6 +5146,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -4970,6 +5180,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -4999,6 +5210,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5028,6 +5240,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -5065,6 +5278,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         workout_id: number;
@@ -5104,6 +5318,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5135,6 +5350,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5166,6 +5382,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5197,6 +5414,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5230,6 +5448,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5261,6 +5480,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5294,6 +5514,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5325,6 +5546,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5358,6 +5580,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5387,6 +5610,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5418,6 +5642,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5451,6 +5676,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path: {
         limit_id: number;
@@ -5489,6 +5715,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5522,6 +5749,7 @@ export interface operations {
       };
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5553,6 +5781,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
@@ -5584,6 +5813,7 @@ export interface operations {
       query?: never;
       header?: {
         'x-init-data'?: string;
+        'x-language'?: string;
       };
       path?: never;
       cookie?: never;
