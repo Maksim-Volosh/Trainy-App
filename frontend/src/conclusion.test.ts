@@ -14,7 +14,6 @@ const CODES: Record<Reason['code'], true> = {
   probe_up: true,
   probe_found: true,
   top_reached: true,
-  top_steady: true,
   add_reps: true,
   proven: true,
   secure_first: true,

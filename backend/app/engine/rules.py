@@ -72,23 +72,6 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
     )
     enough = facts.target.scheme == Scheme.PYRAMID or len(sets) >= facts.target.sets or light
     if enough and all(s.reps >= high for s in sets):
-        # Every set at the top and none weaker than the one before: room for two steps,
-        # unless that is more than a small share of the weight.
-        # A set with nothing left says the weight is not that easy.
-        steady = (
-            len(sets) > 1
-            and all(b.reps >= a.reps for a, b in pairwise(sets))
-            and all(reserve_of(s) != 0 for s in sets)
-        )
-        double = facts.step * 2
-        if steady and double <= abs(draft.weight) * config.steady_cap:
-            return draft.explain(
-                Rule.DOUBLE_PROGRESSION,
-                Code.TOP_STEADY,
-                draft.weight + double,
-                top=high,
-                step=double,
-            )
         return draft.explain(
             Rule.DOUBLE_PROGRESSION,
             Code.TOP_REACHED,

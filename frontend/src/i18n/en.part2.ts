@@ -9,8 +9,6 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'First time. Take a weight you can do {low}–{high} reps with and still have 2–3 left. After the first set I will say if it should be lighter or heavier.',
   'coach.top_reached':
     'Last time all sets reached {top}. Adding {step} {unit}: start with {low} reps and build up.',
-  'coach.top_steady':
-    'Last time all sets were {top} and none dropped. Adding {step} {unit} right away: start with {low} reps and build up.',
   'coach.ladder_add_reps':
     'Same weight. Get to {top} reps in the last, heavy set of the pyramid, then we add.',
   'coach.ladder_top':
@@ -95,7 +93,6 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'workout.howTo': 'How to do it',
   'reason.first_time': 'Take a weight you can do {low}–{high} reps with and still have 2–3 left.',
   'reason.top_reached': 'All working sets reached {top}, so +{step} {unit}.',
-  'reason.top_steady': 'All working sets were {top} with no drop, so +{step} {unit} right away.',
   'reason.add_reps': 'Same weight: get to {top} in all sets.',
   'reason.sets_short': 'Reps reached {top}, sets were {done} of {sets}.',
   'reason.proven':

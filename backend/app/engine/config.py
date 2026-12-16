@@ -95,9 +95,6 @@ class EngineConfig:
     # repetitions left, and never add more than this share at once.
     bold_reserve: int = 2
     bold_cap: Decimal = Decimal("0.10")
-    # Every set at the top of the range with no drop: two steps at once, if they add no
-    # more than this share of the weight.
-    steady_cap: Decimal = Decimal("0.10")
     # A step heavier than this share of the weight is a jump: repetitions grow first,
     # up to this many above the range.
     big_step: Decimal = Decimal("0.10")

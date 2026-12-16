@@ -38,7 +38,6 @@ const LADDER: Partial<Record<Reason['code'], TranslationKey>> = {
   add_reps: 'coach.ladder_add_reps',
   sets_short: 'coach.ladder_add_reps',
   top_reached: 'coach.ladder_top',
-  top_steady: 'coach.ladder_top',
 };
 
 /** A heavier weight than the suggested one may be offered unless something hurts. */

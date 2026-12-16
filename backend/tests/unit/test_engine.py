@@ -80,17 +80,11 @@ def test_top_reached_adds_a_step() -> None:
     assert codes(suggestion) == [Code.TOP_REACHED]
 
 
-def test_steady_sets_at_the_top_add_two_steps() -> None:
+def test_steady_sets_at_the_top_add_one_step() -> None:
+    # No drop between the sets still adds a single step, never two at once.
     suggestion = run(session(3, work("60", 12), work("60", 12), work("60", 12)))
 
-    assert suggestion.weight == Decimal("65")
-    assert codes(suggestion) == [Code.TOP_STEADY]
-
-
-def test_two_steps_never_add_more_than_a_tenth() -> None:
-    # 40 kg: two steps would be 12.5 %, one is taken.
-    suggestion = run(session(3, work("40", 12), work("40", 12), work("40", 12)))
-
+    assert suggestion.weight == Decimal("62.5")
     assert codes(suggestion) == [Code.TOP_REACHED]
 
 
@@ -688,7 +682,7 @@ def test_two_sets_at_the_top_out_of_three_ask_for_the_third() -> None:
 def test_two_sets_far_above_the_top_are_enough() -> None:
     suggestion = run(session(3, work("60", 14), work("60", 14)))
 
-    assert (suggestion.main, suggestion.weight) == (Code.TOP_STEADY, Decimal(65))
+    assert (suggestion.main, suggestion.weight) == (Code.TOP_REACHED, Decimal("62.5"))
 
 
 def on(day: date, *sets: SetFact) -> Session:

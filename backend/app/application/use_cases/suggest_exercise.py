@@ -35,7 +35,6 @@ _LEADS_ON = (
     Code.PROVEN,
     Code.SECURE_FIRST,
     Code.TOP_REACHED,
-    Code.TOP_STEADY,
     Code.OFF_RANGE,
 )
 

@@ -55,7 +55,6 @@ class Code(StrEnum):
     PROBE_UP = "probe_up"
     PROBE_FOUND = "probe_found"
     TOP_REACHED = "top_reached"
-    TOP_STEADY = "top_steady"
     ADD_REPS = "add_reps"
     PROVEN = "proven"  # a heavier weight of the latest workouts is taken up again
     SECURE_FIRST = "secure_first"  # there was a heavier one, but a pause lies after it

@@ -391,7 +391,7 @@ def test_a_suggestion_nothing_limits() -> None:
 def test_twenty_days_of_rest_change_nothing() -> None:
     suggestion = run(timeline((20, sets("60", 12, 12, 12))))
 
-    assert suggestion.main == Code.TOP_STEADY
+    assert suggestion.main == Code.TOP_REACHED
     assert Flag.AFTER_BREAK not in suggestion.flags
 
 
@@ -473,7 +473,7 @@ def test_the_one_heavy_set_of_a_pyramid_at_the_top_still_adds_weight() -> None:
 
 def test_only_all_planned_sets_at_the_top_add_weight() -> None:
     assert run(weekly(sets("60", 12, 12))).weight == Decimal(60)
-    assert run(weekly(sets("60", 12, 12, 12))).weight == Decimal(65)
+    assert run(weekly(sets("60", 12, 12, 12))).weight == Decimal("62.5")
 
 
 def test_a_session_without_working_sets_does_not_crash() -> None:
