@@ -117,6 +117,7 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'share.record': 'New record',
   'share.workout': 'Workout',
   'share.week': 'Week',
+  'share.muscles': 'Muscles',
   'share.month': 'Month',
   'share.workouts': 'Workouts',
   'share.records': 'Records',

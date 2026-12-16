@@ -214,6 +214,7 @@ export function MuscleWeek({
           card={{
             kind: 'period',
             label: t('share.week'),
+            heading: t('share.muscles'),
             title: `${rangeFormat.format(start)} – ${rangeFormat.format(plus(start, 6))}`,
             stats: [
               [formatNumber(round(total)), t('done.sets')],

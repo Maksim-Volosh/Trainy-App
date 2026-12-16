@@ -167,6 +167,7 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
           card={{
             kind: 'period',
             label: t('share.month'),
+            heading: '',
             title: monthFormat.format(first).replace(/\sг\.$/, ''),
             stats: [
               [`${inMonth.length}`, t('share.workouts')],

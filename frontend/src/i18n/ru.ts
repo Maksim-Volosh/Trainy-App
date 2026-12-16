@@ -114,6 +114,7 @@ export const ru = {
   'share.record': 'Новый рекорд',
   'share.workout': 'Тренировка',
   'share.week': 'Неделя',
+  'share.muscles': 'Мышцы',
   'share.month': 'Месяц',
   'share.workouts': 'Тренировок',
   'share.records': 'Рекордов',

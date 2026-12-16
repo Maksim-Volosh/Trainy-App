@@ -1,6 +1,7 @@
 /** A picture for a Telegram story, drawn on a canvas in the look of the app. */
 import { createShare, type Workout } from './api/client';
 import { formatDate, formatNumber, formatWeight, weightText } from './format';
+import logoUrl from './assets/logo.svg';
 import { toDisplay } from './units';
 import { t } from './i18n';
 
@@ -28,6 +29,8 @@ export type Card =
       kind: 'period';
       label: string;
       title: string;
+      /** The small title above the rows. */
+      heading: string;
       stats: [string, string][];
       rows: { name: string; result: string }[];
     };
@@ -103,7 +106,17 @@ export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
   c.font = `800 64px ${DISPLAY}`;
   c.letterSpacing = '14px';
   c.fillText('TRAINY', SIDE, SAFE_TOP);
+  // The mark of the app after the name; the glyph fills the middle of its 1024 square.
+  const mark = c.measureText('TRAINY').width;
   c.letterSpacing = '0px';
+  try {
+    const logo = new Image();
+    logo.src = logoUrl;
+    await logo.decode();
+    c.drawImage(logo, 190, 235, 640, 550, SIDE + mark + 24, SAFE_TOP - 64, 75, 64);
+  } catch {
+    // The card is fine without the mark.
+  }
 
   if (card.kind === 'record') {
     pill(c, t('share.record'), SIDE, SAFE_TOP + 90, accent, ink);
@@ -144,7 +157,7 @@ export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
     const col = (W - SIDE * 2) / 2;
     stats.forEach(([figure, label], i) => {
       const x = SIDE + (i % 2) * col;
-      const y = SAFE_TOP + 540 + Math.floor(i / 2) * 300;
+      const y = SAFE_TOP + 540 + Math.floor(i / 2) * 270;
       c.fillStyle = accent;
       let size = 190;
       c.font = `800 ${size}px ${DISPLAY}`;
@@ -160,14 +173,19 @@ export async function drawCard(card: Card): Promise<HTMLCanvasElement> {
     });
     c.strokeStyle = line;
     c.lineWidth = 2;
-    const top = SAFE_TOP + 540 + Math.ceil(stats.length / 2) * 300 - 60;
+    const top = SAFE_TOP + 540 + Math.ceil(stats.length / 2) * 270 - 60;
     if (rows.length > 0 && top + 130 < SAFE_BOTTOM) {
       c.beginPath();
       c.moveTo(SIDE, top);
       c.lineTo(W - SIDE, top);
       c.stroke();
+      c.fillStyle = hint;
+      c.font = `700 32px ${TEXT}`;
+      c.letterSpacing = '4px';
+      c.fillText((workout ? t('summary.records') : card.heading).toUpperCase(), SIDE, top + 62);
+      c.letterSpacing = '0px';
       rows.slice(0, workout ? 3 : 4).forEach((record, i) => {
-        const y = top + 100 + i * 92;
+        const y = top + 130 + i * 84;
         if (y > SAFE_BOTTOM - 40) return;
         c.fillStyle = text;
         c.font = `600 40px ${TEXT}`;
