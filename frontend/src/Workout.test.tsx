@@ -96,7 +96,7 @@ test('sends what the user changed, with the type and the reserve', async () => {
   fireEvent.click(screen.getByLabelText('Больше: Повторения'));
   fireEvent.click(inReserve('2'));
   fireEvent.click(screen.getByText('Обычный'));
-  fireEvent.click(screen.getByText('Максимум'));
+  fireEvent.click(screen.getByText('Отказ'));
   fireEvent.click(screen.getByLabelText('Записать подход 1'));
 
   await vi.waitFor(() => expect(posted()).toHaveLength(1));
@@ -115,7 +115,7 @@ test('keeps the reserve chosen before the set is recorded', async () => {
 test('nothing left makes the set a maximum one, and another answer takes it back', async () => {
   await renderScreen();
   fireEvent.click(inReserve('0'));
-  expect(screen.getByText('Максимум')).toBeTruthy();
+  expect(screen.getByText('Отказ')).toBeTruthy();
 
   fireEvent.click(inReserve('2'));
   expect(screen.getByText('Обычный')).toBeTruthy();

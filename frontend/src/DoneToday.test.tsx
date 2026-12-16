@@ -67,7 +67,7 @@ test('shows how the finished workout went', async () => {
   screen.getByText('Рекорды');
   // Every set is a row of its own: its number or letter, then what was done and what was left.
   const rows = [...document.querySelectorAll('.done-sets li')].map((row) => row.textContent);
-  expect(rows).toEqual(['140 кг × 10', '242,5 кг × 8', 'М40 кг × 6ещё мог 0']);
+  expect(rows).toEqual(['140 кг × 10', '242,5 кг × 8', 'О40 кг × 6ещё мог 0']);
 });
 
 test('names what was skipped and asks why', async () => {
