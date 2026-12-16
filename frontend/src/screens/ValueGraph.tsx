@@ -2,7 +2,8 @@
 import { useState } from 'react';
 
 import type { Exercise } from '../api/client';
-import { formatDate, formatDuration, formatNumber, formatPace } from '../format';
+import { formatDate, formatDuration, formatNumber, paceText } from '../format';
+import { distanceToDisplay } from '../units';
 import { t, type TranslationKey } from '../i18n';
 import { LineChart, type ChartPoint } from './LineChart';
 
@@ -20,12 +21,12 @@ function valueOf(entry: History, metric: Metric): number | null {
       return sets.length ? sum(sets.map((set) => set.reps)) / 60 : null;
     case 'km': {
       const km = sum(sets.map((set) => set.distance_km ?? 0));
-      return km > 0 ? km : null;
+      return km > 0 ? distanceToDisplay(km) : null;
     }
     case 'pace': {
       const km = sum(sets.filter((set) => set.distance_km).map((set) => set.distance_km ?? 0));
       const seconds = sum(sets.filter((set) => set.distance_km).map((set) => set.reps));
-      return km > 0 ? seconds / km / 60 : null; // minutes per kilometre
+      return km > 0 ? seconds / distanceToDisplay(km) / 60 : null; // minutes per shown unit
     }
     case 'seconds':
       return timed.length ? Math.max(...timed.map((set) => set.reps)) : null;
@@ -54,7 +55,7 @@ function format(metric: Metric, value: number): string {
     case 'km':
       return `${formatNumber(Math.round(value * 100) / 100)} ${t('unit.km')}`;
     case 'pace':
-      return formatPace(Math.round(value * 60), 1) ?? '';
+      return paceText(value * 60);
     case 'seconds':
       return formatDuration(Math.round(value));
     case 'reps':

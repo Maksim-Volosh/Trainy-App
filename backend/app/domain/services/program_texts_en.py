@@ -6,7 +6,7 @@ language is English. A name that is not here is shown as it is.
 
 from dataclasses import replace
 
-from app.domain.services.program_catalog import CatalogProgram
+from app.domain.services.program_catalog import CATALOG, CatalogProgram
 from app.domain.services.program_templates import Template
 
 # id -> (name, tagline, why)
@@ -123,3 +123,12 @@ def template(source: Template, language: str) -> Template:
         name=_TEMPLATES.get(source.name, source.name),
         days=tuple(replace(day, name=day_name(day.name, language)) for day in source.days),
     )
+
+
+def russian_name(name: str) -> str:
+    """A program or day name of either language as the Russian one (to compare them)."""
+    names = {english: russian for russian, english in {**_DAYS, **_TEMPLATES}.items()}
+    names.update(
+        {texts[0]: program.name for program in CATALOG for texts in [CATALOG_EN[program.id]]}
+    )
+    return names.get(name, name)

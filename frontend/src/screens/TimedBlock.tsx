@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { WorkoutExercise } from '../api/client';
 import { confirm, haptic } from '../telegram';
 import { formatDuration, formatNumber, formatTimedSet, parseNumber } from '../format';
+import { distanceFromDisplay, distanceToDisplay } from '../units';
 import { t } from '../i18n';
 import { Icon } from '../icons';
 import type { ExerciseActions } from './ExerciseBlock';
@@ -73,13 +74,16 @@ export function TimedBlock({ item, active, actions, onNext }: Props) {
       : item.plan?.reps_high || 10;
   const [amount, setAmount] = useState(cardio ? formatNumber(Math.round(start / 60)) : `${start}`);
   const [distance, setDistance] = useState(
-    cardio && item.has_distance && last?.distance_km ? formatNumber(last.distance_km) : '',
+    cardio && item.has_distance && last?.distance_km
+      ? formatNumber(distanceToDisplay(last.distance_km))
+      : '',
   );
   const [sending, setSending] = useState(false);
   const key = useRef(crypto.randomUUID());
 
   const amountValue = parseNumber(amount);
-  const km = !item.has_distance || distance.trim() === '' ? null : parseNumber(distance);
+  const typedDistance = !item.has_distance || distance.trim() === '' ? null : parseNumber(distance);
+  const km = typedDistance === null ? null : distanceFromDisplay(typedDistance);
   const seconds = amountValue === null ? null : Math.round(amountValue * (cardio ? 60 : 1));
   const timed = item.record_type === 'flex' && byTime;
   const valid = seconds !== null && seconds > 0 && (distance.trim() === '' || km !== null);

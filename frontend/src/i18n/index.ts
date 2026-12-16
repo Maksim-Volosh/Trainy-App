@@ -43,7 +43,19 @@ export function unitLabel(): string {
 
 export function t(key: TranslationKey, params: Record<string, string> = {}): string {
   const text = (language === 'en' ? en[key] : undefined) ?? ru[key];
-  const all: Record<string, string> = { unit: unitLabel(), ...params };
+  const miles = getUnit() === 'lb';
+  const all: Record<string, string> = {
+    unit: unitLabel(),
+    distance: miles ? (language === 'en' ? 'mi' : 'ми') : language === 'en' ? 'km' : 'км',
+    distances: miles
+      ? language === 'en'
+        ? 'Miles'
+        : 'Мили'
+      : language === 'en'
+        ? 'Kilometres'
+        : 'Километры',
+    ...params,
+  };
   return text.replace(/\{(\w+)\}/g, (match, name: string) => all[name] ?? match);
 }
 

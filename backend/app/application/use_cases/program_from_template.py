@@ -29,7 +29,7 @@ from app.domain.services.program_catalog import (
     program_fit,
 )
 from app.domain.services.program_templates import Template, TemplateExercise, build_program
-from app.domain.services.program_texts_en import catalog_program
+from app.domain.services.program_texts_en import catalog_program, russian_name
 from app.domain.services.program_texts_en import template as localized
 from app.domain.services.training_style import detect_style
 from app.engine.config import EngineConfig
@@ -71,10 +71,14 @@ class CatalogItem:
 
 def _same_program(program: ProgramEntity, preview: ProgramPreview) -> bool:
     """Whether a stored program is still the previewed one: edits make it the user's own."""
-    if program.name != preview.name or len(program.days) != len(preview.days):
+    if russian_name(program.name) != russian_name(preview.name) or len(program.days) != len(
+        preview.days
+    ):
         return False
     for stored, planned in zip(program.days, preview.days, strict=True):
-        if stored.name != planned.name or len(stored.exercises) != len(planned.exercises):
+        if russian_name(stored.name) != russian_name(planned.name) or len(stored.exercises) != len(
+            planned.exercises
+        ):
             return False
         for left, right in zip(stored.exercises, planned.exercises, strict=True):
             plan = left.plan

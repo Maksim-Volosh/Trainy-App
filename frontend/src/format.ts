@@ -1,6 +1,6 @@
 import type { History, Status } from './api/client';
 import { locale, t } from './i18n';
-import { toDisplay } from './units';
+import { distanceToDisplay, toDisplay } from './units';
 
 const dayFormat = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' });
 const dateFormat = new Intl.DateTimeFormat(locale(), {
@@ -128,11 +128,16 @@ export function formatDuration(seconds: number): string {
   return `${rest} ${t('unit.seconds')}`;
 }
 
-/** The time of one kilometre: «5:43 /км»; nothing without a distance. */
+/** Seconds per shown distance unit (kilometre or mile) as «5:43 /км». */
+export function paceText(secondsPerUnit: number): string {
+  const each = Math.round(secondsPerUnit);
+  return `${Math.floor(each / 60)}:${`${each % 60}`.padStart(2, '0')} ${t('unit.perKm')}`;
+}
+
+/** The time of one kilometre (or mile): «5:43 /км»; nothing without a distance. */
 export function formatPace(seconds: number, km: number | null | undefined): string | null {
   if (!km || km <= 0 || seconds <= 0) return null;
-  const each = Math.round(seconds / km);
-  return `${Math.floor(each / 60)}:${`${each % 60}`.padStart(2, '0')} ${t('unit.perKm')}`;
+  return paceText(seconds / distanceToDisplay(km));
 }
 
 /** A set of a time or cardio exercise: «20 мин · 3,5 км · 5:43 /км». */
@@ -145,7 +150,7 @@ export function formatTimedSet(
     return `${set.reps} ${t('unit.repsShort')}`;
   const parts = [formatDuration(set.reps)];
   if (kind === 'cardio' && set.distance_km) {
-    parts.push(`${formatNumber(set.distance_km)} ${t('unit.km')}`);
+    parts.push(`${formatNumber(distanceToDisplay(set.distance_km))} ${t('unit.km')}`);
     const pace = formatPace(set.reps, set.distance_km);
     if (pace) parts.push(pace);
   }

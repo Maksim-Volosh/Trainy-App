@@ -41,3 +41,22 @@ describe('weight units', () => {
     expect(format.paramText('top', 12)).toBe('12');
   });
 });
+
+describe('distance and the language of durations', () => {
+  it('keeps kilometres with kilograms', async () => {
+    const { units, format } = await load('kg', 'ru');
+    expect(units.distanceToDisplay(5)).toBe(5);
+    expect(format.formatTimedSet({ reps: 1800, distance_km: 5 }, 'cardio')).toBe(
+      '30 мин · 5 км · 6:00 /км',
+    );
+  });
+
+  it('shows miles with pounds, in English', async () => {
+    const { units, format } = await load('lb', 'en');
+    expect(units.distanceToDisplay(5)).toBe(3.11);
+    expect(units.distanceFromDisplay(3.11)).toBeCloseTo(5, 1);
+    expect(format.formatTimedSet({ reps: 1800, distance_km: 5 }, 'cardio')).toBe(
+      '30 min · 3.11 mi · 9:39 /mi',
+    );
+  });
+});

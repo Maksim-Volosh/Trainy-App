@@ -46,3 +46,15 @@ export const STEP_CHOICES: Record<WeightUnit, number[]> = {
 export function fromDisplay(value: number): number {
   return unit === 'kg' ? value : Math.round((value / POUNDS_PER_KG) * 100) / 100;
 }
+
+const MILES_PER_KM = 0.621371192;
+
+/** A distance in kilometres as the number to show: miles go with pounds. */
+export function distanceToDisplay(km: number): number {
+  return unit === 'kg' ? km : Math.round(km * MILES_PER_KM * 100) / 100;
+}
+
+/** What the user typed, back to kilometres (two decimals are kept, like the server does). */
+export function distanceFromDisplay(value: number): number {
+  return unit === 'kg' ? value : Math.round((value / MILES_PER_KM) * 100) / 100;
+}

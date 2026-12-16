@@ -51,7 +51,7 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'exerciseHistory.hint':
     'All workouts with this exercise. Tap one to open the workout and fix its sets.',
   'valueGraph.minutes': 'Time',
-  'valueGraph.km': 'Kilometres',
+  'valueGraph.km': '{distances}',
   'valueGraph.pace': 'Pace',
   'valueGraph.seconds': 'Seconds',
   'valueGraph.reps': 'Reps',
