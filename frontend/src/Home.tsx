@@ -39,7 +39,8 @@ import { confirm } from './telegram';
 type Tab = 'today' | 'progress' | 'programs' | 'profile';
 
 type Route =
-  | { name: Exclude<Tab, 'progress'> }
+  | { name: Exclude<Tab, 'progress' | 'programs'> }
+  | { name: 'programs'; section?: 'programs' | 'knowledge' }
   | { name: 'progress'; section?: ProgressSection }
   | { name: 'list' }
   | { name: 'import' }
@@ -202,7 +203,12 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
   const applyArticle = (target: ApplyTarget) => {
     if (target.to === 'settings') push({ name: 'settings', section: target.section });
     else if (target.to === 'library') push({ name: 'list' });
-    else toRoot('programs');
+    else {
+      // The article may have been opened from the lessons: the list must show the programs.
+      refresh();
+      scrolls.current = [];
+      setStack([{ name: 'programs', section: 'programs' }]);
+    }
   };
   const openArticleRoute = useCallback((id: string) => push({ name: 'article', id }), [push]);
   useEffect(() => {
@@ -293,6 +299,8 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
       case 'programs':
         return (
           <ProgramList
+            key={route.section}
+            initial={route.section}
             version={version}
             onOpen={(id) => push(id === null ? { name: 'program', id } : { name: 'view', id })}
             onLibrary={() => push({ name: 'list' })}
