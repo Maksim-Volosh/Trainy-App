@@ -7,6 +7,7 @@ import { ArticleScreen } from './ArticleScreen';
 import { KnowledgeList } from './KnowledgeList';
 import { StartCard } from './StartCard';
 import { SOURCES } from './sources';
+import { SAYS_EN } from './sources.en';
 
 const GROUPS = ['start', 'basics', 'training', 'expert'];
 
@@ -44,6 +45,18 @@ describe('knowledge base data', () => {
       expect(text?.lead, article.id).toBeTruthy();
       expect(text?.body.length, article.id).toBeGreaterThan(0);
     }
+  });
+
+  it('has English text for every article and every source', () => {
+    for (const article of ALL_ARTICLES) {
+      const text = article.text.en;
+      expect(text?.title, article.id).toBeTruthy();
+      expect(text?.lead, article.id).toBeTruthy();
+      expect(text?.body.length, article.id).toBe(article.text.ru?.body.length);
+      expect(!!text?.expert, article.id).toBe(!!article.text.ru?.expert);
+      expect(!!text?.disagree, article.id).toBe(!!article.text.ru?.disagree);
+    }
+    expect(SOURCES.filter((s) => !SAYS_EN[s.id]).map((s) => s.id)).toEqual([]);
   });
 
   it('marks every source that was not opened honestly', () => {
