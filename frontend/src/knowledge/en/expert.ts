@@ -8,15 +8,15 @@ export const EXPERT_EN: Record<string, ArticleText> = {
     body: [
       h('The statuses'),
       list(
-        'Growing: the typical result of the latest workouts is clearly above the earlier best, by 5.5–8%. The more workouts, the smaller the difference needed.',
+        'Growing: the usual result of the latest workouts is clearly above the earlier best, by 5.5–8%. The more workouts, the smaller the difference needed.',
         'Growing slowly: higher, but by less than that, 2.5–4%.',
         'Holding: about the same result, within 3%, for less than 12 weeks.',
         'Plateau: the same result for 12 weeks or more.',
-        'Declining: the typical result fell by 5.5–8% against the previous workouts.',
+        'Declining: the usual result fell by 5.5–8% against the previous workouts.',
         'Little data: at least 6 workouts with the exercise are needed.',
       ),
       p(
-        'The typical result is the middle of the best sets of several workouts in a row, so one good or bad day hardly changes the status.',
+        'The usual result is the middle of the best sets of several workouts in a row, so one good or bad day hardly changes the status.',
       ),
       h('How much data is needed'),
       p(

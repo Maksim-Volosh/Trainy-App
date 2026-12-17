@@ -10,6 +10,7 @@ from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.journal import body_of, map_performance_to_session, performances
+from app.domain.services.muscle_volume import HALF, planned_volume
 from app.domain.services.stage import Stage, active_program
 from app.engine.change import Change, advise_change
 from app.engine.config import EngineConfig
@@ -83,7 +84,19 @@ class ExplainProgress:
         body = body_of(weight_type, body_weight, self._config)
         visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         program = await active_program(self._programs, user_id)
-        stage = Stage(workouts, visible, program, today, self._config)
+        planned = (
+            planned_volume(
+                program,
+                visible,
+                (await self._preferences.get_profile(user_id)).days_per_week,
+                HALF
+                if (await self._preferences.get_coach(user_id)).secondary_muscles
+                else Decimal(0),
+            )
+            if program
+            else None
+        )
+        stage = Stage(workouts, visible, program, today, self._config, planned)
         since = stage.start if scope == "stage" else None
         progress = judge_progress(history, today, self._config, body, since)
         change = None

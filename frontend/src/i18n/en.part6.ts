@@ -104,7 +104,7 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
     'The new time is remembered for this exercise, and the bot writes when it is time.',
   'coachTitle.offers': 'Weight choice',
   'coach.offers':
-    'When there are two sensible options they are here as buttons. The one already filled into the set is highlighted. The other is closer? Tap it.',
+    'The app offers two weights. The one already put into the set is highlighted. Is the other one closer? Tap it.',
   'coachWhy.offers': 'The chosen weight goes into all the remaining sets of this exercise.',
   'coachTitle.pager': 'One exercise on the screen',
   'coach.pager': 'Swipe or use the arrows. Tap the middle to see the list.',
@@ -117,11 +117,12 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'coach.reserve': 'How many reps beyond the logged ones would you do? Marking is optional.',
   'coachWhy.reserve': 'If 3 or more, next time I suggest a bigger weight.',
   'coachTitle.set-type': 'Set type',
-  'coach.set-type': 'Normal, warm-up, drop set or failure.',
+  'coach.set-type':
+    'How the set went: normal, warm-up, with the weight lowered (drop set) or to failure, when you could not do more.',
   'coachWhy.set-type': 'Warm-ups and drop sets do not count for hints and records.',
   'coachTitle.exercise-menu': 'If something is wrong',
   'coach.exercise-menu':
-    'Replace or remove the exercise, superset, weight step, description and history are here.',
+    'Here you can replace or remove the exercise, pair it with another one (superset), change the weight step, read the technique and open the history.',
   'coachWhy.exercise-menu':
     'The weight step is how much to add: pick it for the plates of your gym.',
   'coachTitle.finish': 'End of the workout',
@@ -150,17 +151,19 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
     'At the top the result: what grows and what stalled. Below the exercises: tap any to see the graph.',
   'coachWhy.progress': 'The status of an exercise appears after 6 workouts with it.',
   'coachTitle.status': 'Exercise status',
-  'coach.status': 'Growing, growing slowly, holding, plateau or declining. Tap to see why.',
+  'coach.status':
+    'Every exercise has its own status: growing, growing slowly, holding, plateau or declining. Tap to see why.',
   'coachWhy.status':
-    'We compare the typical result of the latest workouts with the same number of workouts before them.',
+    'The app compares the latest workouts with the same number of workouts before them.',
   'coachTitle.chart': 'Graph and calculation',
-  'coach.chart':
-    'Here is the graph and how the status was calculated. The estimated one-rep weight is an estimate from a set, a guide, not a record.',
-  'coachWhy.chart': 'One good or bad day hardly changes the status.',
+  'coach.chart': 'Here is the graph of the best sets and how the status was calculated.',
+  'coachWhy.chart':
+    'Sets with different weights and reps are converted into a weight for one rep so that they can be compared. One good or bad day hardly changes the status.',
   'coachTitle.plateau': 'Progress stands still',
-  'coach.plateau': 'First add a set for this muscle. Leave replacing the exercise for later.',
+  'coach.plateau':
+    'No growth for a long time? First add a set for this muscle. Replacing the exercise is better later.',
   'coachWhy.plateau':
-    'Changing exercises often gets in the way of progress, while a little more work often moves progress.',
+    'Changing exercises often gets in the way of progress, while a little more work often moves it.',
   'coachTitle.week-bar': 'Sets this week',
   'coach.week-bar':
     'The coloured bar: how much is done. The tick: how much is planned. The grey band: what is usually enough, 4–10 sets.',

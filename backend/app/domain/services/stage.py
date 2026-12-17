@@ -4,13 +4,13 @@ from datetime import date
 from decimal import Decimal
 from itertools import pairwise
 
-from app.domain.entities.exercise import ExerciseEntity
+from app.domain.entities.exercise import ExerciseEntity, Muscle
 from app.domain.entities.program import ProgramEntity
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.services.journal import Performance, map_performance_to_session
 from app.engine.config import EngineConfig
-from app.engine.progress import best_set, strength
+from app.engine.progress import best_set
 from app.engine.reasons import Reason, StageFacts, reasons
 from app.engine.stage import prior_best, stage_start
 
@@ -38,6 +38,7 @@ class Stage:
         program: ProgramEntity | None,
         today: date,
         config: EngineConfig,
+        planned: dict[Muscle, Decimal] | None = None,
     ) -> None:
         self._exercises = exercises
         self._config = config
@@ -58,31 +59,8 @@ class Stage:
         gaps = sorted(((b - a).days for a, b in pairwise(ends)), reverse=True)
         self._gaps = tuple(gaps[:2])
         self._longest = max(pairwise(ends), key=lambda pair: pair[1] - pair[0], default=None)
-        self._hard = self._hard_sets(current)
+        self._planned = planned or {}
         self._share = self._planned_share(current, program)
-
-    def _hard_sets(self, workouts: list[WorkoutEntity]) -> dict[str, Decimal]:
-        """Per muscle: sets near the best one of the exercise that day; main muscles only."""
-        found: dict[str, Decimal] = {}
-        for workout in workouts:
-            for item in workout.exercises:
-                exercise = self._exercises.get(item.exercise_id)
-                if exercise is None or not item.sets:
-                    continue
-                performance = Performance(workout.id, workout.performed_on, item.sets)
-                session = map_performance_to_session(performance)
-                scores = [
-                    s
-                    for f in session.sets
-                    if (s := strength(f, Decimal(0), self._config)) is not None
-                ]
-                if not scores:
-                    continue
-                floor = max(scores) * self._config.hard_set_share
-                hard = sum(s >= floor for s in scores)
-                for muscle in exercise.primary_muscles:
-                    found[muscle] = found.get(muscle, Decimal(0)) + hard
-        return {m: (v / self._weeks).quantize(Decimal("0.1")) for m, v in found.items()}
 
     def _planned_share(
         self, workouts: list[WorkoutEntity], program: ProgramEntity | None
@@ -107,15 +85,17 @@ class Stage:
         regained: bool = True,
     ) -> tuple[Reason, ...]:
         """Without an exercise: what holds for all of them."""
-        count, muscle, hard, back = None, None, None, regained
+        count, muscle, planned, back = None, None, None, regained
         weights: tuple[Decimal, ...] = ()
         if exercise is not None:
             sessions = tuple(map_performance_to_session(p) for p in done)
             current = [s for s in sessions if self.start is None or s.day >= self.start]
             count = len(current)
-            if exercise.primary_muscles:
-                muscle = min(exercise.primary_muscles, key=lambda m: self._hard.get(m, 0))
-                hard = self._hard.get(muscle, Decimal(0))
+            # The least planned of its main muscles that the program works at all.
+            in_plan = [m for m in exercise.primary_muscles if self._planned.get(m, Decimal(0)) > 0]
+            if in_plan:
+                muscle = min(in_plan, key=lambda m: self._planned[m])
+                planned = self._planned[muscle]
             weights = tuple(
                 fact.weight
                 for s in current[-_JUMPS_WORKOUTS:]
@@ -131,7 +111,7 @@ class Stage:
             weeks=self._weeks,
             done=count,
             muscle=muscle,
-            hard_sets=hard,
+            planned_sets=planned,
             weights=weights,
             planned_share=self._share,
             regained=back,

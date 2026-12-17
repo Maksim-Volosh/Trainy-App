@@ -46,11 +46,7 @@ test('shows nothing while a screen is loading, then starts with the first step, 
   expect(screen.getByRole('dialog').textContent).toContain('Начать тренировку');
 });
 
-test('a hint far down the page is shown at once, and the page jumps to it without a long scroll', () => {
-  Object.defineProperty(document.documentElement, 'scrollHeight', {
-    configurable: true,
-    value: 20000,
-  });
+test('a hint below the screen waits until the person scrolls to it, and then a moment longer', () => {
   render(
     <>
       <button data-coach="save-program" data-top="9000" />
@@ -58,14 +54,54 @@ test('a hint far down the page is shown at once, and the page jumps to it withou
     </>,
   );
   look();
+  expect(screen.queryByRole('dialog')).toBeNull();
+
+  act(() => document.querySelector('[data-coach]')!.setAttribute('data-top', '300'));
+  act(() => vi.advanceTimersByTime(240));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  look();
   expect(screen.getByRole('dialog')).toBeTruthy();
-  expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'instant' }));
+  expect(window.scrollTo).not.toHaveBeenCalled();
 });
 
-test('a floating button is explained where it stands, without moving the page', () => {
+test('a target that keeps moving (the page is still being scrolled) gets no hint', () => {
   render(
     <>
-      <button data-coach="save-program" data-top="700" style={{ position: 'sticky' }} />
+      <button data-coach="save-program" data-top="300" />
+      <Coach seen={[]} onSeen={vi.fn()} />
+    </>,
+  );
+  const button = document.querySelector('[data-coach]')!;
+  for (let top = 300; top > 100; top -= 20) {
+    act(() => button.setAttribute('data-top', `${top}`));
+    act(() => vi.advanceTimersByTime(200));
+  }
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+test('a target covered by something else (the tab bar) is not outlined', () => {
+  const cover = document.createElement('nav');
+  document.body.append(cover);
+  document.elementFromPoint = vi.fn(() => cover);
+  render(
+    <>
+      <button data-coach="save-program" data-top="700" />
+      <Coach seen={[]} onSeen={vi.fn()} />
+    </>,
+  );
+  look();
+  expect(screen.queryByRole('dialog')).toBeNull();
+
+  document.elementFromPoint = vi.fn(() => document.querySelector('[data-coach]'));
+  act(() => vi.advanceTimersByTime(900));
+  expect(screen.getByRole('dialog')).toBeTruthy();
+  cover.remove();
+});
+
+test('the hint stands where the target is on the screen, the page is not moved', () => {
+  render(
+    <>
+      <button data-coach="save-program" data-top="500" />
       <Coach seen={[]} onSeen={vi.fn()} />
     </>,
   );

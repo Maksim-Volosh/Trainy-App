@@ -78,7 +78,7 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
     'You train unevenly: {value} workouts a week on average. The longest gap: from {since} to {date}.',
   'reason.rare': 'You rarely do this exercise: {count} workouts with it, over {total} weeks.',
   'reason.volume':
-    'Hard sets per week for "{muscle}": {value}. People usually take 4–10; with fewer, growth is slow.',
+    'Sets per week in the program for "{muscle}": {value}. People usually take 4–10; with fewer, growth is slow.',
   'reason.jumps':
     'The weight goes up and down (up: {count}, down: {total}): reps do not build up on one weight.',
   'reason.skipped': "On program days you do {count} % of the day's exercises on average.",

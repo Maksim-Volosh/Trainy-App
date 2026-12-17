@@ -93,7 +93,7 @@ def facts(**changed: object) -> StageFacts:
         "weeks": 10,
         "done": 10,
         "muscle": "chest",
-        "hard_sets": Decimal(12),
+        "planned_sets": Decimal(12),
         "weights": (Decimal(60),) * 6,
         "planned_share": None,
         "regained": True,
@@ -115,7 +115,7 @@ def test_each_reason_comes_from_its_own_fact() -> None:
     assert codes(facts(per_week=Decimal("1.4"))) == [ReasonCode.IRREGULAR]
     assert codes(facts(longest_gaps=(17, 9))) == [ReasonCode.IRREGULAR]
     assert codes(facts(done=4)) == [ReasonCode.RARE]
-    assert codes(facts(hard_sets=Decimal("3.7"))) == [ReasonCode.VOLUME]
+    assert codes(facts(planned_sets=Decimal("3.5"))) == [ReasonCode.VOLUME]
     jumping = tuple(map(Decimal, (60, 65, 60, 70, 60, 65)))
     assert codes(facts(weights=jumping)) == [ReasonCode.JUMPS]
     assert codes(facts(weights=tuple(map(Decimal, (60, 60, 65, 65, 70, 70))))) == []
@@ -129,7 +129,7 @@ def test_at_most_three_reasons_the_most_important_first() -> None:
         regained=False,
         per_week=Decimal(1),
         done=2,
-        hard_sets=Decimal(2),
+        planned_sets=Decimal(2),
         planned_share=40,
     )
 

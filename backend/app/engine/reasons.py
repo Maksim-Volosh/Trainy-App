@@ -31,7 +31,7 @@ class StageFacts:
     weeks: int
     done: int | None  # workouts with the exercise
     muscle: str | None  # its main muscle
-    hard_sets: Decimal | None  # of that muscle, per week
+    planned_sets: Decimal | None  # of that muscle, per week by the active program
     weights: tuple[Decimal, ...]  # the weight of the best set, latest workouts, oldest first
     planned_share: int | None  # percent of the planned day that gets done
     regained: bool  # the best set from before the pause
@@ -72,8 +72,8 @@ def reasons(facts: StageFacts, config: EngineConfig) -> tuple[Reason, ...]:
         )
     if facts.done is not None and facts.done < facts.weeks * config.reason_exercise_per_week:
         found.append(Reason(ReasonCode.RARE, count=facts.done, total=facts.weeks))
-    if facts.hard_sets is not None and facts.hard_sets < config.reason_hard_sets:
-        found.append(Reason(ReasonCode.VOLUME, value=facts.hard_sets, muscle=facts.muscle))
+    if facts.planned_sets is not None and facts.planned_sets < config.reason_planned_sets:
+        found.append(Reason(ReasonCode.VOLUME, value=facts.planned_sets, muscle=facts.muscle))
     changes = [b - a for a, b in zip(facts.weights, facts.weights[1:], strict=False)]
     up, down = sum(c > 0 for c in changes), sum(c < 0 for c in changes)
     if min(up, down) >= config.reason_weight_turns:
