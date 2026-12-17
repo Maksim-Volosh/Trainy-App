@@ -28,7 +28,7 @@ def _ranked(
 
 
 def test_every_program_stands_on_exercises_of_the_library() -> None:
-    assert 8 <= len(CATALOG) <= 10
+    assert 8 <= len(CATALOG) <= 14
     assert len({p.id for p in CATALOG}) == len(CATALOG)
     for program in CATALOG:
         assert len(program.days) in {program.days_per_week, 2, 3}

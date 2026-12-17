@@ -17,6 +17,25 @@ CATALOG_EN: dict[str, tuple[str, str, str]] = {
         "The minimum that really moves you forward: according to research, even two sessions a "
         "week with work close to failure give growth. Handy when you cannot plan your days.",
     ),
+    "full2_short": (
+        "Full Body, 2 days: short",
+        "The whole body in 35-40 minutes: four exercises a session, only the main ones",
+        "For those short on time: four compound exercises in every session and as little extra "
+        "as possible. Reviews of training when time is short advise exactly this: compound "
+        "exercises and at least 4 sets per muscle a week.",
+    ),
+    "full2_upper": (
+        "Full Body, 2 days: upper body focus",
+        "The whole body twice a week, with more volume for chest, back, shoulders and arms",
+        "The legs get one main exercise a session, while the upper body gets more sets. Fits if "
+        "you want to bring up the upper body and the legs are fine with less volume.",
+    ),
+    "full2_lower": (
+        "Full Body, 2 days: legs and glutes focus",
+        "The whole body twice a week, with more volume for legs and glutes",
+        "Every session starts with legs and glutes, and the upper body gets two or three "
+        "exercises. Fits if legs and glutes are your priority.",
+    ),
     "full3": (
         "Full Body, 3 days",
         "Three whole-body sessions every other day: the clearest start (Full Body 3x/week)",

@@ -96,6 +96,86 @@ CATALOG: tuple[CatalogProgram, ...] = (
         Style.FULL_BODY,
     ),
     CatalogProgram(
+        "full2_short",
+        "Full Body, 2 дня: коротко",
+        "Всё тело за 35–40 минут: четыре упражнения за занятие, только главное",
+        "Для тех, у кого мало времени: в каждом занятии по четыре базовых упражнения и "
+        "минимум лишнего. Обзоры по тренировкам при нехватке времени советуют именно это: "
+        "многосуставные упражнения и от 4 подходов на мышцу в неделю.",
+        2,
+        0,
+        1,
+        _ALL_GOALS,
+        Progression.REPS,
+        3,
+        8,
+        12,
+        (
+            ("День А", "squat bench-press lat-pulldown db-lateral-raise"),
+            ("День Б", "romanian-deadlift incline-db-press barbell-row rope-pushdown"),
+        ),
+        40,
+        Style.FULL_BODY,
+    ),
+    CatalogProgram(
+        "full2_upper",
+        "Full Body, 2 дня: упор на верх",
+        "Всё тело два раза в неделю, но больше объёма на грудь, спину, плечи и руки",
+        "Ноги работают по одному базовому упражнению за занятие, а верх тела получает "
+        "больше подходов. Подходит, если хочешь подтянуть верх, а ногам хватит меньшего объёма.",
+        2,
+        1,
+        3,
+        _ALL_GOALS,
+        Progression.REPS,
+        3,
+        8,
+        12,
+        (
+            (
+                "День А",
+                "bench-press barbell-row leg-press cable-lateral-raise rope-pushdown db-curl "
+                "face-pull",
+            ),
+            (
+                "День Б",
+                "incline-db-press lat-pulldown squat db-lateral-raise overhead-rope-extension "
+                "hammer-curl",
+            ),
+        ),
+        60,
+        Style.FULL_BODY,
+    ),
+    CatalogProgram(
+        "full2_lower",
+        "Full Body, 2 дня: упор на ноги и ягодицы",
+        "Всё тело два раза в неделю, но больше объёма на ноги и ягодицы",
+        "Каждое занятие начинается с ног и ягодиц, а верх тела получает по два-три "
+        "упражнения. Подходит, если ноги и ягодицы для тебя в приоритете.",
+        2,
+        1,
+        3,
+        _ALL_GOALS,
+        Progression.REPS,
+        3,
+        8,
+        12,
+        (
+            (
+                "День А",
+                "squat romanian-deadlift lying-leg-curl standing-calf-raise bench-press "
+                "lat-pulldown",
+            ),
+            (
+                "День Б",
+                "hip-thrust bulgarian-split-squat leg-press cable-crunch db-bench-press "
+                "barbell-row",
+            ),
+        ),
+        60,
+        Style.FULL_BODY,
+    ),
+    CatalogProgram(
         "full3",
         "Full Body, 3 дня",
         "Три занятия на всё тело через день — самый понятный старт (Full Body 3×/нед)",

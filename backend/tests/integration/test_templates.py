@@ -73,7 +73,7 @@ async def test_the_catalogue_is_sorted_by_fit_and_a_program_is_taken(
     await client.put("/api/profile", json=answers, headers=auth)
 
     catalog = (await client.get("/api/templates/catalog", headers=auth)).json()
-    assert 8 <= len(catalog) <= 10
+    assert 8 <= len(catalog) <= 14
     assert catalog[0]["id"] == "ppl"
     assert [c["fit"] for c in catalog] == sorted((c["fit"] for c in catalog), reverse=True)
     assert all(d["exercises"] and d["minutes"] > 0 for c in catalog for d in c["days"])
