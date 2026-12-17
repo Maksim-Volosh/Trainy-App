@@ -4850,8 +4850,12 @@ details.card.movable > summary .plan-text small {
   flex-direction: column;
   gap: var(--s4);
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 var(--inset);
   list-style: none;
+}
+
+.consent-screen > h1 + p {
+  margin-bottom: var(--s2);
 }
 
 .consent-list li {
@@ -4875,6 +4879,7 @@ details.card.movable > summary .plan-text small {
 
 .consent-list button.link:not(.inline) {
   min-height: 32px;
+  padding-left: 0;
   margin-left: calc(24px + var(--s3));
   font-size: 14px;
 }
