@@ -11,6 +11,9 @@ import { useNow } from './useNow';
 const OVER_SHOWN_SECONDS = 600;
 /** The bot needs a moment to send the message before it can be removed. */
 const SEND_DELAY_SECONDS = 2;
+/** The line about the pulse is shown for this many rests, then it is only noise. */
+const PULSE_HINT_TIMES = 6;
+const PULSE_KEY = 'trainy.pulseHint';
 
 interface Props {
   rest: NonNullable<Workout['rest']>;
@@ -25,6 +28,10 @@ export function RestBar({ rest, clockOffsetMs, vibration, onChanged }: Props) {
   const [closed, setClosed] = useState<string>();
   const buzzed = useRef<string>(undefined);
   const wasRunning = useRef(false);
+  const [showPulse] = useState(() => Number(localStorage.getItem(PULSE_KEY)) < PULSE_HINT_TIMES);
+  useEffect(() => {
+    localStorage.setItem(PULSE_KEY, `${Number(localStorage.getItem(PULSE_KEY)) + 1}`);
+  }, []);
 
   useEffect(() => {
     if (left > 0) {
@@ -90,6 +97,7 @@ export function RestBar({ rest, clockOffsetMs, vibration, onChanged }: Props) {
           <button type="button" onClick={() => change(skipRest())}>
             {t('rest.skip')}
           </button>
+          {showPulse && <small className="rest-hint">{t('rest.pulse')}</small>}
         </>
       ) : (
         <>
