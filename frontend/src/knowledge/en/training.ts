@@ -85,6 +85,13 @@ export const TRAINING_EN: Record<string, ArticleText> = {
       p(
         'A meta-regression of 67 studies shows that more sets give more growth, but the return diminishes. The first sets give the most, the tenth noticeably less.',
       ),
+      h('What volume is'),
+      p(
+        'Volume is the work done in a week. The app shows it as two numbers: sets (how many working sets a muscle got) and kilograms (weight × reps over all working sets, for example 21,200 kg). Warm-ups do not count, dumbbells count as a pair.',
+      ),
+      p(
+        'For growth the sets matter more: the meta-analyses count exactly them. Kilograms are handy for seeing progress: more kilograms with the same sets means you got stronger.',
+      ),
       h('Where to start'),
       p(
         'A beginner needs little: two sets per exercise, which is about 4–6 sets per muscle per week. Add a set when progress slows and you manage to recover.',

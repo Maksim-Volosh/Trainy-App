@@ -133,14 +133,16 @@ function Row({
 export function MuscleWeek({
   progress,
   volume,
+  newcomer = false,
 }: {
   progress: MuscleProgress;
   volume: MuscleVolume[];
+  /** Trains for less than a year: only then the hint to start small is shown. */
+  newcomer?: boolean;
 }) {
   const last = progress.weeks.length - 1;
   const [at, setAt] = useState(last);
   const [open, setOpen] = useState<string>();
-  const [help, setHelp] = useState(false);
   if (last < 0) return null;
   const goals = new Map(volume.map((m) => [m.muscle, m.target ?? m.planned]));
   const start = parse(progress.weeks[at]);
@@ -211,18 +213,9 @@ export function MuscleWeek({
               })}
             </small>
           )}
-          <button
-            type="button"
-            className="link start"
-            aria-expanded={help}
-            onClick={() => setHelp(!help)}
-          >
-            {t('mus.whatIsVolume')}
-          </button>
           <small className="hint">{t('mus.usual')}</small>
-          {help && <p className="hint">{t('mus.volumeHelp')}</p>}
-          <p className="hint">{t('mus.startSmall')}</p>
-          <ArticleLink id="how-many-sets" />
+          {newcomer && <p className="hint">{t('mus.startSmall')}</p>}
+          <ArticleLink id="how-many-sets" named />
         </>
       )}
       {worked.length > 0 && total > 0 && (

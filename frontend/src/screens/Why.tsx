@@ -10,7 +10,6 @@ import { PlateauOptions } from './Plateau';
 import { reasonText } from './Stage';
 import { SuggestionBlock } from './SuggestionBlock';
 import { isScattered, TrendChart } from './Trend';
-import { ArticleLink } from '../knowledge/ArticleLink';
 
 function verdict(why: Why): string {
   const { status, low_data, then, now, since, last_date, stage_start, workouts } = why;
@@ -90,7 +89,6 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
         <TrendChart points={why.trend} window={why.window} then={why.then} now={why.now} />
       )}
       <Todo {...props} why={why} />
-      <ArticleLink id="progression" />
       {why.trend.length > 0 && (
         <details className="card">
           <summary>{t('why.how')}</summary>

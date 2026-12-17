@@ -52,11 +52,13 @@ test('shows the sets of the week against the plan, and the volume', () => {
   expect(screen.getByText(/по плану на неделю/)).toBeTruthy();
 });
 
-test('explains the volume on tap', () => {
-  render(<MuscleWeek progress={progress} volume={[volume('chest', 10)]} />);
-  expect(screen.queryByText(/сколько всего килограммов/)).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: 'Что такое объём?' }));
-  expect(screen.getByText(/сколько всего килограммов/)).toBeTruthy();
+test('shows the start-small hint only to a newcomer, and links the article by its title', () => {
+  const { rerender } = render(<MuscleWeek progress={progress} volume={[volume('chest', 10)]} />);
+  expect(screen.queryByText(/Начинаешь\?/)).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Что такое объём?' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Сколько подходов' })).toBeTruthy();
+  rerender(<MuscleWeek progress={progress} volume={[volume('chest', 10)]} newcomer />);
+  expect(screen.getByText(/Начинаешь\?/)).toBeTruthy();
 });
 
 test('an own target replaces the plan', () => {

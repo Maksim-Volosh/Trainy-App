@@ -87,8 +87,6 @@ export const enPart3: Partial<Record<TranslationKey, string>> = {
   'mus.volumeWord': 'volume',
   'mus.of': '{done} of {goal} sets',
   'mus.count': '{done} sets',
-  'mus.volumeHelp':
-    'Volume is how many {unit} you lifted in total during the week: weight × reps over all working sets, for example 21,200 {unit} is 21.2 tonnes. Warm-ups do not count. Dumbbells count as a pair. Sets count only for the main muscle of an exercise; helping muscles can be turned on in "Profile" → "Count helping muscles" (then they count as half). Growing volume with the same number of sets is exactly progress.',
   'mus.normsHelp':
     'How many sets per muscle per week are enough (only sets for the main muscle count, helping ones do not): from 4 (if you are just starting) or from 6 for the muscle to grow; up to 9 is comfortable, up to 12 for a muscle you want to bring up. Studies say the benefit keeps growing up to about 20 sets, but the return gets smaller while time and effort grow. It is a guide, not a ban.',
   'improve.open': 'Review the program',
@@ -153,7 +151,6 @@ export const enPart3: Partial<Record<TranslationKey, string>> = {
   'mus.setsByWeek': 'Sets by week',
   'mus.volumeByWeek': 'Volume by week, tonnes',
   'mus.volumeByWeekLb': 'Volume by week, thousand {unit}',
-  'mus.whatIsVolume': 'What is volume?',
   'mus.exercises': 'Exercises',
   'mus.sets': '{count} sets',
   'mus.planMark': 'The mark on the bar is how much the plan has for a week.',
