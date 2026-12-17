@@ -19,6 +19,8 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  // jsdom has none; a test may have put its own in.
+  Reflect.deleteProperty(document, 'elementFromPoint');
   vi.useRealTimers();
 });
 
@@ -108,4 +110,17 @@ test('the hint stands where the target is on the screen, the page is not moved',
   look();
   expect(screen.getByRole('dialog').style.position).toBe('fixed');
   expect(window.scrollTo).not.toHaveBeenCalled();
+});
+
+test('the hints go from the top of the screen down, the help last', () => {
+  render(
+    <>
+      <button data-coach="today-help" data-top="10" />
+      <button data-coach="start" data-top="600" />
+      <button data-coach="today-row" data-top="200" />
+      <Coach seen={[]} onSeen={vi.fn()} />
+    </>,
+  );
+  look();
+  expect(screen.getByRole('dialog').textContent).toContain('Что делать сегодня');
 });

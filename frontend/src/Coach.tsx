@@ -107,7 +107,7 @@ function shown(element: Element, rect: DOMRect): boolean {
   });
 }
 
-/** The first unseen hint whose element is whole on the screen. */
+/** The unseen hint whose element is whole on the screen and highest up. */
 function find(seen: readonly string[]): Found | null {
   // An open panel covers the page: only what is on the panel can be explained.
   const root: ParentNode = document.querySelector('.backdrop') ?? document;
@@ -116,6 +116,9 @@ function find(seen: readonly string[]): Found | null {
   for (const loading of root.querySelectorAll('[aria-busy="true"]')) {
     if (loading.getClientRects().length) return null;
   }
+  // Everything that is whole in view, then the topmost first: the hints go down the screen. The
+  // help is not a step of the way and comes last; at the same height the order of the list holds.
+  const found: Found[] = [];
   for (const hint of HINTS) {
     if (seen.includes(hint)) continue;
     for (const element of root.querySelectorAll(`[data-coach="${hint}"]`)) {
@@ -124,10 +127,13 @@ function find(seen: readonly string[]): Found | null {
       const rect = element.getBoundingClientRect();
       if (!shown(element, rect)) continue;
       const { top, left, width, height } = rect;
-      return { hint, element, box: { top, left, width, height } };
+      found.push({ hint, element, box: { top, left, width, height } });
+      break;
     }
   }
-  return null;
+  const rank = (item: Found) => [item.hint === 'today-help' ? 1 : 0, item.box.top];
+  found.sort((x, y) => rank(x)[0] - rank(y)[0] || rank(x)[1] - rank(y)[1]);
+  return found[0] ?? null;
 }
 
 const same = (a: Found | null, b: Found | null) =>
