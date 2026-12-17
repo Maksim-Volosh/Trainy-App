@@ -34,6 +34,7 @@ from app.application.use_cases.get_exercise_graph import GetExerciseGraph
 from app.application.use_cases.get_history_insights import GetHistoryInsights
 from app.application.use_cases.get_muscle_progress import GetMuscleProgress
 from app.application.use_cases.get_progress import GetProgress
+from app.application.use_cases.get_progress_changes import GetProgressChanges
 from app.application.use_cases.get_today import GetToday
 from app.application.use_cases.improve_program import ImproveProgram
 from app.application.use_cases.list_history import ListHistory
@@ -417,6 +418,24 @@ class RequestContainer:
             ProgramRepository(self._session, self._language),
             self._settings.engine,
         )
+
+    def get_progress_changes(self) -> GetProgressChanges:
+        return GetProgressChanges(WorkoutLogRepository(self._session), self.get_progress())
+
+    def preferences_repository(self) -> PreferencesRepository:
+        return PreferencesRepository(self._session)
+
+    @property
+    def language(self) -> str:
+        return self._language
+
+    @property
+    def messenger(self) -> IMessenger:
+        return self._messenger
+
+    @property
+    def app_url(self) -> str:
+        return self._settings.webapp_url
 
     def list_history(self) -> ListHistory:
         return ListHistory(

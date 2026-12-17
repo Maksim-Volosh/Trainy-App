@@ -26,6 +26,7 @@ from app.domain.entities.workout import (
     WorkoutDetails,
     WorkoutSource,
 )
+from app.engine.progress import Status
 from app.engine.records import Record
 from app.engine.types import BreakReason, Scheme
 
@@ -177,6 +178,13 @@ class RemovedExerciseData(BaseModel):
     exercise_id: int
     name: str
     reason: Hardship | None  # None: no reason named, or left out for the time budget
+
+
+class ProgressChangeResponse(BaseModel):
+    exercise_id: int
+    name: str
+    before: Status
+    after: Status
 
 
 class WorkoutResponse(BaseModel):

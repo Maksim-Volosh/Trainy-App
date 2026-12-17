@@ -1,6 +1,7 @@
+import logging
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Query, status
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.workout import (
@@ -8,6 +9,7 @@ from app.api.schemas.workout import (
     HardshipRequest,
     NewSetRequest,
     OrderRequest,
+    ProgressChangeResponse,
     ReasonRequest,
     ReplaceExerciseRequest,
     ReplacementData,
@@ -26,8 +28,10 @@ from app.api.schemas.workout import (
 from app.core.container import RequestContainer
 from app.domain.entities.user import UserEntity
 from app.domain.entities.workout import Hardship
+from app.domain.services.progress_message import progress_message
 
 router = APIRouter(tags=["workouts"])
+_logger = logging.getLogger(__name__)
 
 
 async def _respond(container: RequestContainer, user_id: int, workout_id: int) -> WorkoutResponse:
@@ -87,11 +91,55 @@ async def save_workout_details(
 @router.post("/workouts/{workout_id}/finish", response_model=WorkoutResponse | None)
 async def finish_workout(
     workout_id: int,
+    background: BackgroundTasks,
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
 ) -> WorkoutResponse | None:
     kept = await container.finish_workout().execute(user.id, workout_id, datetime.now(UTC))
-    return await _respond(container, user.id, workout_id) if kept else None
+    if not kept:
+        return None
+    await _tell_progress(container, background, user, workout_id)
+    return await _respond(container, user.id, workout_id)
+
+
+async def _tell_progress(
+    container: RequestContainer, background: BackgroundTasks, user: UserEntity, workout_id: int
+) -> None:
+    """The bot says which exercises changed their progress; never a reason to fail the finish."""
+    try:
+        coach = await container.preferences_repository().get_coach(user.id)
+        if not coach.progress_messages:
+            return
+        changes = await container.get_progress_changes().execute(user.id, workout_id)
+        text = progress_message(
+            [(c.name, c.before.value, c.after.value) for c in changes], container.language
+        )
+        if text:
+            background.add_task(_send, container, user.telegram_id, text)
+    except Exception:
+        _logger.exception("progress message failed")
+
+
+async def _send(container: RequestContainer, telegram_id: int, text: str) -> None:
+    try:
+        await container.messenger.send_reminder(telegram_id, text, "", container.language)
+    except Exception:
+        _logger.warning("progress message was not sent", exc_info=True)
+
+
+@router.get("/workouts/{workout_id}/progress-changes", response_model=list[ProgressChangeResponse])
+async def get_progress_changes(
+    workout_id: int,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> list[ProgressChangeResponse]:
+    changes = await container.get_progress_changes().execute(user.id, workout_id)
+    return [
+        ProgressChangeResponse(
+            exercise_id=c.exercise_id, name=c.name, before=c.before, after=c.after
+        )
+        for c in changes
+    ]
 
 
 @router.delete("/workouts/{workout_id}", status_code=status.HTTP_204_NO_CONTENT)

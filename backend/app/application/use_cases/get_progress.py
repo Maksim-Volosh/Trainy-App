@@ -4,6 +4,7 @@ from decimal import Decimal
 from typing import Literal
 
 from app.domain.entities.exercise import RecordType
+from app.domain.entities.workout import WorkoutEntity
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
@@ -110,9 +111,17 @@ class GetProgress:
         _, weight, reps, day = max(sets)
         return Result(weight, reps, day)
 
-    async def execute(self, user_id: int, today: date, scope: Scope) -> ProgressOverview:
+    async def execute(
+        self,
+        user_id: int,
+        today: date,
+        scope: Scope,
+        workouts: list[WorkoutEntity] | None = None,
+    ) -> ProgressOverview:
+        """`workouts` limits the history, to see where an exercise stood at some earlier time."""
         first = today - timedelta(days=today.weekday(), weeks=WEEKS - 1)
-        workouts = await self._log.list_all(user_id)
+        if workouts is None:
+            workouts = await self._log.list_all(user_id)
         trained = [w.performed_on for w in workouts if any(item.sets for item in w.exercises)]
         starts = [first + timedelta(weeks=n) for n in range(WEEKS)]
         weeks = [

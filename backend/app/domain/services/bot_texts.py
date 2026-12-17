@@ -128,3 +128,30 @@ MUSCLES_EN = {
 
 def pick[T](texts: dict[str, T], language: str) -> T:
     return texts["en" if language == "en" else "ru"]
+
+
+# The progress of an exercise changed after a workout; a status is told in plain words.
+PROGRESS_STATUS = {
+    "ru": {
+        "growing": "растёт",
+        "slow": "растёт медленно",
+        "holding": "держится на месте",
+        "plateau": "застой",
+        "decline": "идёт вниз",
+        "low_data": "пока мало данных",
+    },
+    "en": {
+        "growing": "growing",
+        "slow": "growing slowly",
+        "holding": "holding",
+        "plateau": "plateau",
+        "decline": "going down",
+        "low_data": "not enough data yet",
+    },
+}
+PROGRESS_TITLE = {
+    "ru": "Прогресс изменился после тренировки:",
+    "en": "Your progress changed after the workout:",
+}
+PROGRESS_NEW = {"ru": "{name}: теперь видно, {after}", "en": "{name}: now it shows, {after}"}
+PROGRESS_LINE = {"ru": "{name}: {before} → {after}", "en": "{name}: {before} → {after}"}

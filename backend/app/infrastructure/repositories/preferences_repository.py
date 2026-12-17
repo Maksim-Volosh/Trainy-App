@@ -80,6 +80,7 @@ def map_json_to_coach(data: dict[str, Any] | None) -> CoachSettingsEntity:
             dict.fromkeys(MuscleGroup(g) for g in data.get("accents", ()) if g in groups)
         )[:2],
         weekly_summary=bool(data.get("weekly_summary", default.weekly_summary)),
+        progress_messages=bool(data.get("progress_messages", default.progress_messages)),
         summary_day=min(7, max(1, int(data.get("summary_day", default.summary_day)))),
         summary_hour=min(23, max(0, int(data.get("summary_hour", default.summary_hour)))),
         weigh_reminder=bool(data.get("weigh_reminder", default.weigh_reminder)),

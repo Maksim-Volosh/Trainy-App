@@ -60,6 +60,7 @@ class CoachSettingsData(BaseModel):
     timezone: Annotated[str, StringConstraints(max_length=64)] | None = None
     accents: Annotated[list[MuscleGroup], Field(max_length=2)] = []
     weekly_summary: bool = True
+    progress_messages: bool = True
     summary_day: Annotated[int, Field(ge=1, le=7)] = 7
     summary_hour: Annotated[int, Field(ge=0, le=23)] = 19
     weigh_reminder: bool = True
@@ -167,6 +168,7 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         timezone=coach.timezone,
         accents=list(coach.accents),
         weekly_summary=coach.weekly_summary,
+        progress_messages=coach.progress_messages,
         summary_day=coach.summary_day,
         summary_hour=coach.summary_hour,
         weigh_reminder=coach.weigh_reminder,

@@ -76,6 +76,7 @@ class CoachSettingsEntity:
     timezone: str | None = None  # IANA name; the reminder hour is read in it
     accents: tuple[MuscleGroup, ...] = ()  # groups to improve first, at most two
     weekly_summary: bool = True  # the bot sends the week's summary
+    progress_messages: bool = True  # the bot tells when the progress of an exercise changed
     summary_day: int = 7  # ISO weekday, 7 is Sunday; read in the user's time zone
     summary_hour: int = 19
     weigh_reminder: bool = True  # the home screen suggests a weighing once a week

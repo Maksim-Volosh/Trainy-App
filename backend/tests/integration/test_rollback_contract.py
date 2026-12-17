@@ -157,6 +157,7 @@ async def test_coach_settings_survive_saving_the_old_ones_and_tolerate_unknown_v
         "timezone": None,
         "accents": [],
         "weekly_summary": True,
+        "progress_messages": True,
         "summary_day": 7,
         "summary_hour": 19,
         "weigh_reminder": True,
