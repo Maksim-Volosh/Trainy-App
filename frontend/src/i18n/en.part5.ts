@@ -54,16 +54,16 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
     'Your Telegram account name and number. Everything you enter yourself: the answers at first launch (goal, experience, sessions per week, body weight, areas to protect), workouts, sets, weights, notes, pain and how you felt after exercises, body weight by date, programs, your own exercises and their pictures, settings. Messages from "Report a problem". The time you last opened the app. A record of your consents: the version of the documents, the time and the items ticked.',
   'privacy.basis.h': 'Why and on what basis',
   'privacy.basis.p':
-    'To make the app work: calculate suggestions, show progress, send reminders and weekly summaries (you can turn them off). This is needed to perform the terms of use (GDPR Art. 6(1)(b)). We process health data only with your explicit consent (Art. 9(2)(a)). Answering messages, keeping the service running and stopping abuse is our legitimate interest (Art. 6(1)(f)). There are no ads and your data is not sold.',
+    'To make the app work: calculate suggestions, show progress, send reminders, weekly summaries and messages that the progress of an exercise changed (you can turn all of them off). This is needed to perform the terms of use (GDPR Art. 6(1)(b)). We process health data only with your explicit consent (Art. 9(2)(a)). Answering messages, keeping the service running and stopping abuse is our legitimate interest (Art. 6(1)(f)). There are no ads and your data is not sold.',
   'privacy.health.h': 'Health',
   'privacy.health.p':
     'Pain, how you feel and body weight are health data. You enter them yourself, and only if you want to. Only the algorithm uses them, to work out your suggestions. The app does not assess your health and does not replace a doctor. You can withdraw consent at any time: delete your data in the profile and it disappears. Everything before withdrawal was processed lawfully.',
   'privacy.share.h': 'Who receives it',
   'privacy.share.p':
-    'Telegram: a separate operator that sees you open the bot and the app and delivers the messages of the bot. Hosting provider: the server with the app and the database is located in the European Union, and the provider stores the data on our behalf. No one else. No external AI services are used: the suggestions are calculated by the algorithm itself and your data is not sent there. The "Share workout" picture is made when you tap the button and goes only where you send it.',
+    'Telegram: a separate operator that sees you open the bot and the app and delivers the messages of the bot. Hosting provider: the server with the app and the database is located in the European Union, and the provider stores the data on our behalf. Cloudflare: requests to the app come through it, so it technically passes them through its network. No one else. No external AI services are used: the suggestions are calculated by the algorithm itself and your data is not sent there. The "Share workout" picture is made when you tap the button and goes only where you send it.',
   'privacy.keep.h': 'How long we keep it',
   'privacy.keep.p':
-    'While you use the app. As soon as you delete your data, everything disappears from the server immediately. If you have not opened the app for 24 months, the account and its data are deleted automatically; 30 days before that the bot sends a warning in Telegram. Database backups are made every 3 days and kept for about 15 days and then overwritten. Problem reports are deleted with your account.',
+    'While you use the app. As soon as you delete your data, it disappears from the server immediately, and from the backups as they are overwritten, within about 15 days. If you have not opened the app for 24 months, the account and its data are deleted automatically; 30 days before that the bot sends a warning in Telegram. Database backups are made every 3 days and kept for about 15 days and then overwritten. Problem reports are deleted with your account.',
   'privacy.rights.h': 'Your rights',
   'privacy.rights.p':
     'You may get a copy of your data (you can download all workouts as a file in the profile), correct it, delete it, restrict processing, object to it, move it and withdraw consent. Deleting and downloading are in the profile. For the rest, write through "Report a problem". If you think we break the law, you can complain to the State Data Protection Inspectorate of Lithuania (vdai.lrv.lt) or to the authority of your own country.',
@@ -74,7 +74,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'privacy.age.p': 'You can use the app from age 16. If you are under 16, you may not use the app.',
   'privacy.safe.h': 'Data protection',
   'privacy.safe.p':
-    "Data is available only after Telegram's signature is verified, the connection is encrypted, and database backups are made every 3 days. If a breach happens, we will tell you and the inspectorate within the time the law requires.",
+    "Data is available only after Telegram's signature is verified, the connection is encrypted, and database backups are made every 3 days and kept only for that period. If a breach happens, we will tell you and the inspectorate within the time the law requires.",
   'privacy.changes.h': 'Changes',
   'privacy.changes.p':
     'If the policy changes significantly, we will show it in the app and ask for your consent again. Without it the app will not open.',
