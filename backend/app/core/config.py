@@ -42,7 +42,7 @@ class Settings(BaseSettings):
         "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
     )
     rest_compound_seconds: int = 150
-    rest_isolation_seconds: int = 90
+    rest_isolation_seconds: int = 120
     rest_warmup_seconds: int = 60
     # A "rest is over" message disappears on its own after this long.
     rest_message_ttl_seconds: int = 600
