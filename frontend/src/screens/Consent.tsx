@@ -9,7 +9,7 @@ import { Legal, type LegalDoc } from './Legal';
 const ITEMS = [
   { id: 'terms', doc: 'terms' },
   { id: 'privacy', doc: 'privacy' },
-  { id: 'health', doc: 'privacy' },
+  { id: 'health', doc: null },
   { id: 'age', doc: null },
 ] as const satisfies readonly { id: string; doc: LegalDoc | null }[];
 
@@ -54,7 +54,7 @@ export function Consent({ version, onDone }: { version: string; onDone: () => vo
   return (
     <main className="screen consent-screen">
       <h1>{t('consent.title')}</h1>
-      <p>{t('consent.intro')}</p>
+      <p className="hint">{t('consent.intro')}</p>
       <ul className="consent-list">
         {ITEMS.map((item) => (
           <li key={item.id}>
@@ -66,10 +66,7 @@ export function Consent({ version, onDone }: { version: string; onDone: () => vo
                   setAgreed((current) => ({ ...current, [item.id]: event.target.checked }))
                 }
               />
-              <span>
-                {t(`consent.${item.id}` as TranslationKey)}
-                <small className="hint">{t(`consent.${item.id}.hint` as TranslationKey)}</small>
-              </span>
+              <span>{t(`consent.${item.id}` as TranslationKey)}</span>
             </label>
             {item.doc && (
               <button type="button" className="link" onClick={() => setReading(item.doc)}>

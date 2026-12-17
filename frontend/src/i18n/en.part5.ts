@@ -29,22 +29,18 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'legal.terms': 'Terms of use',
   'legal.consent': 'The documents you agreed to:',
   'consent.title': 'Before you start',
-  'consent.intro':
-    'Tick each item yourself so we know you agree. The app will not open until all four are ticked.',
+  'consent.intro': 'Tick all four items yourself to continue.',
   'consent.terms': 'I accept the terms of use',
-  'consent.terms.hint': 'The rules: what this app is, what you can expect, what is not allowed.',
   'consent.privacy': 'I accept the privacy policy',
-  'consent.privacy.hint': 'What we store, why, for how long and how you can control your data.',
   'consent.health':
-    'I consent to the processing of the health data I enter myself: pain, how I feel, body weight',
-  'consent.health.hint':
-    'Entering it is optional. Only the algorithm sees it, to work out suggestions. You can withdraw consent at any time: delete your data in the profile.',
+    'I consent to the processing of the health data I enter myself (pain, how I feel, body weight)',
   'consent.age': 'I am at least 16 years old',
-  'consent.age.hint': 'Under 16 you may not use the app.',
   'consent.submit': 'Continue',
   'consent.back': 'Back',
   'consent.error': 'Could not save. Check your connection and try again.',
-  'legal.updated': 'Edition of 16 December 2026',
+  'legal.updated': 'Edition of 17 December 2026',
+  'legal.terms.lead': 'The rules: what this app is, what you can expect and what is not allowed.',
+  'legal.privacy.lead': 'What we store, why, for how long and how to control your data.',
   'privacy.title': 'Privacy policy',
   'privacy.who.h': 'Who is responsible for the data',
   'privacy.who.p':

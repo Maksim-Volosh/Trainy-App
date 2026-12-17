@@ -24,6 +24,7 @@ export function Legal({ doc }: { doc: LegalDoc }) {
   return (
     <article className="stack legal">
       <h1>{t(`legal.${doc}`)}</h1>
+      <p>{t(`legal.${doc}.lead`)}</p>
       <p className="hint">{t('legal.updated')}</p>
       {doc === 'privacy'
         ? SECTIONS.privacy.map((id) => (

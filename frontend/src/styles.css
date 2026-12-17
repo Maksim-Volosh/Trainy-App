@@ -4844,10 +4844,20 @@ details.card.movable > summary .plan-text small {
   gap: var(--s3);
 }
 
+/* The ticks are a form to get through, not the face of the app: small and quiet. */
+.consent-screen h1 {
+  font-size: 28px;
+}
+
+.consent-list label.check {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
 .consent-list {
   display: flex;
   flex-direction: column;
-  gap: var(--s3);
+  gap: var(--s2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -4869,9 +4879,9 @@ details.card.movable > summary .plan-text small {
 }
 
 .consent-list button.link {
-  min-height: 44px;
+  min-height: 36px;
   margin-left: calc(26px + var(--s2));
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .consent-screen > button:last-child {
