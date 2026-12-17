@@ -3,6 +3,7 @@ import { Icon } from '../icons';
 import { getLanguage, t } from '../i18n';
 import type { TranslationKey } from '../i18n';
 import { articles } from './articles';
+import { TEASERS } from './teasers';
 import type { Group } from './types';
 
 const GROUPS: { group: Group; title: TranslationKey }[] = [
@@ -54,7 +55,7 @@ export function KnowledgeList({ read, onOpen, onSources }: Props) {
                   <li key={article.id}>
                     <Cell
                       title={text?.title}
-                      sub={`${t('knowledge.minutes', { count: `${article.minutes}` })} · ${text?.lead}`}
+                      sub={`${t('knowledge.minutes', { count: `${article.minutes}` })} · ${TEASERS[article.id]?.[getLanguage()] ?? text?.lead}`}
                       value={
                         isRead && (
                           <span

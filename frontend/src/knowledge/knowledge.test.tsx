@@ -7,6 +7,7 @@ import { ArticleScreen } from './ArticleScreen';
 import { KnowledgeList } from './KnowledgeList';
 import { StartCard } from './StartCard';
 import { SOURCES } from './sources';
+import { TEASERS } from './teasers';
 import { SAYS_EN } from './sources.en';
 
 const GROUPS = ['start', 'basics', 'training', 'expert'];
@@ -136,6 +137,18 @@ describe('the card on Today', () => {
       await new Promise((resolve) => setTimeout(resolve, 20));
       expect(container.textContent).toBe('');
       unmount();
+    }
+  });
+});
+
+describe('teasers', () => {
+  it('every article has a short question in both languages', () => {
+    for (const article of ALL_ARTICLES) {
+      for (const language of ['ru', 'en'] as const) {
+        const line = TEASERS[article.id]?.[language];
+        expect(line, `${article.id} ${language}`).toBeTruthy();
+        expect(line.length).toBeLessThanOrEqual(60);
+      }
     }
   });
 });
