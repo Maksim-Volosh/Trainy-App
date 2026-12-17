@@ -72,7 +72,12 @@ describe('knowledge base screens', () => {
   it('shows progress and a mark for read articles, and opens an article', async () => {
     const onOpen = vi.fn();
     render(
-      <KnowledgeList read={[ALL_ARTICLES[0].id]} onOpen={onOpen} onSources={() => undefined} />,
+      <KnowledgeList
+        read={[ALL_ARTICLES[0].id]}
+        onOpen={onOpen}
+        onSources={() => undefined}
+        onVideos={() => undefined}
+      />,
     );
     expect(screen.getByText(`Прочитано 1 из ${ALL_ARTICLES.length}`)).toBeTruthy();
     expect(screen.getAllByRole('img', { name: 'Прочитано' })).toHaveLength(1);

@@ -19,6 +19,7 @@ interface Props {
   onOpenExercise: (id: number) => void;
   onOpenArticle: (id: string) => void;
   onSources: () => void;
+  onVideos: () => void;
   initial?: 'programs' | 'knowledge';
 }
 
@@ -30,6 +31,7 @@ export function ProgramList({
   onOpenExercise,
   onOpenArticle,
   onSources,
+  onVideos,
   initial,
 }: Props) {
   const [section, setSection] = useState<'programs' | 'knowledge'>(initial ?? 'programs');
@@ -68,7 +70,12 @@ export function ProgramList({
       )}
       {hasKnowledge && section === 'knowledge' ? (
         <div key="knowledge" className="seg-body">
-          <KnowledgeList read={read} onOpen={onOpenArticle} onSources={onSources} />
+          <KnowledgeList
+            read={read}
+            onOpen={onOpenArticle}
+            onSources={onSources}
+            onVideos={onVideos}
+          />
         </div>
       ) : (
         <div key="programs" className={hasKnowledge ? 'seg-body' : undefined}>

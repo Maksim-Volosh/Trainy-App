@@ -1681,6 +1681,10 @@ export const ru = {
   'knowledge.apply': 'Применить',
   'knowledge.missing': 'Статья не найдена.',
   'knowledge.allSources': 'Все источники',
+  'knowledge.videos': 'Видео к просмотру',
+  'knowledge.videosTitle': 'Видео к просмотру',
+  'knowledge.videosIntro': 'Видео, которые стоит посмотреть. Ссылка открывается на YouTube.',
+  'knowledge.videoWatch': 'Открыть на YouTube',
   'knowledge.sourcesTitle': 'Источники',
   'knowledge.sourcesIntro':
     'Здесь исследования, на которые опираются статьи. Пересказы короткие и простыми словами; сверяйся с оригиналом по ссылке.',

@@ -296,6 +296,10 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'knowledge.apply': 'Apply',
   'knowledge.missing': 'Article not found.',
   'knowledge.allSources': 'All sources',
+  'knowledge.videos': 'Videos to watch',
+  'knowledge.videosTitle': 'Videos to watch',
+  'knowledge.videosIntro': 'Videos worth watching. The link opens on YouTube.',
+  'knowledge.videoWatch': 'Open on YouTube',
   'knowledge.sourcesTitle': 'Sources',
   'knowledge.sourcesIntro':
     'The studies behind the articles. The summaries are short and in plain words; check the original through the link.',

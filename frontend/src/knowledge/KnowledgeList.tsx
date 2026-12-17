@@ -18,10 +18,11 @@ interface Props {
   read: string[] | null;
   onOpen: (id: string) => void;
   onSources: () => void;
+  onVideos: () => void;
 }
 
 /** The path: articles in one order, numbered through all groups. */
-export function KnowledgeList({ read, onOpen, onSources }: Props) {
+export function KnowledgeList({ read, onOpen, onSources, onVideos }: Props) {
   const list = articles();
   const done = list.filter((a) => read?.includes(a.id)).length;
 
@@ -79,6 +80,9 @@ export function KnowledgeList({ read, onOpen, onSources }: Props) {
       <ul className="group">
         <li>
           <Cell icon="doc" title={t('knowledge.allSources')} onClick={onSources} />
+        </li>
+        <li>
+          <Cell icon="play" title={t('knowledge.videos')} onClick={onVideos} />
         </li>
       </ul>
     </>

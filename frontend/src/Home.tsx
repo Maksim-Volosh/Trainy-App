@@ -21,6 +21,7 @@ import { ProgramEditor } from './screens/ProgramEditor';
 import { ArticleScreen } from './knowledge/ArticleScreen';
 import { setArticleOpener } from './knowledge/open';
 import { SourcesScreen } from './knowledge/SourcesScreen';
+import { VideosScreen } from './knowledge/VideosScreen';
 import type { ApplyTarget } from './knowledge/types';
 import { ProgramList } from './screens/ProgramList';
 import { ImproveProgram } from './screens/ImproveProgram';
@@ -61,7 +62,8 @@ type Route =
   | { name: 'summary'; id: number }
   | { name: 'help'; topic: Topic }
   | { name: 'article'; id: string }
-  | { name: 'sources' };
+  | { name: 'sources' }
+  | { name: 'videos' };
 
 const TABS: { tab: Tab; label: TranslationKey }[] = [
   { tab: 'today', label: 'tab.today' },
@@ -306,6 +308,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onLibrary={() => push({ name: 'list' })}
             onOpenArticle={(id) => push({ name: 'article', id })}
             onSources={() => push({ name: 'sources' })}
+            onVideos={() => push({ name: 'videos' })}
             onOpenExercise={(id) => push({ name: 'card', id, preview: true })}
             onTaken={(program) => {
               refresh();
@@ -326,6 +329,8 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
         );
       case 'sources':
         return <SourcesScreen />;
+      case 'videos':
+        return <VideosScreen />;
       case 'view':
         return (
           <ProgramView
