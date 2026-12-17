@@ -5028,6 +5028,17 @@ details.card.movable > summary .plan-text small {
   padding-left: var(--s5);
 }
 
+/* Text on the page follows the common text edge (--inset): the headings and lists of the body
+   too, not only the paragraphs. Inside a card (the "Trainy" block) nothing is shifted. */
+.know-body > h3,
+.know-body > .know-terms {
+  padding-left: var(--inset);
+}
+
+.know-body > .know-list {
+  padding-left: calc(var(--inset) + var(--s5));
+}
+
 .know-list li + li {
   margin-top: var(--s2);
 }
