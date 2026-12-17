@@ -83,18 +83,22 @@ function shown(element: Element, rect: DOMRect): boolean {
   const room = window.innerHeight - top;
   // A target taller than most of the screen is judged by its upper part.
   const tall = rect.height > room * 0.7;
-  if (rect.top < top || rect.left < 0 || rect.right > window.innerWidth) return false;
-  if (tall ? rect.top > window.innerHeight * 0.6 : rect.bottom > window.innerHeight) return false;
+  if (rect.top < top - 1 || rect.left < -1 || rect.right > window.innerWidth + 1) return false;
+  if (tall ? rect.top > window.innerHeight * 0.6 : rect.bottom > window.innerHeight + 1)
+    return false;
   if (typeof document.elementFromPoint !== 'function') return true;
-  const near = 3;
-  const bottom = tall ? rect.top + 8 : rect.bottom - near;
+  // Not the corners: a rounded button has the page behind its corners. The middle line and
+  // the top and bottom of the middle show whether the target is covered, by a bar or a panel.
+  const middle = rect.left + rect.width / 2;
+  const level = rect.top + rect.height / 2;
+  const upper = tall ? rect.top + 8 : rect.top + rect.height * 0.2;
+  const lower = tall ? rect.top + 8 : rect.bottom - rect.height * 0.2;
   const points = [
-    [rect.left + rect.width / 2, rect.top + near],
-    [rect.left + near, rect.top + near],
-    [rect.right - near, rect.top + near],
-    [rect.left + rect.width / 2, bottom],
-    [rect.left + near, bottom],
-    [rect.right - near, bottom],
+    [middle, level],
+    [middle, upper],
+    [middle, lower],
+    [rect.left + rect.width * 0.25, level],
+    [rect.left + rect.width * 0.75, level],
   ];
   return points.every(([x, y]) => {
     const hit = document.elementFromPoint(x, y);
