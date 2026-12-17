@@ -54,6 +54,10 @@ function Chart({
   );
 }
 
+/** The sets a week per muscle that studies usually name; a guide, shown as a grey band. */
+const USUAL_FROM = 4;
+const USUAL_TO = 10;
+
 function Row({
   trend,
   goal,
@@ -71,7 +75,8 @@ function Row({
 }) {
   const done = trend.sets[at];
   const volume = trend.load[at];
-  const scale = Math.max(done, goal ?? 0, 1);
+  // The scale always reaches the top of the usual range, so that the grey band fits on it.
+  const scale = Math.max(done, goal ?? 0, USUAL_TO);
   return (
     <li className="mus-row">
       <button type="button" aria-expanded={open} onClick={onToggle}>
@@ -83,7 +88,14 @@ function Row({
               : t('mus.of', { done: formatNumber(round(done)), goal: formatNumber(round(goal)) })}
           </span>
         </span>
-        <span className="mus-bar">
+        <span className="mus-bar" title={t('mus.usual')}>
+          <b
+            aria-hidden="true"
+            style={{
+              left: `${(USUAL_FROM / scale) * 100}%`,
+              width: `${((USUAL_TO - USUAL_FROM) / scale) * 100}%`,
+            }}
+          />
           <span
             className={goal !== null && done >= goal ? 'full' : undefined}
             style={{ width: `${(done / scale) * 100}%` }}
@@ -207,7 +219,9 @@ export function MuscleWeek({
           >
             {t('mus.whatIsVolume')}
           </button>
+          <small className="hint">{t('mus.usual')}</small>
           {help && <p className="hint">{t('mus.volumeHelp')}</p>}
+          <p className="hint">{t('mus.startSmall')}</p>
           <ArticleLink id="how-many-sets" />
         </>
       )}
