@@ -4880,7 +4880,9 @@ details.card.movable > summary .plan-text small {
 .consent-list button.link:not(.inline) {
   min-height: 32px;
   padding-left: 0;
-  margin-left: calc(24px + var(--s3));
+  margin-left: calc(
+    24px + var(--s3) + 2px
+  ); /* measured on a phone: the label text sits 2px further in */
   font-size: 14px;
 }
 
