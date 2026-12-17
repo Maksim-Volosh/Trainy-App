@@ -47,7 +47,12 @@ export function ProgramList({
     <>
       <h1>{t('programs.title')}</h1>
       {hasKnowledge && (
-        <div className="seg two" role="group" aria-label={t('programs.title')}>
+        <div
+          className="seg two"
+          role="group"
+          aria-label={t('programs.title')}
+          data-coach="knowledge"
+        >
           <i
             aria-hidden="true"
             style={{ transform: `translateX(${section === 'knowledge' ? 100 : 0}%)` }}

@@ -213,7 +213,6 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'profile.onValue': '{count} of {total} on',
   'profile.restHint':
     "An exercise's own rest and the rest from the program matter more than these numbers.",
-  'progress.targets': 'Change targets',
   'pain.profileHint': 'Always protect: "Profile" → "What to protect".',
   'profile.more': 'More',
   'profile.moreAbout': 'More: {name}',
@@ -236,9 +235,6 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'profile.counterHint': 'Sets per muscle this week: done and planned.',
   'profile.counterMore':
     'Shows how many sets each muscle got since Monday and how many your program gives.\nHelps to notice that some muscle gets little. It does not affect the weight.\nIf you turn it off: the line disappears from "Today", the bars from "Progress".',
-  'profile.targets': 'Muscle targets',
-  'profile.targetsHint':
-    'Sets per week. A target is optional. Usually people advise more sets for lagging muscles and adding little by little. Exact numbers with sources will come later.',
   'profile.export': 'Send all workouts as CSV',
   'profile.exported': 'The file was sent to your chat with the bot.',
   'tired.title': 'Maybe it is time to rest?',

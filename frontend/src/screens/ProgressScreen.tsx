@@ -103,6 +103,7 @@ export function ProgressScreen({ version, onOpen }: Props) {
                     <button
                       type="button"
                       className={`status ${row.status}`}
+                      data-coach="status"
                       aria-haspopup="dialog"
                       onClick={() => setWhy(row.exercise_id)}
                     >

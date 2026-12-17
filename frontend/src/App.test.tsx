@@ -22,6 +22,7 @@ function respond(status: number, body: object = {}, onboarded = true) {
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem('trainy.language', 'ru');
   window.scrollTo = vi.fn();
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
 });
@@ -300,4 +301,13 @@ test('points at one thing at a time and remembers what was seen', async () => {
   });
   fireEvent.click(screen.getByText('Выключить подсказки'));
   await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+});
+
+test('asks for the language once, on the first start, before anything is loaded', () => {
+  localStorage.clear();
+  const fetch = respond(200, { first_name: 'Макс', is_admin: false });
+  render(<App />);
+  expect(screen.getByRole('button', { name: 'Русский' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'English' })).toBeTruthy();
+  expect(fetch).not.toHaveBeenCalled();
 });

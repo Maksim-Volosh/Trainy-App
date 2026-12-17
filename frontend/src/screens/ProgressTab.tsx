@@ -10,7 +10,7 @@ import {
   type ProgressOverview,
   type Today,
 } from '../api/client';
-import { Cell, LoadError, Skeleton } from '../components';
+import { LoadError, Skeleton } from '../components';
 import { formatDate, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
@@ -25,7 +25,7 @@ const SECTIONS = [
 ] as const;
 export type ProgressSection = (typeof SECTIONS)[number][0];
 
-function Week({ version, onTargets }: { version: number; onTargets: () => void }) {
+function Week({ version }: { version: number }) {
   const load = useCallback(() => {
     void version;
     return Promise.all([
@@ -52,13 +52,6 @@ function Week({ version, onTargets }: { version: number; onTargets: () => void }
       ) : (
         <p className="hint">{t('progress.noCounter')}</p>
       )}
-      {muscles && (
-        <ul className="group">
-          <li>
-            <Cell title={t('progress.targets')} onClick={onTargets} />
-          </li>
-        </ul>
-      )}
       <section className="card">
         <h2>{t('progress.weeks')}</h2>
         <ul className="list">
@@ -83,7 +76,6 @@ interface Props {
   initial?: ProgressSection;
   onOpenExercise: (id: number) => void;
   onOpenWorkout: (id: number) => void;
-  onTargets: () => void;
 }
 
 export function ProgressTab(props: Props) {
@@ -111,7 +103,7 @@ export function ProgressTab(props: Props) {
         {section === 'exercises' && (
           <ProgressScreen version={version} onOpen={props.onOpenExercise} />
         )}
-        {section === 'week' && <Week version={version} onTargets={props.onTargets} />}
+        {section === 'week' && <Week version={version} />}
         {section === 'calendar' && (
           <CalendarScreen version={version} onOpen={props.onOpenWorkout} />
         )}

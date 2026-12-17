@@ -11,7 +11,6 @@ import {
   saveSettings,
   type Area,
   type CoachSettings,
-  type Muscle,
   type Profile,
   type ReserveMode,
   type Settings,
@@ -23,7 +22,7 @@ import { Cell, LoadError, Skeleton } from '../components';
 import { parseNumber, weightText } from '../format';
 import { fromDisplay, getUnit, setUnit } from '../units';
 import type { IconName } from '../icons';
-import { getLanguage, options, setLanguage, t, unitLabel, type TranslationKey } from '../i18n';
+import { getLanguage, setLanguage, t, unitLabel, type TranslationKey } from '../i18n';
 import { addToHome, canAddToHome } from '../telegram';
 import { useLoad } from '../useLoad';
 import { ProfileForm, type ProfileField } from './ProfileForm';
@@ -408,30 +407,6 @@ function Switches({ settings, change }: { settings: Settings; change: SaveSettin
   );
 }
 
-function Targets({ settings, change }: { settings: Settings; change: SaveSettings }) {
-  return (
-    <>
-      <p className="hint">{t('profile.targetsHint')}</p>
-      {options<Muscle>('muscle').map((muscle) => (
-        <label key={muscle} className="target">
-          {t(`muscle.${muscle}`)}
-          <input
-            inputMode="numeric"
-            defaultValue={settings.muscle_targets[muscle] ?? ''}
-            onBlur={(event) => {
-              const value = number(event.target.value, 60);
-              const targets = { ...settings.muscle_targets };
-              if (value) targets[muscle] = value;
-              else delete targets[muscle];
-              change({ muscle_targets: targets });
-            }}
-          />
-        </label>
-      ))}
-    </>
-  );
-}
-
 function Questionnaire({ initial, onSaved }: { initial: Profile; onSaved: () => void }) {
   const [profile, setProfile] = useState(initial);
   const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle');
@@ -473,7 +448,6 @@ const TITLES = {
   rest: 'profile.sectionRest',
   coach: 'profile.addons',
   accent: 'profile.accent',
-  targets: 'profile.targets',
   language: 'profile.language',
 } as const;
 export type SettingsSection = keyof typeof TITLES;
@@ -486,7 +460,6 @@ const SECTION_ICONS: Record<SettingsSection, IconName> = {
   rest: 'timer',
   coach: 'bulb',
   accent: 'palette',
-  targets: 'target',
   language: 'swap',
 };
 
@@ -584,12 +557,6 @@ export function SettingsScreen({
         return (
           <SettingsCard initial={app}>
             {(value, change) => <Switches settings={value} change={change} />}
-          </SettingsCard>
-        );
-      case 'targets':
-        return (
-          <SettingsCard initial={app}>
-            {(value, change) => <Targets settings={value} change={change} />}
           </SettingsCard>
         );
       default:

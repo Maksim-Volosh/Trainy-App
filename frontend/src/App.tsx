@@ -12,7 +12,8 @@ import {
   type User,
 } from './api/client';
 import { Home } from './Home';
-import { t } from './i18n';
+import { hasChosenLanguage, t } from './i18n';
+import { LanguageChoice } from './screens/LanguageChoice';
 import { Consent } from './screens/Consent';
 import { Onboarding } from './screens/Onboarding';
 
@@ -88,6 +89,12 @@ function Start({ user }: { user: User }) {
 }
 
 export function App() {
+  // Asked once, before anything is loaded: the language is on the device.
+  if (!hasChosenLanguage()) return <LanguageChoice />;
+  return <Loaded />;
+}
+
+function Loaded() {
   const [state, setState] = useState<State>({ kind: 'loading' });
 
   const load = useCallback(() => {

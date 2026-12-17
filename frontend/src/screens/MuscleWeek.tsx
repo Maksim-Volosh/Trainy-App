@@ -88,7 +88,7 @@ function Row({
               : t('mus.of', { done: formatNumber(round(done)), goal: formatNumber(round(goal)) })}
           </span>
         </span>
-        <span className="mus-bar" title={t('mus.usual')}>
+        <span className="mus-bar" title={t('mus.usual')} data-coach="week-bar">
           <b
             aria-hidden="true"
             style={{
@@ -144,7 +144,7 @@ export function MuscleWeek({
   const [at, setAt] = useState(last);
   const [open, setOpen] = useState<string>();
   if (last < 0) return null;
-  const goals = new Map(volume.map((m) => [m.muscle, m.target ?? m.planned]));
+  const goals = new Map(volume.map((m) => [m.muscle, m.planned]));
   const start = parse(progress.weeks[at]);
   const worked = progress.muscles.filter((m) => m.sets[at] > 0 || (goals.get(m.muscle) ?? 0) > 0);
   const idle = progress.muscles.filter((m) => !worked.includes(m));

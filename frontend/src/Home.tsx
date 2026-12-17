@@ -270,7 +270,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             initial={route.section}
             onOpenExercise={openExercise}
             onOpenWorkout={openWorkout}
-            onTargets={() => push({ name: 'settings', section: 'targets' })}
           />
         );
       case 'profile':

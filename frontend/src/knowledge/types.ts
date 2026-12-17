@@ -27,7 +27,7 @@ export type ChartId = 'protein' | 'fatigue' | 'returns';
 
 /** Where the "Apply" button leads. */
 export type ApplyTarget =
-  | { to: 'settings'; section: 'rest' | 'targets' | 'coach' | 'workout' }
+  | { to: 'settings'; section: 'rest' | 'coach' | 'workout' }
   | { to: 'programs' }
   | { to: 'library' };
 

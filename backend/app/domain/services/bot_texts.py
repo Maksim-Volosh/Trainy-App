@@ -130,23 +130,24 @@ def pick[T](texts: dict[str, T], language: str) -> T:
     return texts["en" if language == "en" else "ru"]
 
 
-# The progress of an exercise changed after a workout; a status is told in plain words.
+# The progress of an exercise changed after a workout; a status is told with the same words as
+# in the app (the keys status.* of the frontend), so that the message and the screen agree.
 PROGRESS_STATUS = {
     "ru": {
         "growing": "растёт",
         "slow": "растёт медленно",
-        "holding": "держится на месте",
-        "plateau": "застой",
-        "decline": "идёт вниз",
-        "low_data": "пока мало данных",
+        "holding": "держится",
+        "plateau": "стоит на месте",
+        "decline": "спад",
+        "low_data": "мало данных",
     },
     "en": {
         "growing": "growing",
         "slow": "growing slowly",
         "holding": "holding",
-        "plateau": "plateau",
-        "decline": "going down",
-        "low_data": "not enough data yet",
+        "plateau": "stuck",
+        "decline": "declining",
+        "low_data": "little data",
     },
 }
 PROGRESS_TITLE = {

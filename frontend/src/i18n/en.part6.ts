@@ -149,6 +149,30 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'coach.progress':
     'At the top the result: what grows and what stalled. Below the exercises: tap any to see the graph.',
   'coachWhy.progress': 'The status of an exercise appears after 6 workouts with it.',
+  'coachTitle.status': 'Exercise status',
+  'coach.status': 'Growing, growing slowly, holding, stuck or declining. Tap to see why.',
+  'coachWhy.status':
+    'We compare the typical result of the latest workouts with the same number of workouts before them.',
+  'coachTitle.chart': 'Graph and calculation',
+  'coach.chart':
+    'Here is the graph and how the status was calculated. The estimated one-rep weight is an estimate from a set, a guide, not a record.',
+  'coachWhy.chart': 'One good or bad day hardly changes the status.',
+  'coachTitle.plateau': 'Progress stands still',
+  'coach.plateau': 'First add a set for this muscle. Leave replacing the exercise for later.',
+  'coachWhy.plateau':
+    'Changing exercises often gets in the way of progress, while a little more work often moves progress.',
+  'coachTitle.week-bar': 'Sets this week',
+  'coach.week-bar':
+    'The coloured bar: how much is done. The tick: how much is planned. The grey band: what is usually enough, 4–10 sets.',
+  'coachWhy.week-bar': 'It is a guide, not a norm: a beginner needs less.',
+  'coachTitle.knowledge': 'Knowledge',
+  'coach.knowledge':
+    'Short articles: how muscles grow, how much to train, what to do when progress stalls.',
+  'coachWhy.knowledge': 'No need to read in order: take what interests you.',
+  'coachTitle.body-weight': 'Body weight',
+  'coach.body-weight': 'Write your body weight once a week: you will see a graph.',
+  'coachWhy.body-weight':
+    'It is also needed for bodyweight exercises such as pull-ups and push-ups.',
   'coachTitle.catalog': 'Ready-made programs',
   'coach.catalog':
     'Programs for different numbers of days are here. Tap any to see the days and take it.',

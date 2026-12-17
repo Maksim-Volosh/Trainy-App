@@ -90,7 +90,7 @@ function Explanation({ why, ...props }: Props & { why: Why }) {
       )}
       <Todo {...props} why={why} />
       {why.trend.length > 0 && (
-        <details className="card">
+        <details className="card" data-coach="chart">
           <summary>{t('why.how')}</summary>
           <p className="hint">{t('why.chartHint')}</p>
           {why.window > 0 && (

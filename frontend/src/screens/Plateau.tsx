@@ -96,6 +96,7 @@ export function PlateauOptions({
               <button
                 type="button"
                 className="choice"
+                data-coach="plateau"
                 onClick={() =>
                   void change((item) => ({
                     sets: Math.min(item.sets + 1, MOST_SETS),
@@ -116,6 +117,7 @@ export function PlateauOptions({
         <button
           type="button"
           className="choice"
+          data-coach="plateau"
           onClick={() =>
             planned && onToday ? setView('where') : planned ? findSimilar() : onToday?.()
           }

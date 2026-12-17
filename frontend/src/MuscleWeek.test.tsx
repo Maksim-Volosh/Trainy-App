@@ -61,9 +61,9 @@ test('shows the start-small hint only to a newcomer, and links the article by it
   expect(screen.getByText(/Начинаешь\?/)).toBeTruthy();
 });
 
-test('an own target replaces the plan', () => {
+test('the goal is the plan of the program, an old own target is not used', () => {
   render(<MuscleWeek progress={progress} volume={[volume('chest', 10, 14)]} />);
-  expect(screen.getByText('12 из 14 подх.')).toBeTruthy();
+  expect(screen.getByText('12 из 10 подх.')).toBeTruthy();
 });
 
 test('leafs through the weeks and opens the details of a muscle', () => {

@@ -77,7 +77,6 @@ export const TRAINING_EN: Record<string, ArticleText> = {
   'how-many-sets': {
     title: 'How many sets',
     lead: 'For growth, people usually take 4 to 10 sets per muscle per week. The more, the higher the growth, but each next set adds less and less.',
-    applyLabel: 'Set muscle targets',
     disagree:
       'An umbrella review of 14 meta-analyses advises at least 10 sets per muscle per week, while a review about training when time is short speaks of 4 or more. We give 4–10 as a guide: a beginner needs less, an experienced person may need more.',
     body: [
@@ -101,9 +100,7 @@ export const TRAINING_EN: Record<string, ArticleText> = {
         'Sets are counted per muscle. The bench press works the chest, shoulders and triceps, so all three get part of the work.',
       ),
       p('"4–10" is a guide, not a norm. People recover differently.'),
-      trainy(
-        'In "Progress" → "Week" you can see how many sets each muscle got. You can set a target number of sets in "Profile"; it is optional.',
-      ),
+      trainy('In "Progress" → "Week" you can see how many sets each muscle got.'),
     ],
   },
   rest: {

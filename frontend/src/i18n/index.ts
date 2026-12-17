@@ -23,6 +23,12 @@ function initialLanguage(): Language {
 
 let language: Language = initialLanguage();
 
+/** False on the very first start: the language is then asked once. */
+export const hasChosenLanguage = (): boolean => {
+  const saved = stored();
+  return saved === 'ru' || saved === 'en';
+};
+
 export const getLanguage = (): Language => language;
 
 /** The locale for dates and numbers. */
