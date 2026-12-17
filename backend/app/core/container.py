@@ -56,6 +56,7 @@ from app.application.use_cases.send_summaries import SendSummaries
 from app.application.use_cases.start_workout import StartWorkout
 from app.application.use_cases.submit_feedback import SubmitFeedback
 from app.application.use_cases.suggest_exercise import SuggestExercise
+from app.application.use_cases.tell_progress import TellProgress
 from app.application.use_cases.update_exercise import UpdateExercise
 from app.application.use_cases.upload_import import UploadImport
 from app.core.config import Settings
@@ -422,20 +423,14 @@ class RequestContainer:
     def get_progress_changes(self) -> GetProgressChanges:
         return GetProgressChanges(WorkoutLogRepository(self._session), self.get_progress())
 
-    def preferences_repository(self) -> PreferencesRepository:
-        return PreferencesRepository(self._session)
+    def tell_progress(self) -> TellProgress:
+        return TellProgress(
+            PreferencesRepository(self._session), self.get_progress_changes(), self._messenger
+        )
 
     @property
     def language(self) -> str:
         return self._language
-
-    @property
-    def messenger(self) -> IMessenger:
-        return self._messenger
-
-    @property
-    def app_url(self) -> str:
-        return self._settings.webapp_url
 
     def list_history(self) -> ListHistory:
         return ListHistory(

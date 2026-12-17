@@ -1,4 +1,3 @@
-import logging
 from datetime import UTC, datetime
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Query, status
@@ -28,10 +27,8 @@ from app.api.schemas.workout import (
 from app.core.container import RequestContainer
 from app.domain.entities.user import UserEntity
 from app.domain.entities.workout import Hardship
-from app.domain.services.progress_message import progress_message
 
 router = APIRouter(tags=["workouts"])
-_logger = logging.getLogger(__name__)
 
 
 async def _respond(container: RequestContainer, user_id: int, workout_id: int) -> WorkoutResponse:
@@ -98,33 +95,11 @@ async def finish_workout(
     kept = await container.finish_workout().execute(user.id, workout_id, datetime.now(UTC))
     if not kept:
         return None
-    await _tell_progress(container, background, user, workout_id)
+    tell = container.tell_progress()
+    text = await tell.prepare(user.id, workout_id, container.language)
+    if text:
+        background.add_task(tell.send, user.telegram_id, text, container.language)
     return await _respond(container, user.id, workout_id)
-
-
-async def _tell_progress(
-    container: RequestContainer, background: BackgroundTasks, user: UserEntity, workout_id: int
-) -> None:
-    """The bot says which exercises changed their progress; never a reason to fail the finish."""
-    try:
-        coach = await container.preferences_repository().get_coach(user.id)
-        if not coach.progress_messages:
-            return
-        changes = await container.get_progress_changes().execute(user.id, workout_id)
-        text = progress_message(
-            [(c.name, c.before.value, c.after.value) for c in changes], container.language
-        )
-        if text:
-            background.add_task(_send, container, user.telegram_id, text)
-    except Exception:
-        _logger.exception("progress message failed")
-
-
-async def _send(container: RequestContainer, telegram_id: int, text: str) -> None:
-    try:
-        await container.messenger.send_reminder(telegram_id, text, "", container.language)
-    except Exception:
-        _logger.warning("progress message was not sent", exc_info=True)
 
 
 @router.get("/workouts/{workout_id}/progress-changes", response_model=list[ProgressChangeResponse])
