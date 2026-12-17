@@ -52,6 +52,7 @@ export const COACH = {
   accents: [],
   timezone: 'UTC',
   weekly_summary: true,
+  progress_messages: true,
   summary_day: 7,
   summary_hour: 19,
 };

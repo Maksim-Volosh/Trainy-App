@@ -290,6 +290,12 @@ function Workout(props: {
           change({ weekly_summary, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone })
         }
       />
+      <Check
+        label="profile.progressMessages"
+        hint="profile.progressMessagesHint"
+        checked={coach.progress_messages}
+        onChange={(progress_messages) => change({ progress_messages })}
+      />
       {coach.weekly_summary && (
         <>
           <label>

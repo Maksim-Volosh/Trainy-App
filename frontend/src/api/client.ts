@@ -252,6 +252,11 @@ export const restoreExercise = (id: number, exerciseId: number) =>
 
 export const getWorkout = (id: number) => request<Workout>('GET', `/workouts/${id}`);
 
+export type ProgressChange = Schemas['ProgressChangeResponse'];
+
+export const getProgressChanges = (id: number) =>
+  request<ProgressChange[]>('GET', `/workouts/${id}/progress-changes`);
+
 export const saveWorkoutDetails = (id: number, data: WorkoutDetails) =>
   request<Workout>('PUT', `/workouts/${id}`, data);
 

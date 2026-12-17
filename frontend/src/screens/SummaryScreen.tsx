@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import { getWorkout, saveWorkoutDetails, type Workout } from '../api/client';
+import { getProgressChanges, getWorkout, saveWorkoutDetails, type Workout } from '../api/client';
 import { Chips, LoadError, Skeleton } from '../components';
 import { RecordMark } from '../RecordMark';
 import { formatSet, formatTimedSet, formatWeight } from '../format';
@@ -19,6 +19,9 @@ const ANSWER_KEYS = { yes: 'summary.yes', no: 'summary.no', as_usual: 'summary.a
 export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void }) {
   const load = useCallback(() => getWorkout(id), [id]);
   const { data: workout, error, reload } = useLoad(load);
+  // A failed read only means no list of changes.
+  const loadChanges = useCallback(() => getProgressChanges(id), [id]);
+  const { data: changes } = useLoad(loadChanges);
   const [answer, setAnswer] = useState<Easier | null>(null);
   const [note, setNote] = useState<string>();
   const [failed, setFailed] = useState(false);
@@ -94,6 +97,30 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
               <span>
                 {item.name}: {formatWeight(set.weight)} × {set.reps}
                 {record.form_returned && <small> · {t('workout.formBack')}</small>}
+              </span>
+            </p>
+          ))}
+        </div>
+      )}
+
+      {Array.isArray(changes) && changes.length > 0 && (
+        <div className="card done-progress">
+          <h2>{t('summary.progress')}</h2>
+          {changes.map((change) => (
+            <p key={change.exercise_id} className="progress-line">
+              <strong>{change.name}</strong>
+              <span>
+                {change.before === 'low_data' ? (
+                  <>{t('summary.progressNew')} </>
+                ) : (
+                  <>
+                    <span className={`status ${change.before}`}>
+                      {t(`status.${change.before}`)}
+                    </span>
+                    {' → '}
+                  </>
+                )}
+                <span className={`status ${change.after}`}>{t(`status.${change.after}`)}</span>
               </span>
             </p>
           ))}

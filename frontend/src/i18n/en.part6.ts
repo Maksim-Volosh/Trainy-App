@@ -327,4 +327,9 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'knowledge.chart.returns.y': 'growth',
   'knowledge.chart.returns.note':
     'A sketch of the idea, not measurements: the first sets give the most, each next one less.',
+  'summary.progress': 'Progress changed',
+  'summary.progressNew': 'now it shows',
+  'profile.progressMessages': 'Message when progress changes',
+  'profile.progressMessagesHint':
+    'After a workout the bot tells you if an exercise changed its progress: for example, stopped growing or started to grow again. The same shows on the summary screen.',
 };

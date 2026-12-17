@@ -1715,4 +1715,9 @@ export const ru = {
   'knowledge.chart.returns.y': 'рост',
   'knowledge.chart.returns.note':
     'Схема идеи, не измерения: первые подходы дают больше всего, каждый следующий меньше.',
+  'summary.progress': 'Прогресс изменился',
+  'summary.progressNew': 'теперь видно',
+  'profile.progressMessages': 'Сообщение, когда прогресс изменился',
+  'profile.progressMessagesHint':
+    'После тренировки бот напишет, если у какого-то упражнения прогресс стал другим: например, перестал расти или снова пошёл вверх. Это же видно на экране итогов.',
 } as const;

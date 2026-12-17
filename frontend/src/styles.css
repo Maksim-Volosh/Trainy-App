@@ -5194,3 +5194,12 @@ details.card.movable > summary .plan-text small {
   background: transparent;
   color: var(--hint);
 }
+
+/* Summary: the exercises whose progress changed, a line each. */
+.done-progress .progress-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}

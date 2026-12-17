@@ -547,6 +547,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/workouts/{workout_id}/progress-changes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Progress Changes */
+    get: operations['get_progress_changes_api_workouts__workout_id__progress_changes_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/workouts/{workout_id}/exercises': {
     parameters: {
       query?: never;
@@ -1278,6 +1295,11 @@ export interface components {
        * @default true
        */
       weekly_summary: boolean;
+      /**
+       * Progress Messages
+       * @default true
+       */
+      progress_messages: boolean;
       /**
        * Summary Day
        * @default 7
@@ -2350,6 +2372,15 @@ export interface components {
       is_active: boolean;
       /** Days */
       days: number;
+    };
+    /** ProgressChangeResponse */
+    ProgressChangeResponse: {
+      /** Exercise Id */
+      exercise_id: number;
+      /** Name */
+      name: string;
+      before: components['schemas']['Status'];
+      after: components['schemas']['Status'];
     };
     /** ProgressResponse */
     ProgressResponse: {
@@ -4639,6 +4670,40 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['WorkoutResponse'] | null;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_progress_changes_api_workouts__workout_id__progress_changes_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path: {
+        workout_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgressChangeResponse'][];
         };
       };
       /** @description Validation Error */
