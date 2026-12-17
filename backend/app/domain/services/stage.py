@@ -62,7 +62,7 @@ class Stage:
         self._share = self._planned_share(current, program)
 
     def _hard_sets(self, workouts: list[WorkoutEntity]) -> dict[str, Decimal]:
-        """Per muscle: sets near the best one of the exercise that day, a helper for half."""
+        """Per muscle: sets near the best one of the exercise that day; main muscles only."""
         found: dict[str, Decimal] = {}
         for workout in workouts:
             for item in workout.exercises:
@@ -82,8 +82,6 @@ class Stage:
                 hard = sum(s >= floor for s in scores)
                 for muscle in exercise.primary_muscles:
                     found[muscle] = found.get(muscle, Decimal(0)) + hard
-                for muscle in exercise.secondary_muscles:
-                    found[muscle] = found.get(muscle, Decimal(0)) + Decimal(hard) / 2
         return {m: (v / self._weeks).quantize(Decimal("0.1")) for m, v in found.items()}
 
     def _planned_share(

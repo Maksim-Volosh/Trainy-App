@@ -43,16 +43,22 @@ const REASONS_SHOWN = 2;
 /** What follows from the numbers, said like a coach: what to change, what stood in the way. */
 function conclusionOf(why: Why): string | null {
   const { stage_start, stage_paused_on, prior } = why;
+  // A pause and the reasons are about what stands in the way: for an exercise that grows
+  // there is nothing to explain.
+  const growing = why.status === 'growing';
+  const kind = why.status === 'slow' ? 'slow' : why.status === 'low_data' ? 'few' : 'stuck';
   const pause =
-    stage_start && stage_paused_on
-      ? t('why.break', { since: formatDate(stage_paused_on), date: formatDate(stage_start) })
+    !growing && stage_start && stage_paused_on
+      ? `${t('why.break', { since: formatDate(stage_paused_on), date: formatDate(stage_start) })} ${t(`why.breakNote.${kind}`)}`
       : null;
   const before = prior
     ? t(prior.regained ? 'why.priorRegained' : 'why.priorNot', {
         set: `${formatWeight(prior.weight)} × ${prior.reps}`,
       })
     : null;
-  const others = why.reasons.filter((r) => !SAID.has(r.code)).slice(0, REASONS_SHOWN);
+  const others = growing
+    ? []
+    : why.reasons.filter((r) => !SAID.has(r.code)).slice(0, REASONS_SHOWN);
   const parts = [
     why.change ? t(`change.${why.change}`) : null,
     pause,

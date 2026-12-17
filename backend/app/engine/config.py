@@ -151,7 +151,9 @@ class EngineConfig:
     reason_workouts_per_week: Decimal = Decimal(2)
     reason_gap_days: int = 14
     reason_exercise_per_week: Decimal = Decimal("0.75")
-    reason_hard_sets: Decimal = Decimal(10)
+    # Below this many hard sets a week the muscle is likely too little worked; the same lower
+    # bound as the usual 4-10 sets a week of the knowledge base.
+    reason_hard_sets: Decimal = Decimal(4)
     hard_set_share: Decimal = Decimal("0.85")
     reason_weight_turns: int = 2
     reason_planned_percent: int = 80

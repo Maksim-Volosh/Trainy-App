@@ -125,6 +125,34 @@ test('after a long pause it shows the stage, what was before it and the reasons'
   expect(screen.getByText(/на мышцу «Грудь»: 4,7/)).toBeTruthy();
 });
 
+test('a pause and the reasons are told only where something stands in the way', async () => {
+  show({
+    ...why,
+    status: 'growing',
+    stage_start: '2020-09-03',
+    stage_paused_on: '2020-07-16',
+    prior: { day: '2020-04-18', weight: 70, reps: 10, regained: true },
+    reasons: [{ code: 'volume', count: null, total: null, value: 3, muscle: 'chest', day: null }],
+  });
+
+  expect(await screen.findByText(/уверенный рост/)).toBeTruthy();
+  expect(screen.queryByText(/Был перерыв/)).toBeNull();
+  expect(screen.queryByText(/на мышцу «Грудь»/)).toBeNull();
+});
+
+test('a pause says what it may do to growth', async () => {
+  show({
+    ...why,
+    status: 'slow',
+    stage_start: '2020-09-03',
+    stage_paused_on: '2020-07-16',
+    prior: { day: '2020-04-18', weight: 70, reps: 10, regained: false },
+    reasons: [],
+  });
+
+  expect(await screen.findByText(/прибавка может быть небольшой/)).toBeTruthy();
+});
+
 test('the chart shows the two groups that are compared', async () => {
   const six = [80, 82, 78, 88, 90, 86].map((e1rm, i) => ({
     date: `2020-11-0${i + 1}`,

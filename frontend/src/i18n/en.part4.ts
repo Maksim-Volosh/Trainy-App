@@ -78,7 +78,7 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
     'You train unevenly: {value} workouts a week on average. The longest gap: from {since} to {date}.',
   'reason.rare': 'You rarely do this exercise: {count} workouts with it, over {total} weeks.',
   'reason.volume':
-    'Hard sets per week for "{muscle}": {value}. For growth people usually take from 10.',
+    'Hard sets per week for "{muscle}": {value}. People usually take 4–10; with fewer, growth is slow.',
   'reason.jumps':
     'The weight goes up and down (up: {count}, down: {total}): reps do not build up on one weight.',
   'reason.skipped': "On program days you do {count} % of the day's exercises on average.",
@@ -89,6 +89,12 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
     'You train steadily but there has been no progress for over 4 weeks. Add a set: the muscles get more work.',
   'change.replace':
     'No progress for 3 months with steady training. Replace it with a similar exercise, for example with dumbbells: it is easier to grow again on a new one.',
+  'why.breakNote.slow':
+    'Because of it the gain may be small: after a pause strength does not come back at once.',
+  'why.breakNote.stuck':
+    'Because of it there may be no growth: after a pause strength does not come back at once. Train more evenly, without long pauses.',
+  'why.breakNote.few':
+    'Because of it there is little data so far. Train evenly and a conclusion will come.',
   'why.break': 'There was a break: no workouts from {since} to {date}.',
   'why.priorRegained': 'Before it you did {set}, that result is already regained.',
   'why.priorNot': 'Before it you did {set}, that result is not regained yet.',

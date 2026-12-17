@@ -115,7 +115,7 @@ def test_each_reason_comes_from_its_own_fact() -> None:
     assert codes(facts(per_week=Decimal("1.4"))) == [ReasonCode.IRREGULAR]
     assert codes(facts(longest_gaps=(17, 9))) == [ReasonCode.IRREGULAR]
     assert codes(facts(done=4)) == [ReasonCode.RARE]
-    assert codes(facts(hard_sets=Decimal("4.7"))) == [ReasonCode.VOLUME]
+    assert codes(facts(hard_sets=Decimal("3.7"))) == [ReasonCode.VOLUME]
     jumping = tuple(map(Decimal, (60, 65, 60, 70, 60, 65)))
     assert codes(facts(weights=jumping)) == [ReasonCode.JUMPS]
     assert codes(facts(weights=tuple(map(Decimal, (60, 60, 65, 65, 70, 70))))) == []
