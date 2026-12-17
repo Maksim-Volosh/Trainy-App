@@ -54,7 +54,7 @@ export function Consent({ version, onDone }: { version: string; onDone: () => vo
   return (
     <main className="screen consent-screen">
       <h1>{t('consent.title')}</h1>
-      <p className="hint">{t('consent.intro')}</p>
+      <p>{t('consent.intro')}</p>
       <ul className="consent-list">
         {ITEMS.map((item) => (
           <li key={item.id}>
