@@ -6,13 +6,7 @@ import { haptic } from '../telegram';
 import { useStages } from './scene';
 
 /** The very first screen: who this is, in a few words, and one button. */
-export function Welcome({
-  onStart,
-  onLegal,
-}: {
-  onStart: () => void;
-  onLegal: (doc: 'privacy' | 'terms') => void;
-}) {
+export function Welcome({ onStart }: { onStart: () => void }) {
   return (
     <main className="screen welcome">
       <h1>{t('onboarding.title')}</h1>
@@ -20,14 +14,6 @@ export function Welcome({
       <button type="button" onClick={onStart}>
         {t('onboarding.start')}
       </button>
-      <div className="consent">
-        <button type="button" className="link" onClick={() => onLegal('terms')}>
-          {t('legal.terms')}
-        </button>
-        <button type="button" className="link" onClick={() => onLegal('privacy')}>
-          {t('legal.privacy')}
-        </button>
-      </div>
     </main>
   );
 }

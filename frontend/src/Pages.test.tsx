@@ -70,13 +70,10 @@ test('the data goes only after the word is written', async () => {
   expect(requests).toEqual([{ method: 'DELETE', url: '/api/me', body: undefined }]);
 });
 
-test('the welcome screen opens the terms and the policy', () => {
-  const onLegal = vi.fn();
-  render(<Welcome onStart={vi.fn()} onLegal={onLegal} />);
+test('the welcome screen has only the start button, no document links', () => {
+  render(<Welcome onStart={vi.fn()} />);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Условия использования' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Политика конфиденциальности' }));
-  expect(onLegal.mock.calls).toEqual([['terms'], ['privacy']]);
+  expect(screen.getAllByRole('button')).toHaveLength(1);
 });
 
 test('the consent screen opens only after every item is ticked, then sends them with the version', async () => {
