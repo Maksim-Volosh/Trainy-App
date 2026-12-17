@@ -57,7 +57,7 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'guide.records.estimate':
     '"Estimated max": the approximate weight you could lift once. It is calculated from weight and reps, you do not need to try it.',
   'guide.records.status':
-    'Progress in the card: growing, growing slowly, holding or stuck (since when), declining (since when), little data. I look at workouts after the last long break; you can include the whole history by tapping the status.',
+    'Progress in the card: growing, growing slowly, holding or plateau (since when), declining (since when), little data. I look at workouts after the last long break; you can include the whole history by tapping the status.',
 
   'guide.more': 'The rest',
   'guide.more.programs': 'A program is days in order. Only one is active: "Today" works from it.',
@@ -150,7 +150,7 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
     'At the top the result: what grows and what stalled. Below the exercises: tap any to see the graph.',
   'coachWhy.progress': 'The status of an exercise appears after 6 workouts with it.',
   'coachTitle.status': 'Exercise status',
-  'coach.status': 'Growing, growing slowly, holding, stuck or declining. Tap to see why.',
+  'coach.status': 'Growing, growing slowly, holding, plateau or declining. Tap to see why.',
   'coachWhy.status':
     'We compare the typical result of the latest workouts with the same number of workouts before them.',
   'coachTitle.chart': 'Graph and calculation',

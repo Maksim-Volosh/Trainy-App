@@ -263,7 +263,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'scene.gap.chip': '5 week break',
   'scene.gap.start': '50 {unit}',
   'scene.gap.note': 'We return to 60 {unit} in a couple of workouts.',
-  'scene.plateau.chip': 'stuck for 3 weeks',
+  'scene.plateau.chip': 'holding for 5 weeks',
   'scene.plateau.title': 'Coach tip. ',
   'scene.plateau.advice': 'Add a set or change the exercise.',
   'scene.time.before': '≈ 62 min',
@@ -298,7 +298,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'reading.forgotten': 'You hardly touch',
   'reading.break':
     'Before {date} your history has a break: over 4 weeks without workouts. After such a pause strength and weight do not come back at once. So I count progress and "stagnation" from {date}, not from the very start: otherwise old records would look like a failure, although you were simply resting.',
-  'reading.stuck': 'Stagnation: {count}',
+  'reading.stuck': 'No growth: {count}',
   'reading.stuckText': 'That many exercises stopped growing. I will suggest what to change.',
   'reading.allGood': 'Every exercise is growing. Keep it up!',
 

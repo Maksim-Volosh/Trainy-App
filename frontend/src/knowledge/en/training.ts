@@ -135,7 +135,7 @@ export const TRAINING_EN: Record<string, ArticleText> = {
       p('Example: 3 × 10 at 40 kg, then 3 × 11, then 3 × 12, then 42.5 kg and 3 × 9.'),
       h('If it does not grow'),
       p(
-        'One session without progress is not a problem: sleep, stress and food matter. If the stall lasts several sessions, see the article "Plateau".',
+        'One session without progress is not a problem: sleep, stress and food matter. If there is no progress for several weeks, see the article "If progress does not grow".',
       ),
       h('Why a log'),
       p(

@@ -118,7 +118,7 @@ export const BASICS_EN: Record<string, ArticleText> = {
         ['Superset', 'Two exercises in a row with no rest between them.'],
         ['Drop set', 'A set where after failure the weight is lowered and you continue.'],
         ['Progression', 'A gradual rise of load: weight, reps or sets.'],
-        ['Plateau', 'Several sessions in a row with no growth in an exercise.'],
+        ['Plateau', 'No progress in an exercise for 12 weeks or more.'],
         [
           'Estimated max',
           'An estimate of the weight you could lift once, from a set of several reps.',

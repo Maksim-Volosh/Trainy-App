@@ -47,7 +47,7 @@ test('the bad news comes first, with since when, and opens its card', async () =
   expect(await screen.findByText('Не растёт 2 из 3.')).toBeTruthy();
   expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual([
     'Спад',
-    'Стоят на месте',
+    'Без роста',
     'Растут',
   ]);
   expect(screen.queryByText('40×8 → 45×8')).toBeNull();
@@ -56,7 +56,7 @@ test('the bad news comes first, with since when, and opens its card', async () =
   expect(screen.queryByText('Жим')).toBeNull();
   fireEvent.click(screen.getByText('Присед'));
   expect(onOpen).toHaveBeenCalledWith(2);
-  fireEvent.click(screen.getByRole('button', { name: /^стоит с 18 апреля 2020.*почему/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^плато с 18 апреля 2020.*почему/ }));
   expect(screen.getByRole('dialog', { name: 'Почему такой вывод' })).toBeTruthy();
 });
 

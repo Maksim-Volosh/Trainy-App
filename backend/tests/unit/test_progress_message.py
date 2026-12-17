@@ -8,8 +8,8 @@ def test_nothing_changed_nothing_to_say() -> None:
 def test_a_change_is_told_in_the_words_of_the_user() -> None:
     text = progress_message([("Жим", "growing", "plateau")], "ru")
     assert text is not None
-    assert "Жим: растёт → стоит на месте" in text
-    assert "Bench: growing → stuck" in (
+    assert "Жим: растёт → плато" in text
+    assert "Bench: growing → plateau" in (
         progress_message([("Bench", "growing", "plateau")], "en") or ""
     )
 

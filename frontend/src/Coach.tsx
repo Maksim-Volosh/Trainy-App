@@ -64,6 +64,26 @@ interface Found {
   /** The target sticks to the screen (a floating button): its box is in screen coordinates and
    * the page is never scrolled for it. */
   pinned: boolean;
+  /** The panel the target scrolls in (a sheet), if it is not the page itself. The page cannot
+   * bring such a target into view: this one is scrolled instead. */
+  scroller: HTMLElement | null;
+}
+
+/** The nearest ancestor that scrolls by itself, not counting the page. */
+function scrollerOf(element: Element): HTMLElement | null {
+  for (
+    let node = element.parentElement;
+    node && node !== document.body;
+    node = node.parentElement
+  ) {
+    const { overflowY } = getComputedStyle(node);
+    if (
+      (overflowY === 'auto' || overflowY === 'scroll') &&
+      node.scrollHeight > node.clientHeight + 1
+    )
+      return node;
+  }
+  return null;
 }
 
 /** The first unseen hint whose element is on screen. */
@@ -82,11 +102,13 @@ function find(seen: readonly string[]): Found | null {
       if (!element.getClientRects().length) continue;
       const { top, left, width, height } = element.getBoundingClientRect();
       const position = getComputedStyle(element).position;
-      const pinned = position === 'fixed' || position === 'sticky';
+      const scroller = scrollerOf(element);
+      // In a scrolling panel the target is placed by screen coordinates, like a floating one.
+      const pinned = position === 'fixed' || position === 'sticky' || scroller !== null;
       const offset = pinned
         ? { top, left }
         : { top: top + window.scrollY, left: left + window.scrollX };
-      return { hint, element, pinned, box: { ...offset, width, height } };
+      return { hint, element, pinned, scroller, box: { ...offset, width, height } };
     }
   }
   return null;
@@ -219,6 +241,15 @@ export function Coach({ seen, onSeen }: { seen: string[]; onSeen: (hints: string
       found.pinned,
     );
     setTop(cardTop);
+    if (found.scroller) {
+      // The panel is scrolled, not the page: the target ends up under the card, in view.
+      const wanted = topInset() + EDGE + (card.current?.offsetHeight ?? 0) + GAP;
+      const delta = found.box.top - wanted;
+      if (Math.abs(delta) > 1) {
+        found.scroller.scrollTo({ top: found.scroller.scrollTop + delta, behavior: 'smooth' });
+      }
+      return;
+    }
     if (Math.abs(scroll - window.scrollY) > 1) {
       // A long way is crossed at once: seconds of scrolling past the whole page tire the eyes.
       const near = Math.abs(scroll - window.scrollY) <= window.innerHeight;

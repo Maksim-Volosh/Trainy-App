@@ -71,8 +71,12 @@ export const TEASERS: Record<string, Record<Language, string>> = {
     en: 'How to come back after a break?',
   },
   plateau: {
-    ru: 'Что делать, если прогресс встал?',
-    en: 'What to do when progress stalls?',
+    ru: 'Когда прогресс считается плато?',
+    en: 'When does progress count as a plateau?',
+  },
+  stalled: {
+    ru: 'Что делать, если прогресс не растёт?',
+    en: 'What to do when progress does not grow?',
   },
   periodization: {
     ru: 'Нужны ли «волны» нагрузки и разгрузка?',

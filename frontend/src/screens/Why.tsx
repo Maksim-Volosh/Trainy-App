@@ -18,7 +18,10 @@ function verdict(why: Why): string {
     if (low_data === 'few' && why.settled > 0) return t('why.settling', { count: `${workouts}` });
     if (stage_start && low_data === 'few')
       return t('why.fewStage', { date: formatDate(stage_start), count: `${workouts}` });
-    return t(`why.${low_data ?? 'few'}`, { date: formatDate(last_date) });
+    return t(`why.${low_data ?? 'few'}`, {
+      date: formatDate(last_date),
+      count: `${workouts}`,
+    });
   }
   if (!then || !now) return '';
   const change = Math.round((now.level / then.level - 1) * 100);
