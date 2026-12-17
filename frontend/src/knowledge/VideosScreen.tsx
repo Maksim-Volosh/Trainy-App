@@ -14,7 +14,9 @@ export function VideosScreen() {
             </a>
             <p>{video.says[getLanguage()]}</p>
             <div className="know-source-meta">
-              <small>{t('knowledge.videoWatch')}</small>
+              <small>
+                {video.channel} · {t('knowledge.videoWatch')}
+              </small>
             </div>
           </li>
         ))}
