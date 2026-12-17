@@ -28,9 +28,9 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'guide.types.work': 'A number: a normal working set.',
   'guide.types.warmup': 'W: warm-up. Does not count for records and hints.',
   'guide.types.drop': 'D: drop set, right after the previous set, without rest, with less weight.',
-  'guide.types.failure': 'F: failure, you could not do even one more rep.',
+  'guide.types.failure': 'F: technical failure: one more rep with good form would not have worked.',
   'guide.types.reserve':
-    '"Reserve": how many reps would you do beyond the logged ones? It is chosen before logging, marking is optional. 0 means "could not do more", 4+ means "it was easy".',
+    '"Reserve": how many reps would you do beyond the logged ones? It is chosen before logging, marking is optional. 0 means "one more rep with good form would not work", 4+ means "it was easy".',
 
   'guide.rest': 'Rest',
   'guide.rest.timer':
@@ -199,7 +199,7 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'setTypeHint.drop':
     'Right after the previous set, without rest, with less weight, to finish the muscle. Marked "D".',
   'setTypeHint.failure':
-    'You could not do even one more rep. No need to mark the reserve. Marked "F".',
+    'One more rep with good form would not have worked. No need to mark the reserve. Marked "F".',
   'weightCaption.barbell': '{unit}, total weight of the barbell',
   'weightCaption.dumbbell': '{unit}, one dumbbell',
   'weightCaption.added': '{unit} on top (your own body does not count)',
