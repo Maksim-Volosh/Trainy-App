@@ -27,7 +27,6 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'delete.close': 'Close',
   'legal.privacy': 'Privacy policy',
   'legal.terms': 'Terms of use',
-  'legal.consent': 'The documents you agreed to:',
   'consent.title': 'Before you start',
   'consent.intro': 'Tick each item yourself. That way we know you agree.',
   'consent.terms': 'I accept the terms of use',

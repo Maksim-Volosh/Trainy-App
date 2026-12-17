@@ -21,7 +21,6 @@ export function Welcome({
         {t('onboarding.start')}
       </button>
       <div className="consent">
-        <p>{t('legal.consent')}</p>
         <button type="button" className="link" onClick={() => onLegal('terms')}>
           {t('legal.terms')}
         </button>
