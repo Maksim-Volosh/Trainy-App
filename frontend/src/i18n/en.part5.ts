@@ -206,10 +206,6 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'onboarding.program': 'A program for you',
   'onboarding.summary': '{days} d in a loop · exercises per day: {exercises} · ≈ {minutes} min',
   'onboarding.allDays': 'Show all days',
-  'onboarding.scheme':
-    'Sets in the program use one weight. The same is suggested in empty workouts, even if you used to do pyramids. You can change the scheme in the program settings.',
-  'onboarding.rotation':
-    'In a loop means the days go one after another, however much time passes between workouts.',
   'onboarding.take': 'Take this program',
   'onboarding.otherPrograms': 'Other programs',
   'onboarding.noProgram': 'No program for now',
