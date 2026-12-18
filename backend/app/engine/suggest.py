@@ -474,6 +474,10 @@ def adjust_during_workout(
             if done.weight <= floor:
                 return Reason(Rule.BOUNDS, Code.AT_FLOOR, done.weight, params)
             lighter = max(lighter, floor)
+            if missed and done.reps == target.reps_low - config.two_steps_miss_reps:
+                two = _lighter(done.weight, step, 2, weight_type)
+                if two is not None:
+                    lighter = min(lighter, two)
             if missed and done.reps <= target.reps_low - config.far_miss_reps and done.weight > 0:
                 # Far under the range: a step is not enough, so the weight is worked out.
                 worked = _weight_for_range(done, target, step, config, floor)

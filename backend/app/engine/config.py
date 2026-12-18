@@ -178,6 +178,8 @@ class EngineConfig:
     # worked out from the estimated maximum, not taken one step down (a single at the limit
     # says nothing about a set of eight). One drop is never deeper than this share of the weight.
     far_miss_reps: int = 4
+    # Three repetitions under the bottom: two steps down for safety, not one.
+    two_steps_miss_reps: int = 3
     far_miss_max_drop: Decimal = Decimal("0.30")
     very_low_reps: int = 4
     rest_more_seconds: int = 60

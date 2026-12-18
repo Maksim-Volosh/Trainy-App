@@ -521,3 +521,11 @@ def test_far_miss_far_above_the_plan_goes_back_to_the_plan() -> None:
     # Without a plan above the set the estimate stands.
     lower = adjust_during_workout(hard("100", 1), STRAIGHT, STEP, CONFIG, planned_weight=None)
     assert lower is not None and lower.weight == Decimal("82.5")
+
+
+def test_three_repetitions_under_the_range_go_two_steps_down() -> None:
+    five = adjust_during_workout(hard("100", 5), STRAIGHT, STEP, CONFIG)
+    six = adjust_during_workout(hard("100", 6), STRAIGHT, STEP, CONFIG)
+
+    assert five is not None and five.weight == Decimal(95)
+    assert six is not None and six.weight == Decimal("97.5")

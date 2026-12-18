@@ -3,7 +3,8 @@ import { createContext } from 'react';
 import { weightText } from '../format';
 import { t } from '../i18n';
 
-const PLATES = [25, 20, 15, 10, 5, 2.5, 1.25];
+// The plates a usual gym has: 20, 10, 5, 2.5 and 1.25 (no 25 or 15).
+const PLATES = [20, 10, 5, 2.5, 1.25];
 
 export interface Gym {
   bar: number;
