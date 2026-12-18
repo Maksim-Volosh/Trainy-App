@@ -19,8 +19,5 @@ reports/
 # Texts collected from other sites stay on this computer only
 tools/exercises/
 tools/animation_videos/videos/
-tools/animation_videos/report.md
 tools/animation_videos/web/
 tools/animation_videos/originals/
-tools/animation_videos/pages_cache.json
-tools/animation_videos/run*.log
