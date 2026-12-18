@@ -481,8 +481,16 @@ interface Offer {
   role?: 'primary' | 'secondary';
 }
 
+/** The lighter weight offered after a drop in reps, if there is one. */
+function tiredOffer(item: WorkoutExercise): number | null {
+  const adjustment = item.adjustment;
+  const lighter = adjustment?.params.lighter;
+  if (adjustment?.code !== 'rest_more' && adjustment?.code !== 'enough_for_today') return null;
+  return lighter === undefined ? null : Number(lighter);
+}
+
 /** Other weights than the one filled in: after an easy workout, or after an easy set. */
-function offersFor(item: WorkoutExercise, nearEnd = false): Offer[] {
+function offersFor(item: WorkoutExercise): Offer[] {
   const { suggestion, adjustment } = item;
   if (adjustment?.code === 'probe_up' && adjustment.weight !== null) {
     const stay = Number(adjustment.params.from);
@@ -507,13 +515,10 @@ function offersFor(item: WorkoutExercise, nearEnd = false): Offer[] {
   ) {
     // Lighter weights are only offered; the weight stays until one is taken.
     const lighter2 = adjustment.params.lighter2;
-    // Near the end of the workout the lighter weight is the advised one.
-    const advised = nearEnd ? ('primary' as const) : undefined;
     return [
       {
         label: t('workout.take', { weight: formatWeight(Number(lighter)) }),
         weight: Number(lighter),
-        role: advised,
       },
       ...(lighter2 === undefined
         ? []
@@ -526,7 +531,6 @@ function offersFor(item: WorkoutExercise, nearEnd = false): Offer[] {
       {
         label: t('workout.keep', { weight: formatWeight(adjustment.weight) }),
         weight: adjustment.weight,
-        role: nearEnd ? ('secondary' as const) : undefined,
       },
     ];
   }
@@ -612,6 +616,9 @@ export function ExerciseBlock(props: Props) {
   const [editing, setEditing] = useState<number | null>(null);
   // A weight taken from an offer, for the sets still to do.
   const [chosen, setChosen] = useState<number | null>(null);
+  // Near the end of the workout the lighter weight after a drop is put in at once;
+  // «keep» takes the former one back.
+  const chosenWeight = chosen ?? (props.nearEnd ? tiredOffer(item) : null);
   const [pending, setPending] = useState<Pending[]>([]);
   // An unusual weight was confirmed: not asked again in this workout.
   const [weightChecked, setWeightChecked] = useState(false);
@@ -643,7 +650,7 @@ export function ExerciseBlock(props: Props) {
   }, [recorded]);
   const count = active ? planned.length || (recorded ? 0 : 1) : 0;
   const ids = sets.queue ?? Array.from({ length: count }, (_, index) => `s${recorded + index + 1}`);
-  const advice = item.suggestion && withTakenWeight(item.suggestion, chosen);
+  const advice = item.suggestion && withTakenWeight(item.suggestion, chosenWeight);
   // Until the server has the set, the next ones repeat it here: the gym may be offline.
   const sent = waiting.at(-1)?.values;
   const repeated =
@@ -663,10 +670,11 @@ export function ExerciseBlock(props: Props) {
         ? (planned[edit.slot] ?? planned.at(-1) ?? fallback)
         : (repeated ?? planned[own ? fromPlan : fromPlan++] ?? planned.at(-1) ?? fallback);
     // An offered weight replaces the working one, not the light sets before it.
-    const offered = chosen !== null && base.weight === (repeated?.weight ?? working ?? base.weight);
+    const offered =
+      chosenWeight !== null && base.weight === (repeated?.weight ?? working ?? base.weight);
     // Reps done with another weight say nothing: a new one starts from the bottom.
-    const anew = offered && chosen !== base.weight && item.plan;
-    const filled = offered ? chosen : (base.weight ?? fallback.weight);
+    const anew = offered && chosenWeight !== base.weight && item.plan;
+    const filled = offered ? chosenWeight : (base.weight ?? fallback.weight);
     const capped = eased !== null && filled !== null ? Math.min(filled, eased) : filled;
     return {
       id,
@@ -686,7 +694,7 @@ export function ExerciseBlock(props: Props) {
   const left = correcting ? rows : rows.slice(1);
 
   // Nothing heavier is offered where it hurt.
-  const offers = item.pain || eased !== null ? [] : offersFor(item, props.nearEnd);
+  const offers = item.pain || eased !== null ? [] : offersFor(item);
   const take = (weight: number) => {
     setChosen(weight);
     sets.forgetValues();

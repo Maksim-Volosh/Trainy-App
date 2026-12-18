@@ -74,7 +74,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'The goal was {weight} {unit} for {goal_reps}. You did {done_weight} × {done_reps} and could do {reserve} more. That is easy, take {weight} for {goal_reps}.',
   'coach.goal_kept':
     'The goal was {weight} {unit} for {goal_reps}. You did {done_weight} × {done_reps}. That is easy, take {weight} for {goal_reps}.',
-  'coach.rest_more': 'Reps fell from {first} to {reps}. Rest longer: +{extra} s',
+  'coach.rest_more': 'Reps fell from {first} to {reps}. Rest longer: +{extra} s.',
   'coach.new_weight_ok': 'That is normal: we are getting used to the new weight.',
   'coach.enough_for_today':
     'Reps dropped a lot. That is enough of this exercise for today, you can move on to the next.',
@@ -143,7 +143,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'reason.readiness_hold': 'You feel so-so: no increase.',
   'reason.at_floor': 'There is nowhere lighter to go.',
   'reason.no_help': 'You do not need the help any more: do it without it.',
-  'reason.rest_more': 'Reps fell from {first} to {reps}. Rest longer: +{extra} s',
+  'reason.rest_more': 'Reps fell from {first} to {reps}. Rest longer: +{extra} s.',
   'reason.enough_for_today':
     'Reps dropped a lot. That is enough of this exercise for today, you can move on to the next.',
   'reason.took_weight': 'A bigger weight is taken: {low}–{high} reps again.',

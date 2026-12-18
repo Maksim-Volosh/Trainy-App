@@ -325,7 +325,7 @@ test('offers the weight a limit held back and a longer rest after a sharp drop',
   };
   await renderScreen();
 
-  expect(screen.getByText('Повторы упали с 12 до 8. Отдохни подольше: +60 с')).toBeTruthy();
+  expect(screen.getByText('Повторы упали с 12 до 8. Отдохни подольше: +60 с.')).toBeTruthy();
   fireEvent.click(screen.getByText('Взять 42,5 кг'));
   expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('42,5');
   fireEvent.click(screen.getByRole('button', { name: '+60 с' }));

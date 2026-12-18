@@ -326,7 +326,7 @@ export const ru = {
     'Цель была {weight} {unit} на {goal_reps}. Ты сделал {done_weight} × {done_reps} и мог ещё {reserve}. Это легко, бери {weight} на {goal_reps}.',
   'coach.goal_kept':
     'Цель была {weight} {unit} на {goal_reps}. Ты сделал {done_weight} × {done_reps}. Это легко, бери {weight} на {goal_reps}.',
-  'coach.rest_more': 'Повторы упали с {first} до {reps}. Отдохни подольше: +{extra} с',
+  'coach.rest_more': 'Повторы упали с {first} до {reps}. Отдохни подольше: +{extra} с.',
   'coach.new_weight_ok': 'Это нормально: привыкаем к новому весу.',
   'coach.enough_for_today':
     'Повторы сильно упали. На сегодня этого упражнения хватит, можно переходить к следующему.',
@@ -392,7 +392,7 @@ export const ru = {
   'reason.readiness_hold': 'Самочувствие так себе: без прибавки.',
   'reason.at_floor': 'Меньше уже некуда.',
   'reason.no_help': 'Помощь уже не нужна: делай без неё.',
-  'reason.rest_more': 'Повторы упали с {first} до {reps}. Отдохни подольше: +{extra} с',
+  'reason.rest_more': 'Повторы упали с {first} до {reps}. Отдохни подольше: +{extra} с.',
   'reason.enough_for_today':
     'Повторы сильно упали. На сегодня этого упражнения хватит, можно переходить к следующему.',
   'reason.took_weight': 'Взят вес больше: снова {low}–{high} повторений.',
@@ -1608,7 +1608,8 @@ export const ru = {
   'workout.set': 'Подход {number}',
   'workout.log': 'Записать подход',
   'workout.allDone': 'Все подходы сделаны.',
-  'workout.tiredEnd': 'Советую взять {weight}: под конец тренировки ты уже устал.',
+  'workout.tiredEnd':
+    'Под конец тренировки ты уже устал, поэтому я поставил {weight}. Хочешь — оставь прежний вес.',
   'workout.newWeightTaken':
     'Молодец! Ты привык к новому весу: {weight} теперь твой рабочий. Дальше добираем до {high}.',
   'workout.newWeightFirst':
