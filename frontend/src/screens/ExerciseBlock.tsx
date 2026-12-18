@@ -81,6 +81,8 @@ interface Props {
   partner?: WorkoutExercise;
   /** There is an exercise after this one to pair with. */
   hasNext: boolean;
+  /** One of the last two exercises of the workout: tiredness speaks for a lighter weight. */
+  nearEnd?: boolean;
   /** Left out of a program day it is a skip; in a free workout it is just removed. */
   fromProgram: boolean;
   pairRest: number | null;
@@ -480,7 +482,7 @@ interface Offer {
 }
 
 /** Other weights than the one filled in: after an easy workout, or after an easy set. */
-function offersFor(item: WorkoutExercise): Offer[] {
+function offersFor(item: WorkoutExercise, nearEnd = false): Offer[] {
   const { suggestion, adjustment } = item;
   if (adjustment?.code === 'probe_up' && adjustment.weight !== null) {
     const stay = Number(adjustment.params.from);
@@ -505,10 +507,13 @@ function offersFor(item: WorkoutExercise): Offer[] {
   ) {
     // Lighter weights are only offered; the weight stays until one is taken.
     const lighter2 = adjustment.params.lighter2;
+    // Near the end of the workout the lighter weight is the advised one.
+    const advised = nearEnd ? ('primary' as const) : undefined;
     return [
       {
         label: t('workout.take', { weight: formatWeight(Number(lighter)) }),
         weight: Number(lighter),
+        role: advised,
       },
       ...(lighter2 === undefined
         ? []
@@ -521,6 +526,7 @@ function offersFor(item: WorkoutExercise): Offer[] {
       {
         label: t('workout.keep', { weight: formatWeight(adjustment.weight) }),
         weight: adjustment.weight,
+        role: nearEnd ? ('secondary' as const) : undefined,
       },
     ];
   }
@@ -680,7 +686,7 @@ export function ExerciseBlock(props: Props) {
   const left = correcting ? rows : rows.slice(1);
 
   // Nothing heavier is offered where it hurt.
-  const offers = item.pain || eased !== null ? [] : offersFor(item);
+  const offers = item.pain || eased !== null ? [] : offersFor(item, props.nearEnd);
   const take = (weight: number) => {
     setChosen(weight);
     sets.forgetValues();
@@ -967,6 +973,10 @@ export function ExerciseBlock(props: Props) {
               weight: item.adjustment.weight === null ? '' : formatWeight(item.adjustment.weight),
             },
           )}
+          {props.nearEnd &&
+            (item.adjustment.code === 'rest_more' || item.adjustment.code === 'enough_for_today') &&
+            item.adjustment.params.lighter !== undefined &&
+            ` ${t('workout.tiredEnd', { weight: formatWeight(Number(item.adjustment.params.lighter)) })}`}
         </p>
       )}
       {active &&
