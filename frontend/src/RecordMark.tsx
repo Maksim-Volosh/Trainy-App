@@ -91,7 +91,7 @@ export function RecordMark({
   // It may sit inside a button of a set: a tap must not open the set as well.
   const stop = (event: MouseEvent | KeyboardEvent) => event.stopPropagation();
   return (
-    <span onClick={stop} onKeyDown={stop}>
+    <span className="record-wrap" onClick={stop} onKeyDown={stop}>
       <span
         role="button"
         tabIndex={0}

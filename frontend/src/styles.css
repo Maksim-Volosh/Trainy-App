@@ -4235,6 +4235,11 @@ button.link.quiet {
   display: none;
 }
 
+.record-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
 .record-mark {
   display: inline-flex;
   align-items: center;
