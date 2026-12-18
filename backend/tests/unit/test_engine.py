@@ -439,9 +439,18 @@ def test_an_easy_workout_also_offers_a_bold_jump() -> None:
 
 
 def test_the_bold_jump_is_capped() -> None:
-    suggestion = run(session(3, *[work("100", 20, reserve=4)] * 3))
+    suggestion = run(session(3, *[work("100", 17, reserve=4)] * 3))
 
     assert options(suggestion) == [(Choice.BOLD, Decimal(110))]
+
+
+def test_far_above_the_range_jumps_by_strength_with_a_careful_choice() -> None:
+    # 20 repetitions against a top of 12: the weight is far too light.
+    suggestion = run(session(3, *[work("100", 20, reserve=4)] * 3))
+
+    assert suggestion.weight == Decimal(115)  # capped at +15 %
+    assert suggestion.main == Code.FAR_ABOVE
+    assert options(suggestion) == [(Choice.CAREFUL, Decimal("112.5"))]
 
 
 def test_an_ordinary_top_has_one_choice() -> None:

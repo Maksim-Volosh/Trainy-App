@@ -87,6 +87,7 @@ class Code(StrEnum):
     PAIN_HOLD = "pain_hold"
     READINESS_HOLD = "readiness_hold"
     BOLD_BY_ANSWER = "bold_by_answer"
+    FAR_ABOVE = "far_above"  # far more repetitions than the range: a jump by strength
     AT_FLOOR = "at_floor"
     NO_HELP = "no_help"
     NEW_WEIGHT_OK = (

@@ -732,3 +732,44 @@ def test_the_progress_names_the_exercise_own_pause() -> None:
     progress = judge_progress(history, days[-1], CONFIG, since=date(2026, 9, 1))
 
     assert (progress.paused_on, progress.back_on) == (date(2026, 9, 1), date(2026, 10, 26))
+
+
+def test_one_lighter_workout_does_not_move_the_next_suggestion() -> None:
+    history = weekly(sets("60", 12, 12, 12), sets("55", 10, 9, 8))
+
+    assert run(history).weight == Decimal("62.5")
+
+
+def test_two_lighter_workouts_running_follow_the_user_weight() -> None:
+    history = weekly(sets("60", 12, 12, 12), sets("55", 10, 9, 8), sets("55", 10, 10, 9))
+
+    assert run(history).weight == Decimal(55)
+
+
+def test_far_above_the_range_jumps_with_a_careful_two_steps() -> None:
+    suggestion = run(weekly(sets("50", 20, 20, 20)))
+
+    assert suggestion.main == Code.FAR_ABOVE
+    assert suggestion.weight == Decimal("57.5")
+    assert [(o.choice, o.weight) for o in suggestion.options] == [(Choice.CAREFUL, Decimal(55))]
+
+
+def test_a_heavier_set_in_the_range_counts_toward_the_sets() -> None:
+    suggestion = run(weekly((work("60", 12), work("65", 8), work("60", 12))))
+
+    assert suggestion.weight == Decimal("62.5")
+    assert suggestion.main == Code.TOP_REACHED
+
+
+def test_a_descending_ladder_keeps_its_heaviest_weight() -> None:
+    assert run(weekly((work("65", 8), work("60", 10), work("55", 12)))).weight == Decimal(65)
+
+
+def test_the_same_fewer_sets_three_workouts_running_ask_to_plan_them() -> None:
+    two = sets("60", 12, 12)
+    suggestion = run(weekly(two, two, two))
+
+    assert suggestion.main == Code.SETS_SHORT
+    assert suggestion.reasons[-1].params["fewer"] == "2"
+    assert "fewer" not in run(weekly(two, two)).reasons[-1].params
+    assert run(weekly(two, two, two), replace(STRAIGHT, sets=2)).weight == Decimal("62.5")

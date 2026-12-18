@@ -147,6 +147,16 @@ def _choose(
         draft = draft.explain(Rule.DOUBLE_PROGRESSION, Code.MORE_REPS, last_weight, **params)
         return draft, top, (heavier,)
 
+    if all(s.reps >= target.reps_high + config.far_above_reps for s in sets) and last_weight > 0:
+        jump = bold_weight(
+            sets, _middle(target), config.bold_reserve, config.far_above_cap, facts.step
+        )
+        if jump > draft.weight:
+            careful = Option(Choice.CAREFUL, jump - facts.step)
+            reps = min(s.reps for s in sets)
+            draft = draft.explain(Rule.DOUBLE_PROGRESSION, Code.FAR_ABOVE, jump, reps=reps)
+            return draft, target.reps_high, (careful,)
+
     clearly_easy = all(s.reps >= target.reps_high + config.offer_extra_reps for s in sets) or (
         facts.addons.reserve
         and all(s.reps >= _middle(target) for s in sets)
@@ -264,9 +274,8 @@ def _find_proven(facts: Facts, config: EngineConfig) -> _Proven | None:
             found = (max(full), index)
     if current <= 0 or found is None:
         return None
-    # Two light workouts running are a step down taken on purpose.
-    light = found[0] * config.light_day_share
-    if all(working_weight(x, target.scheme, low, high) <= light for x in recent[-2:]):
+    # Two lighter workouts running are a step down taken on purpose: follow the user.
+    if all(working_weight(x, target.scheme, low, high) < found[0] for x in recent[-2:]):
         return None
     weight, index = found
     # Falling short with it since then takes the proof back.

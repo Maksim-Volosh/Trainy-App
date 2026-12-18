@@ -66,6 +66,23 @@ def missed(session: Session, facts: Facts) -> bool:
     return any(s.reps < facts.target.reps_low for s in planned_sets(session, facts))
 
 
+def _sets_short(draft: Draft, facts: Facts, config: EngineConfig, top: int) -> Draft:
+    """Fewer sets than planned, all of them good: the weight waits for the rest.
+
+    The same smaller number several workouts running is the user's own choice: `fewer`
+    asks whether the plan should have that many.
+    """
+    done = len(planned_sets(facts.history[-1], facts))
+    params: dict[str, object] = {"top": top, "done": done, "sets": facts.target.sets}
+    recent = facts.history[-config.fewer_sets_workouts :]
+    if len(recent) == config.fewer_sets_workouts and all(
+        len(sets := planned_sets(session, facts)) == done and all(s.reps >= top for s in sets)
+        for session in recent
+    ):
+        params["fewer"] = done
+    return draft.explain(Rule.DOUBLE_PROGRESSION, Code.SETS_SHORT, draft.weight, **params)
+
+
 def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     last = facts.history[-1]
     sets = planned_sets(last, facts)
@@ -73,14 +90,7 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
         if missed(last, facts):
             return draft  # the failure rule explains what happens next
         if facts.target.scheme != Scheme.PYRAMID and len(sets) < facts.target.sets:
-            return draft.explain(
-                Rule.DOUBLE_PROGRESSION,
-                Code.SETS_SHORT,
-                draft.weight,
-                top=facts.target.reps_low,
-                done=len(sets),
-                sets=facts.target.sets,
-            )
+            return _sets_short(draft, facts, config, facts.target.reps_low)
         return draft.explain(
             Rule.DOUBLE_PROGRESSION, Code.ALL_DONE, draft.weight + facts.step, step=facts.step
         )
@@ -102,14 +112,7 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
             step=facts.step,
         )
     if all(s.reps >= high for s in sets):
-        return draft.explain(
-            Rule.DOUBLE_PROGRESSION,
-            Code.SETS_SHORT,
-            draft.weight,
-            top=high,
-            done=len(sets),
-            sets=facts.target.sets,
-        )
+        return _sets_short(draft, facts, config, high)
     # The weight was reached only after a set to failure with a heavier one: told as it was.
     heavier = [
         s.weight

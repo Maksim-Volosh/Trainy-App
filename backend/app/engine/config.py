@@ -95,6 +95,12 @@ class EngineConfig:
     # repetitions left, and never add more than this share at once.
     bold_reserve: int = 2
     bold_cap: Decimal = Decimal("0.10")
+    # This many repetitions above the range in every set: the weight is clearly too light,
+    # it jumps by the estimated strength at once, up to this share.
+    far_above_reps: int = 6
+    far_above_cap: Decimal = Decimal("0.15")
+    # Fewer sets than planned, all good, this many workouts running: ask to plan that many.
+    fewer_sets_workouts: int = 3
     # A step heavier than this share of the weight is a jump: repetitions grow first,
     # up to this many above the range.
     big_step: Decimal = Decimal("0.10")

@@ -1,6 +1,7 @@
 """How a logged session is read: which sets count and which weight they were done at."""
 
 from collections import Counter
+from dataclasses import replace
 from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal
 
 from app.engine.config import IMPORT_WARMUP_SHARE
@@ -102,9 +103,25 @@ def observed_step(history: tuple[Session, ...], step: Decimal) -> Decimal:
 def judged_sets(
     session: Session, scheme: Scheme, reps_low: int, reps_high: int | None = None
 ) -> list[SetFact]:
-    """The sets the progression rules look at."""
+    """The sets the progression rules look at.
+
+    A heavier set that reached the range, among the sets at the working weight, is more than
+    a top set at it: it counts as one, so going heavier for a set never holds the weight back.
+    """
     weight = working_weight(session, scheme, reps_low, reps_high)
-    return [s for s in counted_sets(session) if s.weight == weight]
+    sets = counted_sets(session)
+    judged = []
+    for index, fact in enumerate(sets):
+        if fact.weight == weight:
+            judged.append(fact)
+        elif (
+            fact.weight > weight
+            and fact.reps >= reps_low
+            and not _lowered_after(sets, index, reps_low, reps_high)
+        ):
+            top = max(fact.reps, reps_high or fact.reps)
+            judged.append(replace(fact, weight=weight, reps=top))
+    return judged
 
 
 def reserve_of(fact: SetFact) -> int | None:

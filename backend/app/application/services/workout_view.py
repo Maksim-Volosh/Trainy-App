@@ -63,7 +63,7 @@ from app.engine.types import (
 from app.engine.types import WeightType as EngineWeightType
 
 # The main reasons that add weight by the suggestion itself.
-_ADDS_WEIGHT = (Code.TOP_REACHED, Code.ALL_DONE, Code.TOO_EASY)
+_ADDS_WEIGHT = (Code.TOP_REACHED, Code.ALL_DONE, Code.TOO_EASY, Code.FAR_ABOVE)
 # A new weight still being got used to, the second workout with it or later.
 _ADAPTING = (Code.NEW_WEIGHT_AGAIN, Code.MISSED_GROWING)
 
