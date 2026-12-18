@@ -3,7 +3,7 @@ import logging
 from app.application.use_cases.get_progress_changes import GetProgressChanges
 from app.domain.interfaces.messenger import IMessenger
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
-from app.domain.services.progress_message import progress_message
+from app.domain.services.progress_message import ProgressLine, progress_message
 
 _logger = logging.getLogger(__name__)
 
@@ -21,7 +21,9 @@ class TellProgress:
         self._changes = changes
         self._messenger = messenger
 
-    async def prepare(self, user_id: int, workout_id: int, language: str) -> str | None:
+    async def prepare(
+        self, user_id: int, workout_id: int, language: str, unit: str = "kg"
+    ) -> str | None:
         """The text to send, or None when there is nothing to tell or the user turned it off.
 
         Never a reason to fail the finish of a workout.
@@ -31,7 +33,14 @@ class TellProgress:
                 return None
             changes = await self._changes.execute(user_id, workout_id)
             return progress_message(
-                [(c.name, c.before.value, c.after.value) for c in changes], language
+                [
+                    ProgressLine(
+                        c.name, c.before.value, c.after.value, c.level_before, c.level_after
+                    )
+                    for c in changes
+                ],
+                language,
+                unit,
             )
         except Exception:
             _logger.exception("progress message failed")

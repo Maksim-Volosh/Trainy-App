@@ -1,3 +1,4 @@
+import { getUnit } from '../units';
 import { getLanguage } from '../i18n';
 import { notify, type Notice } from '../notify';
 import type { components } from './schema';
@@ -92,6 +93,7 @@ async function request<T>(
     headers: {
       'X-Init-Data': window.Telegram?.WebApp.initData ?? '',
       'X-Language': getLanguage(),
+      'X-Unit': getUnit(),
       ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
     },
     body: body === undefined ? undefined : JSON.stringify(body),

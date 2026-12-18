@@ -50,6 +50,7 @@ class ExerciseProgress:
     workouts: int  # with the exercise, in what is judged
     prior: PriorBest | None  # the best set before the stage
     reasons: tuple[Reason, ...]  # only where it is not growing
+    level: Decimal | None = None  # the typical result now, as a weight for one repetition
 
 
 @dataclass(frozen=True)
@@ -171,6 +172,7 @@ class GetProgress:
                 reasons=()
                 if progress.status == Status.GROWING
                 else stage.reasons(exercise, done, body),
+                level=None if progress.now is None else progress.now.level,
             )
             rows.append((done[-1].day, row))
         rows.sort(key=lambda row: (-row[0].toordinal(), row[1].name, row[1].exercise_id))

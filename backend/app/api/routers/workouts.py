@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, Query, status
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.workout import (
@@ -91,12 +91,13 @@ async def finish_workout(
     background: BackgroundTasks,
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
+    x_unit: str = Header(default="kg"),
 ) -> WorkoutResponse | None:
     kept = await container.finish_workout().execute(user.id, workout_id, datetime.now(UTC))
     if not kept:
         return None
     tell = container.tell_progress()
-    text = await tell.prepare(user.id, workout_id, container.language)
+    text = await tell.prepare(user.id, workout_id, container.language, x_unit)
     if text:
         background.add_task(tell.send, user.telegram_id, text, container.language)
     return await _respond(container, user.id, workout_id)

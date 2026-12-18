@@ -198,3 +198,16 @@ PROGRESS_TITLE = {
 }
 PROGRESS_NEW = {"ru": "{name}: теперь видно, {after}", "en": "{name}: now it shows, {after}"}
 PROGRESS_LINE = {"ru": "{name}: {before} → {after}", "en": "{name}: {before} → {after}"}
+# The typical result as a weight for one repetition, when it moved.
+PROGRESS_LEVEL = {
+    "ru": " (уровень {start} → {end} {unit} на один раз)",
+    "en": " (level {start} → {end} {unit} for one rep)",
+}
+# Off the plateau with a higher level, but not enough of it for «growing».
+PROGRESS_OFF_PLATEAU = {
+    "ru": "{name}: было плато, теперь держится — уровень вырос с {start} до {end} {unit} "
+    "на один раз. Для «растёт» нужно ещё немного.",
+    "en": "{name}: was a plateau, now holding — the level rose from {start} to {end} {unit} "
+    "for one rep. A little more is needed for «growing».",
+}
+UNIT_WORD = {"ru": {"kg": "кг", "lb": "фнт"}, "en": {"kg": "kg", "lb": "lb"}}

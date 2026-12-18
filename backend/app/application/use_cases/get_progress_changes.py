@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from decimal import Decimal
 
 from app.application.use_cases.get_progress import GetProgress
 from app.domain.exceptions import WorkoutNotFoundError
@@ -12,6 +13,8 @@ class ProgressChange:
     name: str
     before: Status  # LOW_DATA when there was nothing to judge by
     after: Status
+    level_before: Decimal | None = None  # the typical result, as a weight for one repetition
+    level_after: Decimal | None = None
 
 
 class GetProgressChanges:
@@ -35,6 +38,7 @@ class GetProgressChanges:
         before = await self._progress.execute(user_id, day, "stage", [*earlier])
         after = await self._progress.execute(user_id, day, "stage", [*earlier, target])
         was = {row.exercise_id: row.status for row in before.exercises}
+        levels = {row.exercise_id: row.level for row in before.exercises}
         done = {item.exercise_id for item in target.exercises if item.sets}
         changes = []
         for row in after.exercises:
@@ -42,5 +46,14 @@ class GetProgressChanges:
                 continue
             previous = was.get(row.exercise_id, Status.LOW_DATA)
             if previous != row.status:
-                changes.append(ProgressChange(row.exercise_id, row.name, previous, row.status))
+                changes.append(
+                    ProgressChange(
+                        row.exercise_id,
+                        row.name,
+                        previous,
+                        row.status,
+                        levels.get(row.exercise_id),
+                        row.level,
+                    )
+                )
         return changes
