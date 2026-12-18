@@ -30,7 +30,10 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'coach.too_easy': 'Last time it was easy, with a good reserve. Adding {step} {unit}.',
   'coach.limit_reached':
     'Everything was done, but every set was at the limit. We hold this weight once, then add.',
-  'coach.missed_once': 'Last time one set was below {low}. It happens: same weight again.',
+  'coach.missed_once':
+    'Last time it was {weight} × {reps}, and {low} is the bottom. It happens: same weight again.',
+  'coach.missed_once_before':
+    'Last time it was {weight} × {reps}, and on {day} you did {weight} × {best}. Looks like an off day: {weight} again.',
   'coach.missed_twice':
     'Twice in a row below {low}. We go back to {weight} and build up calmly again.',
   'coach.missed_far':

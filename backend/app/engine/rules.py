@@ -264,7 +264,19 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
             back = min(back, lighter[0])
         return draft.explain(Rule.FAILURE, Code.MISSED_FAR, back, low=low, reps=typical)
     if not twice:
-        return draft.explain(Rule.FAILURE, Code.MISSED_ONCE, weight, low=low)
+        # The numbers of the miss, and of the last good workout at this weight if there was one.
+        said: dict[str, object] = {
+            "low": low,
+            "reps": min(s.reps for s in planned_sets(last, facts)),
+        }
+        for earlier in reversed(facts.history[:-1]):
+            if working_weight(
+                earlier, scheme, facts.target.reps_low, facts.target.reps_high
+            ) == weight and not missed(earlier, facts):
+                said["best"] = max(s.reps for s in planned_sets(earlier, facts))
+                said["day"] = earlier.day.isoformat()
+                break
+        return draft.explain(Rule.FAILURE, Code.MISSED_ONCE, weight, **said)
     back = lighter[0] if lighter else weight - facts.step
     return draft.explain(Rule.FAILURE, Code.MISSED_TWICE, back, low=low)
 

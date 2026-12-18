@@ -672,3 +672,20 @@ def test_growth_at_a_weight_that_is_not_new_does_not_hold_it() -> None:
     history = weekly(sets("60", 8, 8, 8), sets("60", 7, 6, 6), sets("60", 7, 7, 6))
 
     assert (run(history).weight, run(history).main) == (Decimal("57.5"), Code.MISSED_TWICE)
+
+
+def test_a_single_miss_names_the_last_good_workout_at_that_weight() -> None:
+    history = weekly(
+        sets("22.5", 10, 11),
+        sets("25", 10, 10, 9),
+        (work("25", 8), hard("25", 6), hard("22.5", 10)),
+    )
+
+    reason = run(history).reasons[-1]
+
+    assert (reason.code, reason.params["reps"], reason.params["best"]) == (
+        Code.MISSED_ONCE,
+        "6",
+        "10",
+    )
+    assert reason.params["day"] == (TODAY - timedelta(days=14)).isoformat()
