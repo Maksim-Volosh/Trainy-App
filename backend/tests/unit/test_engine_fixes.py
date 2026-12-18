@@ -640,7 +640,7 @@ def test_a_new_weight_with_reps_to_spare_gets_no_word() -> None:
 def test_the_new_weight_is_tried_again_after_a_workout_with_a_dropped_set() -> None:
     history = weekly(sets("60", 12, 12, 12), (_set(8), _set(6), _set(10, weight="60")))
 
-    assert (run(history).weight, run(history).main) == (Decimal(65), Code.MISSED_ONCE)
+    assert (run(history).weight, run(history).main) == (Decimal(65), Code.NEW_WEIGHT_AGAIN)
 
 
 def test_more_reps_at_the_new_weight_keep_it_a_third_time() -> None:
@@ -652,4 +652,23 @@ def test_more_reps_at_the_new_weight_keep_it_a_third_time() -> None:
 def test_no_growth_at_the_new_weight_goes_back_to_the_old_one() -> None:
     history = weekly(sets("60", 12, 12, 12), sets("65", 8, 7, 6), sets("65", 8, 7, 6))
 
-    assert (run(history).weight, run(history).main) == (Decimal(60), Code.MISSED_TWICE)
+    assert (run(history).weight, run(history).main) == (Decimal(60), Code.NEW_WEIGHT_BACK)
+
+
+def test_a_new_weight_missed_once_is_tried_again_with_the_former_one_named() -> None:
+    suggestion = run(weekly(sets("60", 12, 12, 12), sets("65", 8, 7, 6)))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(65), Code.NEW_WEIGHT_AGAIN)
+    assert suggestion.reasons[-1].params["former"] == "60"
+
+
+def test_a_new_weight_done_for_the_range_goes_on_as_usual() -> None:
+    suggestion = run(weekly(sets("60", 12, 12, 12), sets("65", 8, 8, 8)))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(65), Code.ADD_REPS)
+
+
+def test_growth_at_a_weight_that_is_not_new_does_not_hold_it() -> None:
+    history = weekly(sets("60", 8, 8, 8), sets("60", 7, 6, 6), sets("60", 7, 7, 6))
+
+    assert (run(history).weight, run(history).main) == (Decimal("57.5"), Code.MISSED_TWICE)

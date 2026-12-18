@@ -178,7 +178,8 @@ def test_first_miss_holds_the_weight() -> None:
     )
 
     assert suggestion.weight == Decimal("22.5")
-    assert codes(suggestion)[-1] == Code.MISSED_ONCE
+    # The weight was just added: tried a second time (the new-weight rule of 2026-12-18).
+    assert codes(suggestion)[-1] == Code.NEW_WEIGHT_AGAIN
 
 
 def test_second_miss_returns_the_previous_weight() -> None:
@@ -187,7 +188,7 @@ def test_second_miss_returns_the_previous_weight() -> None:
     suggestion = run(session(9, *[work("20", 12)] * 3), session(6, *missed), session(3, *missed))
 
     assert suggestion.weight == Decimal(20)
-    assert codes(suggestion)[-1] == Code.MISSED_TWICE
+    assert codes(suggestion)[-1] == Code.NEW_WEIGHT_BACK
 
 
 def test_pyramid_of_the_owner() -> None:

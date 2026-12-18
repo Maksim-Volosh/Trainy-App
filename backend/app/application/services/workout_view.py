@@ -64,6 +64,8 @@ from app.engine.types import WeightType as EngineWeightType
 
 # The main reasons that add weight by the suggestion itself.
 _ADDS_WEIGHT = (Code.TOP_REACHED, Code.ALL_DONE, Code.TOO_EASY)
+# A new weight still being got used to, the second workout with it or later.
+_ADAPTING = (Code.NEW_WEIGHT_AGAIN, Code.MISSED_GROWING)
 
 
 @dataclass(frozen=True)
@@ -314,9 +316,14 @@ class WorkoutViewBuilder:
                 and added.weight is not None
                 and before_weight is not None
                 and added.weight > before_weight
-                and decision.weight == added.weight
                 else None
             )
+            # The second workout with it: the former weight comes with the reason.
+            adapting = next((r for r in added.reasons if r.code in _ADAPTING), None)
+            if adapting is not None and added.main == adapting.code:
+                new_weight_from = Decimal(adapting.params["former"])
+            if decision.weight != added.weight:
+                new_weight_from = None
             suggestion = replace(suggestion, decision=decision)
             done_counted = counted(done)
             offered = worth_suggesting(

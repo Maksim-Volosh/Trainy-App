@@ -64,7 +64,9 @@ class Code(StrEnum):
     TOO_EASY = "too_easy"
     MISSED_ONCE = "missed_once"
     MISSED_TWICE = "missed_twice"
-    MISSED_GROWING = "missed_growing"  # missed again at the same weight, but with more reps
+    MISSED_GROWING = "missed_growing"  # a new weight missed again, but with more reps: kept
+    NEW_WEIGHT_AGAIN = "new_weight_again"  # a new weight missed once: tried a second time
+    NEW_WEIGHT_BACK = "new_weight_back"  # a new weight missed twice, no growth: the former one
     MISSED_FAR = "missed_far"  # the sets fell far under the range: two steps down at once
     ROTATION_HOLD = "rotation_hold"
     LONG_GAP_HOLD = "long_gap_hold"  # long since this exercise, muscles worked: usual weight

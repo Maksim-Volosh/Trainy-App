@@ -170,7 +170,72 @@ def apply_reserve(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     return draft
 
 
+def _heaviest(session: Session) -> Decimal | None:
+    return max((s.weight for s in counted_sets(session)), default=None)
+
+
+def _reached_top(session: Session, facts: Facts) -> bool:
+    """Every planned set done and at the top: what makes the suggestion add weight."""
+    sets = planned_sets(session, facts)
+    if len(sets) < facts.target.sets or missed(session, facts):
+        return False
+    return facts.target.progression == Progression.EVERY or all(
+        s.reps >= facts.target.reps_high for s in sets
+    )
+
+
+def new_weight(facts: Facts) -> tuple[Decimal, Decimal, int] | None:
+    """The weight the latest workouts try after the suggestion added it, the former one and
+    how many workouts tried it; None when the weight is not new.
+
+    The heaviest set counts, not the working weight: lowered after a hard set, a workout still
+    tried the new weight.
+    """
+    if facts.target.scheme == Scheme.PYRAMID:
+        return None
+    history = facts.history
+    weight = _heaviest(history[-1])
+    if weight is None or weight <= 0:
+        return None
+    count = 0
+    for session in reversed(history):
+        if _heaviest(session) != weight:
+            break
+        count += 1
+    if count == len(history):
+        return None
+    before = history[-count - 1]
+    target = facts.target
+    former = working_weight(before, target.scheme, target.reps_low, target.reps_high)
+    added = Decimal(0) < weight - former <= 2 * facts.step
+    if not added or not _reached_top(before, facts):
+        return None
+    return weight, former, count
+
+
+def _apply_new_weight(draft: Draft, facts: Facts) -> Draft | None:
+    """Two workouts to get used to a weight just added (owner's rule, 2026-12-18)."""
+    new = new_weight(facts)
+    if new is None:
+        return None
+    weight, former, count = new
+    low, wanted = facts.target.reps_low, facts.target.sets
+    last = facts.history[-1]
+    tried = [s for s in counted_sets(last) if s.weight == weight][:wanted]
+    if len(tried) >= wanted and all(s.reps >= low for s in tried):
+        return None  # got used to it: the usual progression goes on
+    if count == 1:
+        return draft.explain(Rule.FAILURE, Code.NEW_WEIGHT_AGAIN, weight, low=low, former=former)
+    before = [s for s in counted_sets(facts.history[-2]) if s.weight == weight][:wanted]
+    if sum(s.reps for s in tried) > sum(s.reps for s in before):
+        return draft.explain(Rule.FAILURE, Code.MISSED_GROWING, weight, low=low, former=former)
+    return draft.explain(Rule.FAILURE, Code.NEW_WEIGHT_BACK, former, low=low, new=weight)
+
+
 def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
+    adapting = _apply_new_weight(draft, facts)
+    if adapting is not None:
+        return adapting
     last = facts.history[-1]
     if not missed(last, facts):
         return draft
@@ -200,12 +265,6 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         return draft.explain(Rule.FAILURE, Code.MISSED_FAR, back, low=low, reps=typical)
     if not twice:
         return draft.explain(Rule.FAILURE, Code.MISSED_ONCE, weight, low=low)
-    assert previous is not None
-    # Still short, but more reps than last time: the weight is being got used to.
-    reps_now = sum(s.reps for s in planned_sets(last, facts))
-    reps_before = sum(s.reps for s in planned_sets(previous, facts))
-    if reps_now > reps_before:
-        return draft.explain(Rule.FAILURE, Code.MISSED_GROWING, weight, low=low)
     back = lighter[0] if lighter else weight - facts.step
     return draft.explain(Rule.FAILURE, Code.MISSED_TWICE, back, low=low)
 

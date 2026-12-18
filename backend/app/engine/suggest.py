@@ -466,7 +466,12 @@ def adjust_during_workout(
         if done.reps < slack and not last_set:
             # Back to the weight that was done for the whole range; the new one is tried again
             # next time all the same.
-            params = {"low": str(target.reps_low), "high": str(target.reps_high), "back": "1"}
+            params = {
+                "low": str(target.reps_low),
+                "high": str(target.reps_high),
+                "back": "1",
+                "new": str(planned_weight),
+            }
             return Reason(Rule.ADJUST, Code.TOO_HEAVY, new_weight_from, params)
     if first is not None and rested is not None:
         dropped = _sharp_drop(done, first, rested, config)
