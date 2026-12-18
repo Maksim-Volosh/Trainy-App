@@ -11,7 +11,7 @@ import { reasonText } from './Stage';
 import { SuggestionBlock } from './SuggestionBlock';
 import { isScattered, TrendChart } from './Trend';
 
-function verdict(why: Why): string {
+function verdict(why: Why): string | string[] {
   const { status, low_data, then, now, since, last_date, stage_start, workouts } = why;
   if (status === 'low_data') {
     if (!last_date) return t('why.empty');
@@ -32,7 +32,8 @@ function verdict(why: Why): string {
     then: formatWeight(then.level),
     now: formatWeight(now.level),
   };
-  return `${t('why.compare', values)} ${t(`why.${status}`, values)}`;
+  // The comparison and what follows from it, each in its own paragraph.
+  return [t('why.compare', values), t(`why.${status}`, values)];
 }
 
 // What the advice and the scatter already say, so they are not told twice.
@@ -41,7 +42,7 @@ const SAID = new Set(['irregular', 'jumps', 'break']);
 const REASONS_SHOWN = 2;
 
 /** What follows from the numbers, said like a coach: what to change, what stood in the way. */
-function conclusionOf(why: Why): string | null {
+function conclusionOf(why: Why): string[] {
   const { stage_start, stage_paused_on, prior } = why;
   // A pause and the reasons are about what stands in the way: for an exercise that grows
   // there is nothing to explain.
@@ -72,15 +73,15 @@ function conclusionOf(why: Why): string | null {
   const others = growing
     ? []
     : why.reasons.filter((r) => !SAID.has(r.code)).slice(0, REASONS_SHOWN);
+  // One thought per paragraph: a long block is hard to read on a phone.
   const parts = [
     why.change ? t(`change.${why.change}`) : null,
-    pause,
-    pause ? before : null,
+    pause ? [pause, before].filter((part) => part !== null).join(' ') : null,
     own,
     ...others.map(reasonText),
     why.trend.length > 0 && isScattered(why.trend, why.status) ? t('trend.scatter') : null,
   ].filter((part) => part !== null);
-  return parts.length > 0 ? parts.join(' ') : null;
+  return parts;
 }
 
 /** What to do: the conclusion, then the same weight and repetitions as in the workout. */
@@ -90,12 +91,14 @@ function Todo(props: Props & { why: Why }) {
   const { data } = useLoad(load);
   const conclusion = conclusionOf(why);
   const suggestion = data?.suggestion;
-  if (!conclusion && !suggestion) return null;
+  if (!conclusion.length && !suggestion) return null;
   const { change } = why;
   return (
     <>
       <h3 className="label">{t('why.todo')}</h3>
-      {conclusion && <p>{conclusion}</p>}
+      {conclusion.map((part) => (
+        <p key={part}>{part}</p>
+      ))}
       {suggestion && <SuggestionBlock suggestion={suggestion} history={data.history} />}
       {suggestion && change && change !== 'regular' && (
         <PlateauOptions {...props} change={change} />
@@ -107,7 +110,9 @@ function Todo(props: Props & { why: Why }) {
 function Explanation({ why, ...props }: Props & { why: Why }) {
   return (
     <>
-      <p>{verdict(why)}</p>
+      {[verdict(why)].flat().map((part) => (
+        <p key={part}>{part}</p>
+      ))}
       {why.trend.length > 0 && (
         <TrendChart points={why.trend} window={why.window} then={why.then} now={why.now} />
       )}
