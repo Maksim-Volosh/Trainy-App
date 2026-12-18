@@ -942,11 +942,15 @@ export function ExerciseBlock(props: Props) {
               ? 'reason.offer_more_big'
               : item.adjustment.code === 'goal_kept' && item.adjustment.params.reserve
                 ? 'reason.goal_kept_reserve'
-                : item.adjustment.code === 'too_heavy' && item.adjustment.params.back
-                  ? 'reason.too_heavy_back'
-                  : item.adjustment.code === 'too_heavy' && item.adjustment.params.record
-                    ? 'reason.too_heavy_record'
-                    : `reason.${item.adjustment.code}`,
+                : item.adjustment.code === 'rest_more' && !item.adjustment.params.extra
+                  ? 'reason.rest_more_choice'
+                  : item.adjustment.code === 'too_heavy' && item.adjustment.params.back
+                    ? 'reason.too_heavy_back'
+                    : item.adjustment.code === 'too_heavy' && item.adjustment.params.last
+                      ? 'reason.too_heavy_last'
+                      : item.adjustment.code === 'too_heavy' && item.adjustment.params.record
+                        ? 'reason.too_heavy_record'
+                        : `reason.${item.adjustment.code}`,
             {
               ...Object.fromEntries(
                 Object.entries(item.adjustment.params).map(([key, value]) => [
@@ -965,18 +969,21 @@ export function ExerciseBlock(props: Props) {
           )}
         </p>
       )}
-      {active && item.adjustment?.code === 'rest_more' && rested !== item.sets.length && (
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => {
-            setRested(item.sets.length);
-            actions.restMore();
-          }}
-        >
-          {t('workout.restMore', { extra: item.adjustment.params.extra })}
-        </button>
-      )}
+      {active &&
+        item.adjustment?.code === 'rest_more' &&
+        item.adjustment.params.extra &&
+        rested !== item.sets.length && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => {
+              setRested(item.sets.length);
+              actions.restMore();
+            }}
+          >
+            {t('workout.restMore', { extra: item.adjustment.params.extra })}
+          </button>
+        )}
       {active && item.adjustment?.code === 'rest_more' && rested === item.sets.length && (
         <p className="hint" role="status">
           {t('workout.restAdded', { extra: item.adjustment.params.extra })}

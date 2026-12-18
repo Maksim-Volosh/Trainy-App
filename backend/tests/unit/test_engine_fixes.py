@@ -689,3 +689,31 @@ def test_a_single_miss_names_the_last_good_workout_at_that_weight() -> None:
         "10",
     )
     assert reason.params["day"] == (TODAY - timedelta(days=14)).isoformat()
+
+
+def test_a_drop_still_in_the_range_offers_rest_a_lighter_or_the_same_weight() -> None:
+    reason = adjust_during_workout(
+        hard("25", 9), STRAIGHT, STEP, CONFIG, first=work("25", 11), rested=60
+    )
+
+    assert reason is not None
+    assert (reason.code, reason.weight) == (Code.REST_MORE, Decimal(25))
+    assert (reason.params["lighter"], reason.params["extra"]) == ("22.5", "60")
+
+
+def test_after_a_long_rest_the_choice_comes_without_more_rest() -> None:
+    reason = adjust_during_workout(
+        hard("25", 9), STRAIGHT, STEP, CONFIG, first=work("25", 11), rested=300
+    )
+
+    assert reason is not None and reason.code == Code.REST_MORE
+    assert "extra" not in reason.params
+
+
+def test_the_last_set_gets_no_rest_advice_only_a_word_for_an_extra_set() -> None:
+    reason = adjust_during_workout(
+        hard("25", 6), STRAIGHT, STEP, CONFIG, first=work("25", 11), rested=60, last_set=True
+    )
+
+    assert reason is not None
+    assert (reason.code, reason.params["last"]) == (Code.TOO_HEAVY, "1")

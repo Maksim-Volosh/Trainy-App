@@ -473,7 +473,8 @@ def adjust_during_workout(
                 "new": str(planned_weight),
             }
             return Reason(Rule.ADJUST, Code.TOO_HEAVY, new_weight_from, params)
-    if first is not None and rested is not None:
+    # After the last set no rest is left to lengthen and no weight to choose.
+    if first is not None and rested is not None and not last_set:
         dropped = _sharp_drop(done, first, rested, config)
         if dropped is not None:
             # A few repetitions are more than tiredness: lighter weights are offered with the
@@ -492,6 +493,24 @@ def adjust_during_workout(
     missed = done.reps < target.reps_low
     # Nothing left near the bottom: the next set would fall short.
     gave_out = not last_set and reserve == 0 and done.reps <= target.reps_low + 1
+    dropped_in_range = (
+        gave_out
+        and not missed
+        and first is not None
+        and first.weight == done.weight
+        and first.reps - done.reps >= config.choice_drop_reps
+    )
+    if dropped_in_range:
+        # Still in the range, but fewer reps than the first set: tiredness as much as weight.
+        # The user chooses: a longer rest, a lighter weight, or the same one.
+        assert first is not None
+        params = {"first": str(first.reps), "reps": str(done.reps)}
+        if rested is None or rested < config.drop_rest_seconds:
+            params["extra"] = str(config.rest_more_seconds)
+        one = _lighter(done.weight, step, 1, weight_type)
+        if one is not None:
+            params["lighter"] = str(one)
+        return Reason(Rule.ADJUST, Code.REST_MORE, done.weight, params)
     if missed or gave_out:
         params = {"low": str(target.reps_low), "high": str(target.reps_high)}
         lighter = done.weight - step
@@ -515,6 +534,8 @@ def adjust_during_workout(
                     lighter = min(lighter, max(planned_weight, floor))
         if record:
             params["record"] = "1"
+        if last_set:
+            params["last"] = "1"  # said as advice for an extra set only
         return Reason(Rule.ADJUST, Code.TOO_HEAVY, lighter, params)
     if weight_type == WeightType.ASSISTED and done.weight + step > 0:
         return None

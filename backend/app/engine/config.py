@@ -186,6 +186,9 @@ class EngineConfig:
     far_miss_max_drop: Decimal = Decimal("0.30")
     very_low_reps: int = 4
     rest_more_seconds: int = 60
+    # A set to failure still in the range, this many reps under the first one: the user is
+    # offered a longer rest, a lighter weight or the same one, not told to go lighter.
+    choice_drop_reps: int = 2
     # The time of a set itself, taken off the time between two records to get the rest;
     # also what a set adds to the length of a day.
     set_seconds: int = 45
