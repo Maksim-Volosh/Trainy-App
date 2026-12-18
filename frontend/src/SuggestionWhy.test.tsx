@@ -65,3 +65,16 @@ test('asks to plan the fewer sets done several workouts running; no hides the qu
   render(<SuggestionBlock suggestion={short} exerciseId={7} history={[]} />);
   expect(screen.queryByRole('button', { name: 'Да, 2' })).toBeNull();
 });
+
+test('asks to plan another style done twice running', () => {
+  localStorage.clear();
+  const other = {
+    ...first,
+    weight: 80,
+    main: 'other_range',
+    reasons: [{ code: 'other_range', params: { sets: '5', reps: '5' } }],
+  } as unknown as Suggestion;
+  render(<SuggestionBlock suggestion={other} exerciseId={7} history={[]} />);
+  expect(screen.getByRole('button', { name: 'Да, 5×5' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Нет, оставить 8–12' })).toBeTruthy();
+});

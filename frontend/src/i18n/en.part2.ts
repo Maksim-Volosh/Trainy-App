@@ -125,6 +125,16 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'reason.too_easy': 'Too easy: you can add {step} {unit}.',
   'reason.missed_once': 'One set was below {low}. It happens, repeat this weight.',
   'reason.missed_twice': 'Twice in a row below {low}: we step back and build up the reps.',
+  'reason.other_range': 'You steadily do {sets}×{reps}: the weight is not lowered.',
+  'coach.other_range':
+    'This is the second time you do {sets}×{reps}, while the plan has {low}–{high} reps. Looks like your style, so the weight stays: {weight} {unit}.',
+  'hint.otherRange':
+    'Put {sets}×{reps} in the plan? Then the weight grows after every workout with all sets done.',
+  'hint.otherRangeYes': 'Yes, {sets}×{reps}',
+  'hint.otherRangeNo': 'No, keep {low}–{high}',
+  'hint.otherRangeDone': 'Done: the plan has {sets}×{reps}.',
+  'reason.offer_more_far':
+    'Far more reps than {high}: the weight is clearly light. Take {weight} {unit} right away, or more carefully: {careful} {unit}.',
   'reason.missed_far': 'Far fewer reps than {low}: two steps lighter at once.',
   'reason.missed_growing': 'New weight: reps are growing, the weight stays.',
   'reason.new_weight_again':

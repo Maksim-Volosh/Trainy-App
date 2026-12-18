@@ -44,9 +44,10 @@ class IProgramRepository(ABC):
         """How each day of the active program wants the exercise done, as (day ID, target)."""
 
     @abstractmethod
-    async def set_planned_sets(self, user_id: int, exercise_id: int, sets: int) -> int:
-        """Sets the number of sets of the exercise on every day of the active program;
-        returns how many days have it."""
+    async def set_planned(self, user_id: int, exercise_id: int, sets: int, reps: int | None) -> int:
+        """Sets the number of sets of the exercise on every day of the active program, and
+        with reps a fixed number of them that grows the weight every time; returns how many
+        days have it."""
 
     @abstractmethod
     async def get_active_defaults(self, user_id: int) -> Target | None:

@@ -130,4 +130,4 @@ async def change_planned_sets(
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
 ) -> None:
-    await container.change_planned_sets().execute(user.id, exercise_id, request.sets)
+    await container.change_planned_sets().execute(user.id, exercise_id, request.sets, request.reps)

@@ -201,3 +201,23 @@ async def test_the_planned_sets_change_on_every_day_of_the_active_program(
         f"/api/exercises/{exercise}/planned-sets", json={"sets": 2}, headers=other
     )
     assert foreign.status_code == 404
+
+
+async def test_another_style_puts_fixed_reps_growing_every_time_in_the_plan(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    answers = {"experience": "beginner", "goal": "muscle", "days_per_week": 3, "minutes": 60}
+    await client.put("/api/profile", json=answers, headers=auth)
+    program = (await client.post("/api/programs/from-template", headers=auth)).json()
+    exercise = program["days"][0]["exercises"][0]["exercise_id"]
+
+    changed = await client.put(
+        f"/api/exercises/{exercise}/planned-sets", json={"sets": 5, "reps": 5}, headers=auth
+    )
+    assert changed.status_code == 204, changed.text
+    saved = (await client.get(f"/api/programs/{program['id']}", headers=auth)).json()
+    planned = [e for d in saved["days"] for e in d["exercises"] if e["exercise_id"] == exercise]
+    assert {(e["sets"], e["reps_low"], e["reps_high"], e["progression"]) for e in planned} == {
+        (5, 5, 5, "every")
+    }

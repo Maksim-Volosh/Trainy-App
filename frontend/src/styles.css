@@ -1856,7 +1856,7 @@ button.left-row {
 }
 
 /* A question about the plan under the advice: the words, then the answers. */
-.fewer-sets {
+.plan-question {
   display: flex;
   flex-direction: column;
   gap: var(--s2);

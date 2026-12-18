@@ -1398,6 +1398,7 @@ export interface components {
       | 'pain_hold'
       | 'readiness_hold'
       | 'bold_by_answer'
+      | 'other_range'
       | 'far_above'
       | 'at_floor'
       | 'no_help'
@@ -2267,6 +2268,8 @@ export interface components {
     PlannedSetsRequest: {
       /** Sets */
       sets: number;
+      /** Reps */
+      reps?: number | null;
     };
     /** PlannedWorkoutData */
     PlannedWorkoutData: {

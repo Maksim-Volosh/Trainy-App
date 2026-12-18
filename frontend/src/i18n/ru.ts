@@ -375,6 +375,16 @@ export const ru = {
   'reason.too_easy': 'Слишком легко: можно прибавить {step} {unit}.',
   'reason.missed_once': 'Был подход ниже {low}. Бывает, повтори этот вес.',
   'reason.missed_twice': 'Два раза подряд ниже {low}: вернёмся назад и наберём повторения.',
+  'reason.other_range': 'Ты стабильно делаешь {sets}×{reps}: вес не снижаем.',
+  'coach.other_range':
+    'Ты уже второй раз делаешь {sets}×{reps}, а в плане {low}–{high} повторений. Похоже, это твой стиль, поэтому вес не снижаем: {weight} {unit}.',
+  'hint.otherRange':
+    'Поставить в план {sets}×{reps}? Тогда вес будет расти после каждой тренировки, где все подходы сделаны.',
+  'hint.otherRangeYes': 'Да, {sets}×{reps}',
+  'hint.otherRangeNo': 'Нет, оставить {low}–{high}',
+  'hint.otherRangeDone': 'Готово: в плане {sets}×{reps}.',
+  'reason.offer_more_far':
+    'Повторов намного больше {high}: вес явно лёгкий. Советую сразу {weight} {unit}, можно осторожнее: {careful} {unit}.',
   'reason.missed_far': 'Повторов было намного меньше {low}: сразу на два шага легче.',
   'reason.missed_growing': 'Новый вес: повторы растут, вес держим.',
   'reason.new_weight_again': 'Новый вес: первая тренировка с ним была ниже {low}, пробуем ещё раз.',

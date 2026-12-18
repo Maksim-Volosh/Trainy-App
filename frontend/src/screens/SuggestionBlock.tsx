@@ -42,7 +42,7 @@ function basis(reasons: Reason[], history: History[]): History[] {
   return history.filter((w, index) => index === 0 || w === source);
 }
 
-const DECLINED = 'fewer-sets-declined';
+const DECLINED = 'plan-question-declined';
 
 function declined(): string[] {
   try {
@@ -52,21 +52,38 @@ function declined(): string[] {
   }
 }
 
-/** The same fewer sets several workouts running: the plan may as well have that many. */
-function FewerSets({ suggestion, exerciseId }: { suggestion: Suggestion; exerciseId: number }) {
-  const reason = suggestion.reasons.find((r) => r.code === 'sets_short' && r.params.fewer);
-  const key = reason ? `${exerciseId}:${reason.params.fewer}` : '';
+/** The plan may as well have what the user does workouts running: fewer sets, or another
+ * style (5 × 5, a fixed number of reps growing the weight every time). */
+function PlanQuestion({ suggestion, exerciseId }: { suggestion: Suggestion; exerciseId: number }) {
+  const fewer = suggestion.reasons.find((r) => r.code === 'sets_short' && r.params.fewer);
+  const other = suggestion.reasons.find((r) => r.code === 'other_range');
+  const key = fewer
+    ? `${exerciseId}:${fewer.params.fewer}`
+    : other
+      ? `${exerciseId}:${other.params.sets}x${other.params.reps}`
+      : '';
   const [state, setState] = useState<'ask' | 'busy' | 'done' | 'no' | 'failed'>(() =>
     declined().includes(key) ? 'no' : 'ask',
   );
-  if (!reason || state === 'no') return null;
-  const done = reason.params.fewer;
-  const sets = reason.params.sets;
-  if (state === 'done') return <p className="hint">{t('hint.fewerSetsDone', { done })}</p>;
+  if (!key || state === 'no') return null;
+  const words: Record<string, string> = fewer
+    ? { done: fewer.params.fewer, sets: fewer.params.sets }
+    : {
+        sets: other!.params.sets,
+        reps: other!.params.reps,
+        low: `${suggestion.reps_low}`,
+        high: `${suggestion.reps_high}`,
+      };
+  if (state === 'done') {
+    return <p className="hint">{t(fewer ? 'hint.fewerSetsDone' : 'hint.otherRangeDone', words)}</p>;
+  }
 
   const yes = () => {
     setState('busy');
-    setPlannedSets(exerciseId, Number(done)).then(
+    const saved = fewer
+      ? setPlannedSets(exerciseId, Number(fewer.params.fewer))
+      : setPlannedSets(exerciseId, Number(other!.params.sets), Number(other!.params.reps));
+    saved.then(
       () => setState('done'),
       () => setState('failed'),
     );
@@ -76,14 +93,14 @@ function FewerSets({ suggestion, exerciseId }: { suggestion: Suggestion; exercis
     setState('no');
   };
   return (
-    <div className="fewer-sets">
-      <p>{t('hint.fewerSets', { done, sets })}</p>
+    <div className="plan-question">
+      <p>{t(fewer ? 'hint.fewerSets' : 'hint.otherRange', words)}</p>
       {state === 'failed' && <p className="error">{t('notSaved')}</p>}
       <button type="button" className="choice primary" disabled={state === 'busy'} onClick={yes}>
-        <strong>{t('hint.fewerSetsYes', { done })}</strong>
+        <strong>{t(fewer ? 'hint.fewerSetsYes' : 'hint.otherRangeYes', words)}</strong>
       </button>
       <button type="button" className="choice" disabled={state === 'busy'} onClick={no}>
-        <strong>{t('hint.fewerSetsNo', { sets })}</strong>
+        <strong>{t(fewer ? 'hint.fewerSetsNo' : 'hint.otherRangeNo', words)}</strong>
       </button>
     </div>
   );
@@ -148,7 +165,7 @@ export function SuggestionBlock({ suggestion, exerciseId, history = [], compact 
         {conclusion(suggestion)}
         {compact && <> {why}</>}
       </p>
-      {exerciseId !== undefined && <FewerSets suggestion={suggestion} exerciseId={exerciseId} />}
+      {exerciseId !== undefined && <PlanQuestion suggestion={suggestion} exerciseId={exerciseId} />}
       {suggestion.next_weight != null && (
         <p className="next">{t('hint.next', { weight: formatWeight(suggestion.next_weight) })}</p>
       )}

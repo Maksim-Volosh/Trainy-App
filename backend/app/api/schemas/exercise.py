@@ -44,6 +44,8 @@ class ExerciseSummaryResponse(BaseModel):
 
 class PlannedSetsRequest(BaseModel):
     sets: Annotated[int, Field(ge=1, le=10)]
+    # A fixed number of reps, the weight growing every time (5 x 5); null keeps the reps.
+    reps: Annotated[int, Field(ge=1, le=30)] | None = None
 
 
 class ExerciseSettingsData(BaseModel):

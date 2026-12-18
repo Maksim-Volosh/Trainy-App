@@ -544,6 +544,13 @@ function offersFor(item: WorkoutExercise): Offer[] {
     // The weight of the set just done is the one to stay with.
     const keep = adjustment.weight - Number(adjustment.params.step);
     offers.push({ label: t('workout.keep', { weight: formatWeight(keep) }), weight: keep });
+    const careful = Number(adjustment.params.careful);
+    if (careful) {
+      offers.splice(1, 0, {
+        label: t('offer.careful', { weight: formatWeight(careful) }),
+        weight: careful,
+      });
+    }
     const bold = Number(adjustment.params.bold);
     if (bold) {
       offers.push({ label: t('offer.bold', { weight: formatWeight(bold) }), weight: bold });
@@ -961,17 +968,19 @@ export function ExerciseBlock(props: Props) {
           {t(
             item.adjustment.code === 'offer_more' && item.adjustment.params.big
               ? 'reason.offer_more_big'
-              : item.adjustment.code === 'goal_kept' && item.adjustment.params.reserve
-                ? 'reason.goal_kept_reserve'
-                : item.adjustment.code === 'rest_more' && !item.adjustment.params.extra
-                  ? 'reason.rest_more_choice'
-                  : item.adjustment.code === 'too_heavy' && item.adjustment.params.back
-                    ? 'reason.too_heavy_back'
-                    : item.adjustment.code === 'too_heavy' && item.adjustment.params.last
-                      ? 'reason.too_heavy_last'
-                      : item.adjustment.code === 'too_heavy' && item.adjustment.params.record
-                        ? 'reason.too_heavy_record'
-                        : `reason.${item.adjustment.code}`,
+              : item.adjustment.code === 'offer_more' && item.adjustment.params.careful
+                ? 'reason.offer_more_far'
+                : item.adjustment.code === 'goal_kept' && item.adjustment.params.reserve
+                  ? 'reason.goal_kept_reserve'
+                  : item.adjustment.code === 'rest_more' && !item.adjustment.params.extra
+                    ? 'reason.rest_more_choice'
+                    : item.adjustment.code === 'too_heavy' && item.adjustment.params.back
+                      ? 'reason.too_heavy_back'
+                      : item.adjustment.code === 'too_heavy' && item.adjustment.params.last
+                        ? 'reason.too_heavy_last'
+                        : item.adjustment.code === 'too_heavy' && item.adjustment.params.record
+                          ? 'reason.too_heavy_record'
+                          : `reason.${item.adjustment.code}`,
             {
               ...Object.fromEntries(
                 Object.entries(item.adjustment.params).map(([key, value]) => [

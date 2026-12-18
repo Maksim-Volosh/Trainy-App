@@ -248,7 +248,10 @@ class ProgramRepository(IProgramRepository):
         models = await self._session.scalars(statement)
         return [(model.day_id, map_model_to_plan(model)) for model in models]
 
-    async def set_planned_sets(self, user_id: int, exercise_id: int, sets: int) -> int:
+    async def set_planned(self, user_id: int, exercise_id: int, sets: int, reps: int | None) -> int:
+        values: dict[str, object] = {"sets": sets, "custom": True}
+        if reps is not None:
+            values |= {"reps_low": reps, "reps_high": reps, "progression": Progression.EVERY}
         days = (
             select(ProgramDayModel.id)
             .join(ProgramModel, ProgramModel.id == ProgramDayModel.program_id)
@@ -260,7 +263,7 @@ class ProgramRepository(IProgramRepository):
                 ProgramExerciseModel.exercise_id == exercise_id,
                 ProgramExerciseModel.day_id.in_(days),
             )
-            .values(sets=sets)
+            .values(values)
             .returning(ProgramExerciseModel.id)
         )
         return len((await self._session.scalars(statement)).all())

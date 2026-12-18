@@ -53,6 +53,7 @@ export const weightText = (kg: number): string => formatNumber(toDisplay(kg));
 /** The values of a hint that are weights, in kilograms; the others are plain numbers. */
 const WEIGHT_PARAMS = new Set([
   'step',
+  'careful',
   'usual',
   'last',
   'before',

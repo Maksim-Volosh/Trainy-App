@@ -23,6 +23,7 @@ const CODES: Record<Reason['code'], true> = {
   too_easy: true,
   bold_by_answer: true,
   far_above: true,
+  other_range: true,
   missed_once: true,
   missed_twice: true,
   missed_far: true,
