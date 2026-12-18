@@ -382,6 +382,8 @@ export const ru = {
     'Поставить в план {sets}×{reps}? Тогда вес будет расти после каждой тренировки, где все подходы сделаны.',
   'hint.otherRangeYes': 'Да, {sets}×{reps}',
   'hint.otherRangeNo': 'Нет, оставить {low}–{high}',
+  'hint.otherRangeKept':
+    'Хорошо, оставляем {low}–{high}. В следующий раз подберу вес под {low} повторений.',
   'hint.otherRangeDone': 'Готово: в плане {sets}×{reps}.',
   'reason.offer_more_far':
     'Повторов намного больше {high}: вес явно лёгкий. Советую сразу {weight} {unit}, можно осторожнее: {careful} {unit}.',

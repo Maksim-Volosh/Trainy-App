@@ -132,6 +132,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'Put {sets}×{reps} in the plan? Then the weight grows after every workout with all sets done.',
   'hint.otherRangeYes': 'Yes, {sets}×{reps}',
   'hint.otherRangeNo': 'No, keep {low}–{high}',
+  'hint.otherRangeKept': 'Fine, {low}–{high} stays. Next time I will pick a weight for {low} reps.',
   'hint.otherRangeDone': 'Done: the plan has {sets}×{reps}.',
   'reason.offer_more_far':
     'Far more reps than {high}: the weight is clearly light. Take {weight} {unit} right away, or more carefully: {careful} {unit}.',

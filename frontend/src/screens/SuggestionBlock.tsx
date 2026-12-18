@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { setPlannedSets, type History, type Suggestion } from '../api/client';
+import { keepRange, setPlannedSets, type History, type Suggestion } from '../api/client';
 import { formatDate, formatWeight, paramText, weightText } from '../format';
 import { t } from '../i18n';
 import { conclusion, repsText } from './conclusion';
@@ -62,10 +62,20 @@ function PlanQuestion({ suggestion, exerciseId }: { suggestion: Suggestion; exer
     : other
       ? `${exerciseId}:${other.params.sets}x${other.params.reps}`
       : '';
-  const [state, setState] = useState<'ask' | 'busy' | 'done' | 'no' | 'failed'>(() =>
+  const [state, setState] = useState<'ask' | 'busy' | 'done' | 'kept' | 'no' | 'failed'>(() =>
     declined().includes(key) ? 'no' : 'ask',
   );
   if (!key || state === 'no') return null;
+  if (state === 'kept') {
+    return (
+      <p className="hint">
+        {t('hint.otherRangeKept', {
+          low: `${suggestion.reps_low}`,
+          high: `${suggestion.reps_high}`,
+        })}
+      </p>
+    );
+  }
   const words: Record<string, string> = fewer
     ? { done: fewer.params.fewer, sets: fewer.params.sets }
     : {
@@ -90,7 +100,16 @@ function PlanQuestion({ suggestion, exerciseId }: { suggestion: Suggestion; exer
   };
   const no = () => {
     localStorage.setItem(DECLINED, JSON.stringify([...declined(), key]));
-    setState('no');
+    if (fewer) {
+      setState('no');
+      return;
+    }
+    // The engine has to know: from now on the weight is worked out for the range.
+    setState('busy');
+    keepRange(exerciseId).then(
+      () => setState('kept'),
+      () => setState('failed'),
+    );
   };
   return (
     <div className="plan-question">

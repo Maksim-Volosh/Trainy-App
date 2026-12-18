@@ -164,6 +164,9 @@ export async function setExerciseImage(id: number, image: Blob | null) {
 export const setPlannedSets = (id: number, sets: number, reps?: number) =>
   request<void>('PUT', `/exercises/${id}/planned-sets`, { sets, reps: reps ?? null }, 'saved');
 
+export const keepRange = (id: number) =>
+  request<void>('PUT', `/exercises/${id}/range-kept`, undefined, 'saved');
+
 export const saveExerciseSettings = (id: number, data: ExerciseSettings) =>
   request<void>('PUT', `/exercises/${id}/settings`, data, 'saved');
 
