@@ -103,3 +103,14 @@ def test_the_first_workout_after_a_break_only_sets_the_starting_point() -> None:
     assert marks[1] == [None]
     blue = marks[2][0]
     assert blue is not None and blue.color == RecordColor.BLUE
+
+
+def test_a_cup_in_the_workout_leaves_out_the_form_returned_mark() -> None:
+    history = (
+        day(0, ("100", 3)),
+        day(30, ("100", 3), ("100", 5)),
+    )
+    marks = find_records(history, lambda index: index == 1, CONFIG)
+    colors = [m.color if m else None for m in marks[1]]
+    assert RecordColor.GOLD in colors
+    assert RecordColor.FORM not in colors

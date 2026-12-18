@@ -107,7 +107,7 @@ def _one_gold_of_a_kind(
 ) -> list[Record | None]:
     """The records of a workout are measured against the ones before it, so several sets
     may beat the same one: the cup of each kind stays on the best of them, the first of
-    equal ones."""
+    equal ones. A workout with a cup gets no "form returned" mark."""
     best: dict[RecordKind, int] = {}
 
     def value(kind: RecordKind, index: int) -> tuple[Decimal, int]:
@@ -132,6 +132,9 @@ def _one_gold_of_a_kind(
             else:
                 record = replace(record, kinds=kinds) if keep else None
         result.append(record)
+    # A cup says more than the return of the form: with one, the check mark is left out.
+    if any(r is not None and r.color == RecordColor.GOLD for r in result):
+        result = [None if r is not None and r.color == RecordColor.FORM else r for r in result]
     return result
 
 
