@@ -64,6 +64,7 @@ class Code(StrEnum):
     TOO_EASY = "too_easy"
     MISSED_ONCE = "missed_once"
     MISSED_TWICE = "missed_twice"
+    MISSED_FAR = "missed_far"  # the sets fell far under the range: two steps down at once
     ROTATION_HOLD = "rotation_hold"
     LONG_GAP_HOLD = "long_gap_hold"  # long since this exercise, muscles worked: usual weight
     LONG_GAP_EASE = "long_gap_ease"  # very long since it: a step or two under the usual weight

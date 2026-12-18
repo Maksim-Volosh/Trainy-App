@@ -31,6 +31,7 @@ from app.engine.types import (
     Rule,
     Scheme,
     Session,
+    SetFact,
     WeightType,
 )
 
@@ -48,17 +49,38 @@ class Draft:
         return replace(self, weight=weight, reasons=(*self.reasons, reason))
 
 
+def planned_sets(session: Session, facts: Facts) -> list[SetFact]:
+    """The sets at the working weight the plan asked for, in the order done.
+
+    Sets past the plan are extra work: they may set records, but a tired one does not count
+    as a miss. A pyramid is judged by its heavy sets as before.
+    """
+    target = facts.target
+    sets = judged_sets(session, target.scheme, target.reps_low, target.reps_high)
+    if target.scheme == Scheme.PYRAMID or target.sets <= 0:
+        return sets
+    return sets[: target.sets]
+
+
 def missed(session: Session, facts: Facts) -> bool:
-    sets = judged_sets(session, facts.target.scheme, facts.target.reps_low, facts.target.reps_high)
-    return any(s.reps < facts.target.reps_low for s in sets)
+    return any(s.reps < facts.target.reps_low for s in planned_sets(session, facts))
 
 
 def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     last = facts.history[-1]
-    sets = judged_sets(last, facts.target.scheme, facts.target.reps_low, facts.target.reps_high)
+    sets = planned_sets(last, facts)
     if facts.target.progression == Progression.EVERY:
         if missed(last, facts):
             return draft  # the failure rule explains what happens next
+        if facts.target.scheme != Scheme.PYRAMID and len(sets) < facts.target.sets:
+            return draft.explain(
+                Rule.DOUBLE_PROGRESSION,
+                Code.SETS_SHORT,
+                draft.weight,
+                top=facts.target.reps_low,
+                done=len(sets),
+                sets=facts.target.sets,
+            )
         return draft.explain(
             Rule.DOUBLE_PROGRESSION, Code.ALL_DONE, draft.weight + facts.step, step=facts.step
         )
@@ -162,13 +184,22 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         == weight
         and missed(previous, facts)
     )
-    if not twice:
-        return draft.explain(Rule.FAILURE, Code.MISSED_ONCE, weight, low=low)
+    # The typical set, not the worst one: one tired set says less than the rest of them.
+    typical = int(median(s.reps for s in planned_sets(last, facts)))
+    far = low - typical >= config.two_steps_miss_reps
     lighter = [
         w
         for s in reversed(facts.history)
         if (w := working_weight(s, scheme, facts.target.reps_low, facts.target.reps_high)) < weight
     ]
+    if far:
+        # Far under the range: the same weight again would fail again, two steps down at once.
+        back = weight - 2 * facts.step
+        if twice and lighter:
+            back = min(back, lighter[0])
+        return draft.explain(Rule.FAILURE, Code.MISSED_FAR, back, low=low, reps=typical)
+    if not twice:
+        return draft.explain(Rule.FAILURE, Code.MISSED_ONCE, weight, low=low)
     back = lighter[0] if lighter else weight - facts.step
     return draft.explain(Rule.FAILURE, Code.MISSED_TWICE, back, low=low)
 

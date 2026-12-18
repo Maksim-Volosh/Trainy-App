@@ -24,6 +24,7 @@ const CODES: Record<Reason['code'], true> = {
   bold_by_answer: true,
   missed_once: true,
   missed_twice: true,
+  missed_far: true,
   rotation_hold: true,
   long_gap_hold: true,
   long_gap_ease: true,

@@ -32,6 +32,8 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'coach.missed_once': 'Last time one set was below {low}. It happens: same weight again.',
   'coach.missed_twice':
     'Twice in a row below {low}. We go back to {weight} and build up calmly again.',
+  'coach.missed_far':
+    'Last time it was about {reps} reps, and {low} is the bottom. This weight is heavy for now: we take {weight} and build up the reps.',
   'coach.rotation_hold':
     'You did not do this exercise for {days} days although the muscles worked. We repeat the last weight first.',
   'coach.long_gap_hold':
@@ -105,6 +107,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'reason.too_easy': 'Too easy: you can add {step} {unit}.',
   'reason.missed_once': 'One set was below {low}. It happens, repeat this weight.',
   'reason.missed_twice': 'Twice in a row below {low}: we step back and build up the reps.',
+  'reason.missed_far': 'Far fewer reps than {low}: two steps lighter at once.',
   'reason.rotation_hold':
     'The exercise was not done for {days} days although the muscles worked: repeat the last weight first.',
   'reason.long_gap_hold':

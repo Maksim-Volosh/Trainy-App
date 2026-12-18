@@ -529,3 +529,62 @@ def test_three_repetitions_under_the_range_go_two_steps_down() -> None:
 
     assert five is not None and five.weight == Decimal(95)
     assert six is not None and six.weight == Decimal("97.5")
+
+
+# Bugs of the audit 2026-12-18 (docs/bags.md): BUG-01, BUG-02, BUG-03
+
+
+@pytest.mark.parametrize(
+    ("done", "expected"),
+    [
+        (sets("70", 4, 3, 2), "65"),
+        (sets("60", 5, 5, 5), "55"),
+        (sets("90", 3, 3, 3, 3, 3, 3), "85"),
+    ],
+)
+def test_bug01_a_far_miss_goes_two_steps_down_at_once(
+    done: tuple[SetFact, ...], expected: str
+) -> None:
+    suggestion = run(weekly(done))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(expected), Code.MISSED_FAR)
+
+
+def test_bug01_a_near_miss_still_holds_the_weight_once() -> None:
+    suggestion = run(weekly(sets("60", 7, 7, 7)))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(60), Code.MISSED_ONCE)
+
+
+def test_bug01_one_tired_set_is_not_a_far_miss() -> None:
+    suggestion = run(weekly(sets("60", 8, 8, 4)))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(60), Code.MISSED_ONCE)
+
+
+def test_bug02_sets_past_the_plan_do_not_block_the_step_up() -> None:
+    suggestion = run(weekly(sets("60", 12, 12, 12, 4)))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal("62.5"), Code.TOP_REACHED)
+
+
+def test_bug02_tired_extra_sets_are_no_miss() -> None:
+    suggestion = run(weekly(sets("60", 10, 9, 8, 7, 6)))
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(60), Code.ADD_REPS)
+
+
+def test_bug03_every_holds_the_weight_with_fewer_sets_than_planned() -> None:
+    five = Target(Scheme.STRAIGHT, 5, 5, 5, Progression.EVERY)
+
+    short = run(weekly(sets("80", 5, 5, 5)), five)
+    full = run(weekly(sets("80", 5, 5, 5, 5, 5)), five)
+
+    assert (short.weight, short.main) == (Decimal(80), Code.SETS_SHORT)
+    assert (full.weight, full.main) == (Decimal("82.5"), Code.ALL_DONE)
+
+
+def test_bug03_a_beginner_program_also_wants_every_planned_set() -> None:
+    suggestion = run(weekly(sets("40", 9, 9)), EVERY)
+
+    assert (suggestion.weight, suggestion.main) == (Decimal(40), Code.SETS_SHORT)

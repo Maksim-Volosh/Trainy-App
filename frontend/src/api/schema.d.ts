@@ -1358,6 +1358,7 @@ export interface components {
       | 'too_easy'
       | 'missed_once'
       | 'missed_twice'
+      | 'missed_far'
       | 'rotation_hold'
       | 'long_gap_hold'
       | 'long_gap_ease'
