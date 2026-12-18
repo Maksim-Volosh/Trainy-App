@@ -16,6 +16,7 @@ def map_model_to_entity(model: ExerciseSettingsModel) -> ExerciseSettingsEntity:
         weight_type=None if model.weight_type is None else WeightType(model.weight_type),
         note=model.note,
         last_set_rest=model.last_set_rest,
+        range_kept=model.range_kept,
     )
 
 
@@ -33,6 +34,7 @@ class ExerciseSettingsRepository(IExerciseSettingsRepository):
 
     async def save(self, user_id: int, exercise_id: int, settings: ExerciseSettingsEntity) -> None:
         values = asdict(settings)
+        del values["range_kept"]  # an answer of its own, see keep_range
         statement = (
             insert(ExerciseSettingsModel)
             .values(user_id=user_id, exercise_id=exercise_id, **values)
@@ -42,6 +44,20 @@ class ExerciseSettingsRepository(IExerciseSettingsRepository):
                     ExerciseSettingsModel.exercise_id,
                 ],
                 set_=values,
+            )
+        )
+        await self._session.execute(statement)
+
+    async def keep_range(self, user_id: int, exercise_id: int) -> None:
+        statement = (
+            insert(ExerciseSettingsModel)
+            .values(user_id=user_id, exercise_id=exercise_id, range_kept=True)
+            .on_conflict_do_update(
+                index_elements=[
+                    ExerciseSettingsModel.user_id,
+                    ExerciseSettingsModel.exercise_id,
+                ],
+                set_={"range_kept": True},
             )
         )
         await self._session.execute(statement)

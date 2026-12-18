@@ -367,6 +367,7 @@ class GetToday:
                     experience,
                     self._config,
                 ),
+                range_kept=own.range_kept if own else False,
             )
             weight = suggestion.decision.weight
             best = max((s.values.weight for p in done for s in p.sets), default=None)

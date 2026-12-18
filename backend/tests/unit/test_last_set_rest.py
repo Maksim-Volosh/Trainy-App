@@ -19,7 +19,7 @@ OFF = CoachSettingsEntity()
 
 
 def own(value: bool | None) -> ExerciseSettingsEntity:
-    return ExerciseSettingsEntity(None, None, None, None, value)
+    return ExerciseSettingsEntity(None, None, None, None, value, range_kept=False)
 
 
 def test_the_last_set_two_reps_under_each_of_the_two_before_it_is_a_drop() -> None:

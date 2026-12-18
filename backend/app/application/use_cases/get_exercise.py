@@ -112,6 +112,7 @@ class GetExercise:
                 (settings and settings.weight_type) or exercise.weight_type
             ),
             light_start=light,
+            range_kept=settings.range_kept if settings else False,
         )
 
         done = performances(workouts, exercise_id)

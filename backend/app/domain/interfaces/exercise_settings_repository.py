@@ -8,6 +8,9 @@ class IExerciseSettingsRepository(ABC):
     async def get(self, user_id: int, exercise_id: int) -> ExerciseSettingsEntity | None: ...
 
     @abstractmethod
-    async def save(
-        self, user_id: int, exercise_id: int, settings: ExerciseSettingsEntity
-    ) -> None: ...
+    async def save(self, user_id: int, exercise_id: int, settings: ExerciseSettingsEntity) -> None:
+        """Everything the settings form has; range_kept is left as it was."""
+
+    @abstractmethod
+    async def keep_range(self, user_id: int, exercise_id: int) -> None:
+        """The user keeps the planned range instead of another style."""

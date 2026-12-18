@@ -128,6 +128,9 @@ class ExerciseSettingsEntity:
     weight_type: WeightType | None
     note: str | None
     last_set_rest: bool | None  # more rest before the last set: None follows the profile
+    # Asked about another style (5 x 5), the user kept the planned range: the weight is
+    # worked out for it. Written only by its own answer, never by the settings form.
+    range_kept: bool
 
 
 _WITHOUT_WEIGHT = {RecordType.REPS, RecordType.FLEX, RecordType.TIME}

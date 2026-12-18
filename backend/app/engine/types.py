@@ -173,6 +173,8 @@ class Facts:
     personal_break: PersonalBreak | None = None
     # Where to start with an exercise never done; None leaves the choice to the user.
     light_start: Decimal | None = None
+    # Asked about another style, the user kept the range: a weight for it is worked out.
+    range_kept: bool = False
 
 
 @dataclass(frozen=True)

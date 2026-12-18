@@ -212,7 +212,7 @@ def map_card_to_response(
     card: ExerciseCard, defaults: ExerciseDefaults, image_base_url: str
 ) -> ExerciseResponse:
     exercise, settings, history = card.exercise, card.settings, card.history
-    overrides = settings or ExerciseSettingsEntity(None, None, None, None, None)
+    overrides = settings or ExerciseSettingsEntity(None, None, None, None, None, range_kept=False)
     return ExerciseResponse(
         id=exercise.id,
         name=exercise.name,
@@ -349,6 +349,7 @@ def map_data_to_settings(data: ExerciseSettingsData) -> ExerciseSettingsEntity:
         weight_type=data.weight_type,
         note=data.note or None,
         last_set_rest=data.last_set_rest,
+        range_kept=False,  # not saved by the form
     )
 
 

@@ -802,3 +802,13 @@ def test_far_above_the_range_in_a_set_offers_a_jump_by_strength() -> None:
     assert advice is not None and advice.code == Code.OFFER_MORE
     assert advice.weight == Decimal(45)
     assert advice.params["careful"] == "42.5"
+
+
+def test_a_kept_range_after_another_style_works_out_the_weight_for_it() -> None:
+    five = sets("80", 5, 5, 5, 5, 5)
+
+    suggestion = run(weekly(five, five), range_kept=True)
+
+    # 80 x 5 estimates 93.3; 8 repetitions with it is 73.7, down to the step.
+    assert suggestion.main == Code.MISSED_FAR
+    assert suggestion.weight == Decimal("72.5")

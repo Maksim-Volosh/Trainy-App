@@ -5,7 +5,7 @@ after them and say what keeps the weight from it."""
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import ROUND_FLOOR, Decimal
 from itertools import pairwise
 from statistics import median
 
@@ -266,7 +266,7 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     last = facts.history[-1]
     if not missed(last, facts):
         return draft
-    other = _other_range(facts, config)
+    other = None if facts.range_kept else _other_range(facts, config)
     if other is not None:
         return draft.explain(Rule.FAILURE, Code.OTHER_RANGE, other[0], reps=other[1], sets=other[2])
     scheme = facts.target.scheme
@@ -292,6 +292,12 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         back = weight - 2 * facts.step
         if twice and lighter:
             back = min(back, lighter[0])
+        if facts.range_kept and weight > 0:
+            # The user wants the range after a style of their own: the weight for it at once.
+            best = max(s.weight * (1 + Decimal(s.reps) / 30) for s in planned_sets(last, facts))
+            reachable = best / (1 + Decimal(low) / 30)
+            fit = (reachable / facts.step).quantize(Decimal(1), ROUND_FLOOR) * facts.step
+            back = max(min(back, fit), facts.step)
         return draft.explain(Rule.FAILURE, Code.MISSED_FAR, back, low=low, reps=typical)
     if not twice:
         # The numbers of the miss, and of the last good workout at this weight if there was one.

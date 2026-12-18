@@ -1,3 +1,4 @@
+import asyncpg
 from httpx import AsyncClient
 
 from tests.integration.conftest import OTHER_ID, InitDataFactory
@@ -221,3 +222,21 @@ async def test_another_style_puts_fixed_reps_growing_every_time_in_the_plan(
     assert {(e["sets"], e["reps_low"], e["reps_high"], e["progression"]) for e in planned} == {
         (5, 5, 5, "every")
     }
+
+
+async def test_keeping_the_range_survives_the_settings_form(
+    client: AsyncClient, database: asyncpg.Connection, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    found = await client.get("/api/exercises", params={"q": "жим штанги лёжа"}, headers=auth)
+    exercise = found.json()[0]["id"]
+
+    kept = await client.put(f"/api/exercises/{exercise}/range-kept", headers=auth)
+    assert kept.status_code == 204, kept.text
+    form = {"step": None, "rest_seconds": 120, "weight_type": None, "note": None}
+    saved = await client.put(f"/api/exercises/{exercise}/settings", json=form, headers=auth)
+    assert saved.status_code == 204, saved.text
+
+    query = "SELECT range_kept, rest_seconds FROM exercise_settings WHERE exercise_id = $1"
+    row = await database.fetchrow(query, exercise)
+    assert row is not None and (row["range_kept"], row["rest_seconds"]) == (True, 120)

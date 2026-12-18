@@ -304,6 +304,7 @@ class WorkoutViewBuilder:
                 unwell_days=unwell_days(before),
                 weight_type=EngineWeightType(weight_type),
                 light_start=light_start(exercise, weight_type, coach, experience, self._config),
+                range_kept=own.range_kept if own else False,
             )
             done = tuple(map_set_to_fact(s) for s in item.sets)
             decision = with_taken_weight(suggestion.decision, done)

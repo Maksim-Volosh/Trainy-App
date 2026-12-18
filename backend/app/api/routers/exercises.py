@@ -131,3 +131,12 @@ async def change_planned_sets(
     container: RequestContainer = Depends(get_container),
 ) -> None:
     await container.change_planned_sets().execute(user.id, exercise_id, request.sets, request.reps)
+
+
+@router.put("/{exercise_id}/range-kept", status_code=status.HTTP_204_NO_CONTENT)
+async def keep_range(
+    exercise_id: int,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> None:
+    await container.save_exercise_settings().keep_range(user.id, exercise_id)
