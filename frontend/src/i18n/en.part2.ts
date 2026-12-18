@@ -88,7 +88,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'hint.title': 'Goal for now',
   'hint.sets': 'sets: {count}',
   'hint.leadIns': 'Lead-ins: {sets}',
-  'hint.next': 'Next weight: {weight}.',
+  'hint.next': 'Do {high} in all sets, and next time it is {weight}.',
   'hint.whyFirst':
     'You have not done this exercise before, so there are no past workouts to calculate from. We start light so the first set goes calmly. Do it and mark how many more you could do: from your answer I will say how much to add.',
   'hint.whyNoHistory':

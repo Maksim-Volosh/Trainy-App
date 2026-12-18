@@ -917,6 +917,7 @@ export function ExerciseBlock(props: Props) {
           exerciseId={item.exercise_id}
           history={item.recent}
           compact
+          advised={item.adjustment != null}
         />
       )}
       {active &&

@@ -114,9 +114,11 @@ interface Props {
   history?: History[];
   /** Inside a workout the rows below already show the numbers. */
   compact?: boolean;
+  /** Advice after a set is on screen: the weight of next time would compete with it. */
+  advised?: boolean;
 }
 
-export function SuggestionBlock({ suggestion, exerciseId, history = [], compact }: Props) {
+export function SuggestionBlock({ suggestion, exerciseId, history = [], compact, advised }: Props) {
   const [open, setOpen] = useState(false);
   const { weight, reasons } = suggestion;
   const reps = repsText(suggestion);
@@ -166,8 +168,13 @@ export function SuggestionBlock({ suggestion, exerciseId, history = [], compact 
         {compact && <> {why}</>}
       </p>
       {exerciseId !== undefined && <PlanQuestion suggestion={suggestion} exerciseId={exerciseId} />}
-      {suggestion.next_weight != null && (
-        <p className="next">{t('hint.next', { weight: formatWeight(suggestion.next_weight) })}</p>
+      {suggestion.next_weight != null && !advised && (
+        <p className="next">
+          {t('hint.next', {
+            weight: formatWeight(suggestion.next_weight),
+            high: `${suggestion.reps_high}`,
+          })}
+        </p>
       )}
       {open && (
         <>
