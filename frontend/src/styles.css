@@ -4203,17 +4203,28 @@ input.search {
 }
 
 .animation-frame {
+  position: relative;
   display: grid;
   place-items: center;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--r3);
-  background: #0b0d12;
+  background: var(--surface);
 }
 
-.exercise-animation {
-  width: 100%;
-  max-width: 420px;
-  height: auto;
+/* A soft ember-orange glow from below (always orange, whatever accent is chosen), like the heat of the forge under the figure. */
+.animation-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 65% 40% at 50% 106%,
+    color-mix(in srgb, #ff8a3d 22%, transparent),
+    color-mix(in srgb, #ff8a3d 6%, transparent) 55%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
 }
 
 /* A small, unobtrusive link under a note. */
