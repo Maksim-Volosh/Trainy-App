@@ -540,12 +540,17 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
 def apply_pain(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if not facts.pain:
         return draft
+    target = facts.target
     weight = min(
         draft.weight,
-        working_weight(
-            facts.history[-1], facts.target.scheme, facts.target.reps_low, facts.target.reps_high
-        ),
+        working_weight(facts.history[-1], target.scheme, target.reps_low, target.reps_high),
     )
+    before = [s for s in facts.history if facts.pain_since and s.day < facts.pain_since]
+    if before:
+        usual = working_weight(before[-1], target.scheme, target.reps_low, target.reps_high)
+        if 0 < usual < weight:
+            # Heavier since it hurts: back to the weight worked with before the pain.
+            return draft.explain(Rule.PAIN, Code.PAIN_HOLD, usual, before=usual)
     return draft.explain(Rule.PAIN, Code.PAIN_HOLD, weight)
 
 

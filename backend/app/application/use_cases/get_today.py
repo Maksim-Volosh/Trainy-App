@@ -355,6 +355,8 @@ class GetToday:
                 ),
                 break_reason=break_reason_for(break_reason or BreakReason.REST, limits, exercise),
                 pain=pain is not None,
+                pain_since=pain.started_on if pain else None,
+                body=body_weight,
                 unwell_days=unwell_days(workouts),
                 weight_type=weight_type,
                 addons=map_settings_to_addons(settings),

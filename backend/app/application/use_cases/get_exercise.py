@@ -89,11 +89,12 @@ class GetExercise:
         plan = await self._planner.plan(user_id, exercise, workouts)
         visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         finished = [w for w in workouts if not w.is_active]
+        profile = await self._preferences.get_profile(user_id)
         light = light_start(
             exercise,
             (settings and settings.weight_type) or exercise.weight_type,
             await self._preferences.get_coach(user_id),
-            (await self._preferences.get_profile(user_id)).experience,
+            profile.experience,
             self._config,
         )
         suggestion = self._suggest_exercise.execute(
@@ -113,12 +114,13 @@ class GetExercise:
             ),
             light_start=light,
             range_kept=settings.range_kept if settings else False,
+            body=profile.body_weight,
         )
 
         done = performances(workouts, exercise_id)
         weighted = exercise.record_type == RecordType.WEIGHTED
         marks = records_by_set(done, self._config, standing=True) if weighted else {}
-        body_weight = (await self._preferences.get_profile(user_id)).body_weight
+        body_weight = profile.body_weight
         weight_type = (settings and settings.weight_type) or exercise.weight_type
         body = body_of(weight_type, body_weight, self._config)
         since = stage_start(training_days(workouts), self._config)

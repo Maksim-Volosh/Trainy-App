@@ -171,7 +171,8 @@ class WorkoutViewBuilder:
         before = all_workouts[:index]
         past = personal_break(before, exercises, self._config)
         coach = await self._preferences.get_coach(user_id)
-        experience = (await self._preferences.get_profile(user_id)).experience
+        profile = await self._preferences.get_profile(user_id)
+        experience = profile.experience
         # "So-so" or worse on the scale of five.
         readiness_low = coach.readiness and workout.feeling in (1, 2)
         config = self._config
@@ -222,6 +223,7 @@ class WorkoutViewBuilder:
                 coach,
                 limits,
                 experience,
+                profile.body_weight,
             )
             # What was left of a replaced exercise is done by its replacement now.
             if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
@@ -257,6 +259,7 @@ class WorkoutViewBuilder:
         coach: CoachSettingsEntity,
         limits: list[LimitEntity],
         experience: Experience | None,
+        body_weight: Decimal | None,
     ) -> ExerciseView:
         pain = pain_of(limits, exercise)
         weight_type = (own and own.weight_type) or exercise.weight_type
@@ -297,6 +300,8 @@ class WorkoutViewBuilder:
                     workout.break_reason or BreakReason.REST, limits, exercise
                 ),
                 pain=pain is not None,
+                pain_since=pain.started_on if pain else None,
+                body=body_weight,
                 addons=map_settings_to_addons(settings),
                 personal_break=past,
                 felt_easier_last=felt_easier_last(before, exercise.id),
@@ -359,6 +364,7 @@ class WorkoutViewBuilder:
                         record=cup is not None and cup.color != RecordColor.FORM,
                         planned_weight=decision.weight,
                         new_weight_from=new_weight_from,
+                        body_weight=body_weight,
                     )
                     # A lighter weight than the advised one is no reason to offer the advised
                     # weight again as a new step, and with fewer repetitions at that.

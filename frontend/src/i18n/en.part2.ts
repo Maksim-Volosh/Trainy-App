@@ -62,6 +62,8 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'You were ill recently, so today is the same weight, no increase. If you had a fever or trouble breathing, ask a doctor first.',
   'coach.short_injury': 'After an injury it is better not to rush: no increase today.',
   'coach.injury_warning': 'If it hurts, do not do this exercise, replace it.',
+  'coach.pain_back':
+    'It was unpleasant here, so we go back to the weight you worked with before: {weight} {unit}. Do not push through pain.',
   'coach.pain_hold': 'It was unpleasant here, so we do not add weight. Do not push through pain.',
   'coach.readiness_hold': 'You said you feel so-so. No increase today: keeping {weight}.',
   'coach.at_floor':

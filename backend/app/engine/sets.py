@@ -23,15 +23,25 @@ def round_up_to_step(weight: Decimal, step: Decimal) -> Decimal:
     return (weight / step).quantize(Decimal(1), rounding=ROUND_CEILING) * step
 
 
-def bold_weight(sets: list[SetFact], reps: int, left: int, cap: Decimal, step: Decimal) -> Decimal:
+def bold_weight(
+    sets: list[SetFact],
+    reps: int,
+    left: int,
+    cap: Decimal,
+    step: Decimal,
+    body: Decimal = Decimal(0),
+) -> Decimal:
     """The weight the weakest of these sets says is good for `reps` with `left` in reserve.
 
-    Epley's estimate counts the repetitions left as done; the jump is capped.
+    Epley's estimate counts the repetitions left as done; the jump is capped. With `body`, the
+    weight is on top of the body (or help taken off it): the load is the two together.
     """
-    estimate = min(s.weight * (1 + Decimal(s.reps + (reserve_of(s) or 0)) / 30) for s in sets)
+    estimate = min(
+        (s.weight + body) * (1 + Decimal(s.reps + (reserve_of(s) or 0)) / 30) for s in sets
+    )
     target = estimate / (1 + Decimal(reps + left) / 30)
-    heaviest = max(s.weight for s in sets)
-    limited = min(target, heaviest * (1 + cap))
+    heaviest = max(s.weight for s in sets) + body
+    limited = min(target, heaviest * (1 + cap)) - body
     return (limited / step).quantize(Decimal(1), rounding=ROUND_FLOOR) * step
 
 

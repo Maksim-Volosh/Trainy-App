@@ -175,6 +175,10 @@ class Facts:
     light_start: Decimal | None = None
     # Asked about another style, the user kept the range: a weight for it is worked out.
     range_kept: bool = False
+    # The day the pain was marked: the weight goes no higher than the one worked with before.
+    pain_since: date | None = None
+    # Body weight for weight on top of it or help: what strength is worked out with.
+    body: Decimal | None = None
 
 
 @dataclass(frozen=True)

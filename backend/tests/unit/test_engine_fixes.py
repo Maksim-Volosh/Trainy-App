@@ -812,3 +812,51 @@ def test_a_kept_range_after_another_style_works_out_the_weight_for_it() -> None:
     # 80 x 5 estimates 93.3; 8 repetitions with it is 73.7, down to the step.
     assert suggestion.main == Code.MISSED_FAR
     assert suggestion.weight == Decimal("72.5")
+
+
+def test_a_set_heavier_than_the_plan_never_brings_it_below_the_plan() -> None:
+    advice = adjust_during_workout(
+        hard("22.5", 6), STRAIGHT, Decimal(5), CONFIG, planned_weight=Decimal(20)
+    )
+
+    assert advice is not None and advice.weight == Decimal(20)
+
+
+def test_a_pyramid_short_at_the_top_goes_two_steps_down_not_to_its_lead_in() -> None:
+    pyramid = Target(Scheme.PYRAMID, 4, 6, 10)
+    done = (work("40", 10), work("50", 8), work("60", 4), work("60", 3))
+
+    assert run(weekly(done), pyramid).weight == Decimal(55)
+
+
+def test_far_above_the_range_jumps_two_steps_at_least() -> None:
+    suggestion = run(weekly(sets("20", 22, 22, 22)), step="2")
+
+    assert suggestion.weight == Decimal(24)
+    assert [(o.choice, o.weight) for o in suggestion.options] == [(Choice.CAREFUL, Decimal(22))]
+
+
+def test_with_the_body_weight_known_help_and_added_weight_go_by_strength() -> None:
+    help_ = run(weekly(sets("-30", 25, 25, 25)), weight_type=WeightType.ASSISTED, body=Decimal(80))
+    added = run(weekly(sets("5", 25, 25, 25)), weight_type=WeightType.ADDED, body=Decimal(80))
+    short = adjust_during_workout(
+        hard("-30", 3),
+        STRAIGHT,
+        STEP,
+        CONFIG,
+        weight_type=WeightType.ASSISTED,
+        body_weight=Decimal(80),
+    )
+
+    assert (help_.main, help_.weight) == (Code.FAR_ABOVE, Decimal("-22.5"))
+    assert (added.main, added.weight) == (Code.FAR_ABOVE, Decimal("17.5"))
+    assert short is not None and short.weight == Decimal("-37.5")
+
+
+def test_pain_takes_back_a_weight_heavier_than_before_it() -> None:
+    history = weekly(sets("60", 12, 12, 12), sets("65", 8, 8, 8))
+
+    suggestion = run(history, pain=True, pain_since=history[-1].day)
+
+    assert suggestion.weight == Decimal(60)
+    assert suggestion.reasons[-1].params["before"] == "60"

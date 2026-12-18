@@ -132,11 +132,12 @@ def _choose(
         return draft, target.reps_high, ()
     sets = judged_sets(last, target.scheme, target.reps_low, target.reps_high)
 
+    body = _body(facts.weight_type, facts.body)
     top = target.reps_high
     if target.progression == Progression.REPS:
         top += config.big_step_extra_reps
     if (
-        is_big_step(facts.step, last_weight, config)
+        is_big_step(facts.step, last_weight + body, config)
         and not all(s.reps >= top for s in sets)
         and not is_familiar(draft.weight, facts, config)
     ):
@@ -147,10 +148,15 @@ def _choose(
         draft = draft.explain(Rule.DOUBLE_PROGRESSION, Code.MORE_REPS, last_weight, **params)
         return draft, top, (heavier,)
 
-    if all(s.reps >= target.reps_high + config.far_above_reps for s in sets) and last_weight > 0:
+    far = all(s.reps >= target.reps_high + config.far_above_reps for s in sets)
+    if far and last_weight + body > 0:
         jump = bold_weight(
-            sets, _middle(target), config.bold_reserve, config.far_above_cap, facts.step
+            sets, _middle(target), config.bold_reserve, config.far_above_cap, facts.step, body
         )
+        # A light weight rounds +15 % down to a step: the jump is two steps at least.
+        jump = max(jump, last_weight + 2 * facts.step)
+        if facts.weight_type == WeightType.ASSISTED:
+            jump = min(jump, Decimal(0))  # no help at all is as far as help goes
         if jump > draft.weight:
             careful = Option(Choice.CAREFUL, jump - facts.step)
             reps = min(s.reps for s in sets)
@@ -162,9 +168,11 @@ def _choose(
         and all(s.reps >= _middle(target) for s in sets)
         and all((reserve_of(s) or 0) >= config.easy_reps_in_reserve for s in sets)
     )
-    if not clearly_easy or last_weight <= 0:
+    if not clearly_easy or last_weight + body <= 0:
         return draft, target.reps_high, ()
-    bold = bold_weight(sets, _middle(target), config.bold_reserve, config.bold_cap, facts.step)
+    bold = bold_weight(
+        sets, _middle(target), config.bold_reserve, config.bold_cap, facts.step, body
+    )
     if bold <= draft.weight:
         return draft, target.reps_high, ()
     # The user's own word makes the bolder jump the suggestion; the usual one stays on offer.
@@ -187,6 +195,8 @@ def _find_off_range(facts: Facts) -> _OffRange | None:
     One step above with a repetition short is an ordinary miss and is not meant.
     """
     low, high = facts.target.reps_low, facts.target.reps_high
+    if facts.target.scheme == Scheme.PYRAMID:
+        return None  # its lighter sets lead up to the heavy one: a miss there is a miss
     heavy = judged_sets(facts.history[-1], facts.target.scheme, low, high)
     weight = heavy[0].weight
     if weight <= 0 or any(s.reps >= low for s in heavy):
@@ -415,6 +425,13 @@ def _sharp_drop(done: SetFact, first: SetFact, rested: int, config: EngineConfig
     return Reason(Rule.ADJUST, code, done.weight, params)
 
 
+def _body(weight_type: WeightType, body: Decimal | None) -> Decimal:
+    """The body under the weight, where the weight is on top of it or help; known or not."""
+    if body is None or weight_type not in (WeightType.ADDED, WeightType.ASSISTED):
+        return Decimal(0)
+    return body
+
+
 def _lighter(weight: Decimal, step: Decimal, steps: int, weight_type: WeightType) -> Decimal | None:
     """Some steps off, never below the floor; None where there is nothing to take."""
     if weight_type == WeightType.ASSISTED:
@@ -425,15 +442,24 @@ def _lighter(weight: Decimal, step: Decimal, steps: int, weight_type: WeightType
 
 
 def _weight_for_range(
-    done: SetFact, target: Target, step: Decimal, config: EngineConfig, floor: Decimal
+    done: SetFact,
+    target: Target,
+    step: Decimal,
+    config: EngineConfig,
+    floor: Decimal | None,
+    body: Decimal = Decimal(0),
 ) -> Decimal | None:
-    """The weight with which the bottom of the range is reachable, by Epley; None if unknown."""
-    maximum = estimate_max(done, config)
+    """The weight with which the bottom of the range is reachable, by Epley; None if unknown.
+
+    With `body` the load is the body and the weight together; help has no floor.
+    """
+    maximum = estimate_max(replace(done, weight=done.weight + body), config)
     if maximum is None:
         return None
     reachable = maximum / (1 + Decimal(target.reps_low) / 30)
-    reachable = max(reachable, done.weight * (1 - config.far_miss_max_drop))
-    return max(round_to_step(reachable, step), floor)
+    reachable = max(reachable, (done.weight + body) * (1 - config.far_miss_max_drop))
+    weight = round_to_step(reachable - body, step)
+    return weight if floor is None else max(weight, floor)
 
 
 def adjust_during_workout(
@@ -449,6 +475,7 @@ def adjust_during_workout(
     record: bool = False,
     planned_weight: Decimal | None = None,
     new_weight_from: Decimal | None = None,
+    body_weight: Decimal | None = None,
 ) -> Reason | None:
     """The failure rule applied to a single set.
 
@@ -460,6 +487,7 @@ def adjust_during_workout(
     After the last set nothing is left to lower: a set to failure that still reached the bottom
     of the range is a good result, only one that fell short is too heavy.
     """
+    body = _body(weight_type, body_weight)
     getting_used = (
         new_weight_from is not None
         and planned_weight is not None
@@ -525,30 +553,34 @@ def adjust_during_workout(
     if missed or gave_out:
         params = {"low": str(target.reps_low), "high": str(target.reps_high)}
         lighter = done.weight - step
-        if weight_type != WeightType.ASSISTED and done.weight >= 0:
-            floor = Decimal(0) if weight_type == WeightType.ADDED else step
+        helped = weight_type == WeightType.ASSISTED or done.weight < 0
+        # Help can always grow; a weight stops at its floor.
+        floor = None if helped else Decimal(0) if weight_type == WeightType.ADDED else step
+        if floor is not None:
             if done.weight <= floor:
                 return Reason(Rule.BOUNDS, Code.AT_FLOOR, done.weight, params)
             lighter = max(lighter, floor)
-            if missed and done.reps == target.reps_low - config.two_steps_miss_reps:
-                two = _lighter(done.weight, step, 2, weight_type)
-                if two is not None:
-                    lighter = min(lighter, two)
-            if missed and done.reps <= target.reps_low - config.far_miss_reps and done.weight > 0:
-                # Far under the range: a step is not enough, so the weight is worked out.
-                worked = _weight_for_range(done, target, step, config, floor)
-                if worked is not None:
-                    lighter = min(lighter, worked)
+        if missed and done.reps == target.reps_low - config.two_steps_miss_reps:
+            two = done.weight - 2 * step
+            lighter = min(lighter, two if floor is None else max(two, floor))
+        load = done.weight + body
+        far_miss = missed and done.reps <= target.reps_low - config.far_miss_reps and load > 0
+        if far_miss:
+            # Far under the range: a step is not enough, so the weight is worked out.
+            worked = _weight_for_range(done, target, step, config, floor, body)
+            if worked is not None:
+                lighter = min(lighter, worked)
+        if planned_weight is not None and planned_weight < done.weight:
+            if far_miss:
                 # A single far above the plan says how strong the user is, not what they can
                 # do for the range: the working level stays where the plan has it.
-                if planned_weight is not None and planned_weight < done.weight:
-                    lighter = min(lighter, max(planned_weight, floor))
-            if missed and planned_weight is not None and floor <= planned_weight < lighter:
+                lighter = planned_weight
+            elif missed and planned_weight < lighter:
                 # Heavier than the plan and short of the range: halfway back to the plan.
                 half = (planned_weight + lighter) / 2
-                lighter = max(
-                    planned_weight, (half / step).quantize(Decimal(1), ROUND_FLOOR) * step
-                )
+                lighter = (half / step).quantize(Decimal(1), ROUND_FLOOR) * step
+            # The plan is as far down as the next sets go.
+            lighter = max(lighter, planned_weight)
         if record:
             params["record"] = "1"
         if last_set:
@@ -562,9 +594,15 @@ def adjust_during_workout(
         or (done.reps >= _middle(target) and reserve >= config.very_easy_reps_in_reserve)
     )
     far = done.reps >= target.reps_high + config.far_above_reps
-    if far and done.weight > 0 and not is_big_step(step, done.weight, config):
+    load = done.weight + body
+    if far and load > 0 and not is_big_step(step, load, config):
         # Far above the range: the weight is clearly light, a jump by strength is offered.
-        jump = bold_weight([done], _middle(target), config.bold_reserve, config.far_above_cap, step)
+        jump = bold_weight(
+            [done], _middle(target), config.bold_reserve, config.far_above_cap, step, body
+        )
+        jump = max(jump, done.weight + 2 * step)
+        if weight_type == WeightType.ASSISTED:
+            jump = min(jump, Decimal(0))  # no help at all is as far as help goes
         if jump > done.weight + step:
             params = {"step": str(jump - done.weight), "careful": str(jump - step)}
             return Reason(Rule.ADJUST, Code.OFFER_MORE, jump, params)
