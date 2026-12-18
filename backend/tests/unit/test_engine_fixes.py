@@ -1,6 +1,7 @@
 """One test per bug of the audit of the experimental branch, with its own input."""
 
 from collections.abc import Sequence
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import Any
@@ -483,3 +484,28 @@ def test_a_session_without_working_sets_does_not_crash() -> None:
     assert working_weight(empty, Scheme.STRAIGHT, 8, 12) == 0
     assert detect_scheme(empty) == Scheme.STRAIGHT
     run([*timeline((14, sets("60", 10, 10, 10))), empty])
+
+
+def test_far_miss_lowers_the_weight_by_the_estimate_not_by_one_step() -> None:
+    # 140 x 1 against 8-12: one step (137.5) cannot give eight, the estimate (~145 max) says 115.
+    single = adjust_during_workout(hard("140", 1), STRAIGHT, STEP, CONFIG)
+
+    assert single is not None and single.code == Code.TOO_HEAVY
+    assert single.weight == Decimal("115")
+    # Only a few under the bottom stay a step.
+    near = adjust_during_workout(hard("60", 6), STRAIGHT, STEP, CONFIG)
+    assert near is not None and near.weight == Decimal("57.5")
+
+
+def test_far_miss_is_never_cut_by_more_than_the_cap() -> None:
+    config = replace(CONFIG, far_miss_max_drop=Decimal("0.10"))
+
+    single = adjust_during_workout(hard("140", 1), STRAIGHT, STEP, config)
+
+    assert single is not None and single.weight == Decimal("125")
+
+
+def test_far_miss_with_a_record_says_so() -> None:
+    single = adjust_during_workout(hard("140", 1), STRAIGHT, STEP, CONFIG, record=True)
+
+    assert single is not None and single.params["record"] == "1"

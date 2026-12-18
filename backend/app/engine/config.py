@@ -174,6 +174,11 @@ class EngineConfig:
     # After a sharp drop, up to this many repetitions (and under the range) a lighter weight is
     # offered next to the rest; under very_low_reps a two-step lighter one is offered as well.
     lighter_offer_reps: int = 6
+    # A set this many repetitions under the bottom of the range or worse: the next weight is
+    # worked out from the estimated maximum, not taken one step down (a single at the limit
+    # says nothing about a set of eight). One drop is never deeper than this share of the weight.
+    far_miss_reps: int = 4
+    far_miss_max_drop: Decimal = Decimal("0.30")
     very_low_reps: int = 4
     rest_more_seconds: int = 60
     # The time of a set itself, taken off the time between two records to get the rest;

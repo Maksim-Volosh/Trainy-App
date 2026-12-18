@@ -379,6 +379,8 @@ export const ru = {
     'Повторы сильно упали. На сегодня этого упражнения хватит, можно переходить к следующему.',
   'reason.took_weight': 'Взят вес больше: снова {low}–{high} повторений.',
   'reason.too_heavy': 'Тяжеловато. Дальше берём {weight}, чтобы уложиться в {low}–{high}.',
+  'reason.too_heavy_record':
+    'Молодец, это рекорд! Но для роста нужно {low}–{high} повторений, поэтому дальше берём {weight}.',
   'reason.offer_more':
     'Отлично, идёт легко. Можно остаться на {keep} {unit} или взять смелее: {weight} {unit}.',
   'reason.goal_kept_reserve':

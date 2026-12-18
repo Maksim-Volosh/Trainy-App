@@ -129,6 +129,8 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'Reps dropped a lot. That is enough of this exercise for today, you can move on to the next.',
   'reason.took_weight': 'A bigger weight is taken: {low}–{high} reps again.',
   'reason.too_heavy': 'A bit heavy. Next we take {weight} to fit {low}–{high}.',
+  'reason.too_heavy_record':
+    'Well done, a record! But steady growth needs {low}–{high} reps, so next we take {weight}.',
   'reason.offer_more':
     'Great, it goes easy. You can stay at {keep} {unit} or be bolder: {weight} {unit}.',
   'reason.goal_kept_reserve':

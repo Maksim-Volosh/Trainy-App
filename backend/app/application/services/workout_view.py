@@ -45,7 +45,7 @@ from app.domain.services.supersets import partner_of
 from app.engine.config import EngineConfig
 from app.engine.plan import PlannedSet, lighter_weight, remaining_sets, warmup_sets
 from app.engine.probe import probe
-from app.engine.records import Record
+from app.engine.records import Record, RecordColor
 from app.engine.sets import counted
 from app.engine.suggest import adjust_during_workout, overachieved, with_taken_weight
 from app.engine.types import (
@@ -322,6 +322,8 @@ class WorkoutViewBuilder:
                 heavy = decision.weight is None or last.weight >= decision.weight
                 if plan.scheme == Scheme.STRAIGHT or heavy:
                     first, rested = self._rest_before_latest(item)
+                    latest = [s for s in item.sets if map_set_to_fact(s) in done_counted][-1]
+                    cup = records.get(latest.id)
                     adjustment = adjust_during_workout(
                         last,
                         target,
@@ -331,6 +333,7 @@ class WorkoutViewBuilder:
                         first=first,
                         rested=rested,
                         last_set=len(done_counted) >= target.sets,
+                        record=cup is not None and cup.color != RecordColor.FORM,
                     )
                     # A lighter weight than the advised one is no reason to offer the advised
                     # weight again as a new step, and with fewer repetitions at that.

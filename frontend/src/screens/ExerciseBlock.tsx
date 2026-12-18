@@ -873,7 +873,9 @@ export function ExerciseBlock(props: Props) {
               ? 'reason.offer_more_big'
               : item.adjustment.code === 'goal_kept' && item.adjustment.params.reserve
                 ? 'reason.goal_kept_reserve'
-                : `reason.${item.adjustment.code}`,
+                : item.adjustment.code === 'too_heavy' && item.adjustment.params.record
+                  ? 'reason.too_heavy_record'
+                  : `reason.${item.adjustment.code}`,
             {
               ...Object.fromEntries(
                 Object.entries(item.adjustment.params).map(([key, value]) => [

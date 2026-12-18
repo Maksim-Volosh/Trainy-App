@@ -5,6 +5,7 @@ from enum import StrEnum
 from itertools import pairwise
 
 from app.engine.config import EngineConfig
+from app.engine.records import estimate_max
 from app.engine.rules import BASE, LIMITS, Draft, apply_break, missed, rest_of_muscles
 from app.engine.sets import (
     bold_weight,
@@ -414,6 +415,18 @@ def _lighter(weight: Decimal, step: Decimal, steps: int, weight_type: WeightType
     return lighter if lighter < weight else None
 
 
+def _weight_for_range(
+    done: SetFact, target: Target, step: Decimal, config: EngineConfig, floor: Decimal
+) -> Decimal | None:
+    """The weight with which the bottom of the range is reachable, by Epley; None if unknown."""
+    maximum = estimate_max(done, config)
+    if maximum is None:
+        return None
+    reachable = maximum / (1 + Decimal(target.reps_low) / 30)
+    reachable = max(reachable, done.weight * (1 - config.far_miss_max_drop))
+    return max(round_to_step(reachable, step), floor)
+
+
 def adjust_during_workout(
     done: SetFact,
     target: Target,
@@ -424,6 +437,7 @@ def adjust_during_workout(
     first: SetFact | None = None,
     rested: int | None = None,
     last_set: bool = False,
+    record: bool = False,
 ) -> Reason | None:
     """The failure rule applied to a single set.
 
@@ -459,6 +473,13 @@ def adjust_during_workout(
             if done.weight <= floor:
                 return Reason(Rule.BOUNDS, Code.AT_FLOOR, done.weight, params)
             lighter = max(lighter, floor)
+            if missed and done.reps <= target.reps_low - config.far_miss_reps and done.weight > 0:
+                # Far under the range: a step is not enough, so the weight is worked out.
+                worked = _weight_for_range(done, target, step, config, floor)
+                if worked is not None:
+                    lighter = min(lighter, worked)
+        if record:
+            params["record"] = "1"
         return Reason(Rule.ADJUST, Code.TOO_HEAVY, lighter, params)
     if weight_type == WeightType.ASSISTED and done.weight + step > 0:
         return None
