@@ -23,6 +23,7 @@ function respond(status: number, body: object = {}, onboarded = true) {
 beforeEach(() => {
   localStorage.clear();
   localStorage.setItem('trainy.language', 'ru');
+  localStorage.setItem('trainy.language.chosen', '1');
   window.scrollTo = vi.fn();
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
 });
@@ -309,5 +310,14 @@ test('asks for the language once, on the first start, before anything is loaded'
   render(<App />);
   expect(screen.getByRole('button', { name: 'Русский' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'English' })).toBeTruthy();
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+test('a language saved by an older version does not count: it is asked once more', () => {
+  localStorage.clear();
+  localStorage.setItem('trainy.language', 'ru');
+  const fetch = respond(200, { first_name: 'Макс', is_admin: false });
+  render(<App />);
+  expect(screen.getByRole('button', { name: 'Русский' })).toBeTruthy();
   expect(fetch).not.toHaveBeenCalled();
 });

@@ -6,6 +6,8 @@ export type TranslationKey = keyof typeof ru;
 export type Language = 'ru' | 'en';
 
 const STORAGE_KEY = 'trainy.language';
+// The choice is a separate mark: a language saved by an older version does not count as chosen.
+const CHOSEN_KEY = 'trainy.language.chosen';
 
 function stored(): string | null {
   return typeof window === 'undefined' ? null : window.localStorage.getItem(STORAGE_KEY);
@@ -26,7 +28,7 @@ let language: Language = initialLanguage();
 /** False on the very first start: the language is then asked once. */
 export const hasChosenLanguage = (): boolean => {
   const saved = stored();
-  return saved === 'ru' || saved === 'en';
+  return (saved === 'ru' || saved === 'en') && window.localStorage.getItem(CHOSEN_KEY) === '1';
 };
 
 export const getLanguage = (): Language => language;
@@ -37,6 +39,7 @@ export const locale = (): string => (language === 'en' ? 'en-US' : 'ru-RU');
 /** Texts are read when a screen is drawn, so the app starts over with the new language. */
 export function setLanguage(next: Language): void {
   window.localStorage.setItem(STORAGE_KEY, next);
+  window.localStorage.setItem(CHOSEN_KEY, '1');
   language = next;
   window.location.reload();
 }
