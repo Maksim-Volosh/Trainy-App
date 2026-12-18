@@ -42,6 +42,10 @@ class ExerciseSummaryResponse(BaseModel):
     has_distance: bool = False
 
 
+class PlannedSetsRequest(BaseModel):
+    sets: Annotated[int, Field(ge=1, le=10)]
+
+
 class ExerciseSettingsData(BaseModel):
     """Overrides of the exercise defaults; null keeps the default."""
 

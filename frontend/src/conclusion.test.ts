@@ -22,6 +22,7 @@ const CODES: Record<Reason['code'], true> = {
   limit_reached: true,
   too_easy: true,
   bold_by_answer: true,
+  far_above: true,
   missed_once: true,
   missed_twice: true,
   missed_far: true,

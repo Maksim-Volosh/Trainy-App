@@ -1855,6 +1855,13 @@ button.left-row {
   content: '● ';
 }
 
+/* A question about the plan under the advice: the words, then the answers. */
+.fewer-sets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
 /* The main one of several choices. */
 button.choice.primary {
   border: 1px solid var(--accent);

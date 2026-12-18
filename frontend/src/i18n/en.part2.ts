@@ -107,6 +107,13 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'reason.first_time': 'Take a weight you can do {low}–{high} reps with and still have 2–3 left.',
   'reason.top_reached': 'All working sets reached {top}, so +{step} {unit}.',
   'reason.add_reps': 'Same weight: get to {top} in all sets.',
+  'hint.fewerSets': 'You do {done} sets, but the plan has {sets}. Make it {done}?',
+  'hint.fewerSetsYes': 'Yes, {done}',
+  'hint.fewerSetsNo': 'No, keep {sets}',
+  'hint.fewerSetsDone': 'Done: the plan has {done} sets. Now the weight will grow.',
+  'coach.far_above':
+    'Last time it was {reps} reps, far above {high}: the weight is clearly light. We go straight to {weight} {unit} to get back to {low}–{high}.',
+  'reason.far_above': 'Far more reps than {high}: adding by strength at once, no more than +15 %.',
   'reason.sets_short': 'Reps reached {top}, sets were {done} of {sets}.',
   'reason.proven':
     'Last time it was {last} {unit}, but {day} you already worked with {usual} {unit}.',

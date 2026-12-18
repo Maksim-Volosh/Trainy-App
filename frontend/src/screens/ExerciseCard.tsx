@@ -336,7 +336,11 @@ export function ExerciseCard({
       {!preview && (
         <>
           {exercise.record_type === 'weighted' && (
-            <SuggestionBlock suggestion={exercise.suggestion} history={exercise.history} />
+            <SuggestionBlock
+              suggestion={exercise.suggestion}
+              exerciseId={exercise.id}
+              history={exercise.history}
+            />
           )}
           {exercise.record_type === 'weighted' && exercise.history.length > 0 && (
             <Progress exercise={exercise} />

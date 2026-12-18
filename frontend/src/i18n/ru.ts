@@ -358,6 +358,13 @@ export const ru = {
   'reason.first_time': 'Возьми вес, с которым сделаешь {low}–{high} и сможешь ещё 2–3.',
   'reason.top_reached': 'Все рабочие подходы дошли до {top}, поэтому +{step} {unit}.',
   'reason.add_reps': 'Тот же вес: добери до {top} во всех подходах.',
+  'hint.fewerSets': 'Подходов ты делаешь {done}, а в плане {sets}. Поставить в план {done}?',
+  'hint.fewerSetsYes': 'Да, {done}',
+  'hint.fewerSetsNo': 'Нет, оставить {sets}',
+  'hint.fewerSetsDone': 'Готово, подходов в плане: {done}. Теперь вес будет расти.',
+  'coach.far_above':
+    'В прошлый раз было {reps} повторений, намного больше {high}: вес явно лёгкий. Берём сразу {weight} {unit}, чтобы вернуться в {low}–{high}.',
+  'reason.far_above': 'Повторов намного больше {high}: прибавляем сразу по силе, не больше +15 %.',
   'reason.sets_short': 'Повторы дошли до {top}, подходов было {done} из {sets}.',
   'reason.proven': 'В последний раз было {last} {unit}, но {day} ты уже работал с {usual} {unit}.',
   'reason.secure_first': 'Было и {usual} {unit}, но после этого был перерыв.',

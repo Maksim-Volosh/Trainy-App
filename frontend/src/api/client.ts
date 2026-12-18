@@ -161,6 +161,9 @@ export async function setExerciseImage(id: number, image: Blob | null) {
   if (!response.ok) throw new ApiError(response.status);
 }
 
+export const setPlannedSets = (id: number, sets: number) =>
+  request<void>('PUT', `/exercises/${id}/planned-sets`, { sets }, 'saved');
+
 export const saveExerciseSettings = (id: number, data: ExerciseSettings) =>
   request<void>('PUT', `/exercises/${id}/settings`, data, 'saved');
 

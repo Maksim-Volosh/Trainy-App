@@ -48,3 +48,20 @@ test('shows the latest workout and the one where the heavier weight was done', (
   expect(screen.getByRole('heading', { name: '20 ноября' })).toBeTruthy();
   expect(screen.queryByRole('heading', { name: '27 ноября' })).toBeNull();
 });
+
+test('asks to plan the fewer sets done several workouts running; no hides the question', () => {
+  localStorage.clear();
+  const short = {
+    ...first,
+    weight: 60,
+    main: 'sets_short',
+    reasons: [{ code: 'sets_short', params: { top: '12', done: '2', sets: '3', fewer: '2' } }],
+  } as unknown as Suggestion;
+  render(<SuggestionBlock suggestion={short} exerciseId={7} history={[]} />);
+  expect(screen.getByText('Подходов ты делаешь 2, а в плане 3. Поставить в план 2?')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Нет, оставить 3' }));
+  expect(screen.queryByRole('button', { name: 'Да, 2' })).toBeNull();
+  cleanup();
+  render(<SuggestionBlock suggestion={short} exerciseId={7} history={[]} />);
+  expect(screen.queryByRole('button', { name: 'Да, 2' })).toBeNull();
+});

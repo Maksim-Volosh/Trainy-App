@@ -11,6 +11,7 @@ from app.api.schemas.exercise import (
     ExerciseSettingsData,
     ExerciseSummaryResponse,
     GraphResponse,
+    PlannedSetsRequest,
     map_card_to_response,
     map_data_to_settings,
     map_exercise_to_summary,
@@ -120,3 +121,13 @@ async def save_exercise_settings(
     await container.save_exercise_settings().execute(
         user.id, exercise_id, map_data_to_settings(data)
     )
+
+
+@router.put("/{exercise_id}/planned-sets", status_code=status.HTTP_204_NO_CONTENT)
+async def change_planned_sets(
+    exercise_id: int,
+    request: PlannedSetsRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> None:
+    await container.change_planned_sets().execute(user.id, exercise_id, request.sets)

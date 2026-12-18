@@ -155,7 +155,7 @@ export function unlikelyWeight(
   return values.weight >= before * UNLIKELY_HEAVIER || values.weight < before * UNLIKELY_LIGHTER;
 }
 
-const ADDS_WEIGHT: readonly string[] = ['top_reached', 'all_done', 'too_easy'];
+const ADDS_WEIGHT: readonly string[] = ['top_reached', 'all_done', 'too_easy', 'far_above'];
 const ADAPTING: readonly string[] = ['new_weight_again', 'missed_growing'];
 
 /** What is said when every planned set is done; a new weight gets its own words. */
@@ -904,7 +904,14 @@ export function ExerciseBlock(props: Props) {
         </details>
       )}
       {item.note && <p className="pinned">{item.note}</p>}
-      {active && advice && <SuggestionBlock suggestion={advice} history={item.recent} compact />}
+      {active && advice && (
+        <SuggestionBlock
+          suggestion={advice}
+          exerciseId={item.exercise_id}
+          history={item.recent}
+          compact
+        />
+      )}
       {active &&
         item.equipment === 'barbell' &&
         done.length === 0 &&

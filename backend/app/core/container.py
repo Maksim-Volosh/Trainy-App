@@ -20,6 +20,7 @@ from app.application.use_cases.body_weights import (
     RecordBodyWeight,
 )
 from app.application.use_cases.bot_language import BotLanguage
+from app.application.use_cases.change_planned_sets import ChangePlannedSets
 from app.application.use_cases.change_workout import ChangeWorkout
 from app.application.use_cases.control_rest import ControlRest
 from app.application.use_cases.create_exercise import CreateExercise
@@ -561,6 +562,11 @@ class RequestContainer:
             ProgramRepository(self._session, self._language),
             self.exercise_image_store(),
             UnitOfWork(self._session),
+        )
+
+    def change_planned_sets(self) -> ChangePlannedSets:
+        return ChangePlannedSets(
+            ProgramRepository(self._session, self._language), UnitOfWork(self._session)
         )
 
     def save_exercise_settings(self) -> SaveExerciseSettings:

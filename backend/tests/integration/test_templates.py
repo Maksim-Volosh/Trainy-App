@@ -1,6 +1,6 @@
 from httpx import AsyncClient
 
-from tests.integration.conftest import InitDataFactory
+from tests.integration.conftest import OTHER_ID, InitDataFactory
 from tests.integration.test_workouts import TODAY, headers, new_set
 
 
@@ -175,3 +175,29 @@ async def test_a_made_program_tells_what_was_left_out_and_why(
     )
     assert own.status_code == 201, own.text
     assert own.json()["adjustments"] == []
+
+
+async def test_the_planned_sets_change_on_every_day_of_the_active_program(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    answers = {"experience": "beginner", "goal": "muscle", "days_per_week": 3, "minutes": 60}
+    await client.put("/api/profile", json=answers, headers=auth)
+    program = (await client.post("/api/programs/from-template", headers=auth)).json()
+    exercise = program["days"][0]["exercises"][0]["exercise_id"]
+
+    changed = await client.put(
+        f"/api/exercises/{exercise}/planned-sets", json={"sets": 2}, headers=auth
+    )
+    assert changed.status_code == 204, changed.text
+    saved = (await client.get(f"/api/programs/{program['id']}", headers=auth)).json()
+    planned = [
+        e["sets"] for d in saved["days"] for e in d["exercises"] if e["exercise_id"] == exercise
+    ]
+    assert planned and all(sets == 2 for sets in planned)
+
+    other = headers(make_init_data, OTHER_ID)
+    foreign = await client.put(
+        f"/api/exercises/{exercise}/planned-sets", json={"sets": 2}, headers=other
+    )
+    assert foreign.status_code == 404

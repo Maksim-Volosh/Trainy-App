@@ -26,6 +26,7 @@ const NEW_WEIGHT: readonly string[] = [
   'top_reached',
   'all_done',
   'too_easy',
+  'far_above',
   'new_weight_again',
   'missed_growing',
 ];

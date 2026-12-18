@@ -196,6 +196,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/exercises/{exercise_id}/planned-sets': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Change Planned Sets */
+    put: operations['change_planned_sets_api_exercises__exercise_id__planned_sets_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/exercises/{exercise_id}/image': {
     parameters: {
       query?: never;
@@ -1381,6 +1398,7 @@ export interface components {
       | 'pain_hold'
       | 'readiness_hold'
       | 'bold_by_answer'
+      | 'far_above'
       | 'at_floor'
       | 'no_help'
       | 'new_weight_ok'
@@ -2244,6 +2262,11 @@ export interface components {
       /** Reps */
       reps: number;
       type: components['schemas']['SetType'];
+    };
+    /** PlannedSetsRequest */
+    PlannedSetsRequest: {
+      /** Sets */
+      sets: number;
     };
     /** PlannedWorkoutData */
     PlannedWorkoutData: {
@@ -3714,6 +3737,42 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['ExerciseSettingsData'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  change_planned_sets_api_exercises__exercise_id__planned_sets_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PlannedSetsRequest'];
       };
     };
     responses: {

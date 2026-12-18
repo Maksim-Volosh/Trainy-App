@@ -248,6 +248,23 @@ class ProgramRepository(IProgramRepository):
         models = await self._session.scalars(statement)
         return [(model.day_id, map_model_to_plan(model)) for model in models]
 
+    async def set_planned_sets(self, user_id: int, exercise_id: int, sets: int) -> int:
+        days = (
+            select(ProgramDayModel.id)
+            .join(ProgramModel, ProgramModel.id == ProgramDayModel.program_id)
+            .where(ProgramModel.user_id == user_id, ProgramModel.is_active)
+        )
+        statement = (
+            update(ProgramExerciseModel)
+            .where(
+                ProgramExerciseModel.exercise_id == exercise_id,
+                ProgramExerciseModel.day_id.in_(days),
+            )
+            .values(sets=sets)
+            .returning(ProgramExerciseModel.id)
+        )
+        return len((await self._session.scalars(statement)).all())
+
     async def get_active_defaults(self, user_id: int) -> Target | None:
         statement = select(ProgramModel).where(
             ProgramModel.user_id == user_id, ProgramModel.is_active

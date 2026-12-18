@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import type { History, Suggestion } from '../api/client';
+import { setPlannedSets, type History, type Suggestion } from '../api/client';
 import { formatDate, formatWeight, paramText, weightText } from '../format';
 import { t } from '../i18n';
 import { conclusion, repsText } from './conclusion';
@@ -42,15 +42,64 @@ function basis(reasons: Reason[], history: History[]): History[] {
   return history.filter((w, index) => index === 0 || w === source);
 }
 
+const DECLINED = 'fewer-sets-declined';
+
+function declined(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(DECLINED) ?? '[]') as string[];
+  } catch {
+    return [];
+  }
+}
+
+/** The same fewer sets several workouts running: the plan may as well have that many. */
+function FewerSets({ suggestion, exerciseId }: { suggestion: Suggestion; exerciseId: number }) {
+  const reason = suggestion.reasons.find((r) => r.code === 'sets_short' && r.params.fewer);
+  const key = reason ? `${exerciseId}:${reason.params.fewer}` : '';
+  const [state, setState] = useState<'ask' | 'busy' | 'done' | 'no' | 'failed'>(() =>
+    declined().includes(key) ? 'no' : 'ask',
+  );
+  if (!reason || state === 'no') return null;
+  const done = reason.params.fewer;
+  const sets = reason.params.sets;
+  if (state === 'done') return <p className="hint">{t('hint.fewerSetsDone', { done })}</p>;
+
+  const yes = () => {
+    setState('busy');
+    setPlannedSets(exerciseId, Number(done)).then(
+      () => setState('done'),
+      () => setState('failed'),
+    );
+  };
+  const no = () => {
+    localStorage.setItem(DECLINED, JSON.stringify([...declined(), key]));
+    setState('no');
+  };
+  return (
+    <div className="fewer-sets">
+      <p>{t('hint.fewerSets', { done, sets })}</p>
+      {state === 'failed' && <p className="error">{t('notSaved')}</p>}
+      <button type="button" className="choice primary" disabled={state === 'busy'} onClick={yes}>
+        <strong>{t('hint.fewerSetsYes', { done })}</strong>
+      </button>
+      <button type="button" className="choice" disabled={state === 'busy'} onClick={no}>
+        <strong>{t('hint.fewerSetsNo', { sets })}</strong>
+      </button>
+    </div>
+  );
+}
+
 interface Props {
   suggestion: Suggestion;
+  /** Lets the block ask to change the plan of the exercise. */
+  exerciseId?: number;
   /** The latest workouts with the exercise, newest first. */
   history?: History[];
   /** Inside a workout the rows below already show the numbers. */
   compact?: boolean;
 }
 
-export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
+export function SuggestionBlock({ suggestion, exerciseId, history = [], compact }: Props) {
   const [open, setOpen] = useState(false);
   const { weight, reasons } = suggestion;
   const reps = repsText(suggestion);
@@ -99,6 +148,7 @@ export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
         {conclusion(suggestion)}
         {compact && <> {why}</>}
       </p>
+      {exerciseId !== undefined && <FewerSets suggestion={suggestion} exerciseId={exerciseId} />}
       {suggestion.next_weight != null && (
         <p className="next">{t('hint.next', { weight: formatWeight(suggestion.next_weight) })}</p>
       )}
