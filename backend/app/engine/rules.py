@@ -235,6 +235,30 @@ def _apply_new_weight(draft: Draft, facts: Facts) -> Draft | None:
     return draft.explain(Rule.FAILURE, Code.NEW_WEIGHT_BACK, former, low=low, new=weight)
 
 
+def _other_range(facts: Facts, config: EngineConfig) -> tuple[Decimal, int, int] | None:
+    """The same repetitions far under the range workouts running, the weight held or grown:
+    the user trains another way (5 x 5) on purpose. Returns (weight, reps, sets)."""
+    target = facts.target
+    recent = facts.history[-config.other_range_workouts :]
+    if target.scheme == Scheme.PYRAMID or facts.pain or len(recent) < config.other_range_workouts:
+        return None
+    weights: list[Decimal] = []
+    reps: list[int] = []
+    counts: list[int] = []
+    for session in recent:
+        sets = judged_sets(session, target.scheme, target.reps_low, target.reps_high)
+        if not sets:
+            return None
+        weights.append(sets[0].weight)
+        reps.extend(s.reps for s in sets)
+        counts.append(len(sets))
+    far = target.reps_low - max(reps) >= config.two_steps_miss_reps
+    same = max(reps) - min(reps) <= 1 and len(set(counts)) == 1
+    if not far or not same or weights != sorted(weights) or weights[-1] <= 0:
+        return None
+    return weights[-1], min(reps), counts[-1]
+
+
 def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     adapting = _apply_new_weight(draft, facts)
     if adapting is not None:
@@ -242,6 +266,9 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     last = facts.history[-1]
     if not missed(last, facts):
         return draft
+    other = _other_range(facts, config)
+    if other is not None:
+        return draft.explain(Rule.FAILURE, Code.OTHER_RANGE, other[0], reps=other[1], sets=other[2])
     scheme = facts.target.scheme
     weight = working_weight(last, scheme, facts.target.reps_low, facts.target.reps_high)
     low = facts.target.reps_low

@@ -773,3 +773,32 @@ def test_the_same_fewer_sets_three_workouts_running_ask_to_plan_them() -> None:
     assert suggestion.reasons[-1].params["fewer"] == "2"
     assert "fewer" not in run(weekly(two, two)).reasons[-1].params
     assert run(weekly(two, two, two), replace(STRAIGHT, sets=2)).weight == Decimal("62.5")
+
+
+def test_the_same_reps_far_under_the_range_twice_ask_about_another_style() -> None:
+    five = sets("80", 5, 5, 5, 5, 5)
+
+    once = run(weekly(five))
+    twice = run(weekly(five, five))
+
+    assert once.main == Code.MISSED_FAR
+    assert twice.main == Code.OTHER_RANGE
+    assert twice.weight == Decimal(80)
+    assert twice.reasons[-1].params == {"reps": "5", "sets": "5"}
+    assert run(weekly(five, sets("77.5", 5, 5, 5, 5, 5))).main == Code.MISSED_FAR
+
+
+def test_a_set_heavier_than_the_plan_and_short_goes_halfway_back_to_it() -> None:
+    advice = adjust_during_workout(
+        hard("70", 5), STRAIGHT, STEP, CONFIG, planned_weight=Decimal(60)
+    )
+
+    assert advice is not None and advice.weight == Decimal("62.5")
+
+
+def test_far_above_the_range_in_a_set_offers_a_jump_by_strength() -> None:
+    advice = adjust_during_workout(work("40", 20), STRAIGHT, STEP, CONFIG)
+
+    assert advice is not None and advice.code == Code.OFFER_MORE
+    assert advice.weight == Decimal(45)
+    assert advice.params["careful"] == "42.5"

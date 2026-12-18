@@ -101,6 +101,9 @@ class EngineConfig:
     far_above_cap: Decimal = Decimal("0.15")
     # Fewer sets than planned, all good, this many workouts running: ask to plan that many.
     fewer_sets_workouts: int = 3
+    # The same repetitions far under the range this many workouts running, the weight not
+    # falling: another style of training, the plan is asked about instead of lowering.
+    other_range_workouts: int = 2
     # A step heavier than this share of the weight is a jump: repetitions grow first,
     # up to this many above the range.
     big_step: Decimal = Decimal("0.10")

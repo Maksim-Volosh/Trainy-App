@@ -1,6 +1,6 @@
 from dataclasses import dataclass, replace
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_FLOOR, Decimal
 from enum import StrEnum
 from itertools import pairwise
 
@@ -543,6 +543,12 @@ def adjust_during_workout(
                 # do for the range: the working level stays where the plan has it.
                 if planned_weight is not None and planned_weight < done.weight:
                     lighter = min(lighter, max(planned_weight, floor))
+            if missed and planned_weight is not None and floor <= planned_weight < lighter:
+                # Heavier than the plan and short of the range: halfway back to the plan.
+                half = (planned_weight + lighter) / 2
+                lighter = max(
+                    planned_weight, (half / step).quantize(Decimal(1), ROUND_FLOOR) * step
+                )
         if record:
             params["record"] = "1"
         if last_set:
@@ -555,6 +561,13 @@ def adjust_during_workout(
         (done.reps >= target.reps_high and reserve >= config.easy_reps_in_reserve)
         or (done.reps >= _middle(target) and reserve >= config.very_easy_reps_in_reserve)
     )
+    far = done.reps >= target.reps_high + config.far_above_reps
+    if far and done.weight > 0 and not is_big_step(step, done.weight, config):
+        # Far above the range: the weight is clearly light, a jump by strength is offered.
+        jump = bold_weight([done], _middle(target), config.bold_reserve, config.far_above_cap, step)
+        if jump > done.weight + step:
+            params = {"step": str(jump - done.weight), "careful": str(jump - step)}
+            return Reason(Rule.ADJUST, Code.OFFER_MORE, jump, params)
     if easy or done.reps >= target.reps_high + config.offer_extra_reps:
         params = {"step": str(step)}
         if is_big_step(step, done.weight, config):
