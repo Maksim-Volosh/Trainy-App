@@ -217,7 +217,7 @@ test('imports the pending file with the confirmed choices', async () => {
 
 test('explains the suggested weight', async () => {
   fireEvent.click(await openList());
-  expect(await screen.findByText('25 кг × 8–12')).toBeTruthy();
+  expect(await screen.findByText('25 кг × 8')).toBeTruthy();
 
   fireEvent.click(screen.getByText('Почему?'));
 

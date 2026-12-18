@@ -21,6 +21,21 @@ function params(reason: Reason, suggestion: Suggestion): Record<string, string> 
   };
 }
 
+/** A weight just added, or still being got used to: the goal is the bottom of the range. */
+const NEW_WEIGHT: readonly string[] = [
+  'top_reached',
+  'all_done',
+  'too_easy',
+  'new_weight_again',
+  'missed_growing',
+];
+
+/** The repetitions shown with the suggested weight: «8» on a new weight, otherwise «8–12». */
+export function repsText(suggestion: Suggestion): string {
+  if (NEW_WEIGHT.includes(suggestion.main)) return `${suggestion.reps_low}`;
+  return `${suggestion.reps_low}–${suggestion.reps_high}`;
+}
+
 export function mainReason(suggestion: Suggestion): Reason {
   return [...suggestion.reasons].reverse().find((reason) => reason.code === suggestion.main)!;
 }

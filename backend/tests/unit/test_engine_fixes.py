@@ -610,7 +610,11 @@ def _adjust(done: SetFact, *, last_set: bool = False, new: bool = True) -> Any:
     )
 
 
-@pytest.mark.parametrize("reps", [8, 7, 6])
+def test_a_new_weight_to_failure_at_the_bottom_of_the_range_gets_no_word() -> None:
+    assert _adjust(_set(8, 0)) is None
+
+
+@pytest.mark.parametrize("reps", [7, 6])
 def test_a_new_weight_to_failure_down_to_two_under_the_range_is_fine(reps: int) -> None:
     reason = _adjust(_set(reps, 0))
 

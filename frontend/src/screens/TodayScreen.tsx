@@ -29,7 +29,7 @@ import { options, t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { DoneToday } from './DoneToday';
 import { PlanActions } from './PlanActions';
-import { mainReason } from './conclusion';
+import { mainReason, repsText } from './conclusion';
 import { LimitCard, PainSheet, WhatsNew } from './Pain';
 import { WhySheet } from './Why';
 import { askToReplace } from './replaceRequest';
@@ -153,7 +153,7 @@ function DayList({
                           ? t('today.firstTime')
                           : t('today.target', {
                               weight: formatWeight(suggestion.weight),
-                              reps: `${suggestion.reps_low}–${suggestion.reps_high}`,
+                              reps: repsText(suggestion),
                               sets: formatNumber(suggestion.sets),
                             })}
                 </strong>

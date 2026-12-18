@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { History, Suggestion } from '../api/client';
 import { formatDate, formatWeight, paramText, weightText } from '../format';
 import { t } from '../i18n';
-import { conclusion } from './conclusion';
+import { conclusion, repsText } from './conclusion';
 import { typeMark } from './SetRow';
 
 type Reason = Suggestion['reasons'][number];
@@ -53,7 +53,7 @@ interface Props {
 export function SuggestionBlock({ suggestion, history = [], compact }: Props) {
   const [open, setOpen] = useState(false);
   const { weight, reasons } = suggestion;
-  const reps = `${suggestion.reps_low}–${suggestion.reps_high}`;
+  const reps = repsText(suggestion);
   // The warning matters even when "why" is closed.
   const warning = reasons.find((reason) => reason.code === 'injury_warning');
 

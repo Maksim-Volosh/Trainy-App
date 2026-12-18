@@ -460,7 +460,9 @@ def adjust_during_workout(
     if getting_used:
         slack = target.reps_low - config.new_weight_slack_reps
         nothing_left = reserve_of(done) == 0 and done.reps <= target.reps_low + 1
-        if done.reps >= slack and (done.reps < target.reps_low or nothing_left):
+        if done.reps >= target.reps_low and nothing_left:
+            return None  # the bottom of the range on a new weight is the goal reached
+        if slack <= done.reps < target.reps_low:
             params = {"low": str(target.reps_low), "slack": str(slack)}
             return Reason(Rule.ADJUST, Code.NEW_WEIGHT_OK, done.weight, params)
         if done.reps < slack and not last_set:
