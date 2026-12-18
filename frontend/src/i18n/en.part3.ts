@@ -156,14 +156,6 @@ export const enPart3: Partial<Record<TranslationKey, string>> = {
   'mus.planMark': 'The mark on the bar is how much the plan has for a week.',
   'mus.idle': 'No sets: {muscles}',
   'mus.empty': 'No sets this week.',
-  'volume.title': 'Sets this week',
-  'volume.planned': 'planned {count}',
-  'volume.count': '{count}',
-  'volume.of': '{count} of {target}',
-  'volume.empty': 'No sets: {muscles}',
-  'volume.hint':
-    'The week starts on Monday. "Planned": how many your program gives in a week. A main muscle counts per set, a helping one as half. Warm-ups do not count.',
-
   'workout.title': 'Workout',
   'toast.saved': 'Saved',
   'toast.deleted': 'Deleted',
@@ -240,7 +232,6 @@ export const enPart3: Partial<Record<TranslationKey, string>> = {
   'workout.setNote': 'Set note',
   'workout.setNoteHint': 'For example: shoulder hurt…',
   'workout.done': 'Log set {number}',
-  'workout.type': 'Type of set {number}: {type}',
   'workout.weight': 'Weight, {unit}',
   'workout.reps': 'Reps',
   'workout.less': 'Less: {what}',

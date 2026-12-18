@@ -16,7 +16,6 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'list.title': 'Exercises',
   'list.search': 'Search',
   'list.searchHint': 'Exercise name…',
-  'list.muscle': 'Muscle',
   'list.allMuscles': 'All',
   'list.filters': 'Filters',
   'list.reset': 'Reset',
@@ -86,7 +85,6 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'graph.fromEstimate': 'From set {set}: {weight} × (1 + {reps} / 30)',
   'graph.fromSets': 'Sets: {sets}',
   'exerciseHistory.empty': 'You have not done this exercise yet.',
-  'card.technique': 'Technique',
   'technique.title': 'How to do it',
   'technique.mistakes': 'Common mistakes',
   'technique.tips': 'Tips',
@@ -191,7 +189,6 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'catalog.take': 'Take this program',
   'catalog.takeHint':
     'It becomes active. Your other programs stay. Its sets use one weight, and the same is suggested in empty workouts, even if you used to do pyramids. You can change the scheme in the program settings.',
-  'catalog.close': 'Close',
   'catalog.failed': 'Could not take the program. Try again.',
   'catalog.target': '{sets}×{low}–{high}',
   'catalog.targetFixed': '{sets}×{reps}',
@@ -237,7 +234,6 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'progression.every.hint':
     'The weight goes up each time all sets reach at least the bottom number. Good for beginners.',
   'program.edit': 'Edit',
-  'program.openCard': 'Exercise card',
   'program.shared': 'For all exercises',
   'program.sharedSummary': 'For all: {target}',
   'program.progression': 'When to add weight',

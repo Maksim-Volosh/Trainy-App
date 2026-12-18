@@ -284,8 +284,6 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'profile.summaryHour': 'What time to send',
   'profile.keepAwake': 'Keep the screen on during a workout',
   'profile.readiness': 'How you feel affects the increase',
-  'volume.help':
-    'Working sets are counted; if a muscle helps rather than is the main one, as half. By research reviews: from 4 sets a week a muscle already grows, about 10 and more is clearly better, after 20 the gain is small. It is a guide, not a norm',
   'setType.mark.warmup': 'W',
   'setType.mark.drop': 'D',
   'setType.mark.failure': 'F',
@@ -373,6 +371,5 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
     'After a workout the bot tells you if an exercise changed its progress: for example, stopped growing or started to grow again. The same shows on the summary screen.',
   'rest.pulse': 'Start the next set when your pulse has almost calmed down',
   'mus.usual': 'The grey band is usually 4–10 sets a week',
-  'mus.usualShort': 'usually 4–10',
   'mus.startSmall': 'Just starting? 2–4 sets per muscle a week is enough, add more later.',
 };

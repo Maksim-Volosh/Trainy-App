@@ -194,12 +194,6 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'accents.hint':
     'You can pick up to two groups or nothing. We take these groups into account when reviewing and improving the program: from them only the lagging muscles are brought up.',
   'accents.max': 'Two groups are picked. To take another one, remove one.',
-  'accents.none': 'Not picked',
-  'onboarding.accentsNext':
-    'The picked groups can be brought up: open the program in "Programs" and tap "Review the program", I will suggest what to add.',
-  'onboarding.qAccents': 'What do you want to bring up?',
-  'onboarding.eAccents':
-    'Picking is optional. We take the picked groups into account when reviewing and improving the program. You can change it later in the profile.',
   'onboarding.qCautions': 'Is there anything to protect? Tell me, I will take it into account.',
   'onboarding.eCautions':
     'We will show notes on exercises for this spot and put easier replacements higher. If it hurts during a workout, tap "It hurts" on the exercise.',

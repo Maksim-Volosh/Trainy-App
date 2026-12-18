@@ -754,55 +754,6 @@ button.cell.history-row {
   gap: 8px;
 }
 
-button.bar-row {
-  display: grid;
-  grid-template-columns: 112px 1fr max-content;
-  gap: 8px;
-  align-items: center;
-  width: 100%;
-  min-height: 36px;
-  padding: 0;
-  background: none;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.2;
-  text-align: left;
-}
-
-/* One line per fact, and one width for all rows so the bars line up. */
-.bar-row small {
-  min-width: 84px;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.bar {
-  position: relative;
-  height: 10px;
-  border-radius: 5px;
-  background: var(--bg);
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  border-radius: 5px;
-  background: var(--accent);
-}
-
-.bar i {
-  position: absolute;
-  top: -3px;
-  width: 2px;
-  height: 16px;
-  background: var(--text);
-}
-
-.bar i.soft {
-  opacity: 0.4;
-}
-
 /* While resting, the button that records stays above the timer. */
 .screen:has(.restbar) button.log {
   position: sticky;
@@ -830,14 +781,6 @@ button.bar-row {
   border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
-}
-
-.restbar-fill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 4px;
-  background: var(--accent);
 }
 
 .restbar button {
@@ -917,10 +860,6 @@ button.chip[aria-pressed='true'] {
 
 .stepper input {
   border: 0;
-}
-
-.bar {
-  border: 1px solid var(--line);
 }
 
 input[type='checkbox'] {
@@ -1472,10 +1411,6 @@ button.log:disabled {
   box-shadow: 0 0 0 var(--s1) var(--surface);
   color: var(--hint);
   opacity: 1;
-}
-
-.step-link {
-  align-self: center;
 }
 
 .tools {
@@ -3155,15 +3090,6 @@ button.date.done.now {
   background: var(--accent);
 }
 
-.bar {
-  overflow: visible;
-  background: var(--raised);
-}
-
-.bar span {
-  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 70%, white));
-}
-
 .trend polyline {
   stroke-width: 2.5;
 }
@@ -3276,8 +3202,7 @@ button.link:not(.inline) {
 }
 
 button.date,
-.row.compact button,
-button.bar-row {
+.row.compact button {
   min-height: 44px;
 }
 

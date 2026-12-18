@@ -230,7 +230,7 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'profile.breaks': 'Breaks',
   'profile.breaksHint': 'Lower the weight if the muscles did not work for a long time.',
   'profile.breaksMore':
-    'If the muscles rested for 10 days or more, the weight does not grow, and from 14 days it is lowered by 5–20 %. Then it gradually comes back.\nAfter illness or injury it is more careful: the reduction starts from 7 days and is bigger.\nIf you turn it off: after any break the app suggests your former weights and does not ask the reason.',
+    'If the muscles rested for 3 weeks or more, the weight is lowered: by 5 % after 3 weeks, up to 25 % after half a year. If you have come back after breaks before, the reduction adapts to you. Then the weight comes back over a few workouts.\nAfter illness or injury it is more careful: after an injury the weight does not grow, after illness it does not grow from 7 days on, and the reduction after 3 weeks is bigger.\nIf you turn it off: after any break the app suggests your former weights and does not ask the reason.',
   'profile.adjust': 'Adjust on the go',
   'profile.adjustHint': 'Change the weight of the next sets if it is hard or easy.',
   'profile.adjustMore':
