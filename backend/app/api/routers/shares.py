@@ -35,7 +35,7 @@ async def create_share(
     except binascii.Error:
         image = b""
     if not image.startswith(_PNG) or len(image) > _MAX_IMAGE_BYTES:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "not a png")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "not a png")
     token = container.share_store().save(image)
     return ShareResponse(path=f"/api/shares/{token}.png")
 

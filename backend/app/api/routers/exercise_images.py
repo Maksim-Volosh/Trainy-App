@@ -20,7 +20,7 @@ async def set_exercise_image(
     limit = container.exercise_image_max_bytes()
     image = await request.body()
     if not image.startswith(_JPEG) or len(image) > limit:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "not a small jpeg")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "not a small jpeg")
     await container.set_exercise_image().execute(user.id, exercise_id, image)
 
 
