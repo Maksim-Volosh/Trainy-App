@@ -56,6 +56,19 @@ function conclusionOf(why: Why): string | null {
         set: `${formatWeight(prior.weight)} × ${prior.reps}`,
       })
     : null;
+  // The exercise had a pause of its own: the comparison starts after it.
+  const back = why.exercise_back_on;
+  const own =
+    !growing && why.status !== 'low_data' && why.exercise_paused_on && back
+      ? t('why.exerciseBreak', {
+          since: formatDate(why.exercise_paused_on),
+          date: formatDate(back),
+          days: formatNumber(
+            Math.round((Date.parse(back) - Date.parse(why.exercise_paused_on)) / 86_400_000),
+          ),
+          count: formatNumber(why.trend.filter((point) => point.date >= back).length),
+        })
+      : null;
   const others = growing
     ? []
     : why.reasons.filter((r) => !SAID.has(r.code)).slice(0, REASONS_SHOWN);
@@ -63,6 +76,7 @@ function conclusionOf(why: Why): string | null {
     why.change ? t(`change.${why.change}`) : null,
     pause,
     pause ? before : null,
+    own,
     ...others.map(reasonText),
     why.trend.length > 0 && isScattered(why.trend, why.status) ? t('trend.scatter') : null,
   ].filter((part) => part !== null);

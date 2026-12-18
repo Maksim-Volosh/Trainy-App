@@ -721,3 +721,14 @@ def test_the_last_set_gets_no_rest_advice_only_a_word_for_an_extra_set() -> None
 
     assert reason is not None
     assert (reason.code, reason.params["last"]) == (Code.TOO_HEAVY, "1")
+
+
+def test_the_progress_names_the_exercise_own_pause() -> None:
+    from app.engine.progress import judge_progress
+
+    days = [date(2026, 9, 1), *(date(2026, 10, 26) + timedelta(days=7 * i) for i in range(7))]
+    history = tuple(Session(day, sets("30", 10)) for day in days)
+
+    progress = judge_progress(history, days[-1], CONFIG, since=date(2026, 9, 1))
+
+    assert (progress.paused_on, progress.back_on) == (date(2026, 9, 1), date(2026, 10, 26))

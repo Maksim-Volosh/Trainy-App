@@ -96,6 +96,8 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'why.breakNote.few':
     'Because of it there is little data so far. Train evenly and a conclusion will come.',
   'why.break': 'There was a break: no workouts from {since} to {date}.',
+  'why.exerciseBreak':
+    'This exercise itself was not done from {since} to {date} ({days} days), so the comparison starts only on {date}: {count} workouts with it since then.',
   'why.priorRegained': 'Before it you did {set}, that result is already regained.',
   'why.priorNot': 'Before it you did {set}, that result is not regained yet.',
   'why.settling':

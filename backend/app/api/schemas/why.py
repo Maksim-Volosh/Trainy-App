@@ -45,6 +45,9 @@ class WhyResponse(BaseModel):
     reasons: list[ReasonResponse]
     trend: list[TrendPointData]  # empty while there is too little to draw
     stage_paused_on: date | None
+    # The exercise's own latest pause inside what is judged: the comparison starts after it.
+    exercise_paused_on: date | None = None
+    exercise_back_on: date | None = None
     change: Change | None
 
 
@@ -86,6 +89,8 @@ def map_explanation_to_response(found: ProgressExplanation) -> WhyResponse:
         else PriorBestResponse.model_validate(asdict(found.prior)),
         reasons=[ReasonResponse.model_validate(asdict(r)) for r in found.reasons],
         stage_paused_on=found.stage_paused_on,
+        exercise_paused_on=progress.paused_on,
+        exercise_back_on=progress.back_on,
         change=found.change,
         trend=[
             TrendPointData(

@@ -53,6 +53,9 @@ class Progress:
     window: int = 0  # workouts in each of the two windows; 0 with too little data
     step: WindowStep | None = None  # the thresholds of that window
     settled: int = 0  # workouts after the pause that were left out as getting back into it
+    # The exercise's own latest pause: its last workout before it and the first one after.
+    paused_on: date | None = None
+    back_on: date | None = None
 
     @property
     def now(self) -> Point | None:
@@ -210,9 +213,11 @@ def _judge(
         return low(LowData.AWAY)
     begin = _run_start(scored, config)
     run = scored[begin:]
+    paused = (scored[begin - 1].day, scored[begin].day) if begin else (None, None)
     step = _step(run, config)
     if step is None:
-        return low(LowData.RETURNING if begin and len(run) < 2 * smallest else LowData.FEW)
+        reason = LowData.RETURNING if begin and len(run) < 2 * smallest else LowData.FEW
+        return replace(low(reason), paused_on=paused[0], back_on=paused[1])
 
     size = step.size
     points = _points(scored, size, config)
@@ -224,12 +229,37 @@ def _judge(
     best = max(points[begin + size - 1 : len(points) - size], key=lambda p: (p.level, p.day))
     if level <= old.level * (1 - step.change):
         peak = max(points[begin:], key=lambda p: (p.level, p.day.toordinal()))
-        return Progress(Status.DECLINE, *done, since=peak.day, then=old, window=size, step=step)
+        return Progress(
+            Status.DECLINE,
+            *done,
+            since=peak.day,
+            then=old,
+            window=size,
+            step=step,
+            paused_on=paused[0],
+            back_on=paused[1],
+        )
     gain = level / best.level - 1
     if gain >= step.change:
-        return Progress(Status.GROWING, *done, then=best, window=size, step=step)
+        return Progress(
+            Status.GROWING,
+            *done,
+            then=best,
+            window=size,
+            step=step,
+            paused_on=paused[0],
+            back_on=paused[1],
+        )
     if step.slow is not None and gain >= step.slow:
-        return Progress(Status.SLOW, *done, then=best, window=size, step=step)
+        return Progress(
+            Status.SLOW,
+            *done,
+            then=best,
+            window=size,
+            step=step,
+            paused_on=paused[0],
+            back_on=paused[1],
+        )
     # Standing still since the first workout as high as today's in the first window that is.
     index = next(
         i
@@ -246,4 +276,6 @@ def _judge(
         then=best,
         window=size,
         step=step,
+        paused_on=paused[0],
+        back_on=paused[1],
     )

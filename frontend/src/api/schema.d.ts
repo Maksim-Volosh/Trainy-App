@@ -2997,6 +2997,10 @@ export interface components {
       trend: components['schemas']['TrendPointData'][];
       /** Stage Paused On */
       stage_paused_on: string | null;
+      /** Exercise Paused On */
+      exercise_paused_on?: string | null;
+      /** Exercise Back On */
+      exercise_back_on?: string | null;
       change: components['schemas']['Change'] | null;
     };
     /** WorkoutDetailsRequest */
@@ -4658,6 +4662,7 @@ export interface operations {
     parameters: {
       query?: never;
       header?: {
+        'x-unit'?: string;
         'x-init-data'?: string;
         'x-language'?: string;
       };
