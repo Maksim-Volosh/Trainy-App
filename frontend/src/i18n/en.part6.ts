@@ -310,7 +310,6 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'unit.repsShort': 'reps',
   'why.workoutsFew': 'workouts',
   'why.workoutsMany': 'workouts',
-  'animation.benchPress': 'Bench press',
   'knowledge.seg.programs': 'Programs',
   'knowledge.seg.lessons': 'Knowledge',
   'knowledge.intro':

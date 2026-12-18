@@ -27,7 +27,6 @@ import { useLoad } from '../useLoad';
 import { SuggestionBlock } from './SuggestionBlock';
 import { WhySheet } from './Why';
 import { Technique } from './Technique';
-import { ExerciseAnimation, hasAnimation } from '../animations/ExerciseAnimation';
 import { ExerciseVideo, useHasVideo } from '../animations/ExerciseVideo';
 import { Icon } from '../icons';
 
@@ -307,8 +306,7 @@ export function ExerciseCard({
         </button>
       )}
       {hasVideo && exercise.slug !== null && <ExerciseVideo slug={exercise.slug} />}
-      {!hasVideo && <ExerciseAnimation slug={exercise.slug} />}
-      {!hasVideo && !hasAnimation(exercise.slug) && exercise.images.length > 0 && (
+      {!hasVideo && exercise.images.length > 0 && (
         <div className="row">
           {exercise.images.map((url) => (
             <img key={url} className="photo" src={url} alt="" />

@@ -1738,7 +1738,6 @@ export const ru = {
   'unit.repsShort': 'повт.',
   'why.workoutsFew': 'тренировки',
   'why.workoutsMany': 'тренировок',
-  'animation.benchPress': 'Жим штанги лёжа',
   'knowledge.seg.programs': 'Программы',
   'knowledge.seg.lessons': 'Знания',
   'knowledge.intro':
