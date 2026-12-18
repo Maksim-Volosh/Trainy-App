@@ -137,6 +137,16 @@ function Reserve(props: {
   );
 }
 
+function reachedTop(item: WorkoutExercise): boolean {
+  const plan = item.plan;
+  if (!plan || plan.scheme !== 'straight') return false;
+  const work = item.sets.filter((s) => s.type === 'work' || s.type === 'failure');
+  if (work.length < plan.sets) return false;
+  const top = Math.max(...work.map((s) => s.weight));
+  const atTop = work.filter((s) => s.weight === top);
+  return atTop.length >= plan.sets && atTop.every((s) => s.reps >= plan.reps_high);
+}
+
 function SetText({ values }: { values: SetValues }) {
   return (
     <>
@@ -560,6 +570,8 @@ export function ExerciseBlock(props: Props) {
   const [rested, setRested] = useState<number | null>(null);
 
   const done = item.sets;
+  // Every planned set at the heaviest weight reached the top of the range: the weight grows next time.
+  const topReached = reachedTop(item);
   const waiting = pending.filter((p) => !done.some((s) => s.client_key === p.key));
   const lastValues = waiting.at(-1)?.values ?? done.at(-1);
   const fallback = {
@@ -1008,7 +1020,11 @@ export function ExerciseBlock(props: Props) {
       )}
       {active && !current && (
         <>
-          <p className="hint">{t('workout.allDone')}</p>
+          <p className="hint">
+            {topReached
+              ? t('workout.topReached', { reps: `${item.plan?.reps_high}` })
+              : t('workout.allDone')}
+          </p>
           {item.offer_last_set_rest && !offerHandled && (
             <section className="card" aria-label={t('workout.lastSetRest.title')}>
               <p>{t('workout.lastSetRest.ask')}</p>
