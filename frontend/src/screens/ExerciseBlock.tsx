@@ -137,6 +137,22 @@ function Reserve(props: {
   );
 }
 
+/** Heavier than the last working weight by half or more, or less than half of it. */
+export const UNLIKELY_HEAVIER = 1.5;
+export const UNLIKELY_LIGHTER = 0.5;
+
+export function unlikelyWeight(
+  values: Pick<SetValues, 'type' | 'weight'>,
+  before: number | null | undefined,
+  weightType: WorkoutExercise['weight_type'],
+): boolean {
+  if (before == null || before <= 0 || weightType === 'assisted') return false;
+  // Without the added weight is a choice, not a typo.
+  if (weightType === 'added' && values.weight === 0) return false;
+  if (values.type === 'warmup' || values.type === 'drop') return false;
+  return values.weight >= before * UNLIKELY_HEAVIER || values.weight < before * UNLIKELY_LIGHTER;
+}
+
 function reachedTop(item: WorkoutExercise): boolean {
   const plan = item.plan;
   if (!plan || plan.scheme !== 'straight') return false;
@@ -564,6 +580,8 @@ export function ExerciseBlock(props: Props) {
   // A weight taken from an offer, for the sets still to do.
   const [chosen, setChosen] = useState<number | null>(null);
   const [pending, setPending] = useState<Pending[]>([]);
+  // An unusual weight was confirmed: not asked again in this workout.
+  const [weightChecked, setWeightChecked] = useState(false);
   // The future set that was tapped: it can be taken away.
   const [picked, setPicked] = useState<string | null>(null);
   // The number of sets the longer rest was taken after: the button is for once.
@@ -656,9 +674,21 @@ export function ExerciseBlock(props: Props) {
     );
   };
 
-  const log = ({ id, fields, reserve }: (typeof rows)[number]) => {
+  const log = async ({ id, fields, reserve }: (typeof rows)[number]) => {
     const values = toValues(fields);
     if (!values) return;
+    // A weight far from the last working one is most likely a typo: asked once a workout.
+    const before = item.suggestion?.previous_weight;
+    if (!weightChecked && unlikelyWeight(values, before, item.weight_type)) {
+      const sure = await confirm(
+        t('workout.weightCheck', {
+          weight: formatWeight(values.weight),
+          before: formatWeight(before!),
+        }),
+      );
+      if (!sure) return;
+      setWeightChecked(true);
+    }
     // The row is shown as done at once; the same key makes repeating safe.
     void send({
       key: crypto.randomUUID(),
@@ -973,7 +1003,7 @@ export function ExerciseBlock(props: Props) {
             data-coach="check"
             aria-label={t('workout.done', { number: `${recorded + 1}` })}
             disabled={!toValues(current.fields)}
-            onClick={() => log(current)}
+            onClick={() => void log(current)}
           >
             <Icon name="check" />
             {t('workout.log')}

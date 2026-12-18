@@ -1585,6 +1585,8 @@ export const ru = {
   'workout.set': 'Подход {number}',
   'workout.log': 'Записать подход',
   'workout.allDone': 'Все подходы сделаны.',
+  'workout.weightCheck':
+    'Ты записываешь {weight}, а в прошлый раз рабочий вес был {before}. Всё верно?',
   'workout.topReached':
     'Молодец! Во всех подходах {reps} повторений. На следующей тренировке повысим вес!',
   'workout.lastSetRest.title': 'Больше отдыха перед последним подходом',

@@ -202,6 +202,8 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'workout.set': 'Set {number}',
   'workout.log': 'Log set',
   'workout.allDone': 'All sets done.',
+  'workout.weightCheck':
+    'You are logging {weight}, last time the working weight was {before}. Is that right?',
   'workout.topReached': 'Well done! {reps} reps in every set. Next workout we raise the weight!',
   'workout.next': 'Next exercise',
   'workout.retry': 'Retry',
