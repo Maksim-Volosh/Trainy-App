@@ -128,6 +128,7 @@ function Loaded() {
       return (
         <main className="screen">
           <h1>{t('soon.title')}</h1>
+          <p>{t('soon.text')}</p>
         </main>
       );
     case 'outside':

@@ -74,10 +74,10 @@ test('shows the result of a workout finished today with a button for a clean one
   expect(screen.getByRole('button', { name: 'Спина' })).toBeTruthy();
 });
 
-test('tells a stranger that the app opens soon', async () => {
+test('tells a stranger to ask the bot for access', async () => {
   respond(403);
   render(<App />);
-  expect(await screen.findByText('Trainy скоро откроется')).toBeTruthy();
+  expect(await screen.findByText('Нужен доступ')).toBeTruthy();
 });
 
 test('asks to open from the bot without valid init data', async () => {

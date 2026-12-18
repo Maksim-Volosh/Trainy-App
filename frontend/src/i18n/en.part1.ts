@@ -2,7 +2,9 @@ import type { TranslationKey } from './index';
 
 export const enPart1: Partial<Record<TranslationKey, string>> = {
   'home.greeting': 'Hi, {name}',
-  'soon.title': 'Trainy opens soon',
+  'soon.title': 'Access needed',
+  'soon.text':
+    'Trainy is invite-only. Close the app, send /start to the bot and tap "Request access".',
   'outside.title': 'Open Trainy from the bot',
   'outside.text':
     'The app only works inside Telegram. If you already opened it from the bot, close it and open it again.',

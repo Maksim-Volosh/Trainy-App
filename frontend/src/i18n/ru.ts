@@ -1,6 +1,8 @@
 export const ru = {
   'home.greeting': 'Привет, {name}',
-  'soon.title': 'Trainy скоро откроется',
+  'soon.title': 'Нужен доступ',
+  'soon.text':
+    'Trainy работает по приглашениям. Закрой приложение, напиши боту /start и нажми «Запросить доступ».',
   'outside.title': 'Открой Trainy из бота',
   'outside.text':
     'Приложение работает только внутри Telegram. Если уже открыто из бота, закрой и открой заново.',
