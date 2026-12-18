@@ -438,6 +438,7 @@ def adjust_during_workout(
     rested: int | None = None,
     last_set: bool = False,
     record: bool = False,
+    planned_weight: Decimal | None = None,
 ) -> Reason | None:
     """The failure rule applied to a single set.
 
@@ -478,6 +479,10 @@ def adjust_during_workout(
                 worked = _weight_for_range(done, target, step, config, floor)
                 if worked is not None:
                     lighter = min(lighter, worked)
+                # A single far above the plan says how strong the user is, not what they can
+                # do for the range: the working level stays where the plan has it.
+                if planned_weight is not None and planned_weight < done.weight:
+                    lighter = min(lighter, max(planned_weight, floor))
         if record:
             params["record"] = "1"
         return Reason(Rule.ADJUST, Code.TOO_HEAVY, lighter, params)

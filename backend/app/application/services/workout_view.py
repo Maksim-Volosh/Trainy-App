@@ -334,6 +334,7 @@ class WorkoutViewBuilder:
                         rested=rested,
                         last_set=len(done_counted) >= target.sets,
                         record=cup is not None and cup.color != RecordColor.FORM,
+                        planned_weight=decision.weight,
                     )
                     # A lighter weight than the advised one is no reason to offer the advised
                     # weight again as a new step, and with fewer repetitions at that.

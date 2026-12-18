@@ -509,3 +509,15 @@ def test_far_miss_with_a_record_says_so() -> None:
     single = adjust_during_workout(hard("140", 1), STRAIGHT, STEP, CONFIG, record=True)
 
     assert single is not None and single.params["record"] == "1"
+
+
+def test_far_miss_far_above_the_plan_goes_back_to_the_plan() -> None:
+    # A single of 100 against a plan of 60 x 8-12: the working level is 60, not 82.5.
+    single = adjust_during_workout(
+        hard("100", 1), STRAIGHT, STEP, CONFIG, planned_weight=Decimal(60)
+    )
+
+    assert single is not None and single.weight == Decimal(60)
+    # Without a plan above the set the estimate stands.
+    lower = adjust_during_workout(hard("100", 1), STRAIGHT, STEP, CONFIG, planned_weight=None)
+    assert lower is not None and lower.weight == Decimal("82.5")
