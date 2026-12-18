@@ -1359,6 +1359,8 @@ export interface components {
       | 'missed_once'
       | 'missed_twice'
       | 'missed_growing'
+      | 'new_weight_again'
+      | 'new_weight_back'
       | 'missed_far'
       | 'rotation_hold'
       | 'long_gap_hold'

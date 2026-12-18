@@ -8,7 +8,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'coach.first_time':
     'First time. Take a weight you can do {low}–{high} reps with and still have 2–3 left. After the first set I will say if it should be lighter or heavier.',
   'coach.top_reached':
-    'Last time all sets reached {top}. Adding {step} {unit}: start with {low} reps and build up.',
+    'Last time every set reached {top}. We add {step} {unit}: start with {low} reps and build up. For the first one or two workouts a little under {low} is normal.',
   'coach.ladder_add_reps':
     'Same weight. Get to {top} reps in the last, heavy set of the pyramid, then we add.',
   'coach.ladder_top':
@@ -19,7 +19,8 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'Last time you did {last} {unit}, but {day} you already worked with {usual} {unit} in several sets, so we take that weight. Bring all sets to {high} and we add.',
   'coach.secure_first':
     'You also had {usual} {unit} before, but after a break it is unknown how it goes. Settle {weight}: all sets at {high}, then we add.',
-  'coach.all_done': 'Last time all sets were done. Adding {step} {unit}.',
+  'coach.all_done':
+    'Last time every set was done. We add {step} {unit}. For the first one or two workouts a little under {low} is normal.',
   'coach.add_reps': 'Same weight. Get to {top} reps in all sets, then we add.',
   'coach.add_reps_after_failure':
     'Taking {weight}: you got {done} reps on it after failing at {after} {unit}. If it is hard, we go lower. Get to {top} reps in all sets, then we add.',
@@ -35,7 +36,11 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'coach.missed_far':
     'Last time it was about {reps} reps, and {low} is the bottom. This weight is heavy for now: we take {weight} and build up the reps.',
   'coach.missed_growing':
-    'Again under {low}, but more reps than last time: you are getting used to the weight. {weight} once more.',
+    'Reps have grown since last workout: still getting used to the new weight, we do not lower it.',
+  'coach.new_weight_again':
+    'Second workout with the new weight: {weight} again. The goal is {low} in every set.',
+  'coach.new_weight_back':
+    'The new weight is hard to get used to for now: reps are not growing. We go back to {weight}, build up the reps and try again.',
   'coach.rotation_hold':
     'You did not do this exercise for {days} days although the muscles worked. We repeat the last weight first.',
   'coach.long_gap_hold':
@@ -67,7 +72,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'coach.goal_kept':
     'The goal was {weight} {unit} for {goal_reps}. You did {done_weight} × {done_reps}. That is easy, take {weight} for {goal_reps}.',
   'coach.rest_more': 'Reps fell from {first} to {reps}. Rest longer: +{extra} s',
-  'coach.new_weight_ok': 'The weight is new: down to {slack} reps is fine for now.',
+  'coach.new_weight_ok': 'That is normal: we are getting used to the new weight.',
   'coach.enough_for_today':
     'Reps dropped a lot. That is enough of this exercise for today, you can move on to the next.',
   'coach.took_weight': 'Taking a bigger weight: {low}–{high} reps again.',
@@ -111,7 +116,11 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'reason.missed_once': 'One set was below {low}. It happens, repeat this weight.',
   'reason.missed_twice': 'Twice in a row below {low}: we step back and build up the reps.',
   'reason.missed_far': 'Far fewer reps than {low}: two steps lighter at once.',
-  'reason.missed_growing': 'Under {low}, but more reps than last time: the weight stays.',
+  'reason.missed_growing': 'New weight: reps are growing, the weight stays.',
+  'reason.new_weight_again':
+    'New weight: the first workout with it was under {low}, we try once more.',
+  'reason.new_weight_back':
+    'New weight under {low} two workouts in a row, no growth: back to the former one.',
   'reason.rotation_hold':
     'The exercise was not done for {days} days although the muscles worked: repeat the last weight first.',
   'reason.long_gap_hold':
@@ -137,9 +146,9 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'reason.took_weight': 'A bigger weight is taken: {low}–{high} reps again.',
   'reason.too_heavy': 'A bit heavy. Next we take {weight} to fit {low}–{high}.',
   'reason.too_heavy_back':
-    'The weight is new, you are still getting used to it. Today we finish with {weight}, next time we try the new weight again.',
+    'Still too heavy, even for a new weight. The other sets today at {weight}, next time we try {new} {unit} again.',
   'reason.new_weight_ok':
-    'Great! The weight is new: down to {slack} reps is fine for now. Two workouts to get used to it, then you build up to {low}.',
+    'That is normal: we are getting used to the new weight. Even if {low} does not come, we repeat it next workout.',
   'reason.too_heavy_record':
     'Well done, a record! But steady growth needs {low}–{high} reps, so next we take {weight}.',
   'reason.offer_more':

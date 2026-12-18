@@ -26,6 +26,8 @@ const CODES: Record<Reason['code'], true> = {
   missed_twice: true,
   missed_far: true,
   missed_growing: true,
+  new_weight_again: true,
+  new_weight_back: true,
   rotation_hold: true,
   long_gap_hold: true,
   long_gap_ease: true,

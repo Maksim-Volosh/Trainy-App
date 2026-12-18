@@ -153,6 +153,33 @@ export function unlikelyWeight(
   return values.weight >= before * UNLIKELY_HEAVIER || values.weight < before * UNLIKELY_LIGHTER;
 }
 
+const ADDS_WEIGHT: readonly string[] = ['top_reached', 'all_done', 'too_easy'];
+const ADAPTING: readonly string[] = ['new_weight_again', 'missed_growing'];
+
+/** What is said when every planned set is done; a new weight gets its own words. */
+export function doneText(item: WorkoutExercise, topReached: boolean): string {
+  const plan = item.plan;
+  if (topReached && plan) return t('workout.topReached', { reps: `${plan.reps_high}` });
+  const suggestion = item.suggestion;
+  const weight = suggestion?.weight;
+  if (!plan || plan.scheme !== 'straight' || !suggestion || weight == null) {
+    return t('workout.allDone');
+  }
+  const first =
+    ADDS_WEIGHT.includes(suggestion.main) &&
+    suggestion.previous_weight != null &&
+    weight > suggestion.previous_weight;
+  if (!first && !ADAPTING.includes(suggestion.main)) return t('workout.allDone');
+  const tried = item.sets
+    .filter((s) => (s.type === 'work' || s.type === 'failure') && s.weight === weight)
+    .slice(0, plan.sets);
+  const shown = { weight: formatWeight(weight), high: `${plan.reps_high}` };
+  if (tried.length >= plan.sets && tried.every((s) => s.reps >= plan.reps_low)) {
+    return t('workout.newWeightTaken', shown);
+  }
+  return first ? t('workout.newWeightFirst', shown) : t('workout.allDone');
+}
+
 function reachedTop(item: WorkoutExercise): boolean {
   const plan = item.plan;
   if (!plan || plan.scheme !== 'straight') return false;
@@ -1052,11 +1079,7 @@ export function ExerciseBlock(props: Props) {
       )}
       {active && !current && (
         <>
-          <p className="hint">
-            {topReached
-              ? t('workout.topReached', { reps: `${item.plan?.reps_high}` })
-              : t('workout.allDone')}
-          </p>
+          <p className="hint">{doneText(item, topReached)}</p>
           {item.offer_last_set_rest && !offerHandled && (
             <section className="card" aria-label={t('workout.lastSetRest.title')}>
               <p>{t('workout.lastSetRest.ask')}</p>

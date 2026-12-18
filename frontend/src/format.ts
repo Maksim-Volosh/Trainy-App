@@ -63,6 +63,8 @@ const WEIGHT_PARAMS = new Set([
   'weight',
   'would_be',
   'now',
+  'new',
+  'former',
 ]);
 
 export const paramText = (key: string, value: string | number): string =>

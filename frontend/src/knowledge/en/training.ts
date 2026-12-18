@@ -133,6 +133,16 @@ export const TRAINING_EN: Record<string, ArticleText> = {
         'First the reps grow inside the range, for example from 8 to 12. When you reach the top in all sets, you add weight and start the reps from the lower bound again.',
       ),
       p('Example: 3 × 10 at 40 kg, then 3 × 11, then 3 × 12, then 42.5 kg and 3 × 9.'),
+      h('A new weight: two workouts to get used to it'),
+      p(
+        'After adding weight the reps go down: by the strength estimate, from 60 kg × 12 you get about 9–10 at 65 kg in the first set, and by the last one tiredness may leave 6–7. That is normal: a new weight takes one or two workouts to get used to.',
+      ),
+      list(
+        'First workout with the new weight: up to two reps under the range to failure (6–7 for 8–12) is fine, the weight is not lowered.',
+        'If it is even fewer, the other sets of the day are done with the former weight, and next workout the new one is tried again.',
+        'Second workout: if the reps grew, you keep getting used to it. If not, you go back to the former weight, build up the reps and try again.',
+        'Once every set reaches the bottom of the range, the new weight is your working weight: then you build the reps up to the top again.',
+      ),
       h('If it does not grow'),
       p(
         'One session without progress is not a problem: sleep, stress and food matter. If there is no progress for several weeks, see the article "If progress does not grow".',
