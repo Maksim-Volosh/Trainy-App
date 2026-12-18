@@ -1,0 +1,101 @@
+name: trainy
+
+# The server: docker compose -f docker-compose.prod.yml up -d --build
+# No tunnel: nginx on the server itself serves HTTPS and proxies to the web container on
+# 127.0.0.1:8081; the bot takes the fixed address from WEBAPP_URL in .env.
+# The database is not open outside the containers.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+x-backend: &backend
+  build: ./backend
+  image: trainy-backend
+  env_file: .env
+  environment:
+    POSTGRES_HOST: db
+    POSTGRES_PORT: "5432"
+  logging: *logging
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trainy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-trainy}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      retries: 20
+
+  migrate:
+    <<: *backend
+    command: ["sh", "-c", "alembic upgrade head && alembic -c alembic_exp.ini upgrade head"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *backend
+    restart: unless-stopped
+    volumes:
+      - userimages:/data/exercise-images
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 3s
+      retries: 20
+
+  bot:
+    <<: *backend
+    command: ["python", "-m", "app.infrastructure.bot"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    logging: *logging
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./videos:/srv/exercise-videos:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # A dump of the database every 3 days in ./backups, encrypted with backup-key/public.asc.
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-trainy}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      PGDATABASE: ${POSTGRES_DB:-trainy}
+      KEEP: "5"
+    command: ["sh", "/backup.sh"]
+    volumes:
+      - ./scripts/backup.sh:/backup.sh:ro
+      - ./backups:/backups
+      - ./backup-key:/backup-key:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  userimages:
