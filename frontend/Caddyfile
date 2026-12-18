@@ -2,7 +2,18 @@
 	encode gzip
 
 	handle /api/* {
+		# The largest body the app sends is a share picture (about 3 MB in base64).
+		request_body {
+			max_size 5MB
+		}
 		reverse_proxy api:8000
+	}
+
+	# Exercise videos change rarely: cache them for a day instead of fetching on every open.
+	handle /exercise-videos/* {
+		root * /srv
+		header Cache-Control "public, max-age=86400"
+		file_server
 	}
 
 	handle {
