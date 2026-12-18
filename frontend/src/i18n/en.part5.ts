@@ -148,7 +148,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'sex.male': 'Male',
   'sex.female': 'Female',
 
-  'onboarding.title': 'Trainy —\na log and a coach',
+  'onboarding.title': 'Trainy\na log and a coach',
   'onboarding.welcome':
     'Log your sets, and the coach will calculate the weight, explain every tip and lead you to your goal.',
   'onboarding.start': 'Start',

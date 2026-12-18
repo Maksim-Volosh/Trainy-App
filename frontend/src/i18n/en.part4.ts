@@ -104,13 +104,13 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
     'Look, your usual result: before {then}, now {now} (workouts are compared in groups of {count}).',
   'why.title': 'Why this conclusion',
   'why.open': 'why',
-  'why.decline': 'The difference is {percent} % — your usual result went down.',
+  'why.decline': 'The difference is {percent} %: your usual result went down.',
   'why.holding':
-    'The difference is {percent} % — no significant growth yet. One good day does not raise the result, a strong set has to repeat.',
+    'The difference is {percent} %: no significant growth yet. One good day does not raise the result, a strong set has to repeat.',
   'why.plateau':
-    'The difference is {percent} % — no significant growth since {date}. One good day does not raise the result, a strong set has to repeat.',
-  'why.slow': 'The difference is {percent} % — the gain is small, but it is there.',
-  'why.growing': 'The difference is {percent} % — that is confident growth.',
+    'The difference is {percent} %: no significant growth since {date}. One good day does not raise the result, a strong set has to repeat.',
+  'why.slow': 'The difference is {percent} %: the gain is small, but it is there.',
+  'why.growing': 'The difference is {percent} %: that is confident growth.',
   'why.few':
     'Too little to judge yet. You need at least 6 workouts with the exercise, you have {count} so far. No breaks longer than 4 weeks and not stretched over more than 16 weeks.',
   'why.returning':
