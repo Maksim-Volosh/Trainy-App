@@ -169,8 +169,8 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
     'You have a lot of experience, so the increases will be small and precise. I watch for plateaus and declines and help sort them out.',
   'onboarding.qGoal': 'What are we aiming for?',
   'onboarding.eGoal': 'The goal decides how many sets and reps I put into the program.',
-  'onboarding.eGoal_muscle': 'Growing muscle: 3 sets of 8–12 reps. Let us work!',
-  'onboarding.eGoal_strength': 'Gaining strength: 5–8 reps in the compound lifts, heavier. Strong!',
+  'onboarding.eGoal_muscle': 'Growing muscle: 3 sets of 8–12 reps',
+  'onboarding.eGoal_strength': 'Gaining strength: 5–8 reps in the compound lifts, heavier',
   'onboarding.eGoal_fitness': 'Staying in shape: 2 sets of 10–15, shorter workouts.',
   'onboarding.qDays': 'How many times a week can you manage?',
   'onboarding.eDays':
@@ -219,7 +219,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'onboarding.fromHistorySub':
     'I looked at how you trained and picked a program that is close to it. Not right? There are others below, the closest on top. Their sets use one weight: the same is suggested in empty workouts, even if you used to do pyramids.',
   'onboarding.hasProgram': 'You already have the program "{name}".',
-  'onboarding.ready': 'All set, go!',
+  'onboarding.ready': 'All set',
   'onboarding.first': 'First workout: {day}.',
   'onboarding.firstLight':
     'First workout: {day}. We start with light weights and find the working ones as we go. If you already remember your working weights, set them yourself: the program will adapt.',
@@ -270,7 +270,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'scene.rules.you': 'You decide, not the app',
   'scene.rules.pain': 'It hurts? Then stop. We do not train through pain',
   'reading.title': 'Reading your history…',
-  'reading.done': 'Done reading!',
+  'reading.done': 'Done reading',
   'reading.workouts': 'Workouts',
   'reading.sets': 'Sets',
   'reading.records': 'Records',
@@ -291,7 +291,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
     'Before {date} your history has a break: over 4 weeks without workouts. After such a pause strength and weight do not come back at once. So I count progress and "stagnation" from {date}, not from the very start: otherwise old records would look like a failure, although you were simply resting.',
   'reading.stuck': 'No growth: {count}',
   'reading.stuckText': 'That many exercises stopped growing. I will suggest what to change.',
-  'reading.allGood': 'Every exercise is growing. Keep it up!',
+  'reading.allGood': 'Every exercise is growing',
 
   'guide.title': 'How to use',
 

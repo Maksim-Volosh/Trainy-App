@@ -2455,16 +2455,9 @@ button.card {
 
 /* ===== The look: forge. Warm charcoal, chalk text, ember accent; figures set like plate numbers ===== */
 
-/* The page: a faint glow of the accent from above, so that the glass of the bar has something to show. */
+/* The page: the plain background, no colour wash. */
 body {
-  background:
-    radial-gradient(
-      120% 50% at 50% -8%,
-      color-mix(in srgb, var(--accent) 9%, transparent),
-      transparent 70%
-    ),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
 }
 
 /* Titles and figures. */
@@ -2763,11 +2756,7 @@ button.pager-list {
   border-radius: 3px;
 }
 
-.dots i.now {
-  box-shadow: 0 0 12px -2px var(--accent);
-}
-
-/* The floating bar: a glass capsule over the page, a solid ember pill slides under the open tab. */
+/* The floating bar: a glass capsule over the page, a solid accent pill slides under the open tab. */
 .tabbar {
   right: var(--s3);
   bottom: calc(var(--s3) + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom)));
@@ -2793,10 +2782,7 @@ button.pager-list {
   left: 6px;
   width: calc((100% - 12px) / 4);
   border-radius: 26px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, white), var(--accent));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 35%),
-    0 10px 20px -10px var(--accent);
+  background: var(--accent);
   transform: translateX(calc(var(--tab, 0) * 100%));
   transition: transform 460ms var(--spring);
 }
