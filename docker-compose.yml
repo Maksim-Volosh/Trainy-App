@@ -76,8 +76,8 @@ services:
     ports:
       - "127.0.0.1:8000:80"
     volumes:
-      # Test videos for exercises (not in git): see tools/gloox_videos/link_videos.py
-      - ./tools/gloox_videos/web:/srv/exercise-videos:ro
+      # Exercise animation videos (not in git): see tools/animation_videos/link_videos.py
+      - ./tools/animation_videos/web:/srv/exercise-videos:ro
     depends_on:
       api:
         condition: service_healthy

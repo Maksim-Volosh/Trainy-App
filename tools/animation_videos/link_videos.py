@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put the downloaded videos where the app serves them: web/<our slug>.mp4, web/<our slug>.jpg (thumbnail) + web/index.json.
 
-The `web` container mounts tools/gloox_videos/web as /srv/exercise-videos.
+The `web` container mounts tools/animation_videos/web as /srv/exercise-videos.
 Run again after more videos are downloaded; no rebuild is needed.
 """
 
@@ -16,7 +16,7 @@ SRC, DST = HERE / "videos", HERE / "web"
 ours = json.loads((HERE / "our_exercises.json").read_text(encoding="utf-8"))
 by_name = {re.sub(r'[\\/:*?"<>|]+', "-", e["name_ru"]).strip(): e["slug"] for e in ours}
 
-# Our exercises that gloox does not have: the video of a very similar one (our slug -> our name).
+# Our exercises that the collected set does not have: the video of a very similar one (our slug -> our name).
 SUBSTITUTES = {
     "pendlay-row": "Тяга штанги в наклоне",
     "smith-row": "Тяга штанги в наклоне",

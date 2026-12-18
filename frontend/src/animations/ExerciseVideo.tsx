@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// Test only: videos from tools/gloox_videos, served by the web container at /exercise-videos.
+// Exercise animation videos from tools/animation_videos, served by the web container at /exercise-videos.
 let available: Promise<Set<string>> | null = null;
 
 const loadAvailable = (): Promise<Set<string>> => {
@@ -11,7 +11,7 @@ const loadAvailable = (): Promise<Set<string>> => {
   return available;
 };
 
-/** Whether a test video exists for the slug. */
+/** Whether an animation video exists for the slug. */
 export function useHasVideo(slug: string | null): boolean {
   const [has, setHas] = useState(false);
   useEffect(() => {
@@ -40,7 +40,7 @@ export function ExerciseVideo({ slug }: { slug: string }) {
   );
 }
 
-/** List thumbnail: a still frame of the test video, else the exercise photo, else an empty square. */
+/** List thumbnail: a still frame of the video, else the exercise photo, else an empty square. */
 export function Thumb({ slug, image }: { slug: string | null; image: string | null }) {
   const hasVideo = useHasVideo(slug);
   if (hasVideo && slug !== null) {

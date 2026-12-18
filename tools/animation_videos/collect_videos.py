@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download exercise videos from gloox.app (with the owner's consent) for a closed visual test.
+"""Download exercise animation videos from the source site (with the owner's consent).
 
 Each video is saved as "<our exercise name>.mp4", where the name is matched
 against our library (our_exercises.json: slug, name_ru, equipment).
@@ -137,7 +137,7 @@ def main() -> int:
     fetcher = Fetcher(args.delay)
     args.out.mkdir(parents=True, exist_ok=True)
 
-    seen: dict[str, dict] = {}  # gloox slug -> info
+    seen: dict[str, dict] = {}  # source slug -> info
     cache_path = HERE / "pages_cache.json"
     cache: dict[str, dict] = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
 
