@@ -16,7 +16,15 @@ async def main() -> None:
     container = Container(settings)
     address = WebAppAddress(settings.webapp_url if not settings.tunnel_metrics_url else "")
     dispatcher = Dispatcher()
-    dispatcher.include_router(build_router(container, settings.allowed_telegram_ids, address))
+    router = build_router(
+        container,
+        settings.allowed_telegram_ids,
+        address,
+        settings.admin_telegram_ids,
+        settings.approver_username,
+        settings.access_retry_days,
+    )
+    dispatcher.include_router(router)
     async with Bot(settings.bot_token.get_secret_value()) as bot:
         await address.show_in_menu(bot)
         tasks = [

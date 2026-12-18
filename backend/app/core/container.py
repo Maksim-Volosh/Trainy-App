@@ -5,10 +5,12 @@ from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
+from app.application.services.access_policy import AccessPolicy
 from app.application.services.init_data import InitDataVerifier
 from app.application.services.workout_planner import WorkoutPlanner
 from app.application.services.workout_view import RestRules, WorkoutViewBuilder
 from app.application.use_cases.accept_consent import AcceptConsent
+from app.application.use_cases.access_requests import DecideAccess, RequestAccess
 from app.application.use_cases.analyze_program import AnalyzeProgram
 from app.application.use_cases.apply_import import ApplyImport
 from app.application.use_cases.authenticate_user import AuthenticateUser
@@ -17,6 +19,7 @@ from app.application.use_cases.body_weights import (
     ListBodyWeights,
     RecordBodyWeight,
 )
+from app.application.use_cases.bot_language import BotLanguage
 from app.application.use_cases.change_workout import ChangeWorkout
 from app.application.use_cases.control_rest import ControlRest
 from app.application.use_cases.create_exercise import CreateExercise
@@ -68,6 +71,7 @@ from app.engine.config import EngineConfig
 from app.infrastructure.bot.messenger import TelegramMessenger
 from app.infrastructure.db import UnitOfWork
 from app.infrastructure.exercise_image_store import FileExerciseImageStore
+from app.infrastructure.repositories.access_request_repository import AccessRequestRepository
 from app.infrastructure.repositories.body_weight_repository import BodyWeightRepository
 from app.infrastructure.repositories.exercise_repository import ExerciseRepository
 from app.infrastructure.repositories.exercise_settings_repository import (
@@ -119,7 +123,31 @@ class RequestContainer:
         return RegisterUser(
             users=UserRepository(self._session),
             uow=UnitOfWork(self._session),
-            allowed_telegram_ids=self._settings.allowed_telegram_ids,
+            policy=self.access_policy(),
+        )
+
+    def access_policy(self) -> AccessPolicy:
+        return AccessPolicy(
+            AccessRequestRepository(self._session), self._settings.allowed_telegram_ids
+        )
+
+    def request_access(self) -> RequestAccess:
+        return RequestAccess(
+            AccessRequestRepository(self._session),
+            UnitOfWork(self._session),
+            timedelta(days=self._settings.access_retry_days),
+        )
+
+    def decide_access(self) -> DecideAccess:
+        return DecideAccess(AccessRequestRepository(self._session), UnitOfWork(self._session))
+
+    def bot_language(self) -> BotLanguage:
+        return BotLanguage(
+            UserRepository(self._session),
+            AccessRequestRepository(self._session),
+            self.access_policy(),
+            self.register_user(),
+            UnitOfWork(self._session),
         )
 
     def exercise_image_store(self) -> IExerciseImageStore:

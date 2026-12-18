@@ -26,9 +26,10 @@ class WebAppAddress:
     def keyboard(self, language: str = "ru") -> InlineKeyboardMarkup | None:
         if not self.url:
             return None
-        button = InlineKeyboardButton(
-            text=pick(OPEN_BUTTON, language), web_app=WebAppInfo(url=self.url)
-        )
+        # The app skips its own question about the language when the bot has asked already.
+        separator = "&" if "?" in self.url else "?"
+        url = f"{self.url}{separator}lang={language}"
+        button = InlineKeyboardButton(text=pick(OPEN_BUTTON, language), web_app=WebAppInfo(url=url))
         return InlineKeyboardMarkup(inline_keyboard=[[button]])
 
     async def show_in_menu(self, bot: Bot) -> None:

@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     allowed_telegram_ids: Annotated[frozenset[int], NoDecode] = frozenset()
     # Who sees the admin screen and is told about feedback.
     admin_telegram_ids: Annotated[frozenset[int], NoDecode] = frozenset()
+    # Only this Telegram username may approve the access requests (besides being an admin).
+    approver_username: str = "Ne_problem"
+    # A person who was denied may ask again after this many days.
+    access_retry_days: int = 7
     init_data_ttl_seconds: int = 24 * 60 * 60
     # "Last seen" is rewritten at most this often per user.
     last_seen_interval_seconds: int = 5 * 60

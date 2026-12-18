@@ -13,7 +13,20 @@ function stored(): string | null {
   return typeof window === 'undefined' ? null : window.localStorage.getItem(STORAGE_KEY);
 }
 
+/** The bot asked the language already and passes it in the address of the app. */
+function adoptLanguageFromBot(): void {
+  if (typeof window === 'undefined') return;
+  const saved = stored();
+  const chosen =
+    (saved === 'ru' || saved === 'en') && window.localStorage.getItem(CHOSEN_KEY) === '1';
+  const fromBot = new URLSearchParams(window.location.search).get('lang');
+  if (chosen || (fromBot !== 'ru' && fromBot !== 'en')) return;
+  window.localStorage.setItem(STORAGE_KEY, fromBot);
+  window.localStorage.setItem(CHOSEN_KEY, '1');
+}
+
 function initialLanguage(): Language {
+  adoptLanguageFromBot();
   const saved = stored();
   if (saved === 'ru' || saved === 'en') return saved;
   // First start: the language of Telegram; Russian when it is not known.

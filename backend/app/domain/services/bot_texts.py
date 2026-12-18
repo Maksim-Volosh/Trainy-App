@@ -41,6 +41,48 @@ INACTIVE_WARNING = {
     "your data will be deleted. To keep them, just open the app.",
 }
 COMING_SOON = {"ru": "Trainy скоро откроется.", "en": "Trainy opens soon."}
+CHOOSE_LANGUAGE = "Выбери язык · Choose your language"
+LANGUAGE_NAMES = {"ru": "Русский", "en": "English"}
+ACCESS_CLOSED = {
+    "ru": "Trainy пока работает по приглашениям. Отправь запрос: "
+    "владелец посмотрит и ответит здесь.",
+    "en": "Trainy is invite-only for now. Send a request: "
+    "the owner will look at it and reply here.",
+}
+REQUEST_BUTTON = {"ru": "Запросить доступ", "en": "Request access"}
+REQUEST_SENT = {
+    "ru": "Запрос отправлен. Как только владелец ответит, я напишу тебе здесь.",
+    "en": "Request sent. As soon as the owner answers, I will write to you here.",
+}
+REQUEST_PENDING = {
+    "ru": "Твой запрос уже отправлен и ждёт ответа. Я напишу, когда он придёт.",
+    "en": "Your request is already sent and waiting. I will write when there is an answer.",
+}
+REQUEST_DENIED = {
+    "ru": "Сейчас доступ закрыт. Можно отправить запрос снова через {days} дн.",
+    "en": "Access is closed for now. You can send a request again in {days} days.",
+}
+ACCESS_GRANTED = {
+    "ru": "Доступ открыт, добро пожаловать! 🎉",
+    "en": "Access granted, welcome! 🎉",
+}
+ACCESS_REFUSED = {
+    "ru": "Спасибо за интерес к Trainy. Сейчас доступ открыть не получилось: "
+    "мы пока принимаем ограниченное число людей. Можно попробовать снова через {days} дн.",
+    "en": "Thank you for your interest in Trainy. We could not open access right now: "
+    "we are taking a limited number of people for now. You can try again in {days} days.",
+}
+# For the owner, who reads Russian.
+ACCESS_REQUEST_FOR_OWNER = (
+    "Запрос доступа к Trainy\n"
+    "Имя: {name}\nЮзернейм: {username}\nTelegram ID: {telegram_id}\nЯзык: {language}"
+)
+OWNER_ONLY = "Решает только владелец."
+OWNER_ALREADY_DECIDED = "Это уже решено."
+OWNER_APPROVED_MARK = "✅ Принято"
+OWNER_DENIED_MARK = "❌ Отклонено"
+OWNER_APPROVE_BUTTON = "Принять"
+OWNER_DENY_BUTTON = "Отклонить"
 NOT_CONFIGURED = {
     "ru": "Адрес приложения ещё не настроен.",
     "en": "The address of the app is not set yet.",

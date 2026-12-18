@@ -1,5 +1,6 @@
 from dataclasses import replace
 
+from app.application.services.access_policy import AccessPolicy
 from app.domain.entities.user import NewUserEntity, UserEntity
 from app.domain.exceptions import AccessDeniedError
 from app.domain.interfaces.unit_of_work import IUnitOfWork
@@ -7,20 +8,20 @@ from app.domain.interfaces.user_repository import IUserRepository
 
 
 class RegisterUser:
-    """Let a whitelisted Telegram account in, creating or refreshing its user."""
+    """Let a whitelisted or approved Telegram account in, creating or refreshing its user."""
 
     def __init__(
         self,
         users: IUserRepository,
         uow: IUnitOfWork,
-        allowed_telegram_ids: frozenset[int],
+        policy: AccessPolicy,
     ) -> None:
         self._users = users
         self._uow = uow
-        self._allowed_telegram_ids = allowed_telegram_ids
+        self._policy = policy
 
     async def execute(self, telegram_user: NewUserEntity) -> UserEntity:
-        if telegram_user.telegram_id not in self._allowed_telegram_ids:
+        if not await self._policy.is_allowed(telegram_user.telegram_id):
             raise AccessDeniedError
 
         user = await self._users.get_by_telegram_id(telegram_user.telegram_id)
