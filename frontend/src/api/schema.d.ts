@@ -1358,6 +1358,7 @@ export interface components {
       | 'too_easy'
       | 'missed_once'
       | 'missed_twice'
+      | 'missed_growing'
       | 'missed_far'
       | 'rotation_hold'
       | 'long_gap_hold'
@@ -1380,6 +1381,7 @@ export interface components {
       | 'bold_by_answer'
       | 'at_floor'
       | 'no_help'
+      | 'new_weight_ok'
       | 'rest_more'
       | 'enough_for_today';
     /** ConsentData */

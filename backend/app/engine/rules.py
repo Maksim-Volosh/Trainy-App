@@ -200,6 +200,12 @@ def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
         return draft.explain(Rule.FAILURE, Code.MISSED_FAR, back, low=low, reps=typical)
     if not twice:
         return draft.explain(Rule.FAILURE, Code.MISSED_ONCE, weight, low=low)
+    assert previous is not None
+    # Still short, but more reps than last time: the weight is being got used to.
+    reps_now = sum(s.reps for s in planned_sets(last, facts))
+    reps_before = sum(s.reps for s in planned_sets(previous, facts))
+    if reps_now > reps_before:
+        return draft.explain(Rule.FAILURE, Code.MISSED_GROWING, weight, low=low)
     back = lighter[0] if lighter else weight - facts.step
     return draft.explain(Rule.FAILURE, Code.MISSED_TWICE, back, low=low)
 

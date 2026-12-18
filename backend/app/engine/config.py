@@ -178,6 +178,9 @@ class EngineConfig:
     # worked out from the estimated maximum, not taken one step down (a single at the limit
     # says nothing about a set of eight). One drop is never deeper than this share of the weight.
     far_miss_reps: int = 4
+    # A weight just added by the suggestion: this many reps under the bottom are getting used
+    # to it, not a reason to lower it during the workout.
+    new_weight_slack_reps: int = 2
     # Three repetitions under the bottom: two steps down for safety, not one.
     two_steps_miss_reps: int = 3
     far_miss_max_drop: Decimal = Decimal("0.30")

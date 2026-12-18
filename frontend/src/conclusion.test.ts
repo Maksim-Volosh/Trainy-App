@@ -25,6 +25,7 @@ const CODES: Record<Reason['code'], true> = {
   missed_once: true,
   missed_twice: true,
   missed_far: true,
+  missed_growing: true,
   rotation_hold: true,
   long_gap_hold: true,
   long_gap_ease: true,
@@ -45,6 +46,7 @@ const CODES: Record<Reason['code'], true> = {
   readiness_hold: true,
   at_floor: true,
   no_help: true,
+  new_weight_ok: true,
   rest_more: true,
   enough_for_today: true,
 };

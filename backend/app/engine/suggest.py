@@ -439,14 +439,35 @@ def adjust_during_workout(
     last_set: bool = False,
     record: bool = False,
     planned_weight: Decimal | None = None,
+    new_weight_from: Decimal | None = None,
 ) -> Reason | None:
     """The failure rule applied to a single set.
+
+    new_weight_from is the former working weight when the suggestion has just added to it:
+    the new weight gets two workouts to get used to, a few reps under the range included.
 
     first is the first working set when done is a later one, rested the seconds before it.
     TOO_HEAVY means the next sets get the new weight; the rest is only a proposal.
     After the last set nothing is left to lower: a set to failure that still reached the bottom
     of the range is a good result, only one that fell short is too heavy.
     """
+    getting_used = (
+        new_weight_from is not None
+        and planned_weight is not None
+        and done.weight == planned_weight
+        and weight_type != WeightType.ASSISTED
+    )
+    if getting_used:
+        slack = target.reps_low - config.new_weight_slack_reps
+        nothing_left = reserve_of(done) == 0 and done.reps <= target.reps_low + 1
+        if done.reps >= slack and (done.reps < target.reps_low or nothing_left):
+            params = {"low": str(target.reps_low), "slack": str(slack)}
+            return Reason(Rule.ADJUST, Code.NEW_WEIGHT_OK, done.weight, params)
+        if done.reps < slack and not last_set:
+            # Back to the weight that was done for the whole range; the new one is tried again
+            # next time all the same.
+            params = {"low": str(target.reps_low), "high": str(target.reps_high), "back": "1"}
+            return Reason(Rule.ADJUST, Code.TOO_HEAVY, new_weight_from, params)
     if first is not None and rested is not None:
         dropped = _sharp_drop(done, first, rested, config)
         if dropped is not None:

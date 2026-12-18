@@ -62,6 +62,9 @@ from app.engine.types import (
 )
 from app.engine.types import WeightType as EngineWeightType
 
+# The main reasons that add weight by the suggestion itself.
+_ADDS_WEIGHT = (Code.TOP_REACHED, Code.ALL_DONE, Code.TOO_EASY)
+
 
 @dataclass(frozen=True)
 class SupersetView:
@@ -302,6 +305,18 @@ class WorkoutViewBuilder:
             )
             done = tuple(map_set_to_fact(s) for s in item.sets)
             decision = with_taken_weight(suggestion.decision, done)
+            # The suggestion itself added weight: the new one gets time to be got used to.
+            before_weight = suggestion.previous_weight
+            added = suggestion.decision
+            new_weight_from = (
+                before_weight
+                if added.main in _ADDS_WEIGHT
+                and added.weight is not None
+                and before_weight is not None
+                and added.weight > before_weight
+                and decision.weight == added.weight
+                else None
+            )
             suggestion = replace(suggestion, decision=decision)
             done_counted = counted(done)
             offered = worth_suggesting(
@@ -335,6 +350,7 @@ class WorkoutViewBuilder:
                         last_set=len(done_counted) >= target.sets,
                         record=cup is not None and cup.color != RecordColor.FORM,
                         planned_weight=decision.weight,
+                        new_weight_from=new_weight_from,
                     )
                     # A lighter weight than the advised one is no reason to offer the advised
                     # weight again as a new step, and with fewer repetitions at that.

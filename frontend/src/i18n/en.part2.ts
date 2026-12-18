@@ -34,6 +34,8 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'Twice in a row below {low}. We go back to {weight} and build up calmly again.',
   'coach.missed_far':
     'Last time it was about {reps} reps, and {low} is the bottom. This weight is heavy for now: we take {weight} and build up the reps.',
+  'coach.missed_growing':
+    'Again under {low}, but more reps than last time: you are getting used to the weight. {weight} once more.',
   'coach.rotation_hold':
     'You did not do this exercise for {days} days although the muscles worked. We repeat the last weight first.',
   'coach.long_gap_hold':
@@ -65,6 +67,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'coach.goal_kept':
     'The goal was {weight} {unit} for {goal_reps}. You did {done_weight} × {done_reps}. That is easy, take {weight} for {goal_reps}.',
   'coach.rest_more': 'Reps fell from {first} to {reps}. Rest longer: +{extra} s',
+  'coach.new_weight_ok': 'The weight is new: down to {slack} reps is fine for now.',
   'coach.enough_for_today':
     'Reps dropped a lot. That is enough of this exercise for today, you can move on to the next.',
   'coach.took_weight': 'Taking a bigger weight: {low}–{high} reps again.',
@@ -108,6 +111,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'reason.missed_once': 'One set was below {low}. It happens, repeat this weight.',
   'reason.missed_twice': 'Twice in a row below {low}: we step back and build up the reps.',
   'reason.missed_far': 'Far fewer reps than {low}: two steps lighter at once.',
+  'reason.missed_growing': 'Under {low}, but more reps than last time: the weight stays.',
   'reason.rotation_hold':
     'The exercise was not done for {days} days although the muscles worked: repeat the last weight first.',
   'reason.long_gap_hold':
@@ -132,6 +136,10 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'Reps dropped a lot. That is enough of this exercise for today, you can move on to the next.',
   'reason.took_weight': 'A bigger weight is taken: {low}–{high} reps again.',
   'reason.too_heavy': 'A bit heavy. Next we take {weight} to fit {low}–{high}.',
+  'reason.too_heavy_back':
+    'The weight is new, you are still getting used to it. Today we finish with {weight}, next time we try the new weight again.',
+  'reason.new_weight_ok':
+    'Great! The weight is new: down to {slack} reps is fine for now. Two workouts to get used to it, then you build up to {low}.',
   'reason.too_heavy_record':
     'Well done, a record! But steady growth needs {low}–{high} reps, so next we take {weight}.',
   'reason.offer_more':

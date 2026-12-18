@@ -64,6 +64,7 @@ class Code(StrEnum):
     TOO_EASY = "too_easy"
     MISSED_ONCE = "missed_once"
     MISSED_TWICE = "missed_twice"
+    MISSED_GROWING = "missed_growing"  # missed again at the same weight, but with more reps
     MISSED_FAR = "missed_far"  # the sets fell far under the range: two steps down at once
     ROTATION_HOLD = "rotation_hold"
     LONG_GAP_HOLD = "long_gap_hold"  # long since this exercise, muscles worked: usual weight
@@ -86,6 +87,9 @@ class Code(StrEnum):
     BOLD_BY_ANSWER = "bold_by_answer"
     AT_FLOOR = "at_floor"
     NO_HELP = "no_help"
+    NEW_WEIGHT_OK = (
+        "new_weight_ok"  # a new weight: a few reps under the range is getting used to it
+    )
     REST_MORE = "rest_more"
     ENOUGH_FOR_TODAY = "enough_for_today"
 

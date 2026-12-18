@@ -588,3 +588,68 @@ def test_bug03_a_beginner_program_also_wants_every_planned_set() -> None:
     suggestion = run(weekly(sets("40", 9, 9)), EVERY)
 
     assert (suggestion.weight, suggestion.main) == (Decimal(40), Code.SETS_SHORT)
+
+
+# A new weight gets two workouts to be got used to (owner's rule, 2026-12-18)
+
+
+def _set(reps: int, reserve: int | None = None, weight: str = "65") -> SetFact:
+    kind = Kind.FAILURE if reserve == 0 else Kind.WORK
+    return SetFact(kind, Decimal(weight), reps, reserve)
+
+
+def _adjust(done: SetFact, *, last_set: bool = False, new: bool = True) -> Any:
+    return adjust_during_workout(
+        done,
+        STRAIGHT,
+        STEP,
+        CONFIG,
+        last_set=last_set,
+        planned_weight=Decimal(65),
+        new_weight_from=Decimal(60) if new else None,
+    )
+
+
+@pytest.mark.parametrize("reps", [8, 7, 6])
+def test_a_new_weight_to_failure_down_to_two_under_the_range_is_fine(reps: int) -> None:
+    reason = _adjust(_set(reps, 0))
+
+    assert (reason.code, reason.weight) == (Code.NEW_WEIGHT_OK, Decimal(65))
+
+
+def test_a_new_weight_far_under_goes_back_to_the_old_one_for_today() -> None:
+    reason = _adjust(_set(5, 0))
+
+    assert (reason.code, reason.weight, reason.params["back"]) == (
+        Code.TOO_HEAVY,
+        Decimal(60),
+        "1",
+    )
+
+
+def test_a_weight_that_is_not_new_is_judged_as_before() -> None:
+    reason = _adjust(_set(8, 0), new=False)
+
+    assert reason.code == Code.TOO_HEAVY
+
+
+def test_a_new_weight_with_reps_to_spare_gets_no_word() -> None:
+    assert _adjust(_set(10, 2)) is None
+
+
+def test_the_new_weight_is_tried_again_after_a_workout_with_a_dropped_set() -> None:
+    history = weekly(sets("60", 12, 12, 12), (_set(8), _set(6), _set(10, weight="60")))
+
+    assert (run(history).weight, run(history).main) == (Decimal(65), Code.MISSED_ONCE)
+
+
+def test_more_reps_at_the_new_weight_keep_it_a_third_time() -> None:
+    history = weekly(sets("60", 12, 12, 12), sets("65", 8, 7, 6), sets("65", 9, 8, 7))
+
+    assert (run(history).weight, run(history).main) == (Decimal(65), Code.MISSED_GROWING)
+
+
+def test_no_growth_at_the_new_weight_goes_back_to_the_old_one() -> None:
+    history = weekly(sets("60", 12, 12, 12), sets("65", 8, 7, 6), sets("65", 8, 7, 6))
+
+    assert (run(history).weight, run(history).main) == (Decimal(60), Code.MISSED_TWICE)
