@@ -1,14 +1,14 @@
 import type { TranslationKey } from './index';
 
 export const enPart3: Partial<Record<TranslationKey, string>> = {
-  'adjust.swap': '"{removed}" replaced with "{added}"',
-  'adjust.removed': '"{removed}" removed',
-  'adjust.excluded':
-    'you chose not to train {area} at all, the replacement does not load this spot',
-  'adjust.excludedNone':
-    'you chose not to train {area} at all, and there is no suitable replacement without this spot',
-  'adjust.spared': 'you protect {area}, the replacement loads it less',
-  'adjust.sparedNone': 'you protect {area}, and this exercise loads it a lot',
+  'adjust.swap': '{removed} replaced with "{added}"',
+  'adjust.removed': '{removed} removed',
+  'adjust.group.excluded': '{area}: do not train at all',
+  'adjust.group.spared': '{area}: protect',
+  'adjust.why.excluded': 'The replacement does not load this spot',
+  'adjust.why.spared': 'The replacement loads this spot less',
+  'adjust.why.excludedNone': 'There is no suitable replacement without this spot',
+  'adjust.why.sparedNone': 'No replacement, the exercise loads this spot a lot',
   'cautions.careful': 'Protect',
   'cautions.leaveOut': 'Do not train at all',
   'caution.raise': 'Shoulder: raise to shoulder level, no jerking',

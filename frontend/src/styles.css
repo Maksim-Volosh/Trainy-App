@@ -4657,6 +4657,10 @@ details.card.movable > summary .plan-text small {
   gap: var(--s1);
 }
 
+.adjustments li > strong {
+  font-weight: 600;
+}
+
 .adjustments small {
   color: var(--hint);
   font-size: 13px;

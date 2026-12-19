@@ -114,7 +114,7 @@ test('walks a beginner from the questions to a ready program', async () => {
         ? coach
         : url === '/api/templates/preview'
           ? preview
-          : url === '/api/programs' || url === '/api/templates/catalog'
+          : url === '/api/programs' || url.startsWith('/api/templates/catalog')
             ? []
             : url === '/api/programs/from-template'
               ? {}
@@ -181,7 +181,7 @@ test('asks only an experienced user about other apps and then offers the questio
         ? coach
         : url === '/api/templates/preview'
           ? preview
-          : url === '/api/programs'
+          : url === '/api/programs' || url.startsWith('/api/templates/catalog')
             ? []
             : null;
     return body ? Promise.resolve(new Response(JSON.stringify(body))) : usual(url, init);
@@ -225,7 +225,7 @@ test('comes back to the question where the app was closed, and goes back with th
         ? coach
         : url === '/api/templates/preview'
           ? preview
-          : url === '/api/programs'
+          : url === '/api/programs' || url.startsWith('/api/templates/catalog')
             ? []
             : null;
     return body ? Promise.resolve(new Response(JSON.stringify(body))) : usual(url, init);
@@ -282,7 +282,7 @@ test('points at one thing at a time and remembers what was seen', async () => {
           ? TODAY
           : url === '/api/workouts/current'
             ? null
-            : url === '/api/programs' || url === '/api/templates/catalog'
+            : url === '/api/programs' || url.startsWith('/api/templates/catalog')
               ? []
               : { first_name: 'Макс', is_admin: false };
     return Promise.resolve(new Response(JSON.stringify(body)));

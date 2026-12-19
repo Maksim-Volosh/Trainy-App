@@ -177,7 +177,8 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'catalog.level1': 'From a year of training',
   'catalog.level2': 'Experience needed',
   'catalog.level3': 'For the experienced',
-  'catalog.why': 'Why this one',
+  'catalog.why': 'About the program',
+  'catalog.forWhom': 'Why it fits',
   'catalog.reason.days': 'by number of days',
   'catalog.reason.level': 'by experience',
   'catalog.reason.goal': 'by goal',
@@ -187,8 +188,6 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'catalog.others': 'Other programs',
   'catalog.day': '{name} · ~{minutes} min',
   'catalog.take': 'Take this program',
-  'catalog.takeHint':
-    'It becomes active. Your other programs stay. Its sets use one weight, and the same is suggested in empty workouts, even if you used to do pyramids. You can change the scheme in the program settings.',
   'catalog.failed': 'Could not take the program. Try again.',
   'catalog.target': '{sets}×{low}–{high}',
   'catalog.targetFixed': '{sets}×{reps}',

@@ -209,8 +209,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'onboarding.appsYes': 'Yes, import the history',
   'onboarding.appsNo': 'No, start from zero',
   'onboarding.fromHistory': 'A program from your history',
-  'onboarding.fromHistorySub':
-    'I looked at how you trained and picked a program that is close to it. Not right? There are others below, the closest on top. Their sets use one weight: the same is suggested in empty workouts, even if you used to do pyramids.',
+  'onboarding.fromHistorySub': 'I picked a program close to how you trained. Others are below.',
   'onboarding.hasProgram': 'You already have the program "{name}".',
   'onboarding.ready': 'All set, go!',
   'onboarding.first': 'First workout: {day}.',

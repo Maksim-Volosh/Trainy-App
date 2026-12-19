@@ -335,7 +335,6 @@ function ProgramStep(props: {
 }) {
   const { answers, cautions, excluded, bar } = props;
   const [all, setAll] = useState(false);
-  const [others, setOthers] = useState(false);
   const [importing, setImporting] = useState(false);
   const [imported, setImported] = useState(false);
   // Someone who trained before is asked about other apps once; the history changes the offer.
@@ -512,19 +511,16 @@ function ProgramStep(props: {
       <button type="button" className="pin" disabled={status === 'taking'} onClick={take}>
         {t('onboarding.take')}
       </button>
-      <button type="button" className="secondary" onClick={() => setOthers((shown) => !shown)}>
-        {t('onboarding.otherPrograms')}
-      </button>
       <button type="button" className="secondary" onClick={props.onNone}>
         {t('onboarding.noProgram')}
       </button>
-      {others && (
-        <Catalog
-          days={answers.days_per_week ?? undefined}
-          onTaken={(program) => props.onTaken(program.days[0]?.name ?? '')}
-          onOpenExercise={props.onCard}
-        />
-      )}
+      <Catalog
+        title={t('onboarding.otherPrograms')}
+        sub=""
+        days={answers.days_per_week ?? undefined}
+        onTaken={(program) => props.onTaken(program.days[0]?.name ?? '')}
+        onOpenExercise={props.onCard}
+      />
       {beginner && (
         <button type="button" className="link" onClick={() => setImporting(true)}>
           {t('onboarding.history')}
