@@ -36,11 +36,7 @@ export function Adjustments({ adjustments }: { adjustments: Adjustment[] }) {
   const other = adjustments.filter((item) => item.reason !== 'area');
   return (
     <details className="adjustments">
-      <summary>
-        {t(other.length === 0 ? 'adjust.title' : 'adjust.titleAll', {
-          count: `${adjustments.length}`,
-        })}
-      </summary>
+      <summary>{t(other.length === 0 ? 'adjust.title' : 'adjust.titleAll')}</summary>
       <ul>
         {grouped(byArea).map((group) => {
           const reasons = [

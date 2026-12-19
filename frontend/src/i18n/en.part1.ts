@@ -178,7 +178,7 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'catalog.level2': 'Experience needed',
   'catalog.level3': 'For the experienced',
   'catalog.why': 'About the program',
-  'catalog.forWhom': 'Why it fits',
+  'catalog.forWhom': 'Why it fits:',
   'catalog.reason.days': 'by number of days',
   'catalog.reason.level': 'by experience',
   'catalog.reason.goal': 'by goal',

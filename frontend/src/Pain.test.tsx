@@ -182,7 +182,7 @@ test('a made program says what it left out and why', () => {
     />,
   );
 
-  screen.getByText('Что изменено из-за «Что беречь» (2)');
+  screen.getByText('Что изменено');
   screen.getByText('Колено: не делать совсем');
   screen.getByText('«Приседания со штангой» заменено на «Сгибания ног лёжа в тренажере»');
   screen.getByText('Замена не нагружает это место');
@@ -276,7 +276,7 @@ test('a made program says what it left out and why', () => {
     />,
   );
 
-  screen.getByText('Что изменено из-за «Что беречь» (2)');
+  screen.getByText('Что изменено');
   screen.getByText('Колено: не делать совсем');
   screen.getByText('«Приседания со штангой» заменено на «Сгибания ног лёжа в тренажере»');
   screen.getByText('Замена не нагружает это место');

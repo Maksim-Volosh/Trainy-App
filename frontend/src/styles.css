@@ -4546,6 +4546,21 @@ details.card.movable > summary .plan-text small {
   margin: var(--s5) 0 var(--s3);
 }
 
+.catalog > h2 + .group {
+  margin-top: var(--s4);
+}
+
+/* Facts and reasons of a program in the panel: they start where the text starts. */
+.sheet > .fits {
+  display: grid;
+  gap: var(--s2);
+  padding-left: var(--inset);
+}
+
+.sheet > .fits .chips.tags {
+  margin: 0;
+}
+
 .catalog > .card + h3 {
   margin-top: var(--s5);
 }

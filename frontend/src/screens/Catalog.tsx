@@ -122,6 +122,15 @@ export function Catalog({ days, featured, title, sub, onTaken, onOpenExercise }:
       {open && (
         <Sheet title={open.name} onClose={() => setOpen(null)}>
           <p>{open.tagline}</p>
+          <div className="fits">
+            <div className="chips tags">
+              <span className="status">
+                {t('catalog.perWeek', { count: `${open.days_per_week}` })}
+              </span>
+              <span className="status">{t(LEVELS[open.level_from])}</span>
+              <span className="status">{target(open.reps_low, open.reps_high, open.sets)}</span>
+            </div>
+          </div>
           {open.reasons.length > 0 && (
             <div className="fits">
               <small className="hint">{t('catalog.forWhom')}</small>
@@ -134,13 +143,6 @@ export function Catalog({ days, featured, title, sub, onTaken, onOpenExercise }:
               </div>
             </div>
           )}
-          <div className="chips tags">
-            <span className="status">
-              {t('catalog.perWeek', { count: `${open.days_per_week}` })}
-            </span>
-            <span className="status">{t(LEVELS[open.level_from])}</span>
-            <span className="status">{target(open.reps_low, open.reps_high, open.sets)}</span>
-          </div>
           <h3>{t('catalog.why')}</h3>
           <p>{open.why}</p>
           {open.days.map((day) => (

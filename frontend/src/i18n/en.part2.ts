@@ -328,6 +328,6 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'limit.still': 'Still bothers me',
   'cautions.title': 'What to protect?',
   'cautions.hint': 'We show notes in the workout and put easier replacements for this spot higher.',
-  'adjust.titleAll': 'What was changed ({count})',
-  'adjust.title': 'What was changed because of "What to protect" ({count})',
+  'adjust.titleAll': 'What was changed',
+  'adjust.title': 'What was changed',
 };
