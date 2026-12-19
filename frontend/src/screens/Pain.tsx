@@ -153,7 +153,6 @@ export function CautionChips(props: Care & { onChange: (care: Care) => void }) {
           </div>
         );
       })}
-      {excluded.length > 0 && <p className="hint">{t('cautions.leaveOutHint')}</p>}
     </>
   );
 }

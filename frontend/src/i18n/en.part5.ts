@@ -29,8 +29,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'legal.terms': 'Terms of use',
   'consent.title': 'Before you start',
   'consent.intro': 'Tick each item yourself. That way we know you agree.',
-  'consent.terms': 'I accept the terms of use',
-  'consent.privacy': 'I accept the privacy policy',
+  'consent.legal': 'I accept the terms of use and the privacy policy',
   'consent.health':
     'I consent to the processing of the health data I enter myself (pain, how I feel, body weight)',
   'consent.age': 'I am at least 16 years old',
@@ -196,7 +195,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'accents.max': 'Two groups are picked. To take another one, remove one.',
   'onboarding.qCautions': 'Is there anything to protect? Tell me, I will take it into account.',
   'onboarding.eCautions':
-    'We will show notes on exercises for this spot and put easier replacements higher. If it hurts during a workout, tap "It hurts" on the exercise.',
+    'Protect: we will pick gentler exercises and replacements. Do not train at all: we will drop exercises for this spot.',
   'onboarding.program': 'A program for you',
   'onboarding.summary': '{days} d in a loop · exercises per day: {exercises} · ≈ {minutes} min',
   'onboarding.allDays': 'Show all days',
@@ -227,8 +226,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'tour.next': 'Next',
   'tour.go': "Let's meet",
   'tour.weight.title': 'Knows how much to take',
-  'tour.weight.text':
-    'Last time it was 12, 12 and 11, so today it is 2.5 {unit} more. No tables and no guessing, and every time I will explain why.',
+  'tour.weight.text': 'No tables, no guessing. I explain why every time.',
   'tour.gap.title': 'Remembers breaks',
   'tour.gap.text':
     'Gone for a month? You will not jump straight to the old weight: we come back smoothly and catch up fast.',
@@ -244,7 +242,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'scene.weight.name': 'Bench press',
   'scene.weight.last': 'Last time',
   'scene.weight.unit': '{unit} × 8–12',
-  'scene.weight.why': 'All sets reached the top, we add.',
+  'scene.weight.why': 'All sets at 12, adding 2.5 {unit}.',
   'scene.gap.chip': '5 week break',
   'scene.gap.start': '50 {unit}',
   'scene.gap.note': 'We return to 60 {unit} in a couple of workouts.',
@@ -269,22 +267,11 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'reading.sets': 'Sets',
   'reading.records': 'Records',
   'reading.period': 'History from {first} to {last}',
-  'reading.experience': 'How long have you been training?',
-  'reading.byExperience':
-    'The file covers {span}. If you trained before that too, pick how long in total.',
-  'reading.experienceDiffers':
-    'The questionnaire said "{said}", the file says "{history}". Tap the right one.',
-  'reading.often': 'How often do you train?',
-  'reading.byHistory':
-    'By the history it is about {count} times a week. Is that so? Pick how many it really is.',
-  'reading.differs':
-    'The questionnaire said {said}, the history says {history}. Tap the right number.',
   'reading.most': 'You train most often',
   'reading.forgotten': 'You hardly touch',
-  'reading.break':
-    'Before {date} your history has a break: over 4 weeks without workouts. After such a pause strength and weight do not come back at once. So I count progress and "stagnation" from {date}, not from the very start: otherwise old records would look like a failure, although you were simply resting.',
+  'reading.break': 'There was a break of over 4 weeks. I count progress from {date}.',
   'reading.stuck': 'No growth: {count}',
-  'reading.stuckText': 'That many exercises stopped growing. I will suggest what to change.',
+  'reading.stuckText': 'I will suggest what to change.',
   'reading.allGood': 'Every exercise is growing. Keep it up!',
 
   'guide.title': 'How to use',

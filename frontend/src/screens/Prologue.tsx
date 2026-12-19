@@ -20,7 +20,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
 
 const on = (shown: boolean) => (shown ? 'on' : undefined);
 
-/** "How much to take": last time 12, 12, 11 and the number on the bar moves up. */
+/** "How much to take": last time 12, 12, 12 and the number on the bar moves up. */
 const WEIGHT_TIMES = [750, 1150, 1550, 2400, 3300] as const;
 function WeightScene({ stage }: { stage: number }) {
   return (
@@ -28,7 +28,7 @@ function WeightScene({ stage }: { stage: number }) {
       <small className="hint">{t('scene.weight.name')}</small>
       <div className="demo-last">
         <span>{t('scene.weight.last')}</span>
-        {[12, 12, 11].map((reps, index) => (
+        {[12, 12, 12].map((reps, index) => (
           <b key={index} className={on(stage > index)}>
             {reps}
           </b>

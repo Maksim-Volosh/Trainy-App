@@ -82,13 +82,13 @@ test('the consent screen opens only after every item is ticked, then sends them 
   const go = screen.getByRole('button', { name: 'Продолжить' }) as HTMLButtonElement;
   const boxes = screen.getAllByRole('checkbox') as HTMLInputElement[];
 
-  expect(boxes).toHaveLength(4);
+  expect(boxes).toHaveLength(3);
   expect(boxes.every((box) => !box.checked)).toBe(true);
-  for (const box of boxes.slice(0, 3)) {
+  for (const box of boxes.slice(0, 2)) {
     fireEvent.click(box);
     expect(go.disabled).toBe(true);
   }
-  fireEvent.click(boxes[3]);
+  fireEvent.click(boxes[2]);
   expect(go.disabled).toBe(false);
   fireEvent.click(go);
 

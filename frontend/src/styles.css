@@ -4771,6 +4771,7 @@ details.card.movable > summary .plan-text small {
   display: flex;
   flex-direction: column;
   gap: var(--s3);
+  min-height: 100dvh;
 }
 
 /* Four rows of the same rhythm: box and text share one line height, the link sits right under its text. */
@@ -4806,17 +4807,25 @@ details.card.movable > summary .plan-text small {
   margin: 0;
 }
 
-.consent-list button.link:not(.inline) {
-  min-height: 32px;
-  padding-left: 0;
+.consent-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s4);
   margin-left: calc(
     24px + var(--s3) + 2px
   ); /* measured on a phone: the label text sits 2px further in */
+}
+
+.consent-list button.link:not(.inline) {
+  min-height: 32px;
+  padding-left: 0;
   font-size: 14px;
 }
 
+/* The main button sits at the bottom of the screen, not under the text. */
 .consent-screen > button:last-child {
   width: 100%;
+  margin-top: auto;
 }
 
 /* Framing a picture of an own exercise: the 4:3 frame is the card, the dashed square is the list. */

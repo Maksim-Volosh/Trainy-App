@@ -11,8 +11,6 @@ export const enPart3: Partial<Record<TranslationKey, string>> = {
   'adjust.sparedNone': 'you protect {area}, and this exercise loads it a lot',
   'cautions.careful': 'Protect',
   'cautions.leaveOut': 'Do not train at all',
-  'cautions.leaveOutHint':
-    'New programs, ready-made programs and replacements will not include exercises for this spot. Programs you already made and exercises you picked by hand do not change.',
   'caution.raise': 'Shoulder: raise to shoulder level, no jerking',
   'caution.bench': 'Shoulder: grip no wider than usual, shoulder blades pulled together',
   'caution.overhead': 'Shoulder: if it feels bad, replace it, do not push through',

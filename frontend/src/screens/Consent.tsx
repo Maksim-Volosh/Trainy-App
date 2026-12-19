@@ -6,15 +6,15 @@ import { haptic } from '../telegram';
 import { useBackButton } from '../useBackButton';
 import { Legal, type LegalDoc } from './Legal';
 
+/** The terms and the privacy policy share one box: it sends both, so the server records both. */
 const ITEMS = [
-  { id: 'terms', doc: 'terms' },
-  { id: 'privacy', doc: 'privacy' },
-  { id: 'health', doc: null },
-  { id: 'age', doc: null },
-] as const satisfies readonly { id: string; doc: LegalDoc | null }[];
+  { id: 'legal', docs: ['terms', 'privacy'] },
+  { id: 'health', docs: [] },
+  { id: 'age', docs: [] },
+] as const satisfies readonly { id: string; docs: readonly LegalDoc[] }[];
 
 type Id = (typeof ITEMS)[number]['id'];
-const NONE: Record<Id, boolean> = { terms: false, privacy: false, health: false, age: false };
+const NONE: Record<Id, boolean> = { legal: false, health: false, age: false };
 
 /**
  * The first screen after signing in, and again whenever the documents change: every item is a
@@ -42,7 +42,13 @@ export function Consent({ version, onDone }: { version: string; onDone: () => vo
   const submit = () => {
     if (!all || state === 'saving') return;
     setState('saving');
-    acceptConsent({ version, ...agreed }).then(
+    acceptConsent({
+      version,
+      terms: agreed.legal,
+      privacy: agreed.legal,
+      health: agreed.health,
+      age: agreed.age,
+    }).then(
       () => {
         haptic('success');
         onDone();
@@ -68,10 +74,14 @@ export function Consent({ version, onDone }: { version: string; onDone: () => vo
               />
               <span>{t(`consent.${item.id}` as TranslationKey)}</span>
             </label>
-            {item.doc && (
-              <button type="button" className="link" onClick={() => setReading(item.doc)}>
-                {t(`legal.${item.doc}` as TranslationKey)}
-              </button>
+            {item.docs.length > 0 && (
+              <div className="consent-links">
+                {item.docs.map((doc) => (
+                  <button key={doc} type="button" className="link" onClick={() => setReading(doc)}>
+                    {t(`legal.${doc}` as TranslationKey)}
+                  </button>
+                ))}
+              </div>
             )}
           </li>
         ))}
