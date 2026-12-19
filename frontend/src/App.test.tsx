@@ -145,7 +145,8 @@ test('walks a beginner from the questions to a ready program', async () => {
   expect(await screen.findByText(/Есть история в FitNotes/)).toBeTruthy();
   fireEvent.click(await screen.findByText('Показать все дни'));
   expect(screen.getByText('Упражнение День Б')).toBeTruthy();
-  fireEvent.click(screen.getByText('Взять эту программу'));
+  // The panel has its own button to take the program, after the one of the page.
+  fireEvent.click(screen.getAllByText('Взять эту программу').at(-1)!);
   expect(await screen.findByText(/Первая тренировка: День А. Начнём с лёгких весов/)).toBeTruthy();
   fireEvent.click(screen.getByText('На главную'));
 

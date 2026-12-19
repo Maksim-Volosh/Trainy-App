@@ -1,5 +1,5 @@
 import { weightText } from '../format';
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 
 import {
   createFromTemplate,
@@ -15,7 +15,7 @@ import {
   type ProfileData,
   type TemplatePreview,
 } from '../api/client';
-import { Chips, LoadError, Skeleton } from '../components';
+import { Chips, LoadError, Sheet, Skeleton } from '../components';
 import { useBackButton } from '../useBackButton';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
@@ -483,8 +483,7 @@ function ProgramStep(props: {
             minutes: `${average(days.map((day) => day.minutes))}`,
           })}
         </p>
-        <Adjustments adjustments={preview.adjustments} />
-        {(all ? days : days.slice(0, 1)).map((day) => (
+        {days.slice(0, 1).map((day) => (
           <div key={day.name}>
             <strong>{day.name}</strong>
             <ol className="build">
@@ -502,12 +501,33 @@ function ProgramStep(props: {
             </ol>
           </div>
         ))}
-        {!all && days.length > 1 && (
-          <button type="button" className="link" onClick={() => setAll(true)}>
-            {t('onboarding.allDays')}
-          </button>
-        )}
+        <button type="button" className="link" onClick={() => setAll(true)}>
+          {t('onboarding.allDays')}
+        </button>
       </section>
+      {all && (
+        <Sheet title={preview.name} onClose={() => setAll(false)}>
+          {days.map((day) => (
+            <Fragment key={day.name}>
+              <h3>{t('catalog.day', { name: day.name, minutes: `${day.minutes}` })}</h3>
+              <ol className="build still">
+                {day.exercises.map((item, index) => (
+                  <li key={`${item.exercise_id}-${index}`}>
+                    <button type="button" onClick={() => props.onCard(item.exercise_id)}>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      {item.name}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </Fragment>
+          ))}
+          <Adjustments adjustments={preview.adjustments} />
+          <button type="button" className="pin" disabled={status === 'taking'} onClick={take}>
+            {t('onboarding.take')}
+          </button>
+        </Sheet>
+      )}
       <button type="button" className="pin" disabled={status === 'taking'} onClick={take}>
         {t('onboarding.take')}
       </button>

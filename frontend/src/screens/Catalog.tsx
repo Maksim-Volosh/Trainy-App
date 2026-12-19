@@ -2,6 +2,7 @@ import { Fragment, useCallback, useState } from 'react';
 
 import { createFromCatalog, getCatalog, type CatalogProgram, type Program } from '../api/client';
 import { Cell, LoadError, Sheet, Skeleton } from '../components';
+import { Icon } from '../icons';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 import { Adjustments } from './Adjustments';
@@ -75,14 +76,30 @@ export function Catalog({ days, featured, title, sub, onTaken, onOpenExercise }:
       {error === undefined && data === undefined && <Skeleton />}
       {data && featured && data[0] && (
         <div className="card assembled" data-coach="catalog">
-          <h2>{data[0].name}</h2>
-          <p className="hint">{data[0].tagline}</p>
-          <div className="chips tags">
-            {data[0].reasons.map((reason) => (
-              <span key={reason} className="status growing">
-                {t(`catalog.reason.${reason}` as TranslationKey)}
-              </span>
-            ))}
+          <div
+            className="card-open"
+            role="button"
+            tabIndex={0}
+            onClick={() => setOpen(data[0])}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                setOpen(data[0]);
+              }
+            }}
+          >
+            <h2>{data[0].name}</h2>
+            <p className="hint">{data[0].tagline}</p>
+            <div className="chips tags">
+              {data[0].reasons.map((reason) => (
+                <span key={reason} className="status growing">
+                  {t(`catalog.reason.${reason}` as TranslationKey)}
+                </span>
+              ))}
+            </div>
+            <span className="chevron">
+              <Icon name="chevronRight" />
+            </span>
           </div>
           <button
             type="button"
@@ -91,9 +108,6 @@ export function Catalog({ days, featured, title, sub, onTaken, onOpenExercise }:
             onClick={() => take(data[0])}
           >
             {t('catalog.take')}
-          </button>
-          <button type="button" className="link" onClick={() => setOpen(data[0])}>
-            {t('catalog.more')}
           </button>
           {status === 'failed' && !open && <p className="error">{t('catalog.failed')}</p>}
         </div>

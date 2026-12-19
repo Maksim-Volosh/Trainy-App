@@ -184,7 +184,6 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'catalog.reason.goal': 'by goal',
   'catalog.reason.time': 'by time',
   'catalog.reason.history': 'close to how you trained',
-  'catalog.more': 'More',
   'catalog.others': 'Other programs',
   'catalog.day': '{name} · ~{minutes} min',
   'catalog.take': 'Take this program',

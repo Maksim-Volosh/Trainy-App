@@ -181,7 +181,6 @@ export const ru = {
   'catalog.reason.goal': 'по цели',
   'catalog.reason.time': 'по времени',
   'catalog.reason.history': 'похоже на то, как ты занимался',
-  'catalog.more': 'Подробнее',
   'catalog.others': 'Другие программы',
   'catalog.day': '{name} · ~{minutes} мин',
   'catalog.take': 'Взять эту программу',

@@ -4550,6 +4550,19 @@ details.card.movable > summary .plan-text small {
   margin-top: var(--s4);
 }
 
+/* The best program is a card to tap open; the button to take it stays apart. */
+.card-open {
+  position: relative;
+  padding-right: var(--s5);
+  cursor: pointer;
+}
+
+.card-open > .chevron {
+  position: absolute;
+  top: var(--s1);
+  right: 0;
+}
+
 /* Facts and reasons of a program in the panel: they start where the text starts. */
 .sheet > .fits {
   display: grid;
@@ -4648,21 +4661,27 @@ details.card.movable > summary .plan-text small {
 
 /* What a made program leaves out, folded away until asked for. */
 .adjustments {
-  padding: var(--s3) var(--s4);
+  padding: 0 var(--s4);
   border: 1px solid var(--line);
   border-radius: var(--r2);
   background: var(--surface);
 }
 
 .adjustments summary {
+  min-height: 44px;
+  padding-block: 0;
   cursor: pointer;
   font-weight: 600;
+}
+
+.adjustments[open] {
+  padding-bottom: var(--s3);
 }
 
 .adjustments ul {
   display: grid;
   gap: var(--s3);
-  margin: var(--s3) 0 0;
+  margin: var(--s1) 0 0;
   padding: 0;
   list-style: none;
 }
