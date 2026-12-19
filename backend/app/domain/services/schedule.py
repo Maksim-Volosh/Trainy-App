@@ -12,6 +12,22 @@ from app.engine.config import EngineConfig
 # A miss older than this is not asked about any more.
 _MISSED_DAYS = 14
 
+# The weekdays (1 is Monday) of a program of so many days a week, spread over the week.
+_USUAL_WEEKDAYS = {
+    1: (1,),
+    2: (1, 4),
+    3: (1, 3, 5),
+    4: (1, 2, 4, 5),
+    5: (1, 2, 3, 4, 5),
+    6: (1, 2, 3, 4, 5, 6),
+    7: (1, 2, 3, 4, 5, 6, 7),
+}
+
+
+def usual_weekdays(days: int) -> tuple[int, ...]:
+    """Where the days of a program fall in the week when the user has not chosen yet."""
+    return _USUAL_WEEKDAYS[min(7, max(1, days))]
+
 
 def planned_workouts(
     program: ProgramEntity, changes: list[PlanChangeEntity], start: date, end: date

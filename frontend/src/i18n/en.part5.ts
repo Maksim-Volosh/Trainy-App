@@ -173,7 +173,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'onboarding.eGoal_fitness': 'Staying in shape: 2 sets of 10–15, shorter workouts.',
   'onboarding.qDays': 'How many times a week can you manage?',
   'onboarding.eDays':
-    'I will pick a program for this number. Train irregularly? Pick what happens most often: the days go in a loop, missing one is fine.',
+    'I will pick a program for this number. You can change the weekdays in the program later.',
   'onboarding.qMinutes': 'How many minutes per workout?',
   'onboarding.eMinutes':
     'It decides how many exercises are in a day. If you have less time on some day, tap "Short on time".',
@@ -197,7 +197,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'onboarding.eCautions':
     'Protect: we will pick gentler exercises and replacements. Do not train at all: we will drop exercises for this spot.',
   'onboarding.program': 'A program for you',
-  'onboarding.summary': '{days} d in a loop · exercises per day: {exercises} · ≈ {minutes} min',
+  'onboarding.summary': '{days} d a week · exercises per day: {exercises} · ≈ {minutes} min',
   'onboarding.allDays': 'Show all days',
   'onboarding.take': 'Take this program',
   'onboarding.otherPrograms': 'Other programs',

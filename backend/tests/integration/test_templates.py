@@ -28,7 +28,7 @@ async def test_the_answers_lead_to_a_program_taken_in_one_tap(
     assert created.status_code == 201, created.text
     program = created.json()
     assert program["is_active"]
-    assert program["schedule"] == "rotation"
+    assert program["schedule"] == "weekdays"
     first = program["days"][0]["exercises"][0]
     assert (first["progression"], first["sets"], first["reps_low"]) == ("every", 3, 8)
     assert [e["name"] for e in program["days"][0]["exercises"]] == [

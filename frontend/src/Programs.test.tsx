@@ -56,7 +56,52 @@ async function openNewProgram() {
   fireEvent.click(screen.getByRole('button', { name: 'Программы' }));
   fireEvent.click(await screen.findByText('+ Новая программа'));
   fireEvent.change(await screen.findByLabelText('Название'), { target: { value: 'Фулбади' } });
+  fireEvent.click(screen.getByText('Дальше'));
+  fireEvent.click(screen.getByText('Дальше'));
 }
+
+test('asks the name, then the sets, and ends on a clean screen with one button', async () => {
+  const back: (() => void)[] = [];
+  vi.stubGlobal('Telegram', {
+    WebApp: {
+      initData: '',
+      BackButton: {
+        onClick: (handler: () => void) => back.push(handler),
+        offClick: vi.fn(),
+        show: vi.fn(),
+        hide: vi.fn(),
+      },
+    },
+  });
+  render(
+    <Home
+      user={{ first_name: 'Макс', is_admin: false, consent_required: false, consent_version: 'x' }}
+    />,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Программы' }));
+  fireEvent.click(await screen.findByText('+ Новая программа'));
+
+  const next = await screen.findByText('Дальше');
+  expect((next as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.change(screen.getByLabelText('Название'), { target: { value: 'Фулбади' } });
+  fireEvent.click(next);
+
+  // Sets, repetitions and when to add weight; no scheme and no order of days.
+  expect(screen.getByLabelText('Когда прибавлять вес')).toBeTruthy();
+  expect(screen.queryByLabelText('Схема')).toBeNull();
+  expect(screen.queryByText('Порядок дней')).toBeNull();
+  // Telegram's back button leads one step back, to the name.
+  back.at(-1)!();
+  expect(await screen.findByLabelText('Название')).toBeTruthy();
+  fireEvent.click(screen.getByText('Дальше'));
+  fireEvent.click(screen.getByText('Дальше'));
+
+  expect(screen.getByRole('heading', { name: 'Фулбади' })).toBeTruthy();
+  expect(screen.getAllByRole('button').map((button) => button.textContent)).toContain(
+    'Добавить день',
+  );
+  expect(screen.queryByLabelText('Название')).toBeNull();
+});
 
 test('builds a day with an exercise, saves it and leaves the editor', async () => {
   await openNewProgram();
@@ -75,13 +120,13 @@ test('builds a day with an exercise, saves it and leaves the editor', async () =
     url: '/api/programs',
     body: {
       name: 'Фулбади',
-      schedule: 'rotation',
+      schedule: 'weekdays',
       defaults: { scheme: 'pyramid', progression: 'reps', sets: 3, reps_low: 6, reps_high: 10 },
       days: [
         {
           id: null,
           name: 'День 1',
-          weekdays: [],
+          weekdays: [1],
           exercises: [
             {
               exercise_id: 7,
@@ -121,7 +166,7 @@ test('asks before leaving unsaved changes', async () => {
   back.at(-1)!();
 
   await vi.waitFor(() => expect(ask).toHaveBeenCalled());
-  expect(screen.getByLabelText('Название')).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Фулбади' })).toBeTruthy();
 });
 
 test('shows a program to read and opens the card of an exercise', async () => {

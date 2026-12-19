@@ -16,11 +16,13 @@ export function TargetFields(props: {
   onChange: (changes: Partial<TargetDraft>) => void;
   /** Sets and repetitions only: for an exercise without weight there is no scheme or step-up. */
   simple?: boolean;
+  /** The scheme is left as it is: the question is only about sets and repetitions. */
+  noScheme?: boolean;
 }) {
   const { value, onChange } = props;
   return (
     <>
-      {!props.simple && (
+      {!props.simple && !props.noScheme && (
         <>
           <label>
             {t('program.scheme')}

@@ -189,13 +189,12 @@ export const ru = {
   'program.newTitle': 'Новая программа',
   'program.editTitle': 'Программа',
   'program.name': 'Название',
-  'program.schedule': 'Порядок дней',
+  'program.askName': 'Как назвать программу?',
+  'program.askTarget': 'Подходы и повторения',
   'program.addDay': 'Добавить день',
   'program.dayName': 'Название дня',
   'program.dayDefault': 'День {number}',
   'program.addExercise': 'Добавить упражнение',
-  'program.sharedScope':
-    'Эта схема подсказывается и в упражнениях, которых нет в программе, например в пустой тренировке: даже если раньше ты делал лесенкой, а здесь стоит «Один вес», везде будет «Один вес».',
   'program.scheme': 'Схема',
   'program.sets': 'Подходы',
   'program.goalMinutes': 'Цель, минут',
@@ -214,9 +213,6 @@ export const ru = {
   'program.leaveConfirm': 'Изменения не сохранены. Выйти без сохранения?',
   'program.invalid': 'Проверь названия и числа в подходах и повторениях.',
 
-  'schedule.rotation': 'По кругу',
-  'schedule.weekdays': 'По дням недели',
-
   'scheme.straight': 'Один вес',
   'scheme.pyramid': 'Лесенка',
   'scheme.straight.hint': 'Все подходы с одним весом.',
@@ -224,8 +220,7 @@ export const ru = {
   'progression.reps': 'Когда добрал все повторения',
   'progression.reps.hint': 'Вес растёт, когда во всех подходах взято верхнее число повторений.',
   'progression.every': 'Каждую тренировку',
-  'progression.every.hint':
-    'Вес растёт каждый раз, когда все подходы сделаны хотя бы на нижнее число. Подходит новичкам.',
+  'progression.every.hint': 'Вес растёт, когда все подходы сделаны хотя бы на нижнее число.',
   'program.edit': 'Изменить',
   'program.shared': 'Для всех упражнений',
   'program.sharedSummary': 'Для всех: {target}',
@@ -1286,7 +1281,7 @@ export const ru = {
   'onboarding.eGoal_fitness': 'Держим форму: 2 подхода по 10–15, тренировки короче.',
   'onboarding.qDays': 'Сколько раз в неделю потянешь?',
   'onboarding.eDays':
-    'Подберу программу под это число. Ходишь по-разному? Выбери, как бывает чаще: дни идут по кругу, пропуски не страшны.',
+    'Подберу программу под это число. Дни недели потом можно поменять в программе.',
   'onboarding.qMinutes': 'Сколько минут на тренировку?',
   'onboarding.eMinutes':
     'От этого зависит, сколько упражнений в дне. Если в какой-то день времени меньше, нажмёшь „Мало времени“.',
@@ -1311,7 +1306,7 @@ export const ru = {
     'Беречь: подберём щадящие упражнения и замены. Не делать совсем: уберём упражнения на это место.',
   'onboarding.program': 'Программа под тебя',
   'onboarding.summary':
-    '{days} дн. по кругу · упражнений в дне: {exercises} · ≈\u00a0{minutes}\u00a0мин',
+    '{days} дн. в неделю · упражнений в дне: {exercises} · ≈\u00a0{minutes}\u00a0мин',
   'onboarding.allDays': 'Показать все дни',
   'onboarding.take': 'Взять эту программу',
   'onboarding.otherPrograms': 'Другие программы',
@@ -1478,7 +1473,7 @@ export const ru = {
   'coachWhy.program-name': 'На расчёты название не влияет.',
   'coachTitle.add-day': 'День тренировки',
   'coach.add-day': 'Добавь день: то, что делаешь за один поход в зал.',
-  'coachWhy.add-day': 'Дни идут по очереди или по дням недели.',
+  'coachWhy.add-day': 'У каждого дня свои упражнения и дни недели.',
   'coachTitle.add-exercise': 'Упражнения',
   'coach.add-exercise': 'Нажми и выбери из библиотеки или создай своё.',
   'coachWhy.add-exercise': 'Для каждого появится подсказка по весу.',

@@ -31,6 +31,7 @@ from app.domain.services.program_catalog import (
 from app.domain.services.program_templates import Template, TemplateExercise, build_program
 from app.domain.services.program_texts_en import catalog_program, russian_name
 from app.domain.services.program_texts_en import template as localized
+from app.domain.services.schedule import usual_weekdays
 from app.domain.services.training_style import detect_style
 from app.engine.config import EngineConfig
 from app.engine.day_plan import DayItem, estimate_minutes
@@ -226,11 +227,12 @@ class ProgramFromTemplate:
         return await self._take(user_id, preview)
 
     async def _take(self, user_id: int, preview: ProgramPreview) -> int:
+        weekdays = usual_weekdays(len(preview.days))
         days = tuple(
             DayDraft(
                 None,
                 day.name,
-                (),
+                (weekdays[position % len(weekdays)],),
                 tuple(
                     DayExerciseEntity(
                         row.exercise.id,
@@ -245,9 +247,9 @@ class ProgramFromTemplate:
                     for row in day.exercises
                 ),
             )
-            for day in preview.days
+            for position, day in enumerate(preview.days)
         )
-        draft = ProgramDraft(preview.name, Schedule.ROTATION, preview.defaults, days)
+        draft = ProgramDraft(preview.name, Schedule.WEEKDAYS, preview.defaults, days)
         program_id = await self._save_program.execute(user_id, None, draft)
         await self._programs.set_adjustments(program_id, preview.adjustments)
         await self._programs.activate(program_id, user_id)

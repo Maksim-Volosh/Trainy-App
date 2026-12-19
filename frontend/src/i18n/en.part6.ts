@@ -81,7 +81,7 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'coachWhy.program-name': 'The name does not affect calculations.',
   'coachTitle.add-day': 'Training day',
   'coach.add-day': 'Add a day: what you do in one trip to the gym.',
-  'coachWhy.add-day': 'Days go in turn or by weekdays.',
+  'coachWhy.add-day': 'Each day has its own exercises and weekdays.',
   'coachTitle.add-exercise': 'Exercises',
   'coach.add-exercise': 'Tap and pick from the library or create your own.',
   'coachWhy.add-exercise': 'Each one gets a weight hint.',

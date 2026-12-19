@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import {
   ApiError,
@@ -8,7 +8,6 @@ import {
   saveProgram,
   type ExerciseSummary,
   type ProgramDefaults,
-  type Schedule,
 } from '../api/client';
 import { LoadError, Skeleton } from '../components';
 import { t, type TranslationKey } from '../i18n';
@@ -36,6 +35,8 @@ import { Thumb } from '../animations/ExerciseVideo';
 interface Props {
   id: number | null;
   onUnsaved: (value: boolean) => void;
+  /** While a step of a new program is open, Telegram's back button leads one step back. */
+  onStepBack: (handler: (() => boolean) | null) => void;
   onPick: (picked: (exercise: ExerciseSummary) => void) => void;
   onChanged: () => void;
   /** The program is stored: the screen is done. */
@@ -163,6 +164,20 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
   const [draft, setDraft] = useState(props.initial);
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
   const [problem, setProblem] = useState<TranslationKey>();
+  // A new program is asked about step by step: the name, then the sets, then the first day.
+  const [step, setStep] = useState(props.initial.id === null ? 0 : 2);
+  const { onStepBack } = props;
+  useEffect(() => {
+    onStepBack(
+      step === 1
+        ? () => {
+            setStep(0);
+            return true;
+          }
+        : null,
+    );
+    return () => onStepBack(null);
+  }, [step, onStepBack]);
 
   const change = useCallback(
     (update: (current: Draft) => Draft) => {
@@ -183,19 +198,24 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
     }));
 
   const addDay = () =>
-    change((current) => ({
-      ...current,
-      days: [
-        ...current.days,
-        {
-          key: newKey(),
-          id: null,
-          name: t('program.dayDefault', { number: `${current.days.length + 1}` }),
-          weekdays: [],
-          items: [],
-        },
-      ],
-    }));
+    change((current) => {
+      // The first weekday no other day has yet.
+      const taken = current.days.flatMap((day) => day.weekdays);
+      const free = WEEKDAYS.find((weekday) => !taken.includes(weekday));
+      return {
+        ...current,
+        days: [
+          ...current.days,
+          {
+            key: newKey(),
+            id: null,
+            name: t('program.dayDefault', { number: `${current.days.length + 1}` }),
+            weekdays: free ? [free] : [],
+            items: [],
+          },
+        ],
+      };
+    });
 
   const copyDay = (index: number) =>
     change((current) => {
@@ -255,6 +275,56 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
     deleteProgram(id).then(props.onDeleted, () => setProblem('notSaved'));
   };
 
+  if (step === 0) {
+    return (
+      <>
+        <h1>{t('program.askName')}</h1>
+        <input
+          data-coach="program-name"
+          aria-label={t('program.name')}
+          value={draft.name}
+          maxLength={80}
+          autoFocus
+          onChange={(event) => change((c) => ({ ...c, name: event.target.value }))}
+        />
+        <button
+          type="button"
+          className="bottom"
+          disabled={draft.name.trim() === ''}
+          onClick={() => setStep(1)}
+        >
+          {t('onboarding.next')}
+        </button>
+      </>
+    );
+  }
+  if (step === 1) {
+    return (
+      <>
+        <h1>{t('program.askTarget')}</h1>
+        <TargetFields
+          noScheme
+          value={draft.defaults}
+          config={defaults}
+          onChange={(changes) => change((c) => ({ ...c, defaults: { ...c.defaults, ...changes } }))}
+        />
+        <button type="button" className="bottom" onClick={() => setStep(2)}>
+          {t('onboarding.next')}
+        </button>
+      </>
+    );
+  }
+  if (draft.id === null && draft.days.length === 0) {
+    return (
+      <>
+        <h1>{draft.name}</h1>
+        <button data-coach="add-day" type="button" className="bottom" onClick={addDay}>
+          {t('program.addDay')}
+        </button>
+      </>
+    );
+  }
+
   return (
     <>
       <h1>{t(draft.id === null ? 'program.newTitle' : 'program.editTitle')}</h1>
@@ -274,18 +344,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
           config={defaults}
           onChange={(changes) => change((c) => ({ ...c, defaults: { ...c.defaults, ...changes } }))}
         />
-        <p className="hint">{t('program.sharedScope')}</p>
       </section>
-      <label>
-        {t('program.schedule')}
-        <select
-          value={draft.schedule}
-          onChange={(event) => change((c) => ({ ...c, schedule: event.target.value as Schedule }))}
-        >
-          <option value="rotation">{t('schedule.rotation')}</option>
-          <option value="weekdays">{t('schedule.weekdays')}</option>
-        </select>
-      </label>
 
       <div className="stack drag-list">
         {draft.days.map((day, index) => {
@@ -315,28 +374,26 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
                   }
                 />
               </label>
-              {draft.schedule === 'weekdays' && (
-                <div className="row compact">
-                  {WEEKDAYS.map((weekday) => (
-                    <button
-                      key={weekday}
-                      type="button"
-                      className="chip"
-                      aria-pressed={day.weekdays.includes(weekday)}
-                      onClick={() =>
-                        changeDay(day.key, (d) => ({
-                          ...d,
-                          weekdays: d.weekdays.includes(weekday)
-                            ? d.weekdays.filter((value) => value !== weekday)
-                            : [...d.weekdays, weekday],
-                        }))
-                      }
-                    >
-                      {t(`weekday.${weekday}`)}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div className="row compact">
+                {WEEKDAYS.map((weekday) => (
+                  <button
+                    key={weekday}
+                    type="button"
+                    className="chip"
+                    aria-pressed={day.weekdays.includes(weekday)}
+                    onClick={() =>
+                      changeDay(day.key, (d) => ({
+                        ...d,
+                        weekdays: d.weekdays.includes(weekday)
+                          ? d.weekdays.filter((value) => value !== weekday)
+                          : [...d.weekdays, weekday],
+                      }))
+                    }
+                  >
+                    {t(`weekday.${weekday}`)}
+                  </button>
+                ))}
+              </div>
               <Items
                 day={day}
                 shared={draft.defaults}

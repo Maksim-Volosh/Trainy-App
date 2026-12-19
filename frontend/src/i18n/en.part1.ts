@@ -192,13 +192,12 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'program.newTitle': 'New program',
   'program.editTitle': 'Program',
   'program.name': 'Name',
-  'program.schedule': 'Order of days',
+  'program.askName': 'What do we call the program?',
+  'program.askTarget': 'Sets and reps',
   'program.addDay': 'Add a day',
   'program.dayName': 'Day name',
   'program.dayDefault': 'Day {number}',
   'program.addExercise': 'Add an exercise',
-  'program.sharedScope':
-    'This scheme is also suggested for exercises that are not in the program, for example in an empty workout: even if you used to do pyramids and here it says "One weight", it will be "One weight" everywhere.',
   'program.scheme': 'Scheme',
   'program.sets': 'Sets',
   'program.goalMinutes': 'Goal, minutes',
@@ -216,9 +215,6 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'program.deleteConfirm': 'Delete this program?',
   'program.leaveConfirm': 'Changes are not saved. Leave without saving?',
   'program.invalid': 'Check the names and the numbers of sets and reps.',
-
-  'schedule.rotation': 'In a loop',
-  'schedule.weekdays': 'By weekdays',
 
   'scheme.straight': 'One weight',
   'scheme.pyramid': 'Pyramid',

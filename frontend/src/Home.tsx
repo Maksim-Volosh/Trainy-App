@@ -112,6 +112,8 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
   const depth = stack.length;
   // Set while the top screen has changes that leaving would lose.
   const unsaved = useRef(false);
+  // Set by a screen with steps: it takes Telegram's back button one step first.
+  const stepBack = useRef<(() => boolean) | null>(null);
 
   const refresh = useCallback(() => setVersion((value) => value + 1), []);
   const push = useCallback((route: Route) => {
@@ -137,6 +139,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
   const back = useCallback(() => {
     // Telegram's button leaves the field focused: leaving it is what saves it.
     (document.activeElement as HTMLElement | null)?.blur?.();
+    if (guarded && stepBack.current?.()) return;
     if (!guarded || !unsaved.current) return pop();
     void confirm(t('program.leaveConfirm')).then((leave) => {
       if (!leave) return;
@@ -357,6 +360,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
           <ProgramEditor
             id={route.id}
             onUnsaved={(value) => (unsaved.current = value)}
+            onStepBack={(handler) => (stepBack.current = handler)}
             onPick={pick}
             onChanged={refresh}
             onSaved={() => {

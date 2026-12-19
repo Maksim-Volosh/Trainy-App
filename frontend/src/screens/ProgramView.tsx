@@ -58,7 +58,7 @@ function View(props: Props & { initial: Draft; adjustments: Adjustment[] }) {
         <section className="day" key={day.key}>
           <h2>
             {day.name}
-            {draft.schedule === 'weekdays' && day.weekdays.length > 0 && (
+            {day.weekdays.length > 0 && (
               <small> · {day.weekdays.map((d) => t(`weekday.${d as 1}`)).join(', ')}</small>
             )}
           </h2>

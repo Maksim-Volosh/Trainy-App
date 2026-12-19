@@ -83,7 +83,7 @@ export function emptyDraft(config: ProgramDefaults): Draft {
     id: null,
     is_active: false,
     name: '',
-    schedule: 'rotation',
+    schedule: 'weekdays',
     defaults: {
       scheme: 'straight',
       progression: 'reps',
@@ -109,7 +109,8 @@ export function toDraft(program: Program): Draft {
     id: program.id,
     is_active: program.is_active,
     name: program.name,
-    schedule: program.schedule,
+    // Every program goes by weekdays; an old one in a loop gets its days when saved.
+    schedule: 'weekdays',
     defaults: toTarget(program.defaults),
     days: program.days.map((day) => ({
       key: newKey(),
@@ -150,7 +151,7 @@ export function toRequest(draft: Draft): ProgramRequest {
     days: draft.days.map((day) => ({
       id: day.id,
       name: day.name.trim(),
-      weekdays: draft.schedule === 'weekdays' ? day.weekdays : [],
+      weekdays: day.weekdays,
       exercises: day.items.map((item) => ({
         ...fromTarget(item.custom ? item : draft.defaults),
         exercise_id: item.exercise_id,
