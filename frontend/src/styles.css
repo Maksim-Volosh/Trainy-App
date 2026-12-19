@@ -268,11 +268,13 @@ h2 {
 }
 
 /* A day of a program is a box of cards: its title follows the text of those cards. */
-.screen .day > :is(h2, label:not(.check)) {
+.screen .day > :is(h2, label:not(.check)),
+.screen .day-head > label {
   padding-left: var(--inset);
 }
 
-.screen .day > label:not(.check) > :is(input, select, textarea) {
+.screen .day > label:not(.check) > :is(input, select, textarea),
+.screen .day-head > label > :is(input, select, textarea) {
   width: calc(100% + var(--inset));
   margin-left: calc(-1 * var(--inset));
 }
@@ -1746,10 +1748,8 @@ button.left-row {
 }
 
 .day-grip {
-  position: absolute;
-  top: var(--s2);
-  right: var(--s2);
   display: grid;
+  flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -1757,8 +1757,16 @@ button.left-row {
   cursor: grab;
 }
 
-.day.movable > label:first-of-type {
-  padding-right: 48px;
+/* The name of a day and, on its right, the menu and the handle to move it. */
+.day-head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+}
+
+.day-head > label {
+  flex: 1;
+  min-width: 0;
 }
 
 /* A longer explanation under a switch, in line with its text. */

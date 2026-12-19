@@ -9,7 +9,7 @@ import {
   type ExerciseSummary,
   type ProgramDefaults,
 } from '../api/client';
-import { LoadError, Skeleton } from '../components';
+import { LoadError, Sheet, Skeleton } from '../components';
 import { t, type TranslationKey } from '../i18n';
 import { confirm } from '../telegram';
 import { useLoad } from '../useLoad';
@@ -49,14 +49,9 @@ const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 /** Fields keep their own touches: holding one must not start moving the row. */
 const FIELD = 'input, select, textarea, button';
 
-function Controls(props: { onCopy?: () => void; onRemove: () => void }) {
+function Controls(props: { onRemove: () => void }) {
   return (
     <div className="row compact">
-      {props.onCopy && (
-        <button type="button" className="secondary" onClick={props.onCopy}>
-          {t('program.copy')}
-        </button>
-      )}
       <button type="button" className="secondary" onClick={props.onRemove}>
         {t('program.remove')}
       </button>
@@ -166,6 +161,8 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
   const [problem, setProblem] = useState<TranslationKey>();
   // A new program is asked about step by step: the name, then the sets, then the first day.
   const [step, setStep] = useState(props.initial.id === null ? 0 : 2);
+  // The day whose menu (copy, remove) is open.
+  const [menuDay, setMenuDay] = useState<number | null>(null);
   const { onStepBack } = props;
   useEffect(() => {
     onStepBack(
@@ -225,6 +222,12 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
       const days = [...current.days.slice(0, index + 1), copy, ...current.days.slice(index + 1)];
       return { ...current, days };
     });
+
+  const removeDay = async (day: DayDraft) => {
+    setMenuDay(null);
+    if (day.items.length > 0 && !(await confirm(t('program.dayRemoveConfirm')))) return;
+    change((current) => ({ ...current, days: current.days.filter((d) => d.key !== day.key) }));
+  };
 
   const addExercise = (dayKey: number) =>
     props.onPick((exercise) =>
@@ -359,36 +362,40 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
                 if ((event.target as Element).closest('.day-grip')) row.onPointerDown(event);
               }}
             >
-              {draft.days.length > 1 && (
-                <span className="grip day-grip">
-                  <Icon name="grip" />
-                </span>
-              )}
-              <label>
-                {t('program.dayName')}
-                <input
-                  value={day.name}
-                  maxLength={80}
-                  onChange={(event) =>
-                    changeDay(day.key, (d) => ({ ...d, name: event.target.value }))
-                  }
-                />
-              </label>
-              <div className="row compact">
+              <div className="day-head">
+                <label>
+                  {t('program.dayName')}
+                  <input
+                    value={day.name}
+                    maxLength={80}
+                    onChange={(event) =>
+                      changeDay(day.key, (d) => ({ ...d, name: event.target.value }))
+                    }
+                  />
+                </label>
+                <button
+                  type="button"
+                  className="icon"
+                  aria-label={t('program.dayMenu')}
+                  aria-haspopup="dialog"
+                  onClick={() => setMenuDay(day.key)}
+                >
+                  <Icon name="more" />
+                </button>
+                {draft.days.length > 1 && (
+                  <span className="grip day-grip">
+                    <Icon name="grip" />
+                  </span>
+                )}
+              </div>
+              <div className="row compact" role="group" aria-label={t('program.weekday')}>
                 {WEEKDAYS.map((weekday) => (
                   <button
                     key={weekday}
                     type="button"
                     className="chip"
                     aria-pressed={day.weekdays.includes(weekday)}
-                    onClick={() =>
-                      changeDay(day.key, (d) => ({
-                        ...d,
-                        weekdays: d.weekdays.includes(weekday)
-                          ? d.weekdays.filter((value) => value !== weekday)
-                          : [...d.weekdays, weekday],
-                      }))
-                    }
+                    onClick={() => changeDay(day.key, (d) => ({ ...d, weekdays: [weekday] }))}
                   >
                     {t(`weekday.${weekday}`)}
                   </button>
@@ -408,12 +415,6 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
               >
                 {t('program.addExercise')}
               </button>
-              <Controls
-                onCopy={() => copyDay(index)}
-                onRemove={() =>
-                  change((c) => ({ ...c, days: c.days.filter((d) => d.key !== day.key) }))
-                }
-              />
             </section>
           );
         })}
@@ -421,6 +422,33 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
       <button data-coach="add-day" type="button" className="secondary" onClick={addDay}>
         {t('program.addDay')}
       </button>
+      {menuDay !== null &&
+        (() => {
+          const index = draft.days.findIndex((d) => d.key === menuDay);
+          if (index < 0) return null;
+          return (
+            <Sheet title={t('program.dayMenu')} onClose={() => setMenuDay(null)}>
+              <button
+                type="button"
+                className="choice"
+                onClick={() => {
+                  setMenuDay(null);
+                  copyDay(index);
+                }}
+              >
+                <strong>{t('program.copyDay')}</strong>
+              </button>
+              <hr />
+              <button
+                type="button"
+                className="choice danger"
+                onClick={() => void removeDay(draft.days[index])}
+              >
+                <strong>{t('program.removeDay')}</strong>
+              </button>
+            </Sheet>
+          );
+        })()}
 
       {draft.id !== null && (
         <button type="button" className="secondary" onClick={() => void remove(draft.id!)}>

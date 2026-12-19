@@ -147,6 +147,27 @@ test('builds a day with an exercise, saves it and leaves the editor', async () =
   });
 });
 
+test('a day has one weekday, and copying or removing it is in its menu', async () => {
+  await openNewProgram();
+  fireEvent.click(screen.getByText('Добавить день'));
+  expect(screen.queryByRole('button', { name: 'Копия' })).toBeNull();
+
+  const monday = screen.getByRole('button', { name: 'Пн' });
+  expect(monday.getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(screen.getByRole('button', { name: 'Ср' }));
+  // Choosing another weekday replaces the first one.
+  expect(monday.getAttribute('aria-pressed')).toBe('false');
+  expect(screen.getByRole('button', { name: 'Ср' }).getAttribute('aria-pressed')).toBe('true');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Действия с днём' }));
+  fireEvent.click(screen.getByText('Сделать копию'));
+  expect(screen.getAllByLabelText('Название дня')).toHaveLength(2);
+
+  fireEvent.click(screen.getAllByRole('button', { name: 'Действия с днём' })[1]);
+  fireEvent.click(screen.getByText('Убрать день'));
+  await vi.waitFor(() => expect(screen.getAllByLabelText('Название дня')).toHaveLength(1));
+});
+
 test('asks before leaving unsaved changes', async () => {
   const back: (() => void)[] = [];
   vi.stubGlobal('Telegram', {
