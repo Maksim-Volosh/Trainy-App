@@ -13,7 +13,6 @@ import {
 import { LoadError, Sheet, Skeleton } from '../components';
 import { Thumb } from '../animations/ExerciseVideo';
 import { Icon } from '../icons';
-import { formatDate, spanText } from '../format';
 import { t, type TranslationKey } from '../i18n';
 import { useLoad } from '../useLoad';
 
@@ -125,15 +124,6 @@ function Mapping(props: {
 
   return (
     <>
-      <p>{t('import.found', { workouts: `${preview.workouts}`, sets: `${preview.sets}` })}</p>
-      <p className="hint">
-        {t('import.period', {
-          first: formatDate(preview.first_day),
-          last: formatDate(preview.last_day),
-        })}
-        {' · '}
-        {spanText(preview.first_day, preview.last_day)}
-      </p>
       {preview.skipped_lines > 0 && (
         <p className="hint">{t('import.skipped', { count: `${preview.skipped_lines}` })}</p>
       )}

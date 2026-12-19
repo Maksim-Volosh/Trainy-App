@@ -135,8 +135,6 @@ export const enPart1: Partial<Record<TranslationKey, string>> = {
   'import.choose': 'Choose file',
   'import.reading': 'Reading the file…',
   'import.badFile': 'This does not look like an export from FitNotes, Hevy or Lifta.',
-  'import.found': 'Workouts: {workouts}, sets: {sets}',
-  'import.period': 'From {first} to {last}',
   'import.skipped': 'Rows without reps skipped: {count}',
   'import.check': 'Check exercises: {count}',
   'import.checkHint': 'I am not sure about these. Tap to pick another or search by name.',

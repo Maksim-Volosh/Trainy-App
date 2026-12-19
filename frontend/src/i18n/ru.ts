@@ -132,8 +132,6 @@ export const ru = {
   'import.choose': 'Выбрать файл',
   'import.reading': 'Читаю файл…',
   'import.badFile': 'Это не похоже на экспорт FitNotes, Hevy или Lifta.',
-  'import.found': 'Тренировок: {workouts}, подходов: {sets}',
-  'import.period': 'С {first} по {last}',
   'import.skipped': 'Строк без повторений пропущено: {count}',
   'import.check': 'Проверь упражнения: {count}',
   'import.checkHint': 'Для них я не уверен. Нажми, чтобы выбрать другое или найти по названию.',

@@ -387,14 +387,7 @@ function ProgramStep(props: {
         />
       );
     }
-    return (
-      <>
-        <ImportScreen onImported={() => setImported(true)} />
-        <button type="button" className="pin" onClick={() => setImporting(false)}>
-          {t('onboarding.back')}
-        </button>
-      </>
-    );
+    return <ImportScreen onImported={() => setImported(true)} />;
   }
   if (error !== undefined) {
     return (
