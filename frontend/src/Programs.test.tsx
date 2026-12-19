@@ -108,7 +108,9 @@ test('builds a day with an exercise, saves it and leaves the editor', async () =
   fireEvent.click(screen.getByText('Добавить день'));
   fireEvent.click(screen.getByText('Добавить упражнение'));
   fireEvent.click(await screen.findByText(CURL.name));
-  fireEvent.change(screen.getByLabelText('Схема'), { target: { value: 'pyramid' } });
+  // The name and the sets were asked before: they are not on the screen again.
+  expect(screen.queryByLabelText('Название')).toBeNull();
+  expect(screen.queryByLabelText('Схема')).toBeNull();
 
   fireEvent.click(screen.getByText('Сохранить'));
   // The editor is left once the program is stored.
@@ -121,7 +123,7 @@ test('builds a day with an exercise, saves it and leaves the editor', async () =
     body: {
       name: 'Фулбади',
       schedule: 'weekdays',
-      defaults: { scheme: 'pyramid', progression: 'reps', sets: 3, reps_low: 6, reps_high: 10 },
+      defaults: { scheme: 'straight', progression: 'reps', sets: 3, reps_low: 8, reps_high: 12 },
       days: [
         {
           id: null,
@@ -130,10 +132,10 @@ test('builds a day with an exercise, saves it and leaves the editor', async () =
           exercises: [
             {
               exercise_id: 7,
-              scheme: 'pyramid',
+              scheme: 'straight',
               sets: 3,
-              reps_low: 6,
-              reps_high: 10,
+              reps_low: 8,
+              reps_high: 12,
               rest_seconds: null,
               progression: 'reps',
               custom: false,

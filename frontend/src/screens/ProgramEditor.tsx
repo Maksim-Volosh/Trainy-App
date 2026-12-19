@@ -330,24 +330,33 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
 
   return (
     <>
-      <h1>{t(draft.id === null ? 'program.newTitle' : 'program.editTitle')}</h1>
-      <label>
-        {t('program.name')}
-        <input
-          data-coach="program-name"
-          value={draft.name}
-          maxLength={80}
-          onChange={(event) => change((c) => ({ ...c, name: event.target.value }))}
-        />
-      </label>
-      <section className="card">
-        <h2>{t('program.shared')}</h2>
-        <TargetFields
-          value={draft.defaults}
-          config={defaults}
-          onChange={(changes) => change((c) => ({ ...c, defaults: { ...c.defaults, ...changes } }))}
-        />
-      </section>
+      {draft.id === null ? (
+        // A new program has just been asked its name and sets: they are not shown again.
+        <h1>{draft.name}</h1>
+      ) : (
+        <>
+          <h1>{t('program.editTitle')}</h1>
+          <label>
+            {t('program.name')}
+            <input
+              data-coach="program-name"
+              value={draft.name}
+              maxLength={80}
+              onChange={(event) => change((c) => ({ ...c, name: event.target.value }))}
+            />
+          </label>
+          <section className="card">
+            <h2>{t('program.shared')}</h2>
+            <TargetFields
+              value={draft.defaults}
+              config={defaults}
+              onChange={(changes) =>
+                change((c) => ({ ...c, defaults: { ...c.defaults, ...changes } }))
+              }
+            />
+          </section>
+        </>
+      )}
 
       <div className="stack drag-list">
         {draft.days.map((day, index) => {
