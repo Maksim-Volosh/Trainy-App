@@ -1757,6 +1757,22 @@ button.left-row {
   cursor: grab;
 }
 
+/* The editor of a program: its main buttons sit at the bottom of the screen. */
+.screen:has(> .program-form) {
+  min-height: 100dvh;
+}
+
+.program-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.program-form > .push {
+  margin-top: auto;
+}
+
 /* The name of a day and, on its right, the menu and the handle to move it. */
 .day-head {
   display: flex;

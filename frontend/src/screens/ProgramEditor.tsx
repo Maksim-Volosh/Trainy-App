@@ -280,7 +280,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
 
   if (step === 0) {
     return (
-      <>
+      <div className="program-form">
         <h1>{t('program.askName')}</h1>
         <input
           data-coach="program-name"
@@ -292,18 +292,18 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
         />
         <button
           type="button"
-          className="bottom"
+          className="bottom push"
           disabled={draft.name.trim() === ''}
           onClick={() => setStep(1)}
         >
           {t('onboarding.next')}
         </button>
-      </>
+      </div>
     );
   }
   if (step === 1) {
     return (
-      <>
+      <div className="program-form">
         <h1>{t('program.askTarget')}</h1>
         <TargetFields
           noScheme
@@ -311,25 +311,25 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
           config={defaults}
           onChange={(changes) => change((c) => ({ ...c, defaults: { ...c.defaults, ...changes } }))}
         />
-        <button type="button" className="bottom" onClick={() => setStep(2)}>
+        <button type="button" className="bottom push" onClick={() => setStep(2)}>
           {t('onboarding.next')}
         </button>
-      </>
+      </div>
     );
   }
   if (draft.id === null && draft.days.length === 0) {
     return (
-      <>
+      <div className="program-form">
         <h1>{draft.name}</h1>
-        <button data-coach="add-day" type="button" className="bottom" onClick={addDay}>
+        <button data-coach="add-day" type="button" className="bottom push" onClick={addDay}>
           {t('program.addDay')}
         </button>
-      </>
+      </div>
     );
   }
 
   return (
-    <>
+    <div className="program-form">
       {draft.id === null ? (
         // A new program has just been asked its name and sets: they are not shown again.
         <h1>{draft.name}</h1>
@@ -428,7 +428,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
           );
         })}
       </div>
-      <button data-coach="add-day" type="button" className="secondary" onClick={addDay}>
+      <button data-coach="add-day" type="button" className="secondary push" onClick={addDay}>
         {t('program.addDay')}
       </button>
       {menuDay !== null &&
@@ -474,7 +474,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
       >
         {status === 'saved' ? t('saved') : t('save')}
       </button>
-    </>
+    </div>
   );
 }
 
