@@ -26,7 +26,7 @@ import {
   timedGoal,
   type TargetDraft,
 } from './programDraft';
-import { ExerciseSettings, TargetFields } from './ProgramFields';
+import { ExerciseFields, ExerciseMenu, TargetFields } from './ProgramFields';
 import { formatItem } from './programFormat';
 import { moved, useDragOrder, type RowProps } from './useDragOrder';
 import { Icon } from '../icons';
@@ -49,16 +49,6 @@ const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 /** Fields keep their own touches: holding one must not start moving the row. */
 const FIELD = 'input, select, textarea, button';
 
-function Controls(props: { onRemove: () => void }) {
-  return (
-    <div className="row compact">
-      <button type="button" className="secondary" onClick={props.onRemove}>
-        {t('program.remove')}
-      </button>
-    </div>
-  );
-}
-
 function Item(props: {
   item: ItemDraft;
   shared: TargetDraft;
@@ -70,42 +60,45 @@ function Item(props: {
   row: RowProps;
 }) {
   const { item, row } = props;
+  const [menu, setMenu] = useState(false);
   return (
-    <details
-      {...row}
-      className={['card', 'movable', row.className].filter(Boolean).join(' ')}
-      onPointerDown={(event) => {
-        if (!(event.target as Element).closest(FIELD)) row.onPointerDown(event);
-      }}
-    >
-      <summary>
-        <Thumb slug={item.slug ?? null} image={null} />
-        <span className="plan-text">
-          <span>{item.name}</span>
-          <small>{formatItem(item, props.shared)}</small>
-        </span>
-        <span className="grip">
-          <Icon name="grip" />
-        </span>
-      </summary>
-      <ExerciseSettings
-        item={item}
-        shared={props.shared}
-        config={props.config}
-        onChange={props.onChange}
-      />
-      {props.superset && (
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={props.superset.on}
-            onChange={(event) => props.superset!.set(event.target.checked)}
-          />
-          <span>{t('superset.pair')}</span>
-        </label>
+    <>
+      <details
+        {...row}
+        className={['card', 'movable', row.className].filter(Boolean).join(' ')}
+        onPointerDown={(event) => {
+          if (!(event.target as Element).closest(FIELD)) row.onPointerDown(event);
+        }}
+      >
+        <summary>
+          <Thumb slug={item.slug ?? null} image={null} />
+          <span className="plan-text">
+            <span>{item.name}</span>
+            <small>{formatItem(item, props.shared)}</small>
+          </span>
+          <span className="grip">
+            <Icon name="grip" />
+          </span>
+        </summary>
+        <ExerciseFields
+          item={item}
+          shared={props.shared}
+          onChange={props.onChange}
+          onMenu={() => setMenu(true)}
+        />
+      </details>
+      {menu && (
+        <ExerciseMenu
+          item={item}
+          shared={props.shared}
+          config={props.config}
+          onChange={props.onChange}
+          superset={props.superset}
+          onRemove={props.onRemove}
+          onClose={() => setMenu(false)}
+        />
       )}
-      <Controls onRemove={props.onRemove} />
-    </details>
+    </>
   );
 }
 

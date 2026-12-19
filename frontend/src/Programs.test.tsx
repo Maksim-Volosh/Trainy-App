@@ -170,6 +170,24 @@ test('a day has one weekday, and copying or removing it is in its menu', async (
   await vi.waitFor(() => expect(screen.getAllByLabelText('Название дня')).toHaveLength(1));
 });
 
+test('an exercise card has the numbers and the rest, and the rarer things in its menu', async () => {
+  await openNewProgram();
+  fireEvent.click(screen.getByText('Добавить день'));
+  fireEvent.click(screen.getByText('Добавить упражнение'));
+  fireEvent.click(await screen.findByText(CURL.name));
+
+  // No own-settings box, no scheme and no hints on the card itself.
+  expect(screen.queryByText('Свои настройки')).toBeNull();
+  expect(screen.queryByLabelText('Схема')).toBeNull();
+  fireEvent.change(screen.getByLabelText('Подходы'), { target: { value: '5' } });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Настройки упражнения' }));
+  fireEvent.change(screen.getByLabelText('Схема'), { target: { value: 'pyramid' } });
+  fireEvent.click(screen.getByLabelText('Главное: не убирать, когда мало времени'));
+  fireEvent.click(screen.getByText('Убрать упражнение'));
+  await vi.waitFor(() => expect(screen.queryByText(CURL.name)).toBeNull());
+});
+
 test('asks before leaving unsaved changes', async () => {
   const back: (() => void)[] = [];
   vi.stubGlobal('Telegram', {

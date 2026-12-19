@@ -1769,6 +1769,17 @@ button.left-row {
   gap: var(--s3);
 }
 
+.item-head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+}
+
+.item-head > label {
+  flex: 1;
+  min-width: 0;
+}
+
 .program-form > .push {
   margin-top: auto;
 }

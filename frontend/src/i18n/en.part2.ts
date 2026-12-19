@@ -287,7 +287,6 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'workout.restore': 'Restore',
   'summary.short': 'Short but complete: all the main work is done',
   'program.priority': 'Main: do not remove when short on time',
-  'program.priorityHint': 'Without a mark the main ones are the first two and all compound ones.',
   'profile.minutesHint':
     'The program is chosen for this time and the workout is shortened when you tap "Shorten".',
   'today.last': 'last workout {date}',
