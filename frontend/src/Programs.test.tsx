@@ -60,7 +60,7 @@ async function openNewProgram() {
   fireEvent.click(screen.getByText('Дальше'));
 }
 
-test('asks the name, then the sets, and ends on a clean screen with one button', async () => {
+test('asks the name, then the sets, and ends on the first empty day', async () => {
   const back: (() => void)[] = [];
   vi.stubGlobal('Telegram', {
     WebApp: {
@@ -97,15 +97,13 @@ test('asks the name, then the sets, and ends on a clean screen with one button',
   fireEvent.click(screen.getByText('Дальше'));
 
   expect(screen.getByRole('heading', { name: 'Фулбади' })).toBeTruthy();
-  expect(screen.getAllByRole('button').map((button) => button.textContent)).toContain(
-    'Добавить день',
-  );
+  // The first day is there at once, empty.
+  expect(screen.getAllByLabelText('Название дня')).toHaveLength(1);
   expect(screen.queryByLabelText('Название')).toBeNull();
 });
 
 test('builds a day with an exercise, saves it and leaves the editor', async () => {
   await openNewProgram();
-  fireEvent.click(screen.getByText('Добавить день'));
   fireEvent.click(screen.getByText('Добавить упражнение'));
   fireEvent.click(await screen.findByText(CURL.name));
   // The name and the sets were asked before: they are not on the screen again.
@@ -151,7 +149,6 @@ test('builds a day with an exercise, saves it and leaves the editor', async () =
 
 test('a day has one weekday, and copying or removing it is in its menu', async () => {
   await openNewProgram();
-  fireEvent.click(screen.getByText('Добавить день'));
   expect(screen.queryByRole('button', { name: 'Копия' })).toBeNull();
 
   const monday = screen.getByRole('button', { name: 'Пн' });
@@ -172,7 +169,6 @@ test('a day has one weekday, and copying or removing it is in its menu', async (
 
 test('an exercise card has the numbers and the rest, and the rarer things in its menu', async () => {
   await openNewProgram();
-  fireEvent.click(screen.getByText('Добавить день'));
   fireEvent.click(screen.getByText('Добавить упражнение'));
   fireEvent.click(await screen.findByText(CURL.name));
 

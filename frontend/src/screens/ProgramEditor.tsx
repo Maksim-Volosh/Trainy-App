@@ -304,7 +304,15 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
           config={defaults}
           onChange={(changes) => change((c) => ({ ...c, defaults: { ...c.defaults, ...changes } }))}
         />
-        <button type="button" className="bottom push" onClick={() => setStep(2)}>
+        <button
+          type="button"
+          className="bottom push"
+          onClick={() => {
+            // The first day is made at once, empty.
+            if (draft.days.length === 0) addDay();
+            setStep(2);
+          }}
+        >
           {t('onboarding.next')}
         </button>
       </div>
