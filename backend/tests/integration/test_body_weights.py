@@ -1,5 +1,6 @@
 from datetime import date, timedelta
 
+import asyncpg
 from httpx import AsyncClient
 
 from tests.integration.conftest import InitDataFactory
@@ -54,7 +55,7 @@ async def test_a_weighing_is_never_in_the_future_and_has_sane_bounds(
 
 
 async def test_today_suggests_a_weighing_after_a_week(
-    client: AsyncClient, make_init_data: InitDataFactory
+    client: AsyncClient, make_init_data: InitDataFactory, database: asyncpg.Connection
 ) -> None:
     auth = headers(make_init_data)
     today = date.today()
@@ -74,6 +75,12 @@ async def test_today_suggests_a_weighing_after_a_week(
     url = f"/api/workouts/{workout['id']}/exercises/{added.json()['exercises'][0]['id']}/sets"
     await client.post(url, json=new_set(), headers=auth)
     await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+    # Not at once: the user first gets used to the app.
+    fresh = (
+        await client.get("/api/today", params={"today": today.isoformat()}, headers=auth)
+    ).json()
+    assert fresh["weigh_in_due"] is False
+    await database.execute("UPDATE users SET created_at = now() - interval '8 days'")
     due = (await client.get("/api/today", params={"today": today.isoformat()}, headers=auth)).json()
     assert due["weigh_in_due"] is True
 

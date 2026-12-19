@@ -172,10 +172,6 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'coach.knowledge':
     'Short articles: how muscles grow, how much to train, what to do when progress stalls.',
   'coachWhy.knowledge': 'No need to read in order: take what interests you.',
-  'coachTitle.body-weight': 'Body weight',
-  'coach.body-weight': 'Write your body weight once a week: you will see a graph.',
-  'coachWhy.body-weight':
-    'It is also needed for bodyweight exercises such as pull-ups and push-ups.',
   'coachTitle.catalog': 'Ready-made programs',
   'coach.catalog':
     'Programs for different numbers of days are here. Tap any to see the days and take it.',

@@ -25,6 +25,7 @@ from app.domain.interfaces.limit_repository import ILimitRepository
 from app.domain.interfaces.plan_repository import IPlanRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
+from app.domain.interfaces.user_repository import IUserRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.areas import break_reason_for, note_for, pain_of
 from app.domain.services.duration import personal_factor
@@ -52,6 +53,9 @@ from app.engine.progress import Status
 from app.engine.stage import stage_start
 from app.engine.types import BreakReason, Flag, Target
 from app.engine.types import WeightType as EngineWeightType
+
+# How often the body weight is asked for, and how long after the first visit it starts.
+WEIGH_INTERVAL_DAYS = 7
 
 
 @dataclass(frozen=True)
@@ -135,7 +139,9 @@ class GetToday:
         config: EngineConfig,
         limits: ILimitRepository,
         body_weights: IBodyWeightRepository,
+        users: IUserRepository,
     ) -> None:
+        self._users = users
         self._body_weights = body_weights
         self._limits = limits
         self._log = log
@@ -150,12 +156,13 @@ class GetToday:
         self._config = config
 
     async def _weigh_in_due(
-        self, user_id: int, today: date, enabled: bool, has_workouts: bool
+        self, user_id: int, today: date, joined_on: date, enabled: bool, has_workouts: bool
     ) -> bool:
-        if not enabled or not has_workouts:
+        # Not at once: the user first gets used to the app.
+        if not enabled or not has_workouts or (today - joined_on).days < WEIGH_INTERVAL_DAYS:
             return False
         rows = await self._body_weights.list(user_id)
-        return not rows or (today - rows[-1].weighed_on).days >= 7
+        return not rows or (today - rows[-1].weighed_on).days >= WEIGH_INTERVAL_DAYS
 
     async def execute(
         self,
@@ -172,6 +179,7 @@ class GetToday:
         settings = await self._preferences.get_settings(user_id)
         profile = await self._preferences.get_profile(user_id)
         coach = await self._preferences.get_coach(user_id)
+        joined_on = await self._users.registered_on(user_id) or today
         secondary = HALF if coach.secondary_muscles else Decimal(0)
         limits = await self._limits.list_active(user_id)
         program = None
@@ -216,6 +224,7 @@ class GetToday:
                     limits,
                     profile.experience,
                     profile.body_weight,
+                    joined_on,
                 )
                 day = replace(day, usual_minutes=profile.minutes)
                 factor = personal_factor(
@@ -250,7 +259,9 @@ class GetToday:
             # Only for someone who knew the app before.
             whats_new=bool(done) and not coach.seen_whats_new,
             tired_streak=tired_streak(done, today, self._config),
-            weigh_in_due=await self._weigh_in_due(user_id, today, coach.weigh_reminder, bool(done)),
+            weigh_in_due=await self._weigh_in_due(
+                user_id, today, joined_on, coach.weigh_reminder, bool(done)
+            ),
             done_today=next(
                 (
                     w.id
@@ -314,13 +325,16 @@ class GetToday:
         limits: list[LimitEntity],
         experience: Experience | None,
         body_weight: Decimal | None,
+        joined_on: date,
     ) -> TodayDay:
         rows = []
         # Only about being away: muscles can wait for weeks while the user keeps training.
-        # A program tied to weekdays asks about the missed workout instead.
+        # A program tied to weekdays asks about the missed workout instead. The time before the
+        # first visit is not asked about: it counts from the day the user came to the app.
         ask = (
             settings.breaks
             and program.schedule != Schedule.WEEKDAYS
+            and (today - joined_on).days >= self._config.pause_days
             and long_pause(sorted({w.performed_on for w in workouts}), today, self._config)
         )
         past = personal_break(workouts, exercises, self._config)

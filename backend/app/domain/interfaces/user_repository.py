@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from app.domain.entities.user import InactiveUserEntity, NewUserEntity, UserEntity
 
@@ -7,6 +7,10 @@ from app.domain.entities.user import InactiveUserEntity, NewUserEntity, UserEnti
 class IUserRepository(ABC):
     @abstractmethod
     async def get_by_telegram_id(self, telegram_id: int) -> UserEntity | None: ...
+
+    @abstractmethod
+    async def registered_on(self, user_id: int) -> date | None:
+        """The day of the first visit; None if there is no such user."""
 
     @abstractmethod
     async def create_if_absent(self, user: NewUserEntity) -> UserEntity | None:

@@ -122,12 +122,16 @@ async def test_a_workout_finished_today_is_shown_as_done(
 
 
 async def test_a_long_break_asks_for_its_reason(
-    client: AsyncClient, make_init_data: InitDataFactory
+    client: AsyncClient, make_init_data: InitDataFactory, database: asyncpg.Connection
 ) -> None:
     auth = headers(make_init_data)
     days, _ = await make_program(client, auth)
     await do_workout(client, auth, days[0], TODAY - timedelta(days=100))
     params = {"today": TODAY.isoformat()}
+    # Someone who has just come to the app is not asked about the time before it.
+    new = (await client.get("/api/today", params=params, headers=auth)).json()
+    assert not new["day"]["ask_break_reason"]
+    await database.execute("UPDATE users SET created_at = now() - interval '30 days'")
     rest = (await client.get("/api/today", params=params, headers=auth)).json()
     assert rest["day"]["ask_break_reason"]
     assert rest["day"]["exercises"][0]["suggestion"]["weight"] == 35

@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
@@ -28,6 +28,12 @@ class UserRepository(IUserRepository):
         query = select(UserModel).where(UserModel.telegram_id == telegram_id)
         model = await self._session.scalar(query)
         return None if model is None else map_model_to_entity(model)
+
+    async def registered_on(self, user_id: int) -> date | None:
+        created = await self._session.scalar(
+            select(UserModel.created_at).where(UserModel.id == user_id)
+        )
+        return None if created is None else created.date()
 
     async def create_if_absent(self, user: NewUserEntity) -> UserEntity | None:
         query = (

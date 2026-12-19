@@ -410,6 +410,7 @@ class RequestContainer:
             self._settings.engine,
             LimitRepository(self._session),
             BodyWeightRepository(self._session),
+            UserRepository(self._session),
         )
 
     def manage_plan(self) -> ManagePlan:

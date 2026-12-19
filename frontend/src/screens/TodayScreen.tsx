@@ -384,12 +384,7 @@ export function TodayScreen({
         <div className="card">
           <h2>{t('weigh.title')}</h2>
           <p>{t('weigh.text')}</p>
-          <button
-            type="button"
-            className="secondary"
-            data-coach="body-weight"
-            onClick={onBodyWeight}
-          >
+          <button type="button" className="secondary" onClick={onBodyWeight}>
             {t('weigh.open')}
           </button>
         </div>

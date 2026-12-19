@@ -17,7 +17,6 @@ export const HINTS = [
   'save-program',
   'today-row',
   'short-time',
-  'body-weight',
   'start',
   'rest',
   'offers',
