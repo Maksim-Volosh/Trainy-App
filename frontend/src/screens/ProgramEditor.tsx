@@ -156,6 +156,8 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
   const [step, setStep] = useState(props.initial.id === null ? 0 : 2);
   // The day whose menu (copy, remove) is open.
   const [menuDay, setMenuDay] = useState<number | null>(null);
+  // The days shown without their exercises, to be put in another order.
+  const [ordering, setOrdering] = useState(false);
   const { onStepBack } = props;
   useEffect(() => {
     onStepBack(
@@ -361,18 +363,9 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
       )}
 
       <div className="stack drag-list">
-        {draft.days.map((day, index) => {
-          const row = dragDay(index);
+        {draft.days.map((day) => {
           return (
-            <section
-              key={day.key}
-              {...row}
-              className={['day', 'movable', row.className].filter(Boolean).join(' ')}
-              onPointerDown={(event) => {
-                // A day is long and full of fields: it moves by its handle only.
-                if ((event.target as Element).closest('.day-grip')) row.onPointerDown(event);
-              }}
-            >
+            <section key={day.key} className="day">
               <div className="day-head">
                 <label>
                   {t('program.dayName')}
@@ -393,11 +386,6 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
                 >
                   <Icon name="more" />
                 </button>
-                {draft.days.length > 1 && (
-                  <span className="grip day-grip">
-                    <Icon name="grip" />
-                  </span>
-                )}
               </div>
               <div className="row compact" role="group" aria-label={t('program.weekday')}>
                 {WEEKDAYS.map((weekday) => (
@@ -433,6 +421,30 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
       <button data-coach="add-day" type="button" className="secondary push" onClick={addDay}>
         {t('program.addDay')}
       </button>
+      {ordering && (
+        <Sheet title={t('program.reorderTitle')} onClose={() => setOrdering(false)}>
+          <p className="hint">{t('program.reorderHint')}</p>
+          <div className="stack drag-list">
+            {draft.days.map((day, index) => {
+              const row = dragDay(index);
+              return (
+                <div
+                  key={day.key}
+                  {...row}
+                  className={['card', 'movable', 'day-order', row.className]
+                    .filter(Boolean)
+                    .join(' ')}
+                >
+                  <strong>{day.name || `${index + 1}`}</strong>
+                  <span className="grip">
+                    <Icon name="grip" />
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </Sheet>
+      )}
       {menuDay !== null &&
         (() => {
           const index = draft.days.findIndex((d) => d.key === menuDay);
@@ -449,6 +461,18 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
               >
                 <strong>{t('program.copyDay')}</strong>
               </button>
+              {draft.days.length > 1 && (
+                <button
+                  type="button"
+                  className="choice"
+                  onClick={() => {
+                    setMenuDay(null);
+                    setOrdering(true);
+                  }}
+                >
+                  <strong>{t('program.reorderDays')}</strong>
+                </button>
+              )}
               <hr />
               <button
                 type="button"

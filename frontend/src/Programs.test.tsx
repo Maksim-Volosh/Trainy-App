@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { Home } from './Home';
@@ -255,4 +255,18 @@ test('shows a program to read and opens the card of an exercise', async () => {
   // The card of the exercise opens; the program is not touched.
   await vi.waitFor(() => expect(requests.at(-1)?.url).toContain('/api/exercises/7'));
   expect(requests.some((r) => r.method === 'PUT')).toBe(false);
+});
+
+test('the days are put in another order in a list of their own, without the exercises', async () => {
+  await openNewProgram();
+  // With one day there is nothing to reorder.
+  fireEvent.click(screen.getByRole('button', { name: 'Действия с днём' }));
+  expect(screen.queryByText('Поменять дни местами')).toBeNull();
+  fireEvent.click(screen.getByText('Сделать копию'));
+  fireEvent.click(screen.getAllByRole('button', { name: 'Действия с днём' })[0]);
+  fireEvent.click(screen.getByText('Поменять дни местами'));
+
+  const sheet = screen.getByRole('dialog');
+  expect(within(sheet).getByText('Порядок дней')).toBeTruthy();
+  expect(sheet.querySelectorAll('.day-order')).toHaveLength(2);
 });

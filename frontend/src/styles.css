@@ -1756,14 +1756,21 @@ button.left-row {
   margin-left: auto;
 }
 
-.day-grip {
+/* A day in the list of the order: its name and the handle, one line. */
+.day-order {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  touch-action: none;
+  user-select: none;
+}
+
+.day-order .grip {
   display: grid;
-  flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
-  touch-action: none;
-  cursor: grab;
 }
 
 /* The editor of a program: its main buttons sit at the bottom of the screen. */
