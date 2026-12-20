@@ -3441,7 +3441,7 @@ body:has(.tabbar)::after {
   justify-content: flex-start;
   gap: var(--s3);
   min-width: 0;
-  padding: 56px var(--s4) 0;
+  padding: clamp(56px, 16dvh, 150px) var(--s4) 0;
 }
 
 .slide h1 {
