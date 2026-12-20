@@ -46,6 +46,74 @@ function WeightScene({ stage }: { stage: number }) {
   );
 }
 
+/** "Remembers breaks": a gap on the chart, a softer return and the way back. */
+const GAP_TIMES = [700, 1700, 2400, 3600] as const;
+function GapScene({ stage }: { stage: number }) {
+  return (
+    <div className="demo-card chart">
+      <div className="chart-box">
+        <svg viewBox="0 0 300 150" aria-hidden="true">
+          <line className="grid" x1="10" x2="290" y1="40" y2="40" />
+          <line className="grid" x1="10" x2="290" y1="90" y2="90" />
+          <line className="grid" x1="10" x2="290" y1="140" y2="140" />
+          <rect
+            className={`band ${on(stage >= 2) ?? ''}`}
+            x="128"
+            y="12"
+            width="62"
+            height="128"
+            rx="8"
+          />
+          <path className={`ghost ${on(stage >= 3) ?? ''}`} d="M125 66 H290" />
+          <path
+            className={`draw ${on(stage >= 1) ?? ''}`}
+            pathLength="100"
+            d="M10 104 L40 96 L70 86 L100 76 L125 66"
+          />
+          <path
+            className={`draw late ${on(stage >= 3) ?? ''}`}
+            pathLength="100"
+            d="M190 98 L222 86 L256 74 L290 64"
+          />
+        </svg>
+        <span className={`demo-chip gap ${on(stage >= 2) ?? ''}`}>{t('scene.gap.chip')}</span>
+        <span className={`demo-chip back ${on(stage >= 3) ?? ''}`}>{t('scene.gap.start')}</span>
+      </div>
+      <p className={`demo-why ${on(stage >= 4) ?? ''}`}>{t('scene.gap.note')}</p>
+    </div>
+  );
+}
+
+/** "Notices a plateau": the line goes flat, a chip says since when, advice slides up. */
+const PLATEAU_TIMES = [700, 1800, 2700, 3600] as const;
+function PlateauScene({ stage }: { stage: number }) {
+  return (
+    <div className="demo-card chart">
+      <div className="chart-box">
+        <svg viewBox="0 0 300 150" aria-hidden="true">
+          <line className="grid" x1="10" x2="290" y1="40" y2="40" />
+          <line className="grid" x1="10" x2="290" y1="90" y2="90" />
+          <line className="grid" x1="10" x2="290" y1="140" y2="140" />
+          <path className={`shelf ${on(stage >= 2) ?? ''}`} d="M130 66 H290" />
+          <path
+            className={`draw ${on(stage >= 1) ?? ''}`}
+            pathLength="100"
+            d="M10 118 L50 102 L90 86 L130 66 L170 64 L210 65 L250 64 L290 65"
+          />
+        </svg>
+        <span className={`demo-chip flat ${on(stage >= 3) ?? ''}`}>{t('scene.plateau.chip')}</span>
+      </div>
+      <div className={`demo-advice ${on(stage >= 4) ?? ''}`}>
+        <Icon name="bulb" />
+        <span>
+          <b>{t('scene.plateau.title')}</b>
+          {t('scene.plateau.advice')}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 /** "Your time": the workout shrinks to the time there is, and what is left is what matters. */
 const TIME_TIMES = [800, 1700, 2700, 3600] as const;
 const LIFTS: TranslationKey[] = [
@@ -80,27 +148,24 @@ function TimeScene({ stage }: { stage: number }) {
   );
 }
 
-/** "Takes everything into account": what happens in life, and what the trainer does about it. */
-const CASES_TIMES = [700, 1350, 2000, 2650] as const;
-const CASES: { icon: IconName; what: TranslationKey; does: TranslationKey }[] = [
-  { icon: 'calendar', what: 'scene.case.gap', does: 'scene.case.gapDoes' },
-  { icon: 'target', what: 'scene.case.flat', does: 'scene.case.flatDoes' },
-  { icon: 'shield', what: 'scene.case.pain', does: 'scene.case.painDoes' },
-  { icon: 'user', what: 'scene.case.tired', does: 'scene.case.tiredDoes' },
+/** "Not just a diary": the trainer and the four rules it keeps. */
+const RULES_TIMES = [700, 1150, 1600, 2050] as const;
+const RULES: { icon: IconName; text: TranslationKey }[] = [
+  { icon: 'target', text: 'scene.rules.counts' },
+  { icon: 'bulb', text: 'scene.rules.explains' },
+  { icon: 'user', text: 'scene.rules.you' },
+  { icon: 'shield', text: 'scene.rules.pain' },
 ];
-function CasesScene({ stage }: { stage: number }) {
+function RulesScene({ stage }: { stage: number }) {
   return (
     <div className="demo-rules">
       <ul>
-        {CASES.map((item, index) => (
-          <li key={item.what} className={on(stage > index)}>
+        {RULES.map((rule, index) => (
+          <li key={rule.text} className={on(stage > index)}>
             <span className="cell-icon">
-              <Icon name={item.icon} />
+              <Icon name={rule.icon} />
             </span>
-            <span className="demo-case">
-              {t(item.what)}
-              <small>{t(item.does)}</small>
-            </span>
+            {t(rule.text)}
           </li>
         ))}
       </ul>
@@ -121,16 +186,28 @@ const SLIDES: {
     scene: (stage) => <WeightScene stage={stage} />,
   },
   {
+    title: 'tour.gap.title',
+    text: 'tour.gap.text',
+    times: GAP_TIMES,
+    scene: (stage) => <GapScene stage={stage} />,
+  },
+  {
+    title: 'tour.plateau.title',
+    text: 'tour.plateau.text',
+    times: PLATEAU_TIMES,
+    scene: (stage) => <PlateauScene stage={stage} />,
+  },
+  {
     title: 'tour.time.title',
     text: 'tour.time.text',
     times: TIME_TIMES,
     scene: (stage) => <TimeScene stage={stage} />,
   },
   {
-    title: 'tour.cases.title',
-    text: 'tour.cases.text',
-    times: CASES_TIMES,
-    scene: (stage) => <CasesScene stage={stage} />,
+    title: 'tour.rules.title',
+    text: 'tour.rules.text',
+    times: RULES_TIMES,
+    scene: (stage) => <RulesScene stage={stage} />,
   },
 ];
 
@@ -155,7 +232,7 @@ function Slide(props: { index: number; active: boolean; replay: number }) {
   );
 }
 
-/** Three scenes you page through; the last leads to the questions. */
+/** Five scenes you page through; the last leads to the questions. */
 export function Tour({ onDone }: { onDone: () => void }) {
   const [index, setIndex] = useState(0);
   const [replay, setReplay] = useState(0);
@@ -218,11 +295,6 @@ export function Tour({ onDone }: { onDone: () => void }) {
           {t(last ? 'tour.go' : 'tour.next')}
           {!last && <Icon name="chevronRight" />}
         </button>
-        {!last && (
-          <button type="button" className="link" onClick={onDone}>
-            {t('tour.skip')}
-          </button>
-        )}
       </div>
     </main>
   );
