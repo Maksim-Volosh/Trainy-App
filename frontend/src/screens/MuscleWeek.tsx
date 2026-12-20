@@ -133,12 +133,9 @@ function Row({
 export function MuscleWeek({
   progress,
   volume,
-  newcomer = false,
 }: {
   progress: MuscleProgress;
   volume: MuscleVolume[];
-  /** Trains for less than a year: only then the hint to start small is shown. */
-  newcomer?: boolean;
 }) {
   const last = progress.weeks.length - 1;
   const [at, setAt] = useState(last);
@@ -214,8 +211,7 @@ export function MuscleWeek({
             </small>
           )}
           <small className="hint">{t('mus.usual')}</small>
-          {newcomer && <p className="hint">{t('mus.startSmall')}</p>}
-          <ArticleLink id="how-many-sets" named />
+          <ArticleLink id="how-many-sets" label={t('mus.howMany')} />
         </>
       )}
       {worked.length > 0 && total > 0 && (

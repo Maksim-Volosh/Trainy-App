@@ -364,5 +364,5 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
     'After a workout the bot tells you if an exercise changed its progress: for example, stopped growing or started to grow again. The same shows on the summary screen.',
   'rest.pulse': 'Start the next set when your pulse has almost calmed down',
   'mus.usual': 'The grey band is usually 4–10 sets a week',
-  'mus.startSmall': 'Just starting? 2–4 sets per muscle a week is enough, add more later.',
+  'mus.howMany': 'How many sets do I need?',
 };

@@ -3,7 +3,6 @@ import { useCallback, useState } from 'react';
 
 import {
   getMuscleProgress,
-  getProfile,
   getProgress,
   getToday,
   type MuscleProgress,
@@ -32,23 +31,18 @@ function Week({ version }: { version: number }) {
       getToday(today(), null, null, null),
       getProgress(today()),
       getMuscleProgress(today()),
-      // Only decides whether the beginner hint is shown, so a failure means no hint.
-      getProfile().then(
-        (profile) => profile?.experience === 'beginner' || profile?.experience === 'up_to_year',
-        () => false,
-      ),
     ]);
   }, [version]);
-  const { data, error, reload } = useLoad<[Today, ProgressOverview, MuscleProgress, boolean]>(load);
+  const { data, error, reload } = useLoad<[Today, ProgressOverview, MuscleProgress]>(load);
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;
-  const [{ muscles }, { weeks }, trends, newcomer] = data;
+  const [{ muscles }, { weeks }, trends] = data;
 
   return (
     <>
       {muscles ? (
-        <MuscleWeek progress={trends} volume={muscles} newcomer={newcomer} />
+        <MuscleWeek progress={trends} volume={muscles} />
       ) : (
         <p className="hint">{t('progress.noCounter')}</p>
       )}
