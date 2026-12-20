@@ -1711,8 +1711,6 @@ export const ru = {
   'knowledge.trainy': 'Как это в Trainy',
   'knowledge.expert': 'Для опытных',
   'knowledge.sources': 'Источники',
-  'knowledge.markRead': 'Прочитал',
-  'knowledge.isRead': 'Прочитано',
   'knowledge.next': 'Дальше: {title}',
   'knowledge.apply': 'Применить',
   'knowledge.missing': 'Статья не найдена.',

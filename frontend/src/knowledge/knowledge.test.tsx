@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ALL_ARTICLES } from './articles';
 import { ArticleScreen } from './ArticleScreen';
 import { KnowledgeList } from './KnowledgeList';
+import { setKnowledgeOpener } from './open';
 import { StartCard } from './StartCard';
 import { SOURCES } from './sources';
 import { TEASERS } from './teasers';
@@ -85,7 +86,7 @@ describe('knowledge base screens', () => {
     expect(onOpen).toHaveBeenCalledWith(ALL_ARTICLES[1].id);
   });
 
-  it('opens the article, marks it read and goes on to the next one', async () => {
+  it('marks the article read at its end and goes on to the next one', async () => {
     const calls: { method: string; body?: string }[] = [];
     vi.stubGlobal(
       'fetch',
@@ -99,12 +100,23 @@ describe('knowledge base screens', () => {
         );
       }),
     );
+    // The end of the article comes into view as soon as it is watched.
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(private cb: (entries: { isIntersecting: boolean }[]) => void) {}
+        observe() {
+          this.cb([{ isIntersecting: true }]);
+        }
+        disconnect() {}
+      },
+    );
     const onOpen = vi.fn();
     render(<ArticleScreen id={ALL_ARTICLES[0].id} onOpen={onOpen} onApply={() => undefined} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
       ALL_ARTICLES[0].text.ru!.title,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Прочитал' }));
+    expect(screen.queryByRole('button', { name: 'Прочитал' })).toBeNull();
     await vi.waitFor(() => expect(calls.some((c) => c.method === 'PUT')).toBe(true));
     const put = calls.find((c) => c.method === 'PUT');
     expect(JSON.parse(put?.body ?? '{}').lessons_read).toEqual([ALL_ARTICLES[0].id]);
@@ -129,6 +141,16 @@ describe('the card on Today', () => {
     answer({ lessons_read: [] }, { experience: 'beginner' });
     render(<StartCard />);
     expect(await screen.findByText('Начни с азов')).toBeTruthy();
+  });
+
+  it('opens the knowledge tab, not the first article', async () => {
+    const open = vi.fn();
+    setKnowledgeOpener(open);
+    answer({ lessons_read: [] }, { experience: 'beginner' });
+    render(<StartCard />);
+    fireEvent.click(await screen.findByText('Начни с азов'));
+    expect(open).toHaveBeenCalled();
+    setKnowledgeOpener(undefined);
   });
 
   it('stays away when closed, for the experienced, and on strange answers', async () => {

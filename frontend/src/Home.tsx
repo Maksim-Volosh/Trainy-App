@@ -19,7 +19,7 @@ import { ProfileScreen, SettingsScreen, type SettingsSection } from './screens/P
 import { Toasts } from './screens/Toasts';
 import { ProgramEditor } from './screens/ProgramEditor';
 import { ArticleScreen } from './knowledge/ArticleScreen';
-import { setArticleOpener } from './knowledge/open';
+import { setArticleOpener, setKnowledgeOpener } from './knowledge/open';
 import { SourcesScreen } from './knowledge/SourcesScreen';
 import { VideosScreen } from './knowledge/VideosScreen';
 import type { ApplyTarget } from './knowledge/types';
@@ -215,11 +215,19 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
       setStack([{ name: 'programs', section: 'programs' }]);
     }
   };
+  const openKnowledge = useCallback(() => {
+    scrolls.current = [];
+    setStack([{ name: 'programs', section: 'knowledge' }]);
+  }, []);
   const openArticleRoute = useCallback((id: string) => push({ name: 'article', id }), [push]);
   useEffect(() => {
     setArticleOpener(openArticleRoute);
-    return () => setArticleOpener(undefined);
-  }, [openArticleRoute]);
+    setKnowledgeOpener(openKnowledge);
+    return () => {
+      setArticleOpener(undefined);
+      setKnowledgeOpener(undefined);
+    };
+  }, [openArticleRoute, openKnowledge]);
   const openExercise = (id: number) => push({ name: 'card', id });
   const openWorkout = (id: number) => push({ name: 'workout', id });
   const openHistory = (id: number) => push({ name: 'exerciseHistory', id });
@@ -323,9 +331,11 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
           <ArticleScreen
             key={route.id}
             id={route.id}
-            onOpen={(id) =>
-              setStack((current) => [...current.slice(0, -1), { name: 'article', id }])
-            }
+            onOpen={(id) => {
+              setStack((current) => [...current.slice(0, -1), { name: 'article', id }]);
+              // The next article opens at its top, not where the last one ended.
+              window.scrollTo(0, 0);
+            }}
             onApply={applyArticle}
           />
         );
@@ -424,7 +434,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
       {stack.map((route, index) => (
         <main
           key={`${index}-${route.name}`}
-          className={depth === 1 ? 'screen with-tabs' : 'screen'}
+          className={`screen${depth === 1 ? ' with-tabs' : ''}${route.name === 'today' ? ' today' : ''}`}
           hidden={index !== depth - 1}
         >
           {/* The help lives on Today only: one place to look for it. */}

@@ -5,7 +5,7 @@ import { Cell } from '../components';
 import { t } from '../i18n';
 import { Icon } from '../icons';
 import { articles } from './articles';
-import { openArticle } from './open';
+import { openKnowledge } from './open';
 
 /** After this many read articles the card has done its job. */
 const ENOUGH = 3;
@@ -55,7 +55,7 @@ export function StartCard() {
             icon="bulb"
             title={t('knowledge.card.title')}
             sub={t('knowledge.card.sub')}
-            onClick={() => openArticle(next.id)}
+            onClick={() => openKnowledge()}
           />
         </li>
       </ul>

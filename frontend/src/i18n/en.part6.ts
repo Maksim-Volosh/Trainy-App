@@ -319,8 +319,6 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'knowledge.trainy': 'How it works in Trainy',
   'knowledge.expert': 'For the experienced',
   'knowledge.sources': 'Sources',
-  'knowledge.markRead': 'Mark as read',
-  'knowledge.isRead': 'Read',
   'knowledge.next': 'Next: {title}',
   'knowledge.apply': 'Apply',
   'knowledge.missing': 'Article not found.',

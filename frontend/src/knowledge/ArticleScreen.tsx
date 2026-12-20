@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 import { Cell } from '../components';
 import { getLanguage, t } from '../i18n';
 import { Icon } from '../icons';
@@ -59,6 +61,20 @@ interface Props {
 export function ArticleScreen({ id, onOpen, onApply }: Props) {
   const { read, mark: onRead } = useLessons();
   const isRead = read?.includes(id) ?? false;
+  const end = useRef<HTMLDivElement>(null);
+  // An article counts as read when its very end has come into view.
+  useEffect(() => {
+    const node = end.current;
+    if (isRead || read === null || !node || typeof IntersectionObserver === 'undefined') return;
+    const watcher = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        watcher.disconnect();
+        onRead(id);
+      }
+    });
+    watcher.observe(node);
+    return () => watcher.disconnect();
+  }, [id, isRead, read, onRead]);
   const article = findArticle(id);
   const text = article?.text[getLanguage()];
   if (!article || !text) return <p className="hint">{t('knowledge.missing')}</p>;
@@ -100,7 +116,7 @@ export function ArticleScreen({ id, onOpen, onApply }: Props) {
         </details>
       )}
       {sources.length > 0 && (
-        <details className="technique-fold">
+        <details className="know-small">
           <summary>{t('knowledge.sources')}</summary>
           {text.disagree && <p className="know-disagree">{text.disagree}</p>}
           <ul className="know-sources">
@@ -109,15 +125,6 @@ export function ArticleScreen({ id, onOpen, onApply }: Props) {
             ))}
           </ul>
         </details>
-      )}
-      {isRead ? (
-        <p className="know-readline">
-          <Icon name="check" /> {t('knowledge.isRead')}
-        </p>
-      ) : (
-        <button type="button" className="secondary" onClick={() => onRead(id)}>
-          {t('knowledge.markRead')}
-        </button>
       )}
       {next && nextText && (
         <ul className="group">
@@ -132,6 +139,7 @@ export function ArticleScreen({ id, onOpen, onApply }: Props) {
           </li>
         </ul>
       )}
+      <div ref={end} aria-hidden="true" />
     </article>
   );
 }
