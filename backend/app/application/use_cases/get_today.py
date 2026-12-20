@@ -46,6 +46,7 @@ from app.domain.services.muscle_volume import HALF, MuscleVolume, planned_volume
 from app.domain.services.next_day import next_day
 from app.domain.services.schedule import long_pause, missed_workout, planned_workouts
 from app.domain.services.stage import training_days
+from app.domain.services.warmup_coverage import warmed_by
 from app.engine.config import EngineConfig
 from app.engine.day_plan import DayItem, estimate_minutes, shorten
 from app.engine.plan import PlannedSet, warmup_sets
@@ -428,7 +429,7 @@ class GetToday:
                     self._config,
                     scheme=plan.scheme,
                 )
-            warmed |= set(exercise.primary_muscles)
+            warmed |= warmed_by(exercise)
             cardio = exercise.record_type == RecordType.CARDIO
             items.append(
                 DayItem(
