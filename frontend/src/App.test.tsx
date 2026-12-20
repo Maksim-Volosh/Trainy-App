@@ -123,8 +123,8 @@ test('walks a beginner from the questions to a ready program', async () => {
   });
   render(<App />);
   fireEvent.click(await screen.findByText('Начать'));
-  // Five scenes first, then the questions.
-  for (let scene = 0; scene < 4; scene += 1) fireEvent.click(screen.getByText('Дальше'));
+  // Three scenes first, then the questions.
+  for (let scene = 0; scene < 2; scene += 1) fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('Познакомимся'));
   expect(screen.getByText('Шаг 1 из 7')).toBeTruthy();
   fireEvent.click(screen.getByText('Только начинаю'));
@@ -189,7 +189,7 @@ test('asks only an experienced user about other apps and then offers the questio
   });
   render(<App />);
   fireEvent.click(await screen.findByText('Начать'));
-  for (let scene = 0; scene < 4; scene += 1) fireEvent.click(screen.getByText('Дальше'));
+  for (let scene = 0; scene < 2; scene += 1) fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('Познакомимся'));
   fireEvent.click(screen.getByText('Занимаюсь 1–3 года'));
   fireEvent.click(screen.getByText('Дальше'));
@@ -244,7 +244,7 @@ test('comes back to the question where the app was closed, and goes back with th
   } as never;
   render(<App />);
   fireEvent.click(await screen.findByText('Начать'));
-  for (let scene = 0; scene < 4; scene += 1) fireEvent.click(screen.getByText('Дальше'));
+  for (let scene = 0; scene < 2; scene += 1) fireEvent.click(screen.getByText('Дальше'));
   fireEvent.click(screen.getByText('Познакомимся'));
   fireEvent.click(screen.getByText('Занимаюсь 1–3 года'));
   fireEvent.click(screen.getByText('Дальше'));

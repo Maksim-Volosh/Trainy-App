@@ -5329,3 +5329,16 @@ label.check:has(small) > span {
 label.check:has(small) > input {
   margin-top: -1px;
 }
+
+/* A row of the «takes everything into account» scene: what happened, what the trainer does. */
+.demo-case {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.demo-case small {
+  color: var(--hint);
+  font-size: 14px;
+  font-weight: 400;
+}
