@@ -3830,7 +3830,12 @@ body:has(.tabbar)::after {
   display: flex;
   flex-direction: column;
   gap: var(--s3);
-  padding: var(--s3) var(--s4) 0;
+  padding: var(--s3) var(--s4) calc(32px + var(--tg-safe-area-inset-bottom, 0px));
+}
+
+.tour-bar > button.secondary {
+  min-height: 48px;
+  font-size: 16px;
 }
 
 .tour-bar > button {
