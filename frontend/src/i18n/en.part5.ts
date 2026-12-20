@@ -45,7 +45,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
     'Maksim Volash, self-employed in Lithuania (individual activity). Contact for data matters: maksimvolash@gmail.com. He decides why and how data is processed in the Trainy app.',
   'privacy.collect.h': 'What we store',
   'privacy.collect.p':
-    'Your Telegram account name and number. Everything you enter yourself: the answers at first launch (goal, experience, sessions per week, body weight, areas to protect), workouts, sets, weights, notes, pain and how you felt after exercises, body weight by date, programs, your own exercises and their pictures, settings. Messages from "Report a problem". The time you last opened the app. A record of your consents: the version of the documents, the time and the items ticked.',
+    'Your Telegram account name and number. Everything you enter yourself: the answers at first launch (goal, experience, sessions per week, body weight, areas to protect), workouts, sets, weights, notes, pain and how you felt after exercises, body weight by date, programs, your own exercises and their pictures, settings. Messages from "Report a problem". The time you last opened the app and simple usage marks (opened the app, which onboarding step you reached, whether you skipped the tour), with no texts or personal data. From these and your workouts the owner of the service sees overall statistics: how many people, how often they train, how long a workout lasts; they do not read single sets or notes. A record of your consents: the version of the documents, the time and the items ticked.',
   'privacy.basis.h': 'Why and on what basis',
   'privacy.basis.p':
     'To make the app work: calculate suggestions, show progress, send reminders, weekly summaries and messages that the progress of an exercise changed (you can turn all of them off). This is needed to perform the terms of use (GDPR Art. 6(1)(b)). We process health data only with your explicit consent (Art. 9(2)(a)). Answering messages, keeping the service running and stopping abuse is our legitimate interest (Art. 6(1)(f)). There are no ads and your data is not sold.',
@@ -104,19 +104,6 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'terms.contact.p':
     'Write questions and complaints to maksimvolash@gmail.com or through "Report a problem" in the profile.',
   'admin.row': 'For the owner',
-  'admin.title': 'Summary',
-  'admin.users': 'Users',
-  'admin.usersTotal': 'Total',
-  'admin.usersWeek': 'New this week',
-  'admin.workouts': 'Workouts',
-  'admin.workoutsTotal': 'Total',
-  'admin.workoutsWeek': 'This week',
-  'admin.activity': 'Who visited',
-  'admin.never': 'has not visited yet',
-  'admin.feedback': 'Messages',
-  'admin.noFeedback': 'Nothing yet.',
-  'admin.version': 'version {version}',
-  'admin.userLine': '{count} workouts',
   'timed.minutes': 'Minutes',
   'timed.seconds': 'Seconds',
   'timed.km': '{distances}',

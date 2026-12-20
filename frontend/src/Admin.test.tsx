@@ -1,0 +1,90 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+
+import { Admin } from './screens/Admin';
+
+const COUNTS = [{ key: 'registered', count: 4 }];
+const STATS = {
+  days: 30,
+  users_total: 4,
+  users_new: 2,
+  active_today: 1,
+  active_week: 3,
+  workouts_total: 20,
+  workouts_period: 9,
+  sets_total: 200,
+  sets_period: 90,
+  avg_minutes: 52,
+  avg_sets_per_workout: 10,
+  adherence: 70,
+  planned_minutes: 45,
+  real_minutes: 58,
+  compared_workouts: 6,
+  training_now: [{ name: 'Аня', minutes: 25 }],
+  funnel: [
+    { key: 'registered', count: 4 },
+    { key: 'onboarded', count: 3 },
+  ],
+  weekly: [{ week_start: '2026-12-14', new_users: 1, active_users: 2, workouts: 5, sets: 50 }],
+  exercise_times: [{ name: 'Жим лёжа', count: 5, avg_minutes: 7.5 }],
+  suggestion_outcomes: COUNTS,
+  suggestion_reasons: COUNTS,
+  replace_reasons: [],
+  pain_areas: [],
+  replaced_exercises: [],
+  daily_opens: [],
+  tour: [],
+  onboarding_steps: [],
+  at_risk: 1,
+  pending_requests: 0,
+  db_megabytes: 12,
+  reminders_on: 1,
+  reminders_sent_week: 3,
+  feedback_week: 0,
+};
+const requested: string[] = [];
+
+beforeEach(() => {
+  requested.length = 0;
+  vi.stubGlobal('fetch', (url: string) => {
+    requested.push(url);
+    const body = url.includes('/admin/stats')
+      ? STATS
+      : url.includes('/admin/people')
+        ? []
+        : {
+            users_total: 4,
+            users_week: 2,
+            workouts_total: 20,
+            workouts_week: 5,
+            users: [],
+            feedback: [],
+          };
+    return Promise.resolve(
+      new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+  });
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+test('shows who trains now, leaves the owner out by default and compares the time', async () => {
+  render(<Admin version={0} />);
+  expect(await screen.findByText('Аня')).toBeTruthy();
+  expect(requested.some((url) => url.includes('without_me=true'))).toBe(true);
+
+  fireEvent.click(screen.getByRole('checkbox'));
+  expect(await screen.findByText('Аня')).toBeTruthy();
+  expect(requested.some((url) => url.includes('without_me=false'))).toBe(true);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Время' }));
+  expect(await screen.findByText('По расчёту')).toBeTruthy();
+  expect(screen.getByText('Жим лёжа (5)')).toBeTruthy();
+});

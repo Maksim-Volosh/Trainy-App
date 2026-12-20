@@ -16,6 +16,7 @@ import { hasChosenLanguage, t } from './i18n';
 import { LanguageChoice } from './screens/LanguageChoice';
 import { Consent } from './screens/Consent';
 import { Onboarding } from './screens/Onboarding';
+import { trackOpen } from './track';
 
 type State =
   | { kind: 'loading' }
@@ -38,6 +39,7 @@ function Start({ user }: { user: User }) {
   const [seen, setSeen] = useState<string[] | null>(null);
 
   useEffect(() => {
+    trackOpen();
     // The default colour is already in place, so a failure here changes nothing.
     getCoachSettings().then(
       (coach) => {

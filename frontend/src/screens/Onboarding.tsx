@@ -26,6 +26,7 @@ import { ImportScreen } from './ImportScreen';
 import { Adjustments } from './Adjustments';
 import { CautionChips } from './Pain';
 import { ProfileForm, type ProfileField } from './ProfileForm';
+import { track } from '../track';
 import { Tour, Welcome } from './Prologue';
 import { TrainerReply, TrainerSays } from './Trainer';
 
@@ -134,6 +135,10 @@ export function Onboarding({ profile, onDone }: Props) {
   useBackButton(back);
 
   useEffect(() => {
+    if (intro === null) track('onboarding_step', `${step}`);
+  }, [intro, step]);
+
+  useEffect(() => {
     getCoachSettings().then(setCoach, () => setCoach(null));
   }, []);
 
@@ -149,6 +154,7 @@ export function Onboarding({ profile, onDone }: Props) {
         terms_accepted_at: new Date().toISOString(),
       });
       localStorage.removeItem(SAVED_KEY);
+      track('onboarding_done');
       onDone(open);
     } catch {
       setFailed(true);

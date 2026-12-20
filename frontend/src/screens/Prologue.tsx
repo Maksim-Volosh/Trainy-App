@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 're
 import { Icon, type IconName } from '../icons';
 import { t, type TranslationKey } from '../i18n';
 import { haptic } from '../telegram';
+import { track } from '../track';
 import { useStages } from './scene';
 
 /** The very first screen: who this is, in a few words, and one button. */
@@ -244,7 +245,13 @@ export function Tour({ onDone }: { onDone: () => void }) {
     haptic('tap');
     setIndex(to);
   };
-  const next = () => (last ? onDone() : show(index + 1));
+  const next = () => {
+    if (!last) return show(index + 1);
+    track('tour_done');
+    onDone();
+  };
+
+  useEffect(() => track('tour_start'), []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -296,7 +303,14 @@ export function Tour({ onDone }: { onDone: () => void }) {
           {!last && <Icon name="chevronRight" />}
         </button>
         {!last && (
-          <button type="button" className="secondary" onClick={onDone}>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => {
+              track('tour_skip', `${index + 1}`);
+              onDone();
+            }}
+          >
             {t('tour.skip')}
           </button>
         )}

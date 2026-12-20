@@ -1,67 +1,86 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
-import { getAdminOverview } from '../api/client';
-import { LoadError, Skeleton } from '../components';
-import { formatDate, formatTime } from '../format';
-import { t } from '../i18n';
+import { getAdminOverview, getAdminStats } from '../api/client';
+import { Chips, LoadError, Skeleton } from '../components';
+import { useBackButton } from '../useBackButton';
 import { useLoad } from '../useLoad';
+import { AdminPeople, PersonScreen } from './AdminPeople';
+import { Feedbacks, Funnel, Health, Overview, Quality, Time } from './AdminSections';
 
-const day = (moment: string) => formatDate(moment.slice(0, 10));
+// The owner reads this, in Russian: the texts are not translated.
+const SECTIONS = ['overview', 'people', 'funnel', 'time', 'quality', 'system'] as const;
+type Section = (typeof SECTIONS)[number];
 
-/** For the owner only: how many people there are, who came lately and what they wrote. */
+const NAMES: Record<Section, string> = {
+  overview: 'Обзор',
+  people: 'Люди',
+  funnel: 'Воронка',
+  time: 'Время',
+  quality: 'Подсказки',
+  system: 'Система',
+};
+
+const PERIODS = [7, 30, 90] as const;
+
+/** For the owner only: how people use the app, who is at risk, how long workouts take. */
 export function Admin({ version }: { version: number }) {
-  const load = useCallback(() => getAdminOverview().then((data) => ({ data, version })), [version]);
-  const { data: loaded, error, reload } = useLoad(load);
-  const data = loaded?.data;
+  const [section, setSection] = useState<Section>('overview');
+  const [days, setDays] = useState<number>(30);
+  // The owner's own accounts are left out until asked: they would blur the numbers.
+  const [withoutMe, setWithoutMe] = useState(true);
+  const [person, setPerson] = useState<number | null>(null);
+  useBackButton(person === null ? null : () => setPerson(null));
+
+  const load = useCallback(
+    () =>
+      Promise.all([getAdminStats(days, withoutMe), getAdminOverview()]).then(
+        ([stats, overview]) => ({ stats, overview, version }),
+      ),
+    [days, withoutMe, version],
+  );
+  const { data, error, reload } = useLoad(load);
+
+  if (person !== null) return <PersonScreen id={person} />;
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;
+  const { stats, overview } = data;
 
   return (
     <div className="stack">
-      <h1>{t('admin.title')}</h1>
-      <div className="card">
-        <h2>{t('admin.users')}</h2>
-        <p>
-          {t('admin.usersTotal')}: <b>{data.users_total}</b>
-        </p>
-        <p>
-          {t('admin.usersWeek')}: <b>{data.users_week}</b>
-        </p>
+      <h1>Админка</h1>
+      <Chips
+        name="section"
+        values={SECTIONS}
+        selected={section}
+        onSelect={setSection}
+        label={(value) => NAMES[value]}
+      />
+      <div className="row admin-filters">
+        <Chips
+          name="period"
+          values={PERIODS}
+          selected={PERIODS.find((p) => p === days) ?? 30}
+          onSelect={setDays}
+          label={(value) => `${value} дн.`}
+        />
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={withoutMe}
+            onChange={(event) => setWithoutMe(event.target.checked)}
+          />
+          <span>
+            <b>без меня</b>
+          </span>
+        </label>
       </div>
-      <div className="card">
-        <h2>{t('admin.workouts')}</h2>
-        <p>
-          {t('admin.workoutsTotal')}: <b>{data.workouts_total}</b>
-        </p>
-        <p>
-          {t('admin.workoutsWeek')}: <b>{data.workouts_week}</b>
-        </p>
-      </div>
-      <h2 className="label">{t('admin.activity')}</h2>
-      {data.users.map((user) => (
-        <div key={user.telegram_id} className="card">
-          <p>
-            <b>{user.first_name}</b> <small className="hint">{user.telegram_id}</small>
-          </p>
-          <small className="hint">
-            {t('admin.userLine', { count: `${user.workouts}` })},{' '}
-            {user.last_seen_at
-              ? `${day(user.last_seen_at)}, ${formatTime(user.last_seen_at)}`
-              : t('admin.never')}
-          </small>
-        </div>
-      ))}
-      <h2 className="label">{t('admin.feedback')}</h2>
-      {data.feedback.length === 0 && <p className="hint">{t('admin.noFeedback')}</p>}
-      {data.feedback.map((item) => (
-        <div key={item.id} className="card">
-          <small className="hint">
-            {t(`feedback.${item.kind}`)}, {item.user_name}, {day(item.created_at)},{' '}
-            {t('admin.version', { version: item.app_version })}
-          </small>
-          <p>{item.text}</p>
-        </div>
-      ))}
+      {section === 'overview' && <Overview stats={stats} />}
+      {section === 'people' && <AdminPeople withoutMe={withoutMe} onOpen={setPerson} />}
+      {section === 'funnel' && <Funnel stats={stats} />}
+      {section === 'time' && <Time stats={stats} />}
+      {section === 'quality' && <Quality stats={stats} />}
+      {section === 'system' && <Health stats={stats} />}
+      {section === 'system' && <Feedbacks overview={overview} />}
     </div>
   );
 }

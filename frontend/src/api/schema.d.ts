@@ -56,6 +56,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/me/events': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Record Event */
+    post: operations['record_event_api_me_events_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/me/weights': {
     parameters: {
       query?: never;
@@ -100,6 +117,74 @@ export interface paths {
     };
     /** Get Overview */
     get: operations['get_overview_api_admin_overview_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stats': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Stats */
+    get: operations['get_stats_api_admin_stats_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/people': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get People */
+    get: operations['get_people_api_admin_people_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/people/{user_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Person */
+    get: operations['get_person_api_admin_people__user_id__get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/access-requests': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Access Requests */
+    get: operations['get_access_requests_api_admin_access_requests_get'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1090,6 +1175,22 @@ export interface components {
      * @enum {string}
      */
     Accent: 'orange' | 'blue' | 'violet' | 'pink';
+    /** AccessRequestData */
+    AccessRequestData: {
+      /** Telegram Id */
+      telegram_id: number;
+      /** First Name */
+      first_name: string;
+      /** Username */
+      username: string | null;
+      /** Status */
+      status: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+    };
     /** ActiveWorkoutData */
     ActiveWorkoutData: {
       /** Id */
@@ -1137,6 +1238,75 @@ export interface components {
       users: components['schemas']['AdminUserData'][];
       /** Feedback */
       feedback: components['schemas']['FeedbackItemData'][];
+    };
+    /** AdminStatsResponse */
+    AdminStatsResponse: {
+      /** Days */
+      days: number;
+      /** Users Total */
+      users_total: number;
+      /** Users New */
+      users_new: number;
+      /** Active Today */
+      active_today: number;
+      /** Active Week */
+      active_week: number;
+      /** Workouts Total */
+      workouts_total: number;
+      /** Workouts Period */
+      workouts_period: number;
+      /** Sets Total */
+      sets_total: number;
+      /** Sets Period */
+      sets_period: number;
+      /** Avg Minutes */
+      avg_minutes: number | null;
+      /** Avg Sets Per Workout */
+      avg_sets_per_workout: number | null;
+      /** Adherence */
+      adherence: number | null;
+      /** Planned Minutes */
+      planned_minutes: number | null;
+      /** Real Minutes */
+      real_minutes: number | null;
+      /** Compared Workouts */
+      compared_workouts: number;
+      /** Training Now */
+      training_now: components['schemas']['TrainingNowData'][];
+      /** Funnel */
+      funnel: components['schemas']['CountData'][];
+      /** Weekly */
+      weekly: components['schemas']['WeekData'][];
+      /** Exercise Times */
+      exercise_times: components['schemas']['ExerciseTimeData'][];
+      /** Suggestion Outcomes */
+      suggestion_outcomes: components['schemas']['CountData'][];
+      /** Suggestion Reasons */
+      suggestion_reasons: components['schemas']['CountData'][];
+      /** Replace Reasons */
+      replace_reasons: components['schemas']['CountData'][];
+      /** Pain Areas */
+      pain_areas: components['schemas']['CountData'][];
+      /** Replaced Exercises */
+      replaced_exercises: components['schemas']['CountData'][];
+      /** Daily Opens */
+      daily_opens: components['schemas']['CountData'][];
+      /** Tour */
+      tour: components['schemas']['CountData'][];
+      /** Onboarding Steps */
+      onboarding_steps: components['schemas']['CountData'][];
+      /** At Risk */
+      at_risk: number;
+      /** Pending Requests */
+      pending_requests: number;
+      /** Db Megabytes */
+      db_megabytes: number;
+      /** Reminders On */
+      reminders_on: number;
+      /** Reminders Sent Week */
+      reminders_sent_week: number;
+      /** Feedback Week */
+      feedback_week: number;
     };
     /** AdminUserData */
     AdminUserData: {
@@ -1435,6 +1605,13 @@ export interface components {
       /** Age */
       age: boolean;
     };
+    /** CountData */
+    CountData: {
+      /** Key */
+      key: string;
+      /** Count */
+      count: number;
+    };
     /** CutChangeData */
     CutChangeData: {
       /**
@@ -1587,6 +1764,13 @@ export interface components {
       /** Detail */
       detail: string;
     };
+    /** EventData */
+    EventData: {
+      /** Name */
+      name: string;
+      /** Detail */
+      detail?: string | null;
+    };
     /** ExerciseCreatedResponse */
     ExerciseCreatedResponse: {
       /** Id */
@@ -1735,6 +1919,15 @@ export interface components {
        * @default false
        */
       has_distance: boolean;
+    };
+    /** ExerciseTimeData */
+    ExerciseTimeData: {
+      /** Name */
+      name: string;
+      /** Count */
+      count: number;
+      /** Avg Minutes */
+      avg_minutes: number;
     };
     /**
      * Experience
@@ -2249,6 +2442,58 @@ export interface components {
        * Format: date
        */
       since: string;
+    };
+    /** PersonData */
+    PersonData: {
+      /** Id */
+      id: number;
+      /** Telegram Id */
+      telegram_id: number;
+      /** First Name */
+      first_name: string;
+      /** Language */
+      language: string | null;
+      /**
+       * Joined At
+       * Format: date-time
+       */
+      joined_at: string;
+      /** Last Seen At */
+      last_seen_at: string | null;
+      /** Onboarded */
+      onboarded: boolean;
+      /** Program Name */
+      program_name: string | null;
+      /** Workouts */
+      workouts: number;
+      /** Sets */
+      sets: number;
+      /** Last Workout On */
+      last_workout_on: string | null;
+      /** Adherence */
+      adherence: number | null;
+      /** Risk */
+      risk: string | null;
+    };
+    /** PersonDetailResponse */
+    PersonDetailResponse: {
+      person: components['schemas']['PersonData'];
+      /** Weeks */
+      weeks: components['schemas']['WeekData'][];
+      /** Avg Minutes */
+      avg_minutes: number | null;
+      /** Pace */
+      pace: number | null;
+      /** Replaced */
+      replaced: number;
+      /** Pains */
+      pains: number;
+      /** Feedback */
+      feedback: number;
+      /** Events Week */
+      events_week: number;
+      /** Reminder */
+      reminder: boolean;
     };
     /** PlanChangeRequest */
     PlanChangeRequest: {
@@ -2946,6 +3191,13 @@ export interface components {
       /** Muscles */
       muscles: components['schemas']['MuscleData'][] | null;
     };
+    /** TrainingNowData */
+    TrainingNowData: {
+      /** Name */
+      name: string;
+      /** Minutes */
+      minutes: number;
+    };
     /** TrendPointData */
     TrendPointData: {
       /**
@@ -2993,6 +3245,22 @@ export interface components {
     VolumeSourceData: {
       /** Name */
       name: string;
+      /** Sets */
+      sets: number;
+    };
+    /** WeekData */
+    WeekData: {
+      /**
+       * Week Start
+       * Format: date
+       */
+      week_start: string;
+      /** New Users */
+      new_users: number;
+      /** Active Users */
+      active_users: number;
+      /** Workouts */
+      workouts: number;
       /** Sets */
       sets: number;
     };
@@ -3343,6 +3611,40 @@ export interface operations {
       };
     };
   };
+  record_event_api_me_events_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['EventData'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
   list_weights_api_me_weights_get: {
     parameters: {
       query?: never;
@@ -3473,6 +3775,186 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AdminOverviewResponse'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_stats_api_admin_stats_get: {
+    parameters: {
+      query?: {
+        days?: number;
+        without_me?: boolean;
+      };
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStatsResponse'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_people_api_admin_people_get: {
+    parameters: {
+      query?: {
+        without_me?: boolean;
+      };
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PersonData'][];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_person_api_admin_people__user_id__get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path: {
+        user_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PersonDetailResponse'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_access_requests_api_admin_access_requests_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AccessRequestData'][];
         };
       };
       /** @description Forbidden */

@@ -391,6 +391,26 @@ export const deleteAccount = () => request<void>('DELETE', '/me');
 
 export const getAdminOverview = () => request<AdminOverview>('GET', '/admin/overview');
 
+export type AdminStats = Schemas['AdminStatsResponse'];
+export type AdminPerson = Schemas['PersonData'];
+export type AdminPersonDetail = Schemas['PersonDetailResponse'];
+export type AdminAccessRequest = Schemas['AccessRequestData'];
+
+export const getAdminStats = (days: number, withoutMe: boolean) =>
+  request<AdminStats>('GET', `/admin/stats?days=${days}&without_me=${withoutMe}`);
+
+export const getAdminPeople = (withoutMe: boolean) =>
+  request<AdminPerson[]>('GET', `/admin/people?without_me=${withoutMe}`);
+
+export const getAdminPerson = (id: number) =>
+  request<AdminPersonDetail>('GET', `/admin/people/${id}`);
+
+export const getAdminAccessRequests = () =>
+  request<AdminAccessRequest[]>('GET', '/admin/access-requests');
+
+export const sendEvent = (name: string, detail?: string) =>
+  request<void>('POST', '/me/events', { name, detail });
+
 export const exportData = () => request<void>('POST', '/export');
 
 export const reportPain = (data: Schemas['NewLimitRequest']) =>

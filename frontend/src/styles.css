@@ -5338,3 +5338,127 @@ label.check:has(small) > span {
 label.check:has(small) > input {
   margin-top: -1px;
 }
+
+/* The owner's panel. */
+.admin-filters {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-filters > * {
+  flex: none;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
+.admin-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r3);
+  background: var(--surface);
+  box-shadow: var(--edge);
+}
+
+.admin-stat b {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-stat span {
+  font-size: 14px;
+}
+
+.admin-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 8fr) auto;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 14px;
+}
+
+.admin-bar-label {
+  overflow-wrap: anywhere;
+}
+
+.admin-bar-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.admin-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.admin-bars b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.admin-columns {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s1);
+  height: 120px;
+}
+
+.admin-columns > div {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  flex: 1;
+  justify-items: center;
+  min-width: 0;
+}
+
+.admin-columns i {
+  align-self: end;
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+
+.admin-columns b,
+.admin-columns small {
+  font-size: 10px;
+  color: var(--hint);
+}
+
+button.card.admin-person {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.admin-person-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  width: 100%;
+}
+
+.admin-risk {
+  color: var(--warn);
+}
+
+.admin-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
