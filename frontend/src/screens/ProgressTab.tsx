@@ -1,16 +1,9 @@
 /** Everything about "how is it going": exercises, the sets of the week, the calendar. */
 import { useCallback, useState } from 'react';
 
-import {
-  getMuscleProgress,
-  getProgress,
-  getToday,
-  type MuscleProgress,
-  type ProgressOverview,
-  type Today,
-} from '../api/client';
+import { getMuscleProgress, getToday, type MuscleProgress, type Today } from '../api/client';
 import { LoadError, Skeleton } from '../components';
-import { formatDate, today } from '../format';
+import { today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { CalendarScreen } from './CalendarScreen';
@@ -27,17 +20,13 @@ export type ProgressSection = (typeof SECTIONS)[number][0];
 function Week({ version }: { version: number }) {
   const load = useCallback(() => {
     void version;
-    return Promise.all([
-      getToday(today(), null, null, null),
-      getProgress(today()),
-      getMuscleProgress(today()),
-    ]);
+    return Promise.all([getToday(today(), null, null, null), getMuscleProgress(today())]);
   }, [version]);
-  const { data, error, reload } = useLoad<[Today, ProgressOverview, MuscleProgress]>(load);
+  const { data, error, reload } = useLoad<[Today, MuscleProgress]>(load);
 
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;
-  const [{ muscles }, { weeks }, trends] = data;
+  const [{ muscles }, trends] = data;
 
   return (
     <>
@@ -46,21 +35,6 @@ function Week({ version }: { version: number }) {
       ) : (
         <p className="hint">{t('progress.noCounter')}</p>
       )}
-      <section className="card">
-        <h2>{t('progress.weeks')}</h2>
-        <ul className="list">
-          {weeks.map((week, index) => (
-            <li key={week.start} className="week-row">
-              <span>
-                {index === weeks.length - 1
-                  ? t('progress.thisWeek')
-                  : t('progress.week', { date: formatDate(week.start) })}
-              </span>
-              <strong>{week.workouts}</strong>
-            </li>
-          ))}
-        </ul>
-      </section>
     </>
   );
 }

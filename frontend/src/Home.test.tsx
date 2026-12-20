@@ -478,8 +478,9 @@ test('has four tabs, and the week line of today opens the week of the progress',
   ]);
   fireEvent.click(await screen.findByText('За неделю: 4 из 10 подходов'));
 
-  expect(await screen.findByText('эта неделя')).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Мышцы' }).getAttribute('aria-pressed')).toBe('true');
+  expect((await screen.findByRole('button', { name: 'Мышцы' })).getAttribute('aria-pressed')).toBe(
+    'true',
+  );
   fireEvent.click(screen.getByRole('button', { name: 'Упражнения' }));
   expect(screen.getByRole('button', { name: 'Упражнения' }).getAttribute('aria-pressed')).toBe(
     'true',
