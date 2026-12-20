@@ -200,8 +200,7 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
     'The answers change the program from the template, the weight of the first sets and how the load grows.',
   'profile.me': 'About me (affects nothing yet)',
   'profile.firstWeight': 'Help with the first weight',
-  'profile.firstWeightHint':
-    'For a new exercise we start with a light weight and find the working one as we go.',
+  'profile.firstWeightHint': 'A new exercise starts with a light weight.',
   'profile.vibration': 'Vibration',
   'profile.botMessages': 'Bot message when rest is over',
   'profile.restCompound': 'Compound, s',
@@ -264,8 +263,7 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'weigh.chart': 'Body weight graph',
   'weigh.invalid': 'Weight from {min} to {max} {unit}',
   'profile.weighReminder': 'Suggest weighing in once a week',
-  'profile.weighReminderHint':
-    'A soft hint on the home screen when a week has passed since the last weigh-in.',
+  'profile.weighReminderHint': 'A hint on the home screen once a week.',
   'tired.text':
     'Several workouts in a row you noted you had no energy. It happens. Give yourself an extra rest day or make the next workout easier. If it has been going on for long, better see a doctor.',
   'feedback.title': 'Report a problem',

@@ -5316,3 +5316,16 @@ button.plan-row.with-thumb .plan-text > span {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
+
+/* A switch with a note: the box stands against the title line, not the middle of the note. */
+label.check:has(small) {
+  align-items: flex-start;
+}
+
+label.check:has(small) > span {
+  line-height: 24px;
+}
+
+label.check:has(small) > input {
+  margin-top: -1px;
+}

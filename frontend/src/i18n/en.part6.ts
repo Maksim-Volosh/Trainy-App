@@ -264,18 +264,14 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'profile.reserveAlways': 'Always',
   'profile.reserveNever': 'Never',
   'profile.blueCups': 'Blue cups',
-  'profile.blueCupsHint':
-    'The best result after a break. If you do not need them, they are hidden.',
+  'profile.blueCupsHint': 'The best result after a break.',
   'profile.secondaryMuscles': 'Count helping muscles',
-  'profile.secondaryMusclesHint':
-    'In sets per muscle: an exercise where a muscle only helps (chest in a shoulder press) counts as half a set for it. Off by default: only full sets for the main muscle count.',
+  'profile.secondaryMusclesHint': 'A helping muscle gets half a set.',
   'profile.reminder': 'Remind about workouts',
-  'profile.reminderHint':
-    'The bot writes once a day if a workout is planned (or you have not trained for long). Three reminders in a row without a workout and it goes quiet until you train.',
+  'profile.reminderHint': 'Once a day; goes quiet after three without a workout.',
   'profile.reminderHour': 'When to remind',
   'profile.summary': 'Weekly summary from the bot',
-  'profile.summaryHint':
-    'Once a week the bot sends a short message: how many workouts, what grows, where muscles get too little or too much. If there were no workouts that week, it does not come.',
+  'profile.summaryHint': 'Once a week: workouts, what grows, where muscles get too little.',
   'profile.summaryDay': 'Which day to send',
   'profile.summaryHour': 'What time to send',
   'profile.keepAwake': 'Keep the screen on during a workout',
@@ -289,8 +285,7 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'workout.lastSetRest.on': 'Add it',
   'workout.lastSetRest.no': 'No, thanks',
   'profile.lastSetRest': 'More rest before the last set',
-  'profile.lastSetRestHint':
-    'Extra time is added to the usual rest before the last set: it often goes worse from tiredness. For one exercise you can set your own in its settings.',
+  'profile.lastSetRestHint': 'The last set often goes worse from tiredness.',
   'profile.lastSetRestSeconds': 'How much to add, seconds',
   'card.lastSetRest': 'More rest before the last set',
   'card.lastSetRest.default': 'As in the profile',
@@ -360,8 +355,7 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'summary.progress': 'Progress changed',
   'summary.progressNew': 'now it shows',
   'profile.progressMessages': 'Message when progress changes',
-  'profile.progressMessagesHint':
-    'After a workout the bot tells you if an exercise changed its progress: for example, stopped growing or started to grow again. The same shows on the summary screen.',
+  'profile.progressMessagesHint': 'After a workout, if your progress changed.',
   'rest.pulse': 'Start the next set when your pulse has almost calmed down',
   'mus.usual': 'The grey band is usually 4–10 sets a week',
   'mus.howMany': 'How many sets do I need?',
