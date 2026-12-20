@@ -900,17 +900,20 @@ label.check input {
   position: relative;
 }
 
-/* Top right, in a row of its own: Today leaves room for it so no card slides under it. */
-.screen.today {
-  padding-top: calc(
-    64px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)
-  );
+/* The help sits on the title row of Today, at its right edge. */
+.today-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.today-title h1 {
+  margin: 0;
 }
 
 button.help {
-  position: absolute;
-  top: calc(12px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
-  right: var(--s4);
+  flex: none;
   width: 40px;
   min-height: 40px;
   border: 1px solid var(--line);

@@ -48,6 +48,8 @@ interface Props {
   onWeek: () => void;
   /** The journal of weighings. */
   onBodyWeight: () => void;
+  /** The «?» help, shown next to the title of the screen. */
+  onHelp: () => void;
 }
 
 function weekLine(muscles: MuscleVolume[]): string {
@@ -234,6 +236,23 @@ function useKept<T>(key: string, initial: T): [T, (next: T) => void] {
   return [value, set];
 }
 
+function Title({ children, onHelp }: { children: string; onHelp: () => void }) {
+  return (
+    <div className="today-title">
+      <h1>{children}</h1>
+      <button
+        type="button"
+        className="help"
+        aria-label={t('guide.title')}
+        data-coach="today-help"
+        onClick={onHelp}
+      >
+        ?
+      </button>
+    </div>
+  );
+}
+
 export function TodayScreen({
   name,
   version,
@@ -242,6 +261,7 @@ export function TodayScreen({
   onPrograms,
   onWeek,
   onBodyWeight,
+  onHelp,
 }: Props) {
   const [dayId, setDayId] = useKept<number | null>('dayId', null);
   const [reason, setReason] = useKept<BreakReason | null>('reason', null);
@@ -392,7 +412,7 @@ export function TodayScreen({
       {active ? (
         <>
           <div className="head">
-            <h1>{t('today.running')}</h1>
+            <Title onHelp={onHelp}>{t('today.running')}</Title>
             <p className="hint">{t('today.startedAt', { time: formatTime(active.started_at) })}</p>
           </div>
           <RunningNow id={active.id} />
@@ -407,7 +427,7 @@ export function TodayScreen({
           {resting && day ? (
             <>
               <div className="head">
-                <h1>{t('today.rest')}</h1>
+                <Title onHelp={onHelp}>{t('today.rest')}</Title>
                 {next && (
                   <p className="hint">
                     {t('today.restNext', { name: next.day_name, date: formatWeekday(next.on) })}
@@ -430,7 +450,7 @@ export function TodayScreen({
           ) : day ? (
             <>
               <div className="head">
-                <h1>{day.name}</h1>
+                <Title onHelp={onHelp}>{day.name}</Title>
                 <p className="hint">
                   {[
                     t('today.dayOf', { number: `${day.number}`, total: `${day.total}` }),
@@ -532,7 +552,7 @@ export function TodayScreen({
             </>
           ) : (
             <>
-              <h1>{t('tab.today')}</h1>
+              <Title onHelp={onHelp}>{t('tab.today')}</Title>
               <p className="hint">
                 {t(data.program_name === null ? 'today.noProgram' : 'today.noDays')}
               </p>

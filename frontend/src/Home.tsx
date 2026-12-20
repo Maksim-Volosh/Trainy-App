@@ -245,6 +245,7 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onPrograms={() => toRoot('programs')}
             onWeek={openWeek}
             onBodyWeight={() => push({ name: 'bodyWeight' })}
+            onHelp={() => push({ name: 'help', topic: 'today' })}
           />
         );
       case 'workout':
@@ -434,21 +435,9 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
       {stack.map((route, index) => (
         <main
           key={`${index}-${route.name}`}
-          className={`screen${depth === 1 ? ' with-tabs' : ''}${route.name === 'today' ? ' today' : ''}`}
+          className={`screen${depth === 1 ? ' with-tabs' : ''}`}
           hidden={index !== depth - 1}
         >
-          {/* The help lives on Today only: one place to look for it. */}
-          {route.name === 'today' && (
-            <button
-              type="button"
-              className="help"
-              aria-label={t('guide.title')}
-              data-coach="today-help"
-              onClick={() => push({ name: 'help', topic: 'today' })}
-            >
-              ?
-            </button>
-          )}
           {render(route)}
         </main>
       ))}
