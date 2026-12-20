@@ -45,7 +45,9 @@ export function ProgramList({
 
   return (
     <>
-      <h1>{t('programs.title')}</h1>
+      <h1>
+        {hasKnowledge && section === 'knowledge' ? t('knowledge.seg.lessons') : t('programs.title')}
+      </h1>
       {hasKnowledge && (
         <div
           className="seg two"
