@@ -7,7 +7,10 @@ import { Icon } from '../icons';
 import { articles } from './articles';
 import { openKnowledge } from './open';
 
-/** «Start with the basics» on Today: for a beginner, until closed or every article is read. */
+/** After this many read articles the card has done its job. */
+const ENOUGH = 3;
+
+/** «Start with the basics» on Today: for a beginner, until closed or three articles are read. */
 export function StartCard() {
   const [read, setRead] = useState<string[] | null>(null);
   const [beginner, setBeginner] = useState(false);
@@ -31,6 +34,7 @@ export function StartCard() {
   const list = articles();
   const next = list.find((a) => !read?.includes(a.id));
   if (!read || !beginner || !next || read.includes('card')) return null;
+  if (list.filter((a) => read.includes(a.id)).length >= ENOUGH) return null;
 
   const close = () => {
     setRead([...read, 'card']);
