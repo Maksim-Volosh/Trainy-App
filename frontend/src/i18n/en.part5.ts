@@ -231,7 +231,8 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'tour.time.text':
     'Short on time? One tap and the workout is shorter. The main work stays, the extra goes.',
   'tour.cases.title': 'Takes everything into account',
-  'tour.cases.text': 'A break, a plateau, pain, how you feel: I adjust myself. You always decide.',
+  'tour.cases.text':
+    'A break, a plateau, pain, how you feel: I adjust myself. An algorithm does the counting, numbers are never made up. You decide.',
   'scene.case.gap': '5 week break',
   'scene.case.gapDoes': 'We come back gently, from a light weight',
   'scene.case.flat': 'Three weeks without progress',
