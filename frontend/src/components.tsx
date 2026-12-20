@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
 import { t } from './i18n';
 import { Icon, type IconName } from './icons';
@@ -52,12 +52,21 @@ interface ChipsProps<T> {
   label: (value: T) => string;
   onSelect: (value: T) => void;
   name: string;
+  /** `stack`: one under another, wide; a number: that many equal columns. */
+  layout?: 'stack' | number;
 }
 
 /** One choice out of a few, shown at once. */
 export function Chips<T extends string | number>(props: ChipsProps<T>) {
   return (
-    <div className="chips" role="group" aria-label={props.name}>
+    <div
+      className={`chips${props.layout === 'stack' ? ' stack' : props.layout ? ' even' : ''}`}
+      style={
+        typeof props.layout === 'number' ? ({ '--cols': props.layout } as CSSProperties) : undefined
+      }
+      role="group"
+      aria-label={props.name}
+    >
       {props.values.map((value) => (
         <button
           key={value}

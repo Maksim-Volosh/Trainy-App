@@ -46,6 +46,7 @@ export function ProfileForm({ profile, fields, onChange, bare }: Props) {
         <Field key={field} label={caption('profile.experience')}>
           <Chips
             name={t('profile.experience')}
+            layout="stack"
             values={options<Experience>('experience')}
             selected={profile.experience ?? null}
             label={(value) => t(`experience.${value}`)}
@@ -59,6 +60,7 @@ export function ProfileForm({ profile, fields, onChange, bare }: Props) {
         <Field key={field} label={caption('profile.days')}>
           <Chips
             name={t('profile.days')}
+            layout={7}
             values={DAYS}
             selected={profile.days_per_week ?? null}
             label={(value) => `${value}`}
@@ -72,6 +74,7 @@ export function ProfileForm({ profile, fields, onChange, bare }: Props) {
         <Field key={field} label={caption('profile.goal')}>
           <Chips
             name={t('profile.goal')}
+            layout="stack"
             values={options<Goal>('goal')}
             selected={profile.goal ?? null}
             label={(value) => t(`goal.${value}`)}
@@ -85,6 +88,7 @@ export function ProfileForm({ profile, fields, onChange, bare }: Props) {
         <Field key={field} label={caption('profile.sex')}>
           <Chips
             name={t('profile.sex')}
+            layout={3}
             values={options<Sex>('sex')}
             selected={profile.sex ?? null}
             label={(value) => t(`sex.${value}`)}
@@ -98,6 +102,7 @@ export function ProfileForm({ profile, fields, onChange, bare }: Props) {
         <Field key={field} label={caption('profile.minutes')}>
           <Chips
             name={t('profile.minutes')}
+            layout={5}
             values={MINUTES}
             selected={profile.minutes ?? null}
             label={(value) => t('profile.minutesValue', { count: `${value}` })}

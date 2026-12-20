@@ -5291,3 +5291,59 @@ details.card.movable > summary .plan-text small {
 .mus-bar > span.full {
   position: relative;
 }
+
+/* Questions of the questionnaire: answers of equal size, long ones one under another. */
+.field {
+  gap: var(--s3);
+}
+
+.field > span {
+  font-weight: 600;
+}
+
+.chips.even {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 6px;
+}
+
+.chips.even .chip {
+  min-width: 0;
+  padding-inline: 0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.chips.stack {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.chips.stack .chip {
+  width: 100%;
+  justify-content: flex-start;
+  padding-inline: var(--s4);
+  text-align: left;
+}
+
+/* Care mode: the name over a full-width switch, so «Не делать совсем» stays on one line. */
+.care-mode {
+  grid-template-columns: 1fr;
+  gap: var(--s2);
+}
+
+.seg button {
+  white-space: nowrap;
+}
+
+/* Exercises of a program: cards of one height, the name on two lines at most. */
+button.plan-row.with-thumb {
+  min-height: 112px;
+}
+
+button.plan-row.with-thumb .plan-text > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
