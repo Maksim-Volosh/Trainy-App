@@ -320,7 +320,6 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'knowledge.expert': 'For the experienced',
   'knowledge.sources': 'Sources',
   'knowledge.next': 'Next: {title}',
-  'knowledge.apply': 'Apply',
   'knowledge.missing': 'Article not found.',
   'knowledge.allSources': 'All sources',
   'knowledge.videos': 'Videos to watch',

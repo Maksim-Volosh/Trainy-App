@@ -112,7 +112,7 @@ describe('knowledge base screens', () => {
       },
     );
     const onOpen = vi.fn();
-    render(<ArticleScreen id={ALL_ARTICLES[0].id} onOpen={onOpen} onApply={() => undefined} />);
+    render(<ArticleScreen id={ALL_ARTICLES[0].id} onOpen={onOpen} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
       ALL_ARTICLES[0].text.ru!.title,
     );

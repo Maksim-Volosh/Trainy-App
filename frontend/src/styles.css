@@ -5151,7 +5151,8 @@ details.card.movable > summary .plan-text small {
 .know-small {
   align-self: center;
   color: var(--hint);
-  font-size: 13px;
+  font-size: 11px;
+  opacity: 0.8;
 }
 
 .know-small summary {
@@ -5168,6 +5169,7 @@ details.card.movable > summary .plan-text small {
 }
 
 .know-small .know-sources {
+  font-size: 13px;
   text-align: left;
 }
 

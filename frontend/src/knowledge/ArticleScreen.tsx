@@ -6,7 +6,7 @@ import { Icon } from '../icons';
 import { articles, findArticle } from './articles';
 import { Chart } from './charts';
 import { SourceItem, sourceById } from './SourceItem';
-import type { ApplyTarget, Block } from './types';
+import type { Block } from './types';
 import { useLessons } from './useLessons';
 
 function Blocks({ blocks }: { blocks: Block[] }) {
@@ -55,10 +55,9 @@ function Blocks({ blocks }: { blocks: Block[] }) {
 interface Props {
   id: string;
   onOpen: (id: string) => void;
-  onApply: (target: ApplyTarget) => void;
 }
 
-export function ArticleScreen({ id, onOpen, onApply }: Props) {
+export function ArticleScreen({ id, onOpen }: Props) {
   const { read, mark: onRead } = useLessons();
   const isRead = read?.includes(id) ?? false;
   const end = useRef<HTMLDivElement>(null);
@@ -97,33 +96,12 @@ export function ArticleScreen({ id, onOpen, onApply }: Props) {
       <div className="know-body">
         <Blocks blocks={text.body} />
       </div>
-      {article.apply && (
-        <ul className="group">
-          <li>
-            <Cell
-              title={text.applyLabel ?? t('knowledge.apply')}
-              onClick={() => onApply(article.apply as ApplyTarget)}
-            />
-          </li>
-        </ul>
-      )}
       {text.expert && (
         <details className="technique-fold">
           <summary>{t('knowledge.expert')}</summary>
           <div className="know-body">
             <Blocks blocks={text.expert} />
           </div>
-        </details>
-      )}
-      {sources.length > 0 && (
-        <details className="know-small">
-          <summary>{t('knowledge.sources')}</summary>
-          {text.disagree && <p className="know-disagree">{text.disagree}</p>}
-          <ul className="know-sources">
-            {sources.map((source) => (
-              <SourceItem key={source.id} source={source} />
-            ))}
-          </ul>
         </details>
       )}
       {next && nextText && (
@@ -138,6 +116,17 @@ export function ArticleScreen({ id, onOpen, onApply }: Props) {
             />
           </li>
         </ul>
+      )}
+      {sources.length > 0 && (
+        <details className="know-small">
+          <summary>{t('knowledge.sources')}</summary>
+          {text.disagree && <p className="know-disagree">{text.disagree}</p>}
+          <ul className="know-sources">
+            {sources.map((source) => (
+              <SourceItem key={source.id} source={source} />
+            ))}
+          </ul>
+        </details>
       )}
       <div ref={end} aria-hidden="true" />
     </article>

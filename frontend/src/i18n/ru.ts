@@ -1712,7 +1712,6 @@ export const ru = {
   'knowledge.expert': 'Для опытных',
   'knowledge.sources': 'Источники',
   'knowledge.next': 'Дальше: {title}',
-  'knowledge.apply': 'Применить',
   'knowledge.missing': 'Статья не найдена.',
   'knowledge.allSources': 'Все источники',
   'knowledge.videos': 'Видео к просмотру',

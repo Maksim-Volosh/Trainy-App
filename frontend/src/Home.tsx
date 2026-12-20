@@ -22,7 +22,6 @@ import { ArticleScreen } from './knowledge/ArticleScreen';
 import { setArticleOpener, setKnowledgeOpener } from './knowledge/open';
 import { SourcesScreen } from './knowledge/SourcesScreen';
 import { VideosScreen } from './knowledge/VideosScreen';
-import type { ApplyTarget } from './knowledge/types';
 import { ProgramList } from './screens/ProgramList';
 import { ImproveProgram } from './screens/ImproveProgram';
 import { ProgramView } from './screens/ProgramView';
@@ -205,16 +204,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
     scrolls.current = [];
     setStack([{ name: 'progress', section: 'week' }]);
   };
-  const applyArticle = (target: ApplyTarget) => {
-    if (target.to === 'settings') push({ name: 'settings', section: target.section });
-    else if (target.to === 'library') push({ name: 'list' });
-    else {
-      // The article may have been opened from the lessons: the list must show the programs.
-      refresh();
-      scrolls.current = [];
-      setStack([{ name: 'programs', section: 'programs' }]);
-    }
-  };
   const openKnowledge = useCallback(() => {
     scrolls.current = [];
     setStack([{ name: 'programs', section: 'knowledge' }]);
@@ -337,7 +326,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
               // The next article opens at its top, not where the last one ended.
               window.scrollTo(0, 0);
             }}
-            onApply={applyArticle}
           />
         );
       case 'sources':
