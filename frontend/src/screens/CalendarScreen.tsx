@@ -161,7 +161,6 @@ export function CalendarScreen(props: { version: number; onOpen: (id: number) =>
           );
         })}
       </div>
-      <p className="hint">{t('calendar.legend')}</p>
       {inMonth.length > 0 && (
         <ShareButton
           card={{

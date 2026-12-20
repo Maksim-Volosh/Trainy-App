@@ -27,7 +27,6 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'calendar.next': 'Next month',
   'calendar.done': 'workout done',
   'calendar.planned': 'planned',
-  'calendar.legend': 'Filled: there was a workout. Outline: planned.',
   'calendar.nothing': 'No workouts on this day.',
   'calendar.past': 'Past workouts',
   'calendar.more': 'Show more',

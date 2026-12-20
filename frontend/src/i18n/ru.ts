@@ -866,7 +866,6 @@ export const ru = {
   'calendar.next': 'Следующий месяц',
   'calendar.done': 'тренировка была',
   'calendar.planned': 'запланирована',
-  'calendar.legend': 'Закрашено: была тренировка. Рамка: по плану.',
   'calendar.nothing': 'В этот день тренировок нет.',
   'calendar.past': 'Прошлые тренировки',
   'calendar.more': 'Показать ещё',
