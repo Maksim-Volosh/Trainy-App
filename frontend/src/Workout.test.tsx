@@ -462,6 +462,8 @@ test('a set added after taking the warm-ups away is a working set, not a warm-up
   await renderScreen();
   // The first row is the current one; the next warm-up and the two working sets are below.
   fireEvent.click(screen.getByLabelText('Убрать подход'));
+  // A warm-up asks first; only today takes the row away at once.
+  fireEvent.click(screen.getByText('Убрать только сегодня'));
   fireEvent.click(screen.getByText('Подход'));
 
   expect(rowTexts()).toEqual(['60 кг × 12', '60 кг × 12', '60 кг × 12']);
@@ -876,5 +878,18 @@ test('says no to the offer of more rest and is not asked again', async () => {
       last_set_rest: false,
       last_set_rest_declined: true,
     }),
+  );
+});
+
+test('removing a warm-up asks what to do; "no warm-up" is sent for the exercise', async () => {
+  workout.exercises[0].planned = PLANNED;
+  await renderScreen();
+  fireEvent.click(screen.getByLabelText('Убрать подход'));
+  expect(screen.getByText('Убрать разминку на этом упражнении?')).toBeTruthy();
+  fireEvent.click(screen.getByText('Убрать совсем'));
+  await waitFor(() =>
+    expect(
+      requests.some((r) => r.method === 'PUT' && /\/exercises\/\d+\/warmup$/.test(r.url)),
+    ).toBe(true),
   );
 });

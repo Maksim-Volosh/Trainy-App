@@ -13,6 +13,13 @@ class WorkoutSource(StrEnum):
     IMPORT = "import"
 
 
+class WarmupMode(StrEnum):
+    """What the owner chose for the warm-up of one exercise; None is the full warm-up."""
+
+    ONE = "one"  # a single set, the one closest to the working weight
+    NONE = "none"
+
+
 class SetType(StrEnum):
     WORK = "work"
     WARMUP = "warmup"
@@ -85,6 +92,7 @@ class PlanEntity:
     reps_high: int
     rest_seconds: int | None
     progression: Progression
+    warmup: WarmupMode | None = None
 
 
 @dataclass(frozen=True)

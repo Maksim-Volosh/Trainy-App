@@ -8,6 +8,7 @@ import {
   getReplacements,
   saveCoachSettings,
   type Hardship,
+  type Warmup,
   saveExerciseSettings,
   type Area,
   type LoggedSet,
@@ -61,6 +62,8 @@ export interface ExerciseActions {
   reorder: (setIds: number[]) => void;
   removeExercise: (reason?: Hardship) => void;
   ease: (reason: Hardship, sets?: number) => void;
+  /** The warm-up of the exercise for this and the next workouts; null is the full one. */
+  warmup: (mode: Warmup | null) => void;
   replace: (exerciseId: number, reason: ReplaceReason) => void;
   pickReplacement: (reason: ReplaceReason) => void;
   skipRest: () => void;
@@ -601,7 +604,7 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
 export function ExerciseBlock(props: Props) {
   const { workoutId, item, active, actions, partner } = props;
   const [sheet, setSheet] = useState<
-    'more' | 'replace' | 'dumbbells' | 'step' | 'pain' | 'drop' | null
+    'more' | 'replace' | 'dumbbells' | 'step' | 'pain' | 'drop' | 'warmup' | null
   >(props.startReplacing ? 'replace' : null);
   const [why, setWhy] = useState<ReplaceReason | null>(null);
   // The suggestion of more rest before the last set was answered here.
@@ -1058,7 +1061,12 @@ export function ExerciseBlock(props: Props) {
             fields={current.fields}
             item={item}
             onChange={(update) => change(current.id, update)}
-            onDrop={rows.length > 1 || recorded > 0 ? () => removeRow(current.id) : undefined}
+            onDrop={
+              rows.length > 1 || recorded > 0
+                ? () =>
+                    current.fields.type === 'warmup' ? setSheet('warmup') : removeRow(current.id)
+                : undefined
+            }
           />
           {(props.askReserve || item.probing) &&
             (current.fields.type === 'work' || current.fields.type === 'failure') && (
@@ -1281,6 +1289,48 @@ export function ExerciseBlock(props: Props) {
           }}
           onClose={() => setSheet((now) => (now === 'drop' ? null : now))}
         />
+      )}
+      {sheet === 'warmup' && current && (
+        <Sheet title={t('warmup.title')} onClose={() => setSheet(null)}>
+          <p className="hint">{t('warmup.ask')}</p>
+          <button
+            type="button"
+            className="choice"
+            onClick={() => {
+              setSheet(null);
+              removeRow(current.id);
+            }}
+          >
+            <strong>{t('warmup.today')}</strong>
+          </button>
+          {item.plan?.warmup !== 'one' && (
+            <button
+              type="button"
+              className="choice"
+              onClick={() => {
+                setSheet(null);
+                actions.warmup('one');
+              }}
+            >
+              <strong>{t('warmup.one')}</strong>
+              <small>{t('warmup.oneHint')}</small>
+            </button>
+          )}
+          <button
+            type="button"
+            className="choice danger"
+            onClick={() => {
+              setSheet(null);
+              actions.warmup('none');
+            }}
+          >
+            <strong>{t('warmup.none')}</strong>
+            <small>{props.fromProgram ? t('warmup.noneProgram') : t('warmup.noneHint')}</small>
+          </button>
+          <button type="button" className="secondary" onClick={() => setSheet(null)}>
+            {t('warmup.keep')}
+          </button>
+        </Sheet>
       )}
       {sheet === 'step' && (
         <StepSheet item={item} onSaved={actions.reload} onClose={() => setSheet(null)} />

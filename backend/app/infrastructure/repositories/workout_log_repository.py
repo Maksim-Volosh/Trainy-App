@@ -19,6 +19,7 @@ from app.domain.entities.workout import (
     SetType,
     SetValues,
     TrimEntity,
+    WarmupMode,
     WorkoutDetails,
     WorkoutEntity,
     WorkoutExerciseEntity,
@@ -60,6 +61,7 @@ def map_model_to_workout_exercise(
             model.reps_high,
             model.rest_seconds,
             Progression(model.progression or Progression.REPS),
+            None if model.warmup is None else WarmupMode(model.warmup),
         )
     reason = model.replace_reason
     return WorkoutExerciseEntity(
@@ -146,6 +148,7 @@ def _plan_columns(exercise: NewWorkoutExerciseEntity) -> dict[str, object]:
         "reps_high": plan.reps_high,
         "progression": plan.progression,
         "rest_seconds": plan.rest_seconds,
+        "warmup": plan.warmup,
         "replaced_exercise_id": exercise.replaced_exercise_id,
         "replace_reason": exercise.replace_reason,
         "superset_group": exercise.superset_group,
@@ -344,6 +347,13 @@ class WorkoutLogRepository(IWorkoutLogRepository):
             update(WorkoutExerciseModel)
             .where(WorkoutExerciseModel.id == workout_exercise_id)
             .values(rest_seconds=seconds)
+        )
+
+    async def set_warmup(self, workout_exercise_id: int, mode: WarmupMode | None) -> None:
+        await self._session.execute(
+            update(WorkoutExerciseModel)
+            .where(WorkoutExerciseModel.id == workout_exercise_id)
+            .values(warmup=mode)
         )
 
     async def add_set(

@@ -59,3 +59,4 @@ class ProgramExerciseModel(Base):
     custom: Mapped[bool] = mapped_column(server_default=false())
     priority: Mapped[bool | None]  # the main one, kept when time is short; None: auto
     superset_group: Mapped[int | None] = mapped_column(SmallInteger)
+    warmup: Mapped[str | None] = mapped_column(String(8))

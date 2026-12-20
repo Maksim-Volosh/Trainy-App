@@ -579,3 +579,26 @@ async def test_more_rest_before_the_last_set_when_the_user_turns_it_on(
     second_url = f"/api/workouts/{current['id']}/exercises/{current['exercises'][0]['id']}/sets"
     again = (await client.post(second_url, json=new_set(40, 8), headers=auth)).json()
     assert again["rest"]["seconds"] == 150
+
+
+async def test_the_warmup_can_be_cut_to_one_set_or_removed_for_an_exercise(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout, sets_url = await start_with_exercise(client, auth)
+    for _ in range(3):
+        await client.post(sets_url, json=new_set(40, 10), headers=auth)
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+
+    async def warmups(mode: str | None) -> list[tuple[float, int]]:
+        workout, _ = await start_with_exercise(client, auth)
+        item = workout["exercises"][0]
+        url = f"/api/workouts/{workout['id']}/exercises/{item['id']}/warmup"
+        changed = (await client.put(url, json={"mode": mode}, headers=auth)).json()
+        rows = changed["exercises"][0]["planned"]
+        await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+        return [(r["weight"], r["reps"]) for r in rows if r["type"] == "warmup"]
+
+    assert await warmups(None) == [(20, 8), (30, 4)]
+    assert await warmups("one") == [(30, 4)]
+    assert await warmups("none") == []

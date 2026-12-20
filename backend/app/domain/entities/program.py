@@ -4,6 +4,7 @@ from enum import StrEnum
 
 from app.domain.entities.exercise import Muscle, RecordType
 from app.domain.entities.preferences import Area
+from app.domain.entities.workout import WarmupMode
 from app.engine.types import Progression, Scheme, Target
 
 
@@ -24,6 +25,7 @@ class DayExerciseEntity:
     custom: bool  # keeps its own target when the program's defaults change
     priority: bool | None = None  # kept when time is short; None decides by itself
     superset_group: int | None = None  # the same number for the two of a pair
+    warmup: WarmupMode | None = None  # None: the full warm-up
 
 
 @dataclass(frozen=True)

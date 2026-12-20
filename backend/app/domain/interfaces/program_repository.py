@@ -8,6 +8,7 @@ from app.domain.entities.program import (
     ProgramEntity,
     ProgramSummaryEntity,
 )
+from app.domain.entities.workout import WarmupMode
 from app.engine.types import Target
 
 
@@ -48,6 +49,12 @@ class IProgramRepository(ABC):
         """Sets the number of sets of the exercise on every day of the active program, and
         with reps a fixed number of them that grows the weight every time; returns how many
         days have it."""
+
+    @abstractmethod
+    async def set_day_warmup(
+        self, user_id: int, day_id: int, exercise_id: int, mode: WarmupMode | None
+    ) -> None:
+        """The warm-up of the exercise on one day of a program of the user."""
 
     @abstractmethod
     async def get_active_defaults(self, user_id: int) -> Target | None:

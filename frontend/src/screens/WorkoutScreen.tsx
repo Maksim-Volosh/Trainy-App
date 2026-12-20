@@ -25,6 +25,7 @@ import {
   saveProgram,
   saveWorkoutDetails,
   setSuperset,
+  setWarmup,
   skipRest,
   updateSet,
   type ExerciseSummary,
@@ -254,6 +255,7 @@ export function WorkoutScreen(props: Props) {
       setChosen(null);
       void run(() => removeWorkoutExercise(id, item.id, reason));
     },
+    warmup: (mode) => void run(() => setWarmup(id, item.id, mode)),
     ease: (reason, newSets) => void run(() => easeWorkoutExercise(id, item.id, reason, newSets)),
     replace: (exerciseId, reason) =>
       void run(() => replaceWorkoutExercise(id, item.id, exerciseId, reason)),

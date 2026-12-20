@@ -9,6 +9,7 @@ from app.domain.entities.workout import (
     RestEntity,
     SetValues,
     TrimEntity,
+    WarmupMode,
     WorkoutDetails,
     WorkoutEntity,
 )
@@ -61,6 +62,9 @@ class IWorkoutLogRepository(ABC):
 
     @abstractmethod
     async def set_exercise_rest(self, workout_exercise_id: int, seconds: int) -> None: ...
+
+    @abstractmethod
+    async def set_warmup(self, workout_exercise_id: int, mode: WarmupMode | None) -> None: ...
 
     @abstractmethod
     async def add_set(

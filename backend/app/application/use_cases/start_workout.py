@@ -99,6 +99,7 @@ class StartWorkout:
                     0 if no_goal else plan.reps_high,
                     rest,
                     plan.progression,
+                    plan.warmup,
                 )
                 if cut and position in cut.removed:
                     removed.append(

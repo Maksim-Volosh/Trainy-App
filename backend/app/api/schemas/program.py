@@ -14,6 +14,7 @@ from app.domain.entities.program import (
     ProgramSummaryEntity,
     Schedule,
 )
+from app.domain.entities.workout import WarmupMode
 from app.engine.config import EngineConfig
 from app.engine.types import Progression, Scheme, Target
 
@@ -40,6 +41,7 @@ class DayExerciseData(TargetData):
     custom: bool = True  # False: take the program's defaults
     priority: bool | None = None  # kept when time is short; None decides by itself
     superset_group: Annotated[int, Field(ge=1, le=1000)] | None = None
+    warmup: WarmupMode | None = None  # None: the full warm-up
 
 
 _USUAL = TargetData(scheme=Scheme.STRAIGHT, sets=3, reps_low=8, reps_high=12)
@@ -163,6 +165,7 @@ def map_program_to_response(program: ProgramEntity) -> ProgramResponse:
                         custom=item.plan.custom,
                         priority=item.plan.priority,
                         superset_group=item.plan.superset_group,
+                        warmup=item.plan.warmup,
                     )
                     for item in day.exercises
                 ],

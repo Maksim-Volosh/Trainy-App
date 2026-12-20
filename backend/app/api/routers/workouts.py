@@ -17,6 +17,7 @@ from app.api.schemas.workout import (
     SetValuesData,
     StartWorkoutRequest,
     SupersetRequest,
+    WarmupRequest,
     WorkoutDetailsRequest,
     WorkoutResponse,
     map_data_to_details,
@@ -209,6 +210,23 @@ async def ease_workout_exercise(
 ) -> WorkoutResponse:
     await container.change_workout().ease_exercise(
         user.id, workout_id, workout_exercise_id, request.reason, request.sets
+    )
+    return await _respond(container, user.id, workout_id)
+
+
+@router.put(
+    "/workouts/{workout_id}/exercises/{workout_exercise_id}/warmup",
+    response_model=WorkoutResponse,
+)
+async def set_warmup(
+    workout_id: int,
+    workout_exercise_id: int,
+    request: WarmupRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> WorkoutResponse:
+    await container.set_warmup_mode().execute(
+        user.id, workout_id, workout_exercise_id, request.mode
     )
     return await _respond(container, user.id, workout_id)
 

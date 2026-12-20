@@ -139,6 +139,7 @@ test('builds a day with an exercise, saves it and leaves the editor', async () =
               custom: false,
               priority: null,
               superset_group: null,
+              warmup: null,
             },
           ],
         },

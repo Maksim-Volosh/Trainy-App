@@ -303,6 +303,10 @@ export const nameRemovedReason = (id: number, exerciseId: number, reason: Hardsh
 export const easeWorkoutExercise = (id: number, itemId: number, reason: Hardship, sets?: number) =>
   request<Workout>('PUT', `/workouts/${id}/exercises/${itemId}/hardship`, { reason, sets });
 
+/** The warm-up of an exercise: kept for the program too; null is the full one. */
+export const setWarmup = (id: number, itemId: number, mode: Warmup | null) =>
+  request<Workout>('PUT', `/workouts/${id}/exercises/${itemId}/warmup`, { mode });
+
 export const getReplacements = (id: number, itemId: number, equipment?: string) =>
   request<Replacement[]>(
     'GET',
@@ -390,6 +394,8 @@ export const deleteBodyWeight = (id: number) =>
 export const deleteAccount = () => request<void>('DELETE', '/me');
 
 export const getAdminOverview = () => request<AdminOverview>('GET', '/admin/overview');
+
+export type Warmup = Schemas['WarmupMode'];
 
 export type AdminStats = Schemas['AdminStatsResponse'];
 export type AdminPerson = Schemas['PersonData'];

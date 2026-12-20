@@ -769,6 +769,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/workouts/{workout_id}/exercises/{workout_exercise_id}/warmup': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Set Warmup */
+    put: operations['set_warmup_api_workouts__workout_id__exercises__workout_exercise_id__warmup_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/workouts/{workout_id}/exercises/{workout_exercise_id}/replacements': {
     parameters: {
       query?: never;
@@ -1671,6 +1688,7 @@ export interface components {
       priority?: boolean | null;
       /** Superset Group */
       superset_group?: number | null;
+      warmup?: components['schemas']['WarmupMode'] | null;
     };
     /** DayExerciseResponse */
     DayExerciseResponse: {
@@ -1696,6 +1714,7 @@ export interface components {
       priority?: boolean | null;
       /** Superset Group */
       superset_group?: number | null;
+      warmup?: components['schemas']['WarmupMode'] | null;
       /** Name */
       name: string;
       /** Slug */
@@ -2517,6 +2536,7 @@ export interface components {
       reps_low: number;
       /** Reps High */
       reps_high: number;
+      warmup?: components['schemas']['WarmupMode'] | null;
     };
     /** PlannedSetData */
     PlannedSetData: {
@@ -3247,6 +3267,16 @@ export interface components {
       name: string;
       /** Sets */
       sets: number;
+    };
+    /**
+     * WarmupMode
+     * @description What the owner chose for the warm-up of one exercise; None is the full warm-up.
+     * @enum {string}
+     */
+    WarmupMode: 'one' | 'none';
+    /** WarmupRequest */
+    WarmupRequest: {
+      mode: components['schemas']['WarmupMode'] | null;
     };
     /** WeekData */
     WeekData: {
@@ -5527,6 +5557,45 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['HardshipRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['WorkoutResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  set_warmup_api_workouts__workout_id__exercises__workout_exercise_id__warmup_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path: {
+        workout_id: number;
+        workout_exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['WarmupRequest'];
       };
     };
     responses: {

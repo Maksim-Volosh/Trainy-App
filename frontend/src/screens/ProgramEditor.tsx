@@ -242,6 +242,7 @@ function Form(props: Props & { initial: Draft; defaults: ProgramDefaults }) {
             custom: isTimed(exercise.record_type),
             priority: null,
             superset: null,
+            warmup: null,
           },
         ],
       })),

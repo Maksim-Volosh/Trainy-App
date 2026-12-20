@@ -16,6 +16,7 @@ from app.domain.entities.program import (
     ProgramSummaryEntity,
     Schedule,
 )
+from app.domain.entities.workout import WarmupMode
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.engine.types import Progression, Scheme, Target
 from app.infrastructure.models import (
@@ -38,6 +39,7 @@ def map_model_to_plan(model: ProgramExerciseModel) -> DayExerciseEntity:
         custom=model.custom,
         priority=model.priority,
         superset_group=model.superset_group,
+        warmup=None if model.warmup is None else WarmupMode(model.warmup),
     )
 
 
@@ -71,6 +73,7 @@ class ProgramRepository(IProgramRepository):
                 custom=item.custom,
                 priority=item.priority,
                 superset_group=item.superset_group,
+                warmup=item.warmup,
             )
             for position, item in enumerate(day.exercises)
         )
@@ -267,6 +270,23 @@ class ProgramRepository(IProgramRepository):
             .returning(ProgramExerciseModel.id)
         )
         return len((await self._session.scalars(statement)).all())
+
+    async def set_day_warmup(
+        self, user_id: int, day_id: int, exercise_id: int, mode: WarmupMode | None
+    ) -> None:
+        mine = (
+            select(ProgramDayModel.id)
+            .join(ProgramModel, ProgramModel.id == ProgramDayModel.program_id)
+            .where(ProgramDayModel.id == day_id, ProgramModel.user_id == user_id)
+        )
+        await self._session.execute(
+            update(ProgramExerciseModel)
+            .where(
+                ProgramExerciseModel.exercise_id == exercise_id,
+                ProgramExerciseModel.day_id.in_(mine),
+            )
+            .values(warmup=mode)
+        )
 
     async def get_active_defaults(self, user_id: int) -> Target | None:
         statement = select(ProgramModel).where(

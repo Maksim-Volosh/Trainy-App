@@ -19,6 +19,7 @@ from app.domain.entities.preferences import (
 from app.domain.entities.workout import (
     HistoryEntry,
     SetType,
+    WarmupMode,
     WorkoutEntity,
     WorkoutExerciseEntity,
 )
@@ -42,6 +43,7 @@ from app.domain.services.journal import (
 )
 from app.domain.services.last_set_rest import worth_suggesting
 from app.domain.services.supersets import partner_of
+from app.domain.services.warmup_coverage import warmed_by
 from app.engine.config import EngineConfig
 from app.engine.plan import PlannedSet, lighter_weight, remaining_sets, warmup_sets
 from app.engine.probe import probe
@@ -188,8 +190,13 @@ class WorkoutViewBuilder:
             # The first exercise on a muscle warms it up; later ones find it warm.
             earlier = workout.exercises[:position]
             warm = any(
-                set(exercises[o.exercise_id].primary_muscles) & set(exercise.primary_muscles)
-                for o in earlier
+                warmed_by(exercises[o.exercise_id]) & set(exercise.primary_muscles) for o in earlier
+            )
+            # The owner's own choice for this exercise of the program.
+            mode = item.plan.warmup if item.plan else None
+            warm = warm or mode == WarmupMode.NONE
+            item_config = (
+                replace(config, warmups=config.warmups[-1:]) if mode == WarmupMode.ONE else config
             )
             partner = partner_of(workout.exercises, item)
             superset = None
@@ -219,7 +226,7 @@ class WorkoutViewBuilder:
                 warm,
                 past,
                 readiness_low,
-                config,
+                item_config,
                 coach,
                 limits,
                 experience,

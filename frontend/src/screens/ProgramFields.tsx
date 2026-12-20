@@ -1,5 +1,5 @@
 /** The settings of a target, used by the editor and by the program view. */
-import type { ProgramDefaults, Progression, Scheme } from '../api/client';
+import type { ProgramDefaults, Progression, Scheme, Warmup } from '../api/client';
 import { Sheet } from '../components';
 import { Icon } from '../icons';
 import { t } from '../i18n';
@@ -214,6 +214,23 @@ export function ExerciseMenu(props: {
             </select>
           </label>
         </>
+      )}
+      {weighted && (
+        <label>
+          {t('program.warmup')}
+          <select
+            value={item.warmup ?? 'full'}
+            onChange={(event) =>
+              props.onChange({
+                warmup: event.target.value === 'full' ? null : (event.target.value as Warmup),
+              })
+            }
+          >
+            <option value="full">{t('program.warmupFull')}</option>
+            <option value="one">{t('program.warmupOne')}</option>
+            <option value="none">{t('program.warmupNone')}</option>
+          </select>
+        </label>
       )}
       <label className="check">
         <input

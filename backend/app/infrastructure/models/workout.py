@@ -92,6 +92,7 @@ class WorkoutExerciseModel(Base):
     pain_area: Mapped[str | None] = mapped_column(String(16))
     superset_group: Mapped[int | None] = mapped_column(SmallInteger)
     hardship: Mapped[str | None] = mapped_column(String(16))
+    warmup: Mapped[str | None] = mapped_column(String(8))
 
 
 class SetModel(Base):

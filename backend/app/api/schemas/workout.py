@@ -23,6 +23,7 @@ from app.domain.entities.workout import (
     ReplaceReason,
     SetType,
     SetValues,
+    WarmupMode,
     WorkoutDetails,
     WorkoutSource,
 )
@@ -80,6 +81,10 @@ class HardshipRequest(BaseModel):
     sets: int | None = Field(default=None, ge=1, le=20)  # the new number of working sets
 
 
+class WarmupRequest(BaseModel):
+    mode: WarmupMode | None  # None: the full warm-up
+
+
 class AddExerciseRequest(BaseModel):
     exercise_id: int
 
@@ -115,6 +120,7 @@ class PlanData(BaseModel):
     sets: int
     reps_low: int
     reps_high: int
+    warmup: WarmupMode | None = None
 
 
 class PlannedSetData(BaseModel):
@@ -270,7 +276,11 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         plan=None
         if plan is None
         else PlanData(
-            scheme=plan.scheme, sets=plan.sets, reps_low=plan.reps_low, reps_high=plan.reps_high
+            scheme=plan.scheme,
+            sets=plan.sets,
+            reps_low=plan.reps_low,
+            reps_high=plan.reps_high,
+            warmup=plan.warmup,
         ),
         suggestion=None if view.suggestion is None else map_suggestion_to_data(view.suggestion),
         recent=[map_history_to_data(entry) for entry in view.recent],

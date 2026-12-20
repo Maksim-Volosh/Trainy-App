@@ -59,6 +59,7 @@ from app.application.use_cases.search_exercises import SearchExercises
 from app.application.use_cases.send_feedback_to_owner import SendFeedbackToOwner
 from app.application.use_cases.send_reminders import SendReminders
 from app.application.use_cases.send_summaries import SendSummaries
+from app.application.use_cases.set_warmup_mode import SetWarmupMode
 from app.application.use_cases.start_workout import StartWorkout
 from app.application.use_cases.submit_feedback import SubmitFeedback
 from app.application.use_cases.suggest_exercise import SuggestExercise
@@ -332,6 +333,13 @@ class RequestContainer:
             self._exercises(),
             UnitOfWork(self._session),
             self._settings.pain_ask_days,
+        )
+
+    def set_warmup_mode(self) -> SetWarmupMode:
+        return SetWarmupMode(
+            WorkoutLogRepository(self._session),
+            ProgramRepository(self._session),
+            UnitOfWork(self._session),
         )
 
     def change_workout(self) -> ChangeWorkout:

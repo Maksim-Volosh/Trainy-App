@@ -7,6 +7,7 @@ import type {
   Progression,
   Schedule,
   Scheme,
+  Warmup,
 } from '../api/client';
 
 export interface TargetDraft {
@@ -28,6 +29,7 @@ export interface ItemDraft extends TargetDraft {
   custom: boolean;
   priority: boolean | null; // kept when time is short; null decides by itself
   superset: number | null; // the same number for the two of a pair
+  warmup: Warmup | null; // null: the full warm-up
 }
 
 export interface DayDraft {
@@ -128,6 +130,7 @@ export function toDraft(program: Program): Draft {
         custom: item.custom,
         priority: item.priority ?? null,
         superset: item.superset_group ?? null,
+        warmup: item.warmup ?? null,
       })),
     })),
   };
@@ -159,6 +162,7 @@ export function toRequest(draft: Draft): ProgramRequest {
         custom: item.custom,
         priority: item.priority,
         superset_group: item.superset,
+        warmup: item.warmup,
       })),
     })),
   };

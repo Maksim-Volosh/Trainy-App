@@ -17,7 +17,7 @@ from app.domain.entities.preferences import (
     UserSettingsEntity,
 )
 from app.domain.entities.program import DayEntity, ProgramEntity, Schedule
-from app.domain.entities.workout import WorkoutEntity
+from app.domain.entities.workout import WarmupMode, WorkoutEntity
 from app.domain.interfaces.body_weight_repository import IBodyWeightRepository
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
@@ -421,12 +421,20 @@ class GetToday:
             second = plan.superset_group is not None and any(
                 o.plan.superset_group == plan.superset_group for o in day.exercises[:position]
             )
-            if weighted and done and not second and not warmed & set(exercise.primary_muscles):
+            if (
+                weighted
+                and done
+                and not second
+                and plan.warmup != WarmupMode.NONE
+                and not warmed & set(exercise.primary_muscles)
+            ):
                 warmups = warmup_sets(
                     weight,
                     step,
                     (),
-                    self._config,
+                    replace(self._config, warmups=self._config.warmups[-1:])
+                    if plan.warmup == WarmupMode.ONE
+                    else self._config,
                     scheme=plan.scheme,
                 )
             warmed |= warmed_by(exercise)
