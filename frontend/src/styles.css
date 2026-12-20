@@ -3510,8 +3510,8 @@ body:has(.tabbar)::after {
   opacity: 0;
   transform: translateY(10px) scale(0.85);
   transition:
-    opacity 260ms var(--ease),
-    transform 420ms var(--spring);
+    opacity 160ms var(--ease),
+    transform 250ms var(--spring);
 }
 
 .demo-last b.on {
@@ -3546,8 +3546,8 @@ body:has(.tabbar)::after {
 .demo-minutes > span {
   grid-area: 1 / 1;
   transition:
-    transform 520ms var(--spring),
-    opacity 300ms var(--ease);
+    transform 310ms var(--spring),
+    opacity 180ms var(--ease);
 }
 
 .demo-roll .new,
@@ -3578,8 +3578,8 @@ body:has(.tabbar)::after {
   opacity: 0;
   transform: translateY(8px);
   transition:
-    opacity 360ms var(--ease),
-    transform 360ms var(--ease);
+    opacity 220ms var(--ease),
+    transform 220ms var(--ease);
 }
 
 .demo-why.on {
@@ -3612,7 +3612,7 @@ body:has(.tabbar)::after {
   stroke: rgb(245 196 81 / 40%);
   stroke-dasharray: 4 4;
   opacity: 0;
-  transition: opacity 500ms var(--ease);
+  transition: opacity 300ms var(--ease);
 }
 
 .chart .ghost,
@@ -3622,7 +3622,7 @@ body:has(.tabbar)::after {
   stroke-dasharray: 5 5;
   stroke-width: 1.5;
   opacity: 0;
-  transition: opacity 500ms var(--ease);
+  transition: opacity 300ms var(--ease);
 }
 
 .chart .band.on,
@@ -3639,7 +3639,7 @@ body:has(.tabbar)::after {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 3.5;
-  transition: stroke-dashoffset 1100ms var(--ease);
+  transition: stroke-dashoffset 660ms var(--ease);
 }
 
 .chart .draw.on {
@@ -3657,8 +3657,8 @@ body:has(.tabbar)::after {
   opacity: 0;
   transform: scale(0.85);
   transition:
-    opacity 300ms var(--ease),
-    transform 420ms var(--spring);
+    opacity 180ms var(--ease),
+    transform 250ms var(--spring);
 }
 
 .demo-chip.on {
@@ -3701,8 +3701,8 @@ body:has(.tabbar)::after {
   opacity: 0;
   transform: translateY(16px);
   transition:
-    opacity 360ms var(--ease),
-    transform 480ms var(--spring);
+    opacity 220ms var(--ease),
+    transform 290ms var(--spring);
 }
 
 .demo-advice.on {
@@ -3745,7 +3745,7 @@ body:has(.tabbar)::after {
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 4px 10px -4px var(--accent);
-  transition: left 700ms var(--ease);
+  transition: left 420ms var(--ease);
 }
 
 .demo-slider i.on {
@@ -3770,8 +3770,8 @@ body:has(.tabbar)::after {
   background: var(--raised);
   font-weight: 600;
   transition:
-    opacity 400ms var(--ease),
-    transform 400ms var(--ease);
+    opacity 240ms var(--ease),
+    transform 240ms var(--ease);
 }
 
 .demo-lifts li span {
@@ -3817,8 +3817,8 @@ body:has(.tabbar)::after {
   opacity: 0;
   transform: translateX(-18px);
   transition:
-    opacity 320ms var(--ease),
-    transform 480ms var(--spring);
+    opacity 190ms var(--ease),
+    transform 290ms var(--spring);
 }
 
 .demo-rules li.on {

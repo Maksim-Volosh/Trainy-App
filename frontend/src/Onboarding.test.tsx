@@ -13,6 +13,8 @@ vi.mock('./api/client', async (importOriginal) => ({
 const profile = { onboarded: false } as Profile;
 
 beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
 });
 
@@ -47,5 +49,12 @@ test('five scenes lead to the questions, and the scenes can be paged back', () =
 
   fireEvent.click(screen.getByText('Познакомимся'));
   // The questions begin, with the trainer asking.
+  expect(screen.getByRole('heading', { name: 'Поехали! Как давно ты в зале?' })).toBeTruthy();
+});
+
+test('the tour can be skipped from the first scene', () => {
+  render(<Onboarding profile={profile} onDone={() => undefined} />);
+  fireEvent.click(screen.getByText('Начать'));
+  fireEvent.click(screen.getByText('Пропустить'));
   expect(screen.getByRole('heading', { name: 'Поехали! Как давно ты в зале?' })).toBeTruthy();
 });

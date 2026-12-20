@@ -1332,6 +1332,7 @@ export const ru = {
   'tour.title': 'Что умеет тренер',
   'tour.dots': 'Сцена {number} из {count}',
   'tour.next': 'Дальше',
+  'tour.skip': 'Пропустить',
   'tour.go': 'Познакомимся',
   'tour.weight.title': 'Знает, сколько брать',
   'tour.weight.text': 'Без таблиц и гаданий. Каждый раз объясню, почему.',

@@ -21,7 +21,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
 const on = (shown: boolean) => (shown ? 'on' : undefined);
 
 /** "How much to take": last time 12, 12, 12 and the number on the bar moves up. */
-const WEIGHT_TIMES = [750, 1150, 1550, 2400, 3300] as const;
+const WEIGHT_TIMES = [450, 690, 930, 1440, 1980] as const;
 function WeightScene({ stage }: { stage: number }) {
   return (
     <div className="demo-card">
@@ -47,7 +47,7 @@ function WeightScene({ stage }: { stage: number }) {
 }
 
 /** "Remembers breaks": a gap on the chart, a softer return and the way back. */
-const GAP_TIMES = [700, 1700, 2400, 3600] as const;
+const GAP_TIMES = [420, 1020, 1440, 2160] as const;
 function GapScene({ stage }: { stage: number }) {
   return (
     <div className="demo-card chart">
@@ -85,7 +85,7 @@ function GapScene({ stage }: { stage: number }) {
 }
 
 /** "Notices a plateau": the line goes flat, a chip says since when, advice slides up. */
-const PLATEAU_TIMES = [700, 1800, 2700, 3600] as const;
+const PLATEAU_TIMES = [420, 1080, 1620, 2160] as const;
 function PlateauScene({ stage }: { stage: number }) {
   return (
     <div className="demo-card chart">
@@ -115,7 +115,7 @@ function PlateauScene({ stage }: { stage: number }) {
 }
 
 /** "Your time": the workout shrinks to the time there is, and what is left is what matters. */
-const TIME_TIMES = [800, 1700, 2700, 3600] as const;
+const TIME_TIMES = [480, 1020, 1620, 2160] as const;
 const LIFTS: TranslationKey[] = [
   'scene.time.l1',
   'scene.time.l2',
@@ -149,7 +149,7 @@ function TimeScene({ stage }: { stage: number }) {
 }
 
 /** "Not just a diary": the trainer and the four rules it keeps. */
-const RULES_TIMES = [700, 1150, 1600, 2050] as const;
+const RULES_TIMES = [420, 690, 960, 1230] as const;
 const RULES: { icon: IconName; text: TranslationKey }[] = [
   { icon: 'target', text: 'scene.rules.counts' },
   { icon: 'bulb', text: 'scene.rules.explains' },
@@ -295,6 +295,11 @@ export function Tour({ onDone }: { onDone: () => void }) {
           {t(last ? 'tour.go' : 'tour.next')}
           {!last && <Icon name="chevronRight" />}
         </button>
+        {!last && (
+          <button type="button" className="secondary" onClick={onDone}>
+            {t('tour.skip')}
+          </button>
+        )}
       </div>
     </main>
   );

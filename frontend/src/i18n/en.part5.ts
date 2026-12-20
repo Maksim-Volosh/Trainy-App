@@ -223,6 +223,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'tour.title': 'What the coach can do',
   'tour.dots': 'Scene {number} of {count}',
   'tour.next': 'Next',
+  'tour.skip': 'Skip',
   'tour.go': "Let's meet",
   'tour.weight.title': 'Knows how much to take',
   'tour.weight.text': 'No tables, no guessing. I explain why every time.',
