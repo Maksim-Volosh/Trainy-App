@@ -3445,7 +3445,7 @@ body:has(.tabbar)::after {
   justify-content: flex-start;
   gap: var(--s3);
   min-width: 0;
-  padding: 56px var(--s4) 0;
+  padding: var(--s2) var(--s4) 0;
 }
 
 .slide h1 {
@@ -3834,7 +3834,7 @@ body:has(.tabbar)::after {
   display: flex;
   flex-direction: column;
   gap: var(--s3);
-  padding: var(--s2) var(--s4) 0;
+  padding: var(--s2) var(--s4) var(--s4);
 }
 
 .tour-bar > button.secondary {
