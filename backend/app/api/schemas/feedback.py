@@ -11,6 +11,11 @@ class FeedbackData(BaseModel):
     app_version: str
 
 
+class EventData(BaseModel):
+    name: str
+    detail: str | None = None
+
+
 class FeedbackItemData(BaseModel):
     id: int
     user_name: str

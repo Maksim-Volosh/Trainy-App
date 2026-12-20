@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     inactive_days: int = 730
     inactive_warning_days: int = 30
     feedback_max_length: int = 2000
+    # The longest period the admin statistics may look back.
+    admin_stats_max_days: int = 365
 
     # Pictures for stories are kept this long, in this folder.
     share_dir: str = "/tmp/trainy-shares"

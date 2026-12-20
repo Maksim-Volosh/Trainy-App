@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, status
 
 from app.api.dependencies import get_container, get_current_user
-from app.api.schemas.feedback import FeedbackData
+from app.api.schemas.feedback import EventData, FeedbackData
 from app.api.schemas.user import ConsentData, ErrorResponse, UserResponse, map_user_to_response
 from app.core.container import RequestContainer
 from app.domain.entities.user import UserEntity
@@ -58,3 +58,12 @@ async def send_feedback(
     container: RequestContainer = Depends(get_container),
 ) -> None:
     await container.submit_feedback().execute(user.id, data.kind, data.text, data.app_version)
+
+
+@router.post("/me/events", status_code=status.HTTP_204_NO_CONTENT)
+async def record_event(
+    data: EventData,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> None:
+    await container.record_event().execute(user.id, data.name, data.detail)

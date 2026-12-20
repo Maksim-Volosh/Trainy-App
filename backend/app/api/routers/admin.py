@@ -1,8 +1,18 @@
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.api.dependencies import get_container, get_current_user
+from app.api.schemas.admin import (
+    AccessRequestData,
+    AdminStatsResponse,
+    PersonData,
+    PersonDetailResponse,
+    map_detail,
+    map_person,
+    map_request,
+    map_stats,
+)
 from app.api.schemas.feedback import AdminOverviewResponse, map_overview_to_response
 from app.api.schemas.user import ErrorResponse
 from app.core.container import RequestContainer
@@ -22,3 +32,57 @@ async def get_overview(
 ) -> AdminOverviewResponse:
     overview = await container.get_admin_overview().execute(user.telegram_id, datetime.now(UTC))
     return map_overview_to_response(overview)
+
+
+@router.get("/stats", response_model=AdminStatsResponse, responses={403: {"model": ErrorResponse}})
+async def get_stats(
+    days: int = Query(30, ge=1),
+    without_me: bool = True,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> AdminStatsResponse:
+    stats = await container.get_admin_stats().stats(
+        user.telegram_id, datetime.now(UTC), days, without_me
+    )
+    return map_stats(stats)
+
+
+@router.get("/people", response_model=list[PersonData], responses={403: {"model": ErrorResponse}})
+async def get_people(
+    without_me: bool = True,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> list[PersonData]:
+    people = await container.get_admin_stats().people(
+        user.telegram_id, datetime.now(UTC), without_me
+    )
+    return [map_person(p) for p in people]
+
+
+@router.get(
+    "/people/{user_id}",
+    response_model=PersonDetailResponse,
+    responses={403: {"model": ErrorResponse}, 404: {"model": ErrorResponse}},
+)
+async def get_person(
+    user_id: int,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> PersonDetailResponse:
+    detail = await container.get_admin_stats().person(user.telegram_id, datetime.now(UTC), user_id)
+    if detail is None:
+        raise HTTPException(status_code=404, detail="no such user")
+    return map_detail(detail)
+
+
+@router.get(
+    "/access-requests",
+    response_model=list[AccessRequestData],
+    responses={403: {"model": ErrorResponse}},
+)
+async def get_access_requests(
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> list[AccessRequestData]:
+    rows = await container.get_admin_stats().access_requests(user.telegram_id, 30)
+    return [map_request(r) for r in rows]

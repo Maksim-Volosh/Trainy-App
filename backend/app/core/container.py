@@ -33,6 +33,7 @@ from app.application.use_cases.explain_progress import ExplainProgress
 from app.application.use_cases.export_data import ExportData
 from app.application.use_cases.finish_workout import FinishWorkout
 from app.application.use_cases.get_admin_overview import GetAdminOverview
+from app.application.use_cases.get_admin_stats import GetAdminStats
 from app.application.use_cases.get_exercise import GetExercise
 from app.application.use_cases.get_exercise_graph import GetExerciseGraph
 from app.application.use_cases.get_history_insights import GetHistoryInsights
@@ -50,6 +51,7 @@ from app.application.use_cases.manage_programs import ManagePrograms
 from app.application.use_cases.preview_import import PreviewImport
 from app.application.use_cases.program_from_template import ProgramFromTemplate
 from app.application.use_cases.read_workout import ReadWorkout
+from app.application.use_cases.record_event import RecordEvent
 from app.application.use_cases.register_user import RegisterUser
 from app.application.use_cases.save_exercise_settings import SaveExerciseSettings
 from app.application.use_cases.save_program import SaveProgram
@@ -73,7 +75,9 @@ from app.infrastructure.bot.messenger import TelegramMessenger
 from app.infrastructure.db import UnitOfWork
 from app.infrastructure.exercise_image_store import FileExerciseImageStore
 from app.infrastructure.repositories.access_request_repository import AccessRequestRepository
+from app.infrastructure.repositories.admin_stats_repository import AdminStatsRepository
 from app.infrastructure.repositories.body_weight_repository import BodyWeightRepository
+from app.infrastructure.repositories.event_repository import EventRepository
 from app.infrastructure.repositories.exercise_repository import ExerciseRepository
 from app.infrastructure.repositories.exercise_settings_repository import (
     ExerciseSettingsRepository,
@@ -507,6 +511,16 @@ class RequestContainer:
             UnitOfWork(self._session),
             self._settings.feedback_max_length,
         )
+
+    def get_admin_stats(self) -> GetAdminStats:
+        return GetAdminStats(
+            AdminStatsRepository(self._session, self._settings.engine),
+            self._settings.admin_telegram_ids,
+            self._settings.admin_stats_max_days,
+        )
+
+    def record_event(self) -> RecordEvent:
+        return RecordEvent(EventRepository(self._session), UnitOfWork(self._session))
 
     def get_admin_overview(self) -> GetAdminOverview:
         return GetAdminOverview(
