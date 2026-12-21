@@ -49,7 +49,7 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'card.working': 'Working weight',
   'card.best': 'Best weight',
   'card.estimate': 'Estimated max',
-  'status.growing': 'growth',
+  'status.growing': 'confident growth',
   'status.slow': 'growth',
   'status.decline': 'declining',
   'status.declineSince': 'declining since {date}',
@@ -111,7 +111,7 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'why.plateau':
     'The difference is {percent} % — no significant growth since {date}. One good day does not raise the result, a strong set has to repeat.',
   'why.slow': 'The difference is {percent} % — the growth is small, but it is there.',
-  'why.growing': 'The difference is {percent} % — that is growth.',
+  'why.growing': 'The difference is {percent} % — that is confident growth.',
   'why.few':
     'Too little to judge yet. You need at least 6 workouts with the exercise, you have {count} so far. No breaks longer than 4 weeks and not stretched over more than 16 weeks.',
   'why.returning':

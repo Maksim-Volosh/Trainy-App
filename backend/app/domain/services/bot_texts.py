@@ -176,7 +176,7 @@ def pick[T](texts: dict[str, T], language: str) -> T:
 # in the app (the keys status.* of the frontend), so that the message and the screen agree.
 PROGRESS_STATUS = {
     "ru": {
-        "growing": "рост",
+        "growing": "уверенный рост",
         "slow": "рост",
         "holding": "держится",
         "plateau": "плато",
@@ -184,7 +184,7 @@ PROGRESS_STATUS = {
         "low_data": "мало данных",
     },
     "en": {
-        "growing": "growth",
+        "growing": "confident growth",
         "slow": "growth",
         "holding": "holding",
         "plateau": "plateau",

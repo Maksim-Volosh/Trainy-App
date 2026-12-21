@@ -905,7 +905,7 @@ export const ru = {
   'card.working': 'Рабочий вес',
   'card.best': 'Лучший вес',
   'card.estimate': 'Расчётный максимум',
-  'status.growing': 'рост',
+  'status.growing': 'уверенный рост',
   'status.slow': 'рост',
   'status.decline': 'спад',
   'status.declineSince': 'спад с {date}',
@@ -967,7 +967,7 @@ export const ru = {
   'why.plateau':
     'Разница {percent}\u00a0% — значимого роста нет с {date}. А один удачный день результат не поднимает, сильный подход должен повториться.',
   'why.slow': 'Разница {percent}\u00a0% — рост небольшой, но он есть.',
-  'why.growing': 'Разница {percent}\u00a0% — это рост.',
+  'why.growing': 'Разница {percent}\u00a0% — это уверенный рост.',
   'why.few':
     'Пока мало, чтобы судить. Нужно хотя бы 6 тренировок с упражнением, у тебя пока {count}. Без перерывов дольше 4 недель и не растянутых больше чем на 16 недель.',
   'why.returning':
