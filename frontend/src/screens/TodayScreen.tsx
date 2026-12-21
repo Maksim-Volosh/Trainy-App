@@ -44,7 +44,6 @@ interface Props {
   onWorkout: (id: number) => void;
   onOpenExercise: (id: number) => void;
   onPrograms: () => void;
-  onImport: () => void;
   /** The sets of the week, in the progress tab. */
   onWeek: () => void;
   /** The journal of weighings. */
@@ -260,7 +259,6 @@ export function TodayScreen({
   onWorkout,
   onOpenExercise,
   onPrograms,
-  onImport,
   onWeek,
   onBodyWeight,
   onHelp,
@@ -383,14 +381,7 @@ export function TodayScreen({
     <>
       {/* No greeting on the page; screen readers still hear it. */}
       <p className="sr-only">{t('home.greeting', { name })}</p>
-      {!active && (
-        <StartPathCard
-          version={version}
-          onPrograms={onPrograms}
-          onImport={onImport}
-          onBody={onBodyWeight}
-        />
-      )}
+      {!active && <StartPathCard version={version} />}
       {/* One question at a time: the pause and the missed workout come first. */}
       {!active &&
         !(day && !resting && (data.missed || (day.ask_break_reason && !skipped))) &&

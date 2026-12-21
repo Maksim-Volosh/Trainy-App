@@ -39,8 +39,6 @@ function serve(body: object | null) {
   return fetch;
 }
 
-const props = { version: 0, onPrograms: vi.fn(), onImport: vi.fn(), onBody: vi.fn() };
-
 beforeEach(() => {
   localStorage.setItem('trainy.language', 'ru');
   localStorage.setItem('trainy.language.chosen', '1');
@@ -50,17 +48,26 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test('shows the count and the one next step, which opens the profile', async () => {
-  serve(path());
-  render(<StartPathCard {...props} />);
-  expect(await screen.findByText('1 из 5')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Указать' }));
-  expect(props.onBody).toHaveBeenCalled();
+test('shows how far the first review is and one hint with the button', async () => {
+  serve(path({ workouts_to_review: 4 }));
+  render(<StartPathCard version={0} />);
+  expect(await screen.findByText('2 из 6')).toBeTruthy();
+  expect(screen.getByText('Осталось тренировок: 4')).toBeTruthy();
 });
 
 test('draws nothing when the server has no path', async () => {
   const fetch = serve(null);
-  const { container } = render(<StartPathCard {...props} />);
+  const { container } = render(<StartPathCard version={0} />);
   await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
   expect(container.querySelector('.path')).toBeNull();
+});
+
+test('a finished path says the review is ready and can be hidden', async () => {
+  const fetch = serve(path({ finished: true, workouts_to_review: 0 }));
+  render(<StartPathCard version={0} />);
+  expect(await screen.findByText('6 из 6')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Скрыть путь' }));
+  await vi.waitFor(() =>
+    expect(fetch.mock.calls.some(([url]) => url === '/api/me/path/hide')).toBe(true),
+  );
 });
