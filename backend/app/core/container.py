@@ -580,6 +580,7 @@ class RequestContainer:
             grace_days=settings.survey_grace_days,
             gap_days=settings.survey_gap_days,
             gone_days=settings.survey_gone_days,
+            idle_days=settings.survey_idle_days,
         )
 
     def send_survey(self) -> SendSurvey:

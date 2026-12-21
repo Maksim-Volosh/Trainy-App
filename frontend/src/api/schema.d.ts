@@ -3104,6 +3104,17 @@ export interface components {
       /** Count */
       count: number;
     };
+    /** SurveyEllisData */
+    SurveyEllisData: {
+      /** Very */
+      very: number;
+      /** Somewhat */
+      somewhat: number;
+      /** Nothing */
+      nothing: number;
+      /** Started */
+      started: number;
+    };
     /** SurveyProblemData */
     SurveyProblemData: {
       /** Number */
@@ -3132,6 +3143,7 @@ export interface components {
       questions: components['schemas']['SurveyQuestionData'][];
       /** Problems */
       problems: components['schemas']['SurveyProblemData'][];
+      ellis: components['schemas']['SurveyEllisData'];
       /** Texts */
       texts: components['schemas']['SurveyTextData'][];
       /** Off */

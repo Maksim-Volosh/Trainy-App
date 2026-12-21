@@ -56,6 +56,7 @@ const SURVEY = {
       choices: [{ label: 'Кое-что запутало', count: 1 }],
     },
   ],
+  ellis: { very: 1, somewhat: 2, nothing: 0, started: 8 },
   problems: [{ number: 3, name: 'Жизнь мешает, перерывы', count: 2 }],
   texts: [
     {
@@ -123,5 +124,7 @@ test('the survey section shows the leading problem, the answers and the words', 
   expect(await screen.findByText('3. Жизнь мешает, перерывы')).toBeTruthy();
   expect(screen.getByText('1 из 2')).toBeTruthy();
   expect(screen.getByText('не нашёл кнопку')).toBeTruthy();
+  expect(screen.getByText('33 %')).toBeTruthy();
+  expect(screen.getByText('13 %')).toBeTruthy();
   expect(requested.some((url) => url.includes('/admin/survey?without_me=true'))).toBe(true);
 });

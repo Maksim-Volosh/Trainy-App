@@ -32,6 +32,7 @@ class SurveyTarget:
     reminder: ReminderState
     language: str  # of the user's interface
     last_seen_at: datetime | None
+    created_at: datetime
 
 
 @dataclass(frozen=True)
@@ -89,6 +90,7 @@ class SurveyTotals:
     answered: dict[str, int]  # touch -> people who answered
     choices: list[tuple[str, str, str, int]]  # touch, question, choice, count
     off: int
+    started: int  # people who have trained in the app at least once
     texts: list[SurveyAnswerEntity]  # newest first
 
 
@@ -131,9 +133,20 @@ class SurveyTextRow:
 
 
 @dataclass(frozen=True)
+class SurveyEllis:
+    """The answers to "how would you feel if Trainy disappeared"."""
+
+    very: int
+    somewhat: int
+    nothing: int
+    started: int  # everyone who began training, not only the ones asked on day 21
+
+
+@dataclass(frozen=True)
 class SurveyOverview:
     touches: list[SurveyTouchStat]
     questions: list[SurveyQuestionStat]
     problems: list[SurveyProblemStat]
+    ellis: SurveyEllis
     texts: list[SurveyTextRow]
     off: int

@@ -23,6 +23,7 @@ RULES = SurveyRules(
     grace_days=3,
     gap_days=5,
     gone_days=10,
+    idle_days=3,
 )
 FIRST = date(2026, 12, 22)  # a Tuesday
 COACH = CoachSettingsEntity(timezone="UTC")
@@ -48,6 +49,7 @@ def ask(
     reminder: ReminderState | None = None,
     seen: datetime | None = None,
     hour: int = 18,
+    created: datetime | None = None,
 ) -> DueTouch | None:
     return due_touch(
         evening(day, hour),
@@ -56,6 +58,7 @@ def ask(
         reminder or ReminderState(),
         [workout(FIRST)] if workouts is None else workouts,
         evening(day) if seen is None else seen,
+        created or evening(FIRST - timedelta(days=1)),
         RULES,
     )
 
@@ -219,13 +222,52 @@ def test_the_overview_adds_up_the_problems_from_all_touches() -> None:
             ("t1", "q1", OFF, 1),
         ],
         off=1,
+        started=10,
         texts=[],
     )
     overview = build_overview(totals)
     problems = {p.number: p.count for p in overview.problems}
     assert problems[3] == 3 and problems[4] == 1 and problems[1] == 0
     assert overview.problems[0].number == 3  # the biggest first
-    week = overview.touches[1]
+    week = overview.touches[2]
     assert (week.sent, week.answered) == (2, 2)
     first = next(q for q in overview.questions if q.touch == "t1")
     assert first.choices[-1].count == 1
+
+
+def test_someone_who_registered_and_never_trained_is_asked_after_three_days() -> None:
+    joined = evening(FIRST)
+    assert touch(ask(FIRST + timedelta(days=2), [], created=joined)) is None
+    assert touch(ask(FIRST + timedelta(days=3), [], created=joined)) == "t0"
+    assert touch(ask(FIRST + timedelta(days=7), [], created=joined)) is None  # too late
+    asked = SurveyState(sent={"t0": FIRST + timedelta(days=3)})
+    assert touch(ask(FIRST + timedelta(days=3), [], asked, created=joined)) is None
+    # Registered before the start of the survey: not asked.
+    early = evening(date(2026, 12, 1))
+    assert touch(ask(date(2026, 12, 4), [], created=early)) is None
+
+
+def test_the_question_for_day_one_is_not_asked_after_the_one_for_those_who_never_trained() -> None:
+    asked = SurveyState(sent={"t0": FIRST})
+    assert touch(ask(FIRST + timedelta(days=1), state=asked)) is None
+    assert touch(ask(FIRST + timedelta(days=7), state=asked)) == "t2b"
+
+
+def test_the_questions_that_matter_ask_for_words_with_their_own_ask() -> None:
+    nothing = reply_to_choice("t2a", "q1", "nothing", "ru")
+    assert nothing is not None and nothing.waits_for == "q1"
+    assert nothing.step.text.startswith("Чего тебе не хватило")
+    for touch_, question, choice in (
+        ("t2b", "q1", "not_logged"),
+        ("t2b", "q1", "awkward"),
+        ("gone", "q1", "other_app"),
+        ("t0", "q1", "unclear"),
+    ):
+        reply = reply_to_choice(touch_, question, choice, "en")
+        assert reply is not None and reply.waits_for == question
+
+
+def test_the_overview_gives_the_share_of_those_who_were_very_disappointed() -> None:
+    totals = SurveyTotals({}, {}, [("t3", "q1", "very", 2), ("t3", "q1", "nothing", 1)], 0, 12, [])
+    ellis = build_overview(totals).ellis
+    assert (ellis.very, ellis.nothing, ellis.started) == (2, 1, 12)

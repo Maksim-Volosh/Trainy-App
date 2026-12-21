@@ -198,10 +198,24 @@ async def test_the_admin_sees_what_was_sent_and_answered(
 
     assert (await client.get("/api/admin/survey", headers=user)).status_code == 403
     found = (await client.get("/api/admin/survey?without_me=false", headers=admin)).json()
-    first = found["touches"][0]
+    first = found["touches"][1]
     assert (first["sent"], first["answered"]) == (1, 1)
-    assert {"label": "Кое-что запутало", "count": 1} in found["questions"][0]["choices"]
+    assert {"label": "Кое-что запутало", "count": 1} in found["questions"][1]["choices"]
     assert found["texts"][0]["text"] == "не понял"
     # The admin's own answers are left out, as in the rest of the statistics.
     mine = (await client.get("/api/admin/survey", headers=admin)).json()
-    assert mine["touches"][0]["sent"] == 0 and mine["texts"] == []
+    assert mine["touches"][1]["sent"] == 0 and mine["texts"] == []
+
+
+async def test_someone_who_never_trained_is_asked_what_stopped_them_once(
+    client: AsyncClient, make_init_data: InitDataFactory, settings: Settings
+) -> None:
+    await client.get("/api/me", headers=headers(make_init_data))
+    joined = datetime.now(UTC) + timedelta(days=3, hours=1)
+    evening = joined.replace(hour=18, minute=30)
+    messenger = FakeMessenger()
+
+    assert await ask(settings, messenger, evening - timedelta(days=1)) == 0
+    assert await ask(settings, messenger, evening) == 1
+    assert messenger.surveys[0][1].buttons[0].data == "sv:t0:q1:no_time"
+    assert await ask(settings, messenger, evening) == 0

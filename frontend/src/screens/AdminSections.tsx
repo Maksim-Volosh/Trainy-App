@@ -239,6 +239,7 @@ export function Survey({ withoutMe }: { withoutMe: boolean }) {
   const { data, error, reload } = useLoad(load);
   if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!data) return <Skeleton />;
+  const ellisTotal = data.ellis.very + data.ellis.somewhat + data.ellis.nothing;
   const sent = data.touches.reduce((sum, touch) => sum + touch.sent, 0);
   return (
     <>
@@ -254,6 +255,31 @@ export function Survey({ withoutMe }: { withoutMe: boolean }) {
           }))}
           empty="Ответов пока нет."
         />
+      </Block>
+      <Block
+        title="Тест Эллиса"
+        hint="«Очень расстроюсь» — доля от ответивших на 21-й день. Спрашиваем только тех, кто ещё тренируется, поэтому цифра завышена: рядом доля от всех, кто начал. Продукт нужен, если ≥ 40 %."
+      >
+        {ellisTotal === 0 ? (
+          <p className="hint">Пока никто не ответил.</p>
+        ) : (
+          <StatGrid>
+            <Stat
+              value={`${Math.round((data.ellis.very / ellisTotal) * 100)} %`}
+              caption="«Очень» от ответивших"
+              note={`${data.ellis.very} из ${ellisTotal}`}
+            />
+            <Stat
+              value={
+                data.ellis.started === 0
+                  ? '—'
+                  : `${Math.round((data.ellis.very / data.ellis.started) * 100)} %`
+              }
+              caption="«Очень» от всех начавших"
+              note={`${data.ellis.very} из ${data.ellis.started}`}
+            />
+          </StatGrid>
+        )}
       </Block>
       <Block
         title="Отправлено и ответили"

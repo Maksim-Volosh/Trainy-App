@@ -18,6 +18,7 @@ class SurveyRules:
     grace_days: int  # a touch later than this is skipped: nothing is caught up
     gap_days: int  # between two touches
     gone_days: int  # without opening the app, a person counts as gone
+    idle_days: int  # after registering with no workout, the person is asked what stopped them
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,7 @@ def due_touch(
     reminder: ReminderState,
     workouts: list[WorkoutEntity],
     last_seen_at: datetime | None,
+    created_at: datetime,
     rules: SurveyRules,
 ) -> DueTouch | None:
     """workouts is oldest first."""
@@ -78,14 +80,28 @@ def due_touch(
         for w in workouts
         if w.source != WorkoutSource.IMPORT and any(i.sets for i in w.exercises)
     ]
-    if not done or done[0] < rules.start_on:
+    if not done:
+        # Registered, never trained: the question comes instead of the one for day one.
+        registered = created_at.date()
+        if (
+            "t0" not in state.sent
+            and registered >= rules.start_on
+            and _due_in_days(registered, today, rules.idle_days, rules)
+        ):
+            return DueTouch("t0", today)
+        return None
+    if done[0] < rules.start_on:
         return None
     first, last = done[0], done[-1]
     seen = last_seen_at.date() if last_seen_at is not None else last
     if (today - max(seen, last)).days > rules.gone_days:
         return DueTouch("gone", today)
     still_training = (today - last).days <= rules.gone_days
-    if "t1" not in state.sent and _due_in_days(first, today, rules.days[0], rules):
+    if (
+        "t0" not in state.sent
+        and "t1" not in state.sent
+        and _due_in_days(first, today, rules.days[0], rules)
+    ):
         return DueTouch("t1", today)
     if "t2" not in state.sent and _due_in_days(first, today, rules.days[1], rules):
         return DueTouch("t2a" if len(done) >= 2 else "t2b", today)

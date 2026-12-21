@@ -156,10 +156,18 @@ class SurveyTextData(BaseModel):
     created_at: datetime
 
 
+class SurveyEllisData(BaseModel):
+    very: int
+    somewhat: int
+    nothing: int
+    started: int
+
+
 class SurveyResponse(BaseModel):
     touches: list[SurveyTouchData]
     questions: list[SurveyQuestionData]
     problems: list[SurveyProblemData]
+    ellis: SurveyEllisData
     texts: list[SurveyTextData]
     off: int
 

@@ -64,6 +64,7 @@ class SurveyRepository(ISurveyRepository):
                 UserModel.coach,
                 UserModel.language,
                 UserModel.last_seen_at,
+                UserModel.created_at,
             ).where(UserModel.coach["survey_off"].astext.is_distinct_from("true"))
         )
         return [
@@ -76,8 +77,9 @@ class SurveyRepository(ISurveyRepository):
                 map_json_to_reminder_state(coach),
                 language or "ru",
                 last_seen_at,
+                created_at,
             )
-            for user_id, telegram_id, name, coach, language, last_seen_at in rows
+            for user_id, telegram_id, name, coach, language, last_seen_at, created_at in rows
         ]
 
     async def claim_touch(self, user_id: int, slot: str, day: date) -> bool:
@@ -213,6 +215,13 @@ class SurveyRepository(ISurveyRepository):
             ),
             params,
         )
+        started = await self._session.scalar(
+            text(
+                f"""SELECT count(DISTINCT user_id) FROM workouts
+                    WHERE source <> 'import' AND user_id IN ({people})"""
+            ),
+            params,
+        )
         latest = await self._session.execute(
             select(SurveyAnswerModel, UserModel.first_name)
             .join(UserModel, UserModel.id == SurveyAnswerModel.user_id)
@@ -228,5 +237,6 @@ class SurveyRepository(ISurveyRepository):
             answered={str(k): int(n) for k, n in answered},
             choices=[(str(t), str(q), str(c), int(n)) for t, q, c, n in choices],
             off=int(off or 0),
+            started=int(started or 0),
             texts=[map_row_to_answer(m, name) for m, name in latest.all()],
         )

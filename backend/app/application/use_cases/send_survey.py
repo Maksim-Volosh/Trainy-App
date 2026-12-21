@@ -43,6 +43,7 @@ class SendSurvey:
                     target.reminder,
                     await self._log.list_all(target.user_id),
                     target.last_seen_at,
+                    target.created_at,
                     self._rules,
                 )
                 if due is None:

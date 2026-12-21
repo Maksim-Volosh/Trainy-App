@@ -11,6 +11,7 @@ from app.domain.entities.survey import (
     SurveyAnswerEntity,
     SurveyButton,
     SurveyChoiceStat,
+    SurveyEllis,
     SurveyOverview,
     SurveyProblemStat,
     SurveyQuestionStat,
@@ -34,6 +35,7 @@ class Choice:
     key: str
     label: Words
     ask_text: bool = False  # the bot then asks for a few words
+    prompt: Words | None = None  # that ask, if it is not the usual one
     problem: int | None = None  # which of the six problems of docs/business.md 2.13 it points to
 
 
@@ -88,6 +90,63 @@ _THANKS_PLAIN = {"ru": "Спасибо!", "en": "Thanks!"}
 
 SCRIPTS: tuple[Script, ...] = (
     Script(
+        "t0",
+        {"ru": "день 3, без тренировки", "en": "day 3, no workout"},
+        (
+            Question(
+                "q1",
+                {
+                    "ru": "Привет! Ты зашёл в Trainy, но первой тренировки пока нет. Что "
+                    "остановило? Без оценок — просто хочу понять",
+                    "en": "Hi! You opened Trainy, but there is no first workout yet. What "
+                    "stopped you? No judgement, I just want to understand",
+                },
+                (
+                    Choice(
+                        "no_time",
+                        {"ru": "Не было времени или сил", "en": "No time or energy"},
+                        problem=3,
+                    ),
+                    Choice(
+                        "unclear",
+                        {"ru": "Не понял, как начать", "en": "I did not know how to start"},
+                        ask_text=True,
+                        prompt={
+                            "ru": "Что было непонятно? Напиши парой слов — я прочитаю лично",
+                            "en": "What was unclear? Write a few words, I will read it myself",
+                        },
+                        problem=2,
+                    ),
+                    Choice(
+                        "no_exercises",
+                        {
+                            "ru": "Не нашёл нужных упражнений",
+                            "en": "I could not find the exercises I need",
+                        },
+                        ask_text=True,
+                        prompt={
+                            "ru": "Каких упражнений не хватило? Напиши парой слов",
+                            "en": "Which exercises were missing? Write a few words",
+                        },
+                    ),
+                    Choice(
+                        "looking", {"ru": "Зашёл просто посмотреть", "en": "I only came to look"}
+                    ),
+                    Choice(
+                        "other",
+                        {"ru": "Другое — напишу", "en": "Other, I will write"},
+                        ask_text=True,
+                    ),
+                ),
+            ),
+        ),
+        {
+            "ru": "Спасибо! Начать можно в любой день, торопиться некуда",
+            "en": "Thanks! You can start on any day, there is no rush",
+        },
+        open_app=True,
+    ),
+    Script(
         "t1",
         {"ru": "день 1", "en": "day 1"},
         (
@@ -133,7 +192,14 @@ SCRIPTS: tuple[Script, ...] = (
                     Choice("why", {"ru": "Понял, почему такой вес", "en": "I saw why that weight"}),
                     Choice("easy", {"ru": "Просто удобно записывать", "en": "Just easy to log"}),
                     Choice(
-                        "nothing", {"ru": "Пока ничего особенного", "en": "Nothing special yet"}
+                        "nothing",
+                        {"ru": "Пока ничего особенного", "en": "Nothing special yet"},
+                        ask_text=True,
+                        prompt={
+                            "ru": "Чего тебе не хватило? Напиши парой слов — я прочитаю лично",
+                            "en": "What was missing? Write a few words, I will read it myself",
+                        },
+                        problem=2,
                     ),
                 ),
             ),
@@ -172,6 +238,11 @@ SCRIPTS: tuple[Script, ...] = (
                     Choice(
                         "not_logged",
                         {"ru": "Тренировался, но не записывал", "en": "I trained but did not log"},
+                        ask_text=True,
+                        prompt={
+                            "ru": "Почему не записывал? Напиши парой слов — я прочитаю лично",
+                            "en": "Why did you not log? Write a few words, I will read it myself",
+                        },
                     ),
                     Choice(
                         "unclear",
@@ -181,7 +252,11 @@ SCRIPTS: tuple[Script, ...] = (
                         },
                         problem=2,
                     ),
-                    Choice("awkward", {"ru": "Неудобно записывать", "en": "Logging is awkward"}),
+                    Choice(
+                        "awkward",
+                        {"ru": "Неудобно записывать", "en": "Logging is awkward"},
+                        ask_text=True,
+                    ),
                     Choice(
                         "other",
                         {"ru": "Другое — напишу", "en": "Other, I will write"},
@@ -280,6 +355,11 @@ SCRIPTS: tuple[Script, ...] = (
                         {
                             "ru": "Тренируюсь в другом приложении или в тетради",
                             "en": "I train in another app or a notebook",
+                        },
+                        ask_text=True,
+                        prompt={
+                            "ru": "В каком? Что там удобнее? Напиши парой слов",
+                            "en": "Which one? What is better there? Write a few words",
                         },
                     ),
                     Choice(
@@ -381,9 +461,8 @@ def reply_to_choice(touch: str, question: str, choice: str, language: str) -> Su
         return None
     label = pick(picked.label, language)
     if picked.ask_text:
-        return SurveyReply(
-            label, SurveyStep(pick(ASK_TEXT, language), language=language), waits_for=asked.key
-        )
+        ask = SurveyStep(pick(picked.prompt or ASK_TEXT, language), language=language)
+        return SurveyReply(label, ask, waits_for=asked.key)
     step, waits_for = _advance(script, index, language)
     return SurveyReply(label, step, waits_for)
 
@@ -443,7 +522,7 @@ def build_overview(totals: SurveyTotals) -> SurveyOverview:
             if slot != "t2"
             else totals.answered.get("t2a", 0) + totals.answered.get("t2b", 0),
         )
-        for slot in ("t1", "t2", "t3", "gone")
+        for slot in ("t0", "t1", "t2", "t3", "gone")
     ]
     counts = {(t, q, c): n for t, q, c, n in totals.choices}
     questions = []
@@ -483,6 +562,12 @@ def build_overview(totals: SurveyTotals) -> SurveyOverview:
             SurveyProblemStat(n, PROBLEMS[n], c)
             for n, c in sorted(problems.items(), key=lambda item: -item[1])
         ],
+        SurveyEllis(
+            counts.get(("t3", "q1", "very"), 0),
+            counts.get(("t3", "q1", "somewhat"), 0),
+            counts.get(("t3", "q1", "nothing"), 0),
+            totals.started,
+        ),
         texts,
         totals.off,
     )

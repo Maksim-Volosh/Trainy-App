@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     survey_grace_days: int = 3  # a touch that is later than this is skipped, not caught up
     survey_gap_days: int = 5  # between two touches
     survey_gone_days: int = 10  # without opening the app, a person counts as gone
+    survey_idle_days: int = 3  # registered and still no workout
     survey_text_max_length: int = 1000
     survey_text_hours: int = 24  # how long the bot waits for words after "I will write"
     # The longest period the admin statistics may look back.
