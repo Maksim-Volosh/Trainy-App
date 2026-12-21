@@ -33,8 +33,9 @@ import {
 } from '../format';
 import { options, t } from '../i18n';
 import { notify } from '../notify';
-import { confirm } from '../telegram';
+import { confirm, haptic } from '../telegram';
 import { getUnit, STEP_CHOICES, stepFromDisplay } from '../units';
+import { beatLast } from './beatLast';
 import { fieldKg, SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
 import { offeredWouldBe } from './conclusion';
 import { HardshipSheet, hardshipName } from './Hardship';
@@ -662,6 +663,14 @@ export function ExerciseBlock(props: Props) {
     seenRecorded.current = recorded;
   }, [recorded]);
   const count = active ? planned.length || (recorded ? 0 : 1) : 0;
+  // Every planned set is done and the repetitions are more than last time: a quiet line and a buzz.
+  const beat = active && count === 0 ? beatLast(item.sets, item.recent[0]?.sets) : null;
+  const seenSets = useRef(item.sets.length);
+  useEffect(() => {
+    // Only for the set that was just recorded here, not for a finished exercise that is opened.
+    if (beat && item.sets.length > seenSets.current) haptic('success');
+    seenSets.current = item.sets.length;
+  }, [beat, item.sets.length]);
   const ids = sets.queue ?? Array.from({ length: count }, (_, index) => `s${recorded + index + 1}`);
   const advice = item.suggestion && withTakenWeight(item.suggestion, chosenWeight);
   // Until the server has the set, the next ones repeat it here: the gym may be offline.
@@ -1138,6 +1147,12 @@ export function ExerciseBlock(props: Props) {
       {active && !current && (
         <>
           <p className="hint">{doneText(item, topReached)}</p>
+          {beat && (
+            <p className="beat">
+              <Icon name="check" />
+              <span>{t('done.beat', { now: `${beat.now}`, before: `${beat.before}` })}</span>
+            </p>
+          )}
           {item.offer_last_set_rest && !offerHandled && (
             <section className="card" aria-label={t('workout.lastSetRest.title')}>
               <p>{t('workout.lastSetRest.ask')}</p>
