@@ -77,6 +77,20 @@ async def test_one_workout_is_too_little_to_compare(
     assert row["after"]["weight"] == 40
 
 
+async def test_a_newcomer_row_carries_the_count_and_the_starting_point(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    await do(client, auth, bench, TODAY - timedelta(days=4), 40)
+    await do(client, auth, bench, TODAY, 42.5)
+    [row] = (await overview(client, auth))["exercises"]
+    assert row["status"] == "low_data"
+    assert row["sessions"] == 2
+    assert (row["first"]["weight"], row["first"]["reps"]) == (40, 8)
+    assert row["after"]["weight"] == 42.5
+
+
 async def test_the_accent_colour_is_saved(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:

@@ -1021,6 +1021,14 @@ export const ru = {
   'progress.decline': 'Спад',
   'progress.stuck': 'Без роста',
   'progress.low_data': 'Пока мало данных',
+  'done.firstWorkout':
+    'Точка отсчёта записана: от неё считаем рост. В следующий раз покажу первое сравнение.',
+  'done.secondWorkout':
+    'Сравнение готово: смотри на «Прогрессе». До полного разбора ещё тренировок: {count}.',
+  'progress.first': 'Твой первый разбор',
+  'progress.firstCount': '{done} из {total} тренировок',
+  'progress.firstStart': 'Точка отсчёта: {start}',
+  'progress.firstMoved': 'Старт {start} → сейчас {now}',
   'progress.weeks': 'Тренировки по неделям',
   'progress.week': 'с {date}',
   'progress.thisWeek': 'эта неделя',

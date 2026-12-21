@@ -1965,6 +1965,9 @@ export interface components {
       prior: components['schemas']['PriorBestResponse'] | null;
       /** Reasons */
       reasons: components['schemas']['ReasonResponse'][];
+      /** Sessions */
+      sessions: number;
+      first: components['schemas']['ProgressResultResponse'] | null;
     };
     /** ExerciseRequest */
     ExerciseRequest: {

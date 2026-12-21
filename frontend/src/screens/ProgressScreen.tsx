@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 
 import { getProgress, type ExerciseProgress, type ProgressOverview } from '../api/client';
 import { Cell, LoadError, Skeleton } from '../components';
-import { formatStatus, today } from '../format';
+import { formatStatus, today, weightText } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { priorText, Reasons } from './Stage';
@@ -15,6 +15,35 @@ const GROUPS = ['decline', 'stuck', 'slow', 'growing', 'low_data'] as const;
 
 function groupOf(status: ExerciseProgress['status']): (typeof GROUPS)[number] {
   return status === 'holding' || status === 'plateau' ? 'stuck' : status;
+}
+
+/** Workouts with an exercise before it gets a status: three and three to compare. */
+const REVIEW = 6;
+const result = (r: { weight: number; reps: number }) => `${weightText(r.weight)}×${r.reps}`;
+
+function FirstReview({ row }: { row: ExerciseProgress }) {
+  const done = Math.min(row.sessions, REVIEW);
+  const start = row.first;
+  const moved = start && row.sessions > 1 && result(start) !== result(row.after);
+  return (
+    <div className="first-review">
+      <p className="first-count">
+        <span>{t('progress.firstCount', { done: `${done}`, total: `${REVIEW}` })}</span>
+        <span className="dots-row" aria-hidden="true">
+          {Array.from({ length: REVIEW }, (_, i) => (
+            <i key={i} className={i < done ? 'on' : ''} />
+          ))}
+        </span>
+      </p>
+      {start && (
+        <p className="hint">
+          {moved
+            ? t('progress.firstMoved', { start: result(start), now: result(row.after) })
+            : t('progress.firstStart', { start: result(start) })}
+        </p>
+      )}
+    </div>
+  );
 }
 
 function conclusion(exercises: ExerciseProgress[]): string {
@@ -90,14 +119,14 @@ export function ProgressScreen({ version, onOpen }: Props) {
         if (!rows.length) return null;
         return (
           <section key={group}>
-            <h2 className="label">{t(`progress.${group}`)}</h2>
+            <h2 className="label">
+              {t(group === 'low_data' ? 'progress.first' : `progress.${group}`)}
+            </h2>
             <ul className="group">
               {rows.map((row) => (
                 <li key={row.exercise_id}>
                   <Cell title={row.name} onClick={() => onOpen(row.exercise_id)} />
-                  {row.status === 'low_data' && data.stage_start && (
-                    <p className="hint">{t('progress.times', { count: `${row.workouts}` })}</p>
-                  )}
+                  {row.status === 'low_data' && <FirstReview row={row} />}
                   {row.prior && <p className="hint">{priorText(row.prior)}</p>}
                   <div className="marks">
                     <button

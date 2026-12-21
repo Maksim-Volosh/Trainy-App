@@ -5647,3 +5647,29 @@ button.card.admin-person {
   align-items: center;
   color: var(--hint);
 }
+
+.first-review {
+  display: grid;
+  gap: var(--s1);
+  padding: 0 var(--s4) var(--s3);
+}
+.first-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin: 0;
+}
+.dots-row {
+  display: inline-flex;
+  gap: var(--s1);
+}
+.dots-row i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.dots-row i.on {
+  background: var(--good);
+}

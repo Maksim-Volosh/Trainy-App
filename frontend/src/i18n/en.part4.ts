@@ -167,6 +167,14 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'progress.slow': 'Growing slowly',
   'progress.decline': 'Declining',
   'progress.stuck': 'No growth',
+  'done.firstWorkout':
+    'The starting point is saved: growth is counted from it. Next time I will show the first comparison.',
+  'done.secondWorkout':
+    'The comparison is ready: see it in Progress. The full review comes in {count} workouts.',
+  'progress.first': 'Your first review',
+  'progress.firstCount': '{done} of {total} workouts',
+  'progress.firstStart': 'Starting point: {start}',
+  'progress.firstMoved': 'Start {start} → now {now}',
   'progress.low_data': 'Too little data yet',
   'progress.weeks': 'Workouts by week',
   'progress.week': 'from {date}',

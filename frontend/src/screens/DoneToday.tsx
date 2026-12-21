@@ -1,9 +1,9 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-import { getWorkout } from '../api/client';
+import { getStartPath, getWorkout, type StartPath } from '../api/client';
 import { Skeleton } from '../components';
 import { RecordMark } from '../RecordMark';
-import { formatTimedSet, formatWeight } from '../format';
+import { formatTimedSet, formatWeight, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SkippedList, WhySkipped } from './Skipped';
@@ -11,6 +11,27 @@ import { typeMark } from './SetRow';
 import { Icon } from '../icons';
 import { ShareButton } from '../ShareButton';
 import { workoutCard } from '../share';
+
+/** The first workouts of a newcomer: what was written down and what comes next. */
+function NextStep() {
+  const [path, setPath] = useState<StartPath | null>(null);
+  useEffect(() => {
+    let alive = true;
+    getStartPath(today())
+      .then((found) => alive && setPath(found))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (!path?.steps || path.finished || path.own_workouts < 1 || path.own_workouts > 2) return null;
+  const key = path.own_workouts === 1 ? 'done.firstWorkout' : 'done.secondWorkout';
+  return (
+    <p className="card hint" role="status">
+      {t(key, { count: `${path.workouts_to_review}` })}
+    </p>
+  );
+}
 
 /** What the home screen shows once today's workout is finished: how it went. */
 export function DoneToday({ id }: { id: number }) {
@@ -96,6 +117,7 @@ export function DoneToday({ id }: { id: number }) {
           </section>
         ))}
       </div>
+      <NextStep />
       <SkippedList workout={workout} />
       <ShareButton card={workoutCard(workout)} />
       <WhySkipped id={id} workout={workout} onAnswered={reload} />
