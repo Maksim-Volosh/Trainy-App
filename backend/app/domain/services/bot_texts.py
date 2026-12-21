@@ -89,23 +89,49 @@ NOT_CONFIGURED = {
 }
 GREETING = {
     "ru": (
-        "<b>Trainy — журнал тренировок, который думает вместе с тобой.</b>\n\n"
+        "<b>Trainy — тренер, который объясняет каждый совет "
+        "и не бросает, когда жизнь мешает.</b>\n\n"
         "⚡ Подход записывается за пару касаний\n"
         "🎯 На следующую тренировку получишь вес и повторения по своей истории\n"
         "🧠 К каждому совету есть объяснение, почему именно так. "
         "Цифры считает алгоритм, а не ИИ\n"
+        "🤝 Пропустил, заболел, уехал — не страшно: подскажу, как вернуться без травмы\n"
         "🏆 Рекорды и нагрузка по мышцам всегда перед глазами\n\n"
         "Решаешь всегда ты. Начнём?"
     ),
     "en": (
-        "<b>Trainy is a workout log that thinks together with you.</b>\n\n"
+        "<b>Trainy is a coach that explains every tip "
+        "and does not give up on you when life gets in the way.</b>\n\n"
         "⚡ A set is logged in a couple of taps\n"
         "🎯 For the next workout you get the weight and reps from your own history\n"
         "🧠 Every tip comes with an explanation of why. "
         "The numbers are calculated by an algorithm, not by AI\n"
+        "🤝 Missed a week, got sick, went away? No problem: I will show how to come back "
+        "without getting hurt\n"
         "🏆 Records and the load on your muscles are always in front of you\n\n"
         "You always decide. Shall we start?"
     ),
+}
+# Shown on the empty chat before «Start» (up to 512 characters) and in the profile of the bot
+# (up to 120): the face of the product, in the words of its main promise.
+BOT_DESCRIPTION = {
+    "ru": (
+        "Trainy — тренер, который объясняет каждый совет и не бросает, когда жизнь мешает.\n\n"
+        "Записывай подходы за пару касаний и получай вес и повторения на следующую "
+        "тренировку по своей истории. Пропустил, заболел, уехал — не страшно: подскажу, "
+        "как вернуться без травмы. Цифры считает алгоритм, а не ИИ."
+    ),
+    "en": (
+        "Trainy is a coach that explains every tip and does not give up on you when life gets "
+        "in the way.\n\n"
+        "Log sets in a couple of taps and get the weight and reps for your next workout from "
+        "your own history. Missed a week, got sick, went away? No problem: I will show how to "
+        "come back without getting hurt. The numbers are calculated by an algorithm, not by AI."
+    ),
+}
+BOT_SHORT_DESCRIPTION = {
+    "ru": "Тренер, который объясняет каждый совет и не бросает, когда жизнь мешает",
+    "en": "A coach that explains every tip and stays with you when life gets in the way",
 }
 FILE_RECEIVED = {
     "ru": "Файл получен: тренировок {workouts}, подходов {sets}.\n"
@@ -217,7 +243,10 @@ PROGRESS_TITLE = {
     "ru": "Прогресс изменился после тренировки:",
     "en": "Your progress changed after the workout:",
 }
-PROGRESS_NEW = {"ru": "{name}: теперь видно, {after}", "en": "{name}: now it shows, {after}"}
+PROGRESS_NEW = {
+    "ru": "🎉 {name}: первый разбор готов, {after}",
+    "en": "🎉 {name}: the first review is ready, {after}",
+}
 PROGRESS_LINE = {"ru": "{name}: {before} → {after}", "en": "{name}: {before} → {after}"}
 # The typical result as a weight for one repetition, when it moved.
 PROGRESS_LEVEL = {

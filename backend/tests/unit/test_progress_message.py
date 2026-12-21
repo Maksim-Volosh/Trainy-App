@@ -19,7 +19,7 @@ def test_a_change_is_told_in_the_words_of_the_user() -> None:
 def test_first_data_is_told_differently() -> None:
     text = progress_message([ProgressLine("Squat", "low_data", "growing")], "en")
     assert text is not None
-    assert "Squat: now it shows, confident growth" in text
+    assert "Squat: the first review is ready, confident growth" in text
 
 
 def test_the_message_stays_short() -> None:
