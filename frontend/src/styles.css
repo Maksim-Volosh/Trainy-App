@@ -5469,3 +5469,128 @@ button.card.admin-person {
   flex-direction: column;
   gap: var(--s1);
 }
+
+/* The path to the first review */
+.path {
+  display: grid;
+  gap: var(--s3);
+}
+.path-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.path-head h2 {
+  margin: 0;
+}
+.path-count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  background: none;
+  border: 0;
+  padding: var(--s1) 0;
+  color: var(--muted);
+  min-height: 44px;
+}
+.path-bar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.path-bar li {
+  height: 6px;
+  border-radius: var(--r1, 3px);
+  background: var(--line);
+  transition: background 0.3s;
+}
+.path-bar li.done {
+  background: var(--good);
+}
+.path-bar li.next {
+  background: var(--accent);
+}
+.path-bar li.skipped {
+  background: var(--line-strong);
+}
+.path-message {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+  color: var(--good);
+}
+.path-next {
+  display: grid;
+  gap: var(--s2);
+}
+.path-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.path-list {
+  display: grid;
+  gap: var(--s2);
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+.path-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.path-list li.ahead .path-text {
+  opacity: 0.6;
+}
+.path-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.path-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+}
+.path-list li.done .path-tick {
+  background: var(--good);
+  border-color: var(--good);
+  color: #fff;
+}
+.path-tick svg {
+  width: 14px;
+  height: 14px;
+}
+@keyframes path-pulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.path.celebrate {
+  animation: path-pulse 0.8s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .path.celebrate {
+    animation: none;
+  }
+  .path-bar li {
+    transition: none;
+  }
+}

@@ -64,3 +64,26 @@ export function canAddToHome(): Promise<boolean> {
 export function addToHome(): void {
   window.Telegram?.WebApp.addToHomeScreen();
 }
+
+/** Where the icon on the home screen of the phone stands: there, can be put, or not possible here. */
+export function homeScreenState(): Promise<'added' | 'can' | 'unsupported'> {
+  const app = window.Telegram?.WebApp;
+  if (!(app?.initData && app.isVersionAtLeast('8.0'))) return Promise.resolve('unsupported');
+  return new Promise((resolve) => {
+    try {
+      app.checkHomeScreenStatus((status) =>
+        resolve(status === 'added' ? 'added' : status === 'unsupported' ? 'unsupported' : 'can'),
+      );
+    } catch {
+      resolve('unsupported');
+    }
+  });
+}
+
+/** Calls back when the user has put the icon on the home screen; returns the way to stop. */
+export function onHomeScreenAdded(callback: () => void): () => void {
+  const app = window.Telegram?.WebApp;
+  if (!app?.onEvent) return () => undefined;
+  app.onEvent('homeScreenAdded', callback);
+  return () => app.offEvent('homeScreenAdded', callback);
+}

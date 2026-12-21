@@ -402,6 +402,9 @@ export type AdminPerson = Schemas['PersonData'];
 export type AdminPersonDetail = Schemas['PersonDetailResponse'];
 export type AdminAccessRequest = Schemas['AccessRequestData'];
 export type AdminSurvey = Schemas['SurveyResponse'];
+export type StartPath = Schemas['PathResponse'];
+export type PathStepId = Schemas['StepId'];
+export type PathMilestone = Schemas['Milestone'];
 
 export const getAdminStats = (days: number, withoutMe: boolean) =>
   request<AdminStats>('GET', `/admin/stats?days=${days}&without_me=${withoutMe}`);
@@ -414,6 +417,24 @@ export const getAdminPerson = (id: number) =>
 
 export const getAdminSurvey = (withoutMe: boolean) =>
   request<AdminSurvey>('GET', `/admin/survey?without_me=${withoutMe}`);
+
+export const getStartPath = (day: string) =>
+  request<StartPath | null>('GET', `/me/path?today=${day}`);
+
+export const skipPathStep = (step: PathStepId) => request<void>('POST', '/me/path/skip', { step });
+
+export const unskipPathStep = (step: PathStepId) =>
+  request<void>('POST', '/me/path/unskip', { step });
+
+export const hideStartPath = () => request<void>('POST', '/me/path/hide');
+
+export const startFromZero = () => request<void>('POST', '/me/path/history-none');
+
+export const setPathIcon = (state: 'added' | 'can' | 'unsupported') =>
+  request<void>('POST', '/me/path/icon', { state });
+
+export const ackStartPath = (news: PathStepId[], celebrated: PathMilestone[]) =>
+  request<void>('POST', '/me/path/ack', { news, celebrated });
 
 export const getAdminAccessRequests = () =>
   request<AdminAccessRequest[]>('GET', '/admin/access-requests');

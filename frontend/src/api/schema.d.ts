@@ -73,6 +73,125 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/me/path': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Path */
+    get: operations['get_path_api_me_path_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/me/path/skip': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Skip Step */
+    post: operations['skip_step_api_me_path_skip_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/me/path/unskip': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Unskip Step */
+    post: operations['unskip_step_api_me_path_unskip_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/me/path/hide': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Hide Path */
+    post: operations['hide_path_api_me_path_hide_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/me/path/history-none': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Start From Zero */
+    post: operations['start_from_zero_api_me_path_history_none_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/me/path/icon': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Set Icon */
+    post: operations['set_icon_api_me_path_icon_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/me/path/ack': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Acknowledge */
+    post: operations['acknowledge_api_me_path_ack_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/me/weights': {
     parameters: {
       query?: never;
@@ -2151,6 +2270,12 @@ export interface components {
       /** Blue */
       blue: number;
     };
+    /**
+     * IconState
+     * @description What the app told about putting itself on the home screen of the phone.
+     * @enum {string}
+     */
+    IconState: 'added' | 'can' | 'unsupported';
     /** ImportPreviewResponse */
     ImportPreviewResponse: {
       /** Id */
@@ -2326,6 +2451,11 @@ export interface components {
      */
     MatchConfidence: 'exact' | 'guess' | 'none';
     /**
+     * Milestone
+     * @enum {string}
+     */
+    Milestone: 'base' | 'training' | 'review';
+    /**
      * MovementType
      * @enum {string}
      */
@@ -2478,6 +2608,56 @@ export interface components {
        * Format: date
        */
       since: string;
+    };
+    /** PathAckRequest */
+    PathAckRequest: {
+      /**
+       * News
+       * @default []
+       */
+      news: components['schemas']['StepId'][];
+      /**
+       * Celebrated
+       * @default []
+       */
+      celebrated: components['schemas']['Milestone'][];
+    };
+    /** PathIconRequest */
+    PathIconRequest: {
+      state: components['schemas']['IconState'];
+    };
+    /** PathResponse */
+    PathResponse: {
+      /** Steps */
+      steps: components['schemas']['PathStepData'][];
+      /** Done */
+      done: number;
+      /** Total */
+      total: number;
+      next_id: components['schemas']['StepId'] | null;
+      /** Milestones Done */
+      milestones_done: components['schemas']['Milestone'][];
+      /** News */
+      news: components['schemas']['StepId'][];
+      celebrate: components['schemas']['Milestone'] | null;
+      /** Intro */
+      intro: boolean;
+      /** Finished */
+      finished: boolean;
+      /** Own Workouts */
+      own_workouts: number;
+      /** Workouts To Review */
+      workouts_to_review: number;
+    };
+    /** PathStepData */
+    PathStepData: {
+      id: components['schemas']['StepId'];
+      milestone: components['schemas']['Milestone'];
+      state: components['schemas']['StepState'];
+    };
+    /** PathStepRequest */
+    PathStepRequest: {
+      step: components['schemas']['StepId'];
     };
     /** PersonData */
     PersonData: {
@@ -3055,6 +3235,26 @@ export interface components {
      * @enum {string}
      */
     Status: 'growing' | 'slow' | 'holding' | 'plateau' | 'decline' | 'low_data';
+    /**
+     * StepId
+     * @enum {string}
+     */
+    StepId:
+      | 'hello'
+      | 'profile'
+      | 'program'
+      | 'history'
+      | 'icon'
+      | 'first_workout'
+      | 'article'
+      | 'second_workout'
+      | 'reminder'
+      | 'review';
+    /**
+     * StepState
+     * @enum {string}
+     */
+    StepState: 'done' | 'next' | 'ahead' | 'skipped';
     /** SuggestionData */
     SuggestionData: {
       /** Weight */
@@ -3750,6 +3950,236 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['EventData'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_path_api_me_path_get: {
+    parameters: {
+      query: {
+        today: string;
+      };
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PathResponse'] | null;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  skip_step_api_me_path_skip_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PathStepRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  unskip_step_api_me_path_unskip_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PathStepRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  hide_path_api_me_path_hide_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  start_from_zero_api_me_path_history_none_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  set_icon_api_me_path_icon_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PathIconRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  acknowledge_api_me_path_ack_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PathAckRequest'];
       };
     };
     responses: {
