@@ -64,3 +64,24 @@ test('draws nothing when the server has no path', async () => {
   await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
   expect(container.querySelector('.path')).toBeNull();
 });
+
+test('before the first workout it asks whether the working weight is known and saves the answer', async () => {
+  const steps = STEPS.map((s, i) => ({ ...s, state: i < 3 ? 'done' : i === 3 ? 'next' : 'ahead' }));
+  const fetch = vi.fn((url: string, init?: RequestInit) => {
+    const get = !init?.method || init.method === 'GET';
+    if (!get) return Promise.resolve(new Response(null, { status: 204 }));
+    const body = url.startsWith('/api/me/path')
+      ? path({ steps, next_id: 'first_workout', done: 3 })
+      : { first_weight_help: null };
+    return Promise.resolve(new Response(JSON.stringify(body)));
+  });
+  vi.stubGlobal('fetch', fetch);
+  render(<StartPathCard {...props} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Да, знаю' }));
+  await vi.waitFor(() => {
+    const put = fetch.mock.calls.find(
+      ([url, init]) => url === '/api/coach-settings' && init?.method === 'PUT',
+    );
+    expect(JSON.parse(put?.[1]?.body as string).first_weight_help).toBe(false);
+  });
+});

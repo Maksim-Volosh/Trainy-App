@@ -14,7 +14,7 @@ import {
   type PathStepId,
   type StartPath,
 } from '../api/client';
-import { Sheet } from '../components';
+import { Chips, Sheet } from '../components';
 import { today } from '../format';
 import { t } from '../i18n';
 import { Icon } from '../icons';
@@ -33,6 +33,44 @@ interface Props {
 const rank = (state: string) => (state === 'done' ? 0 : state === 'next' ? 1 : 2);
 const MILESTONES: PathMilestone[] = ['base', 'training', 'review'];
 const CELEBRATE_MS = 1600;
+
+type Know = 'help' | 'know';
+
+/** One question before the first workout: does the person know the working weight. */
+function KnowsWeight() {
+  const [picked, setPicked] = useState<Know | null>(null);
+  useEffect(() => {
+    let alive = true;
+    getCoachSettings()
+      .then((coach) => {
+        const set = coach.first_weight_help;
+        if (alive && set !== null && set !== undefined) setPicked(set ? 'help' : 'know');
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const pick = (value: Know) => {
+    setPicked(value);
+    getCoachSettings()
+      .then((coach) => saveCoachSettings({ ...coach, first_weight_help: value === 'help' }))
+      .catch(() => undefined);
+  };
+  return (
+    <div className="path-know">
+      <small className="hint">{t('path.know.title')}</small>
+      <Chips
+        name={t('path.know.title')}
+        values={['help', 'know'] as Know[]}
+        selected={picked}
+        label={(value) => t(`path.know.${value}`)}
+        onSelect={pick}
+      />
+      {picked && <small className="hint">{t(`path.know.${picked}Hint`)}</small>}
+    </div>
+  );
+}
 
 /** The card on Today for a newcomer: the way to the first review and the one step to take now. */
 export function StartPathCard({ version, onPrograms, onImport, onBody }: Props) {
@@ -170,6 +208,7 @@ export function StartPathCard({ version, onPrograms, onImport, onBody }: Props) 
         <div className="path-next">
           <strong>{t(titleKey(next))}</strong>
           <small className="hint">{t(gainKey(next))}</small>
+          {next === 'first_workout' && <KnowsWeight />}
           {hasAction(next) && (
             <div className="path-actions">
               <button type="button" onClick={() => act(next)}>

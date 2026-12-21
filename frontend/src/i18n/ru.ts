@@ -1801,6 +1801,11 @@ export const ru = {
   'path.icon.gain': 'Откроешь за секунду, как приложение',
   'path.icon.action': 'Добавить',
   'path.icon.done': 'Иконка на экране: открывается за секунду',
+  'path.know.title': 'Знаешь свой рабочий вес?',
+  'path.know.help': 'Нет, подскажи',
+  'path.know.know': 'Да, знаю',
+  'path.know.helpHint': 'Начни с лёгкого, вес подскажу и объясню почему.',
+  'path.know.knowHint': 'Начни с него, я поправлю по ходу.',
   'path.first_workout.title': 'Первая тренировка',
   'path.first_workout.gain':
     'Запишу точку отсчёта, от неё считаем рост. Хватит и одного упражнения',

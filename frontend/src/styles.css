@@ -5471,6 +5471,10 @@ button.card.admin-person {
 }
 
 /* The path to the first review */
+.path-know {
+  display: grid;
+  gap: var(--s2);
+}
 .path {
   display: grid;
   gap: var(--s3);
