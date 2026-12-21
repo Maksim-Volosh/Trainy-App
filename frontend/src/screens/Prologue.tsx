@@ -85,36 +85,6 @@ function GapScene({ stage }: { stage: number }) {
   );
 }
 
-/** "Notices a plateau": the line goes flat, a chip says since when, advice slides up. */
-const PLATEAU_TIMES = [420, 1080, 1620, 2160] as const;
-function PlateauScene({ stage }: { stage: number }) {
-  return (
-    <div className="demo-card chart">
-      <div className="chart-box">
-        <svg viewBox="0 0 300 150" aria-hidden="true">
-          <line className="grid" x1="10" x2="290" y1="40" y2="40" />
-          <line className="grid" x1="10" x2="290" y1="90" y2="90" />
-          <line className="grid" x1="10" x2="290" y1="140" y2="140" />
-          <path className={`shelf ${on(stage >= 2) ?? ''}`} d="M130 66 H290" />
-          <path
-            className={`draw ${on(stage >= 1) ?? ''}`}
-            pathLength="100"
-            d="M10 118 L50 102 L90 86 L130 66 L170 64 L210 65 L250 64 L290 65"
-          />
-        </svg>
-        <span className={`demo-chip flat ${on(stage >= 3) ?? ''}`}>{t('scene.plateau.chip')}</span>
-      </div>
-      <div className={`demo-advice ${on(stage >= 4) ?? ''}`}>
-        <Icon name="bulb" />
-        <span>
-          <b>{t('scene.plateau.title')}</b>
-          {t('scene.plateau.advice')}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 /** "Your time": the workout shrinks to the time there is, and what is left is what matters. */
 const TIME_TIMES = [480, 1020, 1620, 2160] as const;
 const LIFTS: TranslationKey[] = [
@@ -149,24 +119,23 @@ function TimeScene({ stage }: { stage: number }) {
   );
 }
 
-/** "Not just a diary": the trainer and the four rules it keeps. */
-const RULES_TIMES = [420, 690, 960, 1230] as const;
-const RULES: { icon: IconName; text: TranslationKey }[] = [
-  { icon: 'target', text: 'scene.rules.counts' },
-  { icon: 'bulb', text: 'scene.rules.explains' },
-  { icon: 'user', text: 'scene.rules.you' },
-  { icon: 'shield', text: 'scene.rules.pain' },
+/** "What opens and when": the ladder of the first workouts, one rung after another. */
+const UNLOCK_TIMES = [420, 960, 1500, 1860] as const;
+const UNLOCK: { icon: IconName; text: TranslationKey }[] = [
+  { icon: 'target', text: 'scene.unlock.first' },
+  { icon: 'check', text: 'scene.unlock.second' },
+  { icon: 'bulb', text: 'scene.unlock.sixth' },
 ];
-function RulesScene({ stage }: { stage: number }) {
+function UnlockScene({ stage }: { stage: number }) {
   return (
     <div className="demo-rules">
       <ul>
-        {RULES.map((rule, index) => (
-          <li key={rule.text} className={on(stage > index)}>
+        {UNLOCK.map((rung, index) => (
+          <li key={rung.text} className={on(stage > index)}>
             <span className="cell-icon">
-              <Icon name={rule.icon} />
+              <Icon name={rung.icon} />
             </span>
-            {t(rule.text)}
+            {t(rung.text)}
           </li>
         ))}
       </ul>
@@ -187,28 +156,22 @@ const SLIDES: {
     scene: (stage) => <WeightScene stage={stage} />,
   },
   {
+    title: 'tour.unlock.title',
+    text: 'tour.unlock.text',
+    times: UNLOCK_TIMES,
+    scene: (stage) => <UnlockScene stage={stage} />,
+  },
+  {
     title: 'tour.gap.title',
     text: 'tour.gap.text',
     times: GAP_TIMES,
     scene: (stage) => <GapScene stage={stage} />,
   },
   {
-    title: 'tour.plateau.title',
-    text: 'tour.plateau.text',
-    times: PLATEAU_TIMES,
-    scene: (stage) => <PlateauScene stage={stage} />,
-  },
-  {
     title: 'tour.time.title',
     text: 'tour.time.text',
     times: TIME_TIMES,
     scene: (stage) => <TimeScene stage={stage} />,
-  },
-  {
-    title: 'tour.rules.title',
-    text: 'tour.rules.text',
-    times: RULES_TIMES,
-    scene: (stage) => <RulesScene stage={stage} />,
   },
 ];
 

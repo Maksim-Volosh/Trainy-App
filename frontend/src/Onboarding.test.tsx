@@ -30,22 +30,22 @@ test('the welcome has one button and no way to skip', () => {
   expect(screen.queryByText(/Пропустить/)).toBeNull();
 });
 
-test('five scenes lead to the questions, and the scenes can be paged back', () => {
+test('four scenes lead to the questions, and the scenes can be paged back', () => {
   render(<Onboarding profile={profile} onDone={() => undefined} />);
   fireEvent.click(screen.getByText('Начать'));
   // Every scene is in the page; only the one on view is open to focus and to a reader.
   const open = () =>
     [...document.querySelectorAll('.slide')].map((slide) => !slide.hasAttribute('inert'));
-  expect(open()).toEqual([true, false, false, false, false]);
+  expect(open()).toEqual([true, false, false, false]);
 
   fireEvent.click(screen.getByText('Дальше'));
-  expect(open()).toEqual([false, true, false, false, false]);
+  expect(open()).toEqual([false, true, false, false]);
   fireEvent.keyDown(window, { key: 'ArrowLeft' });
-  expect(open()).toEqual([true, false, false, false, false]);
+  expect(open()).toEqual([true, false, false, false]);
 
-  for (let step = 0; step < 4; step += 1)
+  for (let step = 0; step < 3; step += 1)
     fireEvent.click(screen.getByText(/^Дальше$|^Познакомимся$/));
-  expect(open()).toEqual([false, false, false, false, true]);
+  expect(open()).toEqual([false, false, false, true]);
 
   fireEvent.click(screen.getByText('Познакомимся'));
   // The questions begin, with the trainer asking.
