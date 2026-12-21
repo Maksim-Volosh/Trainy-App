@@ -63,6 +63,8 @@ class AdminStatsResponse(BaseModel):
     daily_opens: list[CountData]
     tour: list[CountData]
     onboarding_steps: list[CountData]
+    path_done: list[CountData]
+    path_skipped: list[CountData]
     at_risk: int
     pending_requests: int
     db_megabytes: float

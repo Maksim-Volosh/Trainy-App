@@ -1448,6 +1448,10 @@ export interface components {
       tour: components['schemas']['CountData'][];
       /** Onboarding Steps */
       onboarding_steps: components['schemas']['CountData'][];
+      /** Path Done */
+      path_done: components['schemas']['CountData'][];
+      /** Path Skipped */
+      path_skipped: components['schemas']['CountData'][];
       /** At Risk */
       at_risk: number;
       /** Pending Requests */

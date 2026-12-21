@@ -85,6 +85,8 @@ class AdminStats:
     daily_opens: list[CountItem] = field(default_factory=list)
     tour: list[CountItem] = field(default_factory=list)
     onboarding_steps: list[CountItem] = field(default_factory=list)
+    path_done: list[CountItem] = field(default_factory=list)
+    path_skipped: list[CountItem] = field(default_factory=list)
     at_risk: int = 0
     pending_requests: int = 0
     db_megabytes: float = 0

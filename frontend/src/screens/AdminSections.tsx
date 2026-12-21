@@ -14,6 +14,20 @@ const FUNNEL: Record<string, string> = {
   first_workout: 'Первая тренировка',
   three_workouts: 'Три тренировки и больше',
   came_back: 'Тренировались в двух неделях',
+  second_in_week: 'Вторая тренировка в первые 7 дней',
+};
+
+const PATH_STEPS: Record<string, string> = {
+  hello: 'Знакомство',
+  profile: 'Вес и рост',
+  program: 'Программа',
+  history: 'История',
+  icon: 'Иконка на экране',
+  first_workout: 'Первая тренировка',
+  article: 'Статья',
+  second_workout: 'Вторая тренировка',
+  reminder: 'Напоминание',
+  review: 'Первый разбор',
 };
 
 const OUTCOMES: Record<string, string> = {
@@ -152,6 +166,14 @@ export function Funnel({ stats }: { stats: AdminStats }) {
         <Bars
           rows={named(stats.onboarding_steps).map((r) => ({ ...r, label: `Шаг ${r.label}` }))}
         />
+      </Block>
+      <Block
+        title="Путь к первому разбору"
+        hint="Сколько разных людей прошли каждый шаг и сколько отложили («Позже»), за период."
+      >
+        <Bars rows={named(stats.path_done, PATH_STEPS)} />
+        <h3 className="label">Отложили</h3>
+        <Bars rows={named(stats.path_skipped, PATH_STEPS)} />
       </Block>
       <Block title="Заходы по дням" hint="Сколько людей открыло приложение, 14 дней.">
         <Columns

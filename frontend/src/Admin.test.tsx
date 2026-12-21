@@ -36,6 +36,8 @@ const STATS = {
   daily_opens: [],
   tour: [],
   onboarding_steps: [],
+  path_done: [],
+  path_skipped: [],
   at_risk: 1,
   pending_requests: 0,
   db_megabytes: 12,

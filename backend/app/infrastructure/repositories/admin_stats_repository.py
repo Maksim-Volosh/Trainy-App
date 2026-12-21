@@ -374,10 +374,14 @@ class AdminStatsRepository(IAdminStatsRepository):
               count(*) FILTER (WHERE EXISTS (SELECT 1 FROM programs p WHERE p.user_id = u.id)) AS program,
               count(*) FILTER (WHERE wk.n >= 1) AS first_workout,
               count(*) FILTER (WHERE wk.n >= 3) AS three_workouts,
-              count(*) FILTER (WHERE wk.weeks >= 2) AS came_back
+              count(*) FILTER (WHERE wk.weeks >= 2) AS came_back,
+              count(*) FILTER (WHERE wk.n >= 2
+                AND wk.second_on <= wk.first_on + 7) AS second_in_week
             FROM users u
             LEFT JOIN LATERAL (
-              SELECT count(*) AS n, count(DISTINCT date_trunc('week', performed_on)) AS weeks
+              SELECT count(*) AS n, count(DISTINCT date_trunc('week', performed_on)) AS weeks,
+                min(performed_on) AS first_on,
+                (array_agg(performed_on ORDER BY performed_on))[2] AS second_on
               FROM workouts w WHERE w.user_id = u.id AND w.source <> 'import'
             ) wk ON true
             WHERE u.id IN ({_USERS})
@@ -496,6 +500,22 @@ class AdminStatsRepository(IAdminStatsRepository):
             ex=ex,
             since=since,
         )
+        path_done = await self._rows(
+            f"""SELECT detail, count(DISTINCT user_id) FROM events
+                WHERE name = 'path_step_done' AND detail IS NOT NULL
+                  AND created_at >= CAST(:since AS date) AND user_id IN ({_USERS})
+                GROUP BY 1 ORDER BY 2 DESC, 1""",
+            ex=ex,
+            since=since,
+        )
+        path_skipped = await self._rows(
+            f"""SELECT detail, count(DISTINCT user_id) FROM events
+                WHERE name = 'path_skip' AND detail IS NOT NULL
+                  AND created_at >= CAST(:since AS date) AND user_id IN ({_USERS})
+                GROUP BY 1 ORDER BY 2 DESC, 1""",
+            ex=ex,
+            since=since,
+        )
         weekly = await self._weekly(_week_start(today) - timedelta(weeks=_WEEKS - 1), today, ex)
         people = await self.people(now, excluded)
         shares = [p.adherence for p in people if p.adherence is not None]
@@ -527,6 +547,7 @@ class AdminStatsRepository(IAdminStatsRepository):
                     "first_workout",
                     "three_workouts",
                     "came_back",
+                    "second_in_week",
                 )
             ],
             weekly=weekly[-_WEEKS:],
@@ -541,6 +562,8 @@ class AdminStatsRepository(IAdminStatsRepository):
             daily_opens=_items(opens),
             tour=_items(tour),
             onboarding_steps=_items(steps),
+            path_done=_items(path_done),
+            path_skipped=_items(path_skipped),
             at_risk=sum(p.risk is not None for p in people),
             pending_requests=base.pending,
             db_megabytes=float(base.db_mb),

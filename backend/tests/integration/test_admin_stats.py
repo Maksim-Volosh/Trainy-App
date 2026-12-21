@@ -28,6 +28,8 @@ async def test_the_statistics_count_people_and_leave_the_admin_out(
     assert with_me["users_total"] == without_me["users_total"] + 1
     assert [s["key"] for s in without_me["funnel"]][:2] == ["registered", "onboarded"]
     assert len(without_me["weekly"]) == 12
+    assert without_me["funnel"][-1]["key"] == "second_in_week"
+    assert without_me["path_done"] == [] and without_me["path_skipped"] == []
 
     people = (await client.get("/api/admin/people", headers=admin)).json()
     assert len(people) == without_me["users_total"]
