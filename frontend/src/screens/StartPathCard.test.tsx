@@ -39,7 +39,7 @@ function serve(body: object | null) {
   return fetch;
 }
 
-const props = { version: 0, onPrograms: vi.fn(), onImport: vi.fn(), onSettings: vi.fn() };
+const props = { version: 0, onPrograms: vi.fn(), onImport: vi.fn(), onBody: vi.fn() };
 
 beforeEach(() => {
   localStorage.setItem('trainy.language', 'ru');
@@ -54,8 +54,8 @@ test('shows the count and the one next step, which opens the profile', async () 
   serve(path());
   render(<StartPathCard {...props} />);
   expect(await screen.findByText('1 из 5')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Заполнить' }));
-  expect(props.onSettings).toHaveBeenCalledWith('about');
+  fireEvent.click(screen.getByRole('button', { name: 'Указать' }));
+  expect(props.onBody).toHaveBeenCalled();
 });
 
 test('draws nothing when the server has no path', async () => {

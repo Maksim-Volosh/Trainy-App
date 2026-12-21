@@ -37,7 +37,6 @@ import { ShortTimeSheet, usualBudget } from './ShortTime';
 import { reasonText } from './SuggestionBlock';
 import { Icon } from '../icons';
 import { StartPathCard } from './StartPathCard';
-import type { SettingsSection } from './ProfileScreen';
 
 interface Props {
   name: string;
@@ -46,7 +45,6 @@ interface Props {
   onOpenExercise: (id: number) => void;
   onPrograms: () => void;
   onImport: () => void;
-  onSettings: (section: SettingsSection) => void;
   /** The sets of the week, in the progress tab. */
   onWeek: () => void;
   /** The journal of weighings. */
@@ -263,7 +261,6 @@ export function TodayScreen({
   onOpenExercise,
   onPrograms,
   onImport,
-  onSettings,
   onWeek,
   onBodyWeight,
   onHelp,
@@ -391,7 +388,7 @@ export function TodayScreen({
           version={version}
           onPrograms={onPrograms}
           onImport={onImport}
-          onSettings={onSettings}
+          onBody={onBodyWeight}
         />
       )}
       {/* One question at a time: the pause and the missed workout come first. */}

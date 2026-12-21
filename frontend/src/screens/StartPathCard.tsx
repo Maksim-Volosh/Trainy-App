@@ -21,14 +21,13 @@ import { Icon } from '../icons';
 import { openKnowledge } from '../knowledge/open';
 import { addToHome, homeScreenState, onHomeScreenAdded } from '../telegram';
 import { track } from '../track';
-import type { SettingsSection } from './ProfileScreen';
 import { canSkip, doneKey, gainKey, hasAction, titleKey } from './startPath';
 
 interface Props {
   version: number;
   onPrograms: () => void;
   onImport: () => void;
-  onSettings: (section: SettingsSection) => void;
+  onBody: () => void;
 }
 
 const rank = (state: string) => (state === 'done' ? 0 : state === 'next' ? 1 : 2);
@@ -36,7 +35,7 @@ const MILESTONES: PathMilestone[] = ['base', 'training', 'review'];
 const CELEBRATE_MS = 1600;
 
 /** The card on Today for a newcomer: the way to the first review and the one step to take now. */
-export function StartPathCard({ version, onPrograms, onImport, onSettings }: Props) {
+export function StartPathCard({ version, onPrograms, onImport, onBody }: Props) {
   const [path, setPath] = useState<StartPath | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [celebrating, setCelebrating] = useState(false);
@@ -126,7 +125,7 @@ export function StartPathCard({ version, onPrograms, onImport, onSettings }: Pro
       )
       .then(reload, () => undefined);
   const act = (id: PathStepId) => {
-    if (id === 'profile') onSettings('about');
+    if (id === 'profile') onBody();
     else if (id === 'program') onPrograms();
     else if (id === 'history') onImport();
     else if (id === 'icon') addToHome();

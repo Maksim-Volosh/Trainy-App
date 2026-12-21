@@ -233,7 +233,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             onOpenExercise={openExercise}
             onPrograms={() => toRoot('programs')}
             onImport={() => push({ name: 'import' })}
-            onSettings={(section) => push({ name: 'settings', section })}
             onWeek={openWeek}
             onBodyWeight={() => push({ name: 'bodyWeight' })}
             onHelp={() => push({ name: 'help', topic: 'today' })}
