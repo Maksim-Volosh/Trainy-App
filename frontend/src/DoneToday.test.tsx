@@ -87,3 +87,39 @@ test('names what was skipped and asks why', async () => {
   screen.getByText('Почему пропустил «Подъём штанги на бицепс»?');
   screen.getByRole('button', { name: 'Болею' });
 });
+
+test('a workout with more repetitions than the last time says so, a worse one says nothing', async () => {
+  const exercise = WORKOUT.exercises[0];
+  const set = (id: number, reps: number) => ({
+    id,
+    type: 'work',
+    weight: 60,
+    reps,
+    reps_in_reserve: null,
+    note: null,
+    record: null,
+  });
+  const last = { workout_id: 5, performed_on: '2026-12-08', sets: [set(7, 10), set(8, 9)] };
+  const serve = (sets: ReturnType<typeof set>[]) =>
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify({ ...WORKOUT, exercises: [{ ...exercise, sets, recent: [last] }] }),
+          ),
+        ),
+      ),
+    );
+
+  serve([set(1, 11), set(2, 9)]);
+  render(<DoneToday id={11} />);
+  expect(await screen.findByText(/Больше, чем в прошлый раз/)).toBeTruthy();
+  expect(screen.getByText(/Повторов в сумме: 20, было 19/)).toBeTruthy();
+  cleanup();
+
+  serve([set(1, 9), set(2, 9)]);
+  render(<DoneToday id={11} />);
+  await screen.findByText(WORKOUT.exercises[0].name);
+  expect(screen.queryByText(/Больше, чем в прошлый раз/)).toBeNull();
+});

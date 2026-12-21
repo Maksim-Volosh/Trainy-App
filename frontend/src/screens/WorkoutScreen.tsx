@@ -361,6 +361,7 @@ export function WorkoutScreen(props: Props) {
         }}
         active={active}
         askReserve={askReserve}
+        beginner={profile?.experience === 'beginner' || profile?.experience === 'up_to_year'}
         reserveHint={askReserve && reserveHintFor(id)}
         actions={actionsFor(item)}
         startReplacing={active && item.exercise_id === replacing}

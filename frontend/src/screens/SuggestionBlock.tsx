@@ -4,6 +4,7 @@ import { keepRange, setPlannedSets, type History, type Suggestion } from '../api
 import { formatDate, formatWeight, paramText, weightText } from '../format';
 import { t } from '../i18n';
 import { conclusion, repsText } from './conclusion';
+import { lastReps } from './beatLast';
 import { typeMark } from './SetRow';
 
 type Reason = Suggestion['reasons'][number];
@@ -135,14 +136,26 @@ interface Props {
   compact?: boolean;
   /** Advice after a set is on screen: the weight of next time would compete with it. */
   advised?: boolean;
+  /** A beginner is given a goal that can be won today instead of the way to the next weight. */
+  beginner?: boolean;
 }
 
-export function SuggestionBlock({ suggestion, exerciseId, history = [], compact, advised }: Props) {
+export function SuggestionBlock({
+  suggestion,
+  exerciseId,
+  history = [],
+  compact,
+  advised,
+  beginner,
+}: Props) {
   const [open, setOpen] = useState(false);
   const { weight, reasons } = suggestion;
   const reps = repsText(suggestion);
   // The warning matters even when "why" is closed.
   const warning = reasons.find((reason) => reason.code === 'injury_warning');
+  // Same weight again: the goal for a beginner is one repetition more than last time.
+  const beat =
+    beginner && suggestion.main === 'add_reps' ? lastReps(history[0]?.sets, weight) : null;
 
   if (weight === null) {
     return (
@@ -183,7 +196,7 @@ export function SuggestionBlock({ suggestion, exerciseId, history = [], compact,
       )}
       {warning && <p className="error">{reasonText(warning, suggestion)}</p>}
       <p>
-        {conclusion(suggestion)}
+        {beat ? t('hint.beatLast', { reps: beat }) : conclusion(suggestion)}
         {compact && <> {why}</>}
       </p>
       {exerciseId !== undefined && <PlanQuestion suggestion={suggestion} exerciseId={exerciseId} />}

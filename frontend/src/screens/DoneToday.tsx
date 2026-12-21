@@ -7,6 +7,7 @@ import { formatTimedSet, formatWeight, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SkippedList, WhySkipped } from './Skipped';
+import { beatLast } from './beatLast';
 import { typeMark } from './SetRow';
 import { Icon } from '../icons';
 import { ShareButton } from '../ShareButton';
@@ -90,6 +91,15 @@ export function DoneToday({ id }: { id: number }) {
         {exercises.map((item) => (
           <section key={item.id}>
             <h3>{item.name}</h3>
+            {(() => {
+              const beat = beatLast(item.sets, item.recent[0]?.sets);
+              return beat ? (
+                <p className="beat">
+                  <Icon name="check" />
+                  <span>{t('done.beat', { now: `${beat.now}`, before: `${beat.before}` })}</span>
+                </p>
+              ) : null;
+            })()}
             <ul className="done-sets">
               {item.sets.map((set, index) => {
                 // A set to failure is named so; a warm-up is not asked about the reserve.

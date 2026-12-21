@@ -94,6 +94,8 @@ interface Props {
   active: boolean;
   /** Ask how many repetitions were left; the user may switch this off. */
   askReserve: boolean;
+  /** A beginner sees a goal that can be won today. */
+  beginner?: boolean;
   /** Explain the question about the reserve. */
   reserveHint?: boolean;
   actions: ExerciseActions;
@@ -923,6 +925,7 @@ export function ExerciseBlock(props: Props) {
           exerciseId={item.exercise_id}
           history={item.recent}
           compact
+          beginner={props.beginner}
           advised={item.adjustment != null}
         />
       )}
