@@ -81,75 +81,77 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
   };
 
   return (
-    <form className="card" onSubmit={submit} onChange={() => setStatus('idle')}>
-      <h2>{t('card.settings')}</h2>
-      <label>
-        {t('card.note')}
-        <textarea
-          value={note}
-          maxLength={500}
-          rows={2}
-          placeholder={t('card.noteHint')}
-          onChange={(event) => setNote(event.target.value)}
-        />
-      </label>
-      <div className="row">
-        {weighted && (
-          <label>
-            {t('card.step')}
-            <input
-              inputMode="decimal"
-              value={step}
-              placeholder={weightText(defaults.step)}
-              onChange={(event) => setStep(event.target.value)}
-            />
-          </label>
-        )}
+    <details className="card">
+      <summary>{t('card.settings')}</summary>
+      <form className="stack" onSubmit={submit} onChange={() => setStatus('idle')}>
         <label>
-          {t('card.rest')}
-          <input
-            inputMode="numeric"
-            value={rest}
-            placeholder={defaults.rest_seconds.toString()}
-            onChange={(event) => setRest(event.target.value)}
+          {t('card.note')}
+          <textarea
+            value={note}
+            maxLength={500}
+            rows={2}
+            placeholder={t('card.noteHint')}
+            onChange={(event) => setNote(event.target.value)}
           />
         </label>
-      </div>
-      <p className="hint">
-        {settings.rest_seconds === null
-          ? t('card.restDefault', { count: `${defaults.rest_seconds}` })
-          : t('card.restOwn', { count: `${settings.rest_seconds}` })}
-      </p>
-      {weighted && (
-        <label>
-          {t('form.weightType')}
-          <select
-            value={weightType}
-            onChange={(event) => setWeightType(event.target.value as WeightType)}
-          >
-            {options<WeightType>('weightType').map((value) => (
-              <option key={value} value={value}>
-                {t(`weightType.${value}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      {weighted && (
-        <label>
-          {t('card.lastSetRest')}
-          <select value={lastSetRest} onChange={(event) => setLastSetRest(event.target.value)}>
-            <option value="default">{t('card.lastSetRest.default')}</option>
-            <option value="on">{t('card.lastSetRest.on')}</option>
-            <option value="off">{t('card.lastSetRest.off')}</option>
-          </select>
-        </label>
-      )}
-      {status === 'failed' && <p className="error">{t('notSaved')}</p>}
-      <button type="submit" disabled={status === 'saving'}>
-        {status === 'saved' ? t('saved') : t('save')}
-      </button>
-    </form>
+        <div className="row">
+          {weighted && (
+            <label>
+              {t('card.step')}
+              <input
+                inputMode="decimal"
+                value={step}
+                placeholder={weightText(defaults.step)}
+                onChange={(event) => setStep(event.target.value)}
+              />
+            </label>
+          )}
+          <label>
+            {t('card.rest')}
+            <input
+              inputMode="numeric"
+              value={rest}
+              placeholder={defaults.rest_seconds.toString()}
+              onChange={(event) => setRest(event.target.value)}
+            />
+          </label>
+        </div>
+        <p className="hint">
+          {settings.rest_seconds === null
+            ? t('card.restDefault', { count: `${defaults.rest_seconds}` })
+            : t('card.restOwn', { count: `${settings.rest_seconds}` })}
+        </p>
+        {weighted && (
+          <label>
+            {t('form.weightType')}
+            <select
+              value={weightType}
+              onChange={(event) => setWeightType(event.target.value as WeightType)}
+            >
+              {options<WeightType>('weightType').map((value) => (
+                <option key={value} value={value}>
+                  {t(`weightType.${value}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {weighted && (
+          <label>
+            {t('card.lastSetRest')}
+            <select value={lastSetRest} onChange={(event) => setLastSetRest(event.target.value)}>
+              <option value="default">{t('card.lastSetRest.default')}</option>
+              <option value="on">{t('card.lastSetRest.on')}</option>
+              <option value="off">{t('card.lastSetRest.off')}</option>
+            </select>
+          </label>
+        )}
+        {status === 'failed' && <p className="error">{t('notSaved')}</p>}
+        <button type="submit" disabled={status === 'saving'}>
+          {status === 'saved' ? t('saved') : t('save')}
+        </button>
+      </form>
+    </details>
   );
 }
 
