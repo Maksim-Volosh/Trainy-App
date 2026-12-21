@@ -44,6 +44,8 @@ class ExerciseProgressResponse(BaseModel):
     workouts: int
     prior: PriorBestResponse | None
     reasons: list[ReasonResponse]
+    sessions: int
+    first: ProgressResultResponse | None
 
 
 class WeekResponse(BaseModel):

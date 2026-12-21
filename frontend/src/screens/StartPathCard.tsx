@@ -31,6 +31,7 @@ interface Props {
   onSettings: (section: SettingsSection) => void;
 }
 
+const rank = (state: string) => (state === 'done' ? 0 : state === 'next' ? 1 : 2);
 const MILESTONES: PathMilestone[] = ['base', 'training', 'review'];
 const CELEBRATE_MS = 1600;
 
@@ -146,9 +147,11 @@ export function StartPathCard({ version, onPrograms, onImport, onSettings }: Pro
         </button>
       </div>
       <ol className="path-bar" role="img" aria-label={count}>
-        {path.steps.map((step) => (
-          <li key={step.id} className={step.state} />
-        ))}
+        {[...path.steps]
+          .sort((a, b) => rank(a.state) - rank(b.state))
+          .map((step) => (
+            <li key={step.id} className={`step-${step.state}`} />
+          ))}
       </ol>
       {message && (
         <p className="path-message" role="status">
@@ -199,45 +202,47 @@ export function StartPathCard({ version, onPrograms, onImport, onSettings }: Pro
       {open && (
         <Sheet title={t('path.title')} onClose={() => setOpen(false)}>
           {MILESTONES.map((milestone) => (
-            <section key={milestone}>
-              <h2 className="label">{t(`path.stage.${milestone}`)}</h2>
+            <section key={milestone} className="path-group">
+              <h3 className="path-stage">{t(`path.stage.${milestone}`)}</h3>
               <ul className="path-list">
                 {path.steps
                   .filter((step) => step.milestone === milestone)
                   .map((step) => {
                     const id = step.id as PathStepId;
+                    const skipped = step.state === 'skipped';
+                    const finished = step.state === 'done';
+                    const press = () => {
+                      if (finished) return;
+                      if (skipped) {
+                        unskipPathStep(id).then(reload, () => undefined);
+                        return;
+                      }
+                      setOpen(false);
+                      if (hasAction(id)) act(id);
+                    };
                     return (
-                      <li key={id} className={step.state}>
-                        <span className="path-tick" aria-hidden="true">
-                          {step.state === 'done' && <Icon name="check" />}
-                        </span>
-                        <span className="path-text">
-                          <span>{t(titleKey(id))}</span>
-                          <small className="hint">
-                            {step.state === 'skipped' ? t('path.skippedMark') : t(gainKey(id))}
-                          </small>
-                        </span>
-                        {step.state === 'skipped' && (
-                          <button
-                            type="button"
-                            className="secondary"
-                            onClick={() => unskipPathStep(id).then(reload, () => undefined)}
-                          >
-                            {t('path.back')}
-                          </button>
-                        )}
-                        {(step.state === 'next' || step.state === 'ahead') && hasAction(id) && (
-                          <button
-                            type="button"
-                            className="secondary"
-                            onClick={() => {
-                              setOpen(false);
-                              act(id);
-                            }}
-                          >
-                            {t(`path.${id as ActionStep}.action`)}
-                          </button>
-                        )}
+                      <li key={id} className={`step-${step.state}`}>
+                        <button
+                          type="button"
+                          className="path-row"
+                          disabled={finished}
+                          onClick={press}
+                        >
+                          <span className="path-tick" aria-hidden="true">
+                            {finished && <Icon name="check" />}
+                          </span>
+                          <span className="path-text">
+                            <span>{t(titleKey(id))}</span>
+                            <small className="hint">
+                              {skipped ? t('path.skippedMark') : t(gainKey(id))}
+                            </small>
+                          </span>
+                          {!finished && (
+                            <span className="chevron" aria-hidden="true">
+                              {skipped ? t('path.back') : <Icon name="chevronRight" />}
+                            </span>
+                          )}
+                        </button>
                       </li>
                     );
                   })}
