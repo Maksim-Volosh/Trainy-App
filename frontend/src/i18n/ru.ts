@@ -1051,7 +1051,9 @@ export const ru = {
   'profile.minutesValue': '{count} мин',
   'profile.formHint':
     'Ответы меняют программу из шаблона, вес первых подходов и то, как растёт нагрузка.',
-  'profile.me': 'О себе (пока ни на что не влияет)',
+  'profile.me': 'О теле',
+  'profile.meHint':
+    'Пол, год и рост: помогают оценивать силу и нагрузку. Вес тела — в журнале ниже.',
   'profile.firstWeight': 'Помогать с первым весом',
   'profile.firstWeightHint': 'Новое упражнение начнём с лёгкого веса.',
   'profile.vibration': 'Вибрация',
@@ -1099,9 +1101,9 @@ export const ru = {
   'weigh.title': 'Пора взвеситься?',
   'weigh.text': 'Прошла неделя с последнего взвешивания. Это займёт полминуты.',
   'weigh.open': 'Записать вес',
-  'weigh.row': 'Вес тела',
+  'weigh.row': 'Тело и вес',
   'weigh.none': 'не записан',
-  'weigh.title.page': 'Вес тела',
+  'weigh.title.page': 'Тело и вес',
   'weigh.now': 'Сейчас',
   'weigh.add': 'Добавить',
   'weigh.kg': 'Вес, {unit}',

@@ -31,8 +31,6 @@ import { areaName, CautionChips } from './Pain';
 export const APP_VERSION = '1.0';
 
 const FIELDS: ProfileField[] = ['experience', 'goal', 'days_per_week', 'minutes'];
-// Nothing uses these yet.
-const ABOUT_ME: ProfileField[] = ['sex', 'birth_year', 'height_cm', 'body_weight'];
 const SWITCHES = [
   ['breaks', 'profile.breaks', 'profile.breaksHint', 'profile.breaksMore'],
   ['adjust', 'profile.adjust', 'profile.adjustHint', 'profile.adjustMore'],
@@ -428,10 +426,6 @@ function Questionnaire({ initial, onSaved }: { initial: Profile; onSaved: () => 
     <section className="card">
       <p className="hint">{t('profile.formHint')}</p>
       <ProfileForm profile={profile} fields={FIELDS} onChange={update} />
-      <details>
-        <summary>{t('profile.me')}</summary>
-        <ProfileForm profile={profile} fields={ABOUT_ME} onChange={update} />
-      </details>
       {status === 'failed' && <p className="error">{t('notSaved')}</p>}
       <button type="button" onClick={() => void save()}>
         {t(status === 'saved' ? 'saved' : 'save')}

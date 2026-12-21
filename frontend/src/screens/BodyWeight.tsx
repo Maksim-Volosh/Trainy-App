@@ -1,12 +1,21 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
-import { addBodyWeight, deleteBodyWeight, getBodyWeights, type BodyWeight } from '../api/client';
+import {
+  addBodyWeight,
+  deleteBodyWeight,
+  getBodyWeights,
+  getProfile,
+  saveProfile,
+  type BodyWeight,
+  type Profile,
+} from '../api/client';
 import { Cell, LoadError, Skeleton } from '../components';
 import { formatDate, parseNumber, today, weightText } from '../format';
 import { fromDisplay, toDisplay } from '../units';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { LineChart } from './LineChart';
+import { ProfileForm } from './ProfileForm';
 
 const kg = (value: number) => t('mus.kg', { count: weightText(value) });
 
@@ -30,6 +39,45 @@ export function BodyWeightRow({ onOpen }: { onOpen: () => void }) {
       value={last ? kg(last.kg) : rows ? t('weigh.none') : undefined}
       onClick={onOpen}
     />
+  );
+}
+
+/** Sex, year of birth and height: what the profile knows about the body besides the weight. */
+function AboutBody() {
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle');
+  useEffect(() => {
+    let alive = true;
+    getProfile()
+      .then((data) => alive && setProfile(data))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (!profile) return null;
+  const save = () =>
+    saveProfile({ ...profile, onboarded: true }).then(
+      () => setStatus('saved'),
+      () => setStatus('failed'),
+    );
+  return (
+    <section className="card">
+      <h2>{t('profile.me')}</h2>
+      <p className="hint">{t('profile.meHint')}</p>
+      <ProfileForm
+        profile={profile}
+        fields={['sex', 'birth_year', 'height_cm']}
+        onChange={(change) => {
+          setStatus('idle');
+          setProfile((current) => (current ? { ...current, ...change } : current));
+        }}
+      />
+      {status === 'failed' && <p className="error">{t('notSaved')}</p>}
+      <button type="button" onClick={() => void save()}>
+        {t(status === 'saved' ? 'saved' : 'save')}
+      </button>
+    </section>
   );
 }
 
@@ -82,6 +130,7 @@ export function BodyWeightScreen() {
   return (
     <div className="stack">
       <h1>{t('weigh.title.page')}</h1>
+      <AboutBody />
       <form className="card" onSubmit={(event) => void submit(event)}>
         <p className="xg-value">
           <span>{t('weigh.now')}</span>

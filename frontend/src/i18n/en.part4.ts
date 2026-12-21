@@ -198,7 +198,9 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'profile.minutesValue': '{count} min',
   'profile.formHint':
     'The answers change the program from the template, the weight of the first sets and how the load grows.',
-  'profile.me': 'About me (affects nothing yet)',
+  'profile.me': 'About the body',
+  'profile.meHint':
+    'Sex, year and height help estimate strength and load. Body weight is in the journal below.',
   'profile.firstWeight': 'Help with the first weight',
   'profile.firstWeightHint': 'A new exercise starts with a light weight.',
   'profile.vibration': 'Vibration',
@@ -247,9 +249,9 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'weigh.title': 'Time to weigh in?',
   'weigh.text': 'A week has passed since the last weigh-in. It takes half a minute.',
   'weigh.open': 'Log weight',
-  'weigh.row': 'Body weight',
+  'weigh.row': 'Body and weight',
   'weigh.none': 'not logged',
-  'weigh.title.page': 'Body weight',
+  'weigh.title.page': 'Body and weight',
   'weigh.now': 'Now',
   'weigh.add': 'Add',
   'weigh.kg': 'Weight, {unit}',
