@@ -475,7 +475,10 @@ class RequestContainer:
 
     def tell_progress(self) -> TellProgress:
         return TellProgress(
-            PreferencesRepository(self._session), self.get_progress_changes(), self._messenger
+            PreferencesRepository(self._session),
+            self.get_progress_changes(),
+            self._messenger,
+            WorkoutLogRepository(self._session),
         )
 
     @property

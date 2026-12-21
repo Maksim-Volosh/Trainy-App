@@ -75,3 +75,17 @@ async def test_the_message_can_be_turned_off(
         await do(client, auth, bench, TODAY - timedelta(weeks=weeks), 40)
     await do(client, auth, bench, TODAY, 60)
     assert messenger.reminders == []
+
+
+async def test_a_newcomer_hears_after_the_first_and_the_second_workout(
+    spoken: tuple[AsyncClient, FakeMessenger], make_init_data: InitDataFactory
+) -> None:
+    client, messenger = spoken
+    auth = headers(make_init_data)
+    bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    await do(client, auth, bench, TODAY - timedelta(days=3), 40)
+    assert [r for r in messenger.reminders if "точка отсчёта" in r[1]]
+    await do(client, auth, bench, TODAY, 42.5)
+    assert [r for r in messenger.reminders if "Вторая тренировка" in r[1]]
+    await do(client, auth, bench, TODAY, 45)
+    assert len(messenger.reminders) == 2

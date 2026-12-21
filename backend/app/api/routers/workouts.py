@@ -99,6 +99,7 @@ async def finish_workout(
         return None
     tell = container.tell_progress()
     text = await tell.prepare(user.id, workout_id, container.language, x_unit)
+    text = text or await tell.first_steps(user.id, container.language)
     if text:
         background.add_task(tell.send, user.telegram_id, text, container.language)
     return await _respond(container, user.id, workout_id)

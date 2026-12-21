@@ -192,6 +192,27 @@ PROGRESS_STATUS = {
         "low_data": "little data",
     },
 }
+# After the first and the second workout of a newcomer: what was written down and what is next.
+FIRST_WORKOUT = {
+    "ru": (
+        "Записал первую тренировку. Это твоя точка отсчёта: от неё считаем рост. "
+        "После следующей покажу первое сравнение."
+    ),
+    "en": (
+        "Your first workout is saved. It is the starting point: growth is counted from it. "
+        "After the next one I will show the first comparison."
+    ),
+}
+SECOND_WORKOUT = {
+    "ru": (
+        "Вторая тренировка записана, первое сравнение уже есть на вкладке «Прогресс». "
+        "Полный разбор появится, когда у упражнения будет 6 тренировок."
+    ),
+    "en": (
+        "Your second workout is saved and the first comparison is in the Progress tab. "
+        "The full review comes when an exercise has 6 workouts."
+    ),
+}
 PROGRESS_TITLE = {
     "ru": "Прогресс изменился после тренировки:",
     "en": "Your progress changed after the workout:",
