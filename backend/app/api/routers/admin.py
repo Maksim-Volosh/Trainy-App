@@ -8,10 +8,12 @@ from app.api.schemas.admin import (
     AdminStatsResponse,
     PersonData,
     PersonDetailResponse,
+    SurveyResponse,
     map_detail,
     map_person,
     map_request,
     map_stats,
+    map_survey,
 )
 from app.api.schemas.feedback import AdminOverviewResponse, map_overview_to_response
 from app.api.schemas.user import ErrorResponse
@@ -86,3 +88,13 @@ async def get_access_requests(
 ) -> list[AccessRequestData]:
     rows = await container.get_admin_stats().access_requests(user.telegram_id, 30)
     return [map_request(r) for r in rows]
+
+
+@router.get("/survey", response_model=SurveyResponse, responses={403: {"model": ErrorResponse}})
+async def get_survey(
+    without_me: bool = True,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> SurveyResponse:
+    overview = await container.get_admin_stats().survey(user.telegram_id, without_me, 30)
+    return map_survey(overview)

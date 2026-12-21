@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Annotated, Literal, Self
 
 from pydantic import SecretStr, field_validator, model_validator
@@ -33,6 +34,16 @@ class Settings(BaseSettings):
     inactive_days: int = 730
     inactive_warning_days: int = 30
     feedback_max_length: int = 2000
+    # The bot's survey: only people whose first workout is on or after this day are asked.
+    survey_start_on: date = date(2026, 12, 22)
+    survey_hour: int = 18  # local hour from which a question may be sent
+    survey_window_hours: int = 3
+    survey_days: tuple[int, int, int] = (1, 7, 21)  # after the first workout
+    survey_grace_days: int = 3  # a touch that is later than this is skipped, not caught up
+    survey_gap_days: int = 5  # between two touches
+    survey_gone_days: int = 10  # without opening the app, a person counts as gone
+    survey_text_max_length: int = 1000
+    survey_text_hours: int = 24  # how long the bot waits for words after "I will write"
     # The longest period the admin statistics may look back.
     admin_stats_max_days: int = 365
 

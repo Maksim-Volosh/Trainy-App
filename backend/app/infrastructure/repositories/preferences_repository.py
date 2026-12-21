@@ -110,7 +110,14 @@ def _sent_week(data: dict[str, Any] | None) -> date | None:
     return None if sent is None else date.fromisoformat(sent)
 
 
-_STATE = {"reminder_sent_on", "reminder_streak", "summary_sent_week"}
+_STATE = {
+    "reminder_sent_on",
+    "reminder_streak",
+    "summary_sent_week",
+    "survey_sent",
+    "survey_off",
+    "survey_wait",
+}
 
 
 class PreferencesRepository(IPreferencesRepository):

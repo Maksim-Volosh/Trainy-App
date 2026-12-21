@@ -12,6 +12,7 @@ from app.infrastructure.models.program import (
     ProgramModel,
 )
 from app.infrastructure.models.suggestion import SuggestionModel
+from app.infrastructure.models.survey import SurveyAnswerModel
 from app.infrastructure.models.user import UserModel
 from app.infrastructure.models.workout import (
     RestMessageModel,
@@ -36,6 +37,7 @@ __all__ = [
     "RestMessageModel",
     "SetModel",
     "SuggestionModel",
+    "SurveyAnswerModel",
     "UserModel",
     "WorkoutExerciseModel",
     "WorkoutModel",

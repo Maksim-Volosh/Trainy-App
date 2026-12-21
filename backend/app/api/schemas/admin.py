@@ -8,6 +8,7 @@ from app.domain.entities.admin_stats import (
     PersonDetail,
     PersonRow,
 )
+from app.domain.entities.survey import SurveyOverview
 
 
 class CountData(BaseModel):
@@ -120,3 +121,48 @@ def map_detail(detail: PersonDetail) -> PersonDetailResponse:
 
 def map_request(row: AccessRequestRow) -> AccessRequestData:
     return AccessRequestData.model_validate(row, from_attributes=True)
+
+
+class SurveyTouchData(BaseModel):
+    label: str
+    sent: int
+    answered: int
+
+
+class SurveyChoiceData(BaseModel):
+    label: str
+    count: int
+
+
+class SurveyQuestionData(BaseModel):
+    touch: str
+    touch_label: str
+    question: str
+    choices: list[SurveyChoiceData]
+
+
+class SurveyProblemData(BaseModel):
+    number: int
+    name: str
+    count: int
+
+
+class SurveyTextData(BaseModel):
+    name: str
+    touch_label: str
+    question: str
+    choice: str | None
+    text: str
+    created_at: datetime
+
+
+class SurveyResponse(BaseModel):
+    touches: list[SurveyTouchData]
+    questions: list[SurveyQuestionData]
+    problems: list[SurveyProblemData]
+    texts: list[SurveyTextData]
+    off: int
+
+
+def map_survey(overview: SurveyOverview) -> SurveyResponse:
+    return SurveyResponse.model_validate(overview, from_attributes=True)

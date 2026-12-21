@@ -18,6 +18,7 @@ from app.application.use_cases.access_requests import RequestOutcome
 from app.core.container import Container
 from app.domain.entities.access_request import NewAccessRequestEntity
 from app.domain.entities.imports import NewImportEntity
+from app.domain.entities.survey import SurveyReply
 from app.domain.entities.user import NewUserEntity
 from app.domain.exceptions import InvalidImportFileError
 from app.domain.services.bot_texts import (
@@ -44,6 +45,7 @@ from app.domain.services.bot_texts import (
     REQUEST_SENT,
     pick,
 )
+from app.infrastructure.bot.messenger import survey_keyboard
 from app.infrastructure.bot.webapp import WebAppAddress
 
 _logger = logging.getLogger(__name__)
@@ -254,5 +256,39 @@ def build_router(
         else:
             text = pick(ACCESS_REFUSED, language).format(days=retry_days)
             await bot.send_message(decided.telegram_id, text)
+
+    async def _send_reply(bot: Bot, telegram_id: int, reply: SurveyReply) -> None:
+        keyboard = survey_keyboard(reply.step, address.url)
+        await bot.send_message(telegram_id, reply.step.text, reply_markup=keyboard)
+
+    @router.callback_query(F.data.regexp(r"^sv:\w+:\w+:\w+$"))
+    async def answer_survey(callback: CallbackQuery, bot: Bot) -> None:
+        _, touch, question, choice = (callback.data or "").split(":")
+        async with container.request_scope() as scope:
+            reply = await scope.answer_survey().choose(
+                callback.from_user.id, touch, question, choice, datetime.now(UTC)
+            )
+        await callback.answer()
+        if isinstance(callback.message, Message):
+            if reply is None:
+                # Answered before, or an old message: the buttons only mislead.
+                await callback.message.edit_reply_markup(reply_markup=None)
+            else:
+                # The chosen answer stays under the question; the buttons go.
+                await callback.message.edit_text(f"{callback.message.text}\n\n→ {reply.chosen}")
+        if reply is not None:
+            await _send_reply(bot, callback.from_user.id, reply)
+
+    # Words after "I will write"; commands are not words.
+    @router.message(F.text, ~F.text.startswith("/"))
+    async def survey_words(message: Message, bot: Bot) -> None:
+        if message.from_user is None or message.text is None:
+            return
+        async with container.request_scope() as scope:
+            reply = await scope.answer_survey().write(
+                message.from_user.id, message.text, datetime.now(UTC)
+            )
+        if reply is not None:
+            await _send_reply(bot, message.from_user.id, reply)
 
     return router

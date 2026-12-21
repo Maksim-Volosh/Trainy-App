@@ -1,8 +1,20 @@
 from aiogram import Bot
 from aiogram.types import BufferedInputFile, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 
+from app.domain.entities.survey import SurveyStep
 from app.domain.interfaces.messenger import IMessenger
 from app.domain.services.bot_texts import OPEN_BUTTON, REST_OVER, pick
+
+
+def survey_keyboard(step: SurveyStep, app_url: str) -> InlineKeyboardMarkup | None:
+    """One button per row: the answers are long phrases."""
+    rows = [[InlineKeyboardButton(text=b.label, callback_data=b.data)] for b in step.buttons]
+    if step.open_app and app_url:
+        button = InlineKeyboardButton(
+            text=pick(OPEN_BUTTON, step.language), web_app=WebAppInfo(url=app_url)
+        )
+        rows.append([button])
+    return InlineKeyboardMarkup(inline_keyboard=rows) if rows else None
 
 
 class TelegramMessenger(IMessenger):
@@ -34,6 +46,10 @@ class TelegramMessenger(IMessenger):
             )
             keyboard = InlineKeyboardMarkup(inline_keyboard=[[button]])
         await self._bot.send_message(telegram_id, text, reply_markup=keyboard)
+
+    async def send_survey(self, telegram_id: int, step: SurveyStep, app_url: str) -> None:
+        keyboard = survey_keyboard(step, app_url)
+        await self._bot.send_message(telegram_id, step.text, reply_markup=keyboard)
 
     async def delete(self, telegram_id: int, message_id: int) -> None:
         await self._bot.delete_message(telegram_id, message_id)

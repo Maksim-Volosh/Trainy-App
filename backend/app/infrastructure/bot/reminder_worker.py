@@ -21,6 +21,10 @@ async def run_reminder_worker(container: Container, address: WebAppAddress) -> N
                 await scope.delete_inactive_users().execute(datetime.now(UTC), address.url)
             async with container.request_scope() as scope:
                 await scope.send_feedback_to_owner().execute(datetime.now(UTC))
+            async with container.request_scope() as scope:
+                await scope.send_survey().execute(datetime.now(UTC), address.url)
+            async with container.request_scope() as scope:
+                await scope.send_survey_texts_to_owner().execute(datetime.now(UTC))
         except Exception:
             _logger.exception("Reminder and summary worker pass failed")
         await asyncio.sleep(_PAUSE_SECONDS)

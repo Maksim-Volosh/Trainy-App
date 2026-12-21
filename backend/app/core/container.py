@@ -12,6 +12,7 @@ from app.application.services.workout_view import RestRules, WorkoutViewBuilder
 from app.application.use_cases.accept_consent import AcceptConsent
 from app.application.use_cases.access_requests import DecideAccess, RequestAccess
 from app.application.use_cases.analyze_program import AnalyzeProgram
+from app.application.use_cases.answer_survey import AnswerSurvey
 from app.application.use_cases.apply_import import ApplyImport
 from app.application.use_cases.authenticate_user import AuthenticateUser
 from app.application.use_cases.body_weights import (
@@ -59,6 +60,8 @@ from app.application.use_cases.search_exercises import SearchExercises
 from app.application.use_cases.send_feedback_to_owner import SendFeedbackToOwner
 from app.application.use_cases.send_reminders import SendReminders
 from app.application.use_cases.send_summaries import SendSummaries
+from app.application.use_cases.send_survey import SendSurvey
+from app.application.use_cases.send_survey_texts_to_owner import SendSurveyTextsToOwner
 from app.application.use_cases.set_warmup_mode import SetWarmupMode
 from app.application.use_cases.start_workout import StartWorkout
 from app.application.use_cases.submit_feedback import SubmitFeedback
@@ -71,6 +74,7 @@ from app.domain.interfaces.exercise_image_store import IExerciseImageStore
 from app.domain.interfaces.messenger import IMessenger
 from app.domain.interfaces.share_store import IShareStore
 from app.domain.services.exercise_defaults import ExerciseDefaults
+from app.domain.services.survey import SurveyRules
 from app.engine.config import EngineConfig
 from app.infrastructure.bot.messenger import TelegramMessenger
 from app.infrastructure.db import UnitOfWork
@@ -91,6 +95,7 @@ from app.infrastructure.repositories.preferences_repository import PreferencesRe
 from app.infrastructure.repositories.program_repository import ProgramRepository
 from app.infrastructure.repositories.rest_message_repository import RestMessageRepository
 from app.infrastructure.repositories.suggestion_repository import SuggestionRepository
+from app.infrastructure.repositories.survey_repository import SurveyRepository
 from app.infrastructure.repositories.user_repository import UserRepository
 from app.infrastructure.repositories.workout_log_repository import WorkoutLogRepository
 from app.infrastructure.repositories.workout_repository import WorkoutRepository
@@ -523,6 +528,7 @@ class RequestContainer:
     def get_admin_stats(self) -> GetAdminStats:
         return GetAdminStats(
             AdminStatsRepository(self._session, self._settings.engine),
+            SurveyRepository(self._session),
             self._settings.admin_telegram_ids,
             self._settings.admin_stats_max_days,
         )
@@ -559,6 +565,44 @@ class RequestContainer:
     def send_feedback_to_owner(self) -> SendFeedbackToOwner:
         return SendFeedbackToOwner(
             FeedbackRepository(self._session),
+            self._messenger,
+            UnitOfWork(self._session),
+            self._settings.admin_telegram_ids,
+        )
+
+    def survey_rules(self) -> SurveyRules:
+        settings = self._settings
+        return SurveyRules(
+            start_on=settings.survey_start_on,
+            hour=settings.survey_hour,
+            window_hours=settings.survey_window_hours,
+            days=settings.survey_days,
+            grace_days=settings.survey_grace_days,
+            gap_days=settings.survey_gap_days,
+            gone_days=settings.survey_gone_days,
+        )
+
+    def send_survey(self) -> SendSurvey:
+        return SendSurvey(
+            SurveyRepository(self._session),
+            WorkoutLogRepository(self._session),
+            self._messenger,
+            UnitOfWork(self._session),
+            self.survey_rules(),
+        )
+
+    def answer_survey(self) -> AnswerSurvey:
+        return AnswerSurvey(
+            UserRepository(self._session),
+            SurveyRepository(self._session),
+            UnitOfWork(self._session),
+            timedelta(hours=self._settings.survey_text_hours),
+            self._settings.survey_text_max_length,
+        )
+
+    def send_survey_texts_to_owner(self) -> SendSurveyTextsToOwner:
+        return SendSurveyTextsToOwner(
+            SurveyRepository(self._session),
             self._messenger,
             UnitOfWork(self._session),
             self._settings.admin_telegram_ids,

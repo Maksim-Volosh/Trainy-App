@@ -6,8 +6,11 @@ from app.domain.entities.admin_stats import (
     PersonDetail,
     PersonRow,
 )
+from app.domain.entities.survey import SurveyOverview
 from app.domain.exceptions import AccessDeniedError
 from app.domain.interfaces.admin_stats_repository import IAdminStatsRepository
+from app.domain.interfaces.survey_repository import ISurveyRepository
+from app.domain.services.survey_script import build_overview
 
 
 class GetAdminStats:
@@ -16,10 +19,12 @@ class GetAdminStats:
     def __init__(
         self,
         stats: IAdminStatsRepository,
+        survey: ISurveyRepository,
         admin_telegram_ids: frozenset[int],
         max_days: int,
     ) -> None:
         self._stats = stats
+        self._survey = survey
         self._admins = admin_telegram_ids
         self._max_days = max_days
 
@@ -48,3 +53,8 @@ class GetAdminStats:
     async def access_requests(self, telegram_id: int, limit: int) -> list[AccessRequestRow]:
         self._check(telegram_id)
         return await self._stats.access_requests(limit)
+
+    async def survey(self, telegram_id: int, without_me: bool, texts_limit: int) -> SurveyOverview:
+        self._check(telegram_id)
+        totals = await self._survey.totals(self._excluded(without_me), texts_limit)
+        return build_overview(totals)

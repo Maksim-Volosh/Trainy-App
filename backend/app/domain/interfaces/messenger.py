@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
 
+from app.domain.entities.survey import SurveyStep
+
 
 class IMessenger(ABC):
     @abstractmethod
@@ -11,6 +13,10 @@ class IMessenger(ABC):
         self, telegram_id: int, text: str, app_url: str, language: str = "ru"
     ) -> None:
         """A message with a button that opens the app (no button when app_url is empty)."""
+
+    @abstractmethod
+    async def send_survey(self, telegram_id: int, step: SurveyStep, app_url: str) -> None:
+        """A message of the survey with its buttons."""
 
     @abstractmethod
     async def close(self) -> None: ...

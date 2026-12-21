@@ -6,6 +6,7 @@ from httpx import AsyncClient
 
 from app.core.config import Settings
 from app.core.container import Container
+from app.domain.entities.survey import SurveyStep
 from app.domain.interfaces.messenger import IMessenger
 from tests.integration.conftest import ALLOWED_ID, OTHER_ID, InitDataFactory
 
@@ -51,6 +52,7 @@ class FakeMessenger(IMessenger):
         self.deleted: list[int] = []
         self.files: list[tuple[int, str, bytes]] = []
         self.reminders: list[tuple[int, str, str]] = []
+        self.surveys: list[tuple[int, SurveyStep]] = []
 
     async def close(self) -> None:
         pass
@@ -62,6 +64,9 @@ class FakeMessenger(IMessenger):
         self, telegram_id: int, text: str, app_url: str, language: str = "ru"
     ) -> None:
         self.reminders.append((telegram_id, text, app_url))
+
+    async def send_survey(self, telegram_id: int, step: SurveyStep, app_url: str) -> None:
+        self.surveys.append((telegram_id, step))
 
     async def send_rest_over(self, telegram_id: int, language: str) -> int:
         self.sent.append(telegram_id)
