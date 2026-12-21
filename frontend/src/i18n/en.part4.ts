@@ -263,9 +263,7 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'weigh.now': 'Now',
   'weigh.add': 'Add',
   'weigh.kg': 'Weight, {unit}',
-  'weigh.hint':
-    'Weigh yourself in the morning, before food: this way numbers are comparable. Pull-ups and dips use the latest weight.',
-  'weigh.empty': 'Nothing yet. Log your first weight: the graph appears after the second.',
+  'weigh.empty': 'The graph appears after the second weighing.',
   'weigh.history': 'Entries',
   'weigh.remove': 'Delete entry',
   'weigh.unit': '{unit}',

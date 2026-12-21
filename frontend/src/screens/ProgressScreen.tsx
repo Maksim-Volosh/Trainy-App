@@ -46,10 +46,28 @@ function FirstReview({ row }: { row: ExerciseProgress }) {
   );
 }
 
+/** Nobody has trained yet: what the first workouts will open, instead of an empty page. */
+function Ladder() {
+  const rungs = ['scene.unlock.first', 'scene.unlock.second', 'scene.unlock.sixth'] as const;
+  return (
+    <section>
+      <h2 className="label">{t('progress.first')}</h2>
+      <ol className="ladder">
+        {rungs.map((key, index) => (
+          <li key={key}>
+            <span className="ladder-n">{index === 2 ? REVIEW : index + 1}</span>
+            {t(key)}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function conclusion(exercises: ExerciseProgress[]): string {
   const groups = exercises.map((row) => groupOf(row.status));
   const total = groups.filter((group) => group !== 'low_data').length;
-  if (!total) return t('progress.empty');
+  if (!total) return '';
   const down = groups.filter((group) => group === 'decline').length;
   const stuck = groups.filter((group) => group === 'stuck').length;
   if (!down && !stuck) return t('progress.allGrow', { total: `${total}` });
@@ -83,7 +101,7 @@ export function ProgressScreen({ version, onOpen }: Props) {
   return (
     <>
       <div className="progress-head" data-coach="progress">
-        <p>{conclusion(data.exercises)}</p>
+        {conclusion(data.exercises) && <p>{conclusion(data.exercises)}</p>}
         {data.exercises.length > 0 && (
           <button
             type="button"
@@ -99,6 +117,7 @@ export function ProgressScreen({ version, onOpen }: Props) {
           </button>
         )}
       </div>
+      {data.exercises.length === 0 && <Ladder />}
       <Reasons reasons={data.reasons} />
       {searching && (
         <input

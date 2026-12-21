@@ -60,10 +60,18 @@ test('the bad news comes first, with since when, and opens its card', async () =
   expect(screen.getByRole('dialog', { name: 'Почему такой вывод' })).toBeTruthy();
 });
 
-test('a newcomer is told when the answer will appear', async () => {
+test('a newcomer sees how far the first review is', async () => {
   server([row(1, 'Жим', 'low_data', null, 40)]);
   render(<ProgressScreen version={0} onOpen={vi.fn()} />);
 
-  expect(await screen.findByText(/после 6 тренировок с ним/)).toBeTruthy();
-  expect(screen.queryByText('40×8')).toBeNull();
+  expect(await screen.findByText('Твой первый разбор')).toBeTruthy();
+  expect(screen.getByText(/из 6 тренировок/)).toBeTruthy();
+});
+
+test('before any workout the page shows what the first ones will open', async () => {
+  server([]);
+  render(<ProgressScreen version={0} onOpen={vi.fn()} />);
+
+  expect(await screen.findByText('Твой первый разбор')).toBeTruthy();
+  expect(screen.getByText('2-я: первое сравнение')).toBeTruthy();
 });

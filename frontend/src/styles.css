@@ -3678,13 +3678,13 @@ body:has(.tabbar)::after {
 }
 
 .demo-chip.gap {
-  top: 8%;
-  left: 40%;
+  top: 12%;
+  right: 58%;
 }
 
 .demo-chip.back {
-  top: 62%;
-  left: 60%;
+  top: 74%;
+  left: 67%;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -3849,7 +3849,7 @@ body:has(.tabbar)::after {
   font-size: 16px;
 }
 
-.tour-bar > button {
+.tour-bar > button:not(.secondary) {
   min-height: 60px;
   border-radius: 20px;
   font-size: 18px;
@@ -5471,10 +5471,6 @@ button.card.admin-person {
 }
 
 /* The path to the first review */
-.path-know {
-  display: grid;
-  gap: var(--s2);
-}
 .path {
   display: grid;
   gap: var(--s3);
@@ -5676,4 +5672,33 @@ button.card.admin-person {
 }
 .dots-row i.on {
   background: var(--good);
+}
+
+.ladder {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ladder li {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 48px;
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--surface);
+}
+.ladder-n {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
 }

@@ -158,7 +158,6 @@ export function BodyWeightScreen() {
           </p>
         )}
         <button type="submit">{t('weigh.add')}</button>
-        <p className="hint">{t('weigh.hint')}</p>
       </form>
       {list.length < 2 ? (
         <p className="hint">{t('weigh.empty')}</p>

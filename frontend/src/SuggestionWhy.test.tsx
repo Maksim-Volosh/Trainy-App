@@ -24,7 +24,7 @@ const first = {
 test('says why the first weight is light when there is no history to show', () => {
   render(<SuggestionBlock suggestion={first} history={[]} />);
   fireEvent.click(screen.getByRole('button', { name: 'Почему?' }));
-  expect(screen.getByText(/Раньше ты не делал это упражнение/)).toBeTruthy();
+  expect(screen.getByText(/У меня пока нет твоих подходов/)).toBeTruthy();
 });
 
 test('shows the latest workout and the one where the heavier weight was done', () => {

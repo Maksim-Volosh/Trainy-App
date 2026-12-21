@@ -653,7 +653,7 @@ test('shows how to do it and leads a beginner to the working weight', async () =
   });
   await renderScreen();
 
-  expect(screen.getByText('Сведи лопатки')).toBeTruthy();
+  expect(screen.getByText(/Технику и анимацию смотри/)).toBeTruthy();
   expect(screen.getByText(/Легко пошло. Попробуй тяжелее: 30 кг/)).toBeTruthy();
   // Asked even from a beginner while the weight is being looked for.
   expect(screen.getByText('Ещё мог:')).toBeTruthy();

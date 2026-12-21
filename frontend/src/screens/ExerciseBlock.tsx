@@ -903,8 +903,11 @@ export function ExerciseBlock(props: Props) {
           </button>
         </p>
       )}
-      {active && item.how_to.length > 0 && (
-        <details className="how-to" open={item.how_to_open}>
+      {active && item.how_to.length > 0 && item.how_to_open && (
+        <p className="hint">{t('workout.howToHint')}</p>
+      )}
+      {active && item.how_to.length > 0 && !item.how_to_open && (
+        <details className="how-to">
           <summary>{t('workout.howTo')}</summary>
           <ul>
             {item.how_to.map((line) => (

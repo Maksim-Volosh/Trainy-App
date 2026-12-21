@@ -397,11 +397,6 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'path.icon.gain': 'Opens in a second, like an app',
   'path.icon.action': 'Add',
   'path.icon.done': 'Icon on the home screen: it opens in a second',
-  'path.know.title': 'Do you know your working weight?',
-  'path.know.help': 'No, suggest one',
-  'path.know.know': 'Yes, I do',
-  'path.know.helpHint': 'Start light: I will suggest the weight and explain why.',
-  'path.know.knowHint': 'Start with it, I will adjust as we go.',
   'path.first_workout.title': 'First workout',
   'path.first_workout.gain':
     'I will record your starting point, growth is counted from it. One exercise is enough',

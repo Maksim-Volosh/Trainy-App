@@ -92,7 +92,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'hint.leadIns': 'Lead-ins: {sets}',
   'hint.next': 'Do {high} in all sets, and next time it is {weight}.',
   'hint.whyFirst':
-    'You have not done this exercise before, so there are no past workouts to calculate from. We start light so the first set goes calmly. Do it and mark how many more you could do: from your answer I will say how much to add.',
+    'I have no sets of yours in this exercise yet, so the weight is taken with a margin: this way the first set goes calmly. Do it and mark how many more you could do: from your answer I will say how much to add.',
   'hint.whyNoHistory':
     'There are no past workouts with this exercise yet, so the weight comes from the plan. After the first sets the hint gets more exact.',
   'hint.why': 'Why?',
@@ -106,6 +106,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'Found your working weight: {weight}. The light sets before it are logged as warm-up.',
   'workout.keep': 'Keep {weight}',
   'workout.howTo': 'How to do it',
+  'workout.howToHint': 'See the technique and the animation in the Exercise tab above.',
   'reason.first_time': 'Take a weight you can do {low}–{high} reps with and still have 2–3 left.',
   'reason.top_reached': 'All working sets reached {top}, so +{step} {unit}.',
   'reason.add_reps': 'Same weight: get to {top} in all sets.',
