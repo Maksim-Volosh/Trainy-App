@@ -1,6 +1,9 @@
-import { getAdminAccessRequests } from '../api/client';
+import { useCallback } from 'react';
+
+import { getAdminAccessRequests, getAdminSurvey } from '../api/client';
 import type { AdminOverview, AdminStats } from '../api/client';
 import { formatDate, formatNumber, formatTime } from '../format';
+import { LoadError, Skeleton } from '../components';
 import { useLoad } from '../useLoad';
 import { Bars, Block, Columns, minutes, Stat, StatGrid } from './AdminParts';
 
@@ -225,6 +228,82 @@ export function Quality({ stats }: { stats: AdminStats }) {
       </Block>
       <Block title="Где болит">
         <Bars rows={named(stats.pain_areas)} />
+      </Block>
+    </>
+  );
+}
+
+/** What the bot's questions brought: who answered what, and which problem leads. */
+export function Survey({ withoutMe }: { withoutMe: boolean }) {
+  const load = useCallback(() => getAdminSurvey(withoutMe), [withoutMe]);
+  const { data, error, reload } = useLoad(load);
+  if (error !== undefined) return <LoadError onRetry={reload} />;
+  if (!data) return <Skeleton />;
+  const sent = data.touches.reduce((sum, touch) => sum + touch.sent, 0);
+  return (
+    <>
+      <Block
+        title="Что лечить первым"
+        hint="Сколько ответов указывают на каждую из шести проблем (business.md 2.13). Пока людей мало, это повод для разговора, а не вывод."
+      >
+        <Bars
+          rows={data.problems.map((item) => ({
+            key: `${item.number}`,
+            label: `${item.number}. ${item.name}`,
+            value: item.count,
+          }))}
+          empty="Ответов пока нет."
+        />
+      </Block>
+      <Block
+        title="Отправлено и ответили"
+        hint={`Ответ — хотя бы одна нажатая кнопка. Отказались от опроса: ${data.off}.`}
+      >
+        {sent === 0 ? (
+          <p className="hint">Вопросы ещё никому не отправлялись.</p>
+        ) : (
+          <ul className="admin-bars">
+            {data.touches.map((touch) => (
+              <li key={touch.label}>
+                <span className="admin-bar-label">{touch.label}</span>
+                <small className="hint">
+                  {touch.sent === 0 ? '' : `${Math.round((touch.answered / touch.sent) * 100)} %`}
+                </small>
+                <b>
+                  {touch.answered} из {touch.sent}
+                </b>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Block>
+      {data.questions.map((question) => (
+        <Block
+          key={`${question.touch}-${question.question}`}
+          title={question.question}
+          hint={question.touch_label}
+        >
+          <Bars
+            rows={question.choices.map((choice) => ({
+              key: choice.label,
+              label: choice.label,
+              value: choice.count,
+            }))}
+            empty="Пока пусто."
+          />
+        </Block>
+      ))}
+      <Block title="Ответы своими словами">
+        {data.texts.length === 0 && <p className="hint">Пока ничего нет.</p>}
+        {data.texts.map((item, i) => (
+          <div key={i} className="admin-feedback">
+            <small className="hint">
+              {item.name}, {item.touch_label}, {day(item.created_at)} {formatTime(item.created_at)}
+              {item.choice ? `, «${item.choice}»` : ''}
+            </small>
+            <p>{item.text}</p>
+          </div>
+        ))}
       </Block>
     </>
   );

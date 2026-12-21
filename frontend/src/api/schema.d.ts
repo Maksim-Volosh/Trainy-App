@@ -193,6 +193,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/admin/survey': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Survey */
+    get: operations['get_survey_api_admin_survey_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/exercises': {
     parameters: {
       query?: never;
@@ -3080,6 +3097,73 @@ export interface components {
       /** Superset With Next */
       superset_with_next: boolean;
     };
+    /** SurveyChoiceData */
+    SurveyChoiceData: {
+      /** Label */
+      label: string;
+      /** Count */
+      count: number;
+    };
+    /** SurveyProblemData */
+    SurveyProblemData: {
+      /** Number */
+      number: number;
+      /** Name */
+      name: string;
+      /** Count */
+      count: number;
+    };
+    /** SurveyQuestionData */
+    SurveyQuestionData: {
+      /** Touch */
+      touch: string;
+      /** Touch Label */
+      touch_label: string;
+      /** Question */
+      question: string;
+      /** Choices */
+      choices: components['schemas']['SurveyChoiceData'][];
+    };
+    /** SurveyResponse */
+    SurveyResponse: {
+      /** Touches */
+      touches: components['schemas']['SurveyTouchData'][];
+      /** Questions */
+      questions: components['schemas']['SurveyQuestionData'][];
+      /** Problems */
+      problems: components['schemas']['SurveyProblemData'][];
+      /** Texts */
+      texts: components['schemas']['SurveyTextData'][];
+      /** Off */
+      off: number;
+    };
+    /** SurveyTextData */
+    SurveyTextData: {
+      /** Name */
+      name: string;
+      /** Touch Label */
+      touch_label: string;
+      /** Question */
+      question: string;
+      /** Choice */
+      choice: string | null;
+      /** Text */
+      text: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+    };
+    /** SurveyTouchData */
+    SurveyTouchData: {
+      /** Label */
+      label: string;
+      /** Sent */
+      sent: number;
+      /** Answered */
+      answered: number;
+    };
     /** TargetData */
     TargetData: {
       scheme: components['schemas']['Scheme'];
@@ -3985,6 +4069,49 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AccessRequestData'][];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_survey_api_admin_survey_get: {
+    parameters: {
+      query?: {
+        without_me?: boolean;
+      };
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SurveyResponse'];
         };
       };
       /** @description Forbidden */

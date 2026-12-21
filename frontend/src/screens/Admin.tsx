@@ -5,10 +5,10 @@ import { Chips, LoadError, Skeleton } from '../components';
 import { useBackButton } from '../useBackButton';
 import { useLoad } from '../useLoad';
 import { AdminPeople, PersonScreen } from './AdminPeople';
-import { Feedbacks, Funnel, Health, Overview, Quality, Time } from './AdminSections';
+import { Feedbacks, Funnel, Health, Overview, Quality, Survey, Time } from './AdminSections';
 
 // The owner reads this, in Russian: the texts are not translated.
-const SECTIONS = ['overview', 'people', 'funnel', 'time', 'quality', 'system'] as const;
+const SECTIONS = ['overview', 'people', 'funnel', 'time', 'quality', 'survey', 'system'] as const;
 type Section = (typeof SECTIONS)[number];
 
 const NAMES: Record<Section, string> = {
@@ -17,6 +17,7 @@ const NAMES: Record<Section, string> = {
   funnel: 'Воронка',
   time: 'Время',
   quality: 'Подсказки',
+  survey: 'Опрос',
   system: 'Система',
 };
 
@@ -79,6 +80,7 @@ export function Admin({ version }: { version: number }) {
       {section === 'funnel' && <Funnel stats={stats} />}
       {section === 'time' && <Time stats={stats} />}
       {section === 'quality' && <Quality stats={stats} />}
+      {section === 'survey' && <Survey withoutMe={withoutMe} />}
       {section === 'system' && <Health stats={stats} />}
       {section === 'system' && <Feedbacks overview={overview} />}
     </div>

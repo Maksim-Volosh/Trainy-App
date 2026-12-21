@@ -401,6 +401,7 @@ export type AdminStats = Schemas['AdminStatsResponse'];
 export type AdminPerson = Schemas['PersonData'];
 export type AdminPersonDetail = Schemas['PersonDetailResponse'];
 export type AdminAccessRequest = Schemas['AccessRequestData'];
+export type AdminSurvey = Schemas['SurveyResponse'];
 
 export const getAdminStats = (days: number, withoutMe: boolean) =>
   request<AdminStats>('GET', `/admin/stats?days=${days}&without_me=${withoutMe}`);
@@ -410,6 +411,9 @@ export const getAdminPeople = (withoutMe: boolean) =>
 
 export const getAdminPerson = (id: number) =>
   request<AdminPersonDetail>('GET', `/admin/people/${id}`);
+
+export const getAdminSurvey = (withoutMe: boolean) =>
+  request<AdminSurvey>('GET', `/admin/survey?without_me=${withoutMe}`);
 
 export const getAdminAccessRequests = () =>
   request<AdminAccessRequest[]>('GET', '/admin/access-requests');

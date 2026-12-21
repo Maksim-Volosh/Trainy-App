@@ -43,6 +43,32 @@ const STATS = {
   reminders_sent_week: 3,
   feedback_week: 0,
 };
+const SURVEY = {
+  touches: [
+    { label: 'день 1', sent: 2, answered: 1 },
+    { label: 'день 7', sent: 0, answered: 0 },
+  ],
+  questions: [
+    {
+      touch: 't1',
+      touch_label: 'день 1',
+      question: 'Всё было понятно?',
+      choices: [{ label: 'Кое-что запутало', count: 1 }],
+    },
+  ],
+  problems: [{ number: 3, name: 'Жизнь мешает, перерывы', count: 2 }],
+  texts: [
+    {
+      name: 'Саша',
+      touch_label: 'день 1',
+      question: 'Всё было понятно?',
+      choice: 'Кое-что запутало',
+      text: 'не нашёл кнопку',
+      created_at: '2026-12-23T10:00:00Z',
+    },
+  ],
+  off: 1,
+};
 const requested: string[] = [];
 
 beforeEach(() => {
@@ -53,14 +79,16 @@ beforeEach(() => {
       ? STATS
       : url.includes('/admin/people')
         ? []
-        : {
-            users_total: 4,
-            users_week: 2,
-            workouts_total: 20,
-            workouts_week: 5,
-            users: [],
-            feedback: [],
-          };
+        : url.includes('/admin/survey')
+          ? SURVEY
+          : {
+              users_total: 4,
+              users_week: 2,
+              workouts_total: 20,
+              workouts_week: 5,
+              users: [],
+              feedback: [],
+            };
     return Promise.resolve(
       new Response(JSON.stringify(body), {
         status: 200,
@@ -87,4 +115,13 @@ test('shows who trains now, leaves the owner out by default and compares the tim
   fireEvent.click(screen.getByRole('button', { name: 'Время' }));
   expect(await screen.findByText('По расчёту')).toBeTruthy();
   expect(screen.getByText('Жим лёжа (5)')).toBeTruthy();
+});
+
+test('the survey section shows the leading problem, the answers and the words', async () => {
+  render(<Admin version={0} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Опрос' }));
+  expect(await screen.findByText('3. Жизнь мешает, перерывы')).toBeTruthy();
+  expect(screen.getByText('1 из 2')).toBeTruthy();
+  expect(screen.getByText('не нашёл кнопку')).toBeTruthy();
+  expect(requested.some((url) => url.includes('/admin/survey?without_me=true'))).toBe(true);
 });
