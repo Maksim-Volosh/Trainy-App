@@ -295,8 +295,13 @@ export const ru = {
     'Этого упражнения не было {weeks} нед., хотя мышцы работали. Начни чуть легче привычных {usual} {unit}, с {weight} {unit}. Вес вернём за пару тренировок.',
   'coach.break_hold': 'Мышцы отдыхали {days} дней, поэтому сегодня не прибавляем: берём {weight}.',
   'coach.break_reduce':
-    'Мышцы отдыхали {days} дней, поэтому начинаем на {percent} % легче. Если пойдёт хорошо, вернёмся к {before} {unit}. Тренировок на это: {n}.',
-  'coach.break_reduce_short': 'Мышцы отдыхали {days} дней, поэтому начинаем на {percent} % легче.',
+    'Мышцы отдыхали {days} дней, поэтому начинаем легче: {weight}. Если пойдёт хорошо, через {n} {workouts} вернёмся к {before} {unit}.',
+  'coach.break_reduce_short': 'Мышцы отдыхали {days} дней, поэтому начинаем легче: {weight}.',
+  'coach.break_would_add':
+    'До перерыва все подходы доходили до {high}, и я бы прибавил: было бы {would_be}.',
+  'workouts.one': 'тренировку',
+  'workouts.few': 'тренировки',
+  'workouts.many': 'тренировок',
   'coach.break_reduce_personal':
     'Мышцы отдыхали {days} дн. По прошлым перерывам (раз: {times}) ты возвращался почти без потерь, поэтому снижаем меньше обычного.',
   'coach.returning':
@@ -395,7 +400,7 @@ export const ru = {
   'reason.long_gap_ease':
     'Упражнения не было {weeks} нед., хотя мышцы работали: начнём чуть легче привычного веса.',
   'reason.break_hold': 'Мышцы отдыхали {days} дней: пока не прибавляем.',
-  'reason.break_reduce': 'Мышцы отдыхали {days} дней: начнём легче на {percent} %.',
+  'reason.break_reduce': 'Мышцы отдыхали {days} дней: начнём легче, с {weight}.',
   'reason.break_reduce_personal':
     'Пауза {days} дн., но по прошлым перерывам потери маленькие: снижаем меньше.',
   'reason.returning': 'Возвращаемся к {before} {unit}: прибавляем {step} {unit}.',

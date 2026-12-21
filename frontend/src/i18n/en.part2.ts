@@ -52,9 +52,13 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'You did not do this exercise for {weeks} wk although the muscles worked. Start a bit lighter than your usual {usual} {unit}, with {weight} {unit}. We get the weight back in a couple of workouts.',
   'coach.break_hold': 'The muscles rested for {days} days, so no increase today: taking {weight}.',
   'coach.break_reduce':
-    'The muscles rested for {days} days, so we start {percent} % lighter. If it goes well we return to {before} {unit}. Workouts for that: {n}.',
-  'coach.break_reduce_short':
-    'The muscles rested for {days} days, so we start {percent} % lighter.',
+    'The muscles rested for {days} days, so we start lighter: {weight}. If it goes well, in {n} {workouts} we return to {before} {unit}.',
+  'coach.break_reduce_short': 'The muscles rested for {days} days, so we start lighter: {weight}.',
+  'coach.break_would_add':
+    'Before the break all sets reached {high}, and I would add weight: it would be {would_be}.',
+  'workouts.one': 'workout',
+  'workouts.few': 'workouts',
+  'workouts.many': 'workouts',
   'coach.break_reduce_personal':
     'The muscles rested for {days} d. After your past breaks (times: {times}) you came back almost without loss, so we reduce less than usual.',
   'coach.returning': 'Returning to {before} {unit}. All sets worked, adding {step} {unit}.',
@@ -154,7 +158,7 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
   'reason.long_gap_ease':
     'The exercise was not done for {weeks} wk although the muscles worked: we start a bit lighter than the usual weight.',
   'reason.break_hold': 'The muscles rested for {days} days: no increase for now.',
-  'reason.break_reduce': 'The muscles rested for {days} days: we start {percent} % lighter.',
+  'reason.break_reduce': 'The muscles rested for {days} days: we start lighter, with {weight}.',
   'reason.break_reduce_personal':
     'A pause of {days} d, but after past breaks the loss is small: we reduce less.',
   'reason.returning': 'Returning to {before} {unit}: adding {step} {unit}.',

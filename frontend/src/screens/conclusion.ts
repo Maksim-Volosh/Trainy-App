@@ -2,9 +2,19 @@
 
 import type { Suggestion } from '../api/client';
 import { formatDate, formatWeight, paramText } from '../format';
-import { t, type TranslationKey } from '../i18n';
+import { getLanguage, t, type TranslationKey } from '../i18n';
 
 type Reason = Suggestion['reasons'][number];
+
+/** «1 тренировку», «2 тренировки», «5 тренировок». */
+function workoutsWord(n: number): string {
+  if (getLanguage() === 'en') return t(n === 1 ? 'workouts.one' : 'workouts.many');
+  const last = n % 10;
+  const tens = n % 100;
+  if (last === 1 && tens !== 11) return t('workouts.one');
+  if (last >= 2 && last <= 4 && (tens < 12 || tens > 14)) return t('workouts.few');
+  return t('workouts.many');
+}
 
 function params(reason: Reason, suggestion: Suggestion): Record<string, string> {
   const numbers = Object.fromEntries(
@@ -14,6 +24,7 @@ function params(reason: Reason, suggestion: Suggestion): Record<string, string> 
     ]),
   );
   return {
+    workouts: workoutsWord(Number(reason.params.n)),
     low: `${suggestion.reps_low}`,
     high: `${suggestion.reps_high}`,
     weight: suggestion.weight === null ? '' : formatWeight(suggestion.weight),
@@ -84,6 +95,10 @@ function explain(suggestion: Suggestion): string {
 export function conclusion(suggestion: Suggestion): string {
   const wouldBe = offeredWouldBe(suggestion);
   if (wouldBe === null) return explain(suggestion);
-  const without = t('coach.would_be', { would_be: formatWeight(wouldBe) });
+  // After a break the weight that would have been is told as what the last workouts earned.
+  const earned = suggestion.reasons.some((r) => r.code === 'top_reached' || r.code === 'all_done');
+  const key =
+    suggestion.main === 'break_reduce' && earned ? 'coach.break_would_add' : 'coach.would_be';
+  const without = t(key, { would_be: formatWeight(wouldBe), high: `${suggestion.reps_high}` });
   return `${explain(suggestion)} ${without}`;
 }
