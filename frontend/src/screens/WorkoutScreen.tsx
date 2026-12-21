@@ -653,15 +653,12 @@ export function WorkoutScreen(props: Props) {
       )}
 
       {active && workout.rest && (
-        <>
-          <div className="restbar-space" />
-          <RestBar
-            rest={workout.rest}
-            clockOffsetMs={offset}
-            vibration={settings.data?.vibration ?? true}
-            onChanged={() => void run(() => getWorkout(id))}
-          />
-        </>
+        <RestBar
+          rest={workout.rest}
+          clockOffsetMs={offset}
+          vibration={settings.data?.vibration ?? true}
+          onChanged={() => void run(() => getWorkout(id))}
+        />
       )}
     </GymContext.Provider>
   );
