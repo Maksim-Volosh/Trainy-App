@@ -216,7 +216,7 @@ export const enPart5: Partial<Record<TranslationKey, string>> = {
   'tour.weight.text': 'No tables, no guessing. I explain why every time.',
   'tour.unlock.title': 'What opens and when',
   'tour.unlock.text':
-    'I note something from the first workout. The full review comes after six, and the path on Today shows what to do.',
+    'I note something from the first workout. The full review comes when an exercise has six workouts.',
   'scene.unlock.first': '1st workout: the starting point',
   'scene.unlock.second': '2nd: the first comparison',
   'scene.unlock.sixth': '6th: the review, growing or standing still',
