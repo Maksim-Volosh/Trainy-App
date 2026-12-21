@@ -20,7 +20,7 @@ from app.domain.services.journal import (
 )
 from app.domain.services.stage import Stage, active_program
 from app.engine.config import EngineConfig
-from app.engine.progress import Point, Status
+from app.engine.progress import Point, Progress, Status
 from app.engine.reasons import Reason, ReasonCode
 from app.engine.records import estimate_max
 from app.engine.stage import PriorBest, prior_best
@@ -82,6 +82,19 @@ def _summary(
 
 def _result(point: Point | None) -> Result | None:
     return None if point is None else Result(point.weight, point.reps, point.set_day)
+
+
+def _run_length(progress: Progress, total: int) -> int:
+    """The workouts that count towards the status: only the current run after a pause."""
+    return progress.run if progress.status == Status.LOW_DATA and progress.run else total
+
+
+def _run_first(progress: Progress, done: list[Performance]) -> list[Performance]:
+    """The first workout of that run; the very first one when it is not told apart."""
+    if progress.status != Status.LOW_DATA or not progress.run or not progress.sessions:
+        return done[:1]
+    day = progress.sessions[-progress.run].day
+    return [p for p in done if p.day == day][:1]
 
 
 class GetProgress:
@@ -175,8 +188,8 @@ class GetProgress:
                 if progress.status == Status.GROWING
                 else stage.reasons(exercise, done, body),
                 level=None if progress.now is None else progress.now.level,
-                sessions=len(done),
-                first=self._best(done[:1]),
+                sessions=_run_length(progress, len(done)),
+                first=self._best(_run_first(progress, done)),
             )
             rows.append((done[-1].day, row))
         rows.sort(key=lambda row: (-row[0].toordinal(), row[1].name, row[1].exercise_id))

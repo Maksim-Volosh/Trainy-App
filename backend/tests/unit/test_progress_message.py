@@ -10,8 +10,8 @@ def test_nothing_changed_nothing_to_say() -> None:
 def test_a_change_is_told_in_the_words_of_the_user() -> None:
     text = progress_message([ProgressLine("Жим", "growing", "plateau")], "ru")
     assert text is not None
-    assert "Жим: растёт → плато" in text
-    assert "Bench: growing → plateau" in (
+    assert "Жим: рост → плато" in text
+    assert "Bench: growth → plateau" in (
         progress_message([ProgressLine("Bench", "growing", "plateau")], "en") or ""
     )
 
@@ -19,7 +19,7 @@ def test_a_change_is_told_in_the_words_of_the_user() -> None:
 def test_first_data_is_told_differently() -> None:
     text = progress_message([ProgressLine("Squat", "low_data", "growing")], "en")
     assert text is not None
-    assert "Squat: now it shows, growing" in text
+    assert "Squat: now it shows, growth" in text
 
 
 def test_the_message_stays_short() -> None:

@@ -11,10 +11,11 @@ import { WhySheet } from './Why';
 import { Icon } from '../icons';
 
 // The bad news first.
-const GROUPS = ['decline', 'stuck', 'slow', 'growing', 'low_data'] as const;
+const GROUPS = ['decline', 'stuck', 'growing', 'low_data'] as const;
 
 function groupOf(status: ExerciseProgress['status']): (typeof GROUPS)[number] {
-  return status === 'holding' || status === 'plateau' ? 'stuck' : status;
+  if (status === 'holding' || status === 'plateau') return 'stuck';
+  return status === 'slow' ? 'growing' : status;
 }
 
 /** Workouts with an exercise before it gets a status: three and three to compare. */

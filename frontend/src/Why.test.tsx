@@ -135,7 +135,7 @@ test('a pause and the reasons are told only where something stands in the way', 
     reasons: [{ code: 'volume', count: null, total: null, value: 3, muscle: 'chest', day: null }],
   });
 
-  expect(await screen.findByText(/уверенный рост/)).toBeTruthy();
+  expect(await screen.findByText(/это рост/)).toBeTruthy();
   expect(screen.queryByText(/Был перерыв/)).toBeNull();
   expect(screen.queryByText(/на мышцу «Грудь»/)).toBeNull();
 });

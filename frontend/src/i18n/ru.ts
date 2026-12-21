@@ -905,8 +905,8 @@ export const ru = {
   'card.working': 'Рабочий вес',
   'card.best': 'Лучший вес',
   'card.estimate': 'Расчётный максимум',
-  'status.growing': 'растёт',
-  'status.slow': 'растёт медленно',
+  'status.growing': 'рост',
+  'status.slow': 'рост',
   'status.decline': 'спад',
   'status.declineSince': 'спад с {date}',
   'status.holdingSince': 'держится с {date}',
@@ -966,8 +966,8 @@ export const ru = {
     'Разница {percent}\u00a0% — значимого роста пока нет. А один удачный день результат не поднимает, сильный подход должен повториться.',
   'why.plateau':
     'Разница {percent}\u00a0% — значимого роста нет с {date}. А один удачный день результат не поднимает, сильный подход должен повториться.',
-  'why.slow': 'Разница {percent}\u00a0% — прибавка небольшая, но она есть.',
-  'why.growing': 'Разница {percent}\u00a0% — это уверенный рост.',
+  'why.slow': 'Разница {percent}\u00a0% — рост небольшой, но он есть.',
+  'why.growing': 'Разница {percent}\u00a0% — это рост.',
   'why.few':
     'Пока мало, чтобы судить. Нужно хотя бы 6 тренировок с упражнением, у тебя пока {count}. Без перерывов дольше 4 недель и не растянутых больше чем на 16 недель.',
   'why.returning':
@@ -1017,8 +1017,8 @@ export const ru = {
   'progress.allGrow': 'Растут все упражнения, о которых можно судить: {total}.',
   'progress.notGrowing': 'Не растёт {count} из {total}.',
   'progress.empty': 'Пока мало данных. Прогресс по упражнению появится после 6 тренировок с ним.',
-  'progress.growing': 'Растут',
-  'progress.slow': 'Растут медленно',
+  'progress.growing': 'Рост',
+  'progress.slow': 'Рост',
   'progress.decline': 'Спад',
   'progress.stuck': 'Без роста',
   'progress.low_data': 'Пока мало данных',

@@ -7,6 +7,11 @@ from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.engine.progress import Status
 
 
+def _told(status: Status) -> Status:
+    """Growing slowly is told as growing, so a move between the two is no change."""
+    return Status.GROWING if status == Status.SLOW else status
+
+
 @dataclass(frozen=True)
 class ProgressChange:
     exercise_id: int
@@ -45,7 +50,7 @@ class GetProgressChanges:
             if row.exercise_id not in done:
                 continue
             previous = was.get(row.exercise_id, Status.LOW_DATA)
-            if previous != row.status:
+            if _told(previous) != _told(row.status):
                 changes.append(
                     ProgressChange(
                         row.exercise_id,

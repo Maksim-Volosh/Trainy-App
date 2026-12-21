@@ -53,6 +53,7 @@ class Progress:
     window: int = 0  # workouts in each of the two windows; 0 with too little data
     step: WindowStep | None = None  # the thresholds of that window
     settled: int = 0  # workouts after the pause that were left out as getting back into it
+    run: int = 0  # workouts of the current run (after the latest pause) that count
     # The exercise's own latest pause: its last workout before it and the first one after.
     paused_on: date | None = None
     back_on: date | None = None
@@ -209,15 +210,15 @@ def _judge(
 
     if not scored:
         return low(LowData.FEW)
-    if (today - scored[-1].day).days > config.status_stale_days:
-        return low(LowData.AWAY)
     begin = _run_start(scored, config)
     run = scored[begin:]
+    if (today - scored[-1].day).days > config.status_stale_days:
+        return replace(low(LowData.AWAY), run=len(run))
     paused = (scored[begin - 1].day, scored[begin].day) if begin else (None, None)
     step = _step(run, config)
     if step is None:
         reason = LowData.RETURNING if begin and len(run) < 2 * smallest else LowData.FEW
-        return replace(low(reason), paused_on=paused[0], back_on=paused[1])
+        return replace(low(reason), paused_on=paused[0], back_on=paused[1], run=len(run))
 
     size = step.size
     points = _points(scored, size, config)

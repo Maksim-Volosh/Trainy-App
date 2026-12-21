@@ -48,7 +48,7 @@ test('the bad news comes first, with since when, and opens its card', async () =
   expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual([
     'Спад',
     'Без роста',
-    'Растут',
+    'Рост',
   ]);
   expect(screen.queryByText('40×8 → 45×8')).toBeNull();
   fireEvent.click(screen.getByLabelText('Искать упражнение'));

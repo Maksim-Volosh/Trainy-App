@@ -91,6 +91,19 @@ async def test_a_newcomer_row_carries_the_count_and_the_starting_point(
     assert row["after"]["weight"] == 42.5
 
 
+async def test_workouts_before_a_pause_do_not_count_towards_the_first_review(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    bench = (await exercise_ids(client, auth, "жим штанги лёжа"))[0]
+    for days, weight in ((120, 40), (117, 42.5), (114, 45), (8, 35), (4, 37.5)):
+        await do(client, auth, bench, TODAY - timedelta(days=days), weight)
+    [row] = (await overview(client, auth))["exercises"]
+    assert row["status"] == "low_data"
+    assert row["sessions"] == 2
+    assert row["first"]["weight"] == 35
+
+
 async def test_the_accent_colour_is_saved(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:

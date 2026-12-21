@@ -49,8 +49,8 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'card.working': 'Working weight',
   'card.best': 'Best weight',
   'card.estimate': 'Estimated max',
-  'status.growing': 'growing',
-  'status.slow': 'growing slowly',
+  'status.growing': 'growth',
+  'status.slow': 'growth',
   'status.decline': 'declining',
   'status.declineSince': 'declining since {date}',
   'status.holdingSince': 'holding since {date}',
@@ -110,8 +110,8 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
     'The difference is {percent} % — no significant growth yet. One good day does not raise the result, a strong set has to repeat.',
   'why.plateau':
     'The difference is {percent} % — no significant growth since {date}. One good day does not raise the result, a strong set has to repeat.',
-  'why.slow': 'The difference is {percent} % — the gain is small, but it is there.',
-  'why.growing': 'The difference is {percent} % — that is confident growth.',
+  'why.slow': 'The difference is {percent} % — the growth is small, but it is there.',
+  'why.growing': 'The difference is {percent} % — that is growth.',
   'why.few':
     'Too little to judge yet. You need at least 6 workouts with the exercise, you have {count} so far. No breaks longer than 4 weeks and not stretched over more than 16 weeks.',
   'why.returning':
@@ -163,8 +163,8 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'progress.notGrowing': '{count} of {total} not growing.',
   'progress.empty':
     'Too little data yet. Progress for an exercise appears after 6 workouts with it.',
-  'progress.growing': 'Growing',
-  'progress.slow': 'Growing slowly',
+  'progress.growing': 'Growth',
+  'progress.slow': 'Growth',
   'progress.decline': 'Declining',
   'progress.stuck': 'No growth',
   'done.firstWorkout':
