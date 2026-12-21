@@ -705,13 +705,13 @@ def test_a_drop_still_in_the_range_offers_rest_a_lighter_or_the_same_weight() ->
     assert (reason.params["lighter"], reason.params["extra"]) == ("22.5", "60")
 
 
-def test_after_a_long_rest_the_choice_comes_without_more_rest() -> None:
+def test_after_a_long_rest_another_minute_is_still_offered_with_the_choice() -> None:
     reason = adjust_during_workout(
         hard("25", 9), STRAIGHT, STEP, CONFIG, first=work("25", 11), rested=300
     )
 
     assert reason is not None and reason.code == Code.REST_MORE
-    assert "extra" not in reason.params
+    assert reason.params["extra"] == "60"
 
 
 def test_the_last_set_gets_no_rest_advice_only_a_word_for_an_extra_set() -> None:

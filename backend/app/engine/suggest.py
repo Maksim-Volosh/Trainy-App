@@ -543,9 +543,10 @@ def adjust_during_workout(
         # Still in the range, but fewer reps than the first set: tiredness as much as weight.
         # The user chooses: a longer rest, a lighter weight, or the same one.
         assert first is not None
+        # Another minute is always offered: even after a long rest the fall may be tiredness
+        # that a minute more takes away, and the user decides.
         params = {"first": str(first.reps), "reps": str(done.reps)}
-        if rested is None or rested < config.drop_rest_seconds:
-            params["extra"] = str(config.rest_more_seconds)
+        params["extra"] = str(config.rest_more_seconds)
         one = _lighter(done.weight, step, 1, weight_type)
         if one is not None:
             params["lighter"] = str(one)
