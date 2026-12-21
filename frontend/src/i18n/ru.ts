@@ -888,6 +888,9 @@ export const ru = {
     'Перерыв был с {from} по {to}: {days} дн. без этого упражнения (перерывом считается от 28 дней). С возвращения {to} началась новая серия.',
   'recordInfo.formToo': 'Заодно это возвращение на твой прежний лучший уровень после перерыва.',
   'record.form': 'Форма вернулась',
+  'celebrate.gold': 'Новый рекорд',
+  'celebrate.blue': 'Лучшее с твоего возвращения',
+  'celebrate.before': 'Раньше: {before}',
   'record.blue': 'Лучшее после перерыва',
 
   'calendar.previous': 'Прошлый месяц',
@@ -1033,6 +1036,7 @@ export const ru = {
   'progress.decline': 'Спад',
   'progress.stuck': 'Без роста',
   'progress.low_data': 'Пока мало данных',
+  'done.firstTitle': 'Первая тренировка в журнале',
   'done.firstWorkout':
     'Точка отсчёта записана: от неё считаем рост. В следующий раз покажу первое сравнение.',
   'done.secondWorkout':

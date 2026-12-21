@@ -28,9 +28,10 @@ function NextStep() {
   if (!path?.steps || path.finished || path.own_workouts < 1 || path.own_workouts > 2) return null;
   const key = path.own_workouts === 1 ? 'done.firstWorkout' : 'done.secondWorkout';
   return (
-    <p className="card hint" role="status">
-      {t(key, { count: `${path.workouts_to_review}` })}
-    </p>
+    <div className={path.own_workouts === 1 ? 'card first-win' : 'card'} role="status">
+      {path.own_workouts === 1 && <strong>{t('done.firstTitle')}</strong>}
+      <p className="hint">{t(key, { count: `${path.workouts_to_review}` })}</p>
+    </div>
   );
 }
 

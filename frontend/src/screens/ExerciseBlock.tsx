@@ -20,6 +20,7 @@ import {
 } from '../api/client';
 import { Thumb } from '../animations/ExerciseVideo';
 import { Chips, Sheet } from '../components';
+import { RecordCelebration } from '../RecordCelebration';
 import { RecordMark } from '../RecordMark';
 import {
   formatClock,
@@ -858,6 +859,7 @@ export function ExerciseBlock(props: Props) {
 
   return (
     <section className="exercise" aria-label={item.name}>
+      <RecordCelebration sets={item.sets} name={item.name} />
       <header>
         {item.superset && (
           <span className="status superset">

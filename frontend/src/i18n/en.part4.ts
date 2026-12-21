@@ -21,6 +21,9 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
     'The break was from {from} to {to}: {days} d without this exercise (a break counts from 28 days). A new series started with the return on {to}.',
   'recordInfo.formToo': 'It is also a return to your former best level after a break.',
   'record.form': 'Form is back',
+  'celebrate.gold': 'New record',
+  'celebrate.blue': 'Best since you came back',
+  'celebrate.before': 'Before: {before}',
   'record.blue': 'Best after a break',
 
   'calendar.previous': 'Previous month',
@@ -167,6 +170,7 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'progress.slow': 'Growth',
   'progress.decline': 'Declining',
   'progress.stuck': 'No growth',
+  'done.firstTitle': 'Your first workout is in the log',
   'done.firstWorkout':
     'The starting point is saved: growth is counted from it. Next time I will show the first comparison.',
   'done.secondWorkout':
