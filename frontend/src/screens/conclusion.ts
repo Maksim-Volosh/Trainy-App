@@ -53,7 +53,10 @@ export function mainReason(suggestion: Suggestion): Reason {
 }
 
 /** Some texts have a shorter version for when a number is not known. */
-function textKey(reason: Reason): TranslationKey {
+function textKey(reason: Reason, but = false): TranslationKey {
+  if (reason.code === 'break_reduce' && but) {
+    return reason.params.before ? 'coach.break_reduce_but' : 'coach.break_reduce_short_but';
+  }
   if (reason.code === 'break_reduce' && !reason.params.before) return 'coach.break_reduce_short';
   if (reason.code === 'more_reps' && !reason.params.percent) return 'coach.more_reps_zero';
   if (reason.code === 'add_reps' && reason.params.after) return 'coach.add_reps_after_failure';
@@ -75,10 +78,10 @@ export function offeredWouldBe(suggestion: Suggestion): number | null {
   return hurts ? null : suggestion.would_be;
 }
 
-function explain(suggestion: Suggestion): string {
+function explain(suggestion: Suggestion, but = false): string {
   const main = mainReason(suggestion);
   const ladder = suggestion.scheme === 'pyramid' ? LADDER[main.code] : undefined;
-  const said = t(ladder ?? textKey(main), params(main, suggestion));
+  const said = t(ladder ?? textKey(main, but), params(main, suggestion));
   const off = suggestion.reasons.find((reason) => reason.code === 'off_range');
   if (!off) return said;
   const values = params(off, suggestion);
@@ -95,10 +98,15 @@ function explain(suggestion: Suggestion): string {
 export function conclusion(suggestion: Suggestion): string {
   const wouldBe = offeredWouldBe(suggestion);
   if (wouldBe === null) return explain(suggestion);
-  // After a break the weight that would have been is told as what the last workouts earned.
+  // After a break the weight that would have been is told first, as what the last workouts earned.
   const earned = suggestion.reasons.some((r) => r.code === 'top_reached' || r.code === 'all_done');
-  const key =
-    suggestion.main === 'break_reduce' && earned ? 'coach.break_would_add' : 'coach.would_be';
-  const without = t(key, { would_be: formatWeight(wouldBe), high: `${suggestion.reps_high}` });
+  if (suggestion.main === 'break_reduce' && earned) {
+    const would = t('coach.break_would_add', {
+      would_be: formatWeight(wouldBe),
+      high: `${suggestion.reps_high}`,
+    });
+    return `${would} ${explain(suggestion, true)}`;
+  }
+  const without = t('coach.would_be', { would_be: formatWeight(wouldBe) });
   return `${explain(suggestion)} ${without}`;
 }

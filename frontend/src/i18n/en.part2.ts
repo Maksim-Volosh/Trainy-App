@@ -55,7 +55,11 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'The muscles rested for {days} days, so we start lighter: {weight}. If it goes well, in {n} {workouts} we return to {before} {unit}.',
   'coach.break_reduce_short': 'The muscles rested for {days} days, so we start lighter: {weight}.',
   'coach.break_would_add':
-    'Before the break all sets reached {high}, and I would add weight: it would be {would_be}.',
+    'Before the break all sets reached {high}, and I would add weight, it would be {would_be}.',
+  'coach.break_reduce_but':
+    'But since the muscles rested for {days} days, we start lighter: {weight}. If it goes well, in {n} {workouts} we return to {before} {unit}.',
+  'coach.break_reduce_short_but':
+    'But since the muscles rested for {days} days, we start lighter: {weight}.',
   'workouts.one': 'workout',
   'workouts.few': 'workouts',
   'workouts.many': 'workouts',

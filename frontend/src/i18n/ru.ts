@@ -298,7 +298,11 @@ export const ru = {
     'Мышцы отдыхали {days} дней, поэтому начинаем легче: {weight}. Если пойдёт хорошо, через {n} {workouts} вернёмся к {before} {unit}.',
   'coach.break_reduce_short': 'Мышцы отдыхали {days} дней, поэтому начинаем легче: {weight}.',
   'coach.break_would_add':
-    'До перерыва все подходы доходили до {high}, и я бы прибавил: было бы {would_be}.',
+    'До перерыва все подходы доходили до {high}, и я бы прибавил, было бы {would_be}.',
+  'coach.break_reduce_but':
+    'Но так как мышцы отдыхали {days} дней, начинаем легче: {weight}. Если пойдёт хорошо, через {n} {workouts} вернёмся к {before} {unit}.',
+  'coach.break_reduce_short_but':
+    'Но так как мышцы отдыхали {days} дней, начинаем легче: {weight}.',
   'workouts.one': 'тренировку',
   'workouts.few': 'тренировки',
   'workouts.many': 'тренировок',
