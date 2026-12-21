@@ -117,6 +117,14 @@ _STATE = {
     "survey_sent",
     "survey_off",
     "survey_wait",
+    "path_first_seen_on",
+    "path_finished_on",
+    "path_hidden",
+    "path_skipped",
+    "path_seen",
+    "path_celebrated",
+    "path_history_none",
+    "path_icon",
 }
 
 

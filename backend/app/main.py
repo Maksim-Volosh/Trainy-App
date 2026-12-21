@@ -16,6 +16,7 @@ from app.api.routers import (
     programs,
     progress,
     shares,
+    start_path,
     today,
     weights,
     workouts,
@@ -83,6 +84,7 @@ def create_app() -> FastAPI:
     for error_type in _ERROR_STATUSES:
         app.add_exception_handler(error_type, _handle_domain_error)
     app.include_router(me.router, prefix="/api")
+    app.include_router(start_path.router, prefix="/api")
     app.include_router(weights.router, prefix="/api")
     app.include_router(admin.router, prefix="/api")
     app.include_router(exercises.router, prefix="/api")

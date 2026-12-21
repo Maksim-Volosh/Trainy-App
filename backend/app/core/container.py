@@ -41,6 +41,7 @@ from app.application.use_cases.get_history_insights import GetHistoryInsights
 from app.application.use_cases.get_muscle_progress import GetMuscleProgress
 from app.application.use_cases.get_progress import GetProgress
 from app.application.use_cases.get_progress_changes import GetProgressChanges
+from app.application.use_cases.get_start_path import GetStartPath
 from app.application.use_cases.get_today import GetToday
 from app.application.use_cases.improve_program import ImproveProgram
 from app.application.use_cases.list_history import ListHistory
@@ -49,6 +50,7 @@ from app.application.use_cases.manage_limits import ManageLimits
 from app.application.use_cases.manage_plan import ManagePlan
 from app.application.use_cases.manage_preferences import ManagePreferences
 from app.application.use_cases.manage_programs import ManagePrograms
+from app.application.use_cases.manage_start_path import ManageStartPath
 from app.application.use_cases.preview_import import PreviewImport
 from app.application.use_cases.program_from_template import ProgramFromTemplate
 from app.application.use_cases.read_workout import ReadWorkout
@@ -94,6 +96,7 @@ from app.infrastructure.repositories.plan_repository import PlanRepository
 from app.infrastructure.repositories.preferences_repository import PreferencesRepository
 from app.infrastructure.repositories.program_repository import ProgramRepository
 from app.infrastructure.repositories.rest_message_repository import RestMessageRepository
+from app.infrastructure.repositories.start_path_repository import StartPathRepository
 from app.infrastructure.repositories.suggestion_repository import SuggestionRepository
 from app.infrastructure.repositories.survey_repository import SurveyRepository
 from app.infrastructure.repositories.user_repository import UserRepository
@@ -569,6 +572,23 @@ class RequestContainer:
             UnitOfWork(self._session),
             self._settings.admin_telegram_ids,
         )
+
+    def get_start_path(self) -> GetStartPath:
+        # The smallest pair of windows of the progress status: the workouts of one exercise
+        # it needs to say anything.
+        needed = 2 * min(step.size for step in self._settings.engine.window_steps)
+        return GetStartPath(
+            StartPathRepository(self._session),
+            PreferencesRepository(self._session),
+            ProgramRepository(self._session, self._language),
+            WorkoutLogRepository(self._session),
+            self.get_progress(),
+            UnitOfWork(self._session),
+            needed,
+        )
+
+    def manage_start_path(self) -> ManageStartPath:
+        return ManageStartPath(StartPathRepository(self._session), UnitOfWork(self._session))
 
     def survey_rules(self) -> SurveyRules:
         settings = self._settings

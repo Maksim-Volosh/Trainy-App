@@ -10,6 +10,10 @@ EVENT_NAMES = frozenset(
         "tour_done",
         "onboarding_step",
         "onboarding_done",
+        "path_step_done",
+        "path_skip",
+        "path_hide",
+        "path_milestone",
     }
 )
 
