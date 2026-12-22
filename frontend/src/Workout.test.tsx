@@ -40,6 +40,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  // A test that failed with a fake clock must not take the next ones with it.
+  vi.useRealTimers();
   cleanup();
   vi.unstubAllGlobals();
 });
@@ -501,7 +503,7 @@ test('future sets are moved by holding one and dragging it', async () => {
   act(() => vi.advanceTimersByTime(400));
   fireEvent.pointerMove(window, { clientX: 0, clientY: 20 });
   fireEvent.pointerUp(window);
-  act(() => vi.runAllTimers());
+  act(() => vi.advanceTimersByTime(1000));
   vi.useRealTimers();
 
   // The last one is first now; each keeps its own numbers.
@@ -524,7 +526,7 @@ test('moves an exercise that is held and dragged in the list', async () => {
   act(() => vi.advanceTimersByTime(400));
   fireEvent.pointerMove(window, { clientX: 0, clientY: 10 });
   fireEvent.pointerUp(window);
-  act(() => vi.runAllTimers());
+  act(() => vi.advanceTimersByTime(1000));
   vi.useRealTimers();
 
   const names = [...document.querySelectorAll('.order strong')].map((name) => name.textContent);
@@ -553,7 +555,7 @@ test('moves a recorded set that is held and dragged', async () => {
   act(() => vi.advanceTimersByTime(400));
   fireEvent.pointerMove(window, { clientX: 0, clientY: 10 });
   fireEvent.pointerUp(window);
-  act(() => vi.runAllTimers());
+  act(() => vi.advanceTimersByTime(1000));
   vi.useRealTimers();
 
   const shown = [...document.querySelectorAll('.sets > li')].map((row) => row.textContent);
