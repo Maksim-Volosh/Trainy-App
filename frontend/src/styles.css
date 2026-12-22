@@ -2181,7 +2181,8 @@ button.status::after {
   inset: -10px 0;
 }
 
-.status.growing {
+.status.growing,
+.status.slow {
   background: var(--good-soft);
   color: var(--good);
 }
@@ -2687,7 +2688,7 @@ button.icon .ico {
   border-radius: 13px;
 }
 
-.status:is(.growing, .holding, .plateau, .decline, .pain, .superset)::before {
+.status:is(.growing, .slow, .holding, .plateau, .decline, .pain, .superset)::before {
   content: '';
   flex: none;
   width: 6px;
@@ -5312,13 +5313,61 @@ details.card.movable > summary .plan-text small {
   color: var(--hint);
 }
 
-/* Summary: the exercises whose progress changed, a line each. */
+/* Summary: the exercises whose progress changed, each with an arrow up or down. */
+.done-progress ul {
+  display: grid;
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .done-progress .progress-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+.progress-line > span:last-child {
+  display: grid;
+  flex: 1;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.progress-change {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s2);
+  gap: var(--s1) var(--s2);
+  color: var(--hint);
+}
+
+.way {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--hint);
+}
+
+.way.better {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.way.worse {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.way svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.6;
 }
 
 /* A line about the pulse under the buttons of the timer, for the first rests only. */
@@ -5584,6 +5633,24 @@ button.card.admin-person {
   flex: none;
   width: 16px;
   height: 16px;
+}
+
+/* Under the sets of an exercise: the good news closes it, apart from the rows. */
+.beat.praise {
+  align-items: flex-start;
+  gap: var(--s3);
+  margin-top: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r2);
+  background: var(--good-soft);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.beat.praise svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  stroke-width: 2.6;
 }
 
 /* A record just set: a quiet golden card over the screen, for a few seconds. */

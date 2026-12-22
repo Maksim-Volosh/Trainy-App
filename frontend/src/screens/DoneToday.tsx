@@ -2,14 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { getStartPath, getWorkout, type StartPath } from '../api/client';
 import { Skeleton } from '../components';
-import { NoteMark } from '../NoteMark';
 import { RecordMark } from '../RecordMark';
-import { formatTimedSet, formatWeight, today } from '../format';
+import { formatWeight, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
+import { DoneExercises } from './DoneExercises';
 import { SkippedList, WhySkipped } from './Skipped';
-import { beatLast, beatText } from './beatLast';
-import { typeMark } from './SetRow';
 import { Icon } from '../icons';
 import { ShareButton } from '../ShareButton';
 import { workoutCard } from '../share';
@@ -93,47 +91,7 @@ export function DoneToday({ id, version = 0 }: { id: number; version?: number })
           ))}
         </div>
       )}
-      <div className="done-list">
-        {exercises.map((item) => (
-          <section key={item.id}>
-            <h3>{item.name}</h3>
-            {(() => {
-              const beat = beatLast(item.sets, item.recent[0]?.sets);
-              return beat ? (
-                <p className="beat">
-                  <Icon name="check" />
-                  <span>{beatText(beat)}</span>
-                </p>
-              ) : null;
-            })()}
-            <ul className="done-sets">
-              {item.sets.map((set, index) => {
-                // A set to failure is named so; a warm-up is not asked about the reserve.
-                const failure = set.type === 'failure';
-                const left = failure ? null : set.reps_in_reserve;
-                return (
-                  <li key={set.id}>
-                    <span className="set-type done">{typeMark(set.type, index + 1)}</span>
-                    <span>
-                      {item.record_type === 'weighted'
-                        ? `${formatWeight(set.weight)} × ${set.reps}`
-                        : formatTimedSet(set, item.record_type)}
-                      {failure && <small>{t('set.failure')}</small>}
-                      {left !== null && (
-                        <small>
-                          {t('workout.reserve')} {left === 4 ? '4+' : left}
-                        </small>
-                      )}
-                    </span>
-                    {set.note && <NoteMark note={set.note} />}
-                    {set.record && <RecordMark record={set.record} set={set} />}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-      </div>
+      <DoneExercises items={exercises} />
       <NextStep />
       <SkippedList workout={workout} />
       <ShareButton card={workoutCard(workout)} />

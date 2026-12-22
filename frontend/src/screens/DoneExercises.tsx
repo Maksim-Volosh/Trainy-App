@@ -1,0 +1,55 @@
+import type { Workout } from '../api/client';
+import { formatTimedSet, formatWeight } from '../format';
+import { t } from '../i18n';
+import { Icon } from '../icons';
+import { NoteMark } from '../NoteMark';
+import { RecordMark } from '../RecordMark';
+import { beatLast, beatText } from './beatLast';
+import { typeMark } from './SetRow';
+
+/** What was done in a finished workout: every set is a row, the praise closes the exercise. */
+export function DoneExercises({ items }: { items: Workout['exercises'] }) {
+  return (
+    <div className="done-list">
+      {items.map((item) => {
+        const beat = beatLast(item.sets, item.recent[0]?.sets);
+        return (
+          <section key={item.id}>
+            <h3>{item.name}</h3>
+            <ul className="done-sets">
+              {item.sets.map((set, index) => {
+                // A set to failure is named so; a warm-up is not asked about the reserve.
+                const failure = set.type === 'failure';
+                const left = failure ? null : set.reps_in_reserve;
+                return (
+                  <li key={set.id}>
+                    <span className="set-type done">{typeMark(set.type, index + 1)}</span>
+                    <span>
+                      {item.record_type === 'weighted'
+                        ? `${formatWeight(set.weight)} × ${set.reps}`
+                        : formatTimedSet(set, item.record_type)}
+                      {failure && <small>{t('set.failure')}</small>}
+                      {left !== null && (
+                        <small>
+                          {t('workout.reserve')} {left === 4 ? '4+' : left}
+                        </small>
+                      )}
+                    </span>
+                    {set.note && <NoteMark note={set.note} />}
+                    {set.record && <RecordMark record={set.record} set={set} />}
+                  </li>
+                );
+              })}
+            </ul>
+            {beat && (
+              <p className="beat praise">
+                <Icon name="up" />
+                <span>{beatText(beat)}</span>
+              </p>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}

@@ -1,20 +1,38 @@
 import { useCallback, useState } from 'react';
 
-import { getProgressChanges, getWorkout, saveWorkoutDetails, type Workout } from '../api/client';
+import {
+  getProgressChanges,
+  getWorkout,
+  saveWorkoutDetails,
+  type ProgressChange,
+  type Workout,
+} from '../api/client';
 import { Chips, LoadError, Skeleton } from '../components';
 import { RecordMark } from '../RecordMark';
-import { formatSet, formatTimedSet, formatWeight } from '../format';
+import { formatWeight } from '../format';
 import { t } from '../i18n';
 import { Icon } from '../icons';
 import { useLoad } from '../useLoad';
 import { ShareButton } from '../ShareButton';
 import { workoutCard } from '../share';
+import { DoneExercises } from './DoneExercises';
 import { SkippedList, WhySkipped } from './Skipped';
 import { detailsOf } from './WorkoutScreen';
 
 type Easier = NonNullable<Workout['felt_easier']>;
 const ANSWERS: Easier[] = ['yes', 'no', 'as_usual'];
 const ANSWER_KEYS = { yes: 'summary.yes', no: 'summary.no', as_usual: 'summary.asUsual' } as const;
+
+type Status = ProgressChange['after'];
+// From the worst to the best, the same order as in the message of the bot.
+const ORDER: Status[] = ['decline', 'plateau', 'holding', 'slow', 'growing'];
+const WAY_ICONS = { better: 'up', worse: 'down', unclear: 'search' } as const;
+
+/** Whether a change is for the better; with little data on either side there is no telling. */
+function wayOf(before: Status, after: Status): keyof typeof WAY_ICONS {
+  if (before === 'low_data' || after === 'low_data') return 'unclear';
+  return ORDER.indexOf(after) > ORDER.indexOf(before) ? 'better' : 'worse';
+}
 
 export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void }) {
   const load = useCallback(() => getWorkout(id), [id]);
@@ -106,46 +124,41 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
       {Array.isArray(changes) && changes.length > 0 && (
         <div className="card done-progress">
           <h2>{t('summary.progress')}</h2>
-          {changes.map((change) => (
-            <p key={change.exercise_id} className="progress-line">
-              <strong>{change.name}</strong>
-              <span>
-                {change.before === 'low_data' ? (
-                  <>{t('summary.progressNew')} </>
-                ) : (
-                  <>
-                    <span className={`status ${change.before}`}>
-                      {t(`status.${change.before}`)}
+          <ul>
+            {changes.map((change) => {
+              const way = wayOf(change.before, change.after);
+              return (
+                <li key={change.exercise_id} className="progress-line">
+                  <span className={`way ${way}`} role="img" aria-label={t(`summary.way.${way}`)}>
+                    <Icon name={WAY_ICONS[way]} />
+                  </span>
+                  <span>
+                    <strong>{change.name}</strong>
+                    <span className="progress-change">
+                      {change.before === 'low_data' ? (
+                        <small>{t('summary.progressNew')}</small>
+                      ) : (
+                        <>
+                          <span className={`status ${change.before}`}>
+                            {t(`status.${change.before}`)}
+                          </span>
+                          {' → '}
+                        </>
+                      )}
+                      <span className={`status ${change.after}`}>
+                        {t(`status.${change.after}`)}
+                      </span>
                     </span>
-                    {' → '}
-                  </>
-                )}
-                <span className={`status ${change.after}`}>{t(`status.${change.after}`)}</span>
-              </span>
-            </p>
-          ))}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
 
       {exercises.length > 0 && <h2 className="label">{t('summary.exercises')}</h2>}
-      {exercises.length > 0 && (
-        <ul className="group">
-          {exercises.map((item) => (
-            <li key={item.id} className="summary-row">
-              <strong>{item.name}</strong>
-              <small>
-                {item.sets
-                  .map((set) =>
-                    item.record_type === 'weighted'
-                      ? formatSet(set)
-                      : formatTimedSet(set, item.record_type),
-                  )
-                  .join(' · ')}
-              </small>
-            </li>
-          ))}
-        </ul>
-      )}
+      {exercises.length > 0 && <DoneExercises items={exercises} />}
 
       {workout.easier_than_usual && workout.felt_easier === null && (
         <div className="card">
