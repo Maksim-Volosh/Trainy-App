@@ -73,7 +73,7 @@ test('shows how the finished workout went', async () => {
   screen.getByText('болит плечо на левой руке, сделал только на правую');
 });
 
-test('names what was skipped and asks why', async () => {
+test('names what was skipped on purpose and does not ask why again', async () => {
   const finished = {
     ...WORKOUT,
     exercises: [],
@@ -87,8 +87,8 @@ test('names what was skipped and asks why', async () => {
   render(<DoneToday id={11} />);
 
   expect(await screen.findByText('Пропущено')).toBeTruthy();
-  screen.getByText('Почему пропустил «Подъём штанги на бицепс»?');
-  screen.getByRole('button', { name: 'Болею' });
+  screen.getByText('Подъём штанги на бицепс');
+  expect(screen.queryByText('Что помешало?')).toBeNull();
 });
 
 test('a workout with more repetitions than the last time says so, a worse one says nothing', async () => {
@@ -122,6 +122,6 @@ test('a workout with more repetitions than the last time says so, a worse one sa
 
   serve([set(1, 9), set(2, 9)]);
   render(<DoneToday id={11} />);
-  await screen.findByText(WORKOUT.exercises[0].name);
+  await screen.findByRole('heading', { name: WORKOUT.exercises[0].name });
   expect(screen.queryByText(/больше, чем в прошлый раз/)).toBeNull();
 });

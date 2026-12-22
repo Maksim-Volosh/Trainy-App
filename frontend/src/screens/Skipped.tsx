@@ -1,38 +1,60 @@
-import { easeWorkoutExercise, nameRemovedReason, type Hardship, type Workout } from '../api/client';
+import { useState } from 'react';
+
+import { easeWorkoutExercise, type Hardship, type Workout } from '../api/client';
 import { Chips } from '../components';
 import { t } from '../i18n';
-import { hardshipName } from './Hardship';
+import { Icon } from '../icons';
 
-const REASONS: Hardship[] = ['no_energy', 'sick', 'no_time', 'discomfort'];
+const REASONS = ['no_energy', 'sick', 'no_time', 'discomfort', 'none'] as const;
+type Answer = (typeof REASONS)[number];
+/** The last workout whose question was closed with «Просто так»: nothing to store for it. */
+const CLOSED_KEY = 'trainy.hinderedClosed';
 
 type Item = Workout['exercises'][number];
 
+/** The workout is over, so the reasons are said in the past. */
+const pastReason = (reason: Hardship | 'none') => t(`hardship.past.${reason}`);
+
 const working = (item: Item) => item.sets.filter((s) => s.type !== 'warmup').length;
 
-/** What was planned but not done: left out, or not even started. */
-export function skippedOf(workout: Workout) {
-  const untouched = workout.exercises.filter((item) => item.sets.length === 0);
-  return { removed: workout.removed, untouched };
+/** Pain marked during the workout is a reason already named. */
+const reasonOf = (item: Item): Hardship | null =>
+  item.hardship ?? (item.pain_today ? 'discomfort' : null);
+
+/**
+ * Planned, not finished, and nobody knows why. What the user chose to skip, with a reason or
+ * without one, is not here: it has left the workout. Neither is an exercise that was replaced.
+ */
+export function unfinishedOf(workout: Workout): Item[] {
+  const replaced = new Set(workout.exercises.map((item) => item.replaced_name));
+  return workout.exercises.filter((item) => {
+    if (reasonOf(item) || replaced.has(item.name)) return false;
+    if (item.sets.length === 0) return true;
+    // Without weight there is no plan of sets to fall short of.
+    return item.record_type === 'weighted' && !!item.plan && working(item) < item.plan.sets;
+  });
 }
 
 /** The list «Пропущено», with the reason where it is known. */
 export function SkippedList({ workout }: { workout: Workout }) {
-  const { removed, untouched } = skippedOf(workout);
-  if (removed.length + untouched.length === 0) return null;
+  const untouched = workout.exercises.filter((item) => item.sets.length === 0);
+  const rows = [
+    ...workout.removed.map((item) => ({
+      key: `r${item.exercise_id}`,
+      name: item.name,
+      reason: item.reason,
+    })),
+    ...untouched.map((item) => ({ key: `u${item.id}`, name: item.name, reason: reasonOf(item) })),
+  ];
+  if (!rows.length) return null;
   return (
     <>
       <h2 className="label">{t('summary.skipped')}</h2>
       <ul className="group">
-        {removed.map((item) => (
-          <li key={item.exercise_id} className="summary-row">
-            <strong>{item.name}</strong>
-            {item.reason && <small>{hardshipName(item.reason)}</small>}
-          </li>
-        ))}
-        {untouched.map((item) => (
-          <li key={`u${item.id}`} className="summary-row">
-            <strong>{item.name}</strong>
-            {item.hardship && <small>{hardshipName(item.hardship)}</small>}
+        {rows.map((row) => (
+          <li key={row.key} className="summary-row">
+            <strong>{row.name}</strong>
+            {row.reason && <small>{pastReason(row.reason)}</small>}
           </li>
         ))}
       </ul>
@@ -40,50 +62,68 @@ export function SkippedList({ workout }: { workout: Workout }) {
   );
 }
 
-/** One question at a time: why the first skipped exercise was skipped, then the next. */
-export function WhySkipped(props: { id: number; workout: Workout; onAnswered: () => void }) {
-  const { id, workout } = props;
-  const gone = workout.removed.find((item) => item.reason === null);
-  const untouched = workout.exercises.find((item) => item.sets.length === 0 && !item.hardship);
-  const short = workout.exercises.find(
-    (item) =>
-      // Without weight there is no plan of sets to fall short of.
-      item.record_type === 'weighted' &&
-      item.hardship === null &&
-      item.plan !== null &&
-      working(item) < item.plan.sets,
-  );
+/** One question for everything left undone: the cause is usually the same. */
+export function WhySkipped(props: { workout: Workout; onAnswered: (workout: Workout) => void }) {
+  const { workout, onAnswered } = props;
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const items = unfinishedOf(workout);
 
-  let name: string;
-  let key: 'summary.whySkipped' | 'summary.hindered';
-  let answer: (reason: Hardship) => Promise<unknown>;
-  if (gone) {
-    name = gone.name;
-    key = 'summary.whySkipped';
-    answer = (reason) => nameRemovedReason(id, gone.exercise_id, reason);
-  } else if (untouched) {
-    name = untouched.name;
-    key = 'summary.whySkipped';
-    answer = (reason) => easeWorkoutExercise(id, untouched.id, reason);
-  } else if (short) {
-    name = short.name;
-    key = 'summary.hindered';
-    answer = (reason) => easeWorkoutExercise(id, short.id, reason);
-  } else {
-    return null;
+  const choose = async (reason: Answer) => {
+    if (saving) return;
+    setFailed(false);
+    if (reason === 'none') {
+      localStorage.setItem(CLOSED_KEY, `${workout.id}`);
+      setAnswer(reason);
+      return;
+    }
+    setSaving(true);
+    let latest: Workout | undefined;
+    try {
+      for (const item of items) latest = await easeWorkoutExercise(workout.id, item.id, reason);
+      setAnswer(reason);
+    } catch {
+      setFailed(true);
+    }
+    setSaving(false);
+    // After a failure only what is still without a reason is asked about again.
+    if (latest) onAnswered(latest);
+  };
+
+  if (answer) {
+    return (
+      <p className="beat" role="status">
+        <Icon name="check" />
+        <span>{t('summary.noted', { reason: pastReason(answer).toLowerCase() })}</span>
+      </p>
+    );
   }
-
-  const question = t(key, { name });
+  if (!items.length || localStorage.getItem(CLOSED_KEY) === `${workout.id}`) return null;
   return (
     <div className="card">
-      <p>{question}</p>
+      <h2>{t('summary.notAll')}</h2>
+      <ul className="unfinished">
+        {items.map((item) => (
+          <li key={item.id}>
+            <span>{item.name}</span>
+            <small>
+              {item.sets.length === 0
+                ? t('summary.notStarted')
+                : t('summary.setsDone', { done: `${working(item)}`, sets: `${item.plan?.sets}` })}
+            </small>
+          </li>
+        ))}
+      </ul>
+      <p>{t('summary.hindered')}</p>
       <Chips
-        name={question}
-        values={REASONS}
+        name={t('summary.hindered')}
+        values={[...REASONS]}
         selected={null}
-        label={hardshipName}
-        onSelect={(value) => void answer(value).then(props.onAnswered)}
+        label={pastReason}
+        onSelect={(value) => void choose(value)}
       />
+      {failed && <p className="error">{t('notSaved')}</p>}
       <small>{t('summary.hinderedHint')}</small>
     </div>
   );

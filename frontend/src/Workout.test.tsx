@@ -724,6 +724,18 @@ test('keeps three actions under the set and the rest behind "more"', async () =>
   await vi.waitFor(() => expect(requests.some((r) => r.method === 'DELETE')).toBe(true));
 });
 
+test('a skip after a recorded set keeps the set', async () => {
+  workout.exercises[0].sets = [
+    { id: 31, type: 'work', weight: 40, reps: 9, reps_in_reserve: 2, note: null, record: null },
+  ] as Workout['exercises'][0]['sets'];
+  await renderScreen();
+  menu();
+  fireEvent.click(screen.getByText('Пропустить упражнение'));
+  fireEvent.click(await screen.findByText('Без причины'));
+  await vi.waitFor(() => expect(posted().some((r) => r.url.endsWith('/21/stop'))).toBe(true));
+  expect(requests.some((r) => r.method === 'DELETE')).toBe(false);
+});
+
 test('a hard day: the reason, then the program offers, the person confirms', async () => {
   await renderScreen();
   menu();

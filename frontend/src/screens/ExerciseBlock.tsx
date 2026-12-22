@@ -72,7 +72,7 @@ export interface ExerciseActions {
   restMore: () => void;
   reportPain: (area: Area) => Promise<boolean>;
   /** No more sets of this exercise today. */
-  stop: () => void;
+  stop: (reason?: Hardship) => void;
   /** Pair with the next exercise, or split the pair. */
   superset: (withNext: boolean) => void;
   reload: () => void;
@@ -868,8 +868,9 @@ export function ExerciseBlock(props: Props) {
   };
 
   const removeExercise = async () => {
-    // Nothing recorded yet: the reason is asked first, it can be skipped.
-    if (!done.length) return setSheet('drop');
+    // A skip asks for the reason, which can be left out; the working sets done already stay.
+    // In a free workout an exercise with sets is taken away together with them.
+    if (props.fromProgram || !done.length) return setSheet('drop');
     if (await confirm(t('workout.removeConfirm'))) actions.removeExercise();
   };
 
@@ -1286,7 +1287,7 @@ export function ExerciseBlock(props: Props) {
               setWhy('discomfort');
               setSheet('replace');
             },
-            stop: actions.stop,
+            stop: () => actions.stop('discomfort'),
             easier:
               item.lighter_weight === null
                 ? undefined
@@ -1315,10 +1316,8 @@ export function ExerciseBlock(props: Props) {
           onPain={() => setSheet('pain')}
           onRemove={(reason) => {
             // Recorded sets stay: the exercise is only closed for today.
-            if (done.length) {
-              if (reason) actions.ease(reason);
-              actions.stop();
-            } else actions.removeExercise(reason ?? undefined);
+            if (done.length) actions.stop(reason ?? undefined);
+            else actions.removeExercise(reason ?? undefined);
           }}
           onClose={() => setSheet((now) => (now === 'drop' ? null : now))}
         />

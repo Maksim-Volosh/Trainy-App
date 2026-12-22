@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 import asyncpg
 from httpx import AsyncClient
 
@@ -5,6 +7,16 @@ from tests.integration.conftest import InitDataFactory
 from tests.integration.test_supersets import start_pair
 from tests.integration.test_today import make_program
 from tests.integration.test_workouts import TODAY, Json, headers
+
+
+def a_set(kind: str) -> Json:
+    return {
+        "type": kind,
+        "weight": 40,
+        "reps": 8,
+        "client_key": str(uuid4()),
+        "rest": False,
+    }
 
 
 def url(workout: Json, position: int) -> str:
@@ -123,3 +135,44 @@ async def test_a_program_day_keeps_a_trace_even_without_a_reason(
     assert [(r["exercise_id"], r["reason"]) for r in skipped.json()["removed"]] == [
         (exercise, None)
     ]
+
+
+async def test_a_skip_for_pain_keeps_the_reason(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    workout = (
+        await client.post("/api/workouts", json={"today": TODAY, "day_id": days[0]}, headers=auth)
+    ).json()
+    skipped = await client.post(f"{url(workout, 0)}/stop?reason=discomfort", headers=auth)
+    assert [(r["exercise_id"], r["reason"]) for r in skipped.json()["removed"]] == [
+        (exercise, "discomfort")
+    ]
+
+
+async def test_a_skip_after_a_warm_up_is_still_named(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    workout = (
+        await client.post("/api/workouts", json={"today": TODAY, "day_id": days[0]}, headers=auth)
+    ).json()
+    warmed = await client.post(f"{url(workout, 0)}/sets", json=a_set("warmup"), headers=auth)
+    assert warmed.status_code == 200
+    skipped = await client.post(f"{url(workout, 0)}/stop", headers=auth)
+    assert skipped.json()["exercises"] == []
+    assert [r["exercise_id"] for r in skipped.json()["removed"]] == [exercise]
+
+
+async def test_a_skip_after_a_working_set_keeps_the_set_and_the_reason(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    workout = await start_pair(client, auth)
+    logged = await client.post(f"{url(workout, 0)}/sets", json=a_set("work"), headers=auth)
+    assert logged.status_code == 200
+    stopped = await client.post(f"{url(workout, 0)}/stop?reason=no_energy", headers=auth)
+    first = stopped.json()["exercises"][0]
+    assert (len(first["sets"]), first["planned"], first["hardship"]) == (1, [], "no_energy")

@@ -385,8 +385,9 @@ async def restore_exercise(
 async def stop_workout_exercise(
     workout_id: int,
     workout_exercise_id: int,
+    reason: Hardship | None = None,
     user: UserEntity = Depends(get_current_user),
     container: RequestContainer = Depends(get_container),
 ) -> WorkoutResponse:
-    await container.change_workout().stop_exercise(user.id, workout_id, workout_exercise_id)
+    await container.change_workout().stop_exercise(user.id, workout_id, workout_exercise_id, reason)
     return await _respond(container, user.id, workout_id)

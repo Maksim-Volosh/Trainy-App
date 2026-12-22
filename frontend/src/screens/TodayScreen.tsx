@@ -419,7 +419,7 @@ export function TodayScreen({
           </button>
         </>
       ) : done ? (
-        <DoneToday id={data.done_today!} />
+        <DoneToday id={data.done_today!} version={version} />
       ) : (
         <>
           {resting && day ? (

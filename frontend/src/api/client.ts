@@ -295,10 +295,6 @@ export const removeWorkoutExercise = (id: number, itemId: number, reason?: Hards
     'exerciseRemoved',
   );
 
-/** The reason of an exercise that was skipped, told afterwards. */
-export const nameRemovedReason = (id: number, exerciseId: number, reason: Hardship) =>
-  request<Workout>('PUT', `/workouts/${id}/removed/${exerciseId}/reason`, { reason });
-
 /** Remembers why today is hard; `sets` is the new number of working sets. */
 export const easeWorkoutExercise = (id: number, itemId: number, reason: Hardship, sets?: number) =>
   request<Workout>('PUT', `/workouts/${id}/exercises/${itemId}/hardship`, { reason, sets });
@@ -452,10 +448,10 @@ export const getLimits = () => request<Schemas['LimitData'][]>('GET', '/limits')
 export const answerLimit = (id: number, answer: 'gone' | 'still', today: string) =>
   request<void>('POST', `/limits/${id}/answer`, { answer, today });
 
-export const stopExercise = (id: number, itemId: number) =>
+export const stopExercise = (id: number, itemId: number, reason?: Hardship) =>
   request<Workout>(
     'POST',
-    `/workouts/${id}/exercises/${itemId}/stop`,
+    `/workouts/${id}/exercises/${itemId}/stop${reason ? `?reason=${reason}` : ''}`,
     undefined,
     'exerciseStopped',
   );

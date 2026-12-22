@@ -37,9 +37,13 @@ function NextStep() {
 }
 
 /** What the home screen shows once today's workout is finished: how it went. */
-export function DoneToday({ id }: { id: number }) {
-  const load = useCallback(() => getWorkout(id), [id]);
-  const { data: workout, reload } = useLoad(load);
+export function DoneToday({ id, version = 0 }: { id: number; version?: number }) {
+  const load = useCallback(() => {
+    // Under the summary this screen is open already: what was answered there is read again.
+    void version;
+    return getWorkout(id);
+  }, [id, version]);
+  const { data: workout, replace } = useLoad(load);
   if (!workout) return <Skeleton />;
 
   const exercises = workout.exercises.filter((item) => item.sets.length > 0);
@@ -133,7 +137,7 @@ export function DoneToday({ id }: { id: number }) {
       <NextStep />
       <SkippedList workout={workout} />
       <ShareButton card={workoutCard(workout)} />
-      <WhySkipped id={id} workout={workout} onAnswered={reload} />
+      <WhySkipped workout={workout} onAnswered={replace} />
       <p className="hint">{t('done.rest')}</p>
     </section>
   );

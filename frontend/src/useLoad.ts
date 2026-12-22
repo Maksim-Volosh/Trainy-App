@@ -4,6 +4,8 @@ export interface Loaded<T> {
   data: T | undefined;
   error: unknown;
   reload: () => void;
+  /** Shows a newer answer at once, without the page going blank for a reload. */
+  replace: (data: T) => void;
 }
 
 /** Runs `load` again when it changes; answers of replaced requests are ignored. */
@@ -27,5 +29,7 @@ export function useLoad<T>(load: () => Promise<T>): Loaded<T> {
     setAttempt((value) => value + 1);
   }, []);
 
-  return { data: state.data, error: state.error, reload };
+  const replace = useCallback((data: T) => setState({ data }), []);
+
+  return { data: state.data, error: state.error, reload, replace };
 }

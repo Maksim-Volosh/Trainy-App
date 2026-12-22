@@ -72,6 +72,16 @@ test('"it hurts" saves nothing until a way to go on is taken', async () => {
   expect((screen.getByLabelText('Вес, кг') as HTMLInputElement).value).toBe('30');
 });
 
+test('skipping for pain tells the reason, so the summary does not ask again', async () => {
+  await renderWorkout();
+  fireEvent.click(screen.getByRole('button', { name: 'Болит' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Плечо' }));
+  fireEvent.click(await screen.findByRole('button', { name: /^Пропустить/ }));
+  await vi.waitFor(() =>
+    expect(sent('/api/workouts/11/exercises/21/stop?reason=discomfort')).toBeTruthy(),
+  );
+});
+
 test('a marked exercise says so in one line', async () => {
   workout.exercises[0].pain = { id: 1, area: 'shoulder', since: '2026-12-01' };
   workout.exercises[0].caution_note = 'bench';

@@ -4240,6 +4240,26 @@ button.link.quiet {
   cursor: pointer;
 }
 
+/* What was left undone: the name and how far it got. */
+.unfinished {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unfinished li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s1) 0;
+}
+
+.unfinished small {
+  flex: none;
+  color: var(--hint);
+}
+
 /* A set with a note: an icon beside the cup, the words open with a tap. */
 .note-mark {
   display: inline-flex;

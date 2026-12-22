@@ -6592,7 +6592,9 @@ export interface operations {
   };
   stop_workout_exercise_api_workouts__workout_id__exercises__workout_exercise_id__stop_post: {
     parameters: {
-      query?: never;
+      query?: {
+        reason?: components['schemas']['Hardship'] | null;
+      };
       header?: {
         'x-init-data'?: string;
         'x-language'?: string;

@@ -18,7 +18,7 @@ const ANSWER_KEYS = { yes: 'summary.yes', no: 'summary.no', as_usual: 'summary.a
 
 export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void }) {
   const load = useCallback(() => getWorkout(id), [id]);
-  const { data: workout, error, reload } = useLoad(load);
+  const { data: workout, error, reload, replace } = useLoad(load);
   // A failed read only means no list of changes.
   const loadChanges = useCallback(() => getProgressChanges(id), [id]);
   const { data: changes } = useLoad(loadChanges);
@@ -178,7 +178,7 @@ export function SummaryScreen({ id, onClose }: { id: number; onClose: () => void
       </label>
       {failed && <p className="error">{t('notSaved')}</p>}
       <ShareButton card={workoutCard(workout)} />
-      <WhySkipped id={id} workout={workout} onAnswered={reload} />
+      <WhySkipped workout={workout} onAnswered={replace} />
       <button type="button" className="bottom" onClick={onClose}>
         {t('summary.close')}
       </button>

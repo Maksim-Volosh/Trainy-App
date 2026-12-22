@@ -177,7 +177,9 @@ class ChangeWorkout:
         workout = await self._workout(user_id, workout_id)
         item = find_item(workout, workout_exercise_id)
         named = reason is not None or workout.source == WorkoutSource.PROGRAM
-        if named and item.plan is not None and not item.sets:
+        # A warm-up alone is still a skip: the exercise itself was not done.
+        done = counted(tuple(map_set_to_fact(s) for s in item.sets))
+        if named and item.plan is not None and not done:
             # Kept in the trim, so it can be brought back and the summary names it.
             trim = workout.trim or TrimEntity(False, ())
             left = (*trim.removed, RemovedExerciseEntity(item.exercise_id, item.plan, reason))
@@ -202,14 +204,22 @@ class ChangeWorkout:
         await self._log.save_trim(workout.id, replace(trim, removed=named))
         await self._uow.commit()
 
-    async def stop_exercise(self, user_id: int, workout_id: int, workout_exercise_id: int) -> None:
-        """No more sets of it today; the recorded ones stay."""
+    async def stop_exercise(
+        self,
+        user_id: int,
+        workout_id: int,
+        workout_exercise_id: int,
+        reason: Hardship | None = None,
+    ) -> None:
+        """No more sets of it today; the recorded ones stay, and so does the reason."""
         workout = await self._workout(user_id, workout_id)
         item = find_item(workout, workout_exercise_id)
         done = len(counted(tuple(map_set_to_fact(s) for s in item.sets)))
         if not done:
-            await self.remove_exercise(user_id, workout_id, workout_exercise_id)
+            await self.remove_exercise(user_id, workout_id, workout_exercise_id, reason)
             return
+        if reason is not None:
+            await self._log.set_hardship(item.id, reason)
         await self._log.set_planned_sets(item.id, done)
         await self._uow.commit()
 

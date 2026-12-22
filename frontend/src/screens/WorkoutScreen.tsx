@@ -246,10 +246,10 @@ export function WorkoutScreen(props: Props) {
         });
         return getWorkout(id);
       }),
-    stop: () => {
-      // With nothing recorded the exercise leaves the workout.
-      if (!item.sets.length) setChosen(null);
-      void run(() => stopExercise(id, item.id));
+    stop: (reason) => {
+      // With nothing but a warm-up the exercise leaves the workout.
+      if (item.sets.every((set) => set.type === 'warmup')) setChosen(null);
+      void run(() => stopExercise(id, item.id, reason));
     },
     removeExercise: (reason) => {
       setChosen(null);
