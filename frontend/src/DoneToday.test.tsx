@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { DoneToday } from './screens/DoneToday';
+import { today } from './format';
 import { WORKOUT } from './testData';
 
 afterEach(() => {
@@ -15,6 +16,7 @@ test('shows how the finished workout went', async () => {
   const finished = {
     ...WORKOUT,
     day_name: 'Грудь',
+    performed_on: today(),
     started_at: '2026-12-11T17:44:00Z',
     finished_at: '2026-12-11T19:49:00Z',
     exercises: [
@@ -117,11 +119,79 @@ test('a workout with more repetitions than the last time says so, a worse one sa
 
   serve([set(1, 11), set(2, 9)]);
   render(<DoneToday id={11} />);
-  await screen.findByText('Молодец! Всего 20 повторений, на 1 больше, чем в прошлый раз.');
+  const praise = await screen.findByText(
+    'Молодец! Всего 20 повторений, на 1 больше, чем в прошлый раз.',
+  );
+  // Under all the sets of the exercise.
+  const lastRow = [...document.querySelectorAll('.done-sets li')].at(-1)!;
+  expect(lastRow.compareDocumentPosition(praise) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   cleanup();
 
   serve([set(1, 9), set(2, 9)]);
   render(<DoneToday id={11} />);
   await screen.findByRole('heading', { name: WORKOUT.exercises[0].name });
   expect(screen.queryByText(/больше, чем в прошлый раз/)).toBeNull();
+});
+
+/** Answers for the finished workout; the changes that were sent are collected. */
+function serveFinished(workout: object, changes: object[] = []) {
+  const sent: Record<string, unknown>[] = [];
+  let current = { ...WORKOUT, ...workout };
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((url: string, init?: RequestInit) => {
+      if (init?.method === 'PUT') {
+        const body = JSON.parse(init.body as string);
+        sent.push(body);
+        current = { ...current, ...body };
+      }
+      const answer = `${url}`.includes('progress-changes')
+        ? changes
+        : `${url}`.includes('/workouts/')
+          ? current
+          : null;
+      return Promise.resolve(new Response(JSON.stringify(answer)));
+    }),
+  );
+  return sent;
+}
+
+test('every change of progress says whether it is better or worse', async () => {
+  serveFinished({}, [
+    { exercise_id: 1, name: 'Бицепс', before: 'decline', after: 'plateau' },
+    { exercise_id: 2, name: 'Присед', before: 'slow', after: 'plateau' },
+    { exercise_id: 3, name: 'Тяга', before: 'low_data', after: 'growing' },
+  ]);
+  render(<DoneToday id={11} />);
+
+  const line = async (name: string) =>
+    within((await screen.findByText(name)).closest('li') as HTMLElement);
+  (await line('Бицепс')).getByRole('img', { name: 'Стало лучше' });
+  (await line('Присед')).getByRole('img', { name: 'Немного просело' });
+  const first = await line('Тяга');
+  first.getByText('теперь видно');
+  expect(first.queryByRole('img', { name: 'Стало лучше' })).toBeNull();
+});
+
+test('the note and the answer about an easy day do not lose each other', async () => {
+  const sent = serveFinished({ easier_than_usual: true, felt_easier: null, note: null });
+  render(<DoneToday id={11} />);
+
+  const note = await screen.findByLabelText('Заметка к тренировке');
+  fireEvent.change(note, { target: { value: 'спал мало' } });
+  // Both leave before either is answered.
+  fireEvent.blur(note);
+  fireEvent.click(screen.getByRole('button', { name: 'Да' }));
+
+  await waitFor(() => expect(sent).toHaveLength(2));
+  expect(sent[1]).toMatchObject({ note: 'спал мало', felt_easier: 'yes' });
+});
+
+test('an answered question is not asked again, a note is there to edit', async () => {
+  serveFinished({ easier_than_usual: true, felt_easier: 'no', note: 'спал мало' });
+  render(<DoneToday id={11} />);
+
+  const note = (await screen.findByLabelText('Заметка к тренировке')) as HTMLTextAreaElement;
+  expect(note.value).toBe('спал мало');
+  expect(screen.queryByText('Сегодня было легче обычного?')).toBeNull();
 });

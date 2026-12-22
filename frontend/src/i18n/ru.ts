@@ -884,7 +884,6 @@ export const ru = {
   'summary.yes': 'Да',
   'summary.no': 'Нет',
   'summary.asUsual': 'Как обычно',
-  'summary.close': 'Готово',
 
   'record.gold': 'Рекорд за всё время',
   'recordInfo.gold.weight':

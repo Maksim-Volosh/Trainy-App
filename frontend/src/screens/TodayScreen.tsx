@@ -40,6 +40,8 @@ import { Icon } from '../icons';
 interface Props {
   name: string;
   version: number;
+  /** The workout finished a moment ago: after midnight it is not of today any more. */
+  finished?: number;
   onWorkout: (id: number) => void;
   onOpenExercise: (id: number) => void;
   onPrograms: () => void;
@@ -255,6 +257,7 @@ function Title({ children, onHelp }: { children: string; onHelp: () => void }) {
 export function TodayScreen({
   name,
   version,
+  finished,
   onWorkout,
   onOpenExercise,
   onPrograms,
@@ -316,7 +319,8 @@ export function TodayScreen({
   };
   const { active, day } = data;
   // A finished workout of today is shown as done instead of offering the next one.
-  const done = data.done_today !== null && !active && dayId === null;
+  const doneId = finished ?? data.done_today;
+  const done = doneId !== null && !active && dayId === null;
   const hurt = (area: Area) =>
     reportPain({ area, exercise_id: null, workout_id: null, today: today() }).then(
       () => {
@@ -419,7 +423,7 @@ export function TodayScreen({
           </button>
         </>
       ) : done ? (
-        <DoneToday id={data.done_today!} version={version} />
+        <DoneToday key={doneId} id={doneId} version={version} />
       ) : (
         <>
           {resting && day ? (

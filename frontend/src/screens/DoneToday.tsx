@@ -1,13 +1,22 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { getStartPath, getWorkout, type StartPath } from '../api/client';
+import {
+  getStartPath,
+  getWorkout,
+  saveWorkoutDetails,
+  type StartPath,
+  type WorkoutDetails,
+} from '../api/client';
 import { Skeleton } from '../components';
 import { RecordMark } from '../RecordMark';
 import { formatWeight, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { DoneExercises } from './DoneExercises';
+import { ProgressChanges } from './ProgressChanges';
 import { SkippedList, WhySkipped } from './Skipped';
+import { FeltEasier, WorkoutNote } from './WorkoutDetails';
+import { detailsOf } from './WorkoutScreen';
 import { Icon } from '../icons';
 import { ShareButton } from '../ShareButton';
 import { workoutCard } from '../share';
@@ -34,15 +43,21 @@ function NextStep() {
   );
 }
 
-/** What the home screen shows once today's workout is finished: how it went. */
+/** What the home screen shows once a workout is finished, and until the end of the day. */
 export function DoneToday({ id, version = 0 }: { id: number; version?: number }) {
   const load = useCallback(() => {
-    // Under the summary this screen is open already: what was answered there is read again.
     void version;
     return getWorkout(id);
   }, [id, version]);
   const { data: workout, replace } = useLoad(load);
+  // Everything changed here goes with every request: the note and the answer may be sent at once.
+  const changed = useRef<Partial<WorkoutDetails>>({});
   if (!workout) return <Skeleton />;
+
+  const save = async (change: Partial<WorkoutDetails>) => {
+    changed.current = { ...changed.current, ...change };
+    replace(await saveWorkoutDetails(id, { ...detailsOf(workout), ...changed.current }));
+  };
 
   const exercises = workout.exercises.filter((item) => item.sets.length > 0);
   const sets = exercises.reduce((total, item) => total + item.sets.length, 0);
@@ -59,6 +74,15 @@ export function DoneToday({ id, version = 0 }: { id: number; version?: number })
     { value: sets, label: t('done.sets') },
   ];
 
+  const allDone =
+    workout.shortened &&
+    workout.exercises.every(
+      (item) =>
+        item.sets.filter((s) => s.type !== 'warmup').length >=
+        // Without weight there is no plan of sets: one is enough.
+        (item.record_type === 'weighted' ? (item.plan?.sets ?? 1) : 1),
+    );
+
   return (
     <section className="done">
       <div className="done-head">
@@ -66,7 +90,10 @@ export function DoneToday({ id, version = 0 }: { id: number; version?: number })
           <Icon name="check" />
         </span>
         <div>
-          <p className="hint">{t('done.title')}</p>
+          <p className="hint">
+            {/* Finished after midnight, it belongs to the day before. */}
+            {t(workout.performed_on === today() ? 'done.title' : 'summary.title')}
+          </p>
           <h1>{workout.day_name ?? t('workout.title')}</h1>
         </div>
       </div>
@@ -78,24 +105,34 @@ export function DoneToday({ id, version = 0 }: { id: number; version?: number })
           </li>
         ))}
       </ul>
+      {allDone && <p className="hint">{t('summary.short')}</p>}
       {records.length > 0 && (
-        <div className="card done-records">
+        <div className="card done-records" data-coach="cups">
           <h2>{t('summary.records')}</h2>
           {records.map(({ item, set, record }) => (
             <p key={set.id} className="record-line">
-              <RecordMark record={record} set={set} />
+              <RecordMark
+                record={record}
+                set={set}
+                share={{ exercise: item.name, day: workout.performed_on }}
+              />
               <span>
                 {item.name}: {formatWeight(set.weight)} × {set.reps}
+                {record.form_returned && <small> · {t('workout.formBack')}</small>}
               </span>
             </p>
           ))}
         </div>
       )}
+      <ProgressChanges id={id} />
+      <FeltEasier workout={workout} onSave={save} />
+      {exercises.length > 0 && <h2 className="label">{t('summary.exercises')}</h2>}
       <DoneExercises items={exercises} />
       <NextStep />
       <SkippedList workout={workout} />
-      <ShareButton card={workoutCard(workout)} />
       <WhySkipped workout={workout} onAnswered={replace} />
+      <WorkoutNote workout={workout} onSave={save} />
+      <ShareButton card={workoutCard(workout)} />
       <p className="hint">{t('done.rest')}</p>
     </section>
   );

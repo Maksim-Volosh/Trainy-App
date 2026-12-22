@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { App } from './App';
+import { today } from './format';
 import { TODAY, WORKOUT } from './testData';
 
 function respond(status: number, body: object = {}, onboarded = true) {
@@ -59,7 +60,12 @@ test('shows the result of a workout finished today with a button for a clean one
       );
     }
     if (url === '/api/workouts/11') {
-      const finished = { ...WORKOUT, finished_at: '2026-12-10T11:00:00Z', day_name: 'Грудь' };
+      const finished = {
+        ...WORKOUT,
+        performed_on: today(),
+        finished_at: '2026-12-10T11:00:00Z',
+        day_name: 'Грудь',
+      };
       return Promise.resolve(new Response(JSON.stringify(finished), { status: 200 }));
     }
     return usual(url, init);

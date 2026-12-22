@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { today } from './format';
 import { Home } from './Home';
 import { forgetChoices } from './screens/TodayScreen';
-import { COACH, SETTINGS, TODAY } from './testData';
+import { COACH, SETTINGS, TODAY, WORKOUT } from './testData';
 
 const SUMMARY = {
   id: 7,
@@ -637,4 +637,68 @@ test('tells the server the time zone of a user who has none, for the weekly summ
   await screen.findByText('набрать мышцы, 3/нед');
   await vi.waitFor(() => expect(sent).toHaveLength(1));
   expect(sent[0]).toMatchObject(['/api/coach-settings', { timezone: expect.any(String) }]);
+});
+
+test('a finished workout opens «Сегодня» at once, even past midnight', async () => {
+  let finished = false;
+  const done = {
+    ...WORKOUT,
+    performed_on: '2024-01-01',
+    started_at: '2026-12-10T08:00:00Z',
+    exercises: [
+      {
+        ...WORKOUT.exercises[0],
+        sets: [
+          {
+            id: 1,
+            type: 'work',
+            weight: 40,
+            reps: 10,
+            reps_in_reserve: null,
+            note: null,
+            record: null,
+          },
+        ],
+      },
+    ],
+  };
+  vi.stubGlobal('confirm', () => true);
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((url: string) => {
+      const now = finished ? { ...done, finished_at: '2024-01-02T00:10:00Z' } : done;
+      let answer: unknown = null;
+      if (url.endsWith('/finish')) {
+        finished = true;
+        answer = { ...done, finished_at: '2024-01-02T00:10:00Z' };
+      } else if (url.includes('progress-changes')) answer = [];
+      else if (url.endsWith('/workouts/current')) answer = finished ? null : now;
+      else if (/\/workouts\/\d+$/.test(url)) answer = now;
+      // The workout belongs to yesterday: the server has nothing done today.
+      else if (url === '/api/profile') answer = { experience: null };
+      else if (url.startsWith('/api/today')) answer = TODAY;
+      else if (url.startsWith('/api/coach-settings')) answer = COACH;
+      else if (url.startsWith('/api/settings')) answer = SETTINGS;
+      return Promise.resolve(new Response(JSON.stringify(answer)));
+    }),
+  );
+  render(
+    <Home
+      user={
+        {
+          first_name: 'Макс',
+          is_admin: false,
+          consent_required: false,
+          consent_version: 'x',
+        } as never
+      }
+    />,
+  );
+
+  fireEvent.click(await screen.findByRole('button', { name: /завершить/i }));
+  expect(await screen.findByText('Тренировка записана')).toBeTruthy();
+  screen.getByLabelText('Заметка к тренировке');
+  // The tabs are here: it is «Сегодня», not a screen over it.
+  expect(screen.getByRole('button', { name: 'Сегодня' }).getAttribute('aria-current')).toBe('page');
+  expect(screen.queryByText('Готово')).toBeNull();
 });

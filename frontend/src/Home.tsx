@@ -31,7 +31,6 @@ import { DeleteData } from './screens/DeleteData';
 import { BodyWeightScreen } from './screens/BodyWeight';
 import { Feedback } from './screens/Feedback';
 import { Legal, type LegalDoc } from './screens/Legal';
-import { SummaryScreen } from './screens/SummaryScreen';
 import { TodayScreen } from './screens/TodayScreen';
 import { WorkoutScreen } from './screens/WorkoutScreen';
 import { confirm } from './telegram';
@@ -39,7 +38,9 @@ import { confirm } from './telegram';
 type Tab = 'today' | 'progress' | 'programs' | 'profile';
 
 type Route =
-  | { name: Exclude<Tab, 'progress' | 'programs'> }
+  | { name: Exclude<Tab, 'today' | 'progress' | 'programs'> }
+  // `finished`: the workout just finished, shown even when it is not of this date.
+  | { name: 'today'; finished?: number }
   | { name: 'programs'; section?: 'programs' | 'knowledge' }
   | { name: 'progress'; section?: ProgressSection }
   | { name: 'list' }
@@ -58,7 +59,6 @@ type Route =
   | { name: 'exerciseHistory'; id: number }
   | { name: 'form'; exercise?: Exercise }
   | { name: 'workout'; id: number }
-  | { name: 'summary'; id: number }
   | { name: 'help'; topic: Topic }
   | { name: 'article'; id: string }
   | { name: 'sources' }
@@ -196,7 +196,8 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
   const finished = (id: number | null) => {
     if (id === null) return pop();
     refresh();
-    setStack((current) => [...current.slice(0, -1), { name: 'summary', id }]);
+    scrolls.current = [];
+    setStack([{ name: 'today', finished: id }]);
   };
 
   const openWeek = () => {
@@ -227,6 +228,9 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
       case 'today':
         return (
           <TodayScreen
+            // A new screen after a workout: the plan of before it must not flash.
+            key={route.finished ?? 'today'}
+            finished={route.finished}
             name={user.first_name}
             version={version}
             onWorkout={openWorkout}
@@ -262,8 +266,6 @@ export function Home({ user, newProgram, onReplayHints }: Props) {
             }
           />
         );
-      case 'summary':
-        return <SummaryScreen id={route.id} onClose={() => toRoot('today')} />;
       case 'progress':
         return (
           <ProgressTab

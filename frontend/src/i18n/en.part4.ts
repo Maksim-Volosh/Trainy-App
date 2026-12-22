@@ -4,7 +4,6 @@ export const enPart4: Partial<Record<TranslationKey, string>> = {
   'summary.yes': 'Yes',
   'summary.no': 'No',
   'summary.asUsual': 'As usual',
-  'summary.close': 'Done',
 
   'record.gold': 'All-time record',
   'recordInfo.gold.weight':
