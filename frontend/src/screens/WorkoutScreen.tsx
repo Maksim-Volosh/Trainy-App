@@ -185,7 +185,7 @@ export function WorkoutScreen(props: Props) {
   // The first exercise with something left to do, until the user chooses one.
   const exercises = state?.workout.exercises ?? [];
   const first =
-    exercises.find((item) => item.exercise_id === replacing) ??
+    exercises.find((item) => item.exercise_id === replacing?.exerciseId) ??
     exercises.find((item) => item.planned.length) ??
     exercises[0];
   // Kept once picked, so recording the last set does not turn the page by itself.
@@ -364,7 +364,9 @@ export function WorkoutScreen(props: Props) {
         beginner={profile?.experience === 'beginner' || profile?.experience === 'up_to_year'}
         reserveHint={askReserve && reserveHintFor(id)}
         actions={actionsFor(item)}
-        startReplacing={active && item.exercise_id === replacing}
+        startReplacing={
+          active && item.exercise_id === replacing?.exerciseId ? replacing.reason : undefined
+        }
         onNext={position < exercises.length - 1 ? () => show(position + 1) : undefined}
       />
     );

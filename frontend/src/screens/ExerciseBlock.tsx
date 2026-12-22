@@ -103,8 +103,8 @@ interface Props {
   actions: ExerciseActions;
   /** Set when there is somewhere to go after the last set. */
   onNext?: () => void;
-  /** Opens the choice of a replacement at once, as asked on the home screen. */
-  startReplacing?: boolean;
+  /** Opens the choice of a replacement at once, for the reason named on the home screen. */
+  startReplacing?: ReplaceReason;
 }
 
 /** A set that was pressed but not yet confirmed by the server. */
@@ -617,7 +617,7 @@ export function ExerciseBlock(props: Props) {
   const [sheet, setSheet] = useState<
     'more' | 'replace' | 'dumbbells' | 'step' | 'pain' | 'drop' | 'warmup' | null
   >(props.startReplacing ? 'replace' : null);
-  const [why, setWhy] = useState<ReplaceReason | null>(null);
+  const [why, setWhy] = useState<ReplaceReason | null>(props.startReplacing ?? null);
   // The suggestion of more rest before the last set was answered here.
   const [offerHandled, setOfferHandled] = useState(false);
   const answerOffer = (turnOn: boolean) => {

@@ -32,7 +32,7 @@ import { PlanActions } from './PlanActions';
 import { mainReason, repsText } from './conclusion';
 import { LimitCard, PainSheet, WhatsNew } from './Pain';
 import { WhySheet } from './Why';
-import { askToReplace } from './replaceRequest';
+import { askToReplace, forgetReplace } from './replaceRequest';
 import { ShortTimeSheet, usualBudget } from './ShortTime';
 import { reasonText } from './SuggestionBlock';
 import { Icon } from '../icons';
@@ -521,7 +521,8 @@ export function TodayScreen({
                 day={day}
                 onOpen={onOpenExercise}
                 onReplace={(id) => {
-                  askToReplace(id);
+                  // The button is there because it hurt last time: no need to ask why.
+                  askToReplace(id, 'discomfort');
                   begin();
                 }}
                 onPlateau={setStuck}
@@ -533,7 +534,7 @@ export function TodayScreen({
                   onChanged={reload}
                   onToday={() => {
                     setStuck(null);
-                    askToReplace(stuck);
+                    askToReplace(stuck, 'preference');
                     begin();
                   }}
                 />
@@ -621,7 +622,10 @@ export function TodayScreen({
           {early && (
             <Sheet
               title={t('today.earlyTitle', { date: formatWeekday(early.on) })}
-              onClose={() => setEarly(null)}
+              onClose={() => {
+                forgetReplace();
+                setEarly(null);
+              }}
             >
               <button
                 type="button"

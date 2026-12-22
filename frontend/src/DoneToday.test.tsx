@@ -195,3 +195,12 @@ test('an answered question is not asked again, a note is there to edit', async (
   expect(note.value).toBe('спал мало');
   expect(screen.queryByText('Сегодня было легче обычного?')).toBeNull();
 });
+
+test('without a connection the finished workout offers to try again', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.reject(new Error('offline'))),
+  );
+  render(<DoneToday id={11} />);
+  await screen.findByRole('button', { name: 'Повторить' });
+});

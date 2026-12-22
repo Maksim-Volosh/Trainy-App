@@ -7,7 +7,7 @@ import {
   type StartPath,
   type WorkoutDetails,
 } from '../api/client';
-import { Skeleton } from '../components';
+import { LoadError, Skeleton } from '../components';
 import { RecordMark } from '../RecordMark';
 import { formatWeight, today } from '../format';
 import { t } from '../i18n';
@@ -49,9 +49,10 @@ export function DoneToday({ id, version = 0 }: { id: number; version?: number })
     void version;
     return getWorkout(id);
   }, [id, version]);
-  const { data: workout, replace } = useLoad(load);
+  const { data: workout, error, reload, replace } = useLoad(load);
   // Everything changed here goes with every request: the note and the answer may be sent at once.
   const changed = useRef<Partial<WorkoutDetails>>({});
+  if (error !== undefined) return <LoadError onRetry={reload} />;
   if (!workout) return <Skeleton />;
 
   const save = async (change: Partial<WorkoutDetails>) => {

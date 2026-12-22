@@ -6,6 +6,7 @@ import { type Workout } from './api/client';
 import { ru } from './i18n/ru';
 import { Adjustments } from './screens/Adjustments';
 import { CautionChips, LimitCard, WhatsNew } from './screens/Pain';
+import { askToReplace, forgetReplace } from './screens/replaceRequest';
 import { WorkoutScreen } from './screens/WorkoutScreen';
 import { COACH, SETTINGS, WORKOUT } from './testData';
 
@@ -24,6 +25,8 @@ beforeEach(() => {
     if (url === '/api/settings') return respond(SETTINGS);
     if (url === '/api/coach-settings') return respond(COACH);
     if (url === '/api/profile') return respond({ experience: null });
+    if (url.includes('/replacements'))
+      return respond([{ id: 9, name: 'Молотки', is_done: true, slug: null, image: null }]);
     return respond(workout);
   });
 });
@@ -319,4 +322,26 @@ test('the same place watched on several days is said once, with the exercises gr
   );
   expect(screen.getAllByText('Замена не нагружает это место')).toHaveLength(1);
   expect(screen.queryByText(/День А/)).toBeNull();
+});
+
+test.each(['discomfort', 'preference'] as const)(
+  'replacing asked for on the home screen (%s) goes straight to the choices',
+  async (reason) => {
+    askToReplace(workout.exercises[0].exercise_id, reason);
+    await renderWorkout();
+
+    await screen.findByText('Чем заменим?');
+    expect(screen.queryByText('Почему меняем?')).toBeNull();
+    fireEvent.click(await screen.findByText('Молотки'));
+    await vi.waitFor(() =>
+      expect(requests.find((r) => r.method !== 'GET' && r.body?.reason)?.body.reason).toBe(reason),
+    );
+  },
+);
+
+test('a replacement given up on the home screen does not open later', async () => {
+  askToReplace(workout.exercises[0].exercise_id, 'discomfort');
+  forgetReplace();
+  await renderWorkout();
+  expect(screen.queryByText('Чем заменим?')).toBeNull();
 });
