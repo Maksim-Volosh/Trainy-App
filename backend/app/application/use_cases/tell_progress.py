@@ -68,6 +68,6 @@ class TellProgress:
 
     async def send(self, telegram_id: int, text: str, language: str) -> None:
         try:
-            await self._messenger.send_reminder(telegram_id, text, "", language)
+            await self._messenger.send_reminder(telegram_id, text, "", language, html=True)
         except Exception:
             _logger.warning("progress message was not sent", exc_info=True)

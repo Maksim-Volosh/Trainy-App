@@ -1,4 +1,5 @@
 from aiogram import Bot
+from aiogram.enums import ParseMode
 from aiogram.types import BufferedInputFile, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 
 from app.domain.entities.survey import SurveyStep
@@ -37,7 +38,13 @@ class TelegramMessenger(IMessenger):
         return (await self._bot.send_message(telegram_id, pick(REST_OVER, language))).message_id
 
     async def send_reminder(
-        self, telegram_id: int, text: str, app_url: str, language: str = "ru"
+        self,
+        telegram_id: int,
+        text: str,
+        app_url: str,
+        language: str = "ru",
+        *,
+        html: bool = False,
     ) -> None:
         keyboard = None
         if app_url:
@@ -45,7 +52,9 @@ class TelegramMessenger(IMessenger):
                 text=pick(OPEN_BUTTON, language), web_app=WebAppInfo(url=app_url)
             )
             keyboard = InlineKeyboardMarkup(inline_keyboard=[[button]])
-        await self._bot.send_message(telegram_id, text, reply_markup=keyboard)
+        await self._bot.send_message(
+            telegram_id, text, reply_markup=keyboard, parse_mode=ParseMode.HTML if html else None
+        )
 
     async def send_survey(self, telegram_id: int, step: SurveyStep, app_url: str) -> None:
         keyboard = survey_keyboard(step, app_url)

@@ -61,7 +61,13 @@ class FakeMessenger(IMessenger):
         self.files.append((telegram_id, name, content))
 
     async def send_reminder(
-        self, telegram_id: int, text: str, app_url: str, language: str = "ru"
+        self,
+        telegram_id: int,
+        text: str,
+        app_url: str,
+        language: str = "ru",
+        *,
+        html: bool = False,
     ) -> None:
         self.reminders.append((telegram_id, text, app_url))
 

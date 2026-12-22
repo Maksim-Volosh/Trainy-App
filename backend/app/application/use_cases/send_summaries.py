@@ -53,13 +53,17 @@ class SendSummaries:
         week_done = {w.performed_on for w in workouts if start <= w.performed_on <= today}
         # Only the exercises done this week are told about.
         shown = [e for e in overview.exercises if e.after.performed_on in week_done]
-        stuck = {Status.SLOW, Status.HOLDING, Status.PLATEAU, Status.DECLINE}
+
+        def names(*statuses: Status) -> list[str]:
+            return [e.name for e in shown if e.status in statuses]
+
         summary = build_summary(
             workouts,
             start,
             today,
-            [e.name for e in shown if e.status == Status.GROWING],
-            [e.name for e in shown if e.status in stuck],
+            names(Status.GROWING, Status.SLOW),  # slow growth is growth too
+            names(Status.HOLDING),
+            names(Status.PLATEAU, Status.DECLINE),
             # The line about muscles is off for now: it would judge by norms.
             [],
             profile.experience,
@@ -82,7 +86,7 @@ class SendSummaries:
                 if text is None:
                     continue
                 await self._messenger.send_reminder(
-                    target.telegram_id, text, app_url, target.language
+                    target.telegram_id, text, app_url, target.language, html=True
                 )
                 sent += 1
             except Exception:

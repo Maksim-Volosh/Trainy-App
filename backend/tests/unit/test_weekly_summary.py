@@ -66,6 +66,7 @@ def test_the_week_has_workouts_minutes_and_muscles_by_the_norms() -> None:
         week_start(SUNDAY),
         SUNDAY,
         ["Жим лёжа"],
+        ["Присед"],
         ["Тяга"],
         [
             volume(Muscle.CHEST, 8),
@@ -82,8 +83,10 @@ def test_the_week_has_workouts_minutes_and_muscles_by_the_norms() -> None:
     assert summary.low == (Muscle.ABS,)
     assert summary.high == (Muscle.BICEPS,)
     text = summary_text(summary)
-    assert "Тренировок: 2, всего 2 ч 0 мин." in text
-    assert "Растёт: Жим лёжа." in text and "Тяга" in text
+    assert "🏋️ 2 тренировки\n⏱ 2 ч 0 мин\n\n" in text
+    assert "🟢 <b>Растёт</b>\n• Жим лёжа\n\n" in text
+    assert "🟡 <b>Держится</b>\n• Присед\n\n" in text
+    assert "🔍 <b>Нужно внимание</b>\n• Тяга\n\n" in text
     assert (
         "в норме: грудь" in text and "пока маловато: пресс" in text and "многовато: бицепс" in text
     )
@@ -96,6 +99,7 @@ def test_a_priority_group_may_have_up_to_twelve() -> None:
         SUNDAY,
         [],
         [],
+        [],
         [volume(Muscle.CHEST, 11)],
         Experience.ONE_TO_THREE,
         (MuscleGroup.CHEST,),
@@ -104,29 +108,49 @@ def test_a_priority_group_may_have_up_to_twelve() -> None:
     assert summary.enough == (Muscle.CHEST,) and not summary.high
 
 
-def test_a_long_list_is_cut_to_three_names() -> None:
+def test_a_long_list_is_cut_to_five_names() -> None:
     summary = build_summary(
         [workout(SUNDAY)],
         week_start(SUNDAY),
         SUNDAY,
-        ["А", "Б", "В", "Г", "Д"],
+        ["А", "Б", "В", "Г", "Д", "Е", "Ё"],
+        [],
         [],
         [],
         None,
         (),
         ProgramNorms(),
     )
-    assert "Растёт: А, Б, В и ещё 2." in summary_text(summary)
+    assert "• Г\n• Д\nи ещё 2\n" in summary_text(summary)
+
+
+def test_the_number_of_workouts_agrees_with_its_word() -> None:
+    def said(count: int, language: str = "ru") -> str:
+        return summary_text(WeekSummary(count, 0, (), (), (), (), (), ()), language)
+
+    for count, word in (
+        (1, "тренировка"),
+        (3, "тренировки"),
+        (5, "тренировок"),
+        (11, "тренировок"),
+    ):
+        assert f"🏋️ {count} {word}\n" in said(count)
+    assert "🏋️ 1 workout\n" in said(1, "en") and "🏋️ 2 workouts\n" in said(2, "en")
+
+
+def test_a_name_with_marks_does_not_break_the_message() -> None:
+    summary = WeekSummary(1, 0, ("Жим <узкий> & быстрый",), (), (), (), (), ())
+    assert "• Жим &lt;узкий&gt; &amp; быстрый" in summary_text(summary)
 
 
 def test_the_summary_and_the_reminder_speak_english() -> None:
-    summary = WeekSummary(3, 135, ("A", "B", "C", "D"), ("E",), (Muscle.CHEST,), (), (Muscle.ABS,))
-    text = summary_text(summary, "en")
-    assert text.splitlines() == [
-        "Summary of the week",
-        "Workouts: 3, 2 h 15 min in total.",
-        "Growing: A, B, C and 1 more.",
-        "No growth or going hard: E.",
-        "Muscles: enough: chest; a lot: abs.",
+    summary = WeekSummary(3, 135, ("A", "B"), ("E",), (), (Muscle.CHEST,), (), (Muscle.ABS,))
+    assert summary_text(summary, "en").split("\n\n") == [
+        "📅 <b>Your week</b>",
+        "🏋️ 3 workouts\n⏱ 2 h 15 min",
+        "🟢 <b>Growing</b>\n• A\n• B",
+        "🟡 <b>Holding</b>\n• E",
+        "💪 <b>Muscles</b>\nenough: chest\na lot: abs",
+        "Another week in the bank. Rest well 💙",
     ]
     assert reminder_text(Reminder("Push", date(2026, 1, 5), 1), "en").count("Push") == 1

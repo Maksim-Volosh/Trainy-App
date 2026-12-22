@@ -45,7 +45,7 @@ async def test_the_summary_comes_on_by_default_once_a_week_and_can_be_switched_o
     assert await summarise(settings, messenger, EVENING.replace(hour=9)) == 0  # too early
     assert await summarise(settings, messenger) == 1
     text = messenger.reminders[0][1]
-    assert text.startswith("Итоги недели") and "Тренировок: 1" in text
+    assert text.startswith("📅 <b>Итоги недели</b>") and "1 тренировка" in text
     assert messenger.reminders[0][2] == "https://example.test"
     assert await summarise(settings, messenger) == 0  # once a week
 

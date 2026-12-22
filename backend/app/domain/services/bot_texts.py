@@ -145,35 +145,47 @@ BAD_FILE = {
     "A CSV from one of them is needed.",
 }
 
+# The messages about progress and the week are sent as HTML (see `messenger.send_reminder`).
 SUMMARY = {
     "ru": {
-        "title": "Итоги недели",
-        "workouts": "Тренировок: {count}",
-        "total": ", всего {duration}.",
-        "growing": "Растёт: {names}.",
-        "stuck": "Без роста или идёт тяжело: {names}.",
+        "title": "📅 <b>Итоги недели</b>",
+        "time": "⏱ {duration}",
+        "growing": "🟢 <b>Растёт</b>",
+        "holding": "🟡 <b>Держится</b>",
+        "attention": "🔍 <b>Нужно внимание</b>",
         "enough": "в норме",
         "low": "пока маловато",
         "high": "многовато",
-        "muscles": "Мышцы: {parts}.",
-        "more": " и ещё {rest}",
+        "muscles": "💪 <b>Мышцы</b>",
+        "more": "и ещё {rest}",
         "hours": "{hours} ч {minutes} мин",
         "minutes": "{minutes} мин",
+        "end": "Неделя в копилке. Отдыхай 💙",
     },
     "en": {
-        "title": "Summary of the week",
-        "workouts": "Workouts: {count}",
-        "total": ", {duration} in total.",
-        "growing": "Growing: {names}.",
-        "stuck": "No growth or going hard: {names}.",
+        "title": "📅 <b>Your week</b>",
+        "time": "⏱ {duration}",
+        "growing": "🟢 <b>Growing</b>",
+        "holding": "🟡 <b>Holding</b>",
+        "attention": "🔍 <b>Needs attention</b>",
         "enough": "enough",
         "low": "a little low",
         "high": "a lot",
-        "muscles": "Muscles: {parts}.",
-        "more": " and {rest} more",
+        "muscles": "💪 <b>Muscles</b>",
+        "more": "and {rest} more",
         "hours": "{hours} h {minutes} min",
         "minutes": "{minutes} min",
+        "end": "Another week in the bank. Rest well 💙",
     },
+}
+
+SUMMARY_WORKOUTS = {
+    "ru": {
+        "one": "🏋️ {count} тренировка",
+        "few": "🏋️ {count} тренировки",
+        "many": "🏋️ {count} тренировок",
+    },
+    "en": {"one": "🏋️ {count} workout", "many": "🏋️ {count} workouts"},
 }
 
 MUSCLES_EN = {
@@ -239,25 +251,27 @@ SECOND_WORKOUT = {
         "The full review comes when an exercise has 6 workouts."
     ),
 }
-PROGRESS_TITLE = {
-    "ru": "Прогресс изменился после тренировки:",
-    "en": "Your progress changed after the workout:",
-}
-PROGRESS_NEW = {
-    "ru": "🎉 {name}: первый разбор готов, {after}",
-    "en": "🎉 {name}: the first review is ready, {after}",
-}
-PROGRESS_LINE = {"ru": "{name}: {before} → {after}", "en": "{name}: {before} → {after}"}
-# The typical result as a weight for one repetition, when it moved.
-PROGRESS_LEVEL = {
-    "ru": " (уровень {start} → {end} {unit} на один раз)",
-    "en": " (level {start} → {end} {unit} for one rep)",
-}
-# Off the plateau with a higher level, but not enough of it for «growing».
-PROGRESS_OFF_PLATEAU = {
-    "ru": "{name}: было плато, теперь держится — уровень вырос с {start} до {end} {unit} "
-    "на один раз. Для «растёт» нужно ещё немного.",
-    "en": "{name}: was a plateau, now holding — the level rose from {start} to {end} {unit} "
-    "for one rep. A little more is needed for «growing».",
+PROGRESS_MESSAGE = {
+    "ru": {
+        "title": "📊 <b>Прогресс после тренировки</b>",
+        "better": "🟢 <b>Стало лучше</b>",
+        "worse": "🟡 <b>Немного просело</b>",
+        "first": "🎉 <b>Первый разбор готов</b>",
+        "unclear": "⚪ <b>Пока мало данных</b>",
+        # The typical result as a weight for one repetition, when it moved the same way.
+        "level": "уровень {start} → {end} {unit} на один раз",
+        "more": "И ещё {rest} — в приложении.",
+        "calm": "Так бывает у всех: одна тренировка ничего не решает 🤝",
+    },
+    "en": {
+        "title": "📊 <b>Progress after the workout</b>",
+        "better": "🟢 <b>Got better</b>",
+        "worse": "🟡 <b>Dipped a little</b>",
+        "first": "🎉 <b>The first review is ready</b>",
+        "unclear": "⚪ <b>Little data so far</b>",
+        "level": "level {start} → {end} {unit} for one rep",
+        "more": "And {rest} more in the app.",
+        "calm": "It happens to everyone: one workout decides nothing 🤝",
+    },
 }
 UNIT_WORD = {"ru": {"kg": "кг", "lb": "фнт"}, "en": {"kg": "kg", "lb": "lb"}}

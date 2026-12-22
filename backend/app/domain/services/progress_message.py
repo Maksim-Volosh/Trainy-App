@@ -1,19 +1,14 @@
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
+from html import escape
 
-from app.domain.services.bot_texts import (
-    PROGRESS_LEVEL,
-    PROGRESS_LINE,
-    PROGRESS_NEW,
-    PROGRESS_OFF_PLATEAU,
-    PROGRESS_STATUS,
-    PROGRESS_TITLE,
-    UNIT_WORD,
-    pick,
-)
+from app.domain.services.bot_texts import PROGRESS_MESSAGE, PROGRESS_STATUS, UNIT_WORD, pick
 
-# More lines than this do not read as a message.
+# More exercises than this do not read as a message.
 _MOST = 8
+_ORDER = ("decline", "plateau", "holding", "slow", "growing")  # from the worst to the best
+_GROUPS = ("better", "worse", "first", "unclear")
+_ARROWS = {"better": "⬆️", "worse": "⬇️"}
 POUNDS_PER_KG = Decimal("2.20462")
 
 
@@ -33,31 +28,54 @@ def _number(kg: Decimal, unit: str, language: str) -> str:
     return text if language == "en" else text.replace(".", ",")
 
 
-def _line(change: ProgressLine, language: str, unit: str) -> str:
-    words = pick(PROGRESS_STATUS, language)
+def _group(change: ProgressLine) -> str:
     if change.before == "low_data":
-        return pick(PROGRESS_NEW, language).format(name=change.name, after=words[change.after])
-    unit_word = pick(UNIT_WORD, language).get(unit, unit)
+        return "first"
+    if change.after == "low_data":
+        return "unclear"
+    return "better" if _ORDER.index(change.after) > _ORDER.index(change.before) else "worse"
+
+
+def _level(change: ProgressLine, group: str, language: str, unit: str) -> str | None:
+    """The level, when it moved the way the status did: otherwise the two would argue."""
     before, after = change.level_before, change.level_after
-    start = None if before is None else _number(before, unit, language)
-    end = None if after is None else _number(after, unit, language)
-    moved = start is not None and end is not None and start != end
-    rose = moved and before is not None and after is not None and after > before
-    if rose and change.before == "plateau" and change.after == "holding":
-        return pick(PROGRESS_OFF_PLATEAU, language).format(
-            name=change.name, start=start, end=end, unit=unit_word
-        )
-    line = pick(PROGRESS_LINE, language).format(
-        name=change.name, before=words[change.before], after=words[change.after]
-    )
-    if moved:
-        line += pick(PROGRESS_LEVEL, language).format(start=start, end=end, unit=unit_word)
-    return line
+    if before is None or after is None or (after > before) != (group == "better"):
+        return None
+    start, end = _number(before, unit, language), _number(after, unit, language)
+    if start == end:
+        return None
+    unit_word = pick(UNIT_WORD, language).get(unit, unit)
+    text = pick(PROGRESS_MESSAGE, language)["level"]
+    return text.format(start=start, end=end, unit=unit_word)
+
+
+def _item(change: ProgressLine, group: str, language: str, unit: str) -> str:
+    words = pick(PROGRESS_STATUS, language)
+    lines = [f"<b>{escape(change.name, quote=False)}</b>"]
+    if group == "first":
+        lines.append(words[change.after])
+    elif group in _ARROWS:
+        lines.append(f"{_ARROWS[group]} {words[change.before]} → {words[change.after]}")
+        level = _level(change, group, language, unit)
+        if level is not None:
+            lines.append(level)
+    return "\n".join(lines)
 
 
 def progress_message(changes: list[ProgressLine], language: str, unit: str = "kg") -> str | None:
-    """The lines of the exercises whose status changed; None when empty."""
+    """The exercises whose status changed, the better ones first, as HTML; None when empty."""
     if not changes:
         return None
-    lines = [_line(change, language, unit) for change in changes[:_MOST]]
-    return "\n".join([pick(PROGRESS_TITLE, language), *(f"• {line}" for line in lines)])
+    words = pick(PROGRESS_MESSAGE, language)
+    grouped = sorted(((_group(c), c) for c in changes), key=lambda pair: _GROUPS.index(pair[0]))
+    shown = grouped[:_MOST]
+    blocks = [words["title"]]
+    for group in _GROUPS:
+        items = [_item(c, group, language, unit) for g, c in shown if g == group]
+        if items:
+            blocks += [words[group], *items]
+    if len(grouped) > len(shown):
+        blocks.append(words["more"].format(rest=len(grouped) - len(shown)))
+    if any(group == "worse" for group, _ in grouped):
+        blocks.append(words["calm"])
+    return "\n\n".join(blocks)

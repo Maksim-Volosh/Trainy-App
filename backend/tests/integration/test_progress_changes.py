@@ -57,7 +57,7 @@ async def test_a_change_of_progress_is_told_in_the_bot_and_after_the_workout(
     assert change["exercise_id"] == bench
     assert change["before"] != change["after"]
     assert len(sent) == 1
-    assert "Прогресс изменился" in sent[0][1]
+    assert "Прогресс после тренировки" in sent[0][1]
     assert change["name"] in sent[0][1]
 
 
