@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { keepRange, setPlannedSets, type History, type Suggestion } from '../api/client';
 import { formatDate, formatWeight, paramText, weightText } from '../format';
 import { t } from '../i18n';
-import { conclusion, repsText } from './conclusion';
+import { conclusion, isNewWeight, repsText } from './conclusion';
 import { lastReps } from './beatLast';
 import { typeMark } from './SetRow';
 
@@ -200,7 +200,7 @@ export function SuggestionBlock({
         {compact && <> {why}</>}
       </p>
       {exerciseId !== undefined && <PlanQuestion suggestion={suggestion} exerciseId={exerciseId} />}
-      {suggestion.next_weight != null && !advised && (
+      {suggestion.next_weight != null && !advised && !isNewWeight(suggestion) && (
         <p className="next">
           {t('hint.next', {
             weight: formatWeight(suggestion.next_weight),

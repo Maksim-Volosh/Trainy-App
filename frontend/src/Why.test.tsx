@@ -82,7 +82,7 @@ test('says why nothing is to be changed while training is uneven', async () => {
   render(<WhySheet exerciseId={3} onClose={vi.fn()} />);
 
   expect(await screen.findByText('Что делать')).toBeTruthy();
-  expect(await screen.findByText(/в следующий раз 62,5 кг/)).toBeTruthy();
+  expect(await screen.findByText(/перейдём на 62,5 кг/)).toBeTruthy();
   expect(screen.getByText(/прибавке мешают пропуски/)).toBeTruthy();
 });
 

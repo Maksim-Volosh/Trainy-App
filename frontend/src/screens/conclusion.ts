@@ -35,9 +35,12 @@ const NEW_WEIGHT: readonly string[] = [
   'missed_growing',
 ];
 
+/** While the weight is new, the next one is not spoken of: the person is getting used to it. */
+export const isNewWeight = (suggestion: Suggestion) => NEW_WEIGHT.includes(suggestion.main);
+
 /** The repetitions shown with the suggested weight: «8» on a new weight, otherwise «8–12». */
 export function repsText(suggestion: Suggestion): string {
-  if (NEW_WEIGHT.includes(suggestion.main)) return `${suggestion.reps_low}`;
+  if (isNewWeight(suggestion)) return `${suggestion.reps_low}`;
   return `${suggestion.reps_low}–${suggestion.reps_high}`;
 }
 

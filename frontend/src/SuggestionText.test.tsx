@@ -43,3 +43,29 @@ test('a beginner at the same weight is given a goal of one repetition more', asy
   expect(screen.queryByText(/Прошлый раз: 10, 9, 9/)).toBeNull();
   cleanup();
 });
+
+test('the next weight is not spoken of while the weight is new', async () => {
+  const { render, screen, cleanup } = await import('@testing-library/react');
+  const { SuggestionBlock } = await import('./screens/SuggestionBlock');
+  const suggestion = (code: string) =>
+    ({
+      weight: 20,
+      reps_low: 8,
+      reps_high: 12,
+      sets: 3,
+      main: code,
+      lead_ins: [],
+      flags: [],
+      would_be: null,
+      limit: null,
+      options: [],
+      next_weight: 22.5,
+      reasons: [{ code, rule: 'double_progression', params: { top: '12', step: '2.5' } }],
+    }) as unknown as Suggestion;
+  render(<SuggestionBlock suggestion={suggestion('top_reached')} compact />);
+  expect(screen.queryByText(/22,5/)).toBeNull();
+  cleanup();
+  render(<SuggestionBlock suggestion={suggestion('add_reps')} compact />);
+  screen.getByText('Когда 12 станет получаться во всех подходах, перейдём на 22,5 кг.');
+  cleanup();
+});
