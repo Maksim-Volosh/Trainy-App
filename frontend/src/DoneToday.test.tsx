@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { DoneToday } from './screens/DoneToday';
@@ -45,7 +45,7 @@ test('shows how the finished workout went', async () => {
             weight: 40,
             reps: 6,
             reps_in_reserve: null,
-            note: null,
+            note: 'болит плечо на левой руке, сделал только на правую',
             record: null,
           },
         ],
@@ -68,6 +68,9 @@ test('shows how the finished workout went', async () => {
   // Every set is a row of its own: its number or letter, then what was done and what was left.
   const rows = [...document.querySelectorAll('.done-sets li')].map((row) => row.textContent);
   expect(rows).toEqual(['140 кг × 10', '242,5 кг × 8', 'О40 кг × 6отказ']);
+  // The note is an icon in the row and opens with a tap.
+  fireEvent.click(screen.getByRole('button', { name: 'Заметка к подходу' }));
+  screen.getByText('болит плечо на левой руке, сделал только на правую');
 });
 
 test('names what was skipped and asks why', async () => {
@@ -114,12 +117,11 @@ test('a workout with more repetitions than the last time says so, a worse one sa
 
   serve([set(1, 11), set(2, 9)]);
   render(<DoneToday id={11} />);
-  expect(await screen.findByText(/Больше, чем в прошлый раз/)).toBeTruthy();
-  expect(screen.getByText(/Повторов в сумме: 20, было 19/)).toBeTruthy();
+  await screen.findByText('Молодец! Всего 20 повторений, на 1 больше, чем в прошлый раз.');
   cleanup();
 
   serve([set(1, 9), set(2, 9)]);
   render(<DoneToday id={11} />);
   await screen.findByText(WORKOUT.exercises[0].name);
-  expect(screen.queryByText(/Больше, чем в прошлый раз/)).toBeNull();
+  expect(screen.queryByText(/больше, чем в прошлый раз/)).toBeNull();
 });

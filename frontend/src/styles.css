@@ -756,14 +756,6 @@ button.cell.history-row {
   gap: 8px;
 }
 
-/* While resting, the button that records stays above the timer. */
-.screen:has(.restbar) button.log {
-  position: sticky;
-  z-index: 1;
-  bottom: calc(80px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom)));
-  box-shadow: 0 0 0 var(--s1) var(--surface);
-}
-
 .restbar-space {
   height: 72px;
 }
@@ -1332,7 +1324,7 @@ span.set-type.done {
   scroll-margin: calc(
       var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + var(--s3)
     )
-    0 calc(80px + var(--tg-safe-area-inset-bottom, 0px));
+    0 calc(132px + var(--tg-safe-area-inset-bottom, 0px));
 }
 
 .entry-head {
@@ -1967,10 +1959,6 @@ button.choice.primary {
 
 button.card .done-sets {
   text-align: left;
-}
-
-.done-sets li small.line {
-  flex-basis: 100%;
 }
 
 /* Progress: workouts in each week */
@@ -3024,11 +3012,6 @@ button.pager-list {
 .restbar-space {
   height: 112px;
 }
-
-.screen:has(.restbar) button.log {
-  bottom: calc(100px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom)));
-}
-
 /* The head of a workout: the day in capitals, the clock as a live pill. */
 .workout-head .hint {
   display: inline-flex;
@@ -3306,6 +3289,14 @@ button.log {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 28%),
     0 0 0 var(--s2) var(--surface),
+    0 10px 22px -12px var(--accent);
+}
+
+/* While the rest bar is on the screen the button stays in its card; it slides back in after it. */
+.screen:has(.restbar) button.log {
+  position: static;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
     0 10px 22px -12px var(--accent);
 }
 
@@ -4247,6 +4238,37 @@ button.link.quiet {
   display: inline-flex;
   align-items: center;
   cursor: pointer;
+}
+
+/* A set with a note: an icon beside the cup, the words open with a tap. */
+.note-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--hint);
+}
+
+.note-mark .ico {
+  width: 20px;
+  height: 20px;
+}
+
+/* The pressed area is wider than the icon, the row keeps its height. */
+.note-mark.opens {
+  margin: -10px -6px;
+  padding: 10px 6px;
+  cursor: pointer;
+}
+
+.note-text {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+textarea.set-note {
+  max-height: 160px;
+  resize: none;
+  field-sizing: content;
 }
 
 /* Library filters: muscles scroll sideways, the rest lives in a sheet. */
@@ -5292,6 +5314,11 @@ details.card.movable > summary .plan-text small {
   font-size: 12px;
   line-height: 1.3;
   text-align: center;
+}
+
+/* With that line the bar is taller, and so is the room under the page. */
+.screen:has(.rest-hint) .restbar-space {
+  height: 136px;
 }
 
 /* The usual range of sets a week: a grey band behind the fill of the bar. */

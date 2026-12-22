@@ -35,7 +35,7 @@ import { options, t } from '../i18n';
 import { notify } from '../notify';
 import { confirm, haptic } from '../telegram';
 import { getUnit, STEP_CHOICES, stepFromDisplay } from '../units';
-import { beatLast } from './beatLast';
+import { beatLast, beatText } from './beatLast';
 import { fieldKg, SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
 import { offeredWouldBe } from './conclusion';
 import { HardshipSheet, hardshipName } from './Hardship';
@@ -212,7 +212,6 @@ function SetText({ values }: { values: SetValues }) {
           </small>
         )
       )}
-      {values.note && <small>{values.note}</small>}
     </>
   );
 }
@@ -261,7 +260,9 @@ function DoneSet(props: {
             setFields({ ...fields, type: next.type });
           }}
         />
-        <input
+        <textarea
+          className="set-note"
+          rows={2}
           aria-label={t('workout.setNote')}
           placeholder={t('workout.setNoteHint')}
           value={note}
@@ -309,6 +310,12 @@ function DoneSet(props: {
         <span>
           <SetText values={values} />
         </span>
+        {/* The tap opens the whole set, and the note is there to read and to correct. */}
+        {set.note && (
+          <span className="note-mark" role="img" aria-label={t('workout.setNote')}>
+            <Icon name="note" />
+          </span>
+        )}
         {set.record && <RecordMark record={set.record} set={set} />}
       </button>
       {set.record?.form_returned && <p className="form-back">{t('workout.formBack')}</p>}
@@ -665,6 +672,9 @@ export function ExerciseBlock(props: Props) {
   const count = active ? planned.length || (recorded ? 0 : 1) : 0;
   // Every planned set is done and the repetitions are more than last time: a quiet line and a buzz.
   const beat = active && count === 0 ? beatLast(item.sets, item.recent[0]?.sets) : null;
+  // «Все подходы сделаны» gives way to the praise; words about the next weight stay above it.
+  const finished = doneText(item, topReached);
+  const toldMore = finished !== t('workout.allDone');
   const seenSets = useRef(item.sets.length);
   useEffect(() => {
     // Only for the set that was just recorded here, not for a finished exercise that is opened.
@@ -1146,11 +1156,11 @@ export function ExerciseBlock(props: Props) {
       )}
       {active && !current && (
         <>
-          <p className="hint">{doneText(item, topReached)}</p>
+          {(!beat || toldMore) && <p className="hint">{finished}</p>}
           {beat && (
             <p className="beat">
               <Icon name="check" />
-              <span>{t('done.beat', { now: `${beat.now}`, before: `${beat.before}` })}</span>
+              <span>{beatText(beat, toldMore)}</span>
             </p>
           )}
           {item.offer_last_set_rest && !offerHandled && (

@@ -50,6 +50,15 @@ export const getLanguage = (): Language => language;
 export const locale = (): string => (language === 'en' ? 'en-US' : 'ru-RU');
 
 /** Texts are read when a screen is drawn, so the app starts over with the new language. */
+/** Which form of a word goes with the number: «1 повторение», «2 повторения», «5 повторений». */
+export function countForm(n: number): 'one' | 'few' | 'many' {
+  if (language === 'en') return n === 1 ? 'one' : 'many';
+  const last = n % 10;
+  const tens = n % 100;
+  if (last === 1 && tens !== 11) return 'one';
+  return last >= 2 && last <= 4 && (tens < 12 || tens > 14) ? 'few' : 'many';
+}
+
 export function setLanguage(next: Language): void {
   window.localStorage.setItem(STORAGE_KEY, next);
   window.localStorage.setItem(CHOSEN_KEY, '1');

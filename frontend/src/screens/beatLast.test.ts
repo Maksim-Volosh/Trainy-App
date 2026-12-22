@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { beatLast, lastReps } from './beatLast';
+import { beatText, beatLast, lastReps } from './beatLast';
 
 const set = (weight: number, reps: number, type = 'normal') =>
   ({ type, weight, reps, reps_in_reserve: null, note: null, timed: false }) as never;
@@ -30,4 +30,15 @@ test('the last time is told as a line when it was at the weight of today', () =>
   expect(lastReps(last, 60)).toBe('10, 9, 9');
   expect(lastReps(last, 62.5)).toBeNull();
   expect(lastReps([set(60, 10), set(55, 10)], 60)).toBeNull();
+});
+
+test('the praise has the right form of the word and is not said twice', () => {
+  expect(beatText({ now: 35, more: 1 })).toBe(
+    'Молодец! Всего 35 повторений, на 1 больше, чем в прошлый раз.',
+  );
+  expect(beatText({ now: 32, more: 3 })).toContain('32 повторения,');
+  expect(beatText({ now: 21, more: 3 })).toContain('21 повторение,');
+  expect(beatText({ now: 36, more: 2 }, true)).toBe(
+    'Всего 36 повторений, на 2 больше, чем в прошлый раз.',
+  );
 });

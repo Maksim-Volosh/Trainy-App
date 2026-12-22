@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { adjustRest, restSeen, skipRest, type Workout } from '../api/client';
 import { formatClock } from '../format';
 import { t } from '../i18n';
 import { haptic } from '../telegram';
 import { restLeft } from './rest';
+import { slideInMainButton } from './slideIn';
 import { useNow } from './useNow';
 
 /** After this long the bot has removed its message and the bar is not news. */
@@ -20,6 +21,18 @@ interface Props {
   clockOffsetMs: number;
   vibration: boolean;
   onChanged: () => void;
+}
+
+/** The room under the page, there only while the bar is; the main button floats after it. */
+function BarSpace() {
+  useLayoutEffect(
+    () => () => {
+      // Before the next frame is drawn, but after the bar has left the page.
+      requestAnimationFrame(slideInMainButton);
+    },
+    [],
+  );
+  return <div className="restbar-space" />;
 }
 
 export function RestBar({ rest, clockOffsetMs, vibration, onChanged }: Props) {
@@ -65,10 +78,9 @@ export function RestBar({ rest, clockOffsetMs, vibration, onChanged }: Props) {
 
   const change = (action: Promise<void>) => void action.then(onChanged, onChanged);
 
-  // The room under the page for the bar is kept only while the bar is on the screen.
   return (
     <>
-      <div className="restbar-space" />
+      <BarSpace />
       <aside
         data-coach="rest"
         className={left > 0 ? 'restbar' : 'restbar over'}

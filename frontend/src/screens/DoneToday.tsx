@@ -2,12 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { getStartPath, getWorkout, type StartPath } from '../api/client';
 import { Skeleton } from '../components';
+import { NoteMark } from '../NoteMark';
 import { RecordMark } from '../RecordMark';
 import { formatTimedSet, formatWeight, today } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { SkippedList, WhySkipped } from './Skipped';
-import { beatLast } from './beatLast';
+import { beatLast, beatText } from './beatLast';
 import { typeMark } from './SetRow';
 import { Icon } from '../icons';
 import { ShareButton } from '../ShareButton';
@@ -97,7 +98,7 @@ export function DoneToday({ id }: { id: number }) {
               return beat ? (
                 <p className="beat">
                   <Icon name="check" />
-                  <span>{t('done.beat', { now: `${beat.now}`, before: `${beat.before}` })}</span>
+                  <span>{beatText(beat)}</span>
                 </p>
               ) : null;
             })()}
@@ -120,6 +121,7 @@ export function DoneToday({ id }: { id: number }) {
                         </small>
                       )}
                     </span>
+                    {set.note && <NoteMark note={set.note} />}
                     {set.record && <RecordMark record={set.record} set={set} />}
                   </li>
                 );

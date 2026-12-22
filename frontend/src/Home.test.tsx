@@ -192,6 +192,7 @@ test('creates an own exercise and explains a duplicate name', async () => {
 test('shows recent workouts on the card', async () => {
   fireEvent.click(await openList());
   expect(await screen.findByText('22,5 кг × 10')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Заметка к подходу' }));
   expect(screen.getByText('previous record')).toBeTruthy();
 });
 

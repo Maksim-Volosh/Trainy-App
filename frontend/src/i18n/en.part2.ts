@@ -105,7 +105,11 @@ export const enPart2: Partial<Record<TranslationKey, string>> = {
     'There are no past workouts with this exercise yet, so the weight comes from the plan. After the first sets the hint gets more exact.',
   'hint.why': 'Why?',
   'hint.beatLast': 'Last time: {reps}. Try to do one more rep in at least one set.',
-  'done.beat': 'More than last time. Reps in total: {now}, it was {before}.',
+  'done.praise': 'Well done!',
+  'done.beat': '{now} {word} in total, {more} more than last time.',
+  'reps.one': 'rep',
+  'reps.few': 'reps',
+  'reps.many': 'reps',
   'hint.pyramid': 'Pyramid: progression follows the heavy set.',
 
   'reason.first_time_light':

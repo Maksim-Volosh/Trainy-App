@@ -2,19 +2,12 @@
 
 import type { Suggestion } from '../api/client';
 import { formatDate, formatWeight, paramText } from '../format';
-import { getLanguage, t, type TranslationKey } from '../i18n';
+import { countForm, t, type TranslationKey } from '../i18n';
 
 type Reason = Suggestion['reasons'][number];
 
 /** «1 тренировку», «2 тренировки», «5 тренировок». */
-function workoutsWord(n: number): string {
-  if (getLanguage() === 'en') return t(n === 1 ? 'workouts.one' : 'workouts.many');
-  const last = n % 10;
-  const tens = n % 100;
-  if (last === 1 && tens !== 11) return t('workouts.one');
-  if (last >= 2 && last <= 4 && (tens < 12 || tens > 14)) return t('workouts.few');
-  return t('workouts.many');
-}
+const workoutsWord = (n: number) => t(`workouts.${countForm(n)}`);
 
 function params(reason: Reason, suggestion: Suggestion): Record<string, string> {
   const numbers = Object.fromEntries(

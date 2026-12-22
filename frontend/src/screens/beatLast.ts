@@ -1,4 +1,5 @@
 import type { History } from '../api/client';
+import { countForm, t } from '../i18n';
 
 type Set = History['sets'][number];
 
@@ -20,6 +21,16 @@ export function beatLast(today: Set[], last: Set[] | undefined) {
   }
   const more = sum(now.reps) - sum(before.reps);
   return more > 0 ? { now: sum(now.reps), before: sum(before.reps), more } : null;
+}
+
+/** The praise in words; without «Молодец!» where the line above has already said it. */
+export function beatText(beat: { now: number; more: number }, praised = false): string {
+  const fact = t('done.beat', {
+    now: `${beat.now}`,
+    word: t(`reps.${countForm(beat.now)}`),
+    more: `${beat.more}`,
+  });
+  return praised ? fact : `${t('done.praise')} ${fact}`;
 }
 
 /** The last time as a line of reps, when it was at the weight asked for. */

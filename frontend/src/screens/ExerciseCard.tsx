@@ -11,6 +11,7 @@ import {
   type WeightType,
 } from '../api/client';
 import { Cup, LoadError, Skeleton } from '../components';
+import { NoteMark } from '../NoteMark';
 import { RecordMark } from '../RecordMark';
 import { confirm } from '../telegram';
 import {
@@ -238,8 +239,8 @@ export function HistoryEntry({
                 : formatTimedSet(set, kind)}
               {set.type !== 'work' && <small className="meta"> {t(`set.${set.type}`)}</small>}
             </span>
+            {set.note && <NoteMark note={set.note} />}
             {set.record && <RecordMark record={set.record} set={set} />}
-            {set.note && <small className="meta line">{set.note}</small>}
           </li>
         ))}
       </ul>
