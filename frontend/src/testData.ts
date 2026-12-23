@@ -93,8 +93,8 @@ export const WORKOUT: Workout = {
       recent: [],
       sets: [],
       planned: [
-        { weight: 40, reps: 10, type: 'work' },
-        { weight: 40, reps: 9, type: 'work' },
+        { weight: 40, reps: 10, type: 'work', open_to: null },
+        { weight: 40, reps: 9, type: 'work', open_to: null },
       ],
       adjustment: null,
       pain: null,
@@ -109,6 +109,7 @@ export const WORKOUT: Workout = {
       superset: null,
       offer_last_set_rest: false,
       next_time: null,
+      verdict: null,
     },
   ],
 };

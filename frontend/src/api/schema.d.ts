@@ -329,6 +329,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/admin/even-targets': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Set Even Targets
+     * @description The admin's own switch: even targets are on trial.
+     */
+    put: operations['set_even_targets_api_admin_even_targets_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/exercises': {
     parameters: {
       query?: never;
@@ -1587,7 +1607,7 @@ export interface components {
      * Choice
      * @enum {string}
      */
-    Choice: 'bold' | 'weight' | 'strength' | 'careful';
+    Choice: 'bold' | 'weight' | 'strength' | 'careful' | 'stuck';
     /** ChoiceData */
     ChoiceData: {
       /** Name */
@@ -1599,6 +1619,11 @@ export interface components {
     CoachSettingsData: {
       /** Cautions */
       cautions: components['schemas']['Area'][];
+      /**
+       * Even Targets
+       * @default false
+       */
+      even_targets: boolean;
       /**
        * Excluded
        * @default []
@@ -1748,6 +1773,9 @@ export interface components {
       | 'no_help'
       | 'new_weight_ok'
       | 'rest_more'
+      | 'easy_later'
+      | 'ahead'
+      | 'above_ceiling'
       | 'enough_for_today';
     /** ConsentData */
     ConsentData: {
@@ -1922,6 +1950,11 @@ export interface components {
     ErrorResponse: {
       /** Detail */
       detail: string;
+    };
+    /** EvenTargetsRequest */
+    EvenTargetsRequest: {
+      /** On */
+      on: boolean;
     };
     /** EventData */
     EventData: {
@@ -2764,6 +2797,8 @@ export interface components {
       /** Reps */
       reps: number;
       type: components['schemas']['SetType'];
+      /** Open To */
+      open_to: number | null;
     };
     /** PlannedSetsRequest */
     PlannedSetsRequest: {
@@ -3304,6 +3339,7 @@ export interface components {
       /** Would Be */
       would_be: number | null;
       limit: components['schemas']['Code'] | null;
+      targets: components['schemas']['TargetsData'] | null;
     };
     /** SupersetData */
     SupersetData: {
@@ -3409,6 +3445,36 @@ export interface components {
       reps_high: number;
       /** @default reps */
       progression: components['schemas']['Progression'];
+    };
+    /**
+     * TargetMode
+     * @enum {string}
+     */
+    TargetMode: 'grow' | 'new' | 'careful';
+    /**
+     * TargetsData
+     * @description The repetitions asked of every set; only with even targets on.
+     */
+    TargetsData: {
+      mode: components['schemas']['TargetMode'];
+      /** Reps */
+      reps: number[];
+      /** Ceiling */
+      ceiling: number;
+      /** Goal */
+      goal: number | null;
+      /** Best */
+      best: number | null;
+      /** Basis */
+      basis: string[];
+      /** Lowered */
+      lowered: boolean;
+      /** Filled */
+      filled: boolean;
+      /** Open Last */
+      open_last: boolean;
+      /** Stale */
+      stale: number;
     };
     /** TemplateDayData */
     TemplateDayData: {
@@ -3579,6 +3645,33 @@ export interface components {
      * @enum {string}
      */
     Verdict: 'good' | 'can_improve' | 'needs_work';
+    /**
+     * VerdictCode
+     * @description What came of an exercise once all its sets are done; only with even targets.
+     * @enum {string}
+     */
+    VerdictCode:
+      | 'raise'
+      | 'raise_easy'
+      | 'raise_limit'
+      | 'raise_big'
+      | 'raise_held'
+      | 'new_taken'
+      | 'new_first'
+      | 'weight_down'
+      | 'missed'
+      | 'goal_met'
+      | 'same'
+      | 'lowered'
+      | 'below';
+    /** VerdictData */
+    VerdictData: {
+      code: components['schemas']['VerdictCode'];
+      /** Params */
+      params: {
+        [key: string]: string;
+      };
+    };
     /** VolumeSourceData */
     VolumeSourceData: {
       /** Name */
@@ -3704,6 +3797,7 @@ export interface components {
       /** Planned */
       planned: components['schemas']['PlannedSetData'][];
       adjustment: components['schemas']['ReasonData'] | null;
+      verdict: components['schemas']['VerdictData'] | null;
       pain: components['schemas']['PainData'] | null;
       /** Pain Today */
       pain_today: boolean;
@@ -4578,6 +4672,49 @@ export interface operations {
         content: {
           'application/json': components['schemas']['SurveyResponse'];
         };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  set_even_targets_api_admin_even_targets_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['EvenTargetsRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Forbidden */
       403: {

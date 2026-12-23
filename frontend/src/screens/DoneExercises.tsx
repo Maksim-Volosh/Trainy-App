@@ -6,13 +6,16 @@ import { NoteMark } from '../NoteMark';
 import { RecordMark } from '../RecordMark';
 import { beatLast, beatText } from './beatLast';
 import { typeMark } from './SetRow';
+import { verdictLines } from './verdict';
 
 /** What was done in a finished workout: every set is a row, the praise closes the exercise. */
 export function DoneExercises({ items }: { items: Workout['exercises'] }) {
   return (
     <div className="done-list">
       {items.map((item) => {
-        const beat = beatLast(item.sets, item.recent[0]?.sets);
+        // With even targets the verdict closes the exercise: one line, never two that argue.
+        const judged = item.verdict ? verdictLines(item.verdict) : null;
+        const beat = item.suggestion?.targets ? null : beatLast(item.sets, item.recent[0]?.sets);
         return (
           <section key={item.id}>
             <h3>{item.name}</h3>
@@ -41,6 +44,12 @@ export function DoneExercises({ items }: { items: Workout['exercises'] }) {
                 );
               })}
             </ul>
+            {judged && (
+              <p className={judged.praise ? 'beat praise' : 'hint'}>
+                {judged.praise && <Icon name="up" />}
+                <span>{judged.text}</span>
+              </p>
+            )}
             {beat && (
               <p className="beat praise">
                 <Icon name="up" />

@@ -154,7 +154,7 @@ function DayList({
                           : t('today.goalTime', { time: formatDuration(suggestion.reps_low) })
                         : suggestion.weight === null
                           ? t('today.firstTime')
-                          : t('today.target', {
+                          : t(suggestion.targets ? 'today.targetEven' : 'today.target', {
                               weight: formatWeight(suggestion.weight),
                               reps: repsText(suggestion),
                               sets: formatNumber(suggestion.sets),

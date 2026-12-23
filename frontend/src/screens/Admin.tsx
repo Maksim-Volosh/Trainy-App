@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import { getAdminOverview, getAdminStats } from '../api/client';
+import { getAdminOverview, getAdminStats, getCoachSettings, setEvenTargets } from '../api/client';
 import { Chips, LoadError, Skeleton } from '../components';
 import { useBackButton } from '../useBackButton';
 import { useLoad } from '../useLoad';
@@ -49,6 +49,7 @@ export function Admin({ version }: { version: number }) {
   return (
     <div className="stack">
       <h1>Админка</h1>
+      <EvenTargetsSwitch />
       <Chips
         name="section"
         values={SECTIONS}
@@ -84,5 +85,37 @@ export function Admin({ version }: { version: number }) {
       {section === 'system' && <Health stats={stats} />}
       {section === 'system' && <Feedbacks overview={overview} />}
     </div>
+  );
+}
+
+/** Turns even targets on for the admin's own account only. */
+function EvenTargetsSwitch() {
+  const load = useCallback(() => getCoachSettings(), []);
+  const { data } = useLoad(load);
+  const [chosen, setChosen] = useState<boolean>();
+  const [failed, setFailed] = useState(false);
+
+  if (!data) return null;
+  const on = chosen ?? data.even_targets === true;
+  const change = (next: boolean) => {
+    setChosen(next);
+    setFailed(false);
+    setEvenTargets(next).catch(() => {
+      setChosen(!next);
+      setFailed(true);
+    });
+  };
+
+  return (
+    <>
+      <label className="check">
+        <input type="checkbox" checked={on} onChange={(event) => change(event.target.checked)} />
+        <span>
+          <b>Понимающий рост (тест)</b>
+          <small>Ровные подходы вместо «все по 12». Только у тебя.</small>
+        </span>
+      </label>
+      {failed && <p className="error">Не сохранилось, попробуй ещё раз.</p>}
+    </>
   );
 }

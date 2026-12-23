@@ -53,6 +53,9 @@ const CODES: Record<Reason['code'], true> = {
   new_weight_ok: true,
   rest_more: true,
   enough_for_today: true,
+  easy_later: true,
+  ahead: true,
+  above_ceiling: true,
 };
 
 const reason = (code: Reason['code'], weight: number, params: Reason['params'] = {}): Reason => ({
@@ -78,6 +81,7 @@ const suggestion = (
   reasons,
   flags: [],
   options: [],
+  targets: null,
   main: reasons.at(-1)!.code,
   would_be: null,
   limit: null,

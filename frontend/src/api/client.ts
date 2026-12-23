@@ -391,6 +391,9 @@ export const deleteAccount = () => request<void>('DELETE', '/me');
 
 export const getAdminOverview = () => request<AdminOverview>('GET', '/admin/overview');
 
+/** The admin's own switch: even targets are on trial. */
+export const setEvenTargets = (on: boolean) => request<void>('PUT', '/admin/even-targets', { on });
+
 export type Warmup = Schemas['WarmupMode'];
 
 export type AdminStats = Schemas['AdminStatsResponse'];

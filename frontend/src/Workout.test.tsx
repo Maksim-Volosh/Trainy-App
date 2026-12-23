@@ -81,8 +81,8 @@ test('records the filled in set with one tap', async () => {
 
 test('a planned warm-up set is recorded as a warm-up', async () => {
   workout.exercises[0].planned = [
-    { weight: 20, reps: 8, type: 'warmup' },
-    { weight: 40, reps: 10, type: 'work' },
+    { weight: 20, reps: 8, type: 'warmup', open_to: null },
+    { weight: 40, reps: 10, type: 'work', open_to: null },
   ];
   await renderScreen();
   expect(screen.getByText('Разминка')).toBeTruthy();
@@ -214,6 +214,7 @@ test('offers a careful and a bold weight before the first set', async () => {
     main: 'top_reached',
     would_be: null,
     limit: null,
+    targets: null,
   };
   await renderScreen();
   const weight = screen.getByLabelText<HTMLInputElement>('Вес, кг');
@@ -241,6 +242,7 @@ test('brings the usual range back once more weight is taken', async () => {
     main: 'more_reps',
     would_be: null,
     limit: null,
+    targets: null,
   };
   item.planned = item.planned.map((set) => ({ ...set, weight: 40, reps: 12 }));
   await renderScreen();
@@ -289,6 +291,7 @@ test('offers the usual weight or one counted from a set far heavier than usual',
     main: 'off_range',
     would_be: null,
     limit: null,
+    targets: null,
   };
   item.planned = item.planned.map((set) => ({ ...set, weight: 120 }));
   await renderScreen();
@@ -318,6 +321,7 @@ test('offers the weight a limit held back and a longer rest after a sharp drop',
     main: 'limit_reached',
     would_be: 42.5,
     limit: 'limit_reached',
+    targets: null,
   };
   item.adjustment = {
     rule: 'adjust',
@@ -438,9 +442,9 @@ test('adds a set and takes it away again', async () => {
 
 test('taking a planned set away keeps the numbers of the others', async () => {
   workout.exercises[0].planned = [
-    { weight: 40, reps: 8, type: 'work' },
-    { weight: 40, reps: 9, type: 'work' },
-    { weight: 40, reps: 10, type: 'work' },
+    { weight: 40, reps: 8, type: 'work', open_to: null },
+    { weight: 40, reps: 9, type: 'work', open_to: null },
+    { weight: 40, reps: 10, type: 'work', open_to: null },
   ];
   await renderScreen();
   expect(rowTexts()).toEqual(['40 кг × 9', '40 кг × 10']);
@@ -453,10 +457,10 @@ test('taking a planned set away keeps the numbers of the others', async () => {
 });
 
 const PLANNED = [
-  { weight: 30, reps: 8, type: 'warmup' },
-  { weight: 45, reps: 4, type: 'warmup' },
-  { weight: 60, reps: 12, type: 'work' },
-  { weight: 60, reps: 12, type: 'work' },
+  { weight: 30, reps: 8, type: 'warmup', open_to: null },
+  { weight: 45, reps: 4, type: 'warmup', open_to: null },
+  { weight: 60, reps: 12, type: 'work', open_to: null },
+  { weight: 60, reps: 12, type: 'work', open_to: null },
 ] as Workout['exercises'][0]['planned'];
 
 test('a set added after taking the warm-ups away is a working set, not a warm-up', async () => {
@@ -807,6 +811,7 @@ test('a heavy empty bar offers only dumbbell lifts, and replaces the exercise wi
     main: 'first_time_light',
     would_be: null,
     limit: null,
+    targets: null,
   };
   const fetchBefore = globalThis.fetch;
   vi.stubGlobal('fetch', (url: string, init: RequestInit) => {

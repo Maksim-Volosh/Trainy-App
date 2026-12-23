@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { keepRange, setPlannedSets, type History, type Suggestion } from '../api/client';
 import { formatDate, formatWeight, paramText, weightText } from '../format';
-import { t } from '../i18n';
+import { countForm, t } from '../i18n';
 import { conclusion, isNewWeight, repsText } from './conclusion';
 import { lastReps } from './beatLast';
 import { typeMark } from './SetRow';
@@ -154,8 +154,11 @@ export function SuggestionBlock({
   // The warning matters even when "why" is closed.
   const warning = reasons.find((reason) => reason.code === 'injury_warning');
   // Same weight again: the goal for a beginner is one repetition more than last time.
+  const { targets } = suggestion;
   const beat =
-    beginner && suggestion.main === 'add_reps' ? lastReps(history[0]?.sets, weight) : null;
+    beginner && !targets && suggestion.main === 'add_reps'
+      ? lastReps(history[0]?.sets, weight)
+      : null;
 
   if (weight === null) {
     return (
@@ -164,6 +167,17 @@ export function SuggestionBlock({
       </section>
     );
   }
+
+  // With even targets the next weight has its own words, and some conclusions say it already.
+  const told =
+    targets != null &&
+    (targets.mode !== 'grow' ||
+      targets.ceiling > suggestion.reps_high ||
+      suggestion.options.some((option) => option.choice === 'stuck'));
+  // With even targets the goal is built from several workouts: they are the ones to show.
+  const rests = targets?.basis.length
+    ? history.filter((w) => targets.basis.includes(w.performed_on))
+    : basis(reasons, history);
 
   // Inside a workout it is a link in the line: the button that records must stay on screen.
   const why = (
@@ -200,18 +214,23 @@ export function SuggestionBlock({
         {compact && <> {why}</>}
       </p>
       {exerciseId !== undefined && <PlanQuestion suggestion={suggestion} exerciseId={exerciseId} />}
-      {suggestion.next_weight != null && !advised && !isNewWeight(suggestion) && (
+      {suggestion.next_weight != null && !advised && !told && !isNewWeight(suggestion) && (
         <p className="next">
-          {t('hint.next', {
-            weight: formatWeight(suggestion.next_weight),
-            high: `${suggestion.reps_high}`,
-          })}
+          {targets
+            ? t('even.next', {
+                next: formatWeight(suggestion.next_weight),
+                high: `${targets.ceiling}`,
+              })
+            : t('hint.next', {
+                weight: formatWeight(suggestion.next_weight),
+                high: `${suggestion.reps_high}`,
+              })}
         </p>
       )}
       {open && (
         <>
           {/* Without a past workout the list is empty: the words say where the weight comes from. */}
-          {basis(reasons, history).length === 0 && (
+          {rests.length === 0 && (
             <p>
               {t(
                 reasons.some((r) => r.code === 'first_time_light')
@@ -220,7 +239,19 @@ export function SuggestionBlock({
               )}
             </p>
           )}
-          {basis(reasons, history).map((workout) => (
+          {targets?.goal != null && targets.best != null && (
+            <p>
+              {targets.lowered && `${t('even.whyLowered', { best: `${targets.best}` })} `}
+              {t(targets.mode === 'careful' ? 'even.whyCareful' : 'even.why', {
+                goal: `${targets.goal}`,
+                word: t(`reps.${countForm(targets.goal)}`),
+                best: `${targets.best}`,
+                weight: formatWeight(weight),
+                high: `${targets.ceiling}`,
+              })}
+            </p>
+          )}
+          {rests.map((workout) => (
             <section key={workout.performed_on} className="past">
               <h3>{formatDate(workout.performed_on)}</h3>
               <ol>

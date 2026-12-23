@@ -38,6 +38,7 @@ import { getUnit, STEP_CHOICES, stepFromDisplay } from '../units';
 import { beatLast, beatText } from './beatLast';
 import { fieldKg, SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
 import { offeredWouldBe } from './conclusion';
+import { verdictLines } from './verdict';
 import { HardshipSheet, hardshipName } from './Hardship';
 import { PainSheet, painText } from './Pain';
 import { SuggestionBlock } from './SuggestionBlock';
@@ -605,6 +606,7 @@ function offersFor(item: WorkoutExercise): Offer[] {
       ],
       careful: [t('offer.bold', { weight }), t('offer.careful', { weight: other })],
       strength: [t('offer.usual', { weight }), t('offer.strength', { weight: other })],
+      stuck: [t('offer.stay', { weight }), t('offer.try', { weight: other })],
     }[option.choice];
     return [
       { label: first, weight: suggestion.weight! },
@@ -615,10 +617,27 @@ function offersFor(item: WorkoutExercise): Offer[] {
 
 /** More weight taken instead of more repetitions: the usual range is back at once. */
 function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggestion {
-  const heavier = suggestion.options.find((o) => o.choice === 'weight' && o.weight === weight);
+  const heavier = suggestion.options.find(
+    (o) => (o.choice === 'weight' || o.choice === 'stuck') && o.weight === weight,
+  );
   if (!heavier) return suggestion;
+  const { targets } = suggestion;
   return {
     ...suggestion,
+    // Nothing was done with the new weight yet: every set starts from the bottom.
+    targets: targets && {
+      ...targets,
+      mode: 'new',
+      reps: targets.reps.map(() => suggestion.reps_low),
+      ceiling: suggestion.reps_high,
+      goal: null,
+      best: null,
+      basis: [],
+      lowered: false,
+      filled: false,
+      open_last: true,
+      stale: 0,
+    },
     weight: heavier.weight,
     main: 'took_weight',
     reps_high: heavier.reps_high ?? suggestion.reps_high,
@@ -688,23 +707,34 @@ export function ExerciseBlock(props: Props) {
   }, [recorded]);
   const count = active ? planned.length || (recorded ? 0 : 1) : 0;
   // Every planned set is done and the repetitions are more than last time: a quiet line and a buzz.
-  const beat = active && count === 0 ? beatLast(item.sets, item.recent[0]?.sets) : null;
+  // A praise for one more than last time would argue with the targets and their verdict.
+  const beat =
+    active && count === 0 && !item.suggestion?.targets
+      ? beatLast(item.sets, item.recent[0]?.sets)
+      : null;
+  const judged = item.verdict ? verdictLines(item.verdict) : null;
   // «Все подходы сделаны» gives way to the praise; words about the next weight stay above it.
-  const finished = doneText(item, topReached);
+  const finished = judged?.text ?? doneText(item, topReached);
   const toldMore = finished !== t('workout.allDone');
   const seenSets = useRef(item.sets.length);
   useEffect(() => {
     // Only for the set that was just recorded here, not for a finished exercise that is opened.
-    if (beat && item.sets.length > seenSets.current) haptic('success');
+    if ((beat || judged?.praise) && item.sets.length > seenSets.current) haptic('success');
     seenSets.current = item.sets.length;
-  }, [beat, item.sets.length]);
+  }, [beat, judged?.praise, item.sets.length]);
   const ids = sets.queue ?? Array.from({ length: count }, (_, index) => `s${recorded + index + 1}`);
   const advice = item.suggestion && withTakenWeight(item.suggestion, chosenWeight);
   // Until the server has the set, the next ones repeat it here: the gym may be offline.
   const sent = waiting.at(-1)?.values;
-  const repeated =
+  const sentWork =
     sent && item.plan?.scheme === 'straight' && (sent.type === 'work' || sent.type === 'failure')
-      ? { weight: sent.weight, reps: Math.max(sent.reps, item.plan.reps_low) }
+      ? sent
+      : null;
+  // With even targets the sets left keep their own goals; only the weight follows the one sent.
+  const targets = item.suggestion?.targets;
+  const repeated =
+    sentWork && !targets
+      ? { weight: sentWork.weight, reps: Math.max(sentWork.reps, item.plan!.reps_low) }
       : null;
   const working = planned.at(-1)?.weight;
   let fromPlan = 0;
@@ -723,11 +753,15 @@ export function ExerciseBlock(props: Props) {
       chosenWeight !== null && base.weight === (repeated?.weight ?? working ?? base.weight);
     // Reps done with another weight say nothing: a new one starts from the bottom.
     const anew = offered && chosenWeight !== base.weight && item.plan;
-    const filled = offered ? chosenWeight : (base.weight ?? fallback.weight);
+    const followed =
+      targets && sentWork && !('type' in base && base.type === 'warmup') ? sentWork.weight : null;
+    const filled = offered ? chosenWeight : (followed ?? base.weight ?? fallback.weight);
     const capped = eased !== null && filled !== null ? Math.min(filled, eased) : filled;
     return {
       id,
       place,
+      // The open last set of the even targets; own numbers close it.
+      openTo: edit.reps === undefined && 'open_to' in base ? base.open_to : null,
       reserve: edit.reserve ?? null,
       fields: {
         // Warm-up sets come planned as such; anything else starts as a working set.
@@ -742,6 +776,9 @@ export function ExerciseBlock(props: Props) {
   const correcting = done.some((set) => set.id === editing);
   const left = correcting ? rows : rows.slice(1);
 
+  const workDone = [...done, ...waiting.map((p) => p.values)].filter(
+    (s) => s.type === 'work' || s.type === 'failure',
+  ).length;
   // Nothing heavier is offered where it hurt.
   const offers = item.pain || eased !== null ? [] : offersFor(item);
   const take = (weight: number) => {
@@ -1038,7 +1075,8 @@ export function ExerciseBlock(props: Props) {
                 ]),
               ),
               low: `${item.plan?.reps_low}`,
-              high: `${item.plan?.reps_high}`,
+              // The notes about the targets come with their own ceiling.
+              high: `${item.adjustment.params.high && item.suggestion?.targets ? item.adjustment.params.high : item.plan?.reps_high}`,
               step: weightText(item.step),
               keep: formatWeight(
                 (item.adjustment.weight ?? 0) - Number(item.adjustment.params.step ?? 0),
@@ -1101,6 +1139,15 @@ export function ExerciseBlock(props: Props) {
 
       {current && !correcting && (
         <div className="entry" ref={entry}>
+          {targets &&
+            (current.fields.type === 'work' || current.fields.type === 'failure') &&
+            workDone === targets.reps.length - 1 && (
+              <p className="hint">
+                {targets.open_last
+                  ? t('even.lastSet', { high: `${targets.ceiling}` })
+                  : t('even.lastSetCareful')}
+              </p>
+            )}
           <SetEntry
             number={recorded + 1}
             fields={current.fields}
@@ -1154,6 +1201,9 @@ export function ExerciseBlock(props: Props) {
                     </span>
                     <span>
                       {weight === null ? '?' : formatWeight(weight)} × {row.fields.reps}
+                      {row.openTo != null &&
+                        row.openTo > Number(row.fields.reps) &&
+                        `–${row.openTo}`}
                     </span>
                   </button>
                   {open && (
@@ -1174,7 +1224,15 @@ export function ExerciseBlock(props: Props) {
       )}
       {active && !current && (
         <>
-          {(!beat || toldMore) && <p className="hint">{finished}</p>}
+          {judged?.praise ? (
+            <p className="beat praise">
+              <Icon name="up" />
+              <span>{judged.text}</span>
+            </p>
+          ) : (
+            (!beat || toldMore) && <p className="hint">{finished}</p>
+          )}
+          {judged?.over && <p className="hint">{judged.over}</p>}
           {beat && (
             <p className="beat">
               <Icon name="check" />
