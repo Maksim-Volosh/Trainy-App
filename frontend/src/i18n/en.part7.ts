@@ -64,12 +64,17 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
   'verdict.raise_held_sick':
     'Every set reached {high}. Getting well matters more now, so the weight stays.',
   'verdict.goal_met':
-    'Goal reached: {total} {word}, {more} more than your best. Next time {targets}.',
-  'verdict.same': 'As your best: {total}. Holding the level is a result too.',
+    'Goal reached: {total} {word}, {more} more than the best of your latest workouts. Next time {targets}.',
+  'verdict.same':
+    'As the best of your latest workouts: {total}. Holding the level is a result too.',
   'verdict.below': 'It happens: sleep, food, the day. One workout decides nothing. Same goal.',
+  'verdict.same_held': 'Holding the level: {total}. No more is needed right now.',
+  'verdict.below_moved':
+    'It happens: sleep, food, the day. One workout decides nothing. Next time {targets}.',
   'verdict.lowered':
     'Lower than usual twice in a row. It happens. A nearer goal next time: {targets}.',
   'verdict.missed': 'One set was under {low}. It happens: same weight and goal next time.',
+  'verdict.missed_moved': 'One set was under {low}. It happens. Same weight next time: {targets}.',
   'verdict.weight_down': 'A bit heavy for now. Next time {weight}, building the reps calmly.',
   'verdict.over':
     '{reps} is over {high}, and it counts. No need to go over {high}: keep it for the new weight.',

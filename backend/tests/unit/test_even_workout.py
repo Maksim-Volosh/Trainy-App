@@ -154,6 +154,26 @@ def test_a_big_step_offers_the_weight_or_more_repetitions() -> None:
     assert (said.params["base"], said.params["high"]) == ("12", "15")
 
 
+def test_the_same_goal_is_promised_only_when_it_stays() -> None:
+    kept = ended(BEFORE, 10, 10, 9)
+    # The best (11, 11, 11) leaves the three latest workouts: the next goal is lower.
+    fallen = ended(weekly((11, 11, 11), (11, 11, 9), (11, 10, 9)), 10, 10, 9)
+    short = ended(weekly((11, 11, 11), (11, 11, 9), (11, 10, 9)), 11, 11, 7)
+
+    assert kept is not None and kept.code == VerdictCode.BELOW and "moved" not in kept.params
+    assert fallen is not None and fallen.code == VerdictCode.BELOW
+    assert fallen.params["moved"] and fallen.params["targets"] == "11, 11, 10"
+    assert short is not None and short.code == VerdictCode.MISSED and short.params["moved"]
+
+
+def test_with_pain_the_level_is_kept_not_called_the_best() -> None:
+    said = ended(weekly((8, 8, 8)), 8, 8, 8, pain=True)
+    usual = ended(weekly((8, 8, 8)), 8, 8, 8)
+
+    assert said is not None and said.code == VerdictCode.SAME and said.params["held"]
+    assert usual is not None and "held" not in usual.params
+
+
 def test_too_few_sets_get_no_verdict() -> None:
     assert ended(BEFORE, 11, 11) is None
 

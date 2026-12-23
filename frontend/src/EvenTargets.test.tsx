@@ -131,6 +131,22 @@ test('closes the exercise with the verdict, not with a promise of its own', asyn
   expect(screen.queryByText(/повысим вес/)).toBeNull();
 });
 
+test.each([
+  ['below', { targets: '11, 11, 10' }, /Цель та же/],
+  ['below', { targets: '11, 11, 10', moved: '1' }, /В следующий раз 11, 11, 10/],
+  ['missed', { low: '8', targets: '11, 11, 10', moved: '1' }, /тот же вес: 11, 11, 10/],
+  ['same', { total: '24', held: '1' }, /Уровень держим: 24/],
+] as const)('the words of %s agree with the next goal', async (code, params, words) => {
+  Object.assign(workout.exercises[0], {
+    sets: [set(31, 10), set(32, 10), set(33, 9)],
+    planned: [],
+    verdict: { code, params },
+  });
+  await open();
+
+  expect(screen.getByText(words)).toBeTruthy();
+});
+
 test('offers to stay or to try the next weight to someone stuck', async () => {
   const suggestion = workout.exercises[0].suggestion!;
   suggestion.options = [{ choice: 'stuck', weight: 62.5, reps_high: null }];

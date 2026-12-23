@@ -235,6 +235,9 @@ def verdict(
     params["high"] = str(targets.ceiling)
     next_reps = later.targets.reps if later.targets else ()
     params["targets"] = ", ".join(str(r) for r in next_reps)
+    # The best may have left the window, or this workout is the first one at the weight: then
+    # "the same goal" would not be true.
+    moved = {"moved": 1} if next_reps and next_reps != targets.reps else {}
 
     def said(code: VerdictCode, **more: object) -> ExerciseVerdict:
         return ExerciseVerdict(code, params | {k: str(v) for k, v in more.items()})
@@ -264,14 +267,16 @@ def verdict(
     if first_time_with_it:
         return said(VerdictCode.NEW_FIRST, weight=weight)
     if min(reps) < low:
-        return said(VerdictCode.MISSED, low=low)
+        return said(VerdictCode.MISSED, low=low, **moved)
     if targets.best is None or targets.goal is None:
         return None
     total = sum(min(r, targets.ceiling) for r in reps)
     if total > targets.best and total >= targets.goal:
         return said(VerdictCode.GOAL_MET, total=total, more=total - targets.best)
     if total >= targets.best:
-        return said(VerdictCode.SAME, total=total)
+        # With pain or sickness the best is counted anew: it is the level kept, not a best.
+        held = {"held": 1} if targets.mode == TargetMode.CAREFUL else {}
+        return said(VerdictCode.SAME, total=total, **held)
     if later.targets is not None and later.targets.lowered:
         return said(VerdictCode.LOWERED)
-    return said(VerdictCode.BELOW)
+    return said(VerdictCode.BELOW, **moved)
