@@ -37,6 +37,7 @@ class Performance:
     day: date
     sets: tuple[LoggedSetEntity, ...]
     imported: bool = False
+    light_week: bool = False
 
 
 def map_set_to_fact(item: LoggedSetEntity) -> SetFact:
@@ -58,7 +59,13 @@ def map_performance_to_history(performance: Performance) -> HistoryEntry:
             for v in (s.values for s in performance.sets)
         ),
         performance.imported,
+        performance.light_week,
     )
+
+
+def usual(done: list[Performance]) -> list[Performance]:
+    """Without the light weeks: less was done there on purpose, so strength is not seen."""
+    return [p for p in done if not p.light_week]
 
 
 def performances(workouts: list[WorkoutEntity], exercise_id: int) -> list[Performance]:
@@ -70,13 +77,15 @@ def performances(workouts: list[WorkoutEntity], exercise_id: int) -> list[Perfor
         )
         if sets:
             imported = workout.source == WorkoutSource.IMPORT
-            result.append(Performance(workout.id, workout.performed_on, sets, imported))
+            result.append(
+                Performance(workout.id, workout.performed_on, sets, imported, workout.light_week)
+            )
     return result
 
 
 def felt_easier_last(workouts: list[WorkoutEntity], exercise_id: int) -> bool:
     """The user's answer after the latest workout with the exercise; workouts are oldest first."""
-    done = performances(workouts, exercise_id)
+    done = usual(performances(workouts, exercise_id))
     if not done:
         return False
     answers = {w.id: w.felt_easier for w in workouts}
@@ -176,7 +185,8 @@ def personal_break(
         exercise = exercises.get(exercise_id)
         if exercise is None:
             continue
-        sessions = tuple(map_performance_to_session(p) for p in performances(workouts, exercise_id))
+        done = usual(performances(workouts, exercise_id))
+        sessions = tuple(map_performance_to_session(p) for p in done)
         loaded = tuple(muscle_days(workouts, exercises, exercise.primary_muscles))
         past.append(PastExercise(sessions, loaded))
     return personal_break_share(past, tuple(unwell_days(workouts)), config)
@@ -220,7 +230,7 @@ def progress_of(
     body: Decimal = Decimal(0),
     since: date | None = None,
 ) -> Progress:
-    sessions = tuple(map_performance_to_session(p) for p in done)
+    sessions = tuple(map_performance_to_session(p) for p in usual(done))
     return judge_progress(sessions, today, config, body, since)
 
 

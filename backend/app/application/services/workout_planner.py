@@ -9,6 +9,7 @@ from app.domain.services.journal import (
     latest_plan,
     map_performance_to_session,
     performances,
+    usual,
 )
 from app.engine.config import EngineConfig
 from app.engine.suggest import default_target
@@ -52,7 +53,8 @@ class WorkoutPlanner:
                 rest,
                 stored.progression,
             )
-        sessions = tuple(map_performance_to_session(p) for p in performances(workouts, exercise.id))
+        done = usual(performances(workouts, exercise.id))
+        sessions = tuple(map_performance_to_session(p) for p in done)
         defaults = await self._programs.get_active_defaults(user_id)
         target = default_target(
             sessions,

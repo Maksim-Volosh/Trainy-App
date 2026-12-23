@@ -14,6 +14,7 @@ from app.domain.entities.preferences import (
     CoachSettingsEntity,
     Experience,
     Goal,
+    LightWeekState,
     ProfileEntity,
     ReminderState,
     ReminderTarget,
@@ -126,6 +127,8 @@ _STATE = {
     "path_celebrated",
     "path_history_none",
     "path_icon",
+    "light_week",
+    "light_week_declined_on",
 }
 
 
@@ -172,6 +175,29 @@ class PreferencesRepository(IPreferencesRepository):
         data["reminder_streak"] = state.streak
         await self._session.execute(
             update(UserModel).where(UserModel.id == user_id).values(coach=data)
+        )
+
+    async def get_light_week(self, user_id: int) -> LightWeekState:
+        data = await self._session.scalar(select(UserModel.coach).where(UserModel.id == user_id))
+        data = data or {}
+
+        def day(key: str) -> date | None:
+            return None if data.get(key) is None else date.fromisoformat(data[key])
+
+        return LightWeekState(day("light_week"), day("light_week_declined_on"))
+
+    async def save_light_week(self, user_id: int, state: LightWeekState) -> None:
+        values = {
+            "light_week": None if state.week is None else state.week.isoformat(),
+            "light_week_declined_on": (
+                None if state.declined_on is None else state.declined_on.isoformat()
+            ),
+        }
+        # In one statement, so that a setting saved at the same time is not lost.
+        await self._session.execute(
+            update(UserModel)
+            .where(UserModel.id == user_id)
+            .values(coach=func.coalesce(UserModel.coach, literal({}, JSONB)).concat(values))
         )
 
     async def list_summary_targets(self) -> list[SummaryTarget]:

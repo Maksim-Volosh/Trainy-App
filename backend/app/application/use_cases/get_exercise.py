@@ -26,7 +26,9 @@ from app.domain.services.journal import (
     progress_of,
     records_by_set,
     unwell_days,
+    usual,
 )
+from app.domain.services.light_week import is_light, light_floor, light_sets
 from app.domain.services.stage import training_days
 from app.engine.config import EngineConfig
 from app.engine.progress import Progress
@@ -100,6 +102,9 @@ class GetExercise:
             profile.experience,
             self._config,
         )
+        # The same as on the home screen, a light week included.
+        easy = is_light(await self._preferences.get_light_week(user_id), today)
+        sets = light_sets(plan.sets, self._config) if easy else plan.sets
         suggestion = self._suggest_exercise.execute(
             user_id,
             exercise,
@@ -107,7 +112,7 @@ class GetExercise:
             history,
             days,
             today,
-            target=Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression),
+            target=Target(plan.scheme, sets, plan.reps_low, plan.reps_high, plan.progression),
             addons=map_settings_to_addons(preferences),
             personal_break=personal_break(finished, visible, self._config),
             felt_easier_last=felt_easier_last(finished, exercise.id),
@@ -120,6 +125,10 @@ class GetExercise:
             body=profile.body_weight,
             even_targets=even_targets_on(coach, settings),
             excused_days=excused_days(finished, exercise.id, coach.readiness, self._config),
+            light_week=easy,
+            light_floor=light_floor(
+                exercise, (settings and settings.weight_type) or exercise.weight_type, coach
+            ),
         )
 
         done = performances(workouts, exercise_id)
@@ -142,7 +151,8 @@ class GetExercise:
             for s in p.sets
             if weighted and s.values.type in (SetType.WORK, SetType.FAILURE)
         ]
-        last = map_performance_to_session(done[-1]) if done else None
+        full = usual(done) or done
+        last = map_performance_to_session(full[-1]) if full else None
         return ExerciseCard(
             exercise,
             settings,

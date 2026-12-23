@@ -8,7 +8,7 @@ from app.domain.entities.exercise import ExerciseEntity, Muscle
 from app.domain.entities.program import ProgramEntity
 from app.domain.entities.workout import WorkoutEntity
 from app.domain.interfaces.program_repository import IProgramRepository
-from app.domain.services.journal import Performance, map_performance_to_session
+from app.domain.services.journal import Performance, map_performance_to_session, performances
 from app.engine.config import EngineConfig
 from app.engine.progress import best_set
 from app.engine.reasons import Reason, StageFacts, reasons
@@ -41,6 +41,7 @@ class Stage:
         planned: dict[Muscle, Decimal] | None = None,
     ) -> None:
         self._exercises = exercises
+        self._workouts = workouts
         self._config = config
         trained = [w for w in workouts if any(item.sets for item in w.exercises)]
         days = training_days(trained)
@@ -90,7 +91,12 @@ class Stage:
         if exercise is not None:
             sessions = tuple(map_performance_to_session(p) for p in done)
             current = [s for s in sessions if self.start is None or s.day >= self.start]
-            count = len(current)
+            # A light workout is no miss, though it is not in `done`.
+            count = sum(
+                1
+                for p in performances(self._workouts, exercise.id)
+                if self.start is None or p.day >= self.start
+            )
             # The least planned of its main muscles that the program works at all.
             in_plan = [m for m in exercise.primary_muscles if self._planned.get(m, Decimal(0)) > 0]
             if in_plan:

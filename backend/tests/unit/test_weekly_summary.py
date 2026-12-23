@@ -21,9 +21,10 @@ EVENING = datetime(2026, 12, 13, 19, 30, tzinfo=UTC)
 COACH = CoachSettingsEntity(timezone="UTC")
 
 
-def workout(day: date, minutes: int | None = 50) -> WorkoutEntity:
+def workout(day: date, minutes: int | None = 50, light: bool = False) -> WorkoutEntity:
     found = MagicMock(spec=WorkoutEntity)
     found.performed_on = day
+    found.light_week = light
     found.exercises = (MagicMock(sets=(1,)),)
     start = datetime(day.year, day.month, day.day, 18, tzinfo=UTC)
     found.started_at = start if minutes else None
@@ -154,3 +155,13 @@ def test_the_summary_and_the_reminder_speak_english() -> None:
         "Another week in the bank. Rest well 💙",
     ]
     assert reminder_text(Reminder("Push", date(2026, 1, 5), 1), "en").count("Push") == 1
+
+
+def test_a_light_week_is_said_to_be_meant() -> None:
+    light = workout(SUNDAY, light=True)
+    norms = MagicMock(spec=ProgramNorms)
+    norms.minimum.return_value = 4
+    week = build_summary(
+        [light], week_start(SUNDAY), SUNDAY, [], [], [], [], Experience.BEGINNER, (), norms
+    )
+    assert "Лёгкая неделя" in summary_text(week)

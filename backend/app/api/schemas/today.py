@@ -14,6 +14,7 @@ from app.api.schemas.limit import (
 from app.api.schemas.plan import PlannedWorkoutData, map_planned_to_data
 from app.application.use_cases.get_today import Today, TodayDay
 from app.application.use_cases.list_history import HistoryItem
+from app.application.use_cases.manage_light_week import LightWeekChoice
 from app.domain.entities.exercise import Muscle, RecordType
 from app.domain.entities.workout import WorkoutSource
 from app.engine.progress import Status
@@ -83,6 +84,18 @@ class MuscleData(BaseModel):
     sources: list[VolumeSourceData]
 
 
+class LightWeekData(BaseModel):
+    on: bool
+    until: date | None  # the Sunday it ends on
+    planned_from: date | None  # the Monday of one chosen in advance
+    offer: bool  # time to suggest it
+
+
+class LightWeekRequest(BaseModel):
+    choice: LightWeekChoice
+    today: date
+
+
 class TodayResponse(BaseModel):
     active: ActiveWorkoutData | None
     program_name: str | None
@@ -97,6 +110,7 @@ class TodayResponse(BaseModel):
     tired_streak: bool  # the latest workouts went with no energy: a hint to rest
     done_today: int | None  # the workout finished today, to show its result
     due_day_name: str | None  # the day in turn, when another one was chosen by hand
+    light_week: LightWeekData
     muscles: list[MuscleData] | None  # null when the counter is switched off
 
 
@@ -110,6 +124,7 @@ class HistoryItemData(BaseModel):
     sets: int
     gold: int
     blue: int
+    light_week: bool
 
 
 def _map_cut(day: TodayDay) -> CutData | None:
@@ -225,6 +240,12 @@ def map_today_to_response(today: Today) -> TodayResponse:
         whats_new=today.whats_new,
         tired_streak=today.tired_streak,
         weigh_in_due=today.weigh_in_due,
+        light_week=LightWeekData(
+            on=today.light_week,
+            until=today.light_until,
+            planned_from=today.light_from,
+            offer=today.light_offer,
+        ),
         done_today=today.done_today,
         due_day_name=today.due_day_name,
     )
@@ -245,4 +266,5 @@ def map_item_to_history(item: HistoryItem) -> HistoryItemData:
         sets=item.sets,
         gold=item.gold,
         blue=item.blue,
+        light_week=workout.light_week,
     )

@@ -57,6 +57,7 @@ class HistoryEntry:
     performed_on: date
     sets: tuple[SetEntity, ...]
     imported: bool  # warm-ups are not marked there
+    light_week: bool = False
 
 
 class ReplaceReason(StrEnum):
@@ -171,6 +172,7 @@ class WorkoutEntity:
     exercises: tuple[WorkoutExerciseEntity, ...]
     time_budget: int | None = None  # minutes
     trim: TrimEntity | None = None
+    light_week: bool = False
 
     @property
     def is_active(self) -> bool:
@@ -198,6 +200,7 @@ class NewWorkoutEntity:
     exercises: tuple[NewWorkoutExerciseEntity, ...]
     time_budget: int | None = None
     trim: TrimEntity | None = None
+    light_week: bool = False
 
 
 @dataclass(frozen=True)

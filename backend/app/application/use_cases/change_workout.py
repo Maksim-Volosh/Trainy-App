@@ -5,6 +5,7 @@ from app.domain.entities.exercise import ExerciseEntity, alike_record
 from app.domain.entities.workout import (
     Hardship,
     NewWorkoutExerciseEntity,
+    PlanEntity,
     RemovedExerciseEntity,
     ReplaceReason,
     TrimEntity,
@@ -23,6 +24,8 @@ from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
 from app.domain.services.areas import order_replacements
 from app.domain.services.journal import map_set_to_fact
+from app.domain.services.light_week import light_sets, light_warmup
+from app.engine.config import EngineConfig
 from app.engine.sets import counted
 
 _REPLACEMENTS = 5
@@ -48,7 +51,9 @@ class ChangeWorkout:
         uow: IUnitOfWork,
         limits: ILimitRepository,
         preferences: IPreferencesRepository,
+        config: EngineConfig,
     ) -> None:
+        self._config = config
         self._limits = limits
         self._preferences = preferences
         self._log = log
@@ -71,13 +76,25 @@ class ChangeWorkout:
             raise ExerciseNotFoundError
         return exercise
 
+    async def _plan(
+        self, user_id: int, workout: WorkoutEntity, exercise: ExerciseEntity
+    ) -> PlanEntity:
+        plan = await self._planner.plan(user_id, exercise, await self._log.list_all(user_id))
+        if not workout.light_week:
+            return plan
+        return replace(
+            plan,
+            sets=light_sets(plan.sets, self._config),
+            warmup=light_warmup(plan.warmup),
+        )
+
     async def add_exercise(self, user_id: int, workout_id: int, exercise_id: int) -> None:
         workout = await self._workout(user_id, workout_id)
         exercise = await self._exercise(user_id, exercise_id)
         # A second tap on the same exercise must not add it twice.
         if any(item.exercise_id == exercise_id for item in workout.exercises):
             return
-        plan = await self._planner.plan(user_id, exercise, await self._log.list_all(user_id))
+        plan = await self._plan(user_id, workout, exercise)
         await self._log.add_exercise(
             workout.id, NewWorkoutExerciseEntity(exercise.id, plan), len(workout.exercises)
         )
@@ -96,7 +113,7 @@ class ChangeWorkout:
         exercise = await self._exercise(user_id, exercise_id)
         if any(other.exercise_id == exercise_id for other in workout.exercises):
             return
-        plan = await self._planner.plan(user_id, exercise, await self._log.list_all(user_id))
+        plan = await self._plan(user_id, workout, exercise)
         # The replacement takes the place in the pair too.
         new = NewWorkoutExerciseEntity(
             exercise.id, plan, item.exercise_id, reason, item.superset_group

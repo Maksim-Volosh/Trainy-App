@@ -10,7 +10,12 @@ from app.domain.interfaces.exercise_settings_repository import IExerciseSettings
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
-from app.domain.services.journal import body_of, map_performance_to_session, performances
+from app.domain.services.journal import (
+    body_of,
+    map_performance_to_session,
+    performances,
+    usual,
+)
 from app.domain.services.muscle_volume import HALF, planned_volume
 from app.domain.services.stage import Stage, active_program
 from app.engine.change import Change, advise_change
@@ -81,7 +86,8 @@ class ExplainProgress:
             raise ExerciseNotFoundError
         settings = await self._settings.get(user_id, exercise_id)
         workouts = await self._log.list_all(user_id)
-        done = performances(workouts, exercise_id)
+        every = performances(workouts, exercise_id)
+        done = usual(every)
         history = tuple(map_performance_to_session(p) for p in done)
         weight_type = (settings and settings.weight_type) or exercise.weight_type
         body_weight = (await self._preferences.get_profile(user_id)).body_weight
@@ -111,11 +117,11 @@ class ExplainProgress:
         # Where the repetitions grow, nothing is advised to be changed.
         growing_reps = reps is not None and reps.direction == RepsDirection.UP
         if (await self._preferences.get_settings(user_id)).plateau and not growing_reps:
-            days = [session.day for session in history]
+            days = [p.day for p in every]
             change = advise_change(progress.status, progress.since, days, today, self._config)
         return ProgressExplanation(
             progress,
-            history[-1].day if history else None,
+            every[-1].day if every else None,
             change=change,
             stage_start=stage.start,
             prior=prior_best(history, stage.start, body, self._config),

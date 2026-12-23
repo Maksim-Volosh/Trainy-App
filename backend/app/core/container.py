@@ -46,6 +46,7 @@ from app.application.use_cases.get_today import GetToday
 from app.application.use_cases.improve_program import ImproveProgram
 from app.application.use_cases.list_history import ListHistory
 from app.application.use_cases.log_sets import LogSets
+from app.application.use_cases.manage_light_week import ManageLightWeek
 from app.application.use_cases.manage_limits import ManageLimits
 from app.application.use_cases.manage_plan import ManagePlan
 from app.application.use_cases.manage_preferences import ManagePreferences
@@ -331,6 +332,8 @@ class RequestContainer:
             self.workout_views(),
             UnitOfWork(self._session),
             self.get_today(),
+            PreferencesRepository(self._session),
+            self._settings.engine,
         )
 
     def manage_limits(self) -> ManageLimits:
@@ -360,6 +363,7 @@ class RequestContainer:
             UnitOfWork(self._session),
             LimitRepository(self._session),
             PreferencesRepository(self._session),
+            self._settings.engine,
         )
 
     def log_sets(self) -> LogSets:
@@ -499,6 +503,9 @@ class RequestContainer:
             WorkoutRepository(self._session),
             UnitOfWork(self._session),
         )
+
+    def manage_light_week(self) -> ManageLightWeek:
+        return ManageLightWeek(PreferencesRepository(self._session), UnitOfWork(self._session))
 
     def rest_warmup_default(self) -> int:
         return self._settings.rest_warmup_seconds

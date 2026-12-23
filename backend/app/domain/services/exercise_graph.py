@@ -20,6 +20,7 @@ class GraphPoint:
     best_by_reps: dict[int, Decimal]  # the heaviest weight done for exactly this many
     sets: list[tuple[Decimal, int]]  # (weight, reps) of the counted sets, in order
     estimate_from: tuple[Decimal, int] | None  # the set the estimate was taken from
+    light_week: bool = False  # done lighter on purpose
     win: RepsWin | None = None  # more repetitions than before at the same weight
 
 
@@ -61,6 +62,7 @@ def graph_points(history: list[HistoryEntry], pair: bool, config: EngineConfig) 
                 best_by_reps=by_reps,
                 sets=[(s.weight, s.reps) for s in sets],
                 estimate_from=(top[1].weight, top[1].reps) if top else None,
+                light_week=entry.light_week,
             )
         )
     return points

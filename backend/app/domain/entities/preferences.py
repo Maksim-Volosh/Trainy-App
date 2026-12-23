@@ -133,6 +133,14 @@ class ReminderState:
 
 
 @dataclass(frozen=True)
+class LightWeekState:
+    """The light week chosen by the user, apart from the settings."""
+
+    week: date | None = None  # its Monday
+    declined_on: date | None = None  # the last "not now" to the offer
+
+
+@dataclass(frozen=True)
 class ReminderTarget:
     user_id: int
     telegram_id: int

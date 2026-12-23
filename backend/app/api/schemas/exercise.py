@@ -81,6 +81,7 @@ class HistoryData(BaseModel):
     workout_id: int | None
     performed_on: date
     sets: list[SetData]
+    light_week: bool
 
 
 class LeadInData(BaseModel):
@@ -294,6 +295,7 @@ def map_history_to_data(entry: HistoryEntry) -> HistoryData:
     return HistoryData(
         workout_id=entry.workout_id,
         performed_on=entry.performed_on,
+        light_week=entry.light_week,
         sets=[
             SetData(
                 type=s.type,
@@ -410,6 +412,7 @@ class GraphPointResponse(BaseModel):
     best_by_reps: list[RepsBestResponse]
     sets: list[GraphSetResponse]  # the sets that count, in order
     estimate_from: GraphSetResponse | None  # the set the estimate was taken from
+    light_week: bool  # done lighter on purpose
     win: RepsWinData | None  # more repetitions with the same weight
 
 
@@ -427,6 +430,7 @@ def map_graph_to_response(points: list[GraphPoint]) -> GraphResponse:
                 weight=float(p.weight),
                 volume=float(p.volume),
                 reps=p.reps,
+                light_week=p.light_week,
                 best_by_reps=[
                     RepsBestResponse(reps=reps, weight=float(weight))
                     for reps, weight in sorted(p.best_by_reps.items())

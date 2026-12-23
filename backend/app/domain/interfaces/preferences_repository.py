@@ -3,6 +3,7 @@ from datetime import date
 
 from app.domain.entities.preferences import (
     CoachSettingsEntity,
+    LightWeekState,
     ProfileEntity,
     ReminderState,
     ReminderTarget,
@@ -38,6 +39,12 @@ class IPreferencesRepository(ABC):
 
     @abstractmethod
     async def save_reminder_state(self, user_id: int, state: ReminderState) -> None: ...
+
+    @abstractmethod
+    async def get_light_week(self, user_id: int) -> LightWeekState: ...
+
+    @abstractmethod
+    async def save_light_week(self, user_id: int, state: LightWeekState) -> None: ...
 
     @abstractmethod
     async def list_summary_targets(self) -> list[SummaryTarget]:

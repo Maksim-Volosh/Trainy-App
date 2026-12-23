@@ -160,6 +160,7 @@ SUMMARY = {
         "more": "и ещё {rest}",
         "hours": "{hours} ч {minutes} мин",
         "minutes": "{minutes} мин",
+        "light": "🌿 Лёгкая неделя. Так и задумано: вес и подходы были меньше специально.",
         "end": "Неделя в копилке. Отдыхай 💙",
     },
     "en": {
@@ -175,6 +176,7 @@ SUMMARY = {
         "more": "and {rest} more",
         "hours": "{hours} h {minutes} min",
         "minutes": "{minutes} min",
+        "light": "🌿 A light week. Just as planned: less weight and fewer sets on purpose.",
         "end": "Another week in the bank. Rest well 💙",
     },
 }

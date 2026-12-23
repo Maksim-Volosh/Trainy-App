@@ -17,6 +17,7 @@ from app.domain.services.journal import (
     map_set_to_fact,
     performances,
     progress_of,
+    usual,
 )
 from app.domain.services.stage import Stage, active_program
 from app.engine.config import EngineConfig
@@ -156,9 +157,10 @@ class GetProgress:
         rows = []
         for exercise_id in {item.exercise_id for w in workouts for item in w.exercises}:
             exercise = visible.get(exercise_id)
-            done = performances(workouts, exercise_id)
+            every = performances(workouts, exercise_id)
+            done = usual(every)
             weighted = exercise is not None and exercise.record_type == RecordType.WEIGHTED
-            if exercise is None or not weighted or not done or max(p.day for p in done) < first:
+            if exercise is None or not weighted or not done or max(p.day for p in every) < first:
                 continue
             own = await self._settings.get(user_id, exercise_id)
             weight_type = (own and own.weight_type) or exercise.weight_type
@@ -199,7 +201,7 @@ class GetProgress:
                 reps_trend=trend,
                 shown_status=shown_status(progress.status, trend),
             )
-            rows.append((done[-1].day, row))
+            rows.append((every[-1].day, row))
         rows.sort(key=lambda row: (-row[0].toordinal(), row[1].name, row[1].exercise_id))
         shown = [row for _, row in rows]
         stuck = [r for r in shown if r.shown_status not in (Status.GROWING, Status.LOW_DATA)]

@@ -1,10 +1,11 @@
 from datetime import UTC, date, datetime
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, status
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.today import (
     HistoryItemData,
+    LightWeekRequest,
     TodayResponse,
     map_item_to_history,
     map_today_to_response,
@@ -29,6 +30,15 @@ async def get_today(
         user.id, today, day_id, break_reason, datetime.now(UTC), minutes
     )
     return map_today_to_response(result)
+
+
+@router.put("/light-week", status_code=status.HTTP_204_NO_CONTENT)
+async def choose_light_week(
+    data: LightWeekRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> None:
+    await container.manage_light_week().execute(user.id, data.choice, data.today)
 
 
 @router.get("/history", response_model=list[HistoryItemData])

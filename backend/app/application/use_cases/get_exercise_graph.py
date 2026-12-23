@@ -32,5 +32,7 @@ class GetExerciseGraph:
         weight_type = (settings and settings.weight_type) or exercise.weight_type
         history = await self._workouts.history(user_id, exercise_id, limit=None)
         points = graph_points(history, weight_type == WeightType.PER_DUMBBELL, self._config)
-        wins = reps_wins(map_history_to_sessions(history), self._config)
+        wins = reps_wins(
+            map_history_to_sessions([e for e in history if not e.light_week]), self._config
+        )
         return [replace(point, win=wins.get(point.day)) for point in points]

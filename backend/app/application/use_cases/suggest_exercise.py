@@ -109,6 +109,8 @@ class SuggestExercise:
                     **({"excused_days": facts.excused_days[-8:]} if facts.excused_days else {}),
                     **({"pain_since": facts.pain_since} if facts.pain_since else {}),
                     **({"body": facts.body} if facts.body else {}),
+                    **({"light_week": True} if facts.light_week else {}),
+                    **({"light_days": facts.light_days[-8:]} if facts.light_days else {}),
                     "personal_break": (
                         None if facts.personal_break is None else asdict(facts.personal_break)
                     ),
@@ -151,6 +153,8 @@ class SuggestExercise:
         body: Decimal | None = None,
         even_targets: bool = False,
         excused_days: list[date] | None = None,
+        light_week: bool = False,
+        light_floor: Decimal | None = None,
     ) -> ExerciseSuggestion:
         if exercise.record_type != RecordType.WEIGHTED:
             # Time and cardio are only written down: the plan is shown, nothing is advised.
@@ -158,7 +162,10 @@ class SuggestExercise:
                 None, target.reps_low, target.reps_high, target.sets, target.scheme, (), (), ()
             )
             return ExerciseSuggestion(made, None)
-        sessions = map_history_to_sessions(history)
+        # Light weeks say nothing about strength, unless the exercise was only done there.
+        full = [entry for entry in history if not entry.light_week]
+        light_days = tuple(sorted(e.performed_on for e in history if e.light_week))
+        sessions = map_history_to_sessions(full or history)
         facts = Facts(
             sessions,
             target,
@@ -179,6 +186,9 @@ class SuggestExercise:
             body=body,
             even_targets=even_targets,
             excused_days=tuple(excused_days or ()) if even_targets else (),
+            light_days=light_days if full else (),
+            light_week=light_week,
+            light_floor=light_floor,
         )
         made = suggest(facts, self._config)
         done = [s for s in sessions if counted_sets(s)]

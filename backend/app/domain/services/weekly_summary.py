@@ -76,6 +76,7 @@ class WeekSummary:
     enough: tuple[Muscle, ...]
     low: tuple[Muscle, ...]
     high: tuple[Muscle, ...]
+    light: bool = False  # some of the workouts were of a light week
 
 
 def build_summary(
@@ -119,6 +120,7 @@ def build_summary(
         tuple(enough),
         tuple(low),
         tuple(high),
+        light=any(w.light_week for w in week),
     )
 
 
@@ -157,6 +159,8 @@ def summary_text(summary: WeekSummary, language: str = "ru") -> str:
     if summary.minutes:
         totals.append(words["time"].format(duration=_duration(summary.minutes, language)))
     blocks = [[words["title"]], totals]
+    if summary.light:
+        blocks.append([words["light"]])
     for title, names in (
         (words["growing"], summary.growing),
         (words["holding"], summary.holding),

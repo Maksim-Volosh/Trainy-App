@@ -13,6 +13,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    false,
     func,
     text,
 )
@@ -64,6 +65,7 @@ class WorkoutModel(Base):
     time_budget: Mapped[int | None] = mapped_column(SmallInteger)
     # What was cut to fit the budget; SQL NULL when nothing was.
     trimmed: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
+    light_week: Mapped[bool] = mapped_column(server_default=false(), default=False)
 
 
 class WorkoutExerciseModel(Base):

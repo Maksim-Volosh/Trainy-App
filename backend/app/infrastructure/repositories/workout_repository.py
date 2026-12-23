@@ -116,7 +116,12 @@ class WorkoutRepository(IWorkoutRepository):
         self, user_id: int, exercise_id: int, limit: int | None
     ) -> list[HistoryEntry]:
         latest = (
-            select(WorkoutModel.id, WorkoutModel.performed_on, WorkoutModel.source)
+            select(
+                WorkoutModel.id,
+                WorkoutModel.performed_on,
+                WorkoutModel.source,
+                WorkoutModel.light_week,
+            )
             .join(WorkoutExerciseModel, WorkoutExerciseModel.workout_id == WorkoutModel.id)
             .join(SetModel, SetModel.workout_exercise_id == WorkoutExerciseModel.id)
             .where(
@@ -129,7 +134,9 @@ class WorkoutRepository(IWorkoutRepository):
             .subquery()
         )
         statement = (
-            select(latest.c.id, latest.c.performed_on, latest.c.source, SetModel)
+            select(
+                latest.c.id, latest.c.performed_on, latest.c.source, latest.c.light_week, SetModel
+            )
             .join(WorkoutExerciseModel, WorkoutExerciseModel.workout_id == latest.c.id)
             .join(SetModel, SetModel.workout_exercise_id == WorkoutExerciseModel.id)
             .where(WorkoutExerciseModel.exercise_id == exercise_id)
@@ -159,9 +166,10 @@ class WorkoutRepository(IWorkoutRepository):
                     for *_, model in group
                 ),
                 imported=source == WorkoutSource.IMPORT,
+                light_week=light,
             )
-            for (workout_id, day, source), group in groupby(
-                rows, key=lambda row: (row[0], row[1], row[2])
+            for (workout_id, day, source, light), group in groupby(
+                rows, key=lambda row: (row[0], row[1], row[2], row[3])
             )
         ]
 

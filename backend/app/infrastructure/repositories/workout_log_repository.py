@@ -100,6 +100,7 @@ def map_model_to_workout(
         exercises=tuple(exercises),
         time_budget=model.time_budget,
         trim=map_json_to_trim(model.trimmed),
+        light_week=model.light_week,
     )
 
 
@@ -227,6 +228,7 @@ class WorkoutLogRepository(IWorkoutLogRepository):
             break_reason=workout.break_reason,
             time_budget=workout.time_budget,
             trimmed=map_trim_to_json(workout.trim),
+            light_week=workout.light_week,
         )
         self._session.add(model)
         await self._session.flush()

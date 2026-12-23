@@ -44,8 +44,10 @@ from app.domain.services.journal import (
     personal_break,
     records_by_set,
     unwell_days,
+    usual,
 )
 from app.domain.services.last_set_rest import worth_suggesting
+from app.domain.services.light_week import light_floor
 from app.domain.services.supersets import partner_of
 from app.domain.services.warmup_coverage import warmed_by
 from app.engine.config import EngineConfig
@@ -53,7 +55,12 @@ from app.engine.plan import PlannedSet, lighter_weight, remaining_sets, warmup_s
 from app.engine.probe import probe
 from app.engine.records import Record, RecordColor
 from app.engine.sets import counted
-from app.engine.suggest import adjust_during_workout, overachieved, with_taken_weight
+from app.engine.suggest import (
+    adjust_during_workout,
+    ease_during_light_week,
+    overachieved,
+    with_taken_weight,
+)
 from app.engine.targets import during, verdict
 from app.engine.types import (
     Addons,
@@ -292,7 +299,7 @@ class WorkoutViewBuilder:
             if any(o.replaced_exercise_id == item.exercise_id for o in workout.exercises):
                 view = replace(view, planned=(), adjustment=None)
             views.append(replace(view, superset=superset))
-            if view.suggestion is not None and view.pain is None:
+            if view.suggestion is not None and view.pain is None and not workout.light_week:
                 done = tuple(map_set_to_fact(s) for s in item.sets)
                 easier = easier or overachieved(
                     view.suggestion.decision, done, self._config.overachieve_reserve
@@ -335,7 +342,8 @@ class WorkoutViewBuilder:
             exercise, own_step, EngineWeightType(weight_type), history
         )
         loaded = muscle_days(before, exercises, exercise.primary_muscles)
-        previous = done_before[-1] if done_before else None
+        full_before = usual(done_before)
+        previous = full_before[-1] if full_before else None
         weighted = exercise.record_type == RecordType.WEIGHTED
         # Time and cardio are only written down: no cups, no advice.
         records = (
@@ -377,6 +385,8 @@ class WorkoutViewBuilder:
                 range_kept=own.range_kept if own else False,
                 even_targets=even_targets_on(coach, own),
                 excused_days=excused_days(before, exercise.id, coach.readiness, self._config),
+                light_week=workout.light_week,
+                light_floor=light_floor(exercise, weight_type, coach),
             )
             done = tuple(map_set_to_fact(s) for s in item.sets)
             decision = with_taken_weight(suggestion.decision, done)
@@ -411,7 +421,8 @@ class WorkoutViewBuilder:
                 and sum(1 for s in done_counted if s.weight == decision.weight)
                 >= (target.sets if workout.is_active else even.short_sets or target.sets)
             )
-            if topped is not None or full:
+            # A light week leads nowhere on purpose: the weight before it comes back.
+            if (topped is not None or full) and not workout.light_week:
                 after = [*before, workout]
                 later = self._suggest_exercise.execute(
                     user_id,
@@ -453,13 +464,13 @@ class WorkoutViewBuilder:
                         and (new_weight_from is not None or decision.main == Code.TOOK_WEIGHT),
                         pain=pain is not None,
                     )
-            offered = worth_suggesting(
+            offered = not workout.light_week and worth_suggesting(
                 coach,
                 own,
                 plan.sets,
                 len(done_counted),
                 Session(workout.performed_on, done),
-                tuple(map_performance_to_session(p) for p in done_before),
+                tuple(map_performance_to_session(p) for p in full_before),
                 plan.scheme,
                 plan.reps_low,
                 plan.reps_high,
@@ -517,6 +528,8 @@ class WorkoutViewBuilder:
                             known,
                             self._config,
                         )
+                    if workout.light_week:
+                        adjustment = ease_during_light_week(last, adjustment)
             search = None
             new = not any(counted(tuple(map_set_to_fact(s) for s in p.sets)) for p in done_before)
             if new and pain is None and helps_with_first_weight(coach, experience):

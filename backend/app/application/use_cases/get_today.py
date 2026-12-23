@@ -44,6 +44,13 @@ from app.domain.services.journal import (
     tired_streak,
     unwell_days,
 )
+from app.domain.services.light_week import (
+    is_light,
+    light_floor,
+    lighten_program,
+    monday,
+    worth_offering,
+)
 from app.domain.services.muscle_volume import HALF, MuscleVolume, planned_volume, weekly_volume
 from app.domain.services.next_day import next_day
 from app.domain.services.schedule import long_pause, missed_workout, planned_workouts
@@ -125,6 +132,11 @@ class Today:
     tired_streak: bool = False
     # Time to suggest a weighing: the last one is a week old, or there is none.
     weigh_in_due: bool = False
+    light_week: bool = False  # this week is a light one
+    # The Sunday it lasts until, or the Monday one is planned from.
+    light_until: date | None = None
+    light_from: date | None = None
+    light_offer: bool = False  # time to suggest one
 
 
 class GetToday:
@@ -189,6 +201,10 @@ class GetToday:
         for summary in await self._programs.list_summaries(user_id):
             if summary.is_active:
                 program = await self._programs.get(summary.id, user_id)
+        light_state = await self._preferences.get_light_week(user_id)
+        light = is_light(light_state, today)
+        if program is not None and light:
+            program = lighten_program(program, self._config)
         done = [w for w in workouts if not w.is_active]
         day = missed = None
         rest_day = False
@@ -228,6 +244,7 @@ class GetToday:
                     profile.experience,
                     profile.body_weight,
                     joined_on,
+                    light,
                 )
                 day = replace(day, usual_minutes=profile.minutes)
                 factor = personal_factor(
@@ -265,6 +282,14 @@ class GetToday:
             weigh_in_due=await self._weigh_in_due(
                 user_id, today, joined_on, coach.weigh_reminder, bool(done)
             ),
+            light_week=light,
+            light_until=monday(today) + timedelta(days=6) if light else None,
+            light_from=(
+                light_state.week
+                if light_state.week is not None and light_state.week > today
+                else None
+            ),
+            light_offer=worth_offering(done, light_state, profile.experience, today, self._config),
             done_today=next(
                 (
                     w.id
@@ -329,6 +354,7 @@ class GetToday:
         experience: Experience | None,
         body_weight: Decimal | None,
         joined_on: date,
+        light: bool,
     ) -> TodayDay:
         rows = []
         # Only about being away: muscles can wait for weeks while the user keeps training.
@@ -389,6 +415,8 @@ class GetToday:
                 range_kept=own.range_kept if own else False,
                 even_targets=even_targets_on(coach, own),
                 excused_days=excused_days(workouts, exercise.id, coach.readiness, self._config),
+                light_week=light,
+                light_floor=light_floor(exercise, weight_type, coach),
             )
             weight = suggestion.decision.weight
             best = max((s.values.weight for p in done for s in p.sets), default=None)

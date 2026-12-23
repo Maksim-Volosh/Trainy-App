@@ -225,6 +225,7 @@ class WorkoutResponse(BaseModel):
     server_time: datetime  # the rest timer counts from the server's clock
     rest: RestData | None
     easier_than_usual: bool
+    light_week: bool
     shortened: bool  # something was cut to fit the time
     removed: list[RemovedExerciseData]
     exercises: list[WorkoutExerciseData]
@@ -365,6 +366,7 @@ def map_view_to_response(view: WorkoutView, image_base_url: str, now: datetime) 
             workout_exercise_id=rest.workout_exercise_id,
         ),
         easier_than_usual=view.easier_than_usual,
+        light_week=workout.light_week,
         shortened=workout.trim is not None,
         removed=[
             RemovedExerciseData(exercise_id=e.id, name=e.name, reason=_removed_reason(view, e.id))

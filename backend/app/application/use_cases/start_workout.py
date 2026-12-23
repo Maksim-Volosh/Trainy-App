@@ -16,11 +16,14 @@ from app.domain.entities.workout import (
     WorkoutSource,
 )
 from app.domain.exceptions import ProgramNotFoundError
+from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.suggestion_repository import ISuggestionRepository
 from app.domain.interfaces.unit_of_work import IUnitOfWork
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
+from app.domain.services.light_week import is_light, light_sets, light_warmup
+from app.engine.config import EngineConfig
 from app.engine.types import BreakReason
 
 
@@ -36,7 +39,11 @@ class StartWorkout:
         views: WorkoutViewBuilder,
         uow: IUnitOfWork,
         today: GetToday,
+        preferences: IPreferencesRepository,
+        config: EngineConfig,
     ) -> None:
+        self._preferences = preferences
+        self._config = config
         self._today = today
         self._journal = journal
         self._views = views
@@ -71,6 +78,7 @@ class StartWorkout:
         running = await self._log.active(user_id)
         if running is not None:
             return running.id
+        light = is_light(await self._preferences.get_light_week(user_id), today)
         day_name = None
         cut = None
         if day_id is not None and minutes is not None:
@@ -101,6 +109,12 @@ class StartWorkout:
                     plan.progression,
                     plan.warmup,
                 )
+                if light:
+                    target = replace(
+                        target,
+                        sets=light_sets(target.sets, self._config),
+                        warmup=light_warmup(target.warmup),
+                    )
                 if cut and position in cut.removed:
                     removed.append(
                         RemovedExerciseEntity(plan.exercise_id, target, Hardship.TIME_BUDGET)
@@ -129,6 +143,7 @@ class StartWorkout:
                 exercises=tuple(exercises),
                 time_budget=None if cut is None else cut.budget,
                 trim=trim,
+                light_week=light,
             )
         )
         await self._record_suggestions(user_id, workout_id)
