@@ -587,6 +587,9 @@ def adjust_during_workout(
         if last_set:
             params["last"] = "1"  # said as advice for an extra set only
         return Reason(Rule.ADJUST, Code.TOO_HEAVY, lighter, params)
+    # After the last set there is no set to take a heavier weight for.
+    if last_set:
+        return None
     if weight_type == WeightType.ASSISTED and done.weight + step > 0:
         return None
     # The nearer to the bottom of the range, the more has to be left in reserve.

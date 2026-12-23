@@ -860,3 +860,10 @@ def test_pain_takes_back_a_weight_heavier_than_before_it() -> None:
 
     assert suggestion.weight == Decimal(60)
     assert suggestion.reasons[-1].params["before"] == "60"
+
+
+@pytest.mark.parametrize("fact", [work("60", 12, 4), work("60", 18), hard("60", 14)])
+def test_no_heavier_weight_is_offered_after_the_last_set(fact: SetFact) -> None:
+    early = adjust_during_workout(fact, STRAIGHT, STEP, CONFIG)
+    assert early is not None and early.code == Code.OFFER_MORE
+    assert adjust_during_workout(fact, STRAIGHT, STEP, CONFIG, last_set=True) is None
