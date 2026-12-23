@@ -99,7 +99,7 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
   'lightWeek.endHint': 'The next workout will be a normal one',
   'lightWeek.cancel': 'Cancel it',
   'lightWeek.cancelHint': 'Next week will be a normal one',
-  'lightWeek.reminder': 'Until Sunday. No sets to failure.',
+  'lightWeek.reminder': 'Until Sunday',
   'lightWeek.done': 'A light week: today went as planned. Your usual weights will be back.',
   'lightWeek.offerTitle': 'Six weeks without a break',
   'lightWeek.offer':
@@ -107,10 +107,8 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
   'lightWeek.offerYes': 'Yes, from Monday',
   'lightWeek.offerNo': 'Not now',
   'graph.light': 'An empty circle is a light week, it does not count as a decline.',
-  'coach.light_week':
-    'Light week: usually {usual} {unit}, today {weight}. Stop while you still could do more.',
-  'coach.light_week_same':
-    'Light week: there is no lighter weight, so just stop while you still could do more.',
+  'coach.light_week': 'Light week: usually {usual} {unit}, today {weight}.',
+  'coach.light_week_same': 'Light week: there is no lighter weight, so we take the usual one.',
   'coach.keep_reserve': 'That was the limit. In a light week end the next set earlier.',
   'reason.light_week': 'Light week: usually {usual} {unit}.',
   'reason.light_week_same': 'Light week: the same weight, but not to failure.',

@@ -1888,7 +1888,7 @@ export const ru = {
   'lightWeek.endHint': 'Следующая тренировка будет обычной',
   'lightWeek.cancel': 'Отменить',
   'lightWeek.cancelHint': 'Следующая неделя будет обычной',
-  'lightWeek.reminder': 'До воскресенья. Подходы не до отказа.',
+  'lightWeek.reminder': 'До воскресенья',
   'lightWeek.done': 'Лёгкая неделя: сегодня так и задумано. Обычные веса вернутся.',
   'lightWeek.offerTitle': 'Полтора месяца без перерыва',
   'lightWeek.offer':
@@ -1896,10 +1896,8 @@ export const ru = {
   'lightWeek.offerYes': 'Да, с понедельника',
   'lightWeek.offerNo': 'Не сейчас',
   'graph.light': 'Пустой кружок — лёгкая неделя, она не считается спадом.',
-  'coach.light_week':
-    'Лёгкая неделя: обычно {usual} {unit}, сегодня {weight}. Остановись, когда ещё можешь.',
-  'coach.light_week_same':
-    'Лёгкая неделя: легче веса уже нет, поэтому просто остановись, когда ещё можешь.',
+  'coach.light_week': 'Лёгкая неделя: обычно {usual} {unit}, сегодня {weight}.',
+  'coach.light_week_same': 'Лёгкая неделя: легче веса уже нет, берём обычный.',
   'coach.keep_reserve': 'Это был предел. На лёгкой неделе закончи следующий подход раньше.',
   'reason.light_week': 'Лёгкая неделя: обычно {usual} {unit}.',
   'reason.light_week_same': 'Лёгкая неделя: тот же вес, но не до отказа.',
