@@ -1,7 +1,9 @@
 """A workout with everything the screen shows: suggestions, rows to do, records."""
 
 from dataclasses import dataclass, replace
+from datetime import timedelta
 from decimal import Decimal
+from enum import StrEnum
 
 from app.application.use_cases.suggest_exercise import ExerciseSuggestion, SuggestExercise
 from app.domain.entities.exercise import (
@@ -60,6 +62,7 @@ from app.engine.types import (
     Scheme,
     Session,
     SetFact,
+    Suggestion,
     Target,
 )
 from app.engine.types import WeightType as EngineWeightType
@@ -75,6 +78,52 @@ class SupersetView:
     position: int  # 1 or 2
     partner_id: int
     heavy_warning: bool
+
+
+# The usual gap to the next workout with an exercise, to ask the engine about it.
+_NEXT_WORKOUT_IN = timedelta(days=3)
+
+
+class NextTimeCode(StrEnum):
+    RAISE = "raise"
+    LIMIT = "limit"  # every set at the limit: the weight is secured once
+    BIG_STEP = "big_step"  # repetitions grow further before a heavy step
+    PAIN = "pain"
+    HOLD = "hold"
+
+
+@dataclass(frozen=True)
+class NextTime:
+    """What the engine will advise after a workout with every set at the top."""
+
+    code: NextTimeCode
+    weight: Decimal  # the weight of the next workout
+    top: int | None = None  # BIG_STEP: repetitions to reach first
+    heavier: Decimal | None = None  # BIG_STEP: the weight after them
+
+
+def _topped(done: tuple[SetFact, ...], target: Target) -> Decimal | None:
+    """The weight when every planned set of a straight scheme reached the top at it."""
+    sets = counted(done)
+    if target.scheme != Scheme.STRAIGHT or len(sets) < target.sets:
+        return None
+    top = max(s.weight for s in sets)
+    reached = [s for s in sets if s.weight == top and s.reps >= target.reps_high]
+    return top if len(reached) >= target.sets else None
+
+
+def next_time(made: Suggestion, done_weight: Decimal, pain: bool) -> NextTime | None:
+    if made.weight is None:
+        return None
+    if made.weight > done_weight:
+        return NextTime(NextTimeCode.RAISE, made.weight)
+    if pain:
+        return NextTime(NextTimeCode.PAIN, made.weight)
+    if Code.LIMIT_REACHED in (made.main, made.limit):
+        return NextTime(NextTimeCode.LIMIT, made.weight)
+    if made.main == Code.MORE_REPS and made.options:
+        return NextTime(NextTimeCode.BIG_STEP, made.weight, made.reps_high, made.options[0].weight)
+    return NextTime(NextTimeCode.HOLD, made.weight)
 
 
 @dataclass(frozen=True)
@@ -100,6 +149,7 @@ class ExerciseView:
     how_to_open: bool
     superset: SupersetView | None = None
     offer_last_set_rest: bool = False  # suggest more rest before the last set
+    next_time: NextTime | None = None  # only when every set reached the top
 
 
 @dataclass(frozen=True)
@@ -292,6 +342,7 @@ class WorkoutViewBuilder:
         planned: tuple[PlannedSet, ...] = ()
         probing = False
         offered = False
+        following: NextTime | None = None
         if item.plan is not None and weighted:
             plan = item.plan
             target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
@@ -339,6 +390,32 @@ class WorkoutViewBuilder:
                 new_weight_from = None
             suggestion = replace(suggestion, decision=decision)
             done_counted = counted(done)
+            topped = _topped(done, target)
+            if topped is not None:
+                after = [*before, workout]
+                later = self._suggest_exercise.execute(
+                    user_id,
+                    exercise,
+                    own_step,
+                    [
+                        map_performance_to_history(p)
+                        for p in reversed(performances(after, exercise.id))
+                    ],
+                    muscle_days(after, exercises, exercise.primary_muscles),
+                    workout.performed_on + _NEXT_WORKOUT_IN,
+                    target=target,
+                    break_reason=break_reason_for(BreakReason.REST, limits, exercise),
+                    pain=pain is not None,
+                    pain_since=pain.started_on if pain else None,
+                    body=body_weight,
+                    addons=map_settings_to_addons(settings),
+                    personal_break=past,
+                    felt_easier_last=felt_easier_last(after, exercise.id),
+                    unwell_days=unwell_days(after),
+                    weight_type=EngineWeightType(weight_type),
+                    range_kept=own.range_kept if own else False,
+                )
+                following = next_time(later.decision, topped, pain is not None)
             offered = worth_suggesting(
                 coach,
                 own,
@@ -449,4 +526,5 @@ class WorkoutViewBuilder:
             # Open for the first two workouts with the exercise.
             how_to_open=len(done_before) < 2,
             offer_last_set_rest=offered,
+            next_time=following,
         )

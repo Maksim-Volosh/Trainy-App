@@ -165,10 +165,27 @@ export function unlikelyWeight(
 const ADDS_WEIGHT: readonly string[] = ['top_reached', 'all_done', 'too_easy', 'far_above'];
 const ADAPTING: readonly string[] = ['new_weight_again', 'missed_growing'];
 
+/** Every set at the top: the next weight is promised only when the server says it will be. */
+function topText(next: WorkoutExercise['next_time'], reps: string): string {
+  if (next?.code === 'raise') return t('workout.topReached', { reps });
+  if (next?.code === 'limit') {
+    return t('workout.topLimit', { reps, weight: formatWeight(next.weight) });
+  }
+  if (next?.code === 'big_step' && next.top != null && next.heavier != null) {
+    return t('workout.topBigStep', {
+      reps,
+      weight: formatWeight(next.heavier),
+      top: `${next.top}`,
+    });
+  }
+  if (next?.code === 'pain') return t('workout.topPain', { reps });
+  return t('workout.topHold', { reps });
+}
+
 /** What is said when every planned set is done; a new weight gets its own words. */
 export function doneText(item: WorkoutExercise, topReached: boolean): string {
   const plan = item.plan;
-  if (topReached && plan) return t('workout.topReached', { reps: `${plan.reps_high}` });
+  if (topReached && plan) return topText(item.next_time, `${plan.reps_high}`);
   const suggestion = item.suggestion;
   const weight = suggestion?.weight;
   if (!plan || plan.scheme !== 'straight' || !suggestion || weight == null) {

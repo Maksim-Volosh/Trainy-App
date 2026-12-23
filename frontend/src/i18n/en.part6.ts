@@ -207,6 +207,13 @@ export const enPart6: Partial<Record<TranslationKey, string>> = {
   'workout.weightCheck':
     'You are logging {weight}, last time the working weight was {before}. Is that right?',
   'workout.topReached': 'Well done! {reps} reps in every set. Next workout we raise the weight!',
+  'workout.topLimit':
+    'Well done! {reps} reps in every set, but at the limit. Next time we secure {weight} and move on.',
+  'workout.topBigStep':
+    'Well done! {reps} reps in every set. {weight} is a big step: first we get to {top}.',
+  'workout.topPain':
+    'Well done! {reps} reps in every set. The weight stays for now: pain is marked.',
+  'workout.topHold': 'Well done! {reps} reps in every set.',
   'workout.next': 'Next exercise',
   'workout.retry': 'Retry',
   'workout.left': 'Sets left: {count}',

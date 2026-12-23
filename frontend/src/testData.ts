@@ -108,6 +108,7 @@ export const WORKOUT: Workout = {
       how_to_open: false,
       superset: null,
       offer_last_set_rest: false,
+      next_time: null,
     },
   ],
 };

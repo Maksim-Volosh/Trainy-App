@@ -2,6 +2,7 @@ from typing import Any
 from uuid import uuid4
 
 import asyncpg
+import pytest
 from httpx import AsyncClient
 
 from app.core.config import Settings
@@ -613,3 +614,19 @@ async def test_the_warmup_can_be_cut_to_one_set_or_removed_for_an_exercise(
     assert await warmups(None) == [(20, 8), (30, 4)]
     assert await warmups("one") == [(30, 4)]
     assert await warmups("none") == []
+
+
+@pytest.mark.parametrize(("left", "code", "weight"), [(2, "raise", 62.5), (0, "limit", 60)])
+async def test_a_topped_exercise_says_what_comes_next(
+    client: AsyncClient, make_init_data: InitDataFactory, left: int, code: str, weight: float
+) -> None:
+    auth = headers(make_init_data)
+    _, sets_url = await start_with_exercise(client, auth)
+    view: Json = {}
+    for _ in range(3):
+        assert not view or view["next_time"] is None
+        body = new_set(60, 12, reps_in_reserve=left)
+        view = (await client.post(sets_url, json=body, headers=auth)).json()["exercises"][0]
+
+    assert view["next_time"]["code"] == code
+    assert view["next_time"]["weight"] == weight

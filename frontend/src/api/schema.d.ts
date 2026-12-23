@@ -2600,6 +2600,21 @@ export interface components {
        */
       rest: boolean;
     };
+    /**
+     * NextTimeCode
+     * @enum {string}
+     */
+    NextTimeCode: 'raise' | 'limit' | 'big_step' | 'pain' | 'hold';
+    /** NextTimeData */
+    NextTimeData: {
+      code: components['schemas']['NextTimeCode'];
+      /** Weight */
+      weight: number;
+      /** Top */
+      top: number | null;
+      /** Heavier */
+      heavier: number | null;
+    };
     /** OrderRequest */
     OrderRequest: {
       /** Ids */
@@ -3724,6 +3739,7 @@ export interface components {
       superset: components['schemas']['SupersetData'] | null;
       /** Offer Last Set Rest */
       offer_last_set_rest: boolean;
+      next_time: components['schemas']['NextTimeData'] | null;
     };
     /** WorkoutResponse */
     WorkoutResponse: {

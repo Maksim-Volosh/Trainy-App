@@ -14,7 +14,7 @@ from app.api.schemas.exercise import (
 )
 from app.api.schemas.limit import CautionNote, PainData, map_to_pain
 from app.api.schemas.record import RecordData, map_record
-from app.application.services.workout_view import ExerciseView, WorkoutView
+from app.application.services.workout_view import ExerciseView, NextTimeCode, WorkoutView
 from app.domain.entities.exercise import Equipment, ExerciseEntity, RecordType, WeightType
 from app.domain.entities.workout import (
     FeltEasier,
@@ -141,6 +141,13 @@ class SupersetData(BaseModel):
     heavy_warning: bool  # both are compound lifts for one muscle
 
 
+class NextTimeData(BaseModel):
+    code: NextTimeCode
+    weight: float
+    top: int | None
+    heavier: float | None
+
+
 class WorkoutExerciseData(BaseModel):
     id: int
     exercise_id: int
@@ -172,6 +179,7 @@ class WorkoutExerciseData(BaseModel):
     how_to_open: bool
     superset: SupersetData | None
     offer_last_set_rest: bool
+    next_time: NextTimeData | None
 
 
 def _removed_reason(view: WorkoutView, exercise_id: int) -> Hardship | None:
@@ -304,6 +312,11 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         how_to=list(view.how_to),
         how_to_open=view.how_to_open,
         offer_last_set_rest=view.offer_last_set_rest,
+        next_time=(
+            None
+            if view.next_time is None
+            else NextTimeData.model_validate(view.next_time, from_attributes=True)
+        ),
         superset=None
         if view.superset is None
         else SupersetData(

@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 
+from app.application.services.workout_view import NextTimeCode, next_time
 from app.engine.config import EngineConfig
 from app.engine.plan import remaining_sets, warmup_sets
 from app.engine.records import RecordColor, RecordKind, find_records
@@ -19,6 +20,7 @@ from app.engine.types import (
     Facts,
     Flag,
     Kind,
+    Option,
     Progression,
     Scheme,
     Session,
@@ -867,3 +869,26 @@ def test_no_heavier_weight_is_offered_after_the_last_set(fact: SetFact) -> None:
     early = adjust_during_workout(fact, STRAIGHT, STEP, CONFIG)
     assert early is not None and early.code == Code.OFFER_MORE
     assert adjust_during_workout(fact, STRAIGHT, STEP, CONFIG, last_set=True) is None
+
+
+def _made(weight: str, main: Code, options: tuple[Option, ...] = ()) -> Suggestion:
+    return Suggestion(
+        Decimal(weight), 8, 15, 3, Scheme.STRAIGHT, (), (), (), options=options, main=main
+    )
+
+
+@pytest.mark.parametrize(
+    ("made", "pain", "code"),
+    [
+        (_made("62.5", Code.TOP_REACHED), False, NextTimeCode.RAISE),
+        (_made("60", Code.LIMIT_REACHED), False, NextTimeCode.LIMIT),
+        (_made("60", Code.MORE_REPS, (Option(Choice.WEIGHT, Decimal(65), 12),)), False, "big_step"),
+        (_made("60", Code.ADD_REPS), True, NextTimeCode.PAIN),
+        (_made("60", Code.ADD_REPS), False, NextTimeCode.HOLD),
+    ],
+)
+def test_next_weight_is_promised_only_when_the_engine_adds_it(
+    made: Suggestion, pain: bool, code: str
+) -> None:
+    following = next_time(made, Decimal(60), pain)
+    assert following is not None and following.code == code
