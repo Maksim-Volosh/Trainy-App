@@ -6,7 +6,16 @@ from itertools import pairwise
 
 from app.engine.config import EngineConfig
 from app.engine.records import estimate_max
-from app.engine.rules import BASE, LIMITS, Draft, apply_break, missed, rest_of_muscles
+from app.engine.rules import (
+    BASE,
+    LIMITS,
+    Draft,
+    apply_break,
+    body_under,
+    is_big_step,
+    missed,
+    rest_of_muscles,
+)
 from app.engine.sets import (
     bold_weight,
     counted_sets,
@@ -78,10 +87,6 @@ def default_target(
     return Target(scheme=scheme, sets=config.sets, reps_low=low, reps_high=high)
 
 
-def is_big_step(step: Decimal, weight: Decimal, config: EngineConfig) -> bool:
-    return step > abs(weight) * config.big_step
-
-
 def _middle(target: Target) -> int:
     return (target.reps_low + target.reps_high) // 2
 
@@ -116,6 +121,7 @@ def _taken_targets(targets: SetTargets | None, low: int) -> SetTargets | None:
         filled=False,
         stale=0,
         stalled=0,
+        near_top=False,
         short_sets=None,
         short_best=None,
     )
@@ -156,7 +162,7 @@ def _choose(
         return draft, target.reps_high, ()
     sets = judged_sets(last, target.scheme, target.reps_low, target.reps_high)
 
-    body = _body(facts.weight_type, facts.body)
+    body = body_under(facts.weight_type, facts.body)
     top = target.reps_high
     if target.progression == Progression.REPS:
         top += config.big_step_extra_reps
@@ -414,14 +420,16 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
     if draft.weight is not None:
         phase = (
             target.progression == Progression.REPS
-            and is_big_step(facts.step, draft.weight + _body(facts.weight_type, facts.body), config)
+            and is_big_step(
+                facts.step, draft.weight + body_under(facts.weight_type, facts.body), config
+            )
             and not is_familiar(draft.weight + facts.step, facts, config)
         )
         targets = set_targets(facts, draft.weight, main, draft.flags, phase, config)
     if (
         targets is not None
         and targets.mode == TargetMode.GROW
-        and targets.stale >= config.stuck_workouts
+        and (targets.near_top or targets.stale >= config.stuck_workouts)
         and main in (Code.ADD_REPS, Code.MORE_REPS)
         and limit is None
         and not any(option.choice == Choice.WEIGHT for option in options)
@@ -466,13 +474,6 @@ def _sharp_drop(done: SetFact, first: SetFact, rested: int, config: EngineConfig
         params["extra"] = str(config.rest_more_seconds)
     code = Code.REST_MORE if short else Code.ENOUGH_FOR_TODAY
     return Reason(Rule.ADJUST, code, done.weight, params)
-
-
-def _body(weight_type: WeightType, body: Decimal | None) -> Decimal:
-    """The body under the weight, where the weight is on top of it or help; known or not."""
-    if body is None or weight_type not in (WeightType.ADDED, WeightType.ASSISTED):
-        return Decimal(0)
-    return body
 
 
 def _lighter(weight: Decimal, step: Decimal, steps: int, weight_type: WeightType) -> Decimal | None:
@@ -530,7 +531,7 @@ def adjust_during_workout(
     After the last set nothing is left to lower: a set to failure that still reached the bottom
     of the range is a good result, only one that fell short is too heavy.
     """
-    body = _body(weight_type, body_weight)
+    body = body_under(weight_type, body_weight)
     getting_used = (
         new_weight_from is not None
         and planned_weight is not None

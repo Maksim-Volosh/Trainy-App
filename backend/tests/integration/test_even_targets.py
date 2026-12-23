@@ -88,7 +88,7 @@ async def test_the_three_places_ask_for_the_same_repetitions(
     assert card["suggestion"]["targets"] == targets
     assert home["day"]["exercises"][0]["suggestion"]["targets"] == targets
     rows = [(r["reps"], r["open_to"]) for r in view["planned"] if r["type"] == "work"]
-    assert rows == [(11, None), (10, None), (10, 12)]
+    assert rows == [(11, 12), (10, 12), (10, 12)]
 
 
 async def test_the_exercise_ends_with_a_verdict(
@@ -130,7 +130,24 @@ async def test_fewer_sets_every_time_get_their_verdict_after_the_workout(
     done = (await client.get(f"/api/workouts/{workout['id']}", headers=auth)).json()
     verdict = done["exercises"][0]["verdict"]
     assert verdict["code"] == "goal_met"
-    assert (verdict["params"]["done"], verdict["params"]["more"]) == ("2", "1")
+    assert (verdict["params"]["total"], verdict["params"]["more"]) == ("22", "1")
+
+
+async def test_more_repetitions_are_noticed_without_the_switch(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    for index, reps in enumerate(([10, 8, 8], [10, 9, 8], [10, 10, 9], [10, 10, 10])):
+        await did(client, auth, days[index % 2], DAY + timedelta(days=3 * index), reps)
+    today = (DAY + timedelta(days=12)).isoformat()
+
+    progress = (await client.get("/api/progress", params={"today": today}, headers=auth)).json()
+    row = next(r for r in progress["exercises"] if r["exercise_id"] == exercise)
+    graph = (await client.get(f"/api/exercises/{exercise}/graph", headers=auth)).json()["points"]
+
+    assert row["reps_trend"]["direction"] == "up"
+    assert [point["win"] is not None for point in graph] == [False, True, True, True]
 
 
 async def test_one_exercise_can_go_back_to_the_former_way(

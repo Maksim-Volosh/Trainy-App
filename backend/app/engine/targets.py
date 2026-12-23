@@ -9,7 +9,14 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from app.engine.config import EngineConfig
-from app.engine.rules import planned_sets, rest_of_muscles, set_total, stalled_streak, stuck_streak
+from app.engine.rules import (
+    earned_by_choice,
+    planned_sets,
+    rest_of_muscles,
+    set_total,
+    stalled_streak,
+    stuck_streak,
+)
 from app.engine.sets import counted, counted_sets, working_weight
 from app.engine.types import (
     Choice,
@@ -153,6 +160,7 @@ def set_targets(
             open_last=not careful,
             stale=0,
             stalled=0,
+            near_top=False,
             short_sets=None,
             short_best=None,
         )
@@ -174,6 +182,9 @@ def set_targets(
         open_last=not careful,
         stale=stuck_streak(since, facts, weight, ceiling, config),
         stalled=0 if careful or stalled % config.stalled_workouts else stalled,
+        near_top=not careful
+        and _weight_of(facts.history[-1], facts) == weight
+        and earned_by_choice(facts.history[-1], facts, config),
         short_sets=window[-1].sets if habit else None,
         short_best=max(done.reps for done in window[1 if lowered else 0 :]) if habit else None,
     )
@@ -192,7 +203,6 @@ def set_note(
     params = {
         "reps": str(done.reps),
         "target": str(wanted),
-        "next": str(targets.reps[index + 1]),
         "high": str(targets.ceiling),
     }
     if done.reps > targets.ceiling:
@@ -223,7 +233,9 @@ def during(
         and known
         and done.reps < targets.ceiling + config.far_above_reps
     ):
-        return Reason(Rule.ADJUST, Code.EASY_LATER, done.weight, {})
+        # At the ceiling there is no more to ask of the next set.
+        top = {"top": "1"} if done.reps >= targets.ceiling else {}
+        return Reason(Rule.ADJUST, Code.EASY_LATER, done.weight, top)
     if adjustment.code == Code.GOAL_KEPT and index + 1 < len(targets.reps):
         params = adjustment.params | {"goal_reps": str(targets.reps[index + 1])}
         return Reason(adjustment.rule, adjustment.code, adjustment.weight, params)
@@ -261,16 +273,16 @@ def verdict(
     params["high"] = str(targets.ceiling)
     next_reps = later.targets.reps if later.targets else ()
     params["targets"] = ", ".join(str(r) for r in next_reps)
-    # The best may have left the window, or this workout is the first one at the weight: then
-    # "the same goal" would not be true.
-    moved = {"moved": 1} if next_reps and next_reps != targets.reps else {}
+    offered = next((o for o in later.options if o.choice == Choice.STUCK), None)
+    if offered is not None:
+        params["try"] = str(offered.weight)
 
     def said(code: VerdictCode, **more: object) -> ExerciseVerdict:
         return ExerciseVerdict(code, params | {k: str(v) for k, v in more.items()})
 
     topped = min(reps) >= high
     if later.weight > weight:
-        if min(reps) >= targets.ceiling:
+        if later.main == Code.TOP_REACHED:
             code = VerdictCode.RAISE
         elif later.main == Code.TOO_EASY:
             code = VerdictCode.RAISE_EASY
@@ -293,19 +305,15 @@ def verdict(
     if first_time_with_it:
         return said(VerdictCode.NEW_FIRST, weight=weight)
     if min(reps) < low:
-        return said(VerdictCode.MISSED, low=low, **moved)
+        return said(VerdictCode.MISSED, low=low)
     best = targets.short_best if short else targets.best
     if best is None:
         return None
     total = sum(min(r, targets.ceiling) for r in reps)
     if total > best:
-        fewer = {"done": len(reps), "sets": sets} if short else {}
-        return said(VerdictCode.GOAL_MET, total=total, more=total - best, **fewer)
+        return said(VerdictCode.GOAL_MET, total=total, more=total - best)
     if total >= best - config.close_reps:
-        # With pain or sickness the best is counted anew: it is the level kept, not a best.
-        held = {"held": 1} if targets.mode == TargetMode.CAREFUL else {}
-        close = {"less": best - total} if total < best else {}
-        return said(VerdictCode.SAME, total=total, **held, **close)
+        return said(VerdictCode.SAME, total=total)
     if later.targets is not None and later.targets.lowered:
         return said(VerdictCode.LOWERED)
-    return said(VerdictCode.BELOW, **moved)
+    return said(VerdictCode.BELOW)

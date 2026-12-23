@@ -115,6 +115,7 @@ class TargetsData(BaseModel):
     open_last: bool
     stale: int
     stalled: int
+    near_top: bool
 
 
 class SuggestionData(BaseModel):
@@ -409,7 +410,7 @@ class GraphPointResponse(BaseModel):
     best_by_reps: list[RepsBestResponse]
     sets: list[GraphSetResponse]  # the sets that count, in order
     estimate_from: GraphSetResponse | None  # the set the estimate was taken from
-    win: RepsWinData | None  # only with even targets on
+    win: RepsWinData | None  # more repetitions with the same weight
 
 
 class GraphResponse(BaseModel):

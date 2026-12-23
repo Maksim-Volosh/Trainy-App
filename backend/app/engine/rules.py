@@ -66,6 +66,55 @@ def missed(session: Session, facts: Facts) -> bool:
     return any(s.reps < facts.target.reps_low for s in planned_sets(session, facts))
 
 
+def is_big_step(step: Decimal, weight: Decimal, config: EngineConfig) -> bool:
+    return step > abs(weight) * config.big_step
+
+
+def body_under(weight_type: WeightType, body: Decimal | None) -> Decimal:
+    """The body under the weight, where the weight is on top of it or help; known or not."""
+    if body is None or weight_type not in (WeightType.ADDED, WeightType.ASSISTED):
+        return Decimal(0)
+    return body
+
+
+def nearly_topped(session: Session, facts: Facts, missing: int, config: EngineConfig) -> bool:
+    """Every planned set done, none more than one short of the top and at most `missing` in all.
+
+    Only with even targets, where the last repetitions at the top are not waited for. A big
+    step is another matter: there the repetitions grow first.
+    """
+    target = facts.target
+    if (
+        not facts.even_targets
+        or target.scheme != Scheme.STRAIGHT
+        or target.progression != Progression.REPS
+        or missing <= 0
+    ):
+        return False
+    sets = planned_sets(session, facts)
+    if len(sets) < target.sets or is_big_step(
+        facts.step, sets[0].weight + body_under(facts.weight_type, facts.body), config
+    ):
+        return False
+    least = max(target.reps_low, target.reps_high - 1)
+    short = sum(max(target.reps_high - s.reps, 0) for s in sets)
+    return min(s.reps for s in sets) >= least and short <= missing
+
+
+def _missing(facts: Facts, config: EngineConfig) -> int:
+    return config.raise_missing if facts.target.sets >= config.raise_missing_sets else 0
+
+
+def earned_early(session: Session, facts: Facts, config: EngineConfig) -> bool:
+    """The weight goes up before the last repetition at the top."""
+    return nearly_topped(session, facts, _missing(facts, config), config)
+
+
+def earned_by_choice(session: Session, facts: Facts, config: EngineConfig) -> bool:
+    """One repetition further from it the next weight is offered with a button."""
+    return nearly_topped(session, facts, _missing(facts, config) + 1, config)
+
+
 def _sets_short(draft: Draft, facts: Facts, config: EngineConfig, top: int) -> Draft:
     """Fewer sets than planned, all of them good: the weight waits for the rest.
 
@@ -111,6 +160,15 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
             top=high,
             step=facts.step,
         )
+    if earned_early(last, facts, config):
+        return draft.explain(
+            Rule.DOUBLE_PROGRESSION,
+            Code.TOP_REACHED,
+            draft.weight + facts.step,
+            top=high,
+            step=facts.step,
+            near=1,
+        )
     if all(s.reps >= high for s in sets):
         return _sets_short(draft, facts, config, high)
     # The weight was reached only after a set to failure with a heavier one: told as it was.
@@ -131,14 +189,14 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
     return draft.explain(Rule.DOUBLE_PROGRESSION, Code.ADD_REPS, draft.weight, top=high)
 
 
-def _at_the_limit(session: Session, facts: Facts) -> bool:
+def _at_the_limit(session: Session, facts: Facts, config: EngineConfig) -> bool:
     """Every set done with nothing left, and not past the top of the range."""
     target = facts.target
     sets = judged_sets(session, target.scheme, target.reps_low, target.reps_high)
     enough = target.reps_high if target.progression == Progression.REPS else target.reps_low
     return (
         all(reserve_of(s) == 0 for s in sets)
-        and all(s.reps >= enough for s in sets)
+        and (all(s.reps >= enough for s in sets) or earned_early(session, facts, config))
         and not all(s.reps > target.reps_high for s in sets)
     )
 
@@ -153,14 +211,14 @@ def apply_reserve(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
     if reserve_of(sets[-1]) is None:
         return draft
     last_weight = working_weight(last, target.scheme, target.reps_low, target.reps_high)
-    if _at_the_limit(last, facts):
+    if _at_the_limit(last, facts, config):
         previous = facts.history[-2] if len(facts.history) > 1 else None
         # The limit holds a weight once.
         if (
             previous is not None
             and working_weight(previous, target.scheme, target.reps_low, target.reps_high)
             == last_weight
-            and _at_the_limit(previous, facts)
+            and _at_the_limit(previous, facts, config)
         ):
             return draft
         held = replace(draft, due=draft.weight)
@@ -265,12 +323,13 @@ def new_weight(facts: Facts, config: EngineConfig) -> tuple[Decimal, Decimal, in
     added = Decimal(0) < weight - former <= 2 * facts.step
     if not added:
         return None
-    # Added by the rules after the top, or taken with the button offered to a stuck user.
-    stuck = facts.even_targets and (
-        stuck_streak(history[:-count], facts, former, target.reps_high, config)
+    # Added by the rules after the top, or taken with the button offered near it.
+    chosen = facts.even_targets and (
+        earned_by_choice(before, facts, config)
+        or stuck_streak(history[:-count], facts, former, target.reps_high, config)
         >= config.stuck_workouts
     )
-    if not _reached_top(before, facts) and not stuck:
+    if not _reached_top(before, facts) and not chosen:
         return None
     return weight, former, count
 

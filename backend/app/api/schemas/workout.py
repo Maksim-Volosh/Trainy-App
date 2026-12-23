@@ -27,6 +27,7 @@ from app.domain.entities.workout import (
     WorkoutDetails,
     WorkoutSource,
 )
+from app.domain.services.spotter import needs_spotter
 from app.engine.progress import Status
 from app.engine.records import Record
 from app.engine.types import BreakReason, Scheme, VerdictCode
@@ -163,6 +164,7 @@ class WorkoutExerciseData(BaseModel):
     record_type: RecordType
     has_distance: bool
     equipment: Equipment
+    needs_spotter: bool  # a set to the limit is not for doing alone
     step: float
     rest_seconds: int
     note: str | None
@@ -284,6 +286,7 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
         record_type=view.exercise.record_type,
         has_distance=view.exercise.has_distance,
         equipment=exercise.equipment,
+        needs_spotter=needs_spotter(exercise),
         step=float(view.step),
         rest_seconds=view.rest_seconds,
         note=view.note,

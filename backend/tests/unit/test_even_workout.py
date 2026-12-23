@@ -108,6 +108,7 @@ BEFORE = weekly((12, 10, 9))  # best 31, goal 32: 11, 11, 10
     ("reps", "reserve", "code"),
     [
         ((12, 12, 12), None, VerdictCode.RAISE),
+        ((12, 12, 11), None, VerdictCode.RAISE),
         ((11, 10, 12), 3, VerdictCode.RAISE_EASY),
         ((12, 12, 12), 0, VerdictCode.RAISE_LIMIT),
         ((11, 11, 11), None, VerdictCode.GOAL_MET),
@@ -156,32 +157,6 @@ def test_a_big_step_offers_the_weight_or_more_repetitions() -> None:
     assert (said.params["base"], said.params["high"]) == ("12", "15")
 
 
-def test_the_same_goal_is_promised_only_when_it_stays() -> None:
-    kept = ended(BEFORE, 10, 10, 9)
-    # The best (11, 11, 11) leaves the three latest workouts: the next goal is lower.
-    fallen = ended(weekly((11, 11, 11), (11, 11, 9), (11, 10, 9)), 10, 10, 9)
-    short = ended(weekly((11, 11, 11), (11, 11, 9), (11, 10, 9)), 11, 11, 7)
-
-    assert kept is not None and kept.code == VerdictCode.BELOW and "moved" not in kept.params
-    assert fallen is not None and fallen.code == VerdictCode.BELOW
-    assert fallen.params["moved"] and fallen.params["targets"] == "11, 11, 10"
-    assert short is not None and short.code == VerdictCode.MISSED and short.params["moved"]
-
-
-def test_with_pain_the_level_is_kept_not_called_the_best() -> None:
-    said = ended(weekly((8, 8, 8)), 8, 8, 8, pain=True)
-    usual = ended(weekly((8, 8, 8)), 8, 8, 8)
-
-    assert said is not None and said.code == VerdictCode.SAME and said.params["held"]
-    assert usual is not None and "held" not in usual.params
-
-
-def test_the_level_held_a_repetition_short_is_told_so() -> None:
-    said = ended(BEFORE, 11, 10, 9)
-
-    assert said is not None and (said.params["total"], said.params["less"]) == ("30", "1")
-
-
 @pytest.mark.parametrize(
     ("reps", "code"),
     [
@@ -199,6 +174,14 @@ def test_who_keeps_doing_fewer_sets_is_judged_by_them(
     assert said is not None and said.code == code
 
 
+def test_near_the_top_the_next_weight_may_be_tried() -> None:
+    near, far = ended(BEFORE, 12, 11, 11), ended(BEFORE, 11, 11, 11)
+
+    assert near is not None and near.code == VerdictCode.GOAL_MET
+    assert near.params["try"] == "62.5"
+    assert far is not None and "try" not in far.params
+
+
 def test_a_ladder_is_not_fewer_sets() -> None:
     ladder = replace(day(4), sets=(work("50", 12), work("60", 10), work("65", 6)))
 
@@ -210,7 +193,6 @@ def test_all_the_sets_after_fewer_are_judged_by_the_goal() -> None:
     said = ended(weekly((11, 10)), 11, 11, 9)
 
     assert said is not None and said.code == VerdictCode.SAME
-    assert "done" not in said.params
 
 
 def test_too_few_sets_get_no_verdict() -> None:

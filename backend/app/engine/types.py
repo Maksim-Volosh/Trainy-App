@@ -207,7 +207,7 @@ class Choice(StrEnum):
     WEIGHT = "weight"  # add the step now instead of more repetitions
     STRENGTH = "strength"  # what a set far heavier than usual says the user can do
     CAREFUL = "careful"  # one step, where the bold jump became the suggestion
-    STUCK = "stuck"  # close to the top for long: try the next step, or stay
+    STUCK = "stuck"  # close to the top, or for long: try the next step, or stay
 
 
 @dataclass(frozen=True)
@@ -237,9 +237,10 @@ class SetTargets:
     basis: tuple[date, ...]  # the workouts the goal is built from
     lowered: bool  # two weak workouts running
     filled: bool  # built from workouts with fewer sets than planned
-    open_last: bool  # the last set is as many as can be done
+    open_last: bool  # more than asked is welcome, the last set to the limit
     stale: int  # workouts near the top with no new best
     stalled: int  # workouts at any level with no new best, told every few of them; otherwise 0
+    near_top: bool  # the latest workout all but reached the top: the next weight by choice
     # The user keeps doing fewer sets than planned: how many, and their best sum of late.
     short_sets: int | None
     short_best: int | None

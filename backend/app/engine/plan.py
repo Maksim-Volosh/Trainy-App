@@ -22,7 +22,7 @@ class PlannedSet:
     weight: Decimal | None  # None until the user picks the first weight
     reps: int
     kind: Kind = Kind.WORK
-    open_to: int | None = None  # the open last set: this many or more, up to it
+    open_to: int | None = None  # this many or more, up to it
 
 
 def _even_sets(
@@ -44,12 +44,11 @@ def _even_sets(
         elif not kept and len(done) <= len(wanted) and latest.reps < wanted[len(done) - 1]:
             # A harder day: the sets that follow are evened out to what was done.
             wanted = [max(low, min(reps, latest.reps)) for reps in wanted]
-    last = len(wanted) - 1
     return tuple(
         PlannedSet(
             weight,
             reps,
-            open_to=targets.ceiling if targets.open_last and index == last else None,
+            open_to=targets.ceiling if targets.open_last else None,
         )
         for index, reps in enumerate(wanted)
         if index >= len(done)

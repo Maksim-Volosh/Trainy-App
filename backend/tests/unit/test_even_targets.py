@@ -1,5 +1,6 @@
 """Even targets: docs/progression_plan.md, section 17."""
 
+from dataclasses import replace
 from datetime import timedelta
 from decimal import Decimal
 
@@ -48,8 +49,8 @@ def run(
     ("done", "reps", "goal"),
     [
         (((12, 9, 7), (11, 9, 8), (12, 10, 8)), (11, 10, 10), 31),
-        (((12, 12, 11),), (12, 12, 12), 36),
-        (((14, 12, 11),), (12, 12, 12), 36),
+        (((12, 11, 11),), (12, 12, 11), 35),
+        (((14, 11, 11),), (12, 12, 11), 35),  # nothing over the top counts
         (((11, 11, 11), (11, 10, 8), (10, 10, 9)), (10, 10, 10), 30),  # two weak: down
         (((11, 11, 11), (11, 10, 8)), (12, 11, 11), 34),  # one weak: the goal stands
         (((12, 12, 11), (11, 11, 10), (11, 11, 10), (11, 11, 11)), (12, 11, 11), 34),
@@ -152,6 +153,43 @@ def test_stuck_for_long_offers_the_next_step_and_never_takes_it() -> None:
     assert run(*history, tried).main == Code.NEW_WEIGHT_AGAIN
 
 
+@pytest.mark.parametrize(
+    ("done", "sets", "weight", "offered"),
+    [
+        ((12, 12, 11), 3, "62.5", False),
+        ((12, 11, 12), 3, "62.5", False),
+        ((12, 11, 11), 3, "60", True),
+        ((12, 12, 10), 3, "60", False),  # one set is too far from the top
+        ((11, 11, 11), 3, "60", False),
+        ((12, 11), 2, "60", True),  # with two sets one missing is much: by choice only
+        ((12, 12), 2, "62.5", False),
+    ],
+)
+def test_the_last_repetitions_at_the_top_are_not_waited_for(
+    done: tuple[int, ...], sets: int, weight: str, offered: bool
+) -> None:
+    target = replace(STRAIGHT, sets=sets)
+    made = run(day(4, *done), target=target)
+
+    assert made.weight == Decimal(weight)
+    assert (Choice.STUCK in [o.choice for o in made.options]) is offered
+    assert made.targets is not None and made.targets.near_top is offered
+    # The former rules still ask for every repetition.
+    assert run(day(4, *done), target=target, even=False).weight == Decimal(
+        "62.5" if min(done) >= 12 else "60"
+    )
+
+
+def test_a_big_step_waits_for_every_set() -> None:
+    assert run(day(4, 12, 12, 11, weight="5")).weight == Decimal(5)
+
+
+def test_a_weight_that_came_early_gets_two_workouts() -> None:
+    for before in ((12, 12, 11), (12, 11, 11)):  # added by the rule, taken with the button
+        tried = day(1, 9, 8, 7, weight="62.5")
+        assert run(day(4, *before), tried).main == Code.NEW_WEIGHT_AGAIN
+
+
 def test_near_the_top_begins_with_one_past_ten_a_set() -> None:
     history = weekly((11, 10, 10), (11, 10, 10), (11, 10, 10), (11, 10, 10), (11, 10, 10))
 
@@ -196,4 +234,4 @@ def test_the_sets_still_to_do(done: tuple[int, ...], left: list[int]) -> None:
     rows = remaining_sets(made, history[-1], sets, None)
 
     assert [row.reps for row in rows] == left
-    assert [row.open_to for row in rows] == [None] * (len(left) - 1) + [12]
+    assert [row.open_to for row in rows] == [12] * len(left)  # each is the least
