@@ -1,11 +1,12 @@
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.admin import (
     AccessRequestData,
     AdminStatsResponse,
+    EvenTargetsRequest,
     PersonData,
     PersonDetailResponse,
     SurveyResponse,
@@ -19,6 +20,7 @@ from app.api.schemas.feedback import AdminOverviewResponse, map_overview_to_resp
 from app.api.schemas.user import ErrorResponse
 from app.core.container import RequestContainer
 from app.domain.entities.user import UserEntity
+from app.domain.exceptions import AccessDeniedError
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -98,3 +100,19 @@ async def get_survey(
 ) -> SurveyResponse:
     overview = await container.get_admin_stats().survey(user.telegram_id, without_me, 30)
     return map_survey(overview)
+
+
+@router.put(
+    "/even-targets",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses={403: {"model": ErrorResponse}},
+)
+async def set_even_targets(
+    data: EvenTargetsRequest,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> None:
+    """The admin's own switch: even targets are on trial."""
+    if not container.get_admin_overview().is_admin(user.telegram_id):
+        raise AccessDeniedError
+    await container.manage_preferences().set_even_targets(user.id, data.on)

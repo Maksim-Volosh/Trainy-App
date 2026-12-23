@@ -29,9 +29,11 @@ from app.domain.interfaces.user_repository import IUserRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.services.areas import break_reason_for, note_for, pain_of
 from app.domain.services.duration import personal_factor
+from app.domain.services.even_targets import even_targets_on
 from app.domain.services.first_weight import light_start
 from app.domain.services.journal import (
     body_of,
+    excused_days,
     felt_easier_last,
     goal_set,
     map_performance_to_history,
@@ -385,6 +387,8 @@ class GetToday:
                     self._config,
                 ),
                 range_kept=own.range_kept if own else False,
+                even_targets=even_targets_on(coach),
+                excused_days=excused_days(workouts, exercise.id, coach.readiness, self._config),
             )
             weight = suggestion.decision.weight
             best = max((s.values.weight for p in done for s in p.sets), default=None)

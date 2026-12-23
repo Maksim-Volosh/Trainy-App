@@ -29,7 +29,7 @@ from app.domain.entities.workout import (
 )
 from app.engine.progress import Status
 from app.engine.records import Record
-from app.engine.types import BreakReason, Scheme
+from app.engine.types import BreakReason, Scheme, VerdictCode
 
 Comment = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
 
@@ -127,6 +127,7 @@ class PlannedSetData(BaseModel):
     weight: float | None
     reps: int
     type: SetType
+    open_to: int | None  # the last set is open: as many as can be done, up to this
 
 
 class RestData(BaseModel):
@@ -146,6 +147,11 @@ class NextTimeData(BaseModel):
     weight: float
     top: int | None
     heavier: float | None
+
+
+class VerdictData(BaseModel):
+    code: VerdictCode
+    params: dict[str, str]
 
 
 class WorkoutExerciseData(BaseModel):
@@ -168,6 +174,7 @@ class WorkoutExerciseData(BaseModel):
     sets: list[LoggedSetData]
     planned: list[PlannedSetData]
     adjustment: ReasonData | None
+    verdict: VerdictData | None  # the last word once every set is done, with even targets
     pain: PainData | None
     pain_today: bool  # marked in this very workout
     caution_note: CautionNote | None
@@ -298,10 +305,14 @@ def _map_exercise(view: ExerciseView, image_base_url: str) -> WorkoutExerciseDat
                 weight=None if p.weight is None else float(p.weight),
                 reps=p.reps,
                 type=SetType(p.kind),
+                open_to=p.open_to,
             )
             for p in view.planned
         ],
         adjustment=None if view.adjustment is None else map_reason_to_data(view.adjustment),
+        verdict=None
+        if view.verdict is None
+        else VerdictData(code=view.verdict.code, params=view.verdict.params),
         pain=map_to_pain(view.pain),
         pain_today=item.pain_area is not None,
         caution_note=view.caution_note,

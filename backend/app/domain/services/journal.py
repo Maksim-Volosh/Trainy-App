@@ -83,6 +83,34 @@ def felt_easier_last(workouts: list[WorkoutEntity], exercise_id: int) -> bool:
     return answers[done[-1].workout_id] == FeltEasier.YES
 
 
+def excused_days(
+    workouts: list[WorkoutEntity], exercise_id: int, readiness: bool, config: EngineConfig
+) -> list[date]:
+    """Days a weaker result says nothing about strength; workouts are oldest first.
+
+    The user came feeling so-so or after sickness, cut the exercise short, marked pain in it,
+    or had not done it for a while.
+    """
+    days: list[date] = []
+    last: date | None = None
+    for workout in workouts:
+        items = [e for e in workout.exercises if e.exercise_id == exercise_id]
+        if not any(item.sets for item in items):
+            continue
+        if (
+            (readiness and workout.feeling in (1, 2))
+            or workout.break_reason in (BreakReason.SICK, BreakReason.INJURY)
+            or any(item.hardship or item.pain_area for item in items)
+            or (
+                last is not None
+                and (workout.performed_on - last).days >= config.exercise_break_days
+            )
+        ):
+            days.append(workout.performed_on)
+        last = workout.performed_on
+    return days
+
+
 def latest_plan(
     plans: list[tuple[int, DayExerciseEntity]], workouts: list[WorkoutEntity], exercise_id: int
 ) -> DayExerciseEntity:

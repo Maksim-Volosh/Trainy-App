@@ -13,9 +13,11 @@ from app.domain.interfaces.exercise_settings_repository import IExerciseSettings
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
 from app.domain.interfaces.workout_repository import IWorkoutRepository
+from app.domain.services.even_targets import even_targets_on
 from app.domain.services.first_weight import light_start
 from app.domain.services.journal import (
     body_of,
+    excused_days,
     felt_easier_last,
     map_performance_to_session,
     map_set_to_fact,
@@ -90,10 +92,11 @@ class GetExercise:
         visible = {e.id: e for e in await self._exercises.search(user_id, "", None, None)}
         finished = [w for w in workouts if not w.is_active]
         profile = await self._preferences.get_profile(user_id)
+        coach = await self._preferences.get_coach(user_id)
         light = light_start(
             exercise,
             (settings and settings.weight_type) or exercise.weight_type,
-            await self._preferences.get_coach(user_id),
+            coach,
             profile.experience,
             self._config,
         )
@@ -115,6 +118,8 @@ class GetExercise:
             light_start=light,
             range_kept=settings.range_kept if settings else False,
             body=profile.body_weight,
+            even_targets=even_targets_on(coach),
+            excused_days=excused_days(finished, exercise.id, coach.readiness, self._config),
         )
 
         done = performances(workouts, exercise_id)

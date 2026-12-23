@@ -176,3 +176,7 @@ class SurveyResponse(BaseModel):
 
 def map_survey(overview: SurveyOverview) -> SurveyResponse:
     return SurveyResponse.model_validate(overview, from_attributes=True)
+
+
+class EvenTargetsRequest(BaseModel):
+    on: bool

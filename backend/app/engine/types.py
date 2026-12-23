@@ -241,6 +241,30 @@ class SetTargets:
     stale: int  # workouts near the top with no new best
 
 
+class VerdictCode(StrEnum):
+    """What came of an exercise once all its sets are done; only with even targets."""
+
+    RAISE = "raise"  # every set at the ceiling: the next weight
+    RAISE_EASY = "raise_easy"  # the next weight for the reserve left
+    RAISE_LIMIT = "raise_limit"  # at the top with nothing left: once more
+    RAISE_BIG = "raise_big"  # a big step: more repetitions or the weight by choice
+    RAISE_HELD = "raise_held"  # pain or sickness holds the weight
+    NEW_TAKEN = "new_taken"
+    NEW_FIRST = "new_first"
+    WEIGHT_DOWN = "weight_down"
+    MISSED = "missed"  # a set under the range
+    GOAL_MET = "goal_met"
+    SAME = "same"  # as the best
+    LOWERED = "lowered"  # weak again: the next goal is nearer
+    BELOW = "below"
+
+
+@dataclass(frozen=True)
+class ExerciseVerdict:
+    code: VerdictCode
+    params: dict[str, str]
+
+
 @dataclass(frozen=True)
 class Suggestion:
     weight: Decimal | None

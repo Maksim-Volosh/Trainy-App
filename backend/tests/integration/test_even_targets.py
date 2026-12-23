@@ -1,0 +1,112 @@
+"""The trial switch of even targets and what the API says with it on."""
+
+from datetime import date, timedelta
+
+from httpx import AsyncClient
+
+from tests.integration.conftest import OTHER_ID, InitDataFactory
+from tests.integration.test_today import make_program
+from tests.integration.test_workouts import Json, headers, new_set
+
+DAY = date(2026, 12, 2)
+
+
+async def turn_on(client: AsyncClient, auth: dict[str, str]) -> None:
+    saved = await client.put("/api/admin/even-targets", json={"on": True}, headers=auth)
+    assert saved.status_code == 204
+
+
+async def start(
+    client: AsyncClient, auth: dict[str, str], day_id: int, day: date
+) -> tuple[Json, str]:
+    workout = (
+        await client.post(
+            "/api/workouts", json={"today": day.isoformat(), "day_id": day_id}, headers=auth
+        )
+    ).json()
+    item = workout["exercises"][0]
+    return workout, f"/api/workouts/{workout['id']}/exercises/{item['id']}/sets"
+
+
+async def did(
+    client: AsyncClient, auth: dict[str, str], day_id: int, day: date, reps: list[int]
+) -> None:
+    workout, url = await start(client, auth, day_id, day)
+    for count in reps:
+        await client.post(url, json=new_set(40, count), headers=auth)
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+
+
+async def test_only_an_admin_turns_even_targets_on(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    admin, user = headers(make_init_data), headers(make_init_data, OTHER_ID)
+    refused = await client.put("/api/admin/even-targets", json={"on": True}, headers=user)
+    assert refused.status_code == 403
+
+    coach = (await client.get("/api/coach-settings", headers=admin)).json()
+    assert coach["even_targets"] is False
+    await turn_on(client, admin)
+    # The settings form neither turns it on nor off.
+    await client.put("/api/coach-settings", json={**coach, "keep_awake": False}, headers=admin)
+    await client.put("/api/coach-settings", json={**coach, "even_targets": True}, headers=user)
+
+    assert (await client.get("/api/coach-settings", headers=admin)).json()["even_targets"]
+    assert not (await client.get("/api/coach-settings", headers=user)).json()["even_targets"]
+
+
+async def test_without_the_switch_there_are_no_targets(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, _ = await make_program(client, auth)
+    await did(client, auth, days[0], DAY, [12, 10, 8])
+
+    workout, _ = await start(client, auth, days[1], DAY + timedelta(days=3))
+
+    assert workout["exercises"][0]["suggestion"]["targets"] is None
+    assert all(row["open_to"] is None for row in workout["exercises"][0]["planned"])
+
+
+async def test_the_three_places_ask_for_the_same_repetitions(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    await turn_on(client, auth)
+    await did(client, auth, days[0], DAY, [12, 10, 8])
+    today = DAY + timedelta(days=3)
+    params = {"today": today.isoformat()}
+
+    home = (await client.get("/api/today", params=params, headers=auth)).json()
+    card = (await client.get(f"/api/exercises/{exercise}", params=params, headers=auth)).json()
+    workout, _ = await start(client, auth, days[1], today)
+
+    view = workout["exercises"][0]
+    targets = view["suggestion"]["targets"]
+    assert targets["reps"] == [11, 10, 10]
+    assert card["suggestion"]["targets"] == targets
+    assert home["day"]["exercises"][0]["suggestion"]["targets"] == targets
+    rows = [(r["reps"], r["open_to"]) for r in view["planned"] if r["type"] == "work"]
+    assert rows == [(11, None), (10, None), (10, 12)]
+
+
+async def test_the_exercise_ends_with_a_verdict(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, _ = await make_program(client, auth)
+    await turn_on(client, auth)
+    await did(client, auth, days[0], DAY, [12, 10, 9])
+
+    _, url = await start(client, auth, days[1], DAY + timedelta(days=3))
+    after: list[Json] = []
+    for count in (11, 11, 11):
+        sent = await client.post(url, json=new_set(40, count, reps_in_reserve=4), headers=auth)
+        after.append(sent.json()["exercises"][0])
+
+    # A light set on a known exercise brings no heavier weight before all are done.
+    assert after[0]["adjustment"]["code"] == "easy_later"
+    assert after[0]["verdict"] is None and after[1]["verdict"] is None
+    assert after[2]["verdict"]["code"] == "raise_easy"
+    assert after[2]["next_time"] is None

@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 from app.domain.entities.preferences import (
     CoachSettingsEntity,
     ProfileEntity,
@@ -32,7 +34,16 @@ class ManagePreferences:
         return await self._preferences.get_coach(user_id)
 
     async def save_coach(self, user_id: int, coach: CoachSettingsEntity) -> None:
-        await self._preferences.save_coach(user_id, coach)
+        # The settings form does not know the trial switch: it stays as it was.
+        stored = await self._preferences.get_coach(user_id)
+        await self._preferences.save_coach(
+            user_id, replace(coach, even_targets=stored.even_targets)
+        )
+        await self._uow.commit()
+
+    async def set_even_targets(self, user_id: int, on: bool) -> None:
+        stored = await self._preferences.get_coach(user_id)
+        await self._preferences.save_coach(user_id, replace(stored, even_targets=on))
         await self._uow.commit()
 
     async def profile(self, user_id: int) -> tuple[ProfileEntity, int]:

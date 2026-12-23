@@ -10,9 +10,11 @@ from decimal import Decimal
 
 from app.engine.config import EngineConfig
 from app.engine.rules import planned_sets, rest_of_muscles, set_total, stuck_streak
-from app.engine.sets import counted_sets, working_weight
+from app.engine.sets import counted, counted_sets, working_weight
 from app.engine.types import (
+    Choice,
     Code,
+    ExerciseVerdict,
     Facts,
     Flag,
     Progression,
@@ -22,7 +24,9 @@ from app.engine.types import (
     Session,
     SetFact,
     SetTargets,
+    Suggestion,
     TargetMode,
+    VerdictCode,
 )
 
 _CAREFUL = (Code.SHORT_SICK, Code.SHORT_INJURY, Code.PAIN_HOLD, Code.READINESS_HOLD)
@@ -174,3 +178,96 @@ def set_note(
     if done.reps > wanted:
         return Reason(Rule.ADJUST, Code.AHEAD, done.weight, params)
     return None
+
+
+def during(
+    adjustment: Reason | None,
+    done: SetFact,
+    index: int,
+    targets: SetTargets,
+    weight: Decimal | None,
+    known: bool,
+    config: EngineConfig,
+) -> Reason | None:
+    """What is said after a set with even targets; `index` is the number of the set, from 0.
+
+    On a known exercise a set that went easily brings no heavier weight before all are done,
+    unless it went so far over the ceiling that the weight is plainly wrong.
+    """
+    if adjustment is None:
+        return set_note(done, index, targets, weight)
+    if (
+        adjustment.code == Code.OFFER_MORE
+        and known
+        and done.reps < targets.ceiling + config.far_above_reps
+    ):
+        return Reason(Rule.ADJUST, Code.EASY_LATER, done.weight, {})
+    if adjustment.code == Code.GOAL_KEPT and index + 1 < len(targets.reps):
+        params = adjustment.params | {"goal_reps": str(targets.reps[index + 1])}
+        return Reason(adjustment.rule, adjustment.code, adjustment.weight, params)
+    return adjustment
+
+
+def verdict(
+    today: tuple[SetFact, ...],
+    targets: SetTargets,
+    weight: Decimal,
+    low: int,
+    high: int,
+    later: Suggestion,
+    *,
+    new_weight: bool,
+    first_time_with_it: bool,
+    pain: bool,
+) -> ExerciseVerdict | None:
+    """The last word on an exercise, agreeing with what will be said next time.
+
+    `later` is the suggestion of the next workout, today's sets counted. None until every
+    planned set is done with the weight, or when there is nothing to compare them with.
+    """
+    sets = len(targets.reps)
+    reps = [s.reps for s in counted(today) if s.weight == weight][:sets]
+    if later.weight is None or len(reps) < sets:
+        return None
+    params: dict[str, str] = {}
+    if reps[-1] > targets.ceiling:
+        params["over"] = str(reps[-1])
+    params["high"] = str(targets.ceiling)
+    next_reps = later.targets.reps if later.targets else ()
+    params["targets"] = ", ".join(str(r) for r in next_reps)
+
+    def said(code: VerdictCode, **more: object) -> ExerciseVerdict:
+        return ExerciseVerdict(code, params | {k: str(v) for k, v in more.items()})
+
+    topped = min(reps) >= high
+    if later.weight > weight:
+        all_ceiling = min(reps) >= targets.ceiling
+        code = VerdictCode.RAISE if all_ceiling else VerdictCode.RAISE_EASY
+        return said(code, next=later.weight)
+    if later.weight < weight:
+        return said(VerdictCode.WEIGHT_DOWN, weight=later.weight)
+    if topped:
+        if pain or later.main in _CAREFUL:
+            return said(VerdictCode.RAISE_HELD, why="pain" if pain else "sick")
+        if Code.LIMIT_REACHED in (later.limit, later.main):
+            return said(VerdictCode.RAISE_LIMIT, weight=weight)
+        heavier = next((o for o in later.options if o.choice == Choice.WEIGHT), None)
+        if later.main == Code.MORE_REPS and heavier is not None:
+            ceiling = later.targets.ceiling if later.targets else targets.ceiling
+            return said(VerdictCode.RAISE_BIG, base=high, next=heavier.weight, high=ceiling)
+    if new_weight and min(reps) >= low:
+        return said(VerdictCode.NEW_TAKEN, weight=weight, high=high)
+    if first_time_with_it:
+        return said(VerdictCode.NEW_FIRST, weight=weight)
+    if min(reps) < low:
+        return said(VerdictCode.MISSED, low=low)
+    if targets.best is None or targets.goal is None:
+        return None
+    total = sum(min(r, targets.ceiling) for r in reps)
+    if total > targets.best and total >= targets.goal:
+        return said(VerdictCode.GOAL_MET, total=total, more=total - targets.best)
+    if total >= targets.best:
+        return said(VerdictCode.SAME, total=total)
+    if later.targets is not None and later.targets.lowered:
+        return said(VerdictCode.LOWERED)
+    return said(VerdictCode.BELOW)

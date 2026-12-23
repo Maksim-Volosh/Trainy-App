@@ -105,6 +105,8 @@ class SuggestExercise:
                     "readiness_low": facts.readiness_low,
                     # Only when set, so the keys of earlier entries stay the same.
                     **({"range_kept": True} if facts.range_kept else {}),
+                    **({"even_targets": True} if facts.even_targets else {}),
+                    **({"excused_days": facts.excused_days[-8:]} if facts.excused_days else {}),
                     **({"pain_since": facts.pain_since} if facts.pain_since else {}),
                     **({"body": facts.body} if facts.body else {}),
                     "personal_break": (
@@ -147,6 +149,8 @@ class SuggestExercise:
         range_kept: bool = False,
         pain_since: date | None = None,
         body: Decimal | None = None,
+        even_targets: bool = False,
+        excused_days: list[date] | None = None,
     ) -> ExerciseSuggestion:
         if exercise.record_type != RecordType.WEIGHTED:
             # Time and cardio are only written down: the plan is shown, nothing is advised.
@@ -173,6 +177,8 @@ class SuggestExercise:
             range_kept=range_kept,
             pain_since=pain_since,
             body=body,
+            even_targets=even_targets,
+            excused_days=tuple(excused_days or ()) if even_targets else (),
         )
         made = suggest(facts, self._config)
         done = [s for s in sessions if counted_sets(s)]

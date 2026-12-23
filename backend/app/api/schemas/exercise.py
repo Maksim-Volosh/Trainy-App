@@ -1,3 +1,4 @@
+from dataclasses import asdict
 from datetime import date
 from decimal import Decimal
 from typing import Annotated
@@ -22,7 +23,7 @@ from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.domain.services.exercise_graph import GraphPoint
 from app.engine.progress import Status
 from app.engine.records import Record
-from app.engine.types import Choice, Code, Flag, Reason, Rule, Scheme
+from app.engine.types import Choice, Code, Flag, Reason, Rule, Scheme, TargetMode
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
@@ -99,6 +100,21 @@ class OptionData(BaseModel):
     reps_high: int | None
 
 
+class TargetsData(BaseModel):
+    """The repetitions asked of every set; only with even targets on."""
+
+    mode: TargetMode
+    reps: list[int]
+    ceiling: int
+    goal: int | None
+    best: int | None
+    basis: list[date]
+    lowered: bool
+    filled: bool
+    open_last: bool
+    stale: int
+
+
 class SuggestionData(BaseModel):
     weight: float | None  # null when there is no history yet
     previous_weight: float | None
@@ -114,6 +130,7 @@ class SuggestionData(BaseModel):
     main: Code  # the code whose text explains the weight
     would_be: float | None  # what progression gave before a limit
     limit: Code | None
+    targets: TargetsData | None
 
 
 class BestData(BaseModel):
@@ -319,6 +336,15 @@ def map_suggestion_to_data(suggestion: ExerciseSuggestion) -> SuggestionData:
         main=decision.main,
         would_be=None if decision.would_be is None else float(decision.would_be),
         limit=decision.limit,
+        targets=None
+        if decision.targets is None
+        else TargetsData(
+            **{
+                **asdict(decision.targets),
+                "reps": list(decision.targets.reps),
+                "basis": list(decision.targets.basis),
+            }
+        ),
     )
 
 

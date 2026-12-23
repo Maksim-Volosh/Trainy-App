@@ -30,9 +30,11 @@ from app.domain.interfaces.exercise_settings_repository import IExerciseSettings
 from app.domain.interfaces.limit_repository import ILimitRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.services.areas import break_reason_for, note_for, pain_of
+from app.domain.services.even_targets import even_targets_on
 from app.domain.services.exercise_defaults import ExerciseDefaults
 from app.domain.services.first_weight import helps_with_first_weight, light_start
 from app.domain.services.journal import (
+    excused_days,
     felt_easier_last,
     map_performance_to_history,
     map_performance_to_session,
@@ -52,10 +54,12 @@ from app.engine.probe import probe
 from app.engine.records import Record, RecordColor
 from app.engine.sets import counted
 from app.engine.suggest import adjust_during_workout, overachieved, with_taken_weight
+from app.engine.targets import during, verdict
 from app.engine.types import (
     Addons,
     BreakReason,
     Code,
+    ExerciseVerdict,
     PersonalBreak,
     Reason,
     Rule,
@@ -150,6 +154,7 @@ class ExerciseView:
     superset: SupersetView | None = None
     offer_last_set_rest: bool = False  # suggest more rest before the last set
     next_time: NextTime | None = None  # only when every set reached the top
+    verdict: ExerciseVerdict | None = None
 
 
 @dataclass(frozen=True)
@@ -343,6 +348,7 @@ class WorkoutViewBuilder:
         probing = False
         offered = False
         following: NextTime | None = None
+        judged: ExerciseVerdict | None = None
         if item.plan is not None and weighted:
             plan = item.plan
             target = Target(plan.scheme, plan.sets, plan.reps_low, plan.reps_high, plan.progression)
@@ -368,6 +374,8 @@ class WorkoutViewBuilder:
                 weight_type=EngineWeightType(weight_type),
                 light_start=light_start(exercise, weight_type, coach, experience, self._config),
                 range_kept=own.range_kept if own else False,
+                even_targets=even_targets_on(coach),
+                excused_days=excused_days(before, exercise.id, coach.readiness, self._config),
             )
             done = tuple(map_set_to_fact(s) for s in item.sets)
             decision = with_taken_weight(suggestion.decision, done)
@@ -391,7 +399,12 @@ class WorkoutViewBuilder:
             suggestion = replace(suggestion, decision=decision)
             done_counted = counted(done)
             topped = _topped(done, target)
-            if topped is not None:
+            even = decision.targets
+            full = (
+                even is not None
+                and sum(1 for s in done_counted if s.weight == decision.weight) >= target.sets
+            )
+            if topped is not None or full:
                 after = [*before, workout]
                 later = self._suggest_exercise.execute(
                     user_id,
@@ -414,8 +427,24 @@ class WorkoutViewBuilder:
                     unwell_days=unwell_days(after),
                     weight_type=EngineWeightType(weight_type),
                     range_kept=own.range_kept if own else False,
+                    even_targets=even_targets_on(coach),
+                    excused_days=excused_days(after, exercise.id, coach.readiness, self._config),
                 )
-                following = next_time(later.decision, topped, pain is not None)
+                if topped is not None:
+                    following = next_time(later.decision, topped, pain is not None)
+                if even is not None and decision.weight is not None:
+                    judged = verdict(
+                        done,
+                        even,
+                        decision.weight,
+                        target.reps_low,
+                        target.reps_high,
+                        later.decision,
+                        new_weight=new_weight_from is not None or decision.main == Code.TOOK_WEIGHT,
+                        first_time_with_it=adapting is None
+                        and (new_weight_from is not None or decision.main == Code.TOOK_WEIGHT),
+                        pain=pain is not None,
+                    )
             offered = worth_suggesting(
                 coach,
                 own,
@@ -467,6 +496,19 @@ class WorkoutViewBuilder:
                         if last.reps_in_reserve:
                             kept["reserve"] = str(last.reps_in_reserve)
                         adjustment = Reason(Rule.ADJUST, Code.GOAL_KEPT, decision.weight, kept)
+                    if even is not None:
+                        known = any(
+                            counted(tuple(map_set_to_fact(s) for s in p.sets)) for p in done_before
+                        )
+                        adjustment = during(
+                            adjustment,
+                            last,
+                            len(done_counted) - 1,
+                            even,
+                            decision.weight,
+                            known,
+                            self._config,
+                        )
             search = None
             new = not any(counted(tuple(map_set_to_fact(s) for s in p.sets)) for p in done_before)
             if new and pain is None and helps_with_first_weight(coach, experience):
@@ -510,6 +552,7 @@ class WorkoutViewBuilder:
             recent=tuple(map_performance_to_history(p) for p in reversed(done_before[-8:])),
             planned=planned,
             adjustment=adjustment,
+            verdict=judged,
             records={k: v for k, v in records.items() if k in ids},
             replaced_name=(
                 exercises[item.replaced_exercise_id].name

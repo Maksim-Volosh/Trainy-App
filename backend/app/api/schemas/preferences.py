@@ -43,6 +43,7 @@ class SettingsResponse(SettingsData):
 
 class CoachSettingsData(BaseModel):
     cautions: Annotated[list[Area], Field(max_length=len(Area))]
+    even_targets: bool = False  # read only here: PUT /admin/even-targets changes it
     excluded: Annotated[list[Area], Field(max_length=len(Area))] = []
     reserve_mode: ReserveMode
     keep_awake: bool
@@ -177,6 +178,7 @@ def map_coach_to_response(coach: CoachSettingsEntity) -> CoachSettingsData:
         last_set_rest_declined=coach.last_set_rest_declined,
         terms_accepted_at=coach.terms_accepted_at,
         lessons_read=list(coach.lessons_read),
+        even_targets=coach.even_targets,
     )
 
 

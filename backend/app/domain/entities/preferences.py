@@ -86,6 +86,8 @@ class CoachSettingsEntity:
     terms_accepted_at: str | None = None  # when the user accepted the terms (ISO time)
     # Ids of the knowledge base lessons read, and "card" once the Today card is closed.
     lessons_read: tuple[str, ...] = ()
+    # Even targets and all that goes with them, still on trial: only an admin changes it.
+    even_targets: bool = False
 
 
 class Experience(StrEnum):
