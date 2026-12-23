@@ -127,3 +127,31 @@ def shown_status(status: Status, trend: RepsTrend | None) -> Status:
     if status == Status.DECLINE and trend.direction != RepsDirection.DOWN:
         return Status.HOLDING
     return status
+
+
+@dataclass(frozen=True)
+class RepsWin:
+    """A workout with more repetitions than the one before it at the same weight."""
+
+    weight: Decimal
+    then: int
+    now: int
+
+
+def reps_wins(history: tuple[Session, ...], config: EngineConfig) -> dict[date, RepsWin]:
+    """By day. History oldest first; the earlier workout is not older than a familiar weight."""
+    latest: dict[Decimal, TrendWorkout] = {}
+    wins: dict[date, RepsWin] = {}
+    for session in _days(history, pause=10_000):
+        weight = _main_weight(session)
+        reps = tuple(
+            min(s.reps, config.status_reps_cap) for s in counted_sets(session) if s.weight == weight
+        )
+        before = latest.get(weight)
+        if before is not None and (session.day - before.day).days <= config.familiar_days:
+            sets = min(len(before.reps), len(reps))
+            then, now = sum(before.reps[:sets]), sum(reps[:sets])
+            if now > then:
+                wins[session.day] = RepsWin(weight, then, now)
+        latest[weight] = TrendWorkout(session.day, reps)
+    return wins

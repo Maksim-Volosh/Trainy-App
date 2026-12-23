@@ -392,6 +392,12 @@ class GraphSetResponse(BaseModel):
     reps: int
 
 
+class RepsWinData(BaseModel):
+    weight: float
+    then: int
+    now: int
+
+
 class GraphPointResponse(BaseModel):
     workout_id: int | None
     day: date
@@ -402,6 +408,7 @@ class GraphPointResponse(BaseModel):
     best_by_reps: list[RepsBestResponse]
     sets: list[GraphSetResponse]  # the sets that count, in order
     estimate_from: GraphSetResponse | None  # the set the estimate was taken from
+    win: RepsWinData | None  # only with even targets on
 
 
 class GraphResponse(BaseModel):
@@ -423,6 +430,9 @@ def map_graph_to_response(points: list[GraphPoint]) -> GraphResponse:
                     for reps, weight in sorted(p.best_by_reps.items())
                 ],
                 sets=[GraphSetResponse(weight=float(w), reps=r) for w, r in p.sets],
+                win=None
+                if p.win is None
+                else RepsWinData(weight=float(p.win.weight), then=p.win.then, now=p.win.now),
                 estimate_from=(
                     None
                     if p.estimate_from is None

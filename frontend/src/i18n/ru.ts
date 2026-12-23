@@ -1884,4 +1884,5 @@ export const ru = {
     'Лучший подход пока не вырос, но повторов на {weight} больше: было {then}, стало {now}. Это тоже рост.',
   'why.repsKept': 'Лучший подход чуть ниже, но повторы на {weight} не упали.',
   'summary.way.steady': 'Держится',
+  'graph.win': 'Победа: на {weight} {then} → {now} {reps}.',
 } as const;

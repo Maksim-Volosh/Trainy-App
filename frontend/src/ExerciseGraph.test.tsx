@@ -26,6 +26,7 @@ const point = (offset: number, weight: number, id: number | null = offset + 1) =
     { weight: weight + 5, reps: 6 },
   ],
   estimate_from: { weight: weight + 5, reps: 6 },
+  win: null,
 });
 
 beforeEach(() => {

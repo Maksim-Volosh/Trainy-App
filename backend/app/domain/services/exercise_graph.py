@@ -6,6 +6,7 @@ from decimal import Decimal
 
 from app.domain.entities.workout import HistoryEntry, SetType
 from app.engine.config import IMPORT_WARMUP_SHARE, EngineConfig
+from app.engine.trend import RepsWin
 
 
 @dataclass(frozen=True)
@@ -19,6 +20,7 @@ class GraphPoint:
     best_by_reps: dict[int, Decimal]  # the heaviest weight done for exactly this many
     sets: list[tuple[Decimal, int]]  # (weight, reps) of the counted sets, in order
     estimate_from: tuple[Decimal, int] | None  # the set the estimate was taken from
+    win: RepsWin | None = None  # more repetitions than before at the same weight
 
 
 def _estimate(weight: Decimal, reps: int, config: EngineConfig) -> Decimal | None:

@@ -4,7 +4,7 @@ import pytest
 
 from app.domain.services.progress_message import ProgressLine, progress_message
 from app.engine.progress import Status
-from app.engine.trend import RepsDirection, reps_trend, shown_status
+from app.engine.trend import RepsDirection, reps_trend, reps_wins, shown_status
 from tests.unit.test_even_targets import CONFIG, day, weekly
 
 
@@ -67,3 +67,13 @@ def test_a_dip_with_the_reps_held_is_not_told_as_one(
 
     assert text is not None and head in text
     assert ("Так бывает" in text) is calm
+
+
+def test_wins_are_the_workouts_with_more_reps_than_before() -> None:
+    history = weekly((10, 9, 9), (10, 10, 9), (10, 9, 9), (10, 9, 9, 5))
+
+    wins = reps_wins(history, CONFIG)
+
+    assert [
+        (day.toordinal() - history[0].day.toordinal(), w.then, w.now) for day, w in wins.items()
+    ] == [(4, 28, 29)]

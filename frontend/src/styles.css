@@ -5369,6 +5369,16 @@ details.card.movable > summary .plan-text small {
   color: var(--hint);
 }
 
+.xg circle.win {
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 2;
+}
+
+.xg-win {
+  color: var(--good);
+}
+
 .way {
   display: grid;
   place-items: center;

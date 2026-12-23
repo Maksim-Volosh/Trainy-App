@@ -95,4 +95,5 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
     'The best set has not grown yet, but there are more reps at {weight}: {then} before, {now} now. That is growth too.',
   'why.repsKept': 'The best set is a little lower, but the reps at {weight} did not fall.',
   'summary.way.steady': 'Holding',
+  'graph.win': 'A win: at {weight} {then} → {now} {reps}.',
 };

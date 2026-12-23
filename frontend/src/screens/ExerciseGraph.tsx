@@ -2,9 +2,9 @@ import { useCallback, useState } from 'react';
 
 import { getExerciseGraph, type ExerciseGraph as Graph, type GraphPoint } from '../api/client';
 import { LoadError, Skeleton } from '../components';
-import { formatDate, formatNumber, weightText } from '../format';
+import { formatDate, formatNumber, formatWeight, weightText } from '../format';
 import { toDisplay } from '../units';
-import { t } from '../i18n';
+import { countForm, t } from '../i18n';
 import { useLoad } from '../useLoad';
 
 type Metric = 'estimate' | 'weight' | 'volume' | 'reps' | 'byReps';
@@ -172,6 +172,19 @@ function Chart({
             className="line"
             points={one.dots.map((d) => `${x(days[d.index].day)},${y(d.value)}`).join(' ')}
           />
+          {/* More reps than before at the same weight: a ring that a flat line does not show. */}
+          {series.length === 1 &&
+            one.dots.map((d) =>
+              days[d.index].win ? (
+                <circle
+                  key={`win-${d.index}`}
+                  cx={x(days[d.index].day)}
+                  cy={y(d.value)}
+                  r={8}
+                  className="win"
+                />
+              ) : null,
+            )}
           {one.dots.map((d) =>
             d.index === picked || days.length <= DENSE ? (
               <circle
@@ -382,6 +395,16 @@ export function ExerciseGraph({
                 );
               })}
             </ul>
+          )}
+          {series.length === 1 && days[at].win && (
+            <p className="hint xg-win">
+              {t('graph.win', {
+                weight: formatWeight(days[at].win.weight),
+                then: `${days[at].win.then}`,
+                now: `${days[at].win.now}`,
+                reps: t(`reps.${countForm(days[at].win.now)}`),
+              })}
+            </p>
           )}
           <Source point={days[at]} metric={metric} />
           <p className="week-row">

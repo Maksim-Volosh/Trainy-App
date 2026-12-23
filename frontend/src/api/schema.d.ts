@@ -2253,6 +2253,7 @@ export interface components {
       /** Sets */
       sets: components['schemas']['GraphSetResponse'][];
       estimate_from: components['schemas']['GraphSetResponse'] | null;
+      win: components['schemas']['RepsWinData'] | null;
     };
     /** GraphResponse */
     GraphResponse: {
@@ -3155,6 +3156,15 @@ export interface components {
       weeks: number;
       /** Workouts */
       workouts: components['schemas']['TrendWorkoutData'][];
+    };
+    /** RepsWinData */
+    RepsWinData: {
+      /** Weight */
+      weight: number;
+      /** Then */
+      then: number;
+      /** Now */
+      now: number;
     };
     /**
      * ReserveMode
