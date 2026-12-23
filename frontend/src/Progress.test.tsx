@@ -33,6 +33,8 @@ const row = (id: number, name: string, status: string, from: number | null, to: 
   workouts: 12,
   prior: null,
   reasons: [],
+  shown_status: status,
+  reps_trend: null as object | null,
 });
 
 test('the bad news comes first, with since when, and opens its card', async () => {
@@ -74,4 +76,31 @@ test('before any workout the page shows what the first ones will open', async ()
 
   expect(await screen.findByText('Твой первый разбор')).toBeTruthy();
   expect(screen.getByText('2-я: первое сравнение')).toBeTruthy();
+});
+
+test('more reps beside a standstill are marked, and tapped show the workouts', async () => {
+  server([
+    {
+      ...row(1, 'Жим', 'plateau', 60, 60),
+      shown_status: 'holding',
+      reps_trend: {
+        direction: 'up',
+        weight: 60,
+        then: 28,
+        now: 31,
+        weeks: 3,
+        workouts: [
+          { day: '2020-04-01', reps: [10, 9, 9] },
+          { day: '2020-04-22', reps: [11, 10, 10] },
+        ],
+      },
+    },
+  ]);
+  render(<ProgressScreen version={0} onOpen={vi.fn()} />);
+
+  fireEvent.click(await screen.findByRole('button', { name: /повторы растут/ }));
+
+  expect(screen.getByText('За 3 недели +3 повторения на 60 кг.')).toBeTruthy();
+  expect(screen.getByText('11, 10, 10')).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^держится/ })).toBeTruthy();
 });

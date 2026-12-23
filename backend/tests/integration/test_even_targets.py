@@ -134,3 +134,26 @@ async def test_one_exercise_can_go_back_to_the_former_way(
     await client.put(f"{url}/settings", json={**form, "even_targets": True}, headers=auth)
     card = (await client.get(url, params=params, headers=auth)).json()
     assert card["suggestion"]["targets"] is not None
+
+
+async def test_a_stuck_user_is_offered_the_next_weight_and_gets_used_to_it(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, _ = await make_program(client, auth)
+    await turn_on(client, auth)
+    history = [[12, 11, 11], [12, 11, 10], [11, 11, 10], [12, 11, 10], [11, 11, 11]]
+    for number, reps in enumerate(history):
+        await did(client, auth, days[number % 2], DAY + timedelta(days=3 * number), reps)
+
+    workout, url = await start(client, auth, days[1], DAY + timedelta(days=15))
+
+    suggestion = workout["exercises"][0]["suggestion"]
+    offered = [o for o in suggestion["options"] if o["choice"] == "stuck"]
+    assert suggestion["weight"] == 40
+    assert [o["weight"] for o in offered] == [42.5]
+
+    sent = await client.post(url, json=new_set(42.5, 7), headers=auth)
+
+    # A rep under the range on the weight just taken is part of getting used to it.
+    assert sent.json()["exercises"][0]["adjustment"]["code"] == "new_weight_ok"

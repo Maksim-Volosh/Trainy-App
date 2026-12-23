@@ -85,4 +85,14 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
     'This exercise works as before. Even sets can be turned on again in its settings.',
   'even.setting': 'Even sets',
   'even.settingHint': 'A goal for each set, say 11, 10, 10, instead of one range for all',
+  'status.repsUp': 'reps going up',
+  'progress.repsWeeks': '+{gain} {reps} at {weight} over {n} {weeks}.',
+  'progress.repsDays': '+{gain} {reps} at {weight} in a few days.',
+  'weeks.one': 'week',
+  'weeks.few': 'weeks',
+  'weeks.many': 'weeks',
+  'why.repsUp':
+    'The best set has not grown yet, but there are more reps at {weight}: {then} before, {now} now. That is growth too.',
+  'why.repsKept': 'The best set is a little lower, but the reps at {weight} did not fall.',
+  'summary.way.steady': 'Holding',
 };

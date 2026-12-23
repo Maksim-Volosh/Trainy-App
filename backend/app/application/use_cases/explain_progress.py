@@ -3,12 +3,14 @@ from datetime import date
 from decimal import Decimal
 
 from app.application.use_cases.get_progress import Scope
+from app.domain.entities.exercise import RecordType
 from app.domain.exceptions import ExerciseNotFoundError
 from app.domain.interfaces.exercise_repository import IExerciseRepository
 from app.domain.interfaces.exercise_settings_repository import IExerciseSettingsRepository
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
+from app.domain.services.even_targets import even_targets_on
 from app.domain.services.journal import body_of, map_performance_to_session, performances
 from app.domain.services.muscle_volume import HALF, planned_volume
 from app.domain.services.stage import Stage, active_program
@@ -17,6 +19,7 @@ from app.engine.config import EngineConfig
 from app.engine.progress import Progress, Status, best_set, judge_progress, strength
 from app.engine.reasons import Reason
 from app.engine.stage import PriorBest, prior_best
+from app.engine.trend import RepsDirection, RepsTrend, reps_trend, shown_status
 
 
 @dataclass(frozen=True)
@@ -39,6 +42,8 @@ class ProgressExplanation:
     reasons: tuple[Reason, ...]  # only where it is not growing
     trend: tuple[DayResult, ...]
     stage_paused_on: date | None
+    reps_trend: RepsTrend | None = None  # only with even targets on
+    shown_status: Status | None = None
 
 
 def _trend(progress: Progress, body: Decimal, config: EngineConfig) -> tuple[DayResult, ...]:
@@ -99,8 +104,15 @@ class ExplainProgress:
         stage = Stage(workouts, visible, program, today, self._config, planned)
         since = stage.start if scope == "stage" else None
         progress = judge_progress(history, today, self._config, body, since)
+        reps = None
+        coach = await self._preferences.get_coach(user_id)
+        if even_targets_on(coach, settings) and exercise.record_type == RecordType.WEIGHTED:
+            reps = reps_trend(history, self._config)
+        shown = shown_status(progress.status, reps)
         change = None
-        if (await self._preferences.get_settings(user_id)).plateau:
+        # Where the repetitions grow, nothing is advised to be changed.
+        growing_reps = reps is not None and reps.direction == RepsDirection.UP
+        if (await self._preferences.get_settings(user_id)).plateau and not growing_reps:
             days = [session.day for session in history]
             change = advise_change(progress.status, progress.since, days, today, self._config)
         return ProgressExplanation(
@@ -114,4 +126,6 @@ class ExplainProgress:
             else stage.reasons(exercise, done, body),
             trend=_trend(progress, body, self._config),
             stage_paused_on=stage.paused_on,
+            reps_trend=reps,
+            shown_status=shown,
         )

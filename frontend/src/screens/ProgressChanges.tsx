@@ -8,7 +8,7 @@ import { useLoad } from '../useLoad';
 type Status = ProgressChange['after'];
 // From the worst to the best, the same order as in the message of the bot.
 const ORDER: Status[] = ['decline', 'plateau', 'holding', 'slow', 'growing'];
-const WAY_ICONS = { better: 'up', worse: 'down', unclear: 'search' } as const;
+const WAY_ICONS = { better: 'up', worse: 'down', unclear: 'search', steady: 'minus' } as const;
 
 /** Whether a change is for the better; with little data on either side there is no telling. */
 function wayOf(before: Status, after: Status): keyof typeof WAY_ICONS {
@@ -26,7 +26,8 @@ export function ProgressChanges({ id }: { id: number }) {
       <h2>{t('summary.progress')}</h2>
       <ul>
         {changes.map((change) => {
-          const way = wayOf(change.before, change.after);
+          // Worse by the best set only: the repetitions went up or held.
+          const way = change.steady ? 'steady' : wayOf(change.before, change.after);
           return (
             <li key={change.exercise_id} className="progress-line">
               <span className={`way ${way}`} role="img" aria-label={t(`summary.way.${way}`)}>

@@ -114,7 +114,11 @@ async def get_progress_changes(
     changes = await container.get_progress_changes().execute(user.id, workout_id)
     return [
         ProgressChangeResponse(
-            exercise_id=c.exercise_id, name=c.name, before=c.before, after=c.after
+            exercise_id=c.exercise_id,
+            name=c.name,
+            before=c.before,
+            after=c.after,
+            steady=c.steady is not None,
         )
         for c in changes
     ]

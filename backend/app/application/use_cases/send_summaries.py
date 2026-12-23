@@ -1,7 +1,7 @@
 import logging
 from datetime import datetime
 
-from app.application.use_cases.get_progress import GetProgress
+from app.application.use_cases.get_progress import ExerciseProgress, GetProgress
 from app.domain.entities.preferences import SummaryTarget
 from app.domain.interfaces.messenger import IMessenger
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
@@ -15,8 +15,18 @@ from app.domain.services.weekly_summary import (
     summary_text,
 )
 from app.engine.progress import Status
+from app.engine.trend import RepsDirection
 
+REPS_MARK = {"ru": " (повторы)", "en": " (reps)"}
 _logger = logging.getLogger(__name__)
+
+
+def _grows_by_reps(row: ExerciseProgress) -> bool:
+    return (
+        row.reps_trend is not None
+        and row.reps_trend.direction == RepsDirection.UP
+        and row.status in (Status.HOLDING, Status.PLATEAU)
+    )
 
 
 class SendSummaries:
@@ -55,7 +65,12 @@ class SendSummaries:
         shown = [e for e in overview.exercises if e.after.performed_on in week_done]
 
         def names(*statuses: Status) -> list[str]:
-            return [e.name for e in shown if e.status in statuses]
+            return [
+                # Growth seen only in the repetitions is named as such.
+                e.name + (REPS_MARK[target.language] if _grows_by_reps(e) else "")
+                for e in shown
+                if (Status.GROWING if _grows_by_reps(e) else e.shown_status) in statuses
+            ]
 
         summary = build_summary(
             workouts,

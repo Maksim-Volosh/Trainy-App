@@ -4,7 +4,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel
 
-from app.api.schemas.progress import PriorBestResponse, ReasonResponse
+from app.api.schemas.progress import PriorBestResponse, ReasonResponse, RepsTrendData
 from app.application.use_cases.explain_progress import ProgressExplanation
 from app.engine.change import Change
 from app.engine.progress import LowData, Point, Status
@@ -49,6 +49,8 @@ class WhyResponse(BaseModel):
     exercise_paused_on: date | None = None
     exercise_back_on: date | None = None
     change: Change | None
+    shown_status: Status
+    reps_trend: RepsTrendData | None
 
 
 def _kilograms(value: Decimal) -> float:
@@ -70,6 +72,10 @@ def _map_point(point: Point | None) -> LevelData | None:
 def map_explanation_to_response(found: ProgressExplanation) -> WhyResponse:
     progress = found.progress
     return WhyResponse(
+        shown_status=found.shown_status or found.progress.status,
+        reps_trend=None
+        if found.reps_trend is None
+        else RepsTrendData.model_validate(asdict(found.reps_trend)),
         status=progress.status,
         since=progress.since,
         low_data=progress.low_data,

@@ -206,6 +206,7 @@ class ProgressChangeResponse(BaseModel):
     name: str
     before: Status
     after: Status
+    steady: bool  # worse by the best set, but the repetitions went up or held
 
 
 class WorkoutResponse(BaseModel):

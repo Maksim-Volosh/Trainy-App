@@ -1874,4 +1874,14 @@ export const ru = {
     'Для этого упражнения всё как раньше. Ровные подходы можно включить в его настройках.',
   'even.setting': 'Ровные подходы',
   'even.settingHint': 'Цель по подходам, например 11, 10, 10, вместо одного диапазона на все',
+  'status.repsUp': 'повторы растут',
+  'progress.repsWeeks': 'За {n} {weeks} +{gain} {reps} на {weight}.',
+  'progress.repsDays': 'За несколько дней +{gain} {reps} на {weight}.',
+  'weeks.one': 'неделю',
+  'weeks.few': 'недели',
+  'weeks.many': 'недель',
+  'why.repsUp':
+    'Лучший подход пока не вырос, но повторов на {weight} больше: было {then}, стало {now}. Это тоже рост.',
+  'why.repsKept': 'Лучший подход чуть ниже, но повторы на {weight} не упали.',
+  'summary.way.steady': 'Держится',
 } as const;

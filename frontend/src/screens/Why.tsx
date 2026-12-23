@@ -11,6 +11,19 @@ import { reasonText } from './Stage';
 import { SuggestionBlock } from './SuggestionBlock';
 import { isScattered, TrendChart } from './Trend';
 
+/** What the repetitions add to a standstill or a dip, when they soften it. */
+function repsLine(why: Why): string | null {
+  const trend = why.reps_trend;
+  if (!trend || why.status === 'growing' || why.status === 'slow') return null;
+  const values = {
+    weight: formatWeight(trend.weight),
+    then: `${trend.then}`,
+    now: `${trend.now}`,
+  };
+  if (trend.direction === 'up' && trend.now > trend.then) return t('why.repsUp', values);
+  return why.status === 'decline' && trend.direction !== 'down' ? t('why.repsKept', values) : null;
+}
+
 function verdict(why: Why): string | string[] {
   const { status, low_data, then, now, since, last_date, stage_start, workouts } = why;
   if (status === 'low_data') {
@@ -33,6 +46,8 @@ function verdict(why: Why): string | string[] {
     now: formatWeight(now.level),
   };
   // The comparison and what follows from it, each in its own paragraph.
+  // A softened status is said by the line about the repetitions, not by the words of a dip.
+  if (why.shown_status !== status) return [t('why.compare', values)];
   return [t('why.compare', values), t(`why.${status}`, values)];
 }
 
@@ -110,7 +125,7 @@ function Todo(props: Props & { why: Why }) {
 function Explanation({ why, ...props }: Props & { why: Why }) {
   return (
     <>
-      {[verdict(why)].flat().map((part) => (
+      {[verdict(why), repsLine(why) ?? []].flat().map((part) => (
         <p key={part}>{part}</p>
       ))}
       {why.trend.length > 0 && (

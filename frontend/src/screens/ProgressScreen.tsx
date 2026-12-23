@@ -7,6 +7,7 @@ import { formatStatus, today, weightText } from '../format';
 import { t } from '../i18n';
 import { useLoad } from '../useLoad';
 import { priorText, Reasons } from './Stage';
+import { RepsMark, worthMarking } from './RepsMark';
 import { WhySheet } from './Why';
 import { Icon } from '../icons';
 
@@ -66,7 +67,7 @@ function Ladder() {
 }
 
 function conclusion(exercises: ExerciseProgress[]): string {
-  const groups = exercises.map((row) => groupOf(row.status));
+  const groups = exercises.map((row) => groupOf(row.shown_status));
   const total = groups.filter((group) => group !== 'low_data').length;
   if (!total) return '';
   const down = groups.filter((group) => group === 'decline').length;
@@ -135,7 +136,7 @@ export function ProgressScreen({ version, onOpen }: Props) {
       )}
       {wanted && !found.length && <p className="hint">{t('progress.notFound')}</p>}
       {GROUPS.map((group) => {
-        const rows = found.filter((row) => groupOf(row.status) === group);
+        const rows = found.filter((row) => groupOf(row.shown_status) === group);
         if (!rows.length) return null;
         return (
           <section key={group}>
@@ -151,14 +152,20 @@ export function ProgressScreen({ version, onOpen }: Props) {
                   <div className="marks">
                     <button
                       type="button"
-                      className={`status ${row.status}`}
+                      className={`status ${row.shown_status}`}
                       data-coach="status"
                       aria-haspopup="dialog"
                       onClick={() => setWhy(row.exercise_id)}
                     >
-                      {formatStatus(row.status, row.since)} · {t('why.open')}
+                      {/* A softened status has no date of its own to be dated from. */}
+                      {formatStatus(
+                        row.shown_status,
+                        row.shown_status === row.status ? row.since : null,
+                      )}{' '}
+                      · {t('why.open')}
                       <Icon name="chevronRight" />
                     </button>
+                    {worthMarking(row) && <RepsMark trend={worthMarking(row)!} />}
                   </div>
                 </li>
               ))}

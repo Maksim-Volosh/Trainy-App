@@ -2199,6 +2199,32 @@ button.status::after {
   color: var(--danger);
 }
 
+/* A small win beside the status: tapped, it shows the workouts it was seen in. */
+.status.reps-up {
+  gap: var(--s1);
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.reps-detail {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+
+.reps-detail ul {
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reps-detail li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  color: var(--hint);
+  font-variant-numeric: tabular-nums;
+}
+
 .status.superset {
   margin-left: var(--inset);
   background: var(--info-soft);
@@ -5357,6 +5383,11 @@ details.card.movable > summary .plan-text small {
 .way.better {
   background: var(--good-soft);
   color: var(--good);
+}
+
+.way.steady {
+  background: var(--raised);
+  color: var(--hint);
 }
 
 .way.worse {

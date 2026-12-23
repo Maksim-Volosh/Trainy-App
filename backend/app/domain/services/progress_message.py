@@ -7,7 +7,7 @@ from app.domain.services.bot_texts import PROGRESS_MESSAGE, PROGRESS_STATUS, UNI
 # More exercises than this do not read as a message.
 _MOST = 8
 _ORDER = ("decline", "plateau", "holding", "slow", "growing")  # from the worst to the best
-_GROUPS = ("better", "worse", "first", "unclear")
+_GROUPS = ("better", "steady", "worse", "first", "unclear")
 _ARROWS = {"better": "⬆️", "worse": "⬇️"}
 POUNDS_PER_KG = Decimal("2.20462")
 
@@ -19,6 +19,7 @@ class ProgressLine:
     after: str
     level_before: Decimal | None = None  # kilograms for one repetition
     level_after: Decimal | None = None
+    steady: str | None = None  # "up" or "flat": worse by the best set only
 
 
 def _number(kg: Decimal, unit: str, language: str) -> str:
@@ -33,7 +34,9 @@ def _group(change: ProgressLine) -> str:
         return "first"
     if change.after == "low_data":
         return "unclear"
-    return "better" if _ORDER.index(change.after) > _ORDER.index(change.before) else "worse"
+    if _ORDER.index(change.after) > _ORDER.index(change.before):
+        return "better"
+    return "steady" if change.steady else "worse"
 
 
 def _level(change: ProgressLine, group: str, language: str, unit: str) -> str | None:
@@ -54,6 +57,9 @@ def _item(change: ProgressLine, group: str, language: str, unit: str) -> str:
     lines = [f"<b>{escape(change.name, quote=False)}</b>"]
     if group == "first":
         lines.append(words[change.after])
+    elif group == "steady":
+        kept = pick(PROGRESS_MESSAGE, language)[f"steady_{change.steady}"]
+        lines.append(f"{words[change.before]} → {words[change.after]} · {kept}")
     elif group in _ARROWS:
         lines.append(f"{_ARROWS[group]} {words[change.before]} → {words[change.after]}")
         level = _level(change, group, language, unit)

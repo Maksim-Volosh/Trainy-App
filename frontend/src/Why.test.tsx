@@ -27,6 +27,8 @@ const why = {
   reasons: [],
   stage_paused_on: null,
   change: null,
+  shown_status: 'decline',
+  reps_trend: null,
   trend: ['2020-04-18', '2020-11-02'].map((date, i) => ({
     date,
     e1rm: i ? 82 : 91,
@@ -90,6 +92,7 @@ test('after a pause it says why there is no verdict', async () => {
   show({
     ...why,
     status: 'low_data',
+    shown_status: 'low_data',
     since: null,
     low_data: 'returning',
     then: null,
@@ -129,6 +132,7 @@ test('a pause and the reasons are told only where something stands in the way', 
   show({
     ...why,
     status: 'growing',
+    shown_status: 'growing',
     stage_start: '2020-09-03',
     stage_paused_on: '2020-07-16',
     prior: { day: '2020-04-18', weight: 70, reps: 10, regained: true },
@@ -144,6 +148,7 @@ test('a pause says what it may do to growth', async () => {
   show({
     ...why,
     status: 'slow',
+    shown_status: 'slow',
     stage_start: '2020-09-03',
     stage_paused_on: '2020-07-16',
     prior: { day: '2020-04-18', weight: 70, reps: 10, regained: false },
@@ -163,6 +168,7 @@ test('the chart shows the two groups that are compared', async () => {
   show({
     ...why,
     status: 'growing',
+    shown_status: 'growing',
     trend: six,
     then: { ...point, day: '2020-11-03', level: 80 },
     now: { ...point, level: 88 },
@@ -178,6 +184,7 @@ test('the reasons are told in the conclusion, once and without a list of their o
   show({
     ...why,
     status: 'plateau',
+    shown_status: 'plateau',
     reasons: [
       { code: 'irregular', count: null, total: null, value: 1.2, muscle: null, day: null },
       { code: 'rare', count: 5, total: 12, value: null, muscle: null, day: null },
@@ -196,7 +203,7 @@ test('says so when the results jump about', async () => {
     weight: 70,
     reps: 8,
   }));
-  show({ ...why, status: 'plateau', trend: spread });
+  show({ ...why, status: 'plateau', shown_status: 'plateau', trend: spread });
 
   expect(await screen.findByText(/Результаты скачут, старайся делать ровные подходы/)).toBeTruthy();
 });
@@ -208,7 +215,7 @@ test('a steady chart does not claim that the results jump about', async () => {
     weight: 70,
     reps: 8,
   }));
-  show({ ...why, status: 'plateau', trend: steady });
+  show({ ...why, status: 'plateau', shown_status: 'plateau', trend: steady });
 
   expect(await screen.findByText(/5 ноября 2020: 70 кг × 8/)).toBeTruthy();
   expect(screen.queryByText(/Результаты скачут/)).toBeNull();

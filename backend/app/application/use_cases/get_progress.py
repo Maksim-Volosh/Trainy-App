@@ -10,6 +10,7 @@ from app.domain.interfaces.exercise_settings_repository import IExerciseSettings
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
+from app.domain.services.even_targets import even_targets_on
 from app.domain.services.journal import (
     Performance,
     body_of,
@@ -24,6 +25,7 @@ from app.engine.progress import Point, Progress, Status
 from app.engine.reasons import Reason, ReasonCode
 from app.engine.records import estimate_max
 from app.engine.stage import PriorBest, prior_best
+from app.engine.trend import RepsTrend, reps_trend, shown_status
 from app.engine.types import Kind
 
 # The screen always looks this far back, the current week included.
@@ -53,6 +55,9 @@ class ExerciseProgress:
     level: Decimal | None = None  # the typical result now, as a weight for one repetition
     sessions: int = 0  # all workouts with the exercise, however few
     first: Result | None = None  # the best set of the first of them: the point to count from
+    # Only with even targets on; without them the status is shown as it is.
+    reps_trend: RepsTrend | None = None
+    shown_status: Status = Status.LOW_DATA
 
 
 @dataclass(frozen=True)
@@ -150,6 +155,7 @@ class GetProgress:
         program = await active_program(self._programs, user_id)
         stage = Stage(workouts, visible, program, today, self._config)
         since = stage.start if scope == "stage" else None
+        coach = await self._preferences.get_coach(user_id)
         rows = []
         for exercise_id in {item.exercise_id for w in workouts for item in w.exercises}:
             exercise = visible.get(exercise_id)
@@ -175,6 +181,11 @@ class GetProgress:
             if after is None:  # nothing but warm-ups
                 continue
             sessions = tuple(map_performance_to_session(p) for p in done)
+            trend = None
+            if even_targets_on(coach, own):
+                # A newcomer is told of more repetitions from the second workout on.
+                fewest = 2 if progress.status == Status.LOW_DATA else 3
+                trend = reps_trend(sessions, self._config, fewest)
             row = ExerciseProgress(
                 exercise_id,
                 exercise.name,
@@ -190,11 +201,13 @@ class GetProgress:
                 level=None if progress.now is None else progress.now.level,
                 sessions=_run_length(progress, len(done)),
                 first=self._best(_run_first(progress, done)),
+                reps_trend=trend,
+                shown_status=shown_status(progress.status, trend),
             )
             rows.append((done[-1].day, row))
         rows.sort(key=lambda row: (-row[0].toordinal(), row[1].name, row[1].exercise_id))
         shown = [row for _, row in rows]
-        stuck = [r for r in shown if r.status not in (Status.GROWING, Status.LOW_DATA)]
+        stuck = [r for r in shown if r.shown_status not in (Status.GROWING, Status.LOW_DATA)]
         shared = stage.reasons(
             None, [], regained=all(not r.prior or r.prior.regained for r in stuck)
         )

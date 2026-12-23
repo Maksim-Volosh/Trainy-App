@@ -40,7 +40,12 @@ class TellProgress:
             return progress_message(
                 [
                     ProgressLine(
-                        c.name, c.before.value, c.after.value, c.level_before, c.level_after
+                        c.name,
+                        c.before.value,
+                        c.after.value,
+                        c.level_before,
+                        c.level_after,
+                        None if c.steady is None else c.steady.value,
                     )
                     for c in changes
                 ],

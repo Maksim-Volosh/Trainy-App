@@ -2030,6 +2030,8 @@ export interface components {
       /** Sessions */
       sessions: number;
       first: components['schemas']['ProgressResultResponse'] | null;
+      shown_status: components['schemas']['Status'];
+      reps_trend: components['schemas']['RepsTrendData'] | null;
     };
     /** ExerciseRequest */
     ExerciseRequest: {
@@ -2975,6 +2977,8 @@ export interface components {
       name: string;
       before: components['schemas']['Status'];
       after: components['schemas']['Status'];
+      /** Steady */
+      steady: boolean;
     };
     /** ProgressResponse */
     ProgressResponse: {
@@ -3123,12 +3127,34 @@ export interface components {
       /** Weight */
       weight: number;
     };
+    /**
+     * RepsDirection
+     * @enum {string}
+     */
+    RepsDirection: 'up' | 'flat' | 'down';
     /** RepsRange */
     RepsRange: {
       /** Low */
       low: number;
       /** High */
       high: number;
+    };
+    /**
+     * RepsTrendData
+     * @description Repetitions at the latest weight, earlier against of late.
+     */
+    RepsTrendData: {
+      direction: components['schemas']['RepsDirection'];
+      /** Weight */
+      weight: number;
+      /** Then */
+      then: number;
+      /** Now */
+      now: number;
+      /** Weeks */
+      weeks: number;
+      /** Workouts */
+      workouts: components['schemas']['TrendWorkoutData'][];
     };
     /**
      * ReserveMode
@@ -3643,6 +3669,16 @@ export interface components {
       /** Reps */
       reps: number;
     };
+    /** TrendWorkoutData */
+    TrendWorkoutData: {
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Reps */
+      reps: number[];
+    };
     /** UserResponse */
     UserResponse: {
       /** First Name */
@@ -3781,6 +3817,8 @@ export interface components {
       /** Exercise Back On */
       exercise_back_on?: string | null;
       change: components['schemas']['Change'] | null;
+      shown_status: components['schemas']['Status'];
+      reps_trend: components['schemas']['RepsTrendData'] | null;
     };
     /** WorkoutDetailsRequest */
     WorkoutDetailsRequest: {

@@ -58,6 +58,7 @@ from app.engine.targets import during, verdict
 from app.engine.types import (
     Addons,
     BreakReason,
+    Choice,
     Code,
     ExerciseVerdict,
     PersonalBreak,
@@ -395,7 +396,11 @@ class WorkoutViewBuilder:
             if adapting is not None and added.main == adapting.code:
                 new_weight_from = Decimal(adapting.params["former"])
             if decision.weight != added.weight:
-                new_weight_from = None
+                # The weight offered to a stuck user is as new as one the reps have earned.
+                stuck = any(
+                    o.choice == Choice.STUCK and o.weight == decision.weight for o in added.options
+                )
+                new_weight_from = added.weight if stuck else None
             suggestion = replace(suggestion, decision=decision)
             done_counted = counted(done)
             topped = _topped(done, target)

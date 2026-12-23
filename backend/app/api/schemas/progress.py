@@ -9,6 +9,7 @@ from app.domain.entities.exercise import Muscle
 from app.domain.services.history_insights import HistoryInsights, MuscleShare
 from app.engine.progress import Status
 from app.engine.reasons import ReasonCode
+from app.engine.trend import RepsDirection
 
 
 class ProgressResultResponse(BaseModel):
@@ -34,6 +35,22 @@ class ReasonResponse(BaseModel):
     since: date | None
 
 
+class TrendWorkoutData(BaseModel):
+    day: date
+    reps: list[int]
+
+
+class RepsTrendData(BaseModel):
+    """Repetitions at the latest weight, earlier against of late."""
+
+    direction: RepsDirection
+    weight: float
+    then: int
+    now: int
+    weeks: int
+    workouts: list[TrendWorkoutData]  # oldest first
+
+
 class ExerciseProgressResponse(BaseModel):
     exercise_id: int
     name: str
@@ -46,6 +63,8 @@ class ExerciseProgressResponse(BaseModel):
     reasons: list[ReasonResponse]
     sessions: int
     first: ProgressResultResponse | None
+    shown_status: Status  # softer than the status while the repetitions hold
+    reps_trend: RepsTrendData | None
 
 
 class WeekResponse(BaseModel):
