@@ -638,6 +638,7 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
       filled: false,
       open_last: true,
       stale: 0,
+      stalled: 0,
     },
     weight: heavier.weight,
     main: 'took_weight',

@@ -40,9 +40,13 @@ export function verdictLines(verdict: Verdict): VerdictLines {
           ? 'verdict.raise_held_sick'
           : code === 'same' && params.held
             ? 'verdict.same_held'
-            : (code === 'below' || code === 'missed') && params.moved
-              ? `verdict.${code}_moved`
-              : `verdict.${code}`;
+            : code === 'same' && params.less
+              ? 'verdict.same_close'
+              : code === 'goal_met' && params.done
+                ? 'verdict.goal_met_short'
+                : (code === 'below' || code === 'missed') && params.moved
+                  ? `verdict.${code}_moved`
+                  : `verdict.${code}`;
   return {
     text: t(key, values),
     over: params.over ? t('verdict.over', { reps: params.over, high: params.high }) : null,

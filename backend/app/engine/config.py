@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "28"
+ENGINE_VERSION = "29"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -155,11 +155,15 @@ class EngineConfig:
     # A workout this many repetitions (or one a set, if more) under the best before it is weak;
     # two weak ones running bring the goal down.
     weak_gap_min: int = 2
-    # Close to the top (at most this many repetitions a set short of it, plus two in all) for
+    # A workout at most this many repetitions under the best is a level held, not a bad day.
+    close_reps: int = 1
+    # Close to the top (at most this many repetitions a set short of it, less one in all) for
     # this many workouts with no new best: a heavier weight is offered, never taken on its own.
     near_top_missing: int = 2
     stuck_workouts: int = 4
     stuck_lookback: int = 8
+    # At any level, every time this many workouts running brought no new best: what to change.
+    stalled_workouts: int = 6
     # Repetitions at one weight over the latest workouts: the trend that softens the status.
     reps_trend_sessions: int = 6
     reps_trend_up: int = 1

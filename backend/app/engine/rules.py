@@ -207,12 +207,35 @@ def stuck_streak(
         total, done = set_total(session, facts, ceiling)
         if at == weight and done >= target.sets and session.day not in facts.excused_days:
             totals.append(total)
-    near = target.sets * (ceiling - config.near_top_missing) + 2
+    near = target.sets * (ceiling - config.near_top_missing) + 1
     streak = 0
     for index in range(len(totals) - 1, 0, -1):
         if totals[index] < near or totals[index] > max(totals[:index]):
             break
         streak += 1
+    return streak
+
+
+def stalled_streak(
+    history: tuple[Session, ...], facts: Facts, weight: Decimal, ceiling: int
+) -> int:
+    """The latest full workouts running at the weight with no new best, at any level.
+
+    Another weight starts the count anew; excused and short workouts are passed over.
+    """
+    target = facts.target
+    best, streak = 0, 0
+    for session in history:
+        if working_weight(session, target.scheme, target.reps_low, target.reps_high) != weight:
+            best, streak = 0, 0
+            continue
+        total, done = set_total(session, facts, ceiling)
+        if done < target.sets or session.day in facts.excused_days:
+            continue
+        if total > best:
+            best, streak = total, 0
+        else:
+            streak += 1
     return streak
 
 

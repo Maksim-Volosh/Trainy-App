@@ -3538,6 +3538,8 @@ export interface components {
       open_last: boolean;
       /** Stale */
       stale: number;
+      /** Stalled */
+      stalled: number;
     };
     /** TemplateDayData */
     TemplateDayData: {

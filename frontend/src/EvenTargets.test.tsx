@@ -35,6 +35,7 @@ const SUGGESTION: Suggestion = {
     filled: false,
     open_last: true,
     stale: 0,
+    stalled: 0,
   },
 };
 
@@ -136,6 +137,8 @@ test.each([
   ['below', { targets: '11, 11, 10', moved: '1' }, /В следующий раз 11, 11, 10/],
   ['missed', { low: '8', targets: '11, 11, 10', moved: '1' }, /тот же вес: 11, 11, 10/],
   ['same', { total: '24', held: '1' }, /Уровень держим: 24/],
+  ['same', { total: '30', less: '1' }, /Почти как в лучшей.*30, на 1 меньше/],
+  ['goal_met', { total: '22', more: '1', done: '2', sets: '3' }, /22 повторения за 2 из 3/],
 ] as const)('the words of %s agree with the next goal', async (code, params, words) => {
   Object.assign(workout.exercises[0], {
     sets: [set(31, 10), set(32, 10), set(33, 9)],
@@ -158,6 +161,14 @@ test('offers to stay or to try the next weight to someone stuck', async () => {
   expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('62,5');
   expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('8');
   expect(screen.getByText('62,5 кг × от 8')).toBeTruthy();
+});
+
+test('tells someone standing still what to change', async () => {
+  workout.exercises[0].suggestion!.targets!.stalled = 6;
+  await open();
+
+  expect(screen.getByText(/Уже 6 тренировок с этим весом без нового лучшего/)).toBeTruthy();
+  expect(screen.queryByText(/Попробовать/)).toBeNull();
 });
 
 test('explains before going back to the former targets', async () => {

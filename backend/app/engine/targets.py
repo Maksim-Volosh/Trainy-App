@@ -9,7 +9,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from app.engine.config import EngineConfig
-from app.engine.rules import planned_sets, rest_of_muscles, set_total, stuck_streak
+from app.engine.rules import planned_sets, rest_of_muscles, set_total, stalled_streak, stuck_streak
 from app.engine.sets import counted, counted_sets, working_weight
 from app.engine.types import (
     Choice,
@@ -35,9 +35,11 @@ _CAREFUL = (Code.SHORT_SICK, Code.SHORT_INJURY, Code.PAIN_HOLD, Code.READINESS_H
 @dataclass(frozen=True)
 class _Done:
     day: date
-    total: int
+    total: int  # with the missing sets, if any, taken as the last one done
     excused: bool
-    filled: bool
+    sets: int
+    reps: int  # of the sets really done
+    mixed: bool = False  # sets with other weights too: a ladder, not fewer sets
 
 
 def split(total: int, sets: int, low: int) -> tuple[int, ...]:
@@ -71,13 +73,13 @@ def _since_reset(facts: Facts, config: EngineConfig) -> tuple[Session, ...]:
 
 
 def _window(facts: Facts, weight: Decimal, ceiling: int, config: EngineConfig) -> list[_Done]:
-    """Up to three latest full workouts at the weight, oldest first; without any, the latest
-    short one with its missing sets taken as the last one done."""
+    """Up to three latest full workouts at the weight, oldest first; without any, as many of
+    those with fewer sets: as few as the latest one had. Of ladders only the latest counts."""
     target = facts.target
     oldest = facts.today - timedelta(days=config.familiar_days)
     excused = {*facts.excused_days, *facts.unwell_days}
     full: dict[date, _Done] = {}
-    short: _Done | None = None
+    short: dict[date, _Done] = {}
     for session in _since_reset(facts, config)[-config.target_lookback_workouts :]:
         if session.day < oldest or _weight_of(session, facts) != weight:
             continue
@@ -85,13 +87,23 @@ def _window(facts: Facts, weight: Decimal, ceiling: int, config: EngineConfig) -
         if done >= target.sets:
             # Of two workouts on one day the better one stands for it.
             if session.day not in full or total >= full[session.day].total:
-                full[session.day] = _Done(session.day, total, session.day in excused, False)
+                full[session.day] = _Done(session.day, total, session.day in excused, done, total)
         elif done:
             last = min(planned_sets(session, facts)[-1].reps, ceiling)
             filled = total + last * (target.sets - done)
-            short = _Done(session.day, filled, session.day in excused, True)
-    window = [full[day] for day in sorted(full)][-config.target_window :]
-    return window or ([short] if short else [])
+            if session.day not in short or filled >= short[session.day].total:
+                mixed = len(counted_sets(session)) > done
+                short[session.day] = _Done(
+                    session.day, filled, session.day in excused, done, total, mixed
+                )
+    window = [full[day] for day in sorted(full)]
+    if not window and short:
+        ordered = [short[day] for day in sorted(short)]
+        latest = ordered[-1]
+        if latest.mixed:
+            return [latest]
+        window = [done for done in ordered if done.sets == latest.sets and not done.mixed]
+    return window[-config.target_window :]
 
 
 def _basis(window: list[_Done], gap: int) -> tuple[int, bool]:
@@ -140,9 +152,16 @@ def set_targets(
             filled=False,
             open_last=not careful,
             stale=0,
+            stalled=0,
+            short_sets=None,
+            short_best=None,
         )
     best, lowered = _basis(window, max(config.weak_gap_min, target.sets))
     goal = best if careful else min(best + 1, target.sets * ceiling)
+    since = _since_reset(facts, config)
+    stalled = stalled_streak(since, facts, weight, ceiling)
+    fewer = window[-1].sets < target.sets
+    habit = fewer and not window[-1].mixed
     return SetTargets(
         mode=TargetMode.CAREFUL if careful else TargetMode.GROW,
         reps=split(goal, target.sets, target.reps_low),
@@ -151,9 +170,12 @@ def set_targets(
         best=best,
         basis=tuple(done.day for done in window),
         lowered=lowered,
-        filled=any(done.filled for done in window),
+        filled=fewer,
         open_last=not careful,
-        stale=stuck_streak(_since_reset(facts, config), facts, weight, ceiling, config),
+        stale=stuck_streak(since, facts, weight, ceiling, config),
+        stalled=0 if careful or stalled % config.stalled_workouts else stalled,
+        short_sets=window[-1].sets if habit else None,
+        short_best=max(done.reps for done in window[1 if lowered else 0 :]) if habit else None,
     )
 
 
@@ -215,6 +237,7 @@ def verdict(
     low: int,
     high: int,
     later: Suggestion,
+    config: EngineConfig,
     *,
     new_weight: bool,
     first_time_with_it: bool,
@@ -223,11 +246,14 @@ def verdict(
     """The last word on an exercise, agreeing with what will be said next time.
 
     `later` is the suggestion of the next workout, today's sets counted. None until every
-    planned set is done with the weight, or when there is nothing to compare them with.
+    planned set is done with the weight, or when there is nothing to compare them with. Someone
+    who keeps doing fewer sets is judged by those: the caller asks once the workout is over.
     """
     sets = len(targets.reps)
-    reps = [s.reps for s in counted(today) if s.weight == weight][:sets]
-    if later.weight is None or len(reps) < sets:
+    done = counted(today)
+    reps = [s.reps for s in done if s.weight == weight][:sets]
+    short = len(reps) < sets and targets.short_sets == len(reps) == len(done)
+    if later.weight is None or (len(reps) < sets and not short):
         return None
     params: dict[str, str] = {}
     if reps[-1] > targets.ceiling:
@@ -268,15 +294,18 @@ def verdict(
         return said(VerdictCode.NEW_FIRST, weight=weight)
     if min(reps) < low:
         return said(VerdictCode.MISSED, low=low, **moved)
-    if targets.best is None or targets.goal is None:
+    best = targets.short_best if short else targets.best
+    if best is None:
         return None
     total = sum(min(r, targets.ceiling) for r in reps)
-    if total > targets.best and total >= targets.goal:
-        return said(VerdictCode.GOAL_MET, total=total, more=total - targets.best)
-    if total >= targets.best:
+    if total > best:
+        fewer = {"done": len(reps), "sets": sets} if short else {}
+        return said(VerdictCode.GOAL_MET, total=total, more=total - best, **fewer)
+    if total >= best - config.close_reps:
         # With pain or sickness the best is counted anew: it is the level kept, not a best.
         held = {"held": 1} if targets.mode == TargetMode.CAREFUL else {}
-        return said(VerdictCode.SAME, total=total, **held)
+        close = {"less": best - total} if total < best else {}
+        return said(VerdictCode.SAME, total=total, **held, **close)
     if later.targets is not None and later.targets.lowered:
         return said(VerdictCode.LOWERED)
     return said(VerdictCode.BELOW, **moved)

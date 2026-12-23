@@ -114,6 +114,7 @@ class TargetsData(BaseModel):
     filled: bool
     open_last: bool
     stale: int
+    stalled: int
 
 
 class SuggestionData(BaseModel):

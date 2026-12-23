@@ -143,7 +143,13 @@ function explainTargets(suggestion: Suggestion, but: boolean): string {
   }
   const heavier = suggestion.options.find((option) => option.choice === 'weight');
   let said: string;
-  if (targets.lowered) said = t('even.lowered', values);
+  if (targets.stalled > 0 && (main === 'add_reps' || main === 'missed_once')) {
+    said = t('even.stalled', {
+      ...values,
+      n: `${targets.stalled}`,
+      workouts: workoutsWord(targets.stalled),
+    });
+  } else if (targets.lowered) said = t('even.lowered', values);
   else if (main === 'more_reps' && heavier) {
     said = t('even.more_reps', {
       ...values,

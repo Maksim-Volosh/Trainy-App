@@ -407,7 +407,9 @@ class WorkoutViewBuilder:
             even = decision.targets
             full = (
                 even is not None
-                and sum(1 for s in done_counted if s.weight == decision.weight) >= target.sets
+                # Who keeps doing fewer sets hears about them once the workout is over.
+                and sum(1 for s in done_counted if s.weight == decision.weight)
+                >= (target.sets if workout.is_active else even.short_sets or target.sets)
             )
             if topped is not None or full:
                 after = [*before, workout]
@@ -445,6 +447,7 @@ class WorkoutViewBuilder:
                         target.reps_low,
                         target.reps_high,
                         later.decision,
+                        self._config,
                         new_weight=new_weight_from is not None or decision.main == Code.TOOK_WEIGHT,
                         first_time_with_it=adapting is None
                         and (new_weight_from is not None or decision.main == Code.TOOK_WEIGHT),

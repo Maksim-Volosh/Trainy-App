@@ -32,6 +32,8 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
     'Feeling so-so — we hold the level today: {targets}, not to failure. It still counts.',
   'even.stuck':
     '{n} {workouts} close to the top: your best is {best} of {max}. Try {next} — or stay and get to {high} in every set.',
+  'even.stalled':
+    '{n} {workouts} with this weight and no new best. It happens: the level holds. You can rest a minute longer between sets, make one workout lighter or swap the exercise for a similar one. Today {targets}.',
   'even.next': 'The weight goes up once every set reaches {high}: then {next}.',
   'even.why':
     'The goal is {goal} {word}: 1 more than the best of your recent workouts with {weight} ({best}). The weight goes up once every set reaches {high}.',
@@ -68,6 +70,10 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
   'verdict.same':
     'As the best of your latest workouts: {total}. Holding the level is a result too.',
   'verdict.below': 'It happens: sleep, food, the day. One workout decides nothing. Same goal.',
+  'verdict.goal_met_short':
+    '{total} {word} in {done} of {sets} sets, {more} more than the best of your latest workouts. A good step.',
+  'verdict.same_close':
+    'Almost the best of your latest workouts: {total}, {less} fewer. Holding the level is a result too.',
   'verdict.same_held': 'Holding the level: {total}. No more is needed right now.',
   'verdict.below_moved':
     'It happens: sleep, food, the day. One workout decides nothing. Next time {targets}.',

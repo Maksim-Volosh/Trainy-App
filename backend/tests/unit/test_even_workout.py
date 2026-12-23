@@ -94,6 +94,7 @@ def ended(
         8,
         12,
         suggest(after, CONFIG),
+        CONFIG,
         new_weight=False,
         first_time_with_it=False,
         pain=pain,
@@ -111,7 +112,8 @@ BEFORE = weekly((12, 10, 9))  # best 31, goal 32: 11, 11, 10
         ((12, 12, 12), 0, VerdictCode.RAISE_LIMIT),
         ((11, 11, 11), None, VerdictCode.GOAL_MET),
         ((11, 10, 10), None, VerdictCode.SAME),
-        ((11, 10, 9), None, VerdictCode.BELOW),
+        ((11, 10, 9), None, VerdictCode.SAME),  # one fewer is no bad day
+        ((10, 10, 9), None, VerdictCode.BELOW),
         ((8, 7, 7), None, VerdictCode.MISSED),
     ],
 )
@@ -172,6 +174,43 @@ def test_with_pain_the_level_is_kept_not_called_the_best() -> None:
 
     assert said is not None and said.code == VerdictCode.SAME and said.params["held"]
     assert usual is not None and "held" not in usual.params
+
+
+def test_the_level_held_a_repetition_short_is_told_so() -> None:
+    said = ended(BEFORE, 11, 10, 9)
+
+    assert said is not None and (said.params["total"], said.params["less"]) == ("30", "1")
+
+
+@pytest.mark.parametrize(
+    ("reps", "code"),
+    [
+        ((11, 11), VerdictCode.GOAL_MET),
+        ((11, 10), VerdictCode.SAME),
+        ((9, 9), VerdictCode.BELOW),
+        ((9, 7), VerdictCode.MISSED),
+    ],
+)
+def test_who_keeps_doing_fewer_sets_is_judged_by_them(
+    reps: tuple[int, ...], code: VerdictCode
+) -> None:
+    said = ended(weekly((10, 9), (11, 10), (10, 10)), *reps)
+
+    assert said is not None and said.code == code
+
+
+def test_a_ladder_is_not_fewer_sets() -> None:
+    ladder = replace(day(4), sets=(work("50", 12), work("60", 10), work("65", 6)))
+
+    assert ended((ladder, ladder), 10) is None
+
+
+def test_all_the_sets_after_fewer_are_judged_by_the_goal() -> None:
+    # 11 and 10 with the third set taken as the last one: best 31.
+    said = ended(weekly((11, 10)), 11, 11, 9)
+
+    assert said is not None and said.code == VerdictCode.SAME
+    assert "done" not in said.params
 
 
 def test_too_few_sets_get_no_verdict() -> None:

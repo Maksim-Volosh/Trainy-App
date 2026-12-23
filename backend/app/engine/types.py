@@ -236,9 +236,13 @@ class SetTargets:
     best: int | None
     basis: tuple[date, ...]  # the workouts the goal is built from
     lowered: bool  # two weak workouts running
-    filled: bool  # built from a workout with fewer sets than planned
+    filled: bool  # built from workouts with fewer sets than planned
     open_last: bool  # the last set is as many as can be done
     stale: int  # workouts near the top with no new best
+    stalled: int  # workouts at any level with no new best, told every few of them; otherwise 0
+    # The user keeps doing fewer sets than planned: how many, and their best sum of late.
+    short_sets: int | None
+    short_best: int | None
 
 
 class VerdictCode(StrEnum):

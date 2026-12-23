@@ -152,6 +152,33 @@ def test_stuck_for_long_offers_the_next_step_and_never_takes_it() -> None:
     assert run(*history, tried).main == Code.NEW_WEIGHT_AGAIN
 
 
+def test_near_the_top_begins_with_one_past_ten_a_set() -> None:
+    history = weekly((11, 10, 10), (11, 10, 10), (11, 10, 10), (11, 10, 10), (11, 10, 10))
+
+    assert [o.choice for o in run(*history).options] == [Choice.STUCK]
+    assert run(*weekly(*[(10, 10, 10)] * 5)).options == ()
+
+
+def test_every_sixth_workout_with_no_new_best_is_told() -> None:
+    def told(count: int, *more: Session) -> int:
+        targets = run(*weekly(*[(10, 9, 9)] * count), *more).targets
+        assert targets is not None
+        return targets.stalled
+
+    assert [told(count) for count in (6, 7, 8, 13)] == [0, 6, 0, 12]
+    assert told(7, day(1, 10, 10, 9)) == 0  # a new best
+    paused = run(*weekly(*[(10, 9, 9)] * 7), pain=True).targets
+    assert paused is not None and paused.stalled == 0
+
+
+def test_fewer_sets_running_build_the_goal_from_the_best_of_them() -> None:
+    made = run(*weekly((10, 9), (12, 11), (10, 9)))
+
+    assert made.targets is not None
+    assert (made.targets.goal, made.targets.reps) == (35, (12, 12, 11))
+    assert (made.targets.short_sets, made.targets.short_best) == (2, 23)
+
+
 @pytest.mark.parametrize(
     ("done", "left"),
     [

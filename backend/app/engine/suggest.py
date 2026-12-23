@@ -115,6 +115,9 @@ def _taken_targets(targets: SetTargets | None, low: int) -> SetTargets | None:
         lowered=False,
         filled=False,
         stale=0,
+        stalled=0,
+        short_sets=None,
+        short_best=None,
     )
 
 

@@ -112,6 +112,27 @@ async def test_the_exercise_ends_with_a_verdict(
     assert after[2]["next_time"] is None
 
 
+async def test_fewer_sets_every_time_get_their_verdict_after_the_workout(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, _ = await make_program(client, auth)
+    await turn_on(client, auth)
+    await did(client, auth, days[0], DAY, [11, 10])
+
+    workout, url = await start(client, auth, days[1], DAY + timedelta(days=3))
+    await client.post(url, json=new_set(40, 11), headers=auth)
+    sent = await client.post(url, json=new_set(40, 11), headers=auth)
+    # The third set may still come.
+    assert sent.json()["exercises"][0]["verdict"] is None
+
+    await client.post(f"/api/workouts/{workout['id']}/finish", headers=auth)
+    done = (await client.get(f"/api/workouts/{workout['id']}", headers=auth)).json()
+    verdict = done["exercises"][0]["verdict"]
+    assert verdict["code"] == "goal_met"
+    assert (verdict["params"]["done"], verdict["params"]["more"]) == ("2", "1")
+
+
 async def test_one_exercise_can_go_back_to_the_former_way(
     client: AsyncClient, make_init_data: InitDataFactory
 ) -> None:
