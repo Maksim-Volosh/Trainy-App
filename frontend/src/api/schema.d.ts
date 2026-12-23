@@ -3540,6 +3540,8 @@ export interface components {
       stale: number;
       /** Stalled */
       stalled: number;
+      /** Near Top */
+      near_top: boolean;
     };
     /** TemplateDayData */
     TemplateDayData: {
@@ -3857,6 +3859,8 @@ export interface components {
       /** Has Distance */
       has_distance: boolean;
       equipment: components['schemas']['Equipment'];
+      /** Needs Spotter */
+      needs_spotter: boolean;
       /** Step */
       step: number;
       /** Rest Seconds */

@@ -83,6 +83,7 @@ export const WORKOUT: Workout = {
       record_type: 'weighted',
       has_distance: false,
       equipment: 'barbell',
+      needs_spotter: false,
       step: 2.5,
       rest_seconds: 150,
       note: 'сиденье на 4',

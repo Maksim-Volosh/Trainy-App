@@ -639,6 +639,7 @@ function withTakenWeight(suggestion: Suggestion, weight: number | null): Suggest
       open_last: true,
       stale: 0,
       stalled: 0,
+      near_top: false,
     },
     weight: heavier.weight,
     main: 'took_weight',
@@ -762,7 +763,7 @@ export function ExerciseBlock(props: Props) {
     return {
       id,
       place,
-      // The open last set of the even targets; own numbers close it.
+      // The goal of the even targets is the least; own numbers are exact.
       openTo: edit.reps === undefined && 'open_to' in base ? base.open_to : null,
       reserve: edit.reserve ?? null,
       fields: {
@@ -1005,6 +1006,7 @@ export function ExerciseBlock(props: Props) {
         <SuggestionBlock
           suggestion={advice}
           exerciseId={item.exercise_id}
+          workoutId={active ? workoutId : undefined}
           history={item.recent}
           compact
           beginner={props.beginner}
@@ -1151,7 +1153,9 @@ export function ExerciseBlock(props: Props) {
             workDone === targets.reps.length - 1 && (
               <p className="hint">
                 {targets.open_last
-                  ? t('even.lastSet', { high: `${targets.ceiling}` })
+                  ? t(item.needs_spotter ? 'even.lastSetSpotter' : 'even.lastSet', {
+                      high: `${targets.ceiling}`,
+                    })
                   : t('even.lastSetCareful')}
               </p>
             )}
@@ -1208,9 +1212,7 @@ export function ExerciseBlock(props: Props) {
                     </span>
                     <span>
                       {weight === null ? '?' : formatWeight(weight)} × {row.fields.reps}
-                      {row.openTo != null &&
-                        row.openTo > Number(row.fields.reps) &&
-                        `–${row.openTo}`}
+                      {row.openTo != null && row.openTo > Number(row.fields.reps) && '+'}
                     </span>
                   </button>
                   {open && (

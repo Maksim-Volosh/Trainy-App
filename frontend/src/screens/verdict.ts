@@ -32,23 +32,12 @@ export function verdictLines(verdict: Verdict): VerdictLines {
     word: t(`reps.${countForm(Number(params.total ?? 0))}`),
   };
   const key: TranslationKey =
-    code === 'new_taken'
-      ? 'workout.newWeightTaken'
-      : code === 'new_first'
-        ? 'workout.newWeightFirst'
-        : code === 'raise_held' && params.why === 'sick'
-          ? 'verdict.raise_held_sick'
-          : code === 'same' && params.held
-            ? 'verdict.same_held'
-            : code === 'same' && params.less
-              ? 'verdict.same_close'
-              : code === 'goal_met' && params.done
-                ? 'verdict.goal_met_short'
-                : (code === 'below' || code === 'missed') && params.moved
-                  ? `verdict.${code}_moved`
-                  : `verdict.${code}`;
+    code === 'raise_held' && params.why === 'sick' ? 'verdict.raise_held_sick' : `verdict.${code}`;
+  // Close to the top the next weight is a choice, told once the result is.
+  const more = params.try && (code === 'goal_met' || code === 'same');
+  const text = t(key, values);
   return {
-    text: t(key, values),
+    text: more ? `${text} ${t('verdict.try', { next: weight(params.try) })}` : text,
     over: params.over ? t('verdict.over', { reps: params.over, high: params.high }) : null,
     praise: PRAISED.includes(code),
   };

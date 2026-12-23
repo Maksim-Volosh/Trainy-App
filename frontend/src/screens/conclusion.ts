@@ -1,7 +1,7 @@
 /** The engine names the main reason and what a limit took away; this puts them into words. */
 
 import type { Suggestion } from '../api/client';
-import { formatDate, formatWeight, paramText, weightText } from '../format';
+import { formatDate, formatWeight, paramText } from '../format';
 import { countForm, t, type TranslationKey } from '../i18n';
 
 type Reason = Suggestion['reasons'][number];
@@ -42,9 +42,10 @@ export const isNewWeight = (suggestion: Suggestion) => NEW_WEIGHT.includes(sugge
 export function repsText(suggestion: Suggestion): string {
   const { targets } = suggestion;
   if (targets) {
-    return targets.mode === 'new'
-      ? t('even.from', { reps: `${suggestion.reps_low}` })
-      : targets.reps.join(', ');
+    // «11+»: the goal is the least, up to the ceiling.
+    return targets.reps
+      .map((reps) => (targets.open_last && reps < targets.ceiling ? `${reps}+` : `${reps}`))
+      .join(', ');
   }
   if (isNewWeight(suggestion)) return `${suggestion.reps_low}`;
   return `${suggestion.reps_low}–${suggestion.reps_high}`;
@@ -99,7 +100,7 @@ function plain(suggestion: Suggestion, but = false): string {
 }
 
 /** A weight just added by the reps: the words about it name the new one. */
-const EARNED: readonly string[] = ['top_reached', 'all_done', 'far_above'];
+const EARNED: readonly string[] = ['top_reached', 'all_done', 'far_above', 'took_weight'];
 
 /** Why no growth is asked for today. */
 function carefulKey(suggestion: Suggestion): TranslationKey {
@@ -112,70 +113,57 @@ function carefulKey(suggestion: Suggestion): TranslationKey {
   return 'even.hold_pain';
 }
 
-/** With even targets the words go with the repetitions asked of every set. */
-function explainTargets(suggestion: Suggestion, but: boolean): string {
+/** With even targets the numbers stand above: the words are only what they do not say. */
+function explainTargets(suggestion: Suggestion, but: boolean, teach: boolean): string {
   const targets = suggestion.targets!;
-  const { main, weight, next_weight: next, reps_high: high } = suggestion;
+  const { main, reps_high: high } = suggestion;
   const values = {
-    targets: targets.reps.join(', '),
     low: `${suggestion.reps_low}`,
     high: `${targets.ceiling}`,
     base: `${high}`,
-    sets: `${suggestion.sets}`,
   };
   if (targets.mode === 'careful') return t(carefulKey(suggestion), values);
+  const stalled = { n: `${targets.stalled}`, workouts: workoutsWord(targets.stalled) };
   const stuck = suggestion.options.find((option) => option.choice === 'stuck');
   if (stuck) {
-    return t('even.stuck', {
-      ...values,
-      n: `${targets.stale}`,
-      workouts: workoutsWord(targets.stale),
-      best: `${targets.best}`,
-      max: `${targets.ceiling * suggestion.sets}`,
-      next: formatWeight(stuck.weight),
-    });
+    const next = formatWeight(stuck.weight);
+    return targets.near_top
+      ? t('even.nearTop', { ...values, next })
+      : t('even.stuck', { n: `${targets.stale}`, workouts: workoutsWord(targets.stale), next });
   }
+  // How hard to go is taught in the first workouts only: a line always there is not read.
+  const effort = teach && targets.reps.length > 1 ? ` ${t('even.effort')}` : '';
   if (targets.mode === 'new') {
-    if (EARNED.includes(main)) {
-      return t('even.new', { ...values, top: `${high}`, weight: formatWeight(weight!) });
-    }
-    return `${plain(suggestion, but)} ${t('even.newOther', values)}`;
+    const said = EARNED.includes(main) ? t('even.new', values) : plain(suggestion, but);
+    return `${said}${effort}`;
   }
   const heavier = suggestion.options.find((option) => option.choice === 'weight');
   let said: string;
   if (targets.stalled > 0 && (main === 'add_reps' || main === 'missed_once')) {
-    said = t('even.stalled', {
-      ...values,
-      n: `${targets.stalled}`,
-      workouts: workoutsWord(targets.stalled),
-    });
-  } else if (targets.lowered) said = t('even.lowered', values);
+    return t('even.stalled', stalled);
+  }
+  if (targets.lowered) said = t('even.lowered');
   else if (main === 'more_reps' && heavier) {
-    said = t('even.more_reps', {
-      ...values,
-      step: weightText(heavier.weight - weight!),
-      next: formatWeight(heavier.weight),
-    });
-  } else if (targets.ceiling > high && next != null) {
-    said = t('even.bigStep', { ...values, next: formatWeight(next) });
-  } else if (targets.filled && (main === 'add_reps' || main === 'sets_short')) {
-    said = t('even.filled', values);
-  } else if (main === 'add_reps') said = t('even.grow', values);
-  else if (main === 'missed_once') said = t('even.missed_once', values);
-  else if (main === 'limit_reached') said = t('even.limit', values);
-  else said = `${plain(suggestion, but)} ${t('even.aim', values)}`;
-  return targets.open_last ? `${said} ${t('even.lastOpen', values)}` : said;
+    said = t('even.more_reps', { ...values, next: formatWeight(heavier.weight) });
+  } else if (main === 'missed_once') said = t('even.missed_once');
+  else if (main === 'limit_reached') said = t('even.limit');
+  else if (targets.ceiling > high) said = t('even.bigStep', values);
+  else if (main === 'add_reps' || main === 'sets_short') said = t('even.grow');
+  else said = `${plain(suggestion, but)} ${t('even.grow')}`;
+  return `${said}${effort}`;
 }
 
-function explain(suggestion: Suggestion, but = false): string {
-  return suggestion.targets ? explainTargets(suggestion, but) : plain(suggestion, but);
+function explain(suggestion: Suggestion, but = false, teach = false): string {
+  return suggestion.targets ? explainTargets(suggestion, but, teach) : plain(suggestion, but);
 }
 
-export function conclusion(suggestion: Suggestion): string {
+export function conclusion(suggestion: Suggestion, teach = false): string {
   const wouldBe = offeredWouldBe(suggestion);
-  if (wouldBe === null) return explain(suggestion);
+  if (wouldBe === null) return explain(suggestion, false, teach);
   // After a break the weight that would have been is told first, as what the last workouts earned.
-  const earned = suggestion.reasons.some((r) => r.code === 'top_reached' || r.code === 'all_done');
+  const earned = suggestion.reasons.some(
+    (r) => (r.code === 'top_reached' && !r.params.near) || r.code === 'all_done',
+  );
   if (suggestion.main === 'break_reduce' && earned) {
     const would = t('coach.break_would_add', {
       would_be: formatWeight(wouldBe),

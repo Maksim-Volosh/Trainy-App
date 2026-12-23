@@ -36,12 +36,13 @@ const SUGGESTION: Suggestion = {
     open_last: true,
     stale: 0,
     stalled: 0,
+    near_top: false,
   },
 };
 
 const ROWS = [
-  { weight: 60, reps: 11, type: 'work', open_to: null },
-  { weight: 60, reps: 10, type: 'work', open_to: null },
+  { weight: 60, reps: 11, type: 'work', open_to: 12 },
+  { weight: 60, reps: 10, type: 'work', open_to: 12 },
   { weight: 60, reps: 10, type: 'work', open_to: 12 },
 ] as Workout['exercises'][0]['planned'];
 
@@ -98,15 +99,15 @@ async function open() {
 const rows = () =>
   [...document.querySelectorAll('.left-row span:last-child')].map((row) => row.textContent);
 
-test('asks for even sets and leaves the last one open', async () => {
+test('asks for even sets as the least to be done', async () => {
   await open();
 
-  expect(screen.getByText('60 кг × 11, 10, 10')).toBeTruthy();
-  expect(screen.getByText(/Не выжимай первый подход/)).toBeTruthy();
+  expect(screen.getByText('60 кг × 11+, 10+, 10+')).toBeTruthy();
+  expect(screen.getByText(/Это минимум, можно больше. В первых подходах оставляй/)).toBeTruthy();
   // Not even a beginner is told to beat last time beside the targets.
   expect(screen.queryByText(/Прошлый раз/)).toBeNull();
   expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('11');
-  expect(rows()).toEqual(['60 кг × 10', '60 кг × 10–12']);
+  expect(rows()).toEqual(['60 кг × 10+', '60 кг × 10+']);
 });
 
 test('says before the last set that it is open', async () => {
@@ -116,7 +117,7 @@ test('says before the last set that it is open', async () => {
   });
   await open();
 
-  expect(screen.getByText('Последний подход: сколько сможешь, до 12.')).toBeTruthy();
+  expect(screen.getByText('Последний: до отказа, но не больше 12.')).toBeTruthy();
 });
 
 test('closes the exercise with the verdict, not with a promise of its own', async () => {
@@ -127,19 +128,22 @@ test('closes the exercise with the verdict, not with a promise of its own', asyn
   });
   await open();
 
-  expect(screen.getByText('Все подходы по 12. Значит, пора 62,5 кг.')).toBeTruthy();
-  expect(screen.getByText(/13 — больше 12, засчитано/)).toBeTruthy();
+  expect(screen.getByText('Отлично! В следующий раз 62,5 кг.')).toBeTruthy();
+  expect(screen.getByText(/13, засчитано! Больше 12/)).toBeTruthy();
   expect(screen.queryByText(/повысим вес/)).toBeNull();
 });
 
 test.each([
-  ['below', { targets: '11, 11, 10' }, /Цель та же/],
-  ['below', { targets: '11, 11, 10', moved: '1' }, /В следующий раз 11, 11, 10/],
-  ['missed', { low: '8', targets: '11, 11, 10', moved: '1' }, /тот же вес: 11, 11, 10/],
-  ['same', { total: '24', held: '1' }, /Уровень держим: 24/],
-  ['same', { total: '30', less: '1' }, /Почти как в лучшей.*30, на 1 меньше/],
-  ['goal_met', { total: '22', more: '1', done: '2', sets: '3' }, /22 повторения за 2 из 3/],
-] as const)('the words of %s agree with the next goal', async (code, params, words) => {
+  ['below', {}, 'Сегодня меньше обычного. Бывает: сон, еда, день.'],
+  ['missed', { low: '8' }, 'Сегодня было тяжело. Вес пока оставим.'],
+  ['same', { total: '30' }, '30 повторений. Уровень держится, это тоже результат.'],
+  ['new_taken', { weight: '62.5' }, 'Новый вес взят!'],
+  [
+    'goal_met',
+    { total: '34', more: '3', try: '62.5' },
+    '34 повторения: на 3 больше лучшей из последних тренировок! В следующий раз можно попробовать 62,5 кг.',
+  ],
+] as const)('the last words: %s', async (code, params, words) => {
   Object.assign(workout.exercises[0], {
     sets: [set(31, 10), set(32, 10), set(33, 9)],
     planned: [],
@@ -156,19 +160,56 @@ test('offers to stay or to try the next weight to someone stuck', async () => {
   suggestion.targets!.stale = 4;
   await open();
 
-  expect(screen.getByText(/Уже 4 тренировки почти у верха/)).toBeTruthy();
+  expect(
+    screen.getByText(/Уже 4 тренировки почти у верха. Можно попробовать 62,5 кг/),
+  ).toBeTruthy();
   fireEvent.click(screen.getByText('Попробовать 62,5 кг'));
   expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('62,5');
   expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('8');
-  expect(screen.getByText('62,5 кг × от 8')).toBeTruthy();
+  expect(screen.getByText('62,5 кг × 8+, 8+, 8+')).toBeTruthy();
 });
 
 test('tells someone standing still what to change', async () => {
   workout.exercises[0].suggestion!.targets!.stalled = 6;
   await open();
 
-  expect(screen.getByText(/Уже 6 тренировок с этим весом без нового лучшего/)).toBeTruthy();
+  expect(screen.getByText(/6 тренировок без роста, так бывает/)).toBeTruthy();
   expect(screen.queryByText(/Попробовать/)).toBeNull();
+});
+
+test('right after coming close to the top the next weight is a choice', async () => {
+  const suggestion = workout.exercises[0].suggestion!;
+  suggestion.options = [{ choice: 'stuck', weight: 62.5, reps_high: null }];
+  suggestion.targets!.near_top = true;
+  await open();
+
+  expect(screen.getByText(/Почти все подходы по 12. Можно попробовать 62,5 кг/)).toBeTruthy();
+  expect(screen.getByText('Остаться: 60 кг')).toBeTruthy();
+});
+
+test('how hard to go is explained in the first three workouts only', async () => {
+  const id = workout.exercises[0].exercise_id;
+  const effort = /оставляй 1–2 повтора в запасе/;
+  localStorage.setItem('trainy.effort', JSON.stringify({ [id]: [1, 2, 11] }));
+  await open();
+  expect(screen.getByText(effort)).toBeTruthy(); // this very workout is one of the three
+
+  cleanup();
+  localStorage.setItem('trainy.effort', JSON.stringify({ [id]: [1, 2, 3] }));
+  await open();
+  expect(screen.queryByText(effort)).toBeNull();
+  expect(screen.getByText(/Это минимум, можно больше/)).toBeTruthy();
+});
+
+test('under a bar no one is told to go to failure alone', async () => {
+  Object.assign(workout.exercises[0], {
+    needs_spotter: true,
+    sets: [set(31, 11), set(32, 10)],
+    planned: structuredClone(ROWS).slice(2),
+  });
+  await open();
+
+  expect(screen.getByText(/Если никто не страхует, оставь 1 повтор в запасе/)).toBeTruthy();
 });
 
 test('explains before going back to the former targets', async () => {
@@ -197,5 +238,5 @@ test('without a connection the sets left keep their goals by place', async () =>
 
   // The set sent was 11; the next one still asks for its own 10, not a repeat.
   expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('10');
-  expect(rows()).toEqual(['60 кг × 10–12']);
+  expect(rows()).toEqual(['60 кг × 10+']);
 });

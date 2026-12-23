@@ -161,7 +161,12 @@ function DayList({
                             })}
                 </strong>
                 {suggestion.weight !== null && row.record_type === 'weighted' && main && (
-                  <small>{reasonText(main, suggestion)}</small>
+                  <small>
+                    {/* The words of the range would argue with the goal of every set. */}
+                    {suggestion.targets && suggestion.main === 'add_reps'
+                      ? t('even.grow')
+                      : reasonText(main, suggestion)}
+                  </small>
                 )}
                 {warning && <small className="error">{reasonText(warning, suggestion)}</small>}
               </span>

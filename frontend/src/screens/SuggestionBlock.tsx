@@ -10,8 +10,9 @@ import {
 } from '../api/client';
 import { Sheet } from '../components';
 import { formatDate, formatWeight, paramText, weightText } from '../format';
-import { countForm, t } from '../i18n';
+import { t } from '../i18n';
 import { conclusion, isNewWeight, repsText } from './conclusion';
+import { teachesEffort } from './effort';
 import { lastReps } from './beatLast';
 import { typeMark } from './SetRow';
 
@@ -30,6 +31,8 @@ export function reasonText(reason: Reason, suggestion: Suggestion): string {
   if (reason.code === 'off_range' && suggestion.weight !== null && suggestion.weight !== usual) {
     code = suggestion.weight < usual ? 'reason.off_range_rest' : 'reason.off_range_more';
   }
+  if (reason.code === 'top_reached' && reason.params.near) code = 'reason.top_near';
+  if (reason.code === 'easy_later' && reason.params.top) code = 'reason.easy_top';
   return t(code, {
     low: `${suggestion.reps_low}`,
     high: `${suggestion.reps_high}`,
@@ -144,6 +147,8 @@ interface Props {
   suggestion: Suggestion;
   /** Lets the block ask to change the plan of the exercise. */
   exerciseId?: number;
+  /** The running workout: the first few of them explain how hard to go. */
+  workoutId?: number;
   /** The latest workouts with the exercise, newest first. */
   history?: History[];
   /** Inside a workout the rows below already show the numbers. */
@@ -159,6 +164,7 @@ interface Props {
 export function SuggestionBlock({
   suggestion,
   exerciseId,
+  workoutId,
   history = [],
   compact,
   advised,
@@ -166,6 +172,12 @@ export function SuggestionBlock({
   onClassic,
 }: Props) {
   const [open, setOpen] = useState(false);
+  const [teach] = useState(
+    () =>
+      suggestion.targets != null &&
+      exerciseId !== undefined &&
+      teachesEffort(exerciseId, workoutId),
+  );
   const [classic, setClassic] = useState<'closed' | 'asked' | 'done' | 'failed'>('closed');
   const { weight, reasons } = suggestion;
   const reps = repsText(suggestion);
@@ -247,14 +259,14 @@ export function SuggestionBlock({
       )}
       {warning && <p className="error">{reasonText(warning, suggestion)}</p>}
       <p>
-        {beat ? t('hint.beatLast', { reps: beat }) : conclusion(suggestion)}
+        {beat ? t('hint.beatLast', { reps: beat }) : conclusion(suggestion, teach)}
         {compact && <> {why}</>}
       </p>
       {exerciseId !== undefined && <PlanQuestion suggestion={suggestion} exerciseId={exerciseId} />}
       {suggestion.next_weight != null && !advised && !told && !isNewWeight(suggestion) && (
         <p className="next">
           {targets
-            ? t('even.next', {
+            ? t(suggestion.sets < 3 ? 'even.nextAll' : 'even.next', {
                 next: formatWeight(suggestion.next_weight),
                 high: `${targets.ceiling}`,
               })
@@ -281,10 +293,8 @@ export function SuggestionBlock({
               {targets.lowered && `${t('even.whyLowered', { best: `${targets.best}` })} `}
               {t(targets.mode === 'careful' ? 'even.whyCareful' : 'even.why', {
                 goal: `${targets.goal}`,
-                word: t(`reps.${countForm(targets.goal)}`),
                 best: `${targets.best}`,
                 weight: formatWeight(weight),
-                high: `${targets.ceiling}`,
               })}
             </p>
           )}
