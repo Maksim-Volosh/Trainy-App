@@ -55,3 +55,4 @@ class ExerciseSettingsModel(Base):
     note: Mapped[str | None] = mapped_column(Text)
     last_set_rest: Mapped[bool | None]
     range_kept: Mapped[bool] = mapped_column(server_default=false())
+    even_targets: Mapped[bool | None]

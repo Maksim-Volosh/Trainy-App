@@ -7,6 +7,7 @@ import { WorkoutScreen } from './screens/WorkoutScreen';
 import { COACH, SETTINGS, WORKOUT } from './testData';
 
 let workout: Workout;
+const sent: { url: string; body: unknown }[] = [];
 
 const SUGGESTION: Suggestion = {
   weight: 60,
@@ -62,7 +63,9 @@ beforeEach(() => {
     recent: [{ performed_on: '2026-12-05', sets: [set(1, 12), set(2, 10), set(3, 8)] }],
   });
   localStorage.clear();
-  vi.stubGlobal('fetch', (url: string) => {
+  sent.length = 0;
+  vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    sent.push({ url, body: init.body ? JSON.parse(init.body as string) : undefined });
     const respond = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data)));
     if (url === '/api/settings') return respond(SETTINGS);
     if (url === '/api/coach-settings') return respond(COACH);
@@ -139,4 +142,23 @@ test('offers to stay or to try the next weight to someone stuck', async () => {
   expect(screen.getByLabelText<HTMLInputElement>('Вес, кг').value).toBe('62,5');
   expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('8');
   expect(screen.getByText('62,5 кг × от 8')).toBeTruthy();
+});
+
+test('explains before going back to the former targets', async () => {
+  await open();
+  fireEvent.click(screen.getByText('Почему?'));
+  fireEvent.click(screen.getByText('Хочу как раньше'));
+  expect(screen.getByText('Почему ровные подходы')).toBeTruthy();
+
+  fireEvent.click(screen.getByText('Оставить'));
+  expect(screen.queryByText('Почему ровные подходы')).toBeNull();
+
+  fireEvent.click(screen.getByText('Хочу как раньше'));
+  fireEvent.click(screen.getByText('Вернуть как раньше'));
+
+  expect(await screen.findByText(/всё как раньше/)).toBeTruthy();
+  const saved = sent.find(
+    (r) => r.url === `/api/exercises/${workout.exercises[0].exercise_id}/even-targets`,
+  );
+  expect(saved?.body).toEqual({ on: false });
 });

@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Query, status
 
 from app.api.dependencies import get_container, get_current_user
 from app.api.schemas.exercise import (
+    EvenTargetsData,
     ExerciseCreatedResponse,
     ExerciseRequest,
     ExerciseResponse,
@@ -131,6 +132,17 @@ async def change_planned_sets(
     container: RequestContainer = Depends(get_container),
 ) -> None:
     await container.change_planned_sets().execute(user.id, exercise_id, request.sets, request.reps)
+
+
+@router.put("/{exercise_id}/even-targets", status_code=status.HTTP_204_NO_CONTENT)
+async def set_even_targets(
+    exercise_id: int,
+    data: EvenTargetsData,
+    user: UserEntity = Depends(get_current_user),
+    container: RequestContainer = Depends(get_container),
+) -> None:
+    """Back to the former targets for one exercise, or even targets again."""
+    await container.save_exercise_settings().set_even_targets(user.id, exercise_id, data.on)
 
 
 @router.put("/{exercise_id}/range-kept", status_code=status.HTTP_204_NO_CONTENT)

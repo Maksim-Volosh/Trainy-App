@@ -1,6 +1,14 @@
 import { useState } from 'react';
 
-import { keepRange, setPlannedSets, type History, type Suggestion } from '../api/client';
+import {
+  keepRange,
+  sendEvent,
+  setExerciseEvenTargets,
+  setPlannedSets,
+  type History,
+  type Suggestion,
+} from '../api/client';
+import { Sheet } from '../components';
 import { formatDate, formatWeight, paramText, weightText } from '../format';
 import { countForm, t } from '../i18n';
 import { conclusion, isNewWeight, repsText } from './conclusion';
@@ -126,6 +134,12 @@ function PlanQuestion({ suggestion, exerciseId }: { suggestion: Suggestion; exer
   );
 }
 
+/** Counted to see whether even targets help; a lost count is no matter. */
+const tell = (name: string, exerciseId: number | undefined) =>
+  void sendEvent(name, exerciseId === undefined ? undefined : `${exerciseId}`).catch(
+    () => undefined,
+  );
+
 interface Props {
   suggestion: Suggestion;
   /** Lets the block ask to change the plan of the exercise. */
@@ -136,6 +150,8 @@ interface Props {
   compact?: boolean;
   /** Advice after a set is on screen: the weight of next time would compete with it. */
   advised?: boolean;
+  /** Called once the user went back to the former targets for this exercise. */
+  onClassic?: () => void;
   /** A beginner is given a goal that can be won today instead of the way to the next weight. */
   beginner?: boolean;
 }
@@ -147,8 +163,10 @@ export function SuggestionBlock({
   compact,
   advised,
   beginner,
+  onClassic,
 }: Props) {
   const [open, setOpen] = useState(false);
+  const [classic, setClassic] = useState<'closed' | 'asked' | 'done' | 'failed'>('closed');
   const { weight, reasons } = suggestion;
   const reps = repsText(suggestion);
   // The warning matters even when "why" is closed.
@@ -168,6 +186,22 @@ export function SuggestionBlock({
     );
   }
 
+  const keep = () => {
+    setClassic('closed');
+    tell('targets_kept', exerciseId);
+  };
+  const goBack = () => {
+    setExerciseEvenTargets(exerciseId!, false).then(
+      () => {
+        setClassic('done');
+        setOpen(false);
+        tell('targets_classic', exerciseId);
+        onClassic?.();
+      },
+      () => setClassic('failed'),
+    );
+  };
+
   // With even targets the next weight has its own words, and some conclusions say it already.
   const told =
     targets != null &&
@@ -186,7 +220,10 @@ export function SuggestionBlock({
       data-coach="why"
       className={compact ? 'link inline' : 'secondary'}
       aria-expanded={open}
-      onClick={() => setOpen(!open)}
+      onClick={() => {
+        if (!open && suggestion.targets) tell('targets_why_open', exerciseId);
+        setOpen(!open);
+      }}
     >
       {t('hint.why')}
     </button>
@@ -268,9 +305,38 @@ export function SuggestionBlock({
             </section>
           ))}
           {suggestion.scheme === 'pyramid' && <p>{t('hint.pyramid')}</p>}
+          {targets && exerciseId !== undefined && (
+            <button type="button" className="link quiet" onClick={() => setClassic('asked')}>
+              {t('even.classicLink')}
+            </button>
+          )}
         </>
       )}
       {!compact && why}
+      {classic === 'done' && (
+        <p className="hint" role="status">
+          {t('even.classicDone')}
+        </p>
+      )}
+      {(classic === 'asked' || classic === 'failed') && exerciseId !== undefined && (
+        <Sheet title={t('even.sheetTitle')} onClose={keep}>
+          {(['even.sheet1', 'even.sheet2', 'even.sheet3'] as const).map((key) => (
+            <p key={key}>
+              {t(key, {
+                base: `${suggestion.reps_high}`,
+                high: `${targets?.ceiling ?? suggestion.reps_high}`,
+              })}
+            </p>
+          ))}
+          {classic === 'failed' && <p className="error">{t('notSaved')}</p>}
+          <button type="button" onClick={keep}>
+            {t('even.keep')}
+          </button>
+          <button type="button" className="secondary" onClick={goBack}>
+            {t('even.classic')}
+          </button>
+        </Sheet>
+      )}
     </section>
   );
 }

@@ -5,6 +5,7 @@ import {
   ApiError,
   deleteExercise,
   getExercise,
+  getCoachSettings,
   saveExerciseSettings,
   type Exercise,
   type History,
@@ -60,6 +61,11 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
     settings.last_set_rest == null ? 'default' : settings.last_set_rest ? 'on' : 'off',
   );
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
+  const [even, setEven] = useState(settings.even_targets !== false);
+  // Offered only where the trial of even targets is on.
+  const loadCoach = useCallback(() => getCoachSettings(), []);
+  const coach = useLoad(loadCoach).data;
+  const trial = coach?.even_targets === true && exercise.record_type === 'weighted';
   // Without weight there is no step and no kind of weight to choose.
   const weighted = exercise.record_type === 'weighted';
 
@@ -72,6 +78,7 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
       weight_type: weightType === defaults.weight_type ? null : weightType,
       note: note.trim() || null,
       last_set_rest: lastSetRest === 'default' ? null : lastSetRest === 'on',
+      ...(trial ? { even_targets: even } : {}),
     }).then(
       () => {
         setStatus('saved');
@@ -145,6 +152,19 @@ function Settings({ exercise, onSaved }: { exercise: Exercise; onSaved: () => vo
               <option value="on">{t('card.lastSetRest.on')}</option>
               <option value="off">{t('card.lastSetRest.off')}</option>
             </select>
+          </label>
+        )}
+        {trial && (
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={even}
+              onChange={(event) => setEven(event.target.checked)}
+            />
+            <span>
+              {t('even.setting')}
+              <small>{t('even.settingHint')}</small>
+            </span>
           </label>
         )}
         {status === 'failed' && <p className="error">{t('notSaved')}</p>}
@@ -341,6 +361,7 @@ export function ExerciseCard({
               suggestion={exercise.suggestion}
               exerciseId={exercise.id}
               history={exercise.history}
+              onClassic={onSaved}
             />
           )}
           {exercise.record_type === 'weighted' && exercise.history.length > 0 && (

@@ -1,6 +1,11 @@
 import { useCallback, useState } from 'react';
 
-import { getAdminOverview, getAdminStats, getCoachSettings, setEvenTargets } from '../api/client';
+import {
+  getAdminOverview,
+  getAdminStats,
+  getCoachSettings,
+  setTrialEvenTargets,
+} from '../api/client';
 import { Chips, LoadError, Skeleton } from '../components';
 import { useBackButton } from '../useBackButton';
 import { useLoad } from '../useLoad';
@@ -100,7 +105,7 @@ function EvenTargetsSwitch() {
   const change = (next: boolean) => {
     setChosen(next);
     setFailed(false);
-    setEvenTargets(next).catch(() => {
+    setTrialEvenTargets(next).catch(() => {
       setChosen(!next);
       setFailed(true);
     });

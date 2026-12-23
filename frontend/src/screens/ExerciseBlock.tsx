@@ -10,6 +10,7 @@ import {
   type Hardship,
   type Warmup,
   saveExerciseSettings,
+  sendEvent,
   type Area,
   type LoggedSet,
   type Replacement,
@@ -782,6 +783,10 @@ export function ExerciseBlock(props: Props) {
   // Nothing heavier is offered where it hurt.
   const offers = item.pain || eased !== null ? [] : offersFor(item);
   const take = (weight: number) => {
+    const options = item.suggestion?.options ?? [];
+    if (options.some((o) => o.choice === 'stuck' && o.weight === weight)) {
+      void sendEvent('stuck_taken', `${item.exercise_id}`).catch(() => undefined);
+    }
     setChosen(weight);
     sets.forgetValues();
   };
@@ -1003,6 +1008,7 @@ export function ExerciseBlock(props: Props) {
           compact
           beginner={props.beginner}
           advised={item.adjustment != null}
+          onClassic={actions.reload}
         />
       )}
       {active &&

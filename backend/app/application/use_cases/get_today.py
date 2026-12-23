@@ -387,7 +387,7 @@ class GetToday:
                     self._config,
                 ),
                 range_kept=own.range_kept if own else False,
-                even_targets=even_targets_on(coach),
+                even_targets=even_targets_on(coach, own),
                 excused_days=excused_days(workouts, exercise.id, coach.readiness, self._config),
             )
             weight = suggestion.decision.weight

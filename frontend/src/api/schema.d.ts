@@ -454,6 +454,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/exercises/{exercise_id}/even-targets': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Set Even Targets
+     * @description Back to the former targets for one exercise, or even targets again.
+     */
+    put: operations['set_even_targets_api_exercises__exercise_id__even_targets_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/exercises/{exercise_id}/range-kept': {
     parameters: {
       query?: never;
@@ -1951,6 +1971,11 @@ export interface components {
       /** Detail */
       detail: string;
     };
+    /** EvenTargetsData */
+    EvenTargetsData: {
+      /** On */
+      on: boolean;
+    };
     /** EvenTargetsRequest */
     EvenTargetsRequest: {
       /** On */
@@ -2087,6 +2112,8 @@ export interface components {
       note: string | null;
       /** Last Set Rest */
       last_set_rest?: boolean | null;
+      /** Even Targets */
+      even_targets?: boolean | null;
     };
     /** ExerciseSummaryResponse */
     ExerciseSummaryResponse: {
@@ -5034,6 +5061,42 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['PlannedSetsRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  set_even_targets_api_exercises__exercise_id__even_targets_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path: {
+        exercise_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['EvenTargetsData'];
       };
     };
     responses: {

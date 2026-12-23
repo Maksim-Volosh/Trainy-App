@@ -14,6 +14,10 @@ EVENT_NAMES = frozenset(
         "path_skip",
         "path_hide",
         "path_milestone",
+        "targets_why_open",
+        "targets_classic",
+        "targets_kept",
+        "stuck_taken",
     }
 )
 

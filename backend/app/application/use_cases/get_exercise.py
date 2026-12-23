@@ -118,7 +118,7 @@ class GetExercise:
             light_start=light,
             range_kept=settings.range_kept if settings else False,
             body=profile.body_weight,
-            even_targets=even_targets_on(coach),
+            even_targets=even_targets_on(coach, settings),
             excused_days=excused_days(finished, exercise.id, coach.readiness, self._config),
         )
 

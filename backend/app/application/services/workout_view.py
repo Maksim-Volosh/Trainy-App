@@ -374,7 +374,7 @@ class WorkoutViewBuilder:
                 weight_type=EngineWeightType(weight_type),
                 light_start=light_start(exercise, weight_type, coach, experience, self._config),
                 range_kept=own.range_kept if own else False,
-                even_targets=even_targets_on(coach),
+                even_targets=even_targets_on(coach, own),
                 excused_days=excused_days(before, exercise.id, coach.readiness, self._config),
             )
             done = tuple(map_set_to_fact(s) for s in item.sets)
@@ -427,7 +427,7 @@ class WorkoutViewBuilder:
                     unwell_days=unwell_days(after),
                     weight_type=EngineWeightType(weight_type),
                     range_kept=own.range_kept if own else False,
-                    even_targets=even_targets_on(coach),
+                    even_targets=even_targets_on(coach, own),
                     excused_days=excused_days(after, exercise.id, coach.readiness, self._config),
                 )
                 if topped is not None:

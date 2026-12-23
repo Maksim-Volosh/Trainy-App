@@ -131,6 +131,8 @@ class ExerciseSettingsEntity:
     # Asked about another style (5 x 5), the user kept the planned range: the weight is
     # worked out for it. Written only by its own answer, never by the settings form.
     range_kept: bool
+    # Even targets for this exercise: None follows the user, False is "as before".
+    even_targets: bool | None = None
 
 
 _WITHOUT_WEIGHT = {RecordType.REPS, RecordType.FLEX, RecordType.TIME}

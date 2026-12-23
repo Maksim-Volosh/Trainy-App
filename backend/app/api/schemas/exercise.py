@@ -57,6 +57,7 @@ class ExerciseSettingsData(BaseModel):
     weight_type: WeightType | None
     note: Note | None
     last_set_rest: bool | None = None  # null follows the profile
+    even_targets: bool | None = None  # null follows the user; sent as null, it is not changed
 
 
 class ExerciseDefaultsData(BaseModel):
@@ -258,6 +259,7 @@ def map_card_to_response(
             weight_type=overrides.weight_type,
             note=overrides.note,
             last_set_rest=overrides.last_set_rest,
+            even_targets=overrides.even_targets,
         ),
         history=[
             _with_records(map_history_to_data(entry), marks)
@@ -376,6 +378,7 @@ def map_data_to_settings(data: ExerciseSettingsData) -> ExerciseSettingsEntity:
         note=data.note or None,
         last_set_rest=data.last_set_rest,
         range_kept=False,  # not saved by the form
+        even_targets=data.even_targets,
     )
 
 
@@ -429,3 +432,7 @@ def map_graph_to_response(points: list[GraphPoint]) -> GraphResponse:
             for p in points
         ]
     )
+
+
+class EvenTargetsData(BaseModel):
+    on: bool

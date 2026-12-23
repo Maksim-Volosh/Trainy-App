@@ -170,6 +170,10 @@ export const keepRange = (id: number) =>
 export const saveExerciseSettings = (id: number, data: ExerciseSettings) =>
   request<void>('PUT', `/exercises/${id}/settings`, data, 'saved');
 
+/** "As before" for one exercise (false), or even targets again. */
+export const setExerciseEvenTargets = (id: number, on: boolean) =>
+  request<void>('PUT', `/exercises/${id}/even-targets`, { on }, 'saved');
+
 export const getPendingImport = () => request<ImportPreview | null>('GET', '/imports/pending');
 
 export const uploadImport = (filename: string, content: string) =>
@@ -392,7 +396,8 @@ export const deleteAccount = () => request<void>('DELETE', '/me');
 export const getAdminOverview = () => request<AdminOverview>('GET', '/admin/overview');
 
 /** The admin's own switch: even targets are on trial. */
-export const setEvenTargets = (on: boolean) => request<void>('PUT', '/admin/even-targets', { on });
+export const setTrialEvenTargets = (on: boolean) =>
+  request<void>('PUT', '/admin/even-targets', { on });
 
 export type Warmup = Schemas['WarmupMode'];
 

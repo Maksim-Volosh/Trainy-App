@@ -110,3 +110,27 @@ async def test_the_exercise_ends_with_a_verdict(
     assert after[0]["verdict"] is None and after[1]["verdict"] is None
     assert after[2]["verdict"]["code"] == "raise_easy"
     assert after[2]["next_time"] is None
+
+
+async def test_one_exercise_can_go_back_to_the_former_way(
+    client: AsyncClient, make_init_data: InitDataFactory
+) -> None:
+    auth = headers(make_init_data)
+    days, exercise = await make_program(client, auth)
+    await turn_on(client, auth)
+    await did(client, auth, days[0], DAY, [12, 10, 8])
+    today = DAY + timedelta(days=3)
+    url, params = f"/api/exercises/{exercise}", {"today": today.isoformat()}
+
+    saved = await client.put(f"{url}/even-targets", json={"on": False}, headers=auth)
+    assert saved.status_code == 204
+    # The settings form does not wipe the answer, whether it knows of it or not.
+    form = {"step": 5, "rest_seconds": None, "weight_type": None, "note": None}
+    await client.put(f"{url}/settings", json=form, headers=auth)
+    card = (await client.get(url, params=params, headers=auth)).json()
+    assert card["settings"]["even_targets"] is False
+    assert card["suggestion"]["targets"] is None
+
+    await client.put(f"{url}/settings", json={**form, "even_targets": True}, headers=auth)
+    card = (await client.get(url, params=params, headers=auth)).json()
+    assert card["suggestion"]["targets"] is not None

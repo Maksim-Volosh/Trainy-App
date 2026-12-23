@@ -17,6 +17,7 @@ def map_model_to_entity(model: ExerciseSettingsModel) -> ExerciseSettingsEntity:
         note=model.note,
         last_set_rest=model.last_set_rest,
         range_kept=model.range_kept,
+        even_targets=model.even_targets,
     )
 
 
@@ -35,6 +36,8 @@ class ExerciseSettingsRepository(IExerciseSettingsRepository):
     async def save(self, user_id: int, exercise_id: int, settings: ExerciseSettingsEntity) -> None:
         values = asdict(settings)
         del values["range_kept"]  # an answer of its own, see keep_range
+        if values["even_targets"] is None:
+            del values["even_targets"]  # a form that does not know it leaves it as it was
         statement = (
             insert(ExerciseSettingsModel)
             .values(user_id=user_id, exercise_id=exercise_id, **values)
@@ -58,6 +61,20 @@ class ExerciseSettingsRepository(IExerciseSettingsRepository):
                     ExerciseSettingsModel.exercise_id,
                 ],
                 set_={"range_kept": True},
+            )
+        )
+        await self._session.execute(statement)
+
+    async def set_even_targets(self, user_id: int, exercise_id: int, on: bool) -> None:
+        statement = (
+            insert(ExerciseSettingsModel)
+            .values(user_id=user_id, exercise_id=exercise_id, even_targets=on)
+            .on_conflict_do_update(
+                index_elements=[
+                    ExerciseSettingsModel.user_id,
+                    ExerciseSettingsModel.exercise_id,
+                ],
+                set_={"even_targets": on},
             )
         )
         await self._session.execute(statement)

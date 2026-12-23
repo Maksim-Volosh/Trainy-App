@@ -72,4 +72,17 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
   'verdict.weight_down': 'A bit heavy for now. Next time {weight}, building the reps calmly.',
   'verdict.over':
     '{reps} is over {high}, and it counts. No need to go over {high}: keep it for the new weight.',
+  'even.classicLink': 'I want it as before',
+  'even.sheetTitle': 'Why even sets',
+  'even.sheet1':
+    'With a goal of {base} in every set, the first one is usually taken to failure and the reps fall after it: 12, 10, 8. Muscles tire more, the risk of injury grows, and the next weight never comes.',
+  'even.sheet2':
+    'An even goal — say 11, 10, 10 — spreads your strength over all the sets. It is 1 rep more than the best of your recent workouts, so you still grow, only without straining. The last set: as many as you can, up to {high}.',
+  'even.sheet3': 'The weight goes up once every set reaches {high}.',
+  'even.keep': 'Keep it',
+  'even.classic': 'Back to before',
+  'even.classicDone':
+    'This exercise works as before. Even sets can be turned on again in its settings.',
+  'even.setting': 'Even sets',
+  'even.settingHint': 'A goal for each set, say 11, 10, 10, instead of one range for all',
 };

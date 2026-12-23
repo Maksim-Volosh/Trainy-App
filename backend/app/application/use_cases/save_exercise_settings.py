@@ -29,3 +29,9 @@ class SaveExerciseSettings:
             raise ExerciseNotFoundError
         await self._settings.keep_range(user_id, exercise_id)
         await self._uow.commit()
+
+    async def set_even_targets(self, user_id: int, exercise_id: int, on: bool) -> None:
+        if await self._exercises.get_visible(exercise_id, user_id) is None:
+            raise ExerciseNotFoundError
+        await self._settings.set_even_targets(user_id, exercise_id, on)
+        await self._uow.commit()
