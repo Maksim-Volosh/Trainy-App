@@ -10,7 +10,6 @@ from app.domain.interfaces.exercise_settings_repository import IExerciseSettings
 from app.domain.interfaces.preferences_repository import IPreferencesRepository
 from app.domain.interfaces.program_repository import IProgramRepository
 from app.domain.interfaces.workout_log_repository import IWorkoutLogRepository
-from app.domain.services.even_targets import even_targets_on
 from app.domain.services.journal import body_of, map_performance_to_session, performances
 from app.domain.services.muscle_volume import HALF, planned_volume
 from app.domain.services.stage import Stage, active_program
@@ -42,7 +41,7 @@ class ProgressExplanation:
     reasons: tuple[Reason, ...]  # only where it is not growing
     trend: tuple[DayResult, ...]
     stage_paused_on: date | None
-    reps_trend: RepsTrend | None = None  # only with even targets on
+    reps_trend: RepsTrend | None = None
     shown_status: Status | None = None
 
 
@@ -105,8 +104,7 @@ class ExplainProgress:
         since = stage.start if scope == "stage" else None
         progress = judge_progress(history, today, self._config, body, since)
         reps = None
-        coach = await self._preferences.get_coach(user_id)
-        if even_targets_on(coach, settings) and exercise.record_type == RecordType.WEIGHTED:
+        if exercise.record_type == RecordType.WEIGHTED:
             reps = reps_trend(history, self._config)
         shown = shown_status(progress.status, reps)
         change = None

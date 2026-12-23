@@ -212,7 +212,6 @@ class RequestContainer:
             self._exercises(),
             ExerciseSettingsRepository(self._session),
             WorkoutRepository(self._session),
-            PreferencesRepository(self._session),
             self._settings.engine,
         )
 
