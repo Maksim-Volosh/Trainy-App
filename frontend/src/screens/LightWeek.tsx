@@ -5,6 +5,7 @@ import { chooseLightWeek, type LightWeek, type LightWeekChoice } from '../api/cl
 import { Cell, Sheet } from '../components';
 import { formatDate, today } from '../format';
 import { t } from '../i18n';
+import { ArticleLink } from '../knowledge/ArticleLink';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -97,6 +98,7 @@ export function WeekButton(props: { week: LightWeek; row?: boolean; onChanged: (
             </>
           )}
           {failed && <p className="error">{t('notSaved')}</p>}
+          <ArticleLink id="periodization" />
         </Sheet>
       )}
     </>

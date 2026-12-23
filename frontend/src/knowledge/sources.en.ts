@@ -84,12 +84,15 @@ export const SAYS_EN: Record<string, string> = {
   grgic2017:
     'Meta-analysis of 13 studies: linear and undulating periodization affect muscle growth equally.',
   moesgaard2022:
-    'Meta-analysis: with equal volume, periodization affects strength in trained people better, but does not affect muscle growth.',
+    'Meta-analysis of 35 studies: with equal volume, periodization improves one-rep strength slightly more but does not affect muscle growth. An undulating scheme beats a linear one for strength only in trained people.',
   coleman2024:
-    '39 trained people: a week without training in the middle of 9 weeks did not affect muscle growth; strength grew less than without it.',
+    '39 trained people: a week without training in the middle of 9 weeks did not affect leg muscle growth, but leg strength grew less than without it.',
   deload2026:
-    '19 untrained men: weeks with lower volume in the middle of a program gave the same muscle growth as constant load.',
-  bell2023: 'Review of how to include deload weeks in strength sports training.',
+    '19 untrained men: in weeks 4 and 8 one session of 2 sets instead of two sessions of 6–8. Muscles and the 10-rep weight grew as much as with constant load.',
+  rogerson2024:
+    'Survey of 246 competing athletes: all of them deload, on average every 5.6 weeks for 6.4 days; they lower weight, sets and effort and keep the number of workouts. A survey shows habits, not benefit.',
+  bell2023:
+    'Agreed opinion of coaches (34 at the start, 21 at the end): a deload is a time of lower load to ease tiredness and prepare for the next workouts. It is an opinion, not an experiment.',
   reynolds2006:
     '70 people: weight falls non-linearly with the number of reps; the maximum is estimated more accurately from 5 reps than from 10 or 20.',
   pred2008: '103 women: formulas that estimate the maximum from reps work, but accuracy differs.',

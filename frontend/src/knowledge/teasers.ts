@@ -79,8 +79,8 @@ export const TEASERS: Record<string, Record<Language, string>> = {
     en: 'What to do when progress does not grow?',
   },
   periodization: {
-    ru: 'Нужны ли «волны» нагрузки и разгрузка?',
-    en: 'Are load "waves" and deloads needed?',
+    ru: 'Когда нужна лёгкая неделя и что она даёт?',
+    en: 'When is a light week needed and what does it give?',
   },
   'estimated-max': {
     ru: 'Что такое расчётный максимум?',

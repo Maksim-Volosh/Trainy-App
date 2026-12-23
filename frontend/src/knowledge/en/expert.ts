@@ -47,25 +47,58 @@ export const EXPERT_EN: Record<string, ArticleText> = {
     ],
   },
   periodization: {
-    title: 'Periodization and deload',
-    lead: 'For muscle growth, complicated schemes with "waves" of load are not needed. An easy week sometimes helps how you feel and your strength.',
+    title: 'Periodization and the light week',
+    lead: 'Periodization is a plan where the load changes: now heavier, now lighter. Muscle growth does not need complicated schemes, and a light week is a way to rest without quitting.',
     body: [
-      p(
-        'Linear and undulating periodization were compared in 13 studies: they affect muscle growth equally. With equal volume, periodization affects strength in trained people better, but not growth.',
-      ),
-      h('A deload week'),
-      p(
-        'In 39 trained people a week without training in the middle of 9 weeks did not affect muscle growth, but strength grew less than without it. In untrained men, weeks with lower volume gave the same growth as constant load.',
-      ),
-      h('When it is needed'),
+      h('What studies show'),
       list(
-        'tiredness piles up and there is no energy for sessions;',
-        'there has been no progress for several weeks, while sleep and food are fine;',
-        'after a very hard period.',
+        'Muscles: with the same total work, a plan with changing load and a plain one give the same growth (a review of 35 studies).',
+        'One-rep strength: it grows slightly better with changing load.',
+        'The type of scheme: load rising from month to month or changing from workout to workout makes no difference for muscle growth (a review of 13 studies).',
       ),
-      p('A deload is a week with fewer sets and lighter weight, not a vacation.'),
+      h('What a light week is'),
+      p(
+        'It is also called a deload. You go to the same workouts and do the same exercises, but with less weight, fewer sets and no set to failure. It is not skipping: the habit of going stays.',
+      ),
+      h('Does it help'),
+      p(
+        'Honestly: there are few direct studies, and they have not proved that you grow faster after a light week. But they show that it does not spoil muscle growth.',
+      ),
+      list(
+        '19 beginners trained one arm and one leg as usual for 8 weeks, and gave the others much less work in weeks 4 and 8. Muscles and the 10-rep weight grew the same.',
+        '39 trained people: half of them did not train at all for a week in the middle of 9 weeks. Muscles grew the same, but leg strength grew less than in those who did not stop.',
+      ),
+      p(
+        'That is why our light week is not a week on the couch: the weight drops a little and you keep training. A week exactly like ours has not been tested directly.',
+      ),
+      h('What experienced people do'),
+      p(
+        '246 strength and physique athletes were surveyed. All of them take light weeks, on average every 5–6 weeks and for about 6 days. The main reason is to manage tiredness. This is a habit of experienced people, not proof that it works.',
+      ),
+      h('When to turn it on'),
+      list(
+        'tiredness piles up and the usual weights feel heavier;',
+        'muscles take long to recover after workouts;',
+        'several weeks in a row were hard, in training or in life;',
+        'the week ahead will be difficult and you do not want to skip.',
+      ),
+      p(
+        'If these are your first months or you often skip, a light week is usually not needed: you already get enough rest. If something hurts, it is not a treatment: mark the pain on the exercise, and if it does not pass, see a doctor.',
+      ),
+      h('How to turn it on in Trainy'),
+      p(
+        'On "Today", next to the workout time, there is a "Normal week" button. Press it and choose "From today" (until Sunday) or "From Monday" (the whole next week). You can end it early in the same place. On Monday the week becomes normal by itself.',
+      ),
       trainy(
-        'The app does not build "waves" of load itself. You can do a deload yourself: for a week do fewer sets and take a lighter weight.',
+        'In a light week the app lowers the weight by about 10%, or by one step if the weight step is big. There is one set less: 3 instead of 4, 2 instead of 3, while 2 and 1 stay. The warm-up is one set, the reps are the same. Example: a press of 60 kg for 3 sets becomes 55 kg for 2 sets. Shortening by time works here too.',
+      ),
+      h('When the app offers it'),
+      p(
+        'If you had at least two workouts a week for six weeks in a row and no light week among them, a card on "Today" offers to start one on Monday. Answer "Not now" and the app will not ask for two weeks. Beginners are not offered it in their first three months. It never turns itself on: you decide.',
+      ),
+      h('What happens to your progress'),
+      p(
+        'Light workouts stay in your history with a mark, and on the graph they are empty circles. They do not count as a decline, a plateau or a break. After a light week the weight goes back to what it was, and if you had earned an increase before it, you keep it.',
       ),
     ],
   },
