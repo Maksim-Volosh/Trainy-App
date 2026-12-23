@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "30"
+ENGINE_VERSION = "31"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -240,3 +240,13 @@ class EngineConfig:
     short_rest_isolation: int = 75
     short_sets: int = 2
     pair_rest_seconds: int = 120  # after both exercises of a superset
+    # A light week: this much off the usual weight and a set less where there are more than
+    # the least. A product choice: studies show no best size of it.
+    light_week_percent: Decimal = Decimal(10)
+    light_week_min_sets: int = 2
+    # It is offered after this many full weeks running with as many workouts each, again no
+    # sooner than in this many days, and never to somebody this new to training.
+    light_week_after_weeks: int = 6
+    light_week_workouts: int = 2
+    light_week_ask_again_days: int = 14
+    light_week_newcomer_days: int = 90

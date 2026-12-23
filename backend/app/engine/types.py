@@ -45,6 +45,7 @@ class Rule(StrEnum):
     PAIN = "pain"
     READINESS = "readiness"
     BOUNDS = "bounds"
+    LIGHT_WEEK = "light_week"
 
 
 class Code(StrEnum):
@@ -99,6 +100,8 @@ class Code(StrEnum):
     AHEAD = "ahead"  # more than the target of the set
     ABOVE_CEILING = "above_ceiling"  # more repetitions than are ever needed
     ENOUGH_FOR_TODAY = "enough_for_today"
+    LIGHT_WEEK = "light_week"  # a week of rest taken on purpose: less than the usual weight
+    KEEP_RESERVE = "keep_reserve"  # a set to the limit in such a week
 
 
 class Flag(StrEnum):
@@ -186,6 +189,16 @@ class Facts:
     even_targets: bool = False
     # Days that are never counted as weak: the user felt unwell, short of time or it hurt.
     excused_days: tuple[date, ...] = ()
+    # Workouts of light weeks with this exercise. They are not in the history, for they say
+    # nothing about strength, but the exercise was not left alone either.
+    light_days: tuple[date, ...] = ()
+    # Today belongs to a light week; the weight goes no lower than the floor.
+    light_week: bool = False
+    light_floor: Decimal | None = None
+
+    @property
+    def last_done(self) -> date:
+        return max((self.history[-1].day, *self.light_days))
 
 
 @dataclass(frozen=True)

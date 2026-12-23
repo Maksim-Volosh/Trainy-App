@@ -149,7 +149,7 @@ def apply_double_progression(draft: Draft, facts: Facts, config: EngineConfig) -
     light = (
         len(sets) >= config.proven_sets
         and all(s.reps >= high + config.offer_extra_reps for s in sets)
-        and (facts.today - last.day).days <= config.proven_gap_days
+        and (facts.today - facts.last_done).days <= config.proven_gap_days
     )
     enough = facts.target.scheme == Scheme.PYRAMID or len(sets) >= facts.target.sets or light
     if enough and all(s.reps >= high for s in sets):
@@ -553,6 +553,17 @@ def _reduced(weight: Decimal, percent: Decimal, step: Decimal) -> Decimal:
     return min(weight, round_up_to_step(weight - abs(weight) * percent / 100, step))
 
 
+def apply_light_week(draft: Draft, usual: Decimal, facts: Facts, config: EngineConfig) -> Draft:
+    """Less than the usual weight, by a step at least; a limit that goes lower stays."""
+    weight = _reduced(usual, config.light_week_percent, facts.step)
+    if weight == usual:
+        weight = usual - facts.step
+    if facts.weight_type != WeightType.ASSISTED and usual >= 0:
+        floor = Decimal(0) if facts.weight_type == WeightType.ADDED else facts.step
+        weight = max(weight, min(usual, max(floor, facts.light_floor or floor)))
+    return draft.explain(Rule.LIGHT_WEEK, Code.LIGHT_WEEK, min(draft.weight, weight), usual=usual)
+
+
 def _after_long_gap(draft: Draft, facts: Facts, config: EngineConfig, days: int) -> Draft:
     """Long since this exercise, though the muscles worked: the habit has faded a little.
 
@@ -598,7 +609,7 @@ def apply_break(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
             reason == BreakReason.SICK and pause >= config.break_days
         ):
             return _hold_unwell(draft, facts, pause)
-        exercise_days = (facts.today - last.day).days
+        exercise_days = (facts.today - facts.last_done).days
         if exercise_days >= config.gap_hold_days:
             return _after_long_gap(draft, facts, config, exercise_days)
         # The exercise was only rotated out: nothing to reduce, but no reason to add.

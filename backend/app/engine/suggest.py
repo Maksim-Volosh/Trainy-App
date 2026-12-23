@@ -11,6 +11,7 @@ from app.engine.rules import (
     LIMITS,
     Draft,
     apply_break,
+    apply_light_week,
     body_under,
     is_big_step,
     missed,
@@ -55,6 +56,8 @@ _CAUTIONS = (Code.SHORT_SICK, Code.SHORT_INJURY, Code.PAIN_HOLD)
 _ALWAYS_SAID = (*_CAUTIONS, Code.BREAK_REDUCE_PERSONAL, Code.LONG_GAP_HOLD, Code.LONG_GAP_EASE)
 # Limits that do not make the weight lighter than progression would.
 _NOT_HOLDS = (Code.RETURNING, Code.NO_HELP)
+# Weight added by progression: a light week starts from the weight before it.
+_ADDED = (Code.TOP_REACHED, Code.ALL_DONE, Code.TOO_EASY, Code.FAR_ABOVE)
 
 
 class Outcome(StrEnum):
@@ -325,7 +328,11 @@ def _find_proven(facts: Facts, config: EngineConfig) -> _Proven | None:
             if all(s.reps < low for s in tried):
                 return None
             break
-    days = [s.day for s in recent[index:]] + [facts.today]
+    days = sorted(
+        {s.day for s in recent[index:]}
+        | {day for day in facts.light_days if day > recent[index].day}
+        | {facts.today}
+    )
     lately = len(recent) - index <= config.proven_workouts and all(
         (b - a).days <= config.proven_gap_days for a, b in pairwise(days)
     )
@@ -416,8 +423,20 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
         offered = strength > draft.weight and not careful
         options = (Option(Choice.STRENGTH, strength),) if offered else ()
 
+    if facts.light_week:
+        usual = base.weight
+        if any(r.code in _ADDED for r in base.reasons):
+            usual = min(
+                usual,
+                working_weight(
+                    judged.history[-1], target.scheme, target.reps_low, target.reps_high
+                ),
+            )
+        draft, main = apply_light_week(draft, usual, facts, config), Code.LIGHT_WEEK
+        options, reps_high, limit, due = (), target.reps_high, None, None
+
     targets = None
-    if draft.weight is not None:
+    if draft.weight is not None and not facts.light_week:
         phase = (
             target.progression == Progression.REPS
             and is_big_step(
@@ -663,6 +682,19 @@ def adjust_during_workout(
             if bold > done.weight + step:
                 params["bold"] = str(bold)
         return Reason(Rule.ADJUST, Code.OFFER_MORE, done.weight + step, params)
+    return None
+
+
+def ease_during_light_week(done: SetFact, adjustment: Reason | None) -> Reason | None:
+    """Only what makes the next sets easier is said in a light week."""
+    if adjustment is not None and adjustment.code in (
+        Code.TOO_HEAVY,
+        Code.AT_FLOOR,
+        Code.ENOUGH_FOR_TODAY,
+    ):
+        return adjustment
+    if reserve_of(done) == 0:
+        return Reason(Rule.LIGHT_WEEK, Code.KEEP_RESERVE, done.weight)
     return None
 
 
