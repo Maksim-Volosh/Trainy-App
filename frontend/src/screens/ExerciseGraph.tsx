@@ -192,7 +192,11 @@ function Chart({
                 cx={x(days[d.index].day)}
                 cy={y(d.value)}
                 r={d.index === picked ? 5 : 4}
-                className={d.index === picked ? 'on' : undefined}
+                className={
+                  [d.index === picked && 'on', days[d.index].light_week && 'light']
+                    .filter(Boolean)
+                    .join(' ') || undefined
+                }
               />
             ) : null,
           )}
@@ -380,7 +384,10 @@ export function ExerciseGraph({
                   })()
                 : ''}
             </strong>
-            <span>{formatDate(days[at].day)}</span>
+            <span>
+              {formatDate(days[at].day)}
+              {days[at].light_week && ` · ${t('lightWeek.mark')}`}
+            </span>
           </p>
           {series.length > 1 && (
             <ul className="xg-rows">
@@ -407,6 +414,7 @@ export function ExerciseGraph({
             </p>
           )}
           <Source point={days[at]} metric={metric} />
+          {days.some((day) => day.light_week) && <p className="hint xg-from">{t('graph.light')}</p>}
           <p className="week-row">
             <small>{t('graph.best')}</small>
             <small>{format(metric, best)}</small>

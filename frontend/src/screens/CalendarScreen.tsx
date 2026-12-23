@@ -50,6 +50,7 @@ function WorkoutRow({ item, onOpen }: { item: HistoryItem; onOpen: (id: number) 
         {[
           ...(item.minutes === null ? [] : [t('history.minutes', { count: `${item.minutes}` })]),
           t('history.sets', { count: `${item.sets}` }),
+          ...(item.light_week ? [t('lightWeek.mark')] : []),
         ].join(' · ')}
       </small>
       <small>{item.exercises.join(', ')}</small>

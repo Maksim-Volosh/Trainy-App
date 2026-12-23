@@ -248,6 +248,7 @@ export function HistoryEntry({
         <small>
           {caption && `${caption} · `}
           {formatDate(entry.performed_on)}
+          {entry.light_week && ` · ${t('lightWeek.mark')}`}
         </small>
       </p>
       <ul className="done-sets">

@@ -13,7 +13,7 @@ import { formatDate, formatWeight, paramText, weightText } from '../format';
 import { t } from '../i18n';
 import { conclusion, isNewWeight, repsText } from './conclusion';
 import { teachesEffort } from './effort';
-import { lastReps } from './beatLast';
+import { lastFull, lastReps } from './beatLast';
 import { typeMark } from './SetRow';
 
 type Reason = Suggestion['reasons'][number];
@@ -31,6 +31,7 @@ export function reasonText(reason: Reason, suggestion: Suggestion): string {
   if (reason.code === 'off_range' && suggestion.weight !== null && suggestion.weight !== usual) {
     code = suggestion.weight < usual ? 'reason.off_range_rest' : 'reason.off_range_more';
   }
+  if (reason.code === 'light_week' && reason.weight === usual) code = 'reason.light_week_same';
   if (reason.code === 'top_reached' && reason.params.near) code = 'reason.top_near';
   if (reason.code === 'easy_later' && reason.params.top) code = 'reason.easy_top';
   return t(code, {
@@ -42,7 +43,10 @@ export function reasonText(reason: Reason, suggestion: Suggestion): string {
 }
 
 /** The workouts the advice rests on, usually only the latest one. */
-function basis(reasons: Reason[], history: History[]): History[] {
+function basis(reasons: Reason[], all: History[]): History[] {
+  // Light workouts say nothing about the usual weight.
+  const full = all.filter((w) => !w.light_week);
+  const history = full.length ? full : all;
   if (reasons.some((r) => r.code === 'missed_twice')) return history.slice(0, 2);
   // The usual weight may have been done earlier than the latest workout; the day is named
   // when the rule knows it.
@@ -187,7 +191,7 @@ export function SuggestionBlock({
   const { targets } = suggestion;
   const beat =
     beginner && !targets && suggestion.main === 'add_reps'
-      ? lastReps(history[0]?.sets, weight)
+      ? lastReps(lastFull(history)?.sets, weight)
       : null;
 
   if (weight === null) {

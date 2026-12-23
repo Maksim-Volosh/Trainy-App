@@ -347,6 +347,7 @@ export function WorkoutScreen(props: Props) {
         // A replaced exercise is a new block: what was typed does not carry over.
         key={`${item.id}-${item.exercise_id}`}
         workoutId={id}
+        light={workout.light_week}
         item={item}
         partner={partnerOf(item)}
         hasNext={position < exercises.length - 1}
@@ -453,6 +454,7 @@ export function WorkoutScreen(props: Props) {
             ) : (
               formatDate(workout.performed_on)
             )}
+            {workout.light_week && ` · ${t('lightWeek.mark')}`}
           </p>
         </div>
         {active && (

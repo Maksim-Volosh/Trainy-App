@@ -34,7 +34,14 @@ test('a beginner at the same weight is given a goal of one repetition more', asy
     reasons: [{ code: 'add_reps', rule: 'double_progression', params: { top: '12' } }],
   } as unknown as Suggestion;
   const set = (reps: number) => ({ type: 'work', weight: 60, reps, timed: false }) as never;
-  const history = [{ workout_id: 1, performed_on: '2026-12-08', sets: [set(10), set(9), set(9)] }];
+  const history = [
+    {
+      workout_id: 1,
+      performed_on: '2026-12-08',
+      sets: [set(10), set(9), set(9)],
+      light_week: false,
+    },
+  ];
 
   render(<SuggestionBlock suggestion={suggestion} history={history} compact beginner />);
   expect(screen.getByText(/Прошлый раз: 10, 9, 9/)).toBeTruthy();

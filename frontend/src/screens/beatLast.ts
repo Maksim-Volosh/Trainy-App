@@ -12,6 +12,9 @@ export function sameWeight(sets: Set[]): { weight: number; reps: number[] } | nu
 
 const sum = (reps: number[]) => reps.reduce((total, rep) => total + rep, 0);
 
+/** The latest workout to compare with: a light week was meant to be less. */
+export const lastFull = (recent: History[]) => recent.find((entry) => !entry.light_week);
+
 /** How many repetitions more than the last time: only at one weight and with as many sets. */
 export function beatLast(today: Set[], last: Set[] | undefined) {
   const now = sameWeight(today);

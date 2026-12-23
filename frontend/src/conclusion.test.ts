@@ -56,6 +56,8 @@ const CODES: Record<Reason['code'], true> = {
   easy_later: true,
   ahead: true,
   above_ceiling: true,
+  light_week: true,
+  keep_reserve: true,
 };
 
 const reason = (code: Reason['code'], weight: number, params: Reason['params'] = {}): Reason => ({

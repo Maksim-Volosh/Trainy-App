@@ -65,6 +65,10 @@ function textKey(reason: Reason, but = false): TranslationKey {
   if (reason.code === 'add_reps' && reason.params.after) return 'coach.add_reps_after_failure';
   if (reason.code === 'missed_once' && reason.params.best) return 'coach.missed_once_before';
   if (reason.code === 'pain_hold' && reason.params.before) return 'coach.pain_back';
+  // There was nothing lighter to take.
+  if (reason.code === 'light_week' && reason.weight === Number(reason.params.usual)) {
+    return 'coach.light_week_same';
+  }
   return `coach.${reason.code}`;
 }
 

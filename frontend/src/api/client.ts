@@ -243,6 +243,12 @@ export const getPlan = (start: string, end: string) =>
 export const changePlan = (change: Schemas['PlanChangeRequest']) =>
   request<void>('PUT', '/plan', change);
 
+export type LightWeek = Schemas['LightWeekData'];
+export type LightWeekChoice = Schemas['LightWeekChoice'];
+
+export const chooseLightWeek = (choice: LightWeekChoice, today: string) =>
+  request<void>('PUT', '/light-week', { choice, today });
+
 export const getHistory = () => request<HistoryItem[]>('GET', '/history');
 
 export const getCurrentWorkout = () => request<Workout | null>('GET', '/workouts/current');

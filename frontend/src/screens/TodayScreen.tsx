@@ -30,6 +30,7 @@ import { useLoad } from '../useLoad';
 import { DoneToday } from './DoneToday';
 import { PlanActions } from './PlanActions';
 import { mainReason, repsText } from './conclusion';
+import { LightWeekOffer, WeekButton } from './LightWeek';
 import { LimitCard, PainSheet, WhatsNew } from './Pain';
 import { WhySheet } from './Why';
 import { askToReplace, forgetReplace } from './replaceRequest';
@@ -385,13 +386,26 @@ export function TodayScreen({
     );
   };
 
+  const asking = !!day && !resting && (!!data.missed || (day.ask_break_reason && !skipped));
+  // The offer waits until nothing else is asked or advised.
+  const offersWeek =
+    data.light_week.offer &&
+    !active &&
+    !done &&
+    !asking &&
+    !data.limit_questions.length &&
+    !data.whats_new &&
+    !data.tired_streak;
+  // Under the title of a day it is a chip; without one it is a row below.
+  const weekRow = !active && (done || !day) && data.last_workout !== null;
+
   return (
     <>
       {/* No greeting on the page; screen readers still hear it. */}
       <p className="sr-only">{t('home.greeting', { name })}</p>
       {/* One question at a time: the pause and the missed workout come first. */}
       {!active &&
-        !(day && !resting && (data.missed || (day.ask_break_reason && !skipped))) &&
+        !asking &&
         (data.limit_questions.length ? (
           <LimitCard
             key={data.limit_questions[0].id}
@@ -407,6 +421,7 @@ export function TodayScreen({
           <p>{t('tired.text')}</p>
         </div>
       )}
+      {offersWeek && <LightWeekOffer onChanged={reload} />}
       {!active && !done && data.weigh_in_due && (
         <div className="card">
           <h2>{t('weigh.title')}</h2>
@@ -440,6 +455,9 @@ export function TodayScreen({
                     {t('today.restNext', { name: next.day_name, date: formatWeekday(next.on) })}
                   </p>
                 )}
+                <div className="chips head-chips">
+                  <WeekButton week={data.light_week} onChanged={reload} />
+                </div>
               </div>
               <p>{t('today.restAsk')}</p>
               {data.days.map((item) => (
@@ -466,20 +484,24 @@ export function TodayScreen({
                       : []),
                   ].join(' · ')}
                 </p>
-                <button
-                  type="button"
-                  data-coach="short-time"
-                  className="chip time"
-                  aria-haspopup="dialog"
-                  onClick={() => {
-                    setBudget(budget ?? usualBudget(day));
-                    setShortening(true);
-                  }}
-                >
-                  {day.plan && day.plan.changes.length > 0
-                    ? t('today.shortened', { count: `${day.plan.minutes_estimate}` })
-                    : t('today.minutes', { count: `${day.minutes}` })}
-                </button>
+                <div className="chips head-chips">
+                  <button
+                    type="button"
+                    data-coach="short-time"
+                    className="chip"
+                    aria-haspopup="dialog"
+                    onClick={() => {
+                      setBudget(budget ?? usualBudget(day));
+                      setShortening(true);
+                    }}
+                  >
+                    {day.plan && day.plan.changes.length > 0
+                      ? t('today.shortened', { count: `${day.plan.minutes_estimate}` })
+                      : t('today.minutes', { count: `${day.minutes}` })}
+                  </button>
+                  <WeekButton week={data.light_week} onChanged={reload} />
+                </div>
+                {data.light_week.on && <p className="hint">{t('lightWeek.reminder')}</p>}
                 {data.due_day_name && (
                   <p className="hint day-note">
                     {t('today.dueDay', { due: data.due_day_name, chosen: day.name })}{' '}
@@ -660,6 +682,7 @@ export function TodayScreen({
       )}
       {((!active && data.muscles) ||
         (!active && day && !done) ||
+        weekRow ||
         (done && data.days.length > 1)) && (
         <ul className="group">
           {!active && day && !done && (
@@ -670,6 +693,11 @@ export function TodayScreen({
           {done && data.days.length > 1 && (
             <li>
               <Cell title={t('today.otherDay')} onClick={() => setOther('days')} />
+            </li>
+          )}
+          {weekRow && (
+            <li>
+              <WeekButton row week={data.light_week} onChanged={reload} />
             </li>
           )}
           {!active && data.muscles && (

@@ -36,7 +36,7 @@ import { options, t } from '../i18n';
 import { notify } from '../notify';
 import { confirm, haptic } from '../telegram';
 import { getUnit, STEP_CHOICES, stepFromDisplay } from '../units';
-import { beatLast, beatText } from './beatLast';
+import { beatLast, beatText, lastFull } from './beatLast';
 import { fieldKg, SetEntry, toFieldText, typeMark, type Fields } from './SetRow';
 import { offeredWouldBe } from './conclusion';
 import { verdictLines } from './verdict';
@@ -83,6 +83,8 @@ export interface ExerciseActions {
 }
 
 interface Props {
+  /** A workout of a light week. */
+  light: boolean;
   workoutId: number;
   /** The other exercise of the superset. */
   partner?: WorkoutExercise;
@@ -185,7 +187,9 @@ function topText(next: WorkoutExercise['next_time'], reps: string): string {
 }
 
 /** What is said when every planned set is done; a new weight gets its own words. */
-export function doneText(item: WorkoutExercise, topReached: boolean): string {
+export function doneText(item: WorkoutExercise, topReached: boolean, light = false): string {
+  // Nothing is added after a light week, so nothing is said about the next weight.
+  if (light) return t('workout.allDone');
   const plan = item.plan;
   if (topReached && plan) return topText(item.next_time, `${plan.reps_high}`);
   const suggestion = item.suggestion;
@@ -712,12 +716,12 @@ export function ExerciseBlock(props: Props) {
   // Every planned set is done and the repetitions are more than last time: a quiet line and a buzz.
   // A praise for one more than last time would argue with the targets and their verdict.
   const beat =
-    active && count === 0 && !item.suggestion?.targets
-      ? beatLast(item.sets, item.recent[0]?.sets)
+    active && count === 0 && !props.light && !item.suggestion?.targets
+      ? beatLast(item.sets, lastFull(item.recent)?.sets)
       : null;
   const judged = item.verdict ? verdictLines(item.verdict) : null;
   // «Все подходы сделаны» gives way to the praise; words about the next weight stay above it.
-  const finished = judged?.text ?? doneText(item, topReached);
+  const finished = judged?.text ?? doneText(item, topReached, props.light);
   const toldMore = finished !== t('workout.allDone');
   const seenSets = useRef(item.sets.length);
   useEffect(() => {

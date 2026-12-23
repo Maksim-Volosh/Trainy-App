@@ -106,6 +106,7 @@ export function DoneToday({ id, version = 0 }: { id: number; version?: number })
           </li>
         ))}
       </ul>
+      {workout.light_week && <p className="hint">{t('lightWeek.done')}</p>}
       {allDone && <p className="hint">{t('summary.short')}</p>}
       {records.length > 0 && (
         <div className="card done-records" data-coach="cups">
@@ -128,7 +129,7 @@ export function DoneToday({ id, version = 0 }: { id: number; version?: number })
       <ProgressChanges id={id} />
       <FeltEasier workout={workout} onSave={save} />
       {exercises.length > 0 && <h2 className="label">{t('summary.exercises')}</h2>}
-      <DoneExercises items={exercises} />
+      <DoneExercises items={exercises} light={workout.light_week} />
       <NextStep />
       <SkippedList workout={workout} />
       <WhySkipped workout={workout} onAnswered={replace} />

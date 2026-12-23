@@ -1167,6 +1167,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/light-week': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Choose Light Week */
+    put: operations['choose_light_week_api_light_week_put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/history': {
     parameters: {
       query?: never;
@@ -1796,7 +1813,9 @@ export interface components {
       | 'easy_later'
       | 'ahead'
       | 'above_ceiling'
-      | 'enough_for_today';
+      | 'enough_for_today'
+      | 'light_week'
+      | 'keep_reserve';
     /** ConsentData */
     ConsentData: {
       /** Version */
@@ -2253,6 +2272,8 @@ export interface components {
       /** Sets */
       sets: components['schemas']['GraphSetResponse'][];
       estimate_from: components['schemas']['GraphSetResponse'] | null;
+      /** Light Week */
+      light_week: boolean;
       win: components['schemas']['RepsWinData'] | null;
     };
     /** GraphResponse */
@@ -2295,6 +2316,8 @@ export interface components {
       performed_on: string;
       /** Sets */
       sets: components['schemas']['SetData'][];
+      /** Light Week */
+      light_week: boolean;
     };
     /** HistoryInsightsResponse */
     HistoryInsightsResponse: {
@@ -2339,6 +2362,8 @@ export interface components {
       gold: number;
       /** Blue */
       blue: number;
+      /** Light Week */
+      light_week: boolean;
     };
     /**
      * IconState
@@ -2457,6 +2482,31 @@ export interface components {
       weight: number;
       /** Reps */
       reps: number;
+    };
+    /**
+     * LightWeekChoice
+     * @enum {string}
+     */
+    LightWeekChoice: 'this_week' | 'next_week' | 'off' | 'later';
+    /** LightWeekData */
+    LightWeekData: {
+      /** On */
+      on: boolean;
+      /** Until */
+      until: string | null;
+      /** Planned From */
+      planned_from: string | null;
+      /** Offer */
+      offer: boolean;
+    };
+    /** LightWeekRequest */
+    LightWeekRequest: {
+      choice: components['schemas']['LightWeekChoice'];
+      /**
+       * Today
+       * Format: date
+       */
+      today: string;
     };
     /** LimitAnswerRequest */
     LimitAnswerRequest: {
@@ -3207,7 +3257,8 @@ export interface components {
       | 'adjust'
       | 'pain'
       | 'readiness'
-      | 'bounds';
+      | 'bounds'
+      | 'light_week';
     /**
      * Schedule
      * @enum {string}
@@ -3659,6 +3710,7 @@ export interface components {
       done_today: number | null;
       /** Due Day Name */
       due_day_name: string | null;
+      light_week: components['schemas']['LightWeekData'];
       /** Muscles */
       muscles: components['schemas']['MuscleData'][] | null;
     };
@@ -3947,6 +3999,8 @@ export interface components {
       rest: components['schemas']['RestData'] | null;
       /** Easier Than Usual */
       easier_than_usual: boolean;
+      /** Light Week */
+      light_week: boolean;
       /** Shortened */
       shortened: boolean;
       /** Removed */
@@ -6923,6 +6977,40 @@ export interface operations {
         content: {
           'application/json': components['schemas']['TodayResponse'];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  choose_light_week_api_light_week_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-init-data'?: string;
+        'x-language'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LightWeekRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {

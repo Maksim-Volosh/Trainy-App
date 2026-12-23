@@ -83,4 +83,36 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
     'The best set has not grown yet, but there are more reps at {weight}: {then} before, {now} now. That is growth too.',
   'why.repsKept': 'The best set is a little lower, but the reps at {weight} did not fall.',
   'summary.way.steady': 'Holding',
+
+  'lightWeek.normal': 'Normal week',
+  'lightWeek.on': 'Light week',
+  'lightWeek.planned': 'Light from Monday',
+  'lightWeek.mark': 'light week',
+  'lightWeek.title': 'Light week',
+  'lightWeek.about':
+    'Rest without a break: about 10% less weight, one set less, a shorter warm-up, never to failure. Then we go back to your usual weights.',
+  'lightWeek.today': 'From today',
+  'lightWeek.until': 'Until Sunday, {day}',
+  'lightWeek.monday': 'From Monday',
+  'lightWeek.span': '{from} – {to}',
+  'lightWeek.end': 'End it',
+  'lightWeek.endHint': 'The next workout will be a normal one',
+  'lightWeek.cancel': 'Cancel it',
+  'lightWeek.cancelHint': 'Next week will be a normal one',
+  'lightWeek.reminder': 'Until Sunday. No sets to failure.',
+  'lightWeek.done': 'A light week: today went as planned. Your usual weights will be back.',
+  'lightWeek.offerTitle': 'Six weeks without a break',
+  'lightWeek.offer':
+    'Want a light week? A bit less weight and one set less, to rest without skipping.',
+  'lightWeek.offerYes': 'Yes, from Monday',
+  'lightWeek.offerNo': 'Not now',
+  'graph.light': 'An empty circle is a light week, it does not count as a decline.',
+  'coach.light_week':
+    'Light week: usually {usual} {unit}, today {weight}. Stop while you still could do more.',
+  'coach.light_week_same':
+    'Light week: there is no lighter weight, so just stop while you still could do more.',
+  'coach.keep_reserve': 'That was the limit. In a light week end the next set earlier.',
+  'reason.light_week': 'Light week: usually {usual} {unit}.',
+  'reason.light_week_same': 'Light week: the same weight, but not to failure.',
+  'reason.keep_reserve': 'That was the limit. In a light week end the next set earlier.',
 };

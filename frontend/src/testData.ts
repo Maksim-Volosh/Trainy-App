@@ -16,6 +16,7 @@ export const TODAY: Today = {
   weigh_in_due: false,
   done_today: null,
   due_day_name: null,
+  light_week: { on: false, until: null, planned_from: null, offer: false },
 };
 
 export const SETTINGS = {
@@ -72,6 +73,7 @@ export const WORKOUT: Workout = {
   rest: null,
   easier_than_usual: false,
   shortened: false,
+  light_week: false,
   removed: [],
   exercises: [
     {

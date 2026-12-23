@@ -4,18 +4,28 @@ import { t } from '../i18n';
 import { Icon } from '../icons';
 import { NoteMark } from '../NoteMark';
 import { RecordMark } from '../RecordMark';
-import { beatLast, beatText } from './beatLast';
+import { beatLast, beatText, lastFull } from './beatLast';
 import { typeMark } from './SetRow';
 import { verdictLines } from './verdict';
 
 /** What was done in a finished workout: every set is a row, the praise closes the exercise. */
-export function DoneExercises({ items }: { items: Workout['exercises'] }) {
+export function DoneExercises({
+  items,
+  light = false,
+}: {
+  items: Workout['exercises'];
+  /** A workout of a light week is not compared with the usual ones. */
+  light?: boolean;
+}) {
   return (
     <div className="done-list">
       {items.map((item) => {
         // With even targets the verdict closes the exercise: one line, never two that argue.
         const judged = item.verdict ? verdictLines(item.verdict) : null;
-        const beat = item.suggestion?.targets ? null : beatLast(item.sets, item.recent[0]?.sets);
+        const beat =
+          light || item.suggestion?.targets
+            ? null
+            : beatLast(item.sets, lastFull(item.recent)?.sets);
         return (
           <section key={item.id}>
             <h3>{item.name}</h3>
