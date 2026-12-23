@@ -162,3 +162,13 @@ test('explains before going back to the former targets', async () => {
   );
   expect(saved?.body).toEqual({ on: false });
 });
+
+test('without a connection the sets left keep their goals by place', async () => {
+  await open();
+  vi.stubGlobal('fetch', () => new Promise(() => undefined));
+  fireEvent.click(screen.getByLabelText('Записать подход 1'));
+
+  // The set sent was 11; the next one still asks for its own 10, not a repeat.
+  expect(screen.getByLabelText<HTMLInputElement>('Повторения').value).toBe('10');
+  expect(rows()).toEqual(['60 кг × 10–12']);
+});
