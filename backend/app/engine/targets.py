@@ -241,8 +241,12 @@ def verdict(
 
     topped = min(reps) >= high
     if later.weight > weight:
-        all_ceiling = min(reps) >= targets.ceiling
-        code = VerdictCode.RAISE if all_ceiling else VerdictCode.RAISE_EASY
+        if min(reps) >= targets.ceiling:
+            code = VerdictCode.RAISE
+        elif later.main == Code.TOO_EASY:
+            code = VerdictCode.RAISE_EASY
+        else:
+            code = VerdictCode.RAISE_NEXT
         return said(code, next=later.weight)
     if later.weight < weight:
         return said(VerdictCode.WEIGHT_DOWN, weight=later.weight)

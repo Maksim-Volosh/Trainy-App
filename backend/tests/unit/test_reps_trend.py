@@ -77,3 +77,9 @@ def test_wins_are_the_workouts_with_more_reps_than_before() -> None:
     assert [
         (day.toordinal() - history[0].day.toordinal(), w.then, w.now) for day, w in wins.items()
     ] == [(4, 28, 29)]
+
+
+def test_single_sets_of_a_ladder_are_not_compared() -> None:
+    history = (day(12, 12), day(8, 10, 9, 7), day(4, 11, 9, 8))
+
+    assert reps_trend(history, CONFIG) is None

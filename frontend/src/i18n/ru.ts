@@ -1844,6 +1844,7 @@ export const ru = {
   'coach.above_ceiling': 'Засчитано. Силы нужны на остальные подходы.',
   'verdict.raise': 'Все подходы по {high}. Значит, пора {next}.',
   'verdict.raise_easy': 'Было легко, с хорошим запасом. Значит, пора {next}.',
+  'verdict.raise_next': 'Отлично. В следующий раз {next}.',
   'verdict.raise_limit':
     'Все подходы по {high}, но каждый на пределе. Один раз закрепим {weight}, потом прибавим.',
   'verdict.raise_big': 'Все подходы по {base}. Можно уже {next} — или добрать до {high}.',

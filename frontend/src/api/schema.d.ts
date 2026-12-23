@@ -3726,6 +3726,7 @@ export interface components {
     VerdictCode:
       | 'raise'
       | 'raise_easy'
+      | 'raise_next'
       | 'raise_limit'
       | 'raise_big'
       | 'raise_held'

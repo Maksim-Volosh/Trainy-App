@@ -59,6 +59,10 @@ def _main_weight(session: Session) -> Decimal:
     return max(counts, key=lambda weight: (counts[weight], weight))
 
 
+def _sets_at(session: Session, weight: Decimal) -> int:
+    return sum(1 for s in counted_sets(session) if s.weight == weight)
+
+
 def _median(values: list[int]) -> Decimal:
     ordered = sorted(values)
     middle = len(ordered) // 2
@@ -75,6 +79,7 @@ def reps_trend(
     if not days:
         return None
     weight = _main_weight(days[-1])
+    # One set of a workout at a weight says nothing about lasting: a ladder is left out.
     at_weight = [
         TrendWorkout(
             session.day,
@@ -85,7 +90,7 @@ def reps_trend(
             ),
         )
         for session in days
-        if _main_weight(session) == weight
+        if _main_weight(session) == weight and _sets_at(session, weight) >= 2
     ][-config.reps_trend_sessions :]
     if len(at_weight) < minimum:
         return None
@@ -147,6 +152,8 @@ def reps_wins(history: tuple[Session, ...], config: EngineConfig) -> dict[date, 
         reps = tuple(
             min(s.reps, config.status_reps_cap) for s in counted_sets(session) if s.weight == weight
         )
+        if len(reps) < 2:
+            continue
         before = latest.get(weight)
         if before is not None and (session.day - before.day).days <= config.familiar_days:
             sets = min(len(before.reps), len(reps))

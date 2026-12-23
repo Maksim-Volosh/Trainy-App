@@ -6,7 +6,13 @@ import { countForm, t, type TranslationKey } from '../i18n';
 
 type Verdict = NonNullable<WorkoutExercise['verdict']>;
 
-const PRAISED: readonly Verdict['code'][] = ['raise', 'raise_easy', 'goal_met', 'new_taken'];
+const PRAISED: readonly Verdict['code'][] = [
+  'raise',
+  'raise_easy',
+  'raise_next',
+  'goal_met',
+  'new_taken',
+];
 
 export interface VerdictLines {
   text: string;

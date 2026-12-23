@@ -55,6 +55,7 @@ export const enPart7: Partial<Record<TranslationKey, string>> = {
   'coach.above_ceiling': 'It counts. The other sets need the strength.',
   'verdict.raise': 'Every set reached {high}. Time for {next}.',
   'verdict.raise_easy': 'It was easy, with plenty left. Time for {next}.',
+  'verdict.raise_next': 'Well done. Next time {next}.',
   'verdict.raise_limit':
     'Every set reached {high}, but each at your limit. Once more at {weight}, then up.',
   'verdict.raise_big': 'Every set reached {base}. You can take {next} — or go up to {high}.',

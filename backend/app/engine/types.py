@@ -246,6 +246,7 @@ class VerdictCode(StrEnum):
 
     RAISE = "raise"  # every set at the ceiling: the next weight
     RAISE_EASY = "raise_easy"  # the next weight for the reserve left
+    RAISE_NEXT = "raise_next"  # heavier next time by another rule, such as after a break
     RAISE_LIMIT = "raise_limit"  # at the top with nothing left: once more
     RAISE_BIG = "raise_big"  # a big step: more repetitions or the weight by choice
     RAISE_HELD = "raise_held"  # pain or sickness holds the weight
