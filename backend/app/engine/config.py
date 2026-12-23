@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-ENGINE_VERSION = "27"
+ENGINE_VERSION = "28"
 # In an imported workout a set lighter than this share of the heaviest one of the exercise
 # that day was a warm-up: FitNotes does not mark them.
 IMPORT_WARMUP_SHARE = Decimal("0.6")
@@ -148,6 +148,22 @@ class EngineConfig:
     # among the latest few workouts is taken up again, if no pause longer than the gap lies
     # between them and today; after a pause the lighter weight is secured first.
     proven_sets: int = 2
+    # Even targets: the goal is built from the best of this many latest full workouts at the
+    # weight, looked for among this many latest ones and no older than `familiar_days`.
+    target_window: int = 3
+    target_lookback_workouts: int = 6
+    # A workout this many repetitions (or one a set, if more) under the best before it is weak;
+    # two weak ones running bring the goal down.
+    weak_gap_min: int = 2
+    # Close to the top (at most this many repetitions a set short of it, plus two in all) for
+    # this many workouts with no new best: a heavier weight is offered, never taken on its own.
+    near_top_missing: int = 2
+    stuck_workouts: int = 4
+    stuck_lookback: int = 8
+    # Repetitions at one weight over the latest workouts: the trend that softens the status.
+    reps_trend_sessions: int = 6
+    reps_trend_up: int = 1
+    reps_trend_down: int = 2
     proven_workouts: int = 4
     proven_lookback: int = 8
     proven_gap_days: int = 14

@@ -22,6 +22,38 @@ class PlannedSet:
     weight: Decimal | None  # None until the user picks the first weight
     reps: int
     kind: Kind = Kind.WORK
+    open_to: int | None = None  # the open last set: this many or more, up to it
+
+
+def _even_sets(
+    suggestion: Suggestion, done: list[SetFact], adjustment: Reason | None
+) -> tuple[PlannedSet, ...]:
+    """The sets still to do by the even targets."""
+    targets = suggestion.targets
+    assert targets is not None
+    low = suggestion.reps_low
+    weight = suggestion.weight
+    wanted = list(targets.reps)
+    if done:
+        latest = done[-1]
+        kept = adjustment is not None and adjustment.code == Code.GOAL_KEPT
+        if adjustment is not None and adjustment.code == Code.TOO_HEAVY:
+            weight, wanted = adjustment.weight, [low] * len(wanted)
+        elif latest.weight != weight and not kept:
+            weight, wanted = latest.weight, [low] * len(wanted)
+        elif not kept and len(done) <= len(wanted) and latest.reps < wanted[len(done) - 1]:
+            # A harder day: the sets that follow are evened out to what was done.
+            wanted = [max(low, min(reps, latest.reps)) for reps in wanted]
+    last = len(wanted) - 1
+    return tuple(
+        PlannedSet(
+            weight,
+            reps,
+            open_to=targets.ceiling if targets.open_last and index == last else None,
+        )
+        for index, reps in enumerate(wanted)
+        if index >= len(done)
+    )
 
 
 def warmup_sets(
@@ -60,6 +92,8 @@ def remaining_sets(
     adjustment: Reason | None,
 ) -> tuple[PlannedSet, ...]:
     done_sets = counted(done)
+    if suggestion.targets is not None:
+        return _even_sets(suggestion, done_sets, adjustment)
     low = suggestion.reps_low
     # What was done with this weight last time; reps above the range are kept.
     before = counted_sets(previous) if previous else []

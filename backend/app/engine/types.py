@@ -95,6 +95,9 @@ class Code(StrEnum):
         "new_weight_ok"  # a new weight: a few reps under the range is getting used to it
     )
     REST_MORE = "rest_more"
+    EASY_LATER = "easy_later"  # an easy set: the weight is judged after all of them
+    AHEAD = "ahead"  # more than the target of the set
+    ABOVE_CEILING = "above_ceiling"  # more repetitions than are ever needed
     ENOUGH_FOR_TODAY = "enough_for_today"
 
 
@@ -179,6 +182,10 @@ class Facts:
     pain_since: date | None = None
     # Body weight for weight on top of it or help: what strength is worked out with.
     body: Decimal | None = None
+    # The user follows even targets for this exercise.
+    even_targets: bool = False
+    # Days that are never counted as weak: the user felt unwell, short of time or it hurt.
+    excused_days: tuple[date, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -200,6 +207,7 @@ class Choice(StrEnum):
     WEIGHT = "weight"  # add the step now instead of more repetitions
     STRENGTH = "strength"  # what a set far heavier than usual says the user can do
     CAREFUL = "careful"  # one step, where the bold jump became the suggestion
+    STUCK = "stuck"  # close to the top for long: try the next step, or stay
 
 
 @dataclass(frozen=True)
@@ -209,6 +217,28 @@ class Option:
     choice: Choice
     weight: Decimal
     reps_high: int | None = None  # where the range changes with the choice
+
+
+class TargetMode(StrEnum):
+    GROW = "grow"  # one repetition more than the best of late
+    NEW = "new"  # nothing done at this weight lately: from the bottom of the range
+    CAREFUL = "careful"  # pain, sickness or not up to much: the level is kept
+
+
+@dataclass(frozen=True)
+class SetTargets:
+    """The repetitions asked of every set of a straight scheme."""
+
+    mode: TargetMode
+    reps: tuple[int, ...]
+    ceiling: int  # no set needs more than this
+    goal: int | None  # the sum of the sets; None with nothing to build it from
+    best: int | None
+    basis: tuple[date, ...]  # the workouts the goal is built from
+    lowered: bool  # two weak workouts running
+    filled: bool  # built from a workout with fewer sets than planned
+    open_last: bool  # the last set is as many as can be done
+    stale: int  # workouts near the top with no new best
 
 
 @dataclass(frozen=True)
@@ -227,3 +257,4 @@ class Suggestion:
     # What progression would have given, when a limit made it lighter.
     would_be: Decimal | None = None
     limit: Code | None = None
+    targets: SetTargets | None = None  # only with even targets on

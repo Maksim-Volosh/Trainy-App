@@ -16,6 +16,7 @@ from app.engine.sets import (
     round_to_step,
     working_weight,
 )
+from app.engine.targets import set_targets
 from app.engine.types import (
     BreakReason,
     Choice,
@@ -31,8 +32,10 @@ from app.engine.types import (
     Scheme,
     Session,
     SetFact,
+    SetTargets,
     Suggestion,
     Target,
+    TargetMode,
     WeightType,
 )
 
@@ -98,10 +101,27 @@ def is_familiar(weight: Decimal, facts: Facts, config: EngineConfig) -> bool:
     return False
 
 
+def _taken_targets(targets: SetTargets | None, low: int) -> SetTargets | None:
+    """A weight just taken has nothing to build a goal from."""
+    if targets is None:
+        return None
+    return replace(
+        targets,
+        mode=TargetMode.NEW,
+        reps=(low,) * len(targets.reps),
+        goal=None,
+        best=None,
+        basis=(),
+        lowered=False,
+        filled=False,
+        stale=0,
+    )
+
+
 def with_taken_weight(suggestion: Suggestion, done: tuple[SetFact, ...]) -> Suggestion:
     """The user took the weight instead of more repetitions: the usual range is back."""
     for option in suggestion.options:
-        if option.choice != Choice.WEIGHT or option.reps_high is None:
+        if option.choice not in (Choice.WEIGHT, Choice.STUCK) or option.reps_high is None:
             continue
         if any(s.weight >= option.weight for s in done if s.kind in (Kind.WORK, Kind.FAILURE)):
             taken = Reason(Rule.DOUBLE_PROGRESSION, Code.TOOK_WEIGHT, option.weight)
@@ -114,6 +134,7 @@ def with_taken_weight(suggestion: Suggestion, done: tuple[SetFact, ...]) -> Sugg
                 main=Code.TOOK_WEIGHT,
                 would_be=None,
                 limit=None,
+                targets=_taken_targets(suggestion.targets, suggestion.reps_low),
             )
     return suggestion
 
@@ -386,6 +407,24 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
         offered = strength > draft.weight and not careful
         options = (Option(Choice.STRENGTH, strength),) if offered else ()
 
+    targets = None
+    if draft.weight is not None:
+        phase = (
+            target.progression == Progression.REPS
+            and is_big_step(facts.step, draft.weight + _body(facts.weight_type, facts.body), config)
+            and not is_familiar(draft.weight + facts.step, facts, config)
+        )
+        targets = set_targets(facts, draft.weight, main, draft.flags, phase, config)
+    if (
+        targets is not None
+        and targets.mode == TargetMode.GROW
+        and targets.stale >= config.stuck_workouts
+        and main in (Code.ADD_REPS, Code.MORE_REPS)
+        and limit is None
+        and not any(option.choice == Choice.WEIGHT for option in options)
+    ):
+        options = (*options, Option(Choice.STUCK, draft.weight + facts.step, target.reps_high))
+
     lead_ins: tuple[LeadIn, ...] = ()
     if target.scheme == Scheme.PYRAMID and draft.weight > 0:
         # At least one heavy set; the lead-ins closest to it stay longest.
@@ -407,6 +446,7 @@ def suggest(facts: Facts, config: EngineConfig) -> Suggestion:
         main=main,
         would_be=due if due is not None and due > draft.weight else None,
         limit=limit,
+        targets=targets,
     )
 
 

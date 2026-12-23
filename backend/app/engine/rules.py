@@ -187,7 +187,36 @@ def _reached_top(session: Session, facts: Facts) -> bool:
     )
 
 
-def new_weight(facts: Facts) -> tuple[Decimal, Decimal, int] | None:
+def set_total(session: Session, facts: Facts, ceiling: int) -> tuple[int, int]:
+    """The repetitions of the planned sets, none counted past the ceiling, and their number."""
+    sets = planned_sets(session, facts)
+    return sum(min(s.reps, ceiling) for s in sets), len(sets)
+
+
+def stuck_streak(
+    history: tuple[Session, ...], facts: Facts, weight: Decimal, ceiling: int, config: EngineConfig
+) -> int:
+    """The latest full workouts at the weight that came close to the top with no new best.
+
+    Excused workouts and those with fewer sets than planned are passed over.
+    """
+    target = facts.target
+    totals: list[int] = []
+    for session in history[-config.stuck_lookback :]:
+        at = working_weight(session, target.scheme, target.reps_low, target.reps_high)
+        total, done = set_total(session, facts, ceiling)
+        if at == weight and done >= target.sets and session.day not in facts.excused_days:
+            totals.append(total)
+    near = target.sets * (ceiling - config.near_top_missing) + 2
+    streak = 0
+    for index in range(len(totals) - 1, 0, -1):
+        if totals[index] < near or totals[index] > max(totals[:index]):
+            break
+        streak += 1
+    return streak
+
+
+def new_weight(facts: Facts, config: EngineConfig) -> tuple[Decimal, Decimal, int] | None:
     """The weight the latest workouts try after the suggestion added it, the former one and
     how many workouts tried it; None when the weight is not new.
 
@@ -211,14 +240,21 @@ def new_weight(facts: Facts) -> tuple[Decimal, Decimal, int] | None:
     target = facts.target
     former = working_weight(before, target.scheme, target.reps_low, target.reps_high)
     added = Decimal(0) < weight - former <= 2 * facts.step
-    if not added or not _reached_top(before, facts):
+    if not added:
+        return None
+    # Added by the rules after the top, or taken with the button offered to a stuck user.
+    stuck = facts.even_targets and (
+        stuck_streak(history[:-count], facts, former, target.reps_high, config)
+        >= config.stuck_workouts
+    )
+    if not _reached_top(before, facts) and not stuck:
         return None
     return weight, former, count
 
 
-def _apply_new_weight(draft: Draft, facts: Facts) -> Draft | None:
+def _apply_new_weight(draft: Draft, facts: Facts, config: EngineConfig) -> Draft | None:
     """Two workouts to get used to a weight just added (owner's rule, 2026-12-18)."""
-    new = new_weight(facts)
+    new = new_weight(facts, config)
     if new is None:
         return None
     weight, former, count = new
@@ -260,7 +296,7 @@ def _other_range(facts: Facts, config: EngineConfig) -> tuple[Decimal, int, int]
 
 
 def apply_failure(draft: Draft, facts: Facts, config: EngineConfig) -> Draft:
-    adapting = _apply_new_weight(draft, facts)
+    adapting = _apply_new_weight(draft, facts, config)
     if adapting is not None:
         return adapting
     last = facts.history[-1]
